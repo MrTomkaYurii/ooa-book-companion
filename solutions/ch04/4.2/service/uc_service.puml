@@ -1,0 +1,29 @@
+@startuml uc_service
+' Предмет — сервіс «Замовлення» (рис. 3.15). Актори — зовнішні відносно СЕРВІСУ ролі.
+left to right direction
+actor "API-шлюз" as GW <<система>>
+actor "Сервіс «Каталог»" as CAT <<система>>
+actor "Сервіс «Платежі»" as PAY <<система>>
+actor "Брокер подій" as BR <<система>>
+actor "Планувальник часу" as TIME <<система>>
+rectangle "Сервіс «Замовлення»" {
+  usecase "UC101 Створити\nзамовлення" as UC101
+  usecase "UC102 Скасувати замовлення\nза командою" as UC102
+  usecase "UC103 Прийняти й позначити\nготовність" as UC103
+  usecase "UC104 Зафіксувати оплату\nзамовлення" as UC104
+  usecase "UC105 Зафіксувати доставку\nзамовлення" as UC105
+  usecase "UC106 Скасувати неоплачене\nзамовлення" as UC106
+  usecase "UC107 Видати стан\nзамовлення" as UC107
+}
+GW -- UC101
+GW -- UC102
+GW -- UC103
+GW -- UC107
+UC101 -- CAT
+UC101 -- PAY
+UC102 -- PAY
+BR -- UC104
+BR -- UC105
+BR -- UC106
+TIME -- UC106
+@enduml

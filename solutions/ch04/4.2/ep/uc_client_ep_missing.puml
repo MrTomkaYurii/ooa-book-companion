@@ -1,0 +1,33 @@
+@startuml uc_v2_client
+' Модель прецедентів платформи доставки, версія 2, діаграма 1 з 2: клієнт і оператор підтримки (підрозділ 4.2).
+' Предмет (subject) — «Платформа доставки». Друга діаграма — uc_v2_seller_courier.puml.
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam nodesep 25
+skinparam ranksep 45
+
+actor "Клієнт" as Клієнт
+actor "Оператор\nпідтримки" as Оператор
+actor "Платіжний\nпровайдер" as ПП <<система>>
+
+rectangle "Платформа доставки" {
+  usecase "UC1 Оформити\nзамовлення" as UC1
+  usecase "UC9 Відстежити\nзамовлення" as UC9
+  usecase "UC2 Оплатити\nзамовлення" as UC2
+  usecase "UC5 Скасувати замовлення\n--\nточки розширення:\nпісля скасування" as UC5
+  usecase "UC13 Повернути\nкошти" as UC13
+  usecase "UC12 Нарахувати\nкомпенсацію продавцю" as UC12
+}
+
+Клієнт -- UC1
+Клієнт -- UC9
+Клієнт -- UC2
+Клієнт -- UC5
+Оператор -- UC5
+UC2 -- ПП
+UC13 -- ПП
+UC13 ..> UC5 : <<extend>>\n[замовлення оплачено]
+UC12 ..> UC5 : <<extend>>\n[замовлення в стані\n«готується» або «готово»]\n{після скасування}
+@enduml
