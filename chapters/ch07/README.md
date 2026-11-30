@@ -1,31 +1,31 @@
-# Розділ 7. Обмеження та семантика: OCL
+# Chapter 7. Constraints and semantics: OCL
 
-Артефакти наскрізного кейсу (платформа замовлення й доставки їжі) і програмні засоби розділу. Розв’язки практичних завдань — у [`solutions/ch07`](../../solutions/ch07/).
+Artefacts of the running case (a food ordering and delivery platform) and the software tools of the chapter. Solutions to the practical exercises are in [`solutions/ch07`](../../solutions/ch07/).
 
-## Підрозділи
+## Sections
 
-- 7.1. Мова OCL: типи, навігація, колекції
-- 7.2. Інваріанти, пре- й постумови, похідні значення
-- 7.3. Валідація моделей і генерація перевірок
-- 7.4. Генерація OCL за допомогою великих мовних моделей
-- 7.5. Дослідження 2022–2026 рр.: генерування OCL, оракули й перевірка моделей
+- 7.1. The OCL language: types, navigation, collections
+- 7.2. Invariants, pre- and postconditions, derived values
+- 7.3. Model validation and generation of checks
+- 7.4. Generating OCL with large language models
+- 7.5. Research 2022–2026: OCL generation, oracles and model checking
 
-## Вміст теки `code/`
+## Contents of `code/`
 
-- `p71/` — 17 файлів (підрозділ 7.1)
-  - `OclTypeCheck.java` — Підрозділ 7.1. Перевірка типів OCL-виразів кейсу еталонним рушієм Eclipse OCL (з дистрибутива Papyrus).
-  - `contracts_to_ocl.py` — Підрозділ 7.1. Пре- й постумови контрактів 6.2 як OCL-документ для перевірки типів.
-  - `run_ocl.py` — Підрозділ 7.1 (копія run_meta.py з підрозділу 3.1). Компіляція і запуск програм на Eclipse UML2 (бібліотеки з дистрибутива Papyrus).
-- `p72/` — 26 файлів (підрозділ 7.2)
-  - `contract_strength.py` — Підрозділ 7.2. Аналіз сили контрактів мутаціями ефекту.
-  - `inv_matrix.py` — Підрозділ 7.2. Матриця збереження інваріантів «операція × інваріант».
-- `p73/` — 24 файлів (підрозділ 7.3)
-  - `gen_checks.py` — Підрозділ 7.3. Генерація перевірок з валідованої моделі аналізу (контракти v6, обмеження v7).
-  - `gen_eval.py` — Підрозділ 7.3. Здатність згенерованих перевірок виявляти вади реалізації.
-  - `model_validate.py` — Підрозділ 7.3. Валідація моделі аналізу: простір знімків, досяжність за контрактами, генерація перевірок.
-  - `regress_v6.py` — Підрозділ 7.3. Згенеровані тести (з моделі v7/контрактів v6) на попередній версії моделі (обмеження v6, контракти v5).
-- `p74/` — 35 файлів (підрозділ 7.4)
-  - `analyze.py` — Підрозділ 7.4. Зведений аналіз результатів експерименту (за eval_summary.json і журналами runs/).
-  - `ocl_llm.py` — Підрозділ 7.4. Генерація OCL за допомогою великої мовної моделі та її перевірка.
+- `p71/` — 17 files (section 7.1)
+  - `OclTypeCheck.java` — Section 7.1. Type checking the case's OCL expressions with the reference engine Eclipse OCL (from Papyrus).
+  - `contracts_to_ocl.py` — Section 7.1. Pre- and postconditions of the 6.2 contracts as an OCL document for type checking.
+  - `run_ocl.py` — Section 7.1 (a copy of run_meta.py from 3.1). Compiles and runs Eclipse UML2 programs.
+- `p72/` — 26 files (section 7.2)
+  - `contract_strength.py` — Section 7.2. Analysis of contract strength by mutating effects.
+  - `inv_matrix.py` — Section 7.2. The “operation × invariant” preservation matrix.
+- `p73/` — 24 files (section 7.3)
+  - `gen_checks.py` — Section 7.3. Generates checks from the validated analysis model (contracts v6, constraints v7).
+  - `gen_eval.py` — Section 7.3. How well the generated checks detect implementation defects.
+  - `model_validate.py` — Section 7.3. Validation of the analysis model: snapshot space, reachability by contracts, check generation.
+  - `regress_v6.py` — Section 7.3. Tests generated from model v7 / contracts v6 run on the previous version (constraints v6, contracts v5).
+- `p74/` — 35 files (section 7.4)
+  - `analyze.py` — Section 7.4. Summary analysis of the experiment (eval_summary.json and the runs/ logs).
+  - `ocl_llm.py` — Section 7.4. OCL generation with a large language model and its verification.
 
-Інші файли (`.puml`, `.ocl`, `.uml`, `.json`, `.csv`, `*_output.txt`) — моделі кейсу та збережені результати запусків, на які посилається книга.
+Other files (`.puml`, `.ocl`, `.uml`, `.json`, `.csv`, `*_output.txt`) are the case models and the saved run results the book refers to.

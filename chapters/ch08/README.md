@@ -1,30 +1,30 @@
-# Розділ 8. Від моделі аналізу до проєктування
+# Chapter 8. From the analysis model to design
 
-Артефакти наскрізного кейсу (платформа замовлення й доставки їжі) і програмні засоби розділу. Розв’язки практичних завдань — у [`solutions/ch08`](../../solutions/ch08/).
+Artefacts of the running case (a food ordering and delivery platform) and the software tools of the chapter. Solutions to the practical exercises are in [`solutions/ch08`](../../solutions/ch08/).
 
-## Підрозділи
+## Sections
 
-- 8.1. Розподіл обов’язків: GRASP на наскрізному кейсі
-- 8.2. Від контрактів і OCL до коду: твердження, тести й оракули
-- 8.3. Узгодженість моделі й коду; великі мовні моделі в переході від аналізу до проєкту
-- 8.4. Дослідження 2022–2026 рр.: розподіл обов’язків, перехід до коду й узгодженість з LLM
+- 8.1. Responsibility assignment: GRASP on the running case
+- 8.2. From contracts and OCL to code: assertions, tests and oracles
+- 8.3. Model–code consistency; large language models in the transition from analysis to design
+- 8.4. Research 2022–2026: responsibility assignment, transition to code and consistency with LLMs
 
-## Вміст теки `code/`
+## Contents of `code/`
 
-- `p81/` — 28 файлів (підрозділ 8.1)
-  - `grasp_check.py` — Підрозділ 8.1. Перевірка розподілу обов’язків (GRASP) у проєктних взаємодіях системних операцій.
-  - `refs.py` — Нумерація посилань [@ключ] у частинах 8.1 за алфавітним списком джерел (ДСТУ 8302:2015).
-- `p82/` — 9 файлів (підрозділ 8.2)
-  - `checks.py` — Підрозділ 8.2. Постумови й інваріанти з моделі аналізу (contracts_v6.ct, delivery_v7.ocl) як перевірки коду.
-  - `delivery.py` — Підрозділ 8.2. Реалізація проєкту v2 (підрозділ 8.1) платформи доставки мовою Python.
-  - `extra_tests.py` — Підрозділ 8.2. Доповнювальні перевірки, додані за вцілілими мутантами (оракул Г = В + ці перевірки).
-  - `mutate.py` — Підрозділ 8.2. Мутаційний аналіз реалізації delivery.py трьома оракулами.
-  - `refs.py` — Нумерація посилань [@ключ] у частинах 8.2 за алфавітним списком джерел (ДСТУ 8302:2015).
-  - `run_cases.py` — Підрозділ 8.2. Виконання 94 перевірок, згенерованих з моделі аналізу (підрозділ 7.3), на коді delivery.py.
-- `p83/` — 76 файлів (підрозділ 8.3)
-  - `consistency.py` — Підрозділ 8.3. Перевірка узгодженості моделі аналізу, проєкту і коду.
-  - `llm_design.py` — Підрозділ 8.3. Розподіл обов’язків великою мовною моделлю і його перевірка засобом grasp_check.py (8.1).
-  - `llm_refactor.py` — Підрозділ 8.3. Рефакторинг коду великою мовною моделлю і три оракули: тести, мутації, узгодженість з моделлю.
-  - `refs.py` — Нумерація посилань [@ключ] у частинах 8.3 за алфавітним списком джерел (ДСТУ 8302:2015).
+- `p81/` — 28 files (section 8.1)
+  - `grasp_check.py` — Section 8.1. Checks responsibility assignment (GRASP) in design interactions of system operations.
+  - `refs.py` — Numbering of citations [@key] in the parts of 8.1 following the alphabetical reference list (DSTU 8302:2015).
+- `p82/` — 9 files (section 8.2)
+  - `checks.py` — Section 8.2. Postconditions and invariants of the analysis model (contracts_v6.ct, delivery_v7.ocl) as code checks.
+  - `delivery.py` — Section 8.2. Python implementation of design v2 (section 8.1) of the delivery platform.
+  - `extra_tests.py` — Section 8.2. Complementary checks added for surviving mutants (oracle Г = В + these checks).
+  - `mutate.py` — Section 8.2. Mutation analysis of delivery.py with three oracles.
+  - `refs.py` — Numbering of citations [@key] in the parts of 8.2 following the alphabetical reference list (DSTU 8302:2015).
+  - `run_cases.py` — Section 8.2. Runs the 94 checks generated from the analysis model (section 7.3) against delivery.py.
+- `p83/` — 76 files (section 8.3)
+  - `consistency.py` — Section 8.3. Consistency check of the analysis model, the design and the code.
+  - `llm_design.py` — Section 8.3. Responsibility assignment by an LLM, checked with grasp_check.py (8.1).
+  - `llm_refactor.py` — Section 8.3. Code refactoring by an LLM with three oracles: tests, mutation, consistency with the model.
+  - `refs.py` — Numbering of citations [@key] in the parts of 8.3 following the alphabetical reference list (DSTU 8302:2015).
 
-Інші файли (`.puml`, `.ocl`, `.uml`, `.json`, `.csv`, `*_output.txt`) — моделі кейсу та збережені результати запусків, на які посилається книга.
+Other files (`.puml`, `.ocl`, `.uml`, `.json`, `.csv`, `*_output.txt`) are the case models and the saved run results the book refers to.

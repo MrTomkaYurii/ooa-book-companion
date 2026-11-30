@@ -1,18 +1,18 @@
-# Розділ 5. Моделювання предметної області
+# Chapter 5. Domain modelling
 
-Артефакти наскрізного кейсу (платформа замовлення й доставки їжі) і програмні засоби розділу. Розв’язки практичних завдань — у [`solutions/ch05`](../../solutions/ch05/).
+Artefacts of the running case (a food ordering and delivery platform) and the software tools of the chapter. Solutions to the practical exercises are in [`solutions/ch05`](../../solutions/ch05/).
 
-## Підрозділи
+## Sections
 
-- 5.1. Предметна область, знання експертів і глосарій проєкту
-- 5.3. Єдина мова, обмежені контексти та стратегічне проєктування за DDD
-- 5.4. Еволюція й рефакторинг моделі предметної області; ремонт неузгодженостей
-- 5.5. Дослідження 2022–2026 рр.: знання предметної області, моделі, DDD і еволюція
-- 5.2. Модель предметної області: поняття, атрибути, асоціації
+- 5.1. The domain, expert knowledge and the project glossary
+- 5.3. Ubiquitous language, bounded contexts and strategic design in DDD
+- 5.4. Evolution and refactoring of the domain model; repairing inconsistencies
+- 5.5. Research 2022–2026: domain knowledge, models, DDD and evolution
+- 5.2. The domain model: concepts, attributes, associations
 
-## Вміст теки `code/`
+## Contents of `code/`
 
-- `p51/` — 8 файлів (підрозділ 5.1)
-- `p54/` — 28 файлів (підрозділ 5.4)
+- `p51/` — 8 files (section 5.1)
+- `p54/` — 28 files (section 5.4)
 
-Інші файли (`.puml`, `.ocl`, `.uml`, `.json`, `.csv`, `*_output.txt`) — моделі кейсу та збережені результати запусків, на які посилається книга.
+Other files (`.puml`, `.ocl`, `.uml`, `.json`, `.csv`, `*_output.txt`) are the case models and the saved run results the book refers to.
