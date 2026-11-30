@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmlns:ПрофільDDD="http://lambert.book/profiles/ddd" xsi:schemaLocation="http://lambert.book/profiles/ddd ddd_ctx.profile.uml#_l5EwoOzVEfGbZqznjFx2BA">
+  <uml:Model xmi:id="_l5LeUOzVEfGbZqznjFx2BA" name="ДваКонтексти">
+    <packagedElement xmi:type="uml:Package" xmi:id="_l5NTgezVEfGbZqznjFx2BA" name="Замовлення">
+      <packagedElement xmi:type="uml:Package" xmi:id="_l5NThOzVEfGbZqznjFx2BA" name="Оплата">
+        <packagedElement xmi:type="uml:Class" xmi:id="_l5Oho-zVEfGbZqznjFx2BA" name="Платіж"/>
+        <packagedElement xmi:type="uml:Association" xmi:id="_l5SMA-zVEfGbZqznjFx2BA" name="отримуєГотівку — ЗАБОРОНЕНА з вкладеного пакета" memberEnd="_l5SMBOzVEfGbZqznjFx2BA _l5SMB-zVEfGbZqznjFx2BA">
+          <ownedEnd xmi:id="_l5SMBOzVEfGbZqznjFx2BA" name="b" type="_l5OhpezVEfGbZqznjFx2BA" association="_l5SMA-zVEfGbZqznjFx2BA">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_l5SMBezVEfGbZqznjFx2BA"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_l5SMBuzVEfGbZqznjFx2BA" value="*"/>
+          </ownedEnd>
+          <ownedEnd xmi:id="_l5SMB-zVEfGbZqznjFx2BA" name="a" type="_l5Oho-zVEfGbZqznjFx2BA" association="_l5SMA-zVEfGbZqznjFx2BA">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_l5SMCOzVEfGbZqznjFx2BA" value="1"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_l5SMCezVEfGbZqznjFx2BA" value="1"/>
+          </ownedEnd>
+        </packagedElement>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="_l5OhoezVEfGbZqznjFx2BA" name="Замовлення"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="_l5OhouzVEfGbZqznjFx2BA" name="Позиція"/>
+      <packagedElement xmi:type="uml:Association" xmi:id="_l5PIsOzVEfGbZqznjFx2BA" name="містить" memberEnd="_l5PIsezVEfGbZqznjFx2BA _l5PItOzVEfGbZqznjFx2BA">
+        <ownedEnd xmi:id="_l5PIsezVEfGbZqznjFx2BA" name="b" type="_l5OhouzVEfGbZqznjFx2BA" association="_l5PIsOzVEfGbZqznjFx2BA">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_l5PIsuzVEfGbZqznjFx2BA"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_l5PIs-zVEfGbZqznjFx2BA" value="*"/>
+        </ownedEnd>
+        <ownedEnd xmi:id="_l5PItOzVEfGbZqznjFx2BA" name="a" type="_l5OhoezVEfGbZqznjFx2BA" association="_l5PIsOzVEfGbZqznjFx2BA">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_l5PItezVEfGbZqznjFx2BA" value="1"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_l5PItuzVEfGbZqznjFx2BA" value="1"/>
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_l5PIt-zVEfGbZqznjFx2BA" name="оплачується (вкладений пакет того самого контексту)" memberEnd="_l5PIuOzVEfGbZqznjFx2BA _l5PIu-zVEfGbZqznjFx2BA">
+        <ownedEnd xmi:id="_l5PIuOzVEfGbZqznjFx2BA" name="b" type="_l5Oho-zVEfGbZqznjFx2BA" association="_l5PIt-zVEfGbZqznjFx2BA">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_l5PIuezVEfGbZqznjFx2BA"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_l5PIuuzVEfGbZqznjFx2BA" value="*"/>
+        </ownedEnd>
+        <ownedEnd xmi:id="_l5PIu-zVEfGbZqznjFx2BA" name="a" type="_l5OhoezVEfGbZqznjFx2BA" association="_l5PIt-zVEfGbZqznjFx2BA">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_l5PIvOzVEfGbZqznjFx2BA" value="1"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_l5PIvezVEfGbZqznjFx2BA" value="1"/>
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_l5PvxuzVEfGbZqznjFx2BA" name="доставляється за (спільне ядро)" memberEnd="_l5Pvx-zVEfGbZqznjFx2BA _l5PvyuzVEfGbZqznjFx2BA">
+        <ownedEnd xmi:id="_l5Pvx-zVEfGbZqznjFx2BA" name="b" type="_l5OhpuzVEfGbZqznjFx2BA" association="_l5PvxuzVEfGbZqznjFx2BA">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_l5PvyOzVEfGbZqznjFx2BA"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_l5PvyezVEfGbZqznjFx2BA" value="*"/>
+        </ownedEnd>
+        <ownedEnd xmi:id="_l5PvyuzVEfGbZqznjFx2BA" name="a" type="_l5OhoezVEfGbZqznjFx2BA" association="_l5PvxuzVEfGbZqznjFx2BA">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_l5Pvy-zVEfGbZqznjFx2BA" value="1"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_l5PvzOzVEfGbZqznjFx2BA" value="1"/>
+        </ownedEnd>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_l5Rk8OzVEfGbZqznjFx2BA" name="доставляється — ЗАБОРОНЕНА" memberEnd="_l5Rk8ezVEfGbZqznjFx2BA _l5SMAOzVEfGbZqznjFx2BA">
+        <ownedEnd xmi:id="_l5Rk8ezVEfGbZqznjFx2BA" name="b" type="_l5OhpOzVEfGbZqznjFx2BA" association="_l5Rk8OzVEfGbZqznjFx2BA">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_l5Rk8uzVEfGbZqznjFx2BA"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_l5Rk8-zVEfGbZqznjFx2BA" value="*"/>
+        </ownedEnd>
+        <ownedEnd xmi:id="_l5SMAOzVEfGbZqznjFx2BA" name="a" type="_l5OhoezVEfGbZqznjFx2BA" association="_l5Rk8OzVEfGbZqznjFx2BA">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_l5SMAezVEfGbZqznjFx2BA" value="1"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_l5SMAuzVEfGbZqznjFx2BA" value="1"/>
+        </ownedEnd>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="_l5NTguzVEfGbZqznjFx2BA" name="Доставка">
+      <packagedElement xmi:type="uml:Class" xmi:id="_l5OhpOzVEfGbZqznjFx2BA" name="Доставка"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="_l5OhpezVEfGbZqznjFx2BA" name="Курʼєр"/>
+      <packagedElement xmi:type="uml:Association" xmi:id="_l5PIvuzVEfGbZqznjFx2BA" name="виконується" memberEnd="_l5PvwOzVEfGbZqznjFx2BA _l5Pvw-zVEfGbZqznjFx2BA">
+        <ownedEnd xmi:id="_l5PvwOzVEfGbZqznjFx2BA" name="b" type="_l5OhpezVEfGbZqznjFx2BA" association="_l5PIvuzVEfGbZqznjFx2BA">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_l5PvwezVEfGbZqznjFx2BA"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_l5PvwuzVEfGbZqznjFx2BA" value="*"/>
+        </ownedEnd>
+        <ownedEnd xmi:id="_l5Pvw-zVEfGbZqznjFx2BA" name="a" type="_l5OhpOzVEfGbZqznjFx2BA" association="_l5PIvuzVEfGbZqznjFx2BA">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_l5PvxOzVEfGbZqznjFx2BA" value="1"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_l5PvxezVEfGbZqznjFx2BA" value="1"/>
+        </ownedEnd>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="_l5NTg-zVEfGbZqznjFx2BA" name="СпільнеЯдро">
+      <packagedElement xmi:type="uml:Class" xmi:id="_l5OhpuzVEfGbZqznjFx2BA" name="Адреса"/>
+    </packagedElement>
+    <profileApplication xmi:id="_l5LeUezVEfGbZqznjFx2BA">
+      <eAnnotations xmi:id="_l5NTgOzVEfGbZqznjFx2BA" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="ddd_ctx.profile.uml#_l5EwoOzVEfGbZqznjFx2BA"/>
+      </eAnnotations>
+      <appliedProfile href="ddd_ctx.profile.uml#_2s3QAOo6EfG3NPaQHXHMag"/>
+    </profileApplication>
+  </uml:Model>
+  <ПрофільDDD:ОбмеженийКонтекст xmi:id="_l5N6kOzVEfGbZqznjFx2BA" base_Package="_l5NTgezVEfGbZqznjFx2BA"/>
+  <ПрофільDDD:ОбмеженийКонтекст xmi:id="_l5OhoOzVEfGbZqznjFx2BA" base_Package="_l5NTguzVEfGbZqznjFx2BA"/>
+</xmi:XMI>
