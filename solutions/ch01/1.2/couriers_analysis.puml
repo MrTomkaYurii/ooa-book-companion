@@ -1,0 +1,35 @@
+@startuml couriers_analysis
+' Завдання 1.2-6. Модель аналізу курʼєрів з двома наборами узагальнень (GeneralizationSet).
+' Рівень аналізу: лише поняття, атрибути й класифікація; жодних методів і рішень про реалізацію.
+hide circle
+skinparam classAttributeIconSize 0
+
+class "Курʼєр" as K {
+  імʼя : String
+  максимальнаВага : Real
+}
+
+class "ПішийКурʼєр" as P
+class "ВелоКурʼєр" as V
+class "АвтоКурʼєр" as A
+class "ЕлектросамокатКурʼєр" as E
+
+class "ШтатнийКурʼєр" as S
+class "ПозаштатнийКурʼєр" as F
+
+K <|-- P
+K <|-- V
+K <|-- A
+K <|-- E
+K <|-- S
+K <|-- F
+
+note "набір узагальнень «заТранспортом»\n{complete, disjoint}" as N1
+note "набір узагальнень «заУмовамиСпівпраці»\n{complete, disjoint}" as N2
+N1 .. P
+N1 .. V
+N1 .. A
+N1 .. E
+N2 .. S
+N2 .. F
+@enduml
