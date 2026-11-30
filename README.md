@@ -40,7 +40,7 @@ solutions/           розв’язки практичних завдань
 - **PlantUML** (`plantuml.jar`) — для рендерингу діаграм.
 - **Компілятори для порівняння мов у підрозділі 1.3** (необов’язково): .NET 10, Node.js 22+, Kotlin 2 (`kotlinc`), Rust (`rustc`).
 
-Сторонні ланцюжки інструментів (Papyrus, `plantuml.jar`, Kotlin, Rust, mermaid-cli) у репозиторій не входять. Скрипти шукають їх у теці зі змінної середовища `OOA_TOOLCHAINS`, а якщо змінну не задано — у теці `tools/` поруч із репозиторієм (`../tools`). Очікувана структура: `papyrus/Papyrus/plugins/`, `plantuml.jar`, `kotlin_dl/kotlinc/`, `rust/cargo/bin/`, `mermaid/`.
+Сторонні ланцюжки інструментів (Papyrus, `plantuml.jar`, Kotlin, Rust, mermaid-cli) у репозиторій не входять. Скрипти шукають їх у теці зі змінної середовища `OOA_TOOLCHAINS`, а якщо змінну не задано — у `../tools/vendor` (структура робочого проєкту книги). Очікувана структура: `papyrus/Papyrus/plugins/`, `plantuml.jar`, `kotlin_dl/kotlinc/`, `rust/cargo/bin/`, `mermaid/`.
 
 ```
 $env:OOA_TOOLCHAINS = "D:	oolchains"        # PowerShell

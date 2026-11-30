@@ -16,10 +16,10 @@ sys.stdout.reconfigure(encoding="utf-8")
 КОРІНЬ = ТУТ.parents[3]
 ЗБІРКА = Path(tempfile.gettempdir()) / "lambert_p13"
 ЗБІРКА.mkdir(exist_ok=True)
-ECJ = next((Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools")) / "papyrus/Papyrus/plugins").glob("org.eclipse.jdt.core.compiler.batch_*.jar"))
-KOTLIN_HOME = Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools")) / "kotlin_dl/kotlinc"
-CARGO_BIN = Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools")) / "rust/cargo/bin"
-ENV = dict(os.environ, RUSTUP_HOME=str(Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools")) / "rust/rustup"), CARGO_HOME=str(Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools")) / "rust/cargo"),
+ECJ = next((Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools" / "vendor")) / "papyrus/Papyrus/plugins").glob("org.eclipse.jdt.core.compiler.batch_*.jar"))
+KOTLIN_HOME = Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools" / "vendor")) / "kotlin_dl/kotlinc"
+CARGO_BIN = Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools" / "vendor")) / "rust/cargo/bin"
+ENV = dict(os.environ, RUSTUP_HOME=str(Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools" / "vendor")) / "rust/rustup"), CARGO_HOME=str(Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools" / "vendor")) / "rust/cargo"),
            PATH=str(CARGO_BIN) + os.pathsep + os.environ["PATH"], DOTNET_CLI_TELEMETRY_OPTOUT="1",
            JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8")
 
