@@ -1,0 +1,86 @@
+model Dostavka
+
+enum StatusZamovlennia { stvoreno, oplacheno, skasovano }
+enum VydPlatezhu { oplata, povernennia }
+
+dataType Hroshi
+  operations
+    Hroshi(suma : Real, valiuta : String)
+end
+
+class Kliient
+end
+
+class Zamovlennia
+  attributes
+    nomer : String
+    status : StatusZamovlennia
+    suma : Hroshi
+end
+
+class PozytsiiaZamovlennia
+  attributes
+    kilkist : Integer
+    tsina : Hroshi
+end
+
+class Tovar
+  attributes
+    nazva : String
+    tsina : Hroshi
+end
+
+class Prodavets
+  attributes
+    nazva : String
+    minimalnaSuma : Hroshi
+end
+
+class Platizh
+  attributes
+    vyd : VydPlatezhu
+    suma : Hroshi
+end
+
+class Kurier
+  attributes
+    imia : String
+end
+
+class Dostavka
+end
+
+composition Sklad between
+  Zamovlennia [1] role zamovlennia
+  PozytsiiaZamovlennia [1..*] role pozytsiyi
+end
+
+association Stosuietsia between
+  PozytsiiaZamovlennia [0..*] role pozytsiyi
+  Tovar [1] role tovar
+end
+
+association Proponuie between
+  Prodavets [1] role prodavets
+  Tovar [0..*] role tovary
+end
+
+association Rozmishchene between
+  Zamovlennia [0..*] role zamovlennia
+  Prodavets [1] role prodavets
+end
+
+association Oplachuietsia between
+  Zamovlennia [1] role zamovlennia
+  Platizh [0..*] role platezhi
+end
+
+association Dostavliaietsia between
+  Zamovlennia [1] role zamovlennia
+  Dostavka [0..1] role dostavka
+end
+
+association Vykonuietsia between
+  Dostavka [0..*] role dostavky
+  Kurier [0..1] role kurier
+end

@@ -1,0 +1,86 @@
+model Dostavka
+
+enum СтатусЗамовлення { створено, оплачено, скасовано }
+enum ВидПлатежу { оплата, повернення }
+
+dataType Гроші
+  operations
+    Гроші(сума : Real, валюта : String)
+end
+
+class Клієнт
+end
+
+class Замовлення
+  attributes
+    номер : String
+    статус : СтатусЗамовлення
+    сума : Гроші
+end
+
+class ПозиціяЗамовлення
+  attributes
+    кількість : Integer
+    ціна : Гроші
+end
+
+class Товар
+  attributes
+    назва : String
+    ціна : Гроші
+end
+
+class Продавець
+  attributes
+    назва : String
+    мінімальнаСума : Гроші
+end
+
+class Платіж
+  attributes
+    вид : ВидПлатежу
+    сума : Гроші
+end
+
+class Курєр
+  attributes
+    імя : String
+end
+
+class Доставка
+end
+
+composition Склад between
+  Замовлення [1] role замовлення
+  ПозиціяЗамовлення [1..*] role позиції
+end
+
+association Стосується between
+  ПозиціяЗамовлення [0..*] role позиції
+  Товар [1] role товар
+end
+
+association Пропонує between
+  Продавець [1] role продавець
+  Товар [0..*] role товари
+end
+
+association Розміщене between
+  Замовлення [0..*] role замовлення
+  Продавець [1] role продавець
+end
+
+association Оплачується between
+  Замовлення [1] role замовлення
+  Платіж [0..*] role платежі
+end
+
+association Доставляється between
+  Замовлення [1] role замовлення
+  Доставка [0..1] role доставка
+end
+
+association Виконується between
+  Доставка [0..*] role доставки
+  Курєр [0..1] role курєр
+end

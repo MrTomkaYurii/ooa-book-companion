@@ -1,0 +1,39 @@
+Модель (транслітерована) компілюється в USE без помилок
+== Каталог табл. 7.4: компіляція в USE
+ПОМ Е1 невідома властивість (вигадане імʼя атрибута)
+      90:13: Undefined operation named `zahalnaSuma' in expression `Zamovlennia.zahalnaSuma()'.
+ПОМ Е2 хибне імʼя ролі (імʼя класу замість ролі)
+      90:13: Undefined operation named `PozytsiiaZamovlennia' in expression `Zamovlennia.PozytsiiaZamovlennia()'.
+ПОМ Е3 літерал переліку без кваліфікації
+      90:22: Undefined operation named `stvoreno' in expression `Zamovlennia.stvoreno()'.
+ПОМ Е4 порівняння Гроші з числом
+      90:37: Undefined operation `Hroshi.>(Integer)'.
+ПОМ Е5 сума колекції нечислових значень
+      90:28: Undefined operation `Bag(Hroshi)->sum()'.
+ПОМ Е6 крапка замість стрілки: size() застосовано до кожного рядка
+      90:42: Undefined operation `Bag(Integer)->>(Integer)'.
+ПОМ Е7 стрілка до одиночного обʼєкта (неявне перетворення на Set)
+      90:24: Source of `forAll' expression must be a collection, found source expression of type `Prodavets'.
+ПОМ Е8 @pre в інваріанті
+      90:13: Modifier @pre is only allowed in postconditions.
+ПОМ Е9 oclIsNew() в інваріанті
+      90:13: Operation oclIsNew is only allowed in postconditions.
+ПОМ Е10 порівняння різнотипних значень знаком =
+      Warning: Expression `(self.suma = self.pozytsiyi->size)' can never evaluate to true because `Hroshi' and `Integer' are unrelated.
+ПОМ Е11 рядок плюс число
+      90:21: Undefined operation `String.+(Integer)'.
+ПОМ Е12 ітератор без змінної у вкладеному виразі (неоднозначна неявна змінна)
+      90:50: Undefined operation named `prodavets' in expression `PozytsiiaZamovlennia.prodavets()'.
+ПОМ Е13 незакрита дужка
+      line 91:0 mismatched input '<EOF>' expecting )
+ТАК Е14 тип кортежу і вкладена колекція
+ТАК Е15 вкладена колекція і flatten
+== Обчислення на обʼєктах (use/objects.soil)
+  Гроші(45, 'UAH') = Гроші(45, 'UAH')           true : Boolean
+  п1.ціна = т2.ціна                             true : Boolean
+  Гроші(45, 'UAH') = Гроші(45, 'EUR')           false : Boolean
+  з1.доставка.курєр = null                      true : Boolean
+  з1.доставка.курєр <> null                     false : Boolean
+  з1.доставка                                   null : OclVoid
+  з1.позиції.кількість->asSet()->sum()          2 : Integer
+  з1.сума = 1                                   false : Boolean
