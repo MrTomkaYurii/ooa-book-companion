@@ -1,0 +1,9 @@
+Сценарій                                  xmi:id           рядків змінено  EMF Compare  види відмінностей
+(а) повторне генерування v2               випадкові                   478          504  ADD ReferenceChange 192, ADD ResourceAttachmentChange 1, CHANGE ReferenceChange 118, DELETE ReferenceChange 192, DELETE ResourceAttachmentChange 1
+(а) повторне генерування v2               детерміновані                 0            0  
+(б) v1 → v2 (рис. 2.19, б)                випадкові                   470          493  ADD ReferenceChange 192, ADD ResourceAttachmentChange 1, CHANGE ReferenceChange 117, DELETE ReferenceChange 182, DELETE ResourceAttachmentChange 1
+(б) v1 → v2 (рис. 2.19, б)                детерміновані                12           12  ADD ReferenceChange 10, CHANGE ReferenceChange 2
+(в) v2 → перейменовано мінімальнаСума     випадкові                   478          504  ADD ReferenceChange 192, ADD ResourceAttachmentChange 1, CHANGE ReferenceChange 118, DELETE ReferenceChange 192, DELETE ResourceAttachmentChange 1
+(в) v2 → перейменовано мінімальнаСума     детерміновані                 6            8  ADD ReferenceChange 3, CHANGE ReferenceChange 2, DELETE ReferenceChange 3
+(г) v2 → клас Продавець перейменовано     випадкові                   478          504  ADD ReferenceChange 192, ADD ResourceAttachmentChange 1, CHANGE ReferenceChange 118, DELETE ReferenceChange 192, DELETE ResourceAttachmentChange 1
+(г) v2 → клас Продавець перейменовано     детерміновані                42           50  ADD ReferenceChange 18, CHANGE ReferenceChange 14, DELETE ReferenceChange 18

@@ -1,0 +1,32 @@
+прогін          синтаксис  XMI: нев./нерозв./зауваж.  класиф.  атриб.  літер.  асоц.
+mermaid_s1      так        не перевірялась              14/14   27/27   12/12    8/8
+mermaid_s2      так        не перевірялась              14/14   27/27   12/12    8/8
+mermaid_s3      так        не перевірялась              14/14   27/27   12/12    8/8
+plantuml_s1     так        не перевірялась              14/14   27/27   12/12    8/8
+plantuml_s2     так        не перевірялась              14/14   27/27   12/12    8/8
+plantuml_s3     так        не перевірялась              14/14   27/27   12/12    8/8
+xmi_s1          так        70/0/24                      14/14   27/27   12/12    0/8
+xmi_s2          НІ         не перевірялась                  —       —       —      —
+xmi_s3          так        100/0/32                     14/14   27/27   12/12    0/8
+
+Повідомлення перевірок:
+  mermaid_s1: асоціацій з правильними кінцями, кратностями й композицією 6/8
+  mermaid_s2: асоціацій з правильними кінцями, кратностями й композицією 6/8
+  mermaid_s3: асоціацій з правильними кінцями, кратностями й композицією 6/8
+  plantuml_s1: асоціацій з правильними кінцями, кратностями й композицією 6/8
+  plantuml_s2: асоціацій з правильними кінцями, кратностями й композицією 6/8
+  plantuml_s3: асоціацій з правильними кінцями, кратностями й композицією 6/8
+  xmi_s1: атрибутів із розвʼязаним типом 14/27
+  xmi_s1: The feature 'relatedElement' of 'org.eclipse.uml2.uml.internal.impl.AssociationImpl(xmi_s1.uml#_54)' with 0 values must have at leas
+  xmi_s1: The feature 'endType' of 'org.eclipse.uml2.uml.internal.impl.AssociationImpl(xmi_s1.uml#_54)' with 0 values must have at least 1 val
+  xmi_s1: The feature 'memberEnd' of 'org.eclipse.uml2.uml.internal.impl.AssociationImpl(xmi_s1.uml#_54)' with 0 values must have at least 2 v
+  xmi_s2: org.eclipse.emf.ecore.xmi.UnresolvedReferenceException: Unresolved reference 'Order_Datetime'. (xmi_s2.uml, 8, 113)
+  xmi_s3: атрибутів із розвʼязаним типом 0/27
+  xmi_s3: The feature 'relatedElement' of 'org.eclipse.uml2.uml.internal.impl.AssociationImpl(xmi_s3.uml#Client_Order)' with 0 values must hav
+  xmi_s3: The feature 'endType' of 'org.eclipse.uml2.uml.internal.impl.AssociationImpl(xmi_s3.uml#Client_Order)' with 0 values must have at le
+  xmi_s3: The feature 'memberEnd' of 'org.eclipse.uml2.uml.internal.impl.AssociationImpl(xmi_s3.uml#Client_Order)' contains a dangling referen
+
+Середній обсяг відповіді, токенів:
+  plantuml       781
+  mermaid        804
+  xmi           2859
