@@ -1,0 +1,13 @@
+model ProbeSum
+class A end
+class B
+attributes
+  v : Integer
+end
+association AB between
+  A [1] role a
+  B [0..*] role items
+end
+constraints
+context A inv allTwo: self.items->forAll(b | b.v = 2)
+context A inv sumIsFour: self.items->collect(b | b.v)->sum() = 4

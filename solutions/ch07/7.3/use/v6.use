@@ -1,0 +1,128 @@
+model DostavkaV6
+
+-- Model v6 i obmezhennia versiyi 6 dlia validatora modelej USE. Sproshchennia porivniano z delivery_v6.ocl:
+--  * Hroshi rozhornuto v paru atrybutiv «…Suma : Integer» i «…Valiuta : String» (validator ne maie Real);
+--  * sumy v umovnykh odynytsiakh; chas — tsile chyslo;
+--  * K1_chotyryTsyfry propushcheno: riadkovi operatsiyi validator ne perekladaie.
+
+enum StatusZamovlennia { stvoreno, oplacheno, hotuietsia, hotovo, peredanoKurieru, dostavleno, skasovano }
+enum VydPlatezhu { oplata, povernennia }
+enum SposibOplaty { kartka, hotivka, hamanets }
+
+class Zamovlennia
+  attributes
+    nomer : String
+    kod : String
+    chasStvorennia : Integer
+    sposibOplaty : SposibOplaty
+    status : StatusZamovlennia
+end
+
+class PozytsiiaZamovlennia
+  attributes
+    kilkist : Integer
+    tsinaSuma : Integer
+    tsinaValiuta : String
+end
+
+class Prodavets
+  attributes
+    minSuma : Integer
+    minValiuta : String
+end
+
+class Platizh
+  attributes
+    vyd : VydPlatezhu
+    sumaPlatezhu : Integer
+    valiuta : String
+    chas : Integer
+end
+
+class Dostavka
+  attributes
+    planovyjChas : Integer
+    faktychnyjChas : Integer
+end
+
+class Kurier
+end
+
+composition Sklad between
+  Zamovlennia [1] role zamovlennia
+  PozytsiiaZamovlennia [1..*] role pozytsiyi
+end
+
+association Rozmishchene between
+  Zamovlennia [0..*] role zamovlennia
+  Prodavets [1] role prodavets
+end
+
+association Oplachuietsia between
+  Zamovlennia [1] role zamovlennia
+  Platizh [0..*] role platezhi
+end
+
+association Dostavliaietsia between
+  Zamovlennia [1] role zamovlennia
+  Dostavka [1] role dostavka
+end
+
+association Vykonuietsia between
+  Dostavka [0..*] role dostavky
+  Kurier [0..1] role kurier
+end
+
+constraints
+
+context Zamovlennia inv I1_neporozhnie:
+  self.pozytsiyi->notEmpty()
+context Zamovlennia inv I2_kilkistDodatna:
+  self.pozytsiyi->forAll(p | p.kilkist > 0)
+context Zamovlennia inv I3_tsinyNevidiemni:
+  self.pozytsiyi->forAll(p | p.tsinaSuma >= 0)
+context Zamovlennia inv V6_minimalnaSuma:
+  self.pozytsiyi->collect(p | p.tsinaSuma * p.kilkist)->sum() >= self.prodavets.minSuma
+context Zamovlennia inv V7_odnaValiuta:
+  self.pozytsiyi->forAll(p | p.tsinaValiuta = self.prodavets.minValiuta)
+    and self.platezhi->forAll(p | p.valiuta = self.prodavets.minValiuta)
+context Dostavka inv D1a_faktychnyjPisliaOformlennia:
+  self.faktychnyjChas.isDefined() implies self.faktychnyjChas > self.zamovlennia.chasStvorennia
+context Zamovlennia inv H1_hotivkaBezPlatezhuDoVruchennia:
+  (self.sposibOplaty = SposibOplaty::hotivka and self.status <> StatusZamovlennia::dostavleno)
+    implies self.platezhi->isEmpty()
+context Zamovlennia inv P1_povernenniaNeBilsheOplaty:
+  self.platezhi->select(p | p.vyd = VydPlatezhu::povernennia)->collect(p | p.sumaPlatezhu)->sum()
+    <= self.platezhi->select(p | p.vyd = VydPlatezhu::oplata)->collect(p | p.sumaPlatezhu)->sum()
+context Zamovlennia inv P2_skasovaneBezSpysannia:
+  self.status = StatusZamovlennia::skasovano
+    implies self.platezhi->select(p | p.vyd = VydPlatezhu::povernennia)->collect(p | p.sumaPlatezhu)->sum()
+          = self.platezhi->select(p | p.vyd = VydPlatezhu::oplata)->collect(p | p.sumaPlatezhu)->sum()
+context Zamovlennia inv Zh1_kurierPisliaHotovnosti:
+  (self.status = StatusZamovlennia::hotovo or self.status = StatusZamovlennia::peredanoKurieru
+    or self.status = StatusZamovlennia::dostavleno) implies self.dostavka.kurier.isDefined()
+context Zamovlennia inv Zh2_dostavleneMaieChas:
+  self.status = StatusZamovlennia::dostavleno implies self.dostavka.faktychnyjChas.isDefined()
+context Zamovlennia inv Zh3_chasLysheDostavlenoho:
+  self.dostavka.faktychnyjChas.isDefined() implies self.status = StatusZamovlennia::dostavleno
+context Zamovlennia inv Zh4_skasovaneBezKuriera:
+  self.status = StatusZamovlennia::skasovano implies self.dostavka.kurier.isUndefined()
+context Zamovlennia inv Zh5_onlajnOplachenoPovnistiu:
+  (self.sposibOplaty <> SposibOplaty::hotivka and self.status <> StatusZamovlennia::stvoreno
+    and self.status <> StatusZamovlennia::skasovano)
+    implies self.platezhi->select(p | p.vyd = VydPlatezhu::oplata)->collect(p | p.sumaPlatezhu)->sum()
+          = self.pozytsiyi->collect(p | p.tsinaSuma * p.kilkist)->sum()
+context Zamovlennia inv Zh6_hotivkaPisliaVruchennia:
+  (self.sposibOplaty = SposibOplaty::hotivka and self.status = StatusZamovlennia::dostavleno)
+    implies self.platezhi->select(p | p.vyd = VydPlatezhu::oplata)->collect(p | p.sumaPlatezhu)->sum()
+          = self.pozytsiyi->collect(p | p.tsinaSuma * p.kilkist)->sum()
+context Kurier inv Kr1_neBilsheOdniieyiAktyvnoyi:
+  self.dostavky->select(d | d.faktychnyjChas.isUndefined())->size() <= 1
+context Dostavka inv T1_planovyjPisliaOformlennia:
+  self.planovyjChas > self.zamovlennia.chasStvorennia
+context Platizh inv T2_platizhNeRansheOformlennia:
+  self.chas >= self.zamovlennia.chasStvorennia
+context Zamovlennia inv U1_unikalnyjNomer:
+  Zamovlennia.allInstances()->isUnique(z | z.nomer)
+context Zamovlennia inv U2_unikalnyjKod:
+  Zamovlennia.allInstances()->isUnique(z | z.kod)
