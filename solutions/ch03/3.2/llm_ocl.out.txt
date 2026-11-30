@@ -1,0 +1,58 @@
+== умова «опис», прогін 1
+   R1 не розбирається: О1 неіснуючий клас                  Order: self.items->size() >= 1
+        немає класу Order
+   R2 не розбирається: О1 неіснуючий клас                  OrderItem: self.quantity > 0
+        немає класу OrderItem
+   R3 не розбирається: О1 неіснуючий клас                  Order: self.totalAmount >= self.seller.minOrderAmount
+        немає класу Order
+   R4 не розбирається: О1 неіснуючий клас                  Delivery: self.actualDeliveryTime.isDefined() implies self.courier.isDefined()
+        немає класу Delivery
+   R5 не розбирається: О1 неіснуючий клас                  Order: self.items->isUnique(oi | oi.product)
+        немає класу Order
+== умова «опис», прогін 2
+   R1 не розбирається: О1 неіснуючий клас                  Order: self.items->size() >= 1
+        немає класу Order
+   R2 не розбирається: О1 неіснуючий клас                  OrderItem: self.quantity > 0
+        немає класу OrderItem
+   R3 не розбирається: О1 неіснуючий клас                  Order: self.totalPrice >= self.seller.minOrderAmount
+        немає класу Order
+   R4 не розбирається: О1 неіснуючий клас                  Delivery: self.actualDeliveryTime.isDefined() implies self.courier.isDefined()
+        немає класу Delivery
+   R5 не розбирається: О1 неіснуючий клас                  Order: self.items->isUniqueBy( item | item.product )
+        немає класу Order
+== умова «опис», прогін 3
+   R1 не розбирається: О1 неіснуючий клас                  Order: self.items->size() >= 1
+        немає класу Order
+   R2 не розбирається: О1 неіснуючий клас                  OrderItem: self.quantity > 0
+        немає класу OrderItem
+   R3 не розбирається: О1 неіснуючий клас                  Order: self.totalAmount >= self.seller.minimumOrderAmount
+        немає класу Order
+   R4 не розбирається: О1 неіснуючий клас                  Delivery: self.actualDeliveryTime.isDefined() implies self.courier.isDefined()
+        немає класу Delivery
+   R5 не розбирається: О1 неіснуючий клас                  Order: self.items->isUnique(item | item.product)
+        немає класу Order
+== умова «модель», прогін 1
+   R1 коректний                                            Замовлення: позиції->size() >= 1
+   R2 коректний                                            ПозиціяЗамовлення: кількість > 0
+   R3 коректний                                            Замовлення: сума >= продавець.мінімальнаСума
+   R4 коректний                                            Доставка: фактичнийЧас->notEmpty() implies курʼєр->notEmpty()
+   R5 не розбирається: О1 неіснуюча властивість чи операція Замовлення: позиції->groupBy(товар)->forAll(g | g->size() = 1)
+        SemanticException: Unrecognized variable: (товар)
+== умова «модель», прогін 2
+   R1 коректний                                            Замовлення: self.позиції->size() >= 1
+   R2 коректний                                            ПозиціяЗамовлення: self.кількість > 0
+   R3 не розбирається: О1 неіснуюча властивість чи операція Замовлення: self.suma >= self.продавець.мінімальнаСума
+        SemanticException: Unrecognized variable: (suma)
+   R4 коректний                                            Доставка: self.фактичнийЧас->notEmpty() implies self.курʼєр->notEmpty()
+   R5 не розбирається: синтаксис та інше                   Замовлення: self.позиції->groupBy(позиція: ПозиціяЗамовлення | позиція.товар)->forAll(група | група->s
+        SemanticException: Incomplete iterator expression: (self."<null>"->groupBy(позиція : "<null>" | позиція."<null>"))
+== умова «модель», прогін 3
+   R1 коректний                                            Замовлення: self.позиції->size() >= 1
+   R2 коректний                                            ПозиціяЗамовлення: self.кількість > 0
+   R3 коректний                                            Замовлення: self.сума >= self.продавець.мінімальнаСума
+   R4 коректний                                            Доставка: self.фактичнийЧас->notEmpty() implies self.курʼєр->notEmpty()
+   R5 не розбирається: синтаксис та інше                   Замовлення: self.позиції->groupBy(позиція: ПозиціяЗамовлення | позиція.товар)->forAll(group | group->s
+        SemanticException: Incomplete iterator expression: (self."<null>"->groupBy(позиція : "<null>" | позиція."<null>"))
+== Підсумок (15 виразів на умову)
+   опис: не розбирається: О1 неіснуючий клас — 15
+   модель: коректний — 11; не розбирається: О1 неіснуюча властивість чи операція — 2; не розбирається: синтаксис та інше — 2

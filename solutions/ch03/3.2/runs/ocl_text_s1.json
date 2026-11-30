@@ -1,0 +1,19 @@
+{
+ "model": "qwen3:14b",
+ "options": {
+  "temperature": 0.4,
+  "seed": 1,
+  "num_predict": 6000,
+  "num_ctx": 16384
+ },
+ "messages": [
+  {
+   "role": "user",
+   "content": "Запиши мовою OCL 2.4 інваріанти для пʼяти бізнес-правил платформи замовлення й доставки їжі.\nR1. У кожному замовленні є принаймні одна позиція.\nR2. Кількість у кожній позиції замовлення більша за нуль.\nR3. Сума замовлення (кількість × ціна за всіма позиціями) не менша за мінімальну суму продавця.\nR4. Якщо в доставки вказано фактичний час, то для неї призначено курʼєра.\nR5. У замовленні немає двох позицій з тим самим товаром.\nФормат: кожен інваріант окремо у вигляді\ncontext <Клас> inv <R1..R5>: <вираз>\nВідповідь — лише ці інваріанти в одному блоці ```, без пояснень."
+  }
+ ],
+ "content": "```ocl\ncontext Order inv R1: self.items->size() >= 1\ncontext OrderItem inv R2: self.quantity > 0\ncontext Order inv R3: self.totalAmount >= self.seller.minOrderAmount\ncontext Delivery inv R4: self.actualDeliveryTime.isDefined() implies self.courier.isDefined()\ncontext Order inv R5: self.items->isUnique(oi | oi.product)\n```",
+ "done_reason": "stop",
+ "eval_count": 86,
+ "seconds": 5.2
+}
