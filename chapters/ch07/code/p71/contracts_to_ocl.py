@@ -1,6 +1,6 @@
 """Підрозділ 7.1. Пре- й постумови контрактів 6.2 як OCL-документ для перевірки типів.
 
-  python -I book/ch07/code/p71/contracts_to_ocl.py <contracts.ct> <out.ocl> [--typed]
+  python -I chapters/ch07/code/p71/contracts_to_ocl.py <contracts.ct> <out.ocl> [--typed]
 
 Без --typed вирази переносяться як є (тип Гроші трактується як Real, припущення НЗ-1).
 З --typed застосовуються перетворення, потрібні для типу значення Гроші (табл. 7.6): звертання до .сума і

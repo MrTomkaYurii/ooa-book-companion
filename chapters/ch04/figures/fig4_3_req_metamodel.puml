@@ -1,0 +1,85 @@
+@startuml fig4_3_req_metamodel
+' Рис. 4.3 — Модель понять специфікації вимог кейсу (діаграма класів UML 2.5.1; структура файлу requirements_v2.json)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+hide empty members
+hide circle
+hide methods
+skinparam nodesep 40
+skinparam ranksep 50
+
+class ЗацікавленаСторона {
+  id : String
+  назва : String
+}
+class БізнесЦіль {
+  id : String
+  текст : String
+}
+abstract class Вимога {
+  id : String {id}
+  текст : String
+  пріоритет : Пріоритет
+}
+class ВимогаЗацікавленоїСторони
+class СистемнаВимога {
+  тип : ТипВимоги
+  обґрунтування : String
+  верифікація : МетодВерифікації
+  /шаблон : ШаблонEARS
+}
+abstract class ЕлементМоделі {
+  назва : String
+}
+class "Прецедент" as UC
+class "Клас / Атрибут" as CL
+class "Стан / Перехід / Подія" as SM
+class "ОбмеженняOCL" as OCL
+class "Елемент C4 / ADR" as ARC
+
+enum Пріоритет <<enumeration>> {
+  must
+  should
+  could
+  won't
+}
+enum МетодВерифікації <<enumeration>> {
+  тест
+  аналіз
+  інспекція
+  демонстрація
+}
+enum ТипВимоги <<enumeration>> {
+  функціональна
+  якість
+  обмеження
+  інтерфейс
+}
+
+Вимога <|-- ВимогаЗацікавленоїСторони
+Вимога <|-- СистемнаВимога
+ЗацікавленаСторона "1" -- "0..*" ВимогаЗацікавленоїСторони : висуває >
+ЗацікавленаСторона "1" -- "0..*" БізнесЦіль : володіє >
+ВимогаЗацікавленоїСторони "1..*" -- "1" БізнесЦіль : підтримує >
+ВимогаЗацікавленоїСторони "1" -- "1..*" СистемнаВимога : уточнюється в >
+СистемнаВимога "0..*" -- "0..*" ЕлементМоделі : трасується до >
+ЕлементМоделі <|-- UC
+ЕлементМоделі <|-- CL
+ЕлементМоделі <|-- SM
+ЕлементМоделі <|-- OCL
+ЕлементМоделі <|-- ARC
+enum ШаблонEARS <<enumeration>> {
+  повсюдна
+  подієва
+  станова
+  небажанаПоведінка
+  необовʼязкова
+}
+Вимога -[hidden]right- ТипВимоги
+ТипВимоги -[hidden]down- МетодВерифікації
+МетодВерифікації -[hidden]down- Пріоритет
+Пріоритет -[hidden]down- ШаблонEARS
+@enduml

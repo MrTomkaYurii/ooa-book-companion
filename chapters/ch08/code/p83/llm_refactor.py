@@ -1,7 +1,7 @@
 """Підрозділ 8.3. Рефакторинг коду великою мовною моделлю і три оракули: тести, мутації, узгодженість з моделлю.
 
-  python -I book/ch08/code/p83/llm_refactor.py run <завдання> [-tT -sS]
-  python -I book/ch08/code/p83/llm_refactor.py eval
+  python -I chapters/ch08/code/p83/llm_refactor.py run <завдання> [-tT -sS]
+  python -I chapters/ch08/code/p83/llm_refactor.py eval
 
 Завдання:
   Ч — «читабельність»: покращити читабельність і усунути дублювання, не змінюючи поведінки й публічного інтерфейсу;
@@ -21,7 +21,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-P82 = ROOT / "book/ch08/code/p82"
+P82 = ROOT / "chapters/ch08/code/p82"
 sys.path.insert(0, str(P82))
 sys.stdout.reconfigure(encoding="utf-8")
 import checks  # noqa: E402

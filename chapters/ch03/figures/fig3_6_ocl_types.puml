@@ -1,0 +1,52 @@
+@startuml fig3_6_ocl_types
+' Рис. 3.6 — Система типів OCL 2.4 (спрощено)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+hide empty members
+hide circle
+skinparam nodesep 22
+skinparam ranksep 45
+
+abstract class OclAny
+class Boolean
+class String
+class Real
+class Integer
+class UnlimitedNatural
+abstract class "Collection(T)" as Coll
+class "Set(T)" as Set
+class "OrderedSet(T)" as OSet
+class "Bag(T)" as Bag
+class "Sequence(T)" as Seq
+class "TupleType" as Tuple
+class "Класифікатори моделі\n(Замовлення, Продавець, …)" as Model
+class "Переліки моделі\n(СтатусЗамовлення)" as Enum
+class OclVoid
+class OclInvalid
+
+OclAny <|-- Boolean
+OclAny <|-- String
+OclAny <|-- Real
+Real <|-- Integer
+Integer <|-- UnlimitedNatural
+OclAny <|-- Model
+OclAny <|-- Enum
+OclAny <|-- Tuple
+Coll <|-- Set
+Coll <|-- OSet
+Coll <|-- Bag
+Coll <|-- Seq
+Model <|-- OclVoid
+Model <|-- OclInvalid
+note right of Coll
+  колекції — окрема ієрархія;
+  навігація з кратністю > 1
+  дає колекцію
+end note
+note bottom of OclInvalid
+  OclVoid (null) і OclInvalid (invalid)
+  сумісні з будь-яким типом
+end note
+@enduml

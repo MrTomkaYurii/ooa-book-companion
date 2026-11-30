@@ -1,0 +1,79 @@
+@startuml fig6_7_interaction_metamodel
+' Рис. 6.7 — Фрагмент метамоделі взаємодій і операцій UML 2.5.1 (спрощено; метакласи, використані в підрозділі 6.2)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+hide circle
+hide methods
+hide empty members
+skinparam nodesep 30
+skinparam ranksep 45
+
+abstract class Behavior
+class Interaction
+class Lifeline
+abstract class InteractionFragment
+class CombinedFragment {
+  interactionOperator : InteractionOperatorKind
+}
+class InteractionOperand
+class InteractionConstraint
+class InteractionUse
+class StateInvariant
+class MessageOccurrenceSpecification
+class Message {
+  messageSort : MessageSort
+  /messageKind : MessageKind
+}
+class Operation
+class Constraint
+class "ValueSpecification\n(OCL-вираз)" as VS
+enum InteractionOperatorKind <<enumeration>> {
+  alt
+  opt
+  loop
+  break
+  par
+  strict
+  seq
+  critical
+  neg
+  assert
+  ignore
+  consider
+}
+enum MessageSort <<enumeration>> {
+  synchCall
+  asynchCall
+  asynchSignal
+  createMessage
+  deleteMessage
+  reply
+}
+
+Behavior <|-- Interaction
+InteractionFragment <|-- Interaction
+InteractionFragment <|-- CombinedFragment
+InteractionFragment <|-- InteractionUse
+InteractionFragment <|-- StateInvariant
+InteractionFragment <|-- MessageOccurrenceSpecification
+Interaction *-- "0..*" Lifeline : lifeline
+Interaction *-- "0..* {ordered}" InteractionFragment : fragment
+Interaction *-- "0..*" Message : message
+CombinedFragment *-- "1..* {ordered}" InteractionOperand : operand
+InteractionOperand *-- "0..1" InteractionConstraint : guard
+InteractionFragment <|-- InteractionOperand
+InteractionUse --> "1" Interaction : refersTo
+Message --> "0..1" MessageOccurrenceSpecification : sendEvent
+Message --> "0..1" MessageOccurrenceSpecification : receiveEvent
+MessageOccurrenceSpecification --> "0..*" Lifeline : covered
+Message --> "0..1" Operation : signature
+Operation --> "0..*" Constraint : precondition
+Operation --> "0..*" Constraint : postcondition
+Constraint <|-- InteractionConstraint
+Constraint *-- "0..1" VS : specification
+CombinedFragment .. InteractionOperatorKind
+Message .. MessageSort
+@enduml

@@ -1,8 +1,8 @@
 """Підрозділ 8.1. Перевірка розподілу обов’язків (GRASP) у проєктних взаємодіях системних операцій.
 
-  python -I book/ch08/code/p81/grasp_check.py duties                 — обов’язки, виведені з контрактів 6.2/7.3
-  python -I book/ch08/code/p81/grasp_check.py check <design.grasp> [--json out] [--puml dir]
-  python -I book/ch08/code/p81/grasp_check.py compare <a.grasp> <b.grasp>
+  python -I chapters/ch08/code/p81/grasp_check.py duties                 — обов’язки, виведені з контрактів 6.2/7.3
+  python -I chapters/ch08/code/p81/grasp_check.py check <design.grasp> [--json out] [--puml dir]
+  python -I chapters/ch08/code/p81/grasp_check.py compare <a.grasp> <b.grasp>
 
 Вхід: модель предметної області (domain_v6.puml), ролі й контракти (contracts_v6.ct) і текстовий опис
 проєктних взаємодій (.grasp):
@@ -31,8 +31,8 @@ sys.stdout.reconfigure(encoding="utf-8")
 from model_evolution import parse_domain  # noqa: E402
 from ssd_check import Model, parse_contracts  # noqa: E402
 
-DOMAIN = ROOT / "book/ch07/code/p72/domain_v6.puml"
-CT = ROOT / "book/ch07/code/p73/contracts_v6.ct"
+DOMAIN = ROOT / "chapters/ch07/code/p72/domain_v6.puml"
+CT = ROOT / "chapters/ch07/code/p73/contracts_v6.ct"
 W = r"[^\W\d][\wʼ]*"
 DOM = parse_domain(str(DOMAIN))
 ROLES, CONTRACTS, _ = parse_contracts(str(CT))

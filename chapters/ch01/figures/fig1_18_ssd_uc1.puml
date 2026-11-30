@@ -1,0 +1,74 @@
+@startuml fig1_18_ssd_uc1
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 16
+skinparam Padding 3
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #111111
+skinparam ArrowFontColor #111111
+skinparam ArrowFontSize 16
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #F2F2F2
+skinparam ClassBorderColor #111111
+skinparam ClassBorderThickness 1.2
+skinparam ClassFontColor #111111
+skinparam ClassFontSize 16
+skinparam ClassAttributeFontColor #111111
+skinparam ClassAttributeFontSize 16
+skinparam ClassStereotypeFontColor #222222
+skinparam ClassStereotypeFontSize 16
+skinparam PackageBackgroundColor #FFFFFF
+skinparam PackageBorderColor #222222
+skinparam PackageBorderThickness 1.2
+skinparam PackageFontColor #111111
+skinparam PackageFontSize 16
+skinparam NoteBackgroundColor #F7F7F7
+skinparam NoteBorderColor #333333
+skinparam NoteFontColor #111111
+skinparam NoteFontSize 16
+skinparam SequenceLifeLineBorderColor #222222
+skinparam SequenceLifeLineBackgroundColor #EDEDED
+skinparam SequenceParticipantBackgroundColor #F2F2F2
+skinparam SequenceParticipantBorderColor #111111
+skinparam SequenceParticipantFontColor #111111
+skinparam SequenceParticipantFontSize 16
+skinparam SequenceActorBorderColor #111111
+skinparam SequenceActorBackgroundColor #F2F2F2
+skinparam SequenceActorFontColor #111111
+skinparam SequenceActorFontSize 16
+skinparam SequenceGroupBackgroundColor #FFFFFF
+skinparam SequenceGroupBodyBackgroundColor #FFFFFF
+skinparam SequenceGroupBorderColor #222222
+skinparam SequenceGroupFontColor #111111
+skinparam SequenceGroupFontSize 16
+skinparam SequenceGroupHeaderFontSize 16
+skinparam ActivityBackgroundColor #F7F7F7
+skinparam ActivityBorderColor #111111
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #111111
+skinparam StateBackgroundColor #F7F7F7
+skinparam StateBorderColor #111111
+skinparam ComponentBackgroundColor #F7F7F7
+skinparam ComponentBorderColor #111111
+
+' Рис. 1.18 — Системна діаграма послідовності UC1 «Оформити замовлення» (UML 2.5.1).
+skinparam sequenceMessageAlign left
+hide footbox
+
+actor Клієнт as K
+participant ":Система" as S
+
+K -> S : переглянути_меню(продавець_ід)
+S --> K : перелік товарів і цін
+loop поки клієнт додає товари
+  K -> S : додати_до_кошика(товар_ід, кількість)
+  S --> K : вміст кошика і проміжна сума
+end
+K -> S : оформити_замовлення(\n  клієнт_ід, продавець_ід, рядки)
+S --> K : номер замовлення, сума
+note over S
+  Контракт операції
+  оформити_замовлення — лістинг 1.19
+end note
+@enduml

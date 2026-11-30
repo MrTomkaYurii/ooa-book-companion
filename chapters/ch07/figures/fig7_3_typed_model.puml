@@ -1,0 +1,53 @@
+@startuml fig7_3_typed_model
+' Рис. 7.3 — Фрагмент моделі v5, типізований для OCL: тип значення Гроші і означення сумаЗначення
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+hide circle
+hide empty methods
+class Замовлення {
+  номер : String
+  спосібОплати : СпосібОплати
+  статус : СтатусЗамовлення
+  /сума : Гроші
+  ..OCL..
+  def сумаЗначення : Real
+}
+class ПозиціяЗамовлення {
+  кількість : Integer
+  ціна : Гроші
+}
+class Товар {
+  назва : String
+  ціна : Гроші
+}
+class Продавець {
+  назва : String
+  мінімальнаСума : Гроші
+}
+class Платіж {
+  вид : ВидПлатежу
+  сума : Гроші
+}
+class Гроші <<dataType>> {
+  сума : Real
+  валюта : String
+}
+Замовлення "1" *-- "1..*" ПозиціяЗамовлення : позиції
+ПозиціяЗамовлення "0..*" -- "1" Товар : товар
+Продавець "1" *-- "0..*" Товар : товари
+Замовлення "0..*" -- "1" Продавець : продавець
+Замовлення "1" -- "0..*" Платіж : платежі
+note right of Гроші
+  порівняння за значенням:
+  г1.сума = г2.сума and г1.валюта = г2.валюта
+  (у Ecore-поданні г1 = г2 — ідентичність)
+end note
+note bottom of Замовлення
+  def: сумаЗначення : Real =
+    self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
+  inv С1: self.сума.сума = self.сумаЗначення
+end note
+@enduml

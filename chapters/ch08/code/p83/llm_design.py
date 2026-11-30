@@ -1,7 +1,7 @@
 """Підрозділ 8.3. Розподіл обов’язків великою мовною моделлю і його перевірка засобом grasp_check.py (8.1).
 
-  python -I book/ch08/code/p83/llm_design.py run <умова> [-tT -sS]   — запит до qwen3:14b (Ollama), кеш у runs/
-  python -I book/ch08/code/p83/llm_design.py eval                      — перевірка всіх прогонів
+  python -I chapters/ch08/code/p83/llm_design.py run <умова> [-tT -sS]   — запит до qwen3:14b (Ollama), кеш у runs/
+  python -I chapters/ch08/code/p83/llm_design.py eval                      — перевірка всіх прогонів
 
 Умови (кожна містить модель класів, перелік 13 системних операцій, формат .grasp і один приклад операції):
   А  — «вимоги»: лише назви операцій з прецедентами й акторами (без ефектів контрактів);
@@ -18,14 +18,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-sys.path.insert(0, str(ROOT / "book/ch08/code/p81"))
-sys.path.insert(0, str(ROOT / "book/ch07/code/p74"))
+sys.path.insert(0, str(ROOT / "chapters/ch08/code/p81"))
+sys.path.insert(0, str(ROOT / "chapters/ch07/code/p74"))
 sys.stdout.reconfigure(encoding="utf-8")
 import grasp_check as gc  # noqa: E402
 from ocl_llm import model_text  # noqa: E402
 
 RUNS = HERE / "runs"
-CT = (ROOT / "book/ch07/code/p73/contracts_v6.ct").read_text(encoding="utf-8")
+CT = (ROOT / "chapters/ch07/code/p73/contracts_v6.ct").read_text(encoding="utf-8")
 LLM, OLLAMA = "qwen3:14b", "http://localhost:11434/api/chat"
 
 FORMAT = """Формат відповіді — текстовий опис проєктних взаємодій (.grasp), без пояснень, між тегами <GRASP> і </GRASP>:

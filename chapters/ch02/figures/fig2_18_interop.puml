@@ -1,0 +1,39 @@
+@startuml fig2_18_interop
+' Рис. 2.18 — Схема експерименту взаємодії інструментів (діаграма діяльності UML 2.5.1)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+
+start
+:Модель предметної області
+в PlantUML (domain_v1, domain_v2);
+:Розбір елементів моделі
+(puml_convert.py);
+fork
+  :Генерування Mermaid
+  classDiagram;
+  :Рендеринг Mermaid CLI
+  (рис. 2.19);
+fork again
+  :Побудова моделі Eclipse UML2
+  (PumlToXmi.java);
+  :Валідація за обмеженнями
+  метамоделі UML;
+  :Збереження XMI
+  (формат Papyrus);
+  :Повторне читання XMI
+  і зворотне перетворення
+  в PlantUML;
+  :Семантичне порівняння
+  з оригіналом (model_diff.py);
+fork again
+  :Інкрементне редагування XMI
+  версії 1 → версія 2
+  (XmiEdit.java);
+end fork
+:Вимірювання: розмір форматів,
+кількість змінених рядків,
+час рендерингу, втрати;
+stop
+@enduml

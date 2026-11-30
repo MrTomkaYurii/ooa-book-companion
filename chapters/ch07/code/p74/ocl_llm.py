@@ -1,10 +1,10 @@
 """Підрозділ 7.4. Генерація OCL за допомогою великої мовної моделі та її перевірка.
 
-  python -I book/ch07/code/p74/ocl_llm.py prompts                      — розміри запитів і повнота відбору контексту
-  python -I book/ch07/code/p74/ocl_llm.py run <конфігурація> [...]     — запити до LLM (Ollama), кеш у runs/
-  python -I book/ch07/code/p74/ocl_llm.py eval [конфігурація ...]      — перевірка: Eclipse OCL + оракул знімків
-  python -I book/ch07/code/p74/ocl_llm.py show <конфігурація> <id>     — запит, відповідь і вердикт одного завдання
-  python -I book/ch07/code/p74/ocl_llm.py oracle                       — самоперевірка оракула (еталон і мутанти)
+  python -I chapters/ch07/code/p74/ocl_llm.py prompts                      — розміри запитів і повнота відбору контексту
+  python -I chapters/ch07/code/p74/ocl_llm.py run <конфігурація> [...]     — запити до LLM (Ollama), кеш у runs/
+  python -I chapters/ch07/code/p74/ocl_llm.py eval [конфігурація ...]      — перевірка: Eclipse OCL + оракул знімків
+  python -I chapters/ch07/code/p74/ocl_llm.py show <конфігурація> <id>     — запит, відповідь і вердикт одного завдання
+  python -I chapters/ch07/code/p74/ocl_llm.py oracle                       — самоперевірка оракула (еталон і мутанти)
 
 Конфігурація — «мова-стратегія[-tT-sS]»: мова uk | en; стратегія
   Б  — базовий запит: лише специфікація (як «basic prompt» у [Abukhalaf et al. 2023]);
@@ -35,7 +35,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "tools"))
-sys.path.insert(0, str(ROOT / "book/ch07/code/p73"))
+sys.path.insert(0, str(ROOT / "chapters/ch07/code/p73"))
 sys.stdout.reconfigure(encoding="utf-8")
 from ocl_mini import Evaluator, OclError, Ref, parse as ocl_parse  # noqa: E402
 from ssd_check import Model, World, check_multiplicities, load_ocl, parse_contracts  # noqa: E402
@@ -44,9 +44,9 @@ import model_validate as mv  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 RUNS = HERE / "runs"
-DOMAIN = ROOT / "book/ch07/code/p72/domain_v6.puml"
-CT = ROOT / "book/ch07/code/p73/contracts_v6.ct"
-REF_OCL = ROOT / "book/ch07/code/p73/delivery_v7.ocl"
+DOMAIN = ROOT / "chapters/ch07/code/p72/domain_v6.puml"
+CT = ROOT / "chapters/ch07/code/p73/contracts_v6.ct"
+REF_OCL = ROOT / "chapters/ch07/code/p73/delivery_v7.ocl"
 ECORE = HERE / "domain_v6.ecore"
 LLM = "qwen3:14b"
 OLLAMA = "http://localhost:11434/api/chat"
@@ -271,7 +271,7 @@ def typecheck(items):
             blocks.append(f"# {name}#{i}\n" + "\n".join(defs + [f"context {h}\n{k} {b}"]))
     jobs = HERE / "_jobs.txt"
     jobs.write_text("\n====\n".join(blocks) + "\n", encoding="utf-8")
-    r = subprocess.run([sys.executable, "-I", str(ROOT / "book/ch07/code/p71/run_ocl.py"), "OclTypeCheck.java",
+    r = subprocess.run([sys.executable, "-I", str(ROOT / "chapters/ch07/code/p71/run_ocl.py"), "OclTypeCheck.java",
                         str(ECORE), str(jobs)], capture_output=True, text=True, encoding="utf-8")
     res = {}
     lines = r.stdout.splitlines()

@@ -1,0 +1,74 @@
+@startuml fig4_13_spec_concepts
+' Рис. 4.13 — Модель понять специфікації прецедента і користувацьких історій (діаграма класів UML 2.5.1;
+' розмітка файлів uc_specs_v2.md і stories_v2.feature)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+hide empty members
+hide circle
+hide methods
+skinparam nodesep 30
+skinparam ranksep 40
+
+class Прецедент {
+  id : String
+  рівень : РівеньЦілі
+  тригер : String
+}
+class "ЗацікавленаСторона" as ЗС
+class Інтерес {
+  текст : String
+}
+class Умова {
+  текст : String
+  /стан : String [0..1]
+}
+class Сценарій
+class "ОсновнийСценарій" as ОС
+class Розширення {
+  мітка : String
+  умова : String
+  завершення : String
+}
+class Крок {
+  номер : Integer
+  субʼєкт : String
+  текст : String
+  /подія : String [0..1]
+}
+class Зріз {
+  назва : String
+}
+class "КористувацькаІсторія" as Історія {
+  id : String
+  роль : String
+  дія : String
+  мета : String
+}
+class "КритерійПриймання" as КП {
+  дано : String
+  коли : String
+  тоді : String
+}
+class "СистемнаВимога" as СВ
+
+Прецедент "1" *-- "1..*" Інтерес
+Інтерес "*" --> "1" ЗС
+Прецедент "1" *-- "*" Умова : передумови
+Прецедент "1" *-- "*" Умова : мінімальні гарантії
+Прецедент "1" *-- "1..*" Умова : гарантії успіху
+Сценарій <|-- ОС
+Сценарій <|-- Розширення
+Прецедент "1" *-- "1" ОС
+Прецедент "1" *-- "*" Розширення
+Розширення "*" --> "0..1" Крок : точка відгалуження
+Сценарій "1" *-- "1..*" Крок
+Крок "*" --> "*" СВ : трасується до
+Прецедент "1" *-- "1..*" Зріз
+Зріз "1" *-- "*" Сценарій : охоплює
+Зріз "1" -- "1..*" Історія : реалізується
+Історія "1" *-- "1..*" КП
+Історія "*" --> "*" СВ
+@enduml

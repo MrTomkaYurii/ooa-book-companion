@@ -10,6 +10,7 @@
 Використання:  python tools/model_ci.py <тека проєкту>     (конфігурація: <тека>/ci/models.json)
 Код повернення: 0 — усі кроки пройдено, 1 — є помилки.
 """
+import os
 import ast
 import json
 import re
@@ -22,7 +23,7 @@ sys.path.insert(0, str(TOOLS))
 from check_domain_model import check  # noqa: E402
 from model_diff import diff  # noqa: E402
 
-PLANTUML = ["java", "-Djava.awt.headless=true", "-jar", str(TOOLS / "plantuml.jar"), "-charset", "UTF-8"]
+PLANTUML = ["java", "-Djava.awt.headless=true", "-jar", str(Path(os.environ.get("OOA_TOOLCHAINS", TOOLS.parent.parent / "tools")) / "plantuml.jar"), "-charset", "UTF-8"]
 TRANS_RE = re.compile(r"^\s*(\[\*\]|\S+)\s+-+>\s+(\[\*\]|\S+)\s*(?::\s*(.+))?$")
 
 

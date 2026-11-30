@@ -1,6 +1,6 @@
 """Підрозділ 1.3. Компіляція й запуск шести реалізацій фрагмента кейсу; порівняння виводу.
 
-Запуск з кореня проєкту:  python book/ch01/code/p13/run_all.py
+Запуск з кореня проєкту:  python chapters/ch01/code/p13/run_all.py
 Інструменти: Python; Java 21 + ECJ із Papyrus; .NET 10 (dotnet run файл.cs); Node.js (вилучення типів);
 Kotlin (tools/kotlin_dl/kotlinc, компілятор викликається через java); Rust (tools/rust, хост x86_64-pc-windows-gnu).
 """
@@ -16,10 +16,10 @@ sys.stdout.reconfigure(encoding="utf-8")
 КОРІНЬ = ТУТ.parents[3]
 ЗБІРКА = Path(tempfile.gettempdir()) / "lambert_p13"
 ЗБІРКА.mkdir(exist_ok=True)
-ECJ = next((КОРІНЬ / "tools/papyrus/Papyrus/plugins").glob("org.eclipse.jdt.core.compiler.batch_*.jar"))
-KOTLIN_HOME = КОРІНЬ / "tools/kotlin_dl/kotlinc"
-CARGO_BIN = КОРІНЬ / "tools/rust/cargo/bin"
-ENV = dict(os.environ, RUSTUP_HOME=str(КОРІНЬ / "tools/rust/rustup"), CARGO_HOME=str(КОРІНЬ / "tools/rust/cargo"),
+ECJ = next((Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools")) / "papyrus/Papyrus/plugins").glob("org.eclipse.jdt.core.compiler.batch_*.jar"))
+KOTLIN_HOME = Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools")) / "kotlin_dl/kotlinc"
+CARGO_BIN = Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools")) / "rust/cargo/bin"
+ENV = dict(os.environ, RUSTUP_HOME=str(Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools")) / "rust/rustup"), CARGO_HOME=str(Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools")) / "rust/cargo"),
            PATH=str(CARGO_BIN) + os.pathsep + os.environ["PATH"], DOTNET_CLI_TELEMETRY_OPTOUT="1",
            JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8")
 

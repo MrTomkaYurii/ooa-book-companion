@@ -1,0 +1,111 @@
+@startuml fig1_20_design_classes
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 17
+skinparam Padding 3
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #111111
+skinparam ArrowFontColor #111111
+skinparam ArrowFontSize 16
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #F2F2F2
+skinparam ClassBorderColor #111111
+skinparam ClassBorderThickness 1.2
+skinparam ClassFontColor #111111
+skinparam ClassFontSize 18
+skinparam ClassAttributeFontColor #111111
+skinparam ClassAttributeFontSize 17
+skinparam ClassStereotypeFontColor #222222
+skinparam ClassStereotypeFontSize 16
+skinparam PackageBackgroundColor #FFFFFF
+skinparam PackageBorderColor #222222
+skinparam PackageBorderThickness 1.2
+skinparam PackageFontColor #111111
+skinparam PackageFontSize 18
+skinparam NoteBackgroundColor #F7F7F7
+skinparam NoteBorderColor #333333
+skinparam NoteFontColor #111111
+skinparam NoteFontSize 16
+skinparam SequenceLifeLineBorderColor #222222
+skinparam SequenceLifeLineBackgroundColor #EDEDED
+skinparam SequenceParticipantBackgroundColor #F2F2F2
+skinparam SequenceParticipantBorderColor #111111
+skinparam SequenceParticipantFontColor #111111
+skinparam SequenceParticipantFontSize 17
+skinparam SequenceActorBorderColor #111111
+skinparam SequenceActorBackgroundColor #F2F2F2
+skinparam SequenceActorFontColor #111111
+skinparam SequenceActorFontSize 17
+skinparam SequenceGroupBackgroundColor #FFFFFF
+skinparam SequenceGroupBodyBackgroundColor #FFFFFF
+skinparam SequenceGroupBorderColor #222222
+skinparam SequenceGroupFontColor #111111
+skinparam SequenceGroupFontSize 16
+skinparam SequenceGroupHeaderFontSize 16
+skinparam ActivityBackgroundColor #F7F7F7
+skinparam ActivityBorderColor #111111
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #111111
+skinparam StateBackgroundColor #F7F7F7
+skinparam StateBorderColor #111111
+skinparam ComponentBackgroundColor #F7F7F7
+skinparam ComponentBorderColor #111111
+
+' Рис. 1.20 — Проєктна діаграма класів для прецедента UC1 (UML 2.5.1).
+skinparam nodesep 22
+skinparam ranksep 28
+hide circle
+hide empty members
+
+class КонтролерОформлення <<control>> {
+  -каталог : Каталог
+  -замовлення : РепозиторійЗамовлень
+  +оформити_замовлення(клієнт_ід : String,\n  продавець_ід : String, рядки : Рядок [1..*]) : Замовлення
+}
+class Каталог <<repository>> {
+  +знайти_товар(товар_ід : String) : Товар
+}
+class РепозиторійЗамовлень <<repository>> {
+  +наступний_номер() : String
+  +зберегти(з : Замовлення)
+}
+class Товар {
+  +ід : String {readOnly}
+  +назва : String
+  +ціна : Гроші
+  +продавець_ід : String {readOnly}
+}
+class Замовлення {
+  -номер : String {readOnly}
+  -клієнт_ід : String {readOnly}
+  -продавець_ід : String {readOnly}
+  -статус : СтатусЗамовлення [0..1]
+  +додати(товар : Товар, кількість : Integer)
+  +оформити()
+  +сума() : Гроші
+}
+class ПозиціяЗамовлення <<dataType>> {
+  +товар_ід : String
+  +кількість : Integer
+  +ціна : Гроші
+  +вартість() : Гроші
+}
+class Гроші <<dataType>> {
+  +копійки : Integer {readOnly}
+  +валюта : String {readOnly}
+}
+enum СтатусЗамовлення <<enumeration>> {
+  створено
+  оплачено
+  скасовано
+}
+
+КонтролерОформлення --> "1" Каталог : -каталог
+КонтролерОформлення --> "1" РепозиторійЗамовлень : -замовлення
+КонтролерОформлення ..> Замовлення : «create»
+Каталог "1" o--> "0..*" Товар : -товари
+Замовлення "1" *--> "1..*" ПозиціяЗамовлення : -позиції
+ПозиціяЗамовлення -[hidden]down- Гроші
+Замовлення -[hidden]down- СтатусЗамовлення
+@enduml

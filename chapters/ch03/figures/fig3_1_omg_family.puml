@@ -1,0 +1,29 @@
+@startuml fig3_1_omg_family
+' Рис. 3.1 — Сімейство стандартів OMG навколо UML 2.5.1 (діаграма пакетів)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam packageStyle rectangle
+skinparam nodesep 45
+skinparam ranksep 55
+
+rectangle "MOF 2.5.1\n(метаметамодель, M3)" <<специфікація>> as MOF
+rectangle "UML 2.5.1\n(метамодель, M2)" <<специфікація>> as UML
+rectangle "XMI 2.5.1\n(обмін моделями)" <<специфікація>> as XMI
+rectangle "OCL 2.4\n(обмеження й запити)" <<специфікація>> as OCL
+rectangle "Diagram Definition\n(обмін діаграмами)" <<специфікація>> as DD
+rectangle "fUML / ALF / PSSM\n(виконувана семантика)" <<специфікація>> as FUML
+rectangle "SysML 1.x\n(профіль UML)" <<специфікація>> as SYSML1
+rectangle "SysML v2 / KerML\n(нова метамодель)" <<специфікація>> as SYSML2
+rectangle "Профілі користувачів\n(напр., ПрофільDDD)" <<профіль>> as PROF
+
+UML ..> MOF : <<instanceOf>>
+XMI ..> MOF : серіалізує\nмоделі MOF
+OCL ..> UML : обмеження\nметамоделі
+UML ..> DD : UMLDI
+FUML ..> UML : підмножина\nз семантикою
+SYSML1 ..> UML : <<extends>>\nпрофіль
+PROF ..> UML : <<extends>>\nпрофіль
+SYSML2 ..> MOF : <<instanceOf>>
+@enduml

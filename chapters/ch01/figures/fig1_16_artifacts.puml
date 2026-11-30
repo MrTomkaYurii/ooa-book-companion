@@ -1,0 +1,43 @@
+@startuml fig1_16_artifacts
+' Рис. 1.16 — Артефакти ООА, ООП (проєктування) і програмування та зв'язки трасування між ними.
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam nodesep 25
+skinparam ranksep 40
+
+
+rectangle "**Вимоги**" as REQ {
+  rectangle "Прецеденти\n(UC1–UC5)" as UC
+  rectangle "Глосарій" as GL
+  rectangle "Нефункціональні\nвимоги" as NFR
+}
+rectangle "**ООА: що робить система і про що вона**\n(проблемна область)" as OOA {
+  rectangle "Модель предметної\nобласті" as DM
+  rectangle "Системні діаграми\nпослідовності" as SSD
+  rectangle "Контракти системних\nоперацій" as OC
+  rectangle "Автомати станів\nпонять" as SM
+}
+rectangle "**ООП (проєктування): як система це зробить**\n(область рішення)" as OOD {
+  rectangle "Проєктні діаграми\nвзаємодії" as SD
+  rectangle "Проєктна діаграма\nкласів" as DCD
+  rectangle "Діаграми пакетів\nі компонентів" as PKG
+}
+rectangle "**Програмування: реалізація**\n(конкретна мова й платформа)" as IMPL {
+  rectangle "Код класів" as CODE
+  rectangle "Тести контрактів" as TEST
+}
+
+UC -down-> SSD
+GL -down-> DM
+NFR -down-> PKG
+DM -down-> DCD : <<trace>>
+SSD -down-> OC
+OC -down-> SD : <<trace>>
+SM -down-> DCD
+SD -down-> DCD
+DCD -down-> CODE : <<trace>>
+OC -down-> TEST : <<trace>>
+PKG -down-> CODE
+@enduml

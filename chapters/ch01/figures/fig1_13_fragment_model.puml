@@ -1,0 +1,129 @@
+@startuml fig1_13_fragment_model
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 17
+skinparam Padding 3
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #111111
+skinparam ArrowFontColor #111111
+skinparam ArrowFontSize 16
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #F2F2F2
+skinparam ClassBorderColor #111111
+skinparam ClassBorderThickness 1.2
+skinparam ClassFontColor #111111
+skinparam ClassFontSize 18
+skinparam ClassAttributeFontColor #111111
+skinparam ClassAttributeFontSize 17
+skinparam ClassStereotypeFontColor #222222
+skinparam ClassStereotypeFontSize 16
+skinparam PackageBackgroundColor #FFFFFF
+skinparam PackageBorderColor #222222
+skinparam PackageBorderThickness 1.2
+skinparam PackageFontColor #111111
+skinparam PackageFontSize 18
+skinparam NoteBackgroundColor #F7F7F7
+skinparam NoteBorderColor #333333
+skinparam NoteFontColor #111111
+skinparam NoteFontSize 16
+skinparam SequenceLifeLineBorderColor #222222
+skinparam SequenceLifeLineBackgroundColor #EDEDED
+skinparam SequenceParticipantBackgroundColor #F2F2F2
+skinparam SequenceParticipantBorderColor #111111
+skinparam SequenceParticipantFontColor #111111
+skinparam SequenceParticipantFontSize 17
+skinparam SequenceActorBorderColor #111111
+skinparam SequenceActorBackgroundColor #F2F2F2
+skinparam SequenceActorFontColor #111111
+skinparam SequenceActorFontSize 17
+skinparam SequenceGroupBackgroundColor #FFFFFF
+skinparam SequenceGroupBodyBackgroundColor #FFFFFF
+skinparam SequenceGroupBorderColor #222222
+skinparam SequenceGroupFontColor #111111
+skinparam SequenceGroupFontSize 16
+skinparam SequenceGroupHeaderFontSize 16
+skinparam ActivityBackgroundColor #F7F7F7
+skinparam ActivityBorderColor #111111
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #111111
+skinparam StateBackgroundColor #F7F7F7
+skinparam StateBorderColor #111111
+skinparam ComponentBackgroundColor #F7F7F7
+skinparam ComponentBorderColor #111111
+
+' Рис. 1.14 — Мовно-нейтральна проєктна модель фрагмента кейсу (UML 2.5.1).
+skinparam nodesep 20
+skinparam ranksep 28
+hide circle
+hide empty members
+
+class Замовлення {
+  -номер : String
+  -статус : СтатусЗамовлення
+  +додати(п : Позиція)
+  +оформити()
+  +сума() : Гроші
+  +до_сплати(пр : ПравилоЗнижки) : Гроші
+}
+class Позиція <<dataType>> {
+  +назва : String
+  +ціна : Гроші
+  +кількість : Integer
+}
+interface ПравилоЗнижки <<interface>> {
+  +знижка(сума : Гроші) : Гроші
+}
+class ЗнижкаВідСуми {
+  -поріг : Гроші
+  -відсотки : Integer
+  +знижка(сума : Гроші) : Гроші
+}
+class БезЗнижки {
+  +знижка(сума : Гроші) : Гроші
+}
+
+class Гроші <<dataType>> {
+  +копійки : Integer {readOnly}
+  +валюта : String = "UAH" {readOnly}
+  +плюс(інші : Гроші) : Гроші
+  +мінус(інші : Гроші) : Гроші
+  +помножити(n : Integer) : Гроші
+  +частка(відсотки : Integer) : Гроші
+}
+enum СтатусЗамовлення <<enumeration>> {
+  ЧЕРНЕТКА
+  ОФОРМЛЕНО
+  ОПЛАЧЕНО
+}
+abstract class Оплата
+class Картка {
+  +маска : String
+}
+class Готівка
+class Бонуси {
+  +кількість : Integer
+}
+
+Замовлення "1" *--> "0..*" Позиція : -позиції
+Замовлення .right.> ПравилоЗнижки : «use»
+ПравилоЗнижки <|.. ЗнижкаВідСуми
+ПравилоЗнижки <|.. БезЗнижки
+
+note top of ПравилоЗнижки
+  відкрита ієрархія: нові правила
+  без змін клієнтів
+end note
+
+Оплата <|-- Картка
+Оплата <|-- Готівка
+Оплата <|-- Бонуси
+note top of Оплата
+  {complete, disjoint}
+  закрита ієрархія
+end note
+
+Позиція -[hidden]down- Гроші
+ЗнижкаВідСуми -[hidden]down- СтатусЗамовлення
+СтатусЗамовлення -[hidden]right- Оплата
+@enduml

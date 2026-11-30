@@ -1,0 +1,49 @@
+@startuml fig3_4_diagram_taxonomy
+' Рис. 3.4 — Класифікація 14 видів діаграм UML 2.5.1
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+hide empty members
+hide circle
+skinparam nodesep 18
+skinparam ranksep 40
+
+abstract class "Діаграма" as D
+abstract class "Діаграма структури" as S
+abstract class "Діаграма поведінки" as B
+abstract class "Діаграма взаємодії" as I
+class "класів" as S1
+class "обʼєктів" as S2
+class "пакетів" as S3
+class "компонентів" as S4
+class "композитної\nструктури" as S5
+class "розгортання" as S6
+class "профілів" as S7
+class "прецедентів" as B1
+class "діяльності" as B2
+class "станів" as B3
+class "послідовності" as I1
+class "комунікації" as I2
+class "огляду\nвзаємодії" as I3
+class "часова" as I4
+
+D <|-- S
+D <|-- B
+B <|-- I
+S <|-- S1
+S <|-- S2
+S <|-- S3
+S <|-- S4
+S <|-- S5
+S <|-- S6
+S <|-- S7
+B <|-- B1
+B <|-- B2
+B <|-- B3
+I <|-- I1
+I <|-- I2
+I <|-- I3
+I <|-- I4
+@enduml

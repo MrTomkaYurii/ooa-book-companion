@@ -1,0 +1,83 @@
+@startuml fig1_19_design_sequence
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 18
+skinparam Padding 3
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #111111
+skinparam ArrowFontColor #111111
+skinparam ArrowFontSize 17
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #F2F2F2
+skinparam ClassBorderColor #111111
+skinparam ClassBorderThickness 1.2
+skinparam ClassFontColor #111111
+skinparam ClassFontSize 19
+skinparam ClassAttributeFontColor #111111
+skinparam ClassAttributeFontSize 18
+skinparam ClassStereotypeFontColor #222222
+skinparam ClassStereotypeFontSize 17
+skinparam PackageBackgroundColor #FFFFFF
+skinparam PackageBorderColor #222222
+skinparam PackageBorderThickness 1.2
+skinparam PackageFontColor #111111
+skinparam PackageFontSize 19
+skinparam NoteBackgroundColor #F7F7F7
+skinparam NoteBorderColor #333333
+skinparam NoteFontColor #111111
+skinparam NoteFontSize 17
+skinparam SequenceLifeLineBorderColor #222222
+skinparam SequenceLifeLineBackgroundColor #EDEDED
+skinparam SequenceParticipantBackgroundColor #F2F2F2
+skinparam SequenceParticipantBorderColor #111111
+skinparam SequenceParticipantFontColor #111111
+skinparam SequenceParticipantFontSize 18
+skinparam SequenceActorBorderColor #111111
+skinparam SequenceActorBackgroundColor #F2F2F2
+skinparam SequenceActorFontColor #111111
+skinparam SequenceActorFontSize 18
+skinparam SequenceGroupBackgroundColor #FFFFFF
+skinparam SequenceGroupBodyBackgroundColor #FFFFFF
+skinparam SequenceGroupBorderColor #222222
+skinparam SequenceGroupFontColor #111111
+skinparam SequenceGroupFontSize 17
+skinparam SequenceGroupHeaderFontSize 17
+skinparam ActivityBackgroundColor #F7F7F7
+skinparam ActivityBorderColor #111111
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #111111
+skinparam StateBackgroundColor #F7F7F7
+skinparam StateBorderColor #111111
+skinparam ComponentBackgroundColor #F7F7F7
+skinparam ComponentBorderColor #111111
+
+' Рис. 1.19 — Проєктна діаграма послідовності системної операції оформити_замовлення (UML 2.5.1).
+skinparam sequenceMessageAlign left
+hide footbox
+
+actor Клієнт as K
+participant ":Контролер\nОформлення" as C
+participant ":Репозиторій\nЗамовлень" as R
+participant ":Каталог" as CAT
+participant "з :\nЗамовлення" as Z
+participant "п : Позиція\nЗамовлення" as P
+
+K -> C : оформити_замовлення(\n  клієнт_ід, продавець_ід, рядки)
+activate C
+C -> R : наступний_номер()
+R --> C : номер
+C --> Z ** : «create»(номер,\n  клієнт_ід, продавець_ід)
+loop &#91;для кожного (товар_ід, кількість) у рядки&#93;
+  C -> CAT : знайти_товар(товар_ід)
+  CAT --> C : товар
+  C -> Z : додати(товар, кількість)
+  activate Z
+  Z --> P ** : «create»(товар.ід,\n  кількість, товар.ціна)
+  deactivate Z
+end
+C -> Z : оформити()
+C -> R : зберегти(з)
+C --> K : з
+deactivate C
+@enduml

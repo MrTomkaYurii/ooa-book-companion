@@ -1,6 +1,6 @@
 """Підрозділ 3.3. Порівняння семантики моделі (sm_exec.py, PSSM-подібна) і коду order.py (підрозділ 2.3)
 на сценарії С4: подія «скасувати» в стані переданоКурʼєру.
-Запуск з кореня проєкту: python book/ch03/code/compare_semantics.py
+Запуск з кореня проєкту: python chapters/ch03/code/compare_semantics.py
 """
 import sys
 from pathlib import Path

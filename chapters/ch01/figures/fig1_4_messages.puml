@@ -1,0 +1,97 @@
+@startuml fig1_4_messages
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 17
+skinparam Padding 3
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #111111
+skinparam ArrowFontColor #111111
+skinparam ArrowFontSize 17
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #F2F2F2
+skinparam ClassBorderColor #111111
+skinparam ClassBorderThickness 1.2
+skinparam ClassFontColor #111111
+skinparam ClassFontSize 17
+skinparam ClassAttributeFontColor #111111
+skinparam ClassAttributeFontSize 17
+skinparam ClassStereotypeFontColor #222222
+skinparam ClassStereotypeFontSize 17
+skinparam PackageBackgroundColor #FFFFFF
+skinparam PackageBorderColor #222222
+skinparam PackageBorderThickness 1.2
+skinparam PackageFontColor #111111
+skinparam PackageFontSize 17
+skinparam NoteBackgroundColor #F7F7F7
+skinparam NoteBorderColor #333333
+skinparam NoteFontColor #111111
+skinparam NoteFontSize 17
+skinparam SequenceLifeLineBorderColor #222222
+skinparam SequenceLifeLineBackgroundColor #EDEDED
+skinparam SequenceParticipantBackgroundColor #F2F2F2
+skinparam SequenceParticipantBorderColor #111111
+skinparam SequenceParticipantFontColor #111111
+skinparam SequenceParticipantFontSize 17
+skinparam SequenceActorBorderColor #111111
+skinparam SequenceActorBackgroundColor #F2F2F2
+skinparam SequenceActorFontColor #111111
+skinparam SequenceActorFontSize 17
+skinparam SequenceGroupBackgroundColor #FFFFFF
+skinparam SequenceGroupBodyBackgroundColor #FFFFFF
+skinparam SequenceGroupBorderColor #222222
+skinparam SequenceGroupFontColor #111111
+skinparam SequenceGroupFontSize 17
+skinparam SequenceGroupHeaderFontSize 17
+skinparam ActivityBackgroundColor #F7F7F7
+skinparam ActivityBorderColor #111111
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #111111
+skinparam StateBackgroundColor #F7F7F7
+skinparam StateBorderColor #111111
+skinparam ComponentBackgroundColor #F7F7F7
+skinparam ComponentBorderColor #111111
+
+' Рис. 1.4 — Обчислення суми до сплати як обмін повідомленнями (діаграма послідовності UML 2.5.1).
+<style>
+sequenceDiagram {
+  participant {
+    Padding 5
+  }
+}
+</style>
+skinparam sequenceMessageAlign left
+hide footbox
+
+participant "клієнтський\nКод" as C
+participant "з1024 :\nЗамовлення" as Z
+participant "п : Позиція\nЗамовлення" as P
+participant "правило :\nЗнижкаВідСуми" as R
+participant "г :\nГроші" as G
+
+C -> Z : до_сплати(правило,\n  доставка, поріг)
+activate Z
+Z -> Z : сума()
+activate Z
+loop для кожної позиції
+  Z -> P : вартість()
+  activate P
+  P -> G : помножити(кількість)
+  G --> P : Гроші
+  P --> Z : Гроші
+  deactivate P
+end
+deactivate Z
+Z -> R : знижка(сума)
+activate R
+note over R
+  пізнє зв’язування
+  (поліморфізм)
+end note
+R --> Z : Гроші
+deactivate R
+Z -> G : відняти знижку,\nдодати доставку («−», «+»)
+G --> Z : Гроші
+Z --> C : Гроші
+deactivate Z
+@enduml

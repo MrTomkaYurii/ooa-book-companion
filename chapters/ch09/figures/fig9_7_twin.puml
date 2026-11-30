@@ -1,0 +1,38 @@
+@startuml fig9_7_twin
+' Рис. 9.7 — Модель аналізу кейсу в архітектурі цифрового двійника доставки (підрозділ 9.3)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam componentStyle rectangle
+top to bottom direction
+
+node "Платформа доставки\n(оригінал)" as P {
+  component "Сервіс замовлень" as SZ
+  component "Платежі" as PL
+  component "Застосунок курʼєра" as KA
+}
+queue "Потік подій\n(час, замовлення, подія)" as Q
+
+node "Цифровий двійник доставки" as DT {
+  component "Монітор автомата\n(order_states_v6, семантика PSSM;\nhsm.py)" as MA
+  component "Перевірка інваріантів\n(delivery_v7.ocl; знімок стану)" as OC
+  component "Сховище станів\nекземплярів замовлень" as ST
+  component "Правила розбіжностей\nР1 відкинута подія\nР2 довге відкладення\nР3 розходження після таймауту\nР4 порушення SLA" as RR
+}
+actor "Оператор /\nаналітик" as OP
+artifact "Модель аналізу\n(v6/v7, SysML v2 або UML)" as MOD
+
+SZ --> Q
+PL --> Q
+KA --> Q
+Q --> MA
+MA --> ST
+ST --> OC
+MA --> RR
+OC --> RR
+RR --> OP : розбіжності
+OP ..> MOD : уточнення моделі
+MOD ..> MA : генерування /\nінтерпретація
+MOD ..> OC
+@enduml

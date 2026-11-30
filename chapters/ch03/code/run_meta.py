@@ -1,6 +1,6 @@
 """Підрозділ 3.1. Компіляція і запуск програм на Eclipse UML2 (бібліотеки з дистрибутива Papyrus).
 
-  python book/ch03/code/run_meta.py <Клас.java> [аргументи...]
+  python chapters/ch03/code/run_meta.py <Клас.java> [аргументи...]
 """
 import os
 import subprocess
@@ -11,7 +11,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 ТУТ = Path(__file__).resolve().parent
 КОРІНЬ = ТУТ.parents[2]
-PLUG = КОРІНЬ / "tools/papyrus/Papyrus/plugins"
+PLUG = Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools")) / "papyrus/Papyrus/plugins"
 ПРЕФІКСИ = ["org.eclipse.uml2.uml_", "org.eclipse.uml2.uml.resources_", "org.eclipse.uml2.common_",
             "org.eclipse.uml2.types_", "org.eclipse.emf.ecore_", "org.eclipse.emf.common_",
             "org.eclipse.emf.ecore.xmi_", "org.eclipse.emf.mapping.ecore2xml_", "org.eclipse.uml2.uml.profile.standard_",

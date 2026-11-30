@@ -1,7 +1,7 @@
 """Підрозділ 3.2. Ручний переклад інваріантів OCL (delivery.ocl) на Python і перевірка, що на тих самих
 об'єктах результати збігаються з рушієм Eclipse OCL (ocl_output.txt, рядки A2).
 
-Запуск з кореня проєкту:  python book/ch03/code/ocl_to_python.py
+Запуск з кореня проєкту:  python chapters/ch03/code/ocl_to_python.py
 """
 import re
 import sys

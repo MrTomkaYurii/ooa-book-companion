@@ -1,0 +1,46 @@
+@startuml fig3_7_ocl_in_uml
+' Рис. 3.7 — Де в метамоделі UML 2.5.1 розміщуються вирази OCL (фрагмент метамоделі)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+hide empty members
+hide circle
+skinparam nodesep 40
+skinparam ranksep 55
+
+abstract class Namespace
+class Constraint
+abstract class ValueSpecification
+class OpaqueExpression {
+  language : String [0..*]
+  body : String [0..*]
+}
+abstract class Element
+class Operation
+class Transition
+class Property {
+  isDerived : Boolean
+}
+class Stereotype
+
+Namespace "context 0..1" *-down- "ownedRule *" Constraint
+Constraint "1" *-down- "specification 1" ValueSpecification
+ValueSpecification <|-down- OpaqueExpression
+Constraint "*" -left-> "constrainedElement *" Element
+Operation -down-> Constraint : precondition *\npostcondition *\nbodyCondition 0..1
+Transition -down-> Constraint : guard 0..1
+Property *-down- "defaultValue 0..1" ValueSpecification
+Namespace <|-down- Operation
+Namespace <|-down- Transition
+Namespace <|-down- Stereotype
+note right of OpaqueExpression
+  language = "OCL"
+  body = "self.позиції->notEmpty()"
+end note
+note bottom of Stereotype
+  обмеження профілю —
+  ownedRule стереотипу
+end note
+@enduml

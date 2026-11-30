@@ -1,6 +1,6 @@
 """Підрозділ 8.2. Мутаційний аналіз реалізації delivery.py трьома оракулами.
 
-  python -I book/ch08/code/p82/mutate.py [--json out.json]
+  python -I chapters/ch08/code/p82/mutate.py [--json out.json]
 
 Мутанти (оператори застосовано до тіл методів delivery.py; checks.py не мутується):
   ВІ — вилучити інструкцію (присвоєння, виклик, return → pass);

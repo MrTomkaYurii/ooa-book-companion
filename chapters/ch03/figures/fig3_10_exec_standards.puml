@@ -1,0 +1,23 @@
+@startuml fig3_10_exec_standards
+' Рис. 3.10 — Стандарти виконуваних моделей OMG і їх зв'язок з UML 2.5.1
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam nodesep 45
+skinparam ranksep 50
+
+rectangle "UML 2.5.1\n(синтаксис і неформальна семантика\nвсієї мови)" <<специфікація>> as UML
+rectangle "fUML\n(підмножина UML: класи, діяльності, дії;\nформальна операційна семантика,\nвіртуальна машина)" <<специфікація>> as FUML
+rectangle "PSCS\n(композитні структури,\nпорти, з'єднувачі)" <<специфікація>> as PSCS
+rectangle "PSSM\n(автомати станів;\n103 тестові випадки)" <<специфікація>> as PSSM
+rectangle "ALF\n(текстова нотація дій\nі класів, що відображається\nна fUML)" <<специфікація>> as ALF
+rectangle "Інструменти виконання\n(Papyrus Moka, Cameo Simulation\nToolkit, еталонні реалізації)" <<інструменти>> as TOOLS
+
+FUML ..> UML : підмножина\nз семантикою
+PSCS ..> FUML : розширює
+PSSM ..> PSCS : розширює
+ALF ..> FUML : відображається на
+TOOLS ..> PSSM : реалізують
+TOOLS ..> ALF : реалізують
+@enduml

@@ -1,8 +1,8 @@
 """Підрозділ 4.4. Мутаційна оцінка «оракулів» для згенерованих моделей предметної області.
 
-  python book/ch04/code/p44/mutate_domain.py
+  python chapters/ch04/code/p44/mutate_domain.py
 
-У канонічну модель v2 (book/ch02/code/p23/models/domain_v2.puml) по черзі вносяться типові помилки, які
+У канонічну модель v2 (chapters/ch02/code/p23/models/domain_v2.puml) по черзі вносяться типові помилки, які
 дослідження 2023–2026 рр. фіксують у моделях, згенерованих LLM (вигадані елементи, зовнішні ключі, операції
 в моделі аналізу, пропущені зв'язки, хибні кратності, синоніми замість термінів). Для кожного мутанта запускаються
 структурна перевірка tools/check_domain_model.py (А1–А5, підрозділ 5.2) і перевірка обґрунтованості
@@ -14,11 +14,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
-SRC = ROOT / "book/ch02/code/p23/models/domain_v2.puml"
+SRC = ROOT / "chapters/ch02/code/p23/models/domain_v2.puml"
 OUT = Path(__file__).resolve().parent / "mutants"
-P43 = ROOT / "book/ch04/code/p43"
+P43 = ROOT / "chapters/ch04/code/p43"
 TEXTS = [str(P43 / "requirements_v4.json"), str(P43 / "uc_specs_v2.md"), str(P43 / "stories_v2.feature"),
-         "--glossary", str(ROOT / "book/ch05/glossary_delivery_platform.csv")]
+         "--glossary", str(ROOT / "chapters/ch05/glossary_delivery_platform.csv")]
 
 
 def add_member(t, cls, member):

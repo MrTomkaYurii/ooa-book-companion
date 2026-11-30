@@ -1,0 +1,31 @@
+@startuml fig2_5_pipeline
+' Рис. 2.5 — Конвеєр практичного кейсу: модель як екземпляр метамоделі UML, валідація, перетворення «модель → текст».
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam ActivityBorderThickness 1
+
+start
+:BuildModel.java
+побудова моделі через API Eclipse UML2
+(фабрика UMLFactory, метакласи M2);
+:Diagnostician.validate(model)
+перевірка обмежень метамоделі UML;
+if (є порушення?) then (так)
+  :виправити модель;
+  stop
+else (ні)
+endif
+fork
+  :збереження у XMI
+  platform.uml
+  (відкривається в Papyrus);
+fork again
+  :перетворення «модель → текст»
+  toPython() → generated_domain.py;
+  :імпорт і створення обʼєктів
+  (рівень M0);
+end fork
+stop
+@enduml

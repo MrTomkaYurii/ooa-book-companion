@@ -1,6 +1,6 @@
 """Підрозділ 8.3. Перевірка узгодженості моделі аналізу, проєкту і коду.
 
-  python -I book/ch08/code/p83/consistency.py [code.py ...]   (типово — book/ch08/code/p82/delivery.py)
+  python -I chapters/ch08/code/p83/consistency.py [code.py ...]   (типово — chapters/ch08/code/p82/delivery.py)
 
 Три рівні відповідності (імена моделі camelCase ↔ імена коду snake_case):
   М↔К  модель предметної області (domain_v6.puml, ролі contracts_v6.ct) ↔ класи й атрибути коду;
@@ -16,14 +16,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-sys.path.insert(0, str(ROOT / "book/ch08/code/p81"))
+sys.path.insert(0, str(ROOT / "chapters/ch08/code/p81"))
 sys.stdout.reconfigure(encoding="utf-8")
 import grasp_check as gc  # noqa: E402
 
-P82 = ROOT / "book/ch08/code/p82"
-DESIGN = ROOT / "book/ch08/code/p81/design_v2_grasp.grasp"
+P82 = ROOT / "chapters/ch08/code/p82"
+DESIGN = ROOT / "chapters/ch08/code/p81/design_v2_grasp.grasp"
 OCL = "\n".join(re.sub(r"--.*", "", ln) for ln in
-                (ROOT / "book/ch07/code/p73/delivery_v7.ocl").read_text(encoding="utf-8").splitlines())
+                (ROOT / "chapters/ch07/code/p73/delivery_v7.ocl").read_text(encoding="utf-8").splitlines())
 SKIP_ATTR = {"сума"}                                  # похідний атрибут — метод сума_значення()
 
 

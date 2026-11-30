@@ -1,0 +1,109 @@
+@startuml fig1_17_perspectives
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 16
+skinparam Padding 3
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #111111
+skinparam ArrowFontColor #111111
+skinparam ArrowFontSize 15
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #F2F2F2
+skinparam ClassBorderColor #111111
+skinparam ClassBorderThickness 1.2
+skinparam ClassFontColor #111111
+skinparam ClassFontSize 17
+skinparam ClassAttributeFontColor #111111
+skinparam ClassAttributeFontSize 16
+skinparam ClassStereotypeFontColor #222222
+skinparam ClassStereotypeFontSize 15
+skinparam PackageBackgroundColor #FFFFFF
+skinparam PackageBorderColor #222222
+skinparam PackageBorderThickness 1.2
+skinparam PackageFontColor #111111
+skinparam PackageFontSize 17
+skinparam NoteBackgroundColor #F7F7F7
+skinparam NoteBorderColor #333333
+skinparam NoteFontColor #111111
+skinparam NoteFontSize 15
+skinparam SequenceLifeLineBorderColor #222222
+skinparam SequenceLifeLineBackgroundColor #EDEDED
+skinparam SequenceParticipantBackgroundColor #F2F2F2
+skinparam SequenceParticipantBorderColor #111111
+skinparam SequenceParticipantFontColor #111111
+skinparam SequenceParticipantFontSize 16
+skinparam SequenceActorBorderColor #111111
+skinparam SequenceActorBackgroundColor #F2F2F2
+skinparam SequenceActorFontColor #111111
+skinparam SequenceActorFontSize 16
+skinparam SequenceGroupBackgroundColor #FFFFFF
+skinparam SequenceGroupBodyBackgroundColor #FFFFFF
+skinparam SequenceGroupBorderColor #222222
+skinparam SequenceGroupFontColor #111111
+skinparam SequenceGroupFontSize 15
+skinparam SequenceGroupHeaderFontSize 15
+skinparam ActivityBackgroundColor #F7F7F7
+skinparam ActivityBorderColor #111111
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #111111
+skinparam StateBackgroundColor #F7F7F7
+skinparam StateBorderColor #111111
+skinparam ComponentBackgroundColor #F7F7F7
+skinparam ComponentBorderColor #111111
+
+' Рис. 1.17 — Поняття «Замовлення» на трьох рівнях: аналіз, проєктування, реалізація.
+skinparam nodesep 24
+skinparam ranksep 26
+hide circle
+hide empty members
+
+package "а) Модель аналізу (проблемна область)" as A {
+  class "Клієнт" as A3
+  class "Замовлення" as A1 {
+    номер : String
+    статус : СтатусЗамовлення
+    /сума : Гроші
+  }
+  class "ПозиціяЗамовлення" as A2 {
+    кількість : Integer
+    ціна : Гроші
+  }
+  A3 "1" -right- "0..*" A1 : оформлює >
+  A1 "1" *-right- "1..*" A2 : містить >
+}
+
+package "б) Проєктна модель (область рішення)" as B {
+  class "Замовлення" as B1 {
+    -номер : String {readOnly}
+    -клієнт_ід : String {readOnly}
+    -статус : СтатусЗамовлення [0..1]
+    +додати(товар : Товар, кількість : Integer)
+    +оформити()
+    +сума() : Гроші
+  }
+  class "ПозиціяЗамовлення" as B2 <<dataType>> {
+    +товар_ід : String
+    +кількість : Integer
+    +ціна : Гроші
+  }
+  B1 "1" *-right-> "1..*" B2 : -позиції
+}
+
+package "в) Реалізація (Python)" as C {
+  class "Замовлення" as C1 {
+    _номер: str
+    _клієнт_ід: str
+    _статус: СтатусЗамовлення | None
+    _позиції: list[ПозиціяЗамовлення]
+    додати(товар, кількість) -> None
+    оформити() -> None
+    сума() -> Гроші
+  }
+}
+
+A -[hidden]down- B
+B -[hidden]down- C
+A1 -[hidden]down- B1
+B1 -[hidden]down- C1
+@enduml

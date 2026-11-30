@@ -1,0 +1,35 @@
+@startuml fig2_11_factors
+' Рис. 2.11 — Узагальнена модель чинників, що визначають використання UML на практиці (синтез досліджень 2.2.2–2.2.4).
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam nodesep 30
+skinparam ranksep 50
+
+rectangle "**Чинники**" as F {
+  rectangle "Інструменти й формати\n(текстові нотації, інтеграція з IDE,\nобмін моделями)" as T
+  rectangle "Люди\n(знання, навички, досвід,\nнавчання)" as P
+  rectangle "Процес і організація\n(гнучкість, експертні групи,\nкерування змінами)" as O
+  rectangle "Галузь і регулювання\n(стандарти безпеки,\nпартнери, постачальники)" as R
+}
+rectangle "**Мета моделі**\n(комунікація, документування,\nспецифікація, генерування)" as G
+rectangle "**Спосіб використання**" as U {
+  rectangle "Ескіз\n(дошка, неформальна\nдіаграма)" as U1
+  rectangle "Документація\n(діаграма в репозиторії)" as U2
+  rectangle "Креслення\n(модель → код вручну)" as U3
+  rectangle "Генерування / аналіз\n(модель → код, перевірки)" as U4
+}
+rectangle "**Підтримка актуальності**\n(трасування, перевірки в конвеєрі,\nвідповідальні за модель)" as M
+
+T -down-> G
+P -down-> G
+O -down-> G
+R -down-> G
+G -down-> U
+U -down-> M
+M .up.> G : зворотний зв’язок:\nзастаріла модель\nвтрачає мету
+U1 -[hidden]right- U2
+U2 -[hidden]right- U3
+U3 -[hidden]right- U4
+@enduml

@@ -1,0 +1,71 @@
+@startuml fig6_14_sm_metamodel
+' Рис. 6.14 — Фрагмент метамоделі автоматів станів UML 2.5.1 (спрощено)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+hide circle
+hide methods
+hide empty members
+skinparam nodesep 35
+skinparam ranksep 40
+
+abstract class Behavior
+class StateMachine
+class Region
+abstract class Vertex
+class State {
+  /isSimple : Boolean
+  /isComposite : Boolean
+  /isOrthogonal : Boolean
+}
+class FinalState
+class Pseudostate {
+  kind : PseudostateKind
+}
+class Transition {
+  kind : TransitionKind
+}
+class Trigger
+abstract class Event
+class Constraint
+enum PseudostateKind <<enumeration>> {
+  initial
+  deepHistory
+  shallowHistory
+  join
+  fork
+  junction
+  choice
+  entryPoint
+  exitPoint
+  terminate
+}
+enum TransitionKind <<enumeration>> {
+  external
+  internal
+  local
+}
+
+Behavior <|-- StateMachine
+StateMachine *-- "1..*" Region : region
+Region *-- "0..*" Vertex : subvertex
+Region *-- "0..*" Transition : transition
+Vertex <|-- State
+Vertex <|-- Pseudostate
+State <|-- FinalState
+State *-- "0..*" Region : region
+State --> "0..1" Behavior : entry
+State --> "0..1" Behavior : exit
+State --> "0..1" Behavior : doActivity
+State --> "0..*" Trigger : deferrableTrigger
+Transition --> "1" Vertex : source
+Transition --> "1" Vertex : target
+Transition *-- "0..*" Trigger : trigger
+Transition *-- "0..1" Constraint : guard
+Transition --> "0..1" Behavior : effect
+Trigger --> "0..1" Event : event
+Pseudostate .. PseudostateKind
+Transition .. TransitionKind
+@enduml
