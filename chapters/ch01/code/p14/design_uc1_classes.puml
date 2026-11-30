@@ -1,0 +1,61 @@
+@startuml design_uc1_classes
+' Проєктна діаграма класів для UC1 «Оформити замовлення» (рівень проєктування, UML 2.5.1).
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam nodesep 45
+skinparam ranksep 55
+hide circle
+hide empty members
+
+class КонтролерОформлення <<control>> {
+  -каталог : Каталог
+  -замовлення : РепозиторійЗамовлень
+  +оформити_замовлення(клієнт_ід : String, продавець_ід : String, рядки : Рядок [1..*]) : Замовлення
+}
+class Каталог <<repository>> {
+  +знайти_товар(товар_ід : String) : Товар
+}
+class РепозиторійЗамовлень <<repository>> {
+  +наступний_номер() : String
+  +зберегти(з : Замовлення)
+}
+class Замовлення {
+  -номер : String {readOnly}
+  -клієнт_ід : String {readOnly}
+  -продавець_ід : String {readOnly}
+  -статус : СтатусЗамовлення [0..1]
+  +додати(товар : Товар, кількість : Integer)
+  +оформити()
+  +сума() : Гроші
+}
+class ПозиціяЗамовлення <<dataType>> {
+  +товар_ід : String
+  +кількість : Integer
+  +ціна : Гроші
+  +вартість() : Гроші
+}
+class Товар {
+  +ід : String {readOnly}
+  +назва : String
+  +ціна : Гроші
+  +продавець_ід : String {readOnly}
+}
+class Гроші <<dataType>> {
+  +копійки : Integer {readOnly}
+  +валюта : String {readOnly}
+}
+enum СтатусЗамовлення <<enumeration>> {
+  створено
+  оплачено
+  скасовано
+}
+
+КонтролерОформлення --> "1" Каталог : -каталог
+КонтролерОформлення --> "1" РепозиторійЗамовлень : -замовлення
+КонтролерОформлення ..> Замовлення : <<create>>
+Замовлення "1" *--> "1..*" ПозиціяЗамовлення : -позиції
+Каталог "1" o--> "0..*" Товар : -товари
+@enduml

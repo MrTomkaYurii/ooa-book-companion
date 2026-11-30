@@ -1,0 +1,8 @@
+Auto-merging models/domain.puml
+CONFLICT (content): Merge conflict in models/domain.puml
+Automatic merge failed; fix conflicts and then commit the result.
+<<<<<<< HEAD
+  мінімальнаСума : Гроші
+=======
+  рейтинг : Real [0..1]
+>>>>>>> feature-rating
