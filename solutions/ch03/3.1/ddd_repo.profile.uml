@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uml:Profile xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="_2s3QAOo6EfG3NPaQHXHMag" name="ПрофільDDD" URI="http://lambert.book/profiles/ddd" metaclassReference="_2s3QG-o6EfG3NPaQHXHMag _2s3QHOo6EfG3NPaQHXHMag _2s3QHeo6EfG3NPaQHXHMag _2s3QHuo6EfG3NPaQHXHMag _-pd9kOzUEfG90MAvlbjTKA">
+  <eAnnotations xmi:id="_2s3QAeo6EfG3NPaQHXHMag" source="http://www.eclipse.org/uml2/2.0.0/UML">
+    <contents xmi:type="ecore:EPackage" xmi:id="_-pw4gOzUEfG90MAvlbjTKA" name="ПрофільDDD" nsURI="http://lambert.book/profiles/ddd" nsPrefix="ПрофільDDD">
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_-pw4gezUEfG90MAvlbjTKA" name="КоріньАгрегату">
+        <eAnnotations xmi:id="_-pw4guzUEfG90MAvlbjTKA" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_2s3QH-o6EfG3NPaQHXHMag"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_-pw4g-zUEfG90MAvlbjTKA" name="base_Class" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Class"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_-pw4hezUEfG90MAvlbjTKA" name="межаТранзакції" ordered="false" lowerBound="1" defaultValueLiteral="true">
+          <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/uml2/5.0.0/Types#//Boolean"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_-pw4h-zUEfG90MAvlbjTKA" name="ОбʼєктЗначення">
+        <eAnnotations xmi:id="_-pw4iOzUEfG90MAvlbjTKA" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_2s3QJeo6EfG3NPaQHXHMag"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_-pw4iezUEfG90MAvlbjTKA" name="base_DataType" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//DataType"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_-pw4i-zUEfG90MAvlbjTKA" name="ПодіяПредметноїОбласті">
+        <eAnnotations xmi:id="_-pw4jOzUEfG90MAvlbjTKA" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_2s3QKeo6EfG3NPaQHXHMag"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_-pw4jezUEfG90MAvlbjTKA" name="base_Class" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Class"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_-pw4j-zUEfG90MAvlbjTKA" name="джерело" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/uml2/5.0.0/Types#//String"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_-pw4kezUEfG90MAvlbjTKA" name="ОбмеженийКонтекст">
+        <eAnnotations xmi:id="_-pw4kuzUEfG90MAvlbjTKA" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_2s3QLuo6EfG3NPaQHXHMag"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_-pw4k-zUEfG90MAvlbjTKA" name="base_Package" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Package"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_-pw4lezUEfG90MAvlbjTKA" name="команда" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/uml2/5.0.0/Types#//String"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_-pw4l-zUEfG90MAvlbjTKA" name="Репозиторій">
+        <eAnnotations xmi:id="_-pw4mOzUEfG90MAvlbjTKA" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_-n9hsOzUEfG90MAvlbjTKA"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_-pw4mezUEfG90MAvlbjTKA" name="base_Interface" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Interface"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_-pw4m-zUEfG90MAvlbjTKA" name="агрегат" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Class"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+    </contents>
+    <contents xmi:type="ecore:EPackage" xmi:id="_2s3QAuo6EfG3NPaQHXHMag" name="ПрофільDDD" nsURI="http://lambert.book/profiles/ddd" nsPrefix="ПрофільDDD">
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_2s3QA-o6EfG3NPaQHXHMag" name="КоріньАгрегату">
+        <eAnnotations xmi:id="_2s3QBOo6EfG3NPaQHXHMag" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_2s3QH-o6EfG3NPaQHXHMag"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_2s3QBeo6EfG3NPaQHXHMag" name="base_Class" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Class"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_2s3QB-o6EfG3NPaQHXHMag" name="межаТранзакції" ordered="false" lowerBound="1" defaultValueLiteral="true">
+          <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/uml2/5.0.0/Types#//Boolean"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_2s3QCeo6EfG3NPaQHXHMag" name="ОбʼєктЗначення">
+        <eAnnotations xmi:id="_2s3QCuo6EfG3NPaQHXHMag" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_2s3QJeo6EfG3NPaQHXHMag"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_2s3QC-o6EfG3NPaQHXHMag" name="base_DataType" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//DataType"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_2s3QDeo6EfG3NPaQHXHMag" name="ПодіяПредметноїОбласті">
+        <eAnnotations xmi:id="_2s3QDuo6EfG3NPaQHXHMag" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_2s3QKeo6EfG3NPaQHXHMag"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_2s3QD-o6EfG3NPaQHXHMag" name="base_Class" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Class"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_2s3QEeo6EfG3NPaQHXHMag" name="джерело" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/uml2/5.0.0/Types#//String"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_2s3QE-o6EfG3NPaQHXHMag" name="ОбмеженийКонтекст">
+        <eAnnotations xmi:id="_2s3QFOo6EfG3NPaQHXHMag" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_2s3QLuo6EfG3NPaQHXHMag"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_2s3QFeo6EfG3NPaQHXHMag" name="base_Package" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Package"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_2s3QF-o6EfG3NPaQHXHMag" name="команда" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/uml2/5.0.0/Types#//String"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+    </contents>
+  </eAnnotations>
+  <elementImport xmi:id="_2s3QGeo6EfG3NPaQHXHMag">
+    <importedElement xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+  </elementImport>
+  <elementImport xmi:id="_2s3QGuo6EfG3NPaQHXHMag">
+    <importedElement xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+  </elementImport>
+  <elementImport xmi:id="_2s3QG-o6EfG3NPaQHXHMag">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Class"/>
+  </elementImport>
+  <elementImport xmi:id="_2s3QHOo6EfG3NPaQHXHMag">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#DataType"/>
+  </elementImport>
+  <elementImport xmi:id="_2s3QHeo6EfG3NPaQHXHMag">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Class"/>
+  </elementImport>
+  <elementImport xmi:id="_2s3QHuo6EfG3NPaQHXHMag">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Package"/>
+  </elementImport>
+  <elementImport xmi:id="_-pd9kOzUEfG90MAvlbjTKA">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Interface"/>
+  </elementImport>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_2s3QH-o6EfG3NPaQHXHMag" name="КоріньАгрегату">
+    <ownedAttribute xmi:id="_2s3QIOo6EfG3NPaQHXHMag" name="base_Class" association="_2s3QI-o6EfG3NPaQHXHMag">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Class"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_2s3QIeo6EfG3NPaQHXHMag" name="межаТранзакції">
+      <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+      <defaultValue xmi:type="uml:LiteralString" xmi:id="_2s3QIuo6EfG3NPaQHXHMag" value="true"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_2s3QI-o6EfG3NPaQHXHMag" name="Class_КоріньАгрегату" memberEnd="_2s3QJOo6EfG3NPaQHXHMag _2s3QIOo6EfG3NPaQHXHMag">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_2s3QJOo6EfG3NPaQHXHMag" name="extension_КоріньАгрегату" type="_2s3QH-o6EfG3NPaQHXHMag" aggregation="composite" association="_2s3QI-o6EfG3NPaQHXHMag"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_2s3QJeo6EfG3NPaQHXHMag" name="ОбʼєктЗначення">
+    <ownedAttribute xmi:id="_2s3QJuo6EfG3NPaQHXHMag" name="base_DataType" association="_2s3QJ-o6EfG3NPaQHXHMag">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#DataType"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_2s3QJ-o6EfG3NPaQHXHMag" name="DataType_ОбʼєктЗначення" memberEnd="_2s3QKOo6EfG3NPaQHXHMag _2s3QJuo6EfG3NPaQHXHMag">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_2s3QKOo6EfG3NPaQHXHMag" name="extension_ОбʼєктЗначення" type="_2s3QJeo6EfG3NPaQHXHMag" aggregation="composite" association="_2s3QJ-o6EfG3NPaQHXHMag"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_2s3QKeo6EfG3NPaQHXHMag" name="ПодіяПредметноїОбласті">
+    <ownedAttribute xmi:id="_2s3QKuo6EfG3NPaQHXHMag" name="base_Class" association="_2s3QLOo6EfG3NPaQHXHMag">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Class"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_2s3QK-o6EfG3NPaQHXHMag" name="джерело">
+      <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_2s3QLOo6EfG3NPaQHXHMag" name="Class_ПодіяПредметноїОбласті" memberEnd="_2s3QLeo6EfG3NPaQHXHMag _2s3QKuo6EfG3NPaQHXHMag">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_2s3QLeo6EfG3NPaQHXHMag" name="extension_ПодіяПредметноїОбласті" type="_2s3QKeo6EfG3NPaQHXHMag" aggregation="composite" association="_2s3QLOo6EfG3NPaQHXHMag"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_2s3QLuo6EfG3NPaQHXHMag" name="ОбмеженийКонтекст">
+    <ownedAttribute xmi:id="_2s3QL-o6EfG3NPaQHXHMag" name="base_Package" association="_2s33Eeo6EfG3NPaQHXHMag">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Package"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_2s33EOo6EfG3NPaQHXHMag" name="команда">
+      <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_2s33Eeo6EfG3NPaQHXHMag" name="Package_ОбмеженийКонтекст" memberEnd="_2s33Euo6EfG3NPaQHXHMag _2s3QL-o6EfG3NPaQHXHMag">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_2s33Euo6EfG3NPaQHXHMag" name="extension_ОбмеженийКонтекст" type="_2s3QLuo6EfG3NPaQHXHMag" aggregation="composite" association="_2s33Eeo6EfG3NPaQHXHMag"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_-n9hsOzUEfG90MAvlbjTKA" name="Репозиторій">
+    <ownedAttribute xmi:id="_-poVoOzUEfG90MAvlbjTKA" name="base_Interface" association="_-pnukOzUEfG90MAvlbjTKA">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Interface"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_-poVoezUEfG90MAvlbjTKA" name="агрегат">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Class"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_-pnukOzUEfG90MAvlbjTKA" name="Interface_Репозиторій" memberEnd="_-pnukezUEfG90MAvlbjTKA _-poVoOzUEfG90MAvlbjTKA">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_-pnukezUEfG90MAvlbjTKA" name="extension_Репозиторій" type="_-n9hsOzUEfG90MAvlbjTKA" aggregation="composite" association="_-pnukOzUEfG90MAvlbjTKA"/>
+  </packagedElement>
+</uml:Profile>

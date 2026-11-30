@@ -6,12 +6,15 @@
 «використання» — у назві чи анотації або щонайменше 3 рази в повному тексті.
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ART = ROOT / "articles"
+# Корпус статей не публікується з репозиторієм: OOA_ARTICLES, інакше articles/ у репозиторії або поруч (як у corpus_stats.py)
+ART = Path(os.environ.get("OOA_ARTICLES") or next((p for p in (ROOT / "articles", ROOT.parent / "articles")
+                                                   if (p / "metadata.json").exists()), ROOT / "articles"))
 KINDS = [  # (вид, група, шаблон)
     ("класів", "структури", r"class[- ]diagram|class model|domain model"),
     ("обʼєктів", "структури", r"object[- ]diagram"),
