@@ -1,0 +1,32 @@
+@startuml contexts
+' Діаграма компонентів: обмежені контексти платформи (підрозділ 5.3) як компоненти.
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam componentStyle uml2
+
+component "Клієнти" as K
+component "Каталог" as C
+component "Замовлення" as Z
+component "Платежі" as P
+component "Доставка" as D
+component "Лояльність" as L
+
+interface "ПошукТоварів" as I1
+interface "ОформленняЗамовлення" as I2
+interface "Оплата" as I3
+interface "ПризначенняКурʼєра" as I4
+
+C -up- I1
+Z -up- I2
+P -up- I3
+D -up- I4
+
+K ..> I2 : <<use>>
+Z ..> I1 : <<use>>
+Z ..> I3 : <<use>>
+Z ..> P : <<підписка>> ЗамовленняОплачено
+Z ..> I4 : <<use>>
+Z ..> D : <<підписка>> ДоставкуЗавершено
+@enduml

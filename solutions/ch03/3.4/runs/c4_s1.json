@@ -1,0 +1,19 @@
+{
+ "model": "qwen3:14b",
+ "options": {
+  "temperature": 0.4,
+  "seed": 1,
+  "num_predict": 6000,
+  "num_ctx": 16384
+ },
+ "messages": [
+  {
+   "role": "user",
+   "content": "Побудуй діаграму контейнерів моделі C4 в PlantUML (бібліотека <C4/C4_Container>) для платформи\nзамовлення та доставки їжі.\nОпис: клієнти користуються мобільним застосунком, продавці — вебкабінетом, курʼєри — своїм мобільним застосунком.\nУсі застосунки звертаються до платформи через API-шлюз. Платформа складається з сервісів за обмеженими\nконтекстами «Клієнти», «Каталог», «Замовлення», «Платежі», «Доставка» (назви контейнерів — «Сервіс «Назва»»).\nСервіс замовлень отримує ціни з каталогу й ініціює оплату в платежах. Платежі працюють із зовнішнім платіжним\nпровайдером. Платежі повідомляють замовленням про підтвердження оплати (подія ПлатіжПідтверджено), замовлення\nповідомляють доставку (подія ЗамовленняОплачено), доставка — замовлення (подія ДоставкуЗавершено); події\nпередаються через брокер подій. Кожен сервіс має власну схему даних у реляційній СКБД.\nВідповідь — лише PlantUML в одному блоці ```, без пояснень."
+  }
+ ],
+ "content": "```plantuml\n@startuml\n!include <C4/C4_Container>\n\ntitle Платформа замовлення та доставки їжі (C4 Container)\n\nlandscape\n\nPerson(\"Клієнт\") as client\nPerson(\"Продавець\") as seller\nPerson(\"Кур'єр\") as courier\n\nContainer(\"Мобільний застосунок клієнта\") as mobileAppClient\nContainer(\"Вебкабінет продавця\") as webSeller\nContainer(\"Мобільний застосунок кур'єра\") as mobileAppCourier\nContainer(\"API-шлюз\") as apiGateway\nContainer(\"Сервіс «Клієнти»\") as serviceClients\nContainer(\"Сервіс «Каталог»\") as serviceCatalog\nContainer(\"Сервіс «Замовлення»\") as serviceOrders\nContainer(\"Сервіс «Платежі»\") as servicePayments\nContainer(\"Сервіс «Доставка»\") as serviceDelivery\nContainer(\"Брокер подій\") as eventBroker\nContainer(\"Зовнішній платіжний провайдер\") as externalPaymentProvider\nContainer(\"Реляційна СКБД\") as relationalDB\n\nclient --> (mobileAppClient)\nseller --> (webSeller)\ncourier --> (mobileAppCourier)\n\nmobileAppClient --> (apiGateway)\nwebSeller --> (apiGateway)\nmobileAppCourier --> (apiGateway)\n\napiGateway --> (serviceClients)\napiGateway --> (serviceCatalog)\napiGateway --> (serviceOrders)\napiGateway --> (servicePayments)\napiGateway --> (serviceDelivery)\n\nserviceOrders --> (serviceCatalog)\nserviceOrders --> (servicePayments)\nservicePayments --> (externalPaymentProvider)\nservicePayments --> (eventBroker)\nserviceOrders --> (eventBroker)\nserviceDelivery --> (eventBroker)\neventBroker --> (serviceOrders)\neventBroker --> (serviceDelivery)\n\nserviceClients --> (relationalDB)\nserviceCatalog --> (relationalDB)\nserviceOrders --> (relationalDB)\nservicePayments --> (relationalDB)\nserviceDelivery --> (relationalDB)\n\n@enduml\n```",
+ "done_reason": "stop",
+ "eval_count": 478,
+ "seconds": 20.1
+}
