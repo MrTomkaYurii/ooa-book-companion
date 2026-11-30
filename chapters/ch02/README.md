@@ -1,27 +1,27 @@
-# Розділ 2. Моделі та моделювання в життєвому циклі ПЗ
+# Chapter 2. Models and modelling in the software life cycle
 
-Артефакти наскрізного кейсу (платформа замовлення й доставки їжі) і програмні засоби розділу. Розв’язки практичних завдань — у [`solutions/ch02`](../../solutions/ch02/).
+Artefacts of the running case (a food ordering and delivery platform) and the software tools of the chapter. Solutions to the practical exercises are in [`solutions/ch02`](../../solutions/ch02/).
 
-## Підрозділи
+## Sections
 
-- 2.1. Поняття моделі, рівні абстракції, підхід MDA
-- 2.2. Як UML використовується на практиці: емпіричні дані
-- 2.3. Моделювання в гнучких процесах і DevOps: моделі як код
-- 2.4. Інструменти моделювання: порівняльний аналіз
-- 2.5. Дослідження 2022–2026 рр.: моделювання на практиці, у гнучких процесах і інструменти
+- 2.1. The notion of a model, abstraction levels, the MDA approach
+- 2.2. How UML is used in practice: empirical data
+- 2.3. Modelling in agile processes and DevOps: models as code
+- 2.4. Modelling tools: a comparative analysis
+- 2.5. Research 2022–2026: modelling in practice, in agile processes, and tools
 
-## Вміст теки `code/`
+## Contents of `code/`
 
-- `BuildModel.java` — Підрозділ 2.1. Модель предметної області як екземпляр метамоделі UML (Eclipse UML2 / EMF):
-- `generated_domain.py` — Згенеровано з platform.uml перетворенням «модель → текст» (підрозділ 2.1).
-- `run_model.py` — Підрозділ 2.1. Компіляція й запуск BuildModel.java з бібліотеками Eclipse UML2/EMF із Papyrus,
-- `p23/` — 26 файлів (підрозділ 2.3)
-  - `order.py` — Життєвий цикл замовлення (реалізація автомата models/order_states.puml).
-  - `test_order.py` — Тести життєвого циклу замовлення: перевіряють, що код поводиться як автомат order_states.puml.
-- `p24/` — 19 файлів (підрозділ 2.4)
-  - `PumlToXmi.java` — Підрозділ 2.4. Взаємодія інструментів: модель предметної області з PlantUML (через проміжний TSV,
-  - `XmiCompare.java` — Підрозділ 2.4. Семантичне порівняння двох XMI-моделей засобами EMF Compare (з дистрибутива Papyrus).
-  - `XmiEdit.java` — Підрозділ 2.4. Інкрементне редагування моделі в XMI так, як це робить інструмент моделювання (Papyrus):
-  - `run_interop.py` — Підрозділ 2.4. Експеримент взаємодії інструментів: одна модель предметної області (версії 1 і 2)
+- `BuildModel.java` — Section 2.1. The domain model as an instance of the UML metamodel (Eclipse UML2 / EMF).
+- `generated_domain.py` — Generated from platform.uml by a model-to-text transformation (section 2.1).
+- `run_model.py` — Section 2.1. Compiles and runs BuildModel.java with the Eclipse UML2/EMF libraries from Papyrus.
+- `p23/` — 26 files (section 2.3)
+  - `order.py` — Order life cycle (implementation of the state machine models/order_states.puml).
+  - `test_order.py` — Order life cycle tests: check that the code behaves like the state machine order_states.puml.
+- `p24/` — 19 files (section 2.4)
+  - `PumlToXmi.java` — Section 2.4. Tool interoperability: the domain model from PlantUML (via an intermediate TSV).
+  - `XmiCompare.java` — Section 2.4. Semantic comparison of two XMI models with EMF Compare (from the Papyrus distribution).
+  - `XmiEdit.java` — Section 2.4. Incremental editing of a model in XMI the way a modelling tool (Papyrus) does it.
+  - `run_interop.py` — Section 2.4. Tool interoperability experiment on one domain model (versions 1 and 2).
 
-Інші файли (`.puml`, `.ocl`, `.uml`, `.json`, `.csv`, `*_output.txt`) — моделі кейсу та збережені результати запусків, на які посилається книга.
+Other files (`.puml`, `.ocl`, `.uml`, `.json`, `.csv`, `*_output.txt`) are the case models and the saved run results the book refers to.

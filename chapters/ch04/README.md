@@ -1,23 +1,23 @@
-# Розділ 4. Вимоги та прецеденти
+# Chapter 4. Requirements and use cases
 
-Артефакти наскрізного кейсу (платформа замовлення й доставки їжі) і програмні засоби розділу. Розв’язки практичних завдань — у [`solutions/ch04`](../../solutions/ch04/).
+Artefacts of the running case (a food ordering and delivery platform) and the software tools of the chapter. Solutions to the practical exercises are in [`solutions/ch04`](../../solutions/ch04/).
 
-## Підрозділи
+## Sections
 
-- 4.1. Інженерія вимог для ООА (ISO/IEC/IEEE 29148)
-- 4.2. Діаграми прецедентів: семантика й прагматика
-- 4.3. Специфікації прецедентів і користувацькі історії: наскрізний кейс
-- 4.4. Автоматизоване виведення моделей з вимог: NLP і LLM
-- 4.5. Дослідження 2022–2026 рр.: вимоги, прецеденти й автоматизоване виведення моделей
+- 4.1. Requirements engineering for OOA (ISO/IEC/IEEE 29148)
+- 4.2. Use case diagrams: semantics and pragmatics
+- 4.3. Use case specifications and user stories: the running case
+- 4.4. Automated derivation of models from requirements: NLP and LLMs
+- 4.5. Research 2022–2026: requirements, use cases and automated model derivation
 
-## Вміст теки `code/`
+## Contents of `code/`
 
-- `p41/` — 6 файлів (підрозділ 4.1)
-- `p42/` — 21 файлів (підрозділ 4.2)
-  - `UseCaseModel.java` — Підрозділ 4.2. Модель прецедентів як екземпляр метамоделі UML 2.5.1 (Eclipse UML2 з дистрибутива Papyrus).
-  - `run_uml.py` — Підрозділ 4.2. Компіляція і запуск програм на Eclipse UML2 (бібліотеки з дистрибутива Papyrus).
-- `p43/` — 16 файлів (підрозділ 4.3)
-- `p44/` — 20 файлів (підрозділ 4.4)
-  - `mutate_domain.py` — Підрозділ 4.4. Мутаційна оцінка «оракулів» для згенерованих моделей предметної області.
+- `p41/` — 6 files (section 4.1)
+- `p42/` — 21 files (section 4.2)
+  - `UseCaseModel.java` — Section 4.2. The use case model as an instance of the UML 2.5.1 metamodel (Eclipse UML2 from Papyrus).
+  - `run_uml.py` — Section 4.2. Compiles and runs Eclipse UML2 programs (libraries from the Papyrus distribution).
+- `p43/` — 16 files (section 4.3)
+- `p44/` — 20 files (section 4.4)
+  - `mutate_domain.py` — Section 4.4. Mutation score of the “oracles” for generated domain models.
 
-Інші файли (`.puml`, `.ocl`, `.uml`, `.json`, `.csv`, `*_output.txt`) — моделі кейсу та збережені результати запусків, на які посилається книга.
+Other files (`.puml`, `.ocl`, `.uml`, `.json`, `.csv`, `*_output.txt`) are the case models and the saved run results the book refers to.

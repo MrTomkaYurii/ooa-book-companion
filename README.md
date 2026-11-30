@@ -3,7 +3,7 @@
 This repository accompanies a two-volume Ukrainian textbook-monograph on object-oriented analysis (OOA) with UML 2.5.1 and OCL. It contains:
 
 - **the book project by chapter** — the models of the running case study, the verification tools and the saved outputs on which the book's tables and figures are based;
-- **worked solutions to the book's 205 practical exercises** (in progress, chapter by chapter).
+- **worked solutions to the book's 205 practical exercises** (177 solved so far; unsolved ones are marked in each file).
 
 The running case is a food ordering and delivery platform. Its domain model evolves from a canonical version to v7, and each version is triggered by a concrete check (model rules, state-machine execution, OCL validation, traceability, LLM-generated artefacts).
 
@@ -11,10 +11,10 @@ The running case is a food ordering and delivery platform. Its domain model evol
 
 | Branch | Language | Contents |
 | --- | --- | --- |
-| `main` | English | English documentation; translation of the solutions and comments is in progress |
+| `main` | English | English documentation; the solution texts are being translated chapter by chapter (see *Translation status*) |
 | [`uk`](../../tree/uk) | Ukrainian | Full Ukrainian version, matching the book |
 
-Identifiers in code and models (`Замовлення` = Order, `Гроші` = Money, `Оплата` = Payment, …) are kept in Ukrainian on both branches so that they match the listings in the book.
+Identifiers in code and models (`Замовлення` = Order, `Гроші` = Money, `Оплата` = Payment, …) are kept in Ukrainian on both branches so that they match the listings in the book. The same applies to **code comments, tool output, scenario files, use case specifications, ADRs and other files that the tools read**: translating them would break the match with the book or the parsers.
 
 ## Layout
 
@@ -42,7 +42,7 @@ Core tools:
 | `tools/ssd_check.py`, `tools/ocl_mini.py` | system sequence diagrams and contracts, minimal OCL interpreter | 6–8 |
 | `tools/model_evolution.py` | change classification and consistency after model evolution | 5, 6, 8 |
 | `chapters/ch07/code/p73/model_validate.py`, `gen_checks.py` | consistency, reachability, coverage; generated checks | 7, 8 |
-| `chapters/ch08/code/p81/grasp_check.py` | GRASP responsibility-assignment rules | 8, 9 |
+| `chapters/ch08/code/p81/grasp_check.py` | GRASP responsibility-assignment rules К1, П1, Т1, Е1, З1 | 8, 9 |
 | `chapters/ch08/code/p83/consistency.py` | model–code consistency at three levels | 8, 9 |
 
 ## Requirements
@@ -71,12 +71,21 @@ python solutions/ch01/1.4/test_uc5.py
 
 ## Solutions
 
-Each `solutions/chNN/X.Y.md` gives the solution and, where relevant, the commands and the actual output of the tools. Exercises are of three kinds:
+Each `solutions/chNN/X.Y.md` gives the exercise, its solution and, where relevant, the commands and the actual output of the tools. Exercises are of three kinds:
 
-- **analytical** — reasoning and models in textual notation;
-- **tool-based** — modified models or scripts with real tool output (tests, mutation checks, traceability reports);
-- **LLM experiments** — protocol, prompt, evaluation criteria and a calibrated checker. The result of a particular run depends on the model, so the solution shows how to evaluate it rather than a "correct" LLM answer.
+- **analytical**: reasoning and models in textual notation;
+- **tool-based**: modified models or scripts with real tool output (tests, mutation analysis, traceability reports);
+- **LLM experiments**: run with the local model `qwen3:14b`; the prompts, parameters and raw answers are stored in `runs/` folders, so the evaluation can be repeated without calling a model. The results describe that model and those prompts only.
 
-Where a solution could not be verified in the authoring environment (a compiler or an LLM was not available), this is stated explicitly in the solution.
+Solutions are examples rather than the only correct answers. Where an exercise admits several solutions, the criteria for comparing them are explained. Anything that was not executed or not verified is stated in the solution itself.
 
-Status: chapter 1 (sections 1.1–1.4, 24 exercises) is complete; chapters 2–9 are in progress.
+Shared helpers are in `solutions/common/`: running Java on the Papyrus libraries, a local LLM client with a response cache, and a check of Structurizr DSL descriptions with the official CLI (the CLI itself is not part of the repository). Exercises that require the Papyrus GUI (2.4-3, 3.1-4) contain only a protocol and are marked as not done.
+
+Status: chapters 1–6, sections 7.1–7.3 and 8.1–8.2, and part of 8.3, 9.2 and 9.3 are solved (section 2.5 has no exercises).
+
+## Translation status
+
+| Part | Status |
+| --- | --- |
+| This README and the chapter READMEs | translated |
+| `solutions/ch01` … `solutions/ch09` | not yet translated (Ukrainian text) |

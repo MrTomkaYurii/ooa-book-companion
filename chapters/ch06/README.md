@@ -1,22 +1,22 @@
-# Розділ 6. Аналіз поведінки
+# Chapter 6. Behaviour analysis
 
-Артефакти наскрізного кейсу (платформа замовлення й доставки їжі) і програмні засоби розділу. Розв’язки практичних завдань — у [`solutions/ch06`](../../solutions/ch06/).
+Artefacts of the running case (a food ordering and delivery platform) and the software tools of the chapter. Solutions to the practical exercises are in [`solutions/ch06`](../../solutions/ch06/).
 
-## Підрозділи
+## Sections
 
-- 6.1. Діаграми діяльності та зв’язок з BPMN
-- 6.2. Системні діаграми послідовності та контракти операцій
-- 6.3. Автомати станів і точна семантика PSSM
-- 6.4. Генерація поведінкових моделей за допомогою LLM
-- 6.5. Дослідження 2022–2026 рр.: семантика і генерування поведінкових моделей
+- 6.1. Activity diagrams and their relation to BPMN
+- 6.2. System sequence diagrams and operation contracts
+- 6.3. State machines and precise PSSM semantics
+- 6.4. Generating behaviour models with LLMs
+- 6.5. Research 2022–2026: semantics and generation of behaviour models
 
-## Вміст теки `code/`
+## Contents of `code/`
 
-- `p61/` — 15 файлів (підрозділ 6.1)
-- `p62/` — 34 файлів (підрозділ 6.2)
-- `p63/` — 25 файлів (підрозділ 6.3)
-- `p64/` — 20 файлів (підрозділ 6.4)
-  - `higher_order.py` — Підрозділ 6.4. Мутанти другого порядку для автомата v6: чи маскує одна вада іншу.
-  - `mutate_behavior.py` — Підрозділ 6.4. Мутаційна оцінка оракулів для поведінкових моделей, згенерованих LLM.
+- `p61/` — 15 files (section 6.1)
+- `p62/` — 34 files (section 6.2)
+- `p63/` — 25 files (section 6.3)
+- `p64/` — 20 files (section 6.4)
+  - `higher_order.py` — Section 6.4. Second-order mutants for state machine v6: does one defect mask another?
+  - `mutate_behavior.py` — Section 6.4. Mutation score of the oracles for LLM-generated behaviour models.
 
-Інші файли (`.puml`, `.ocl`, `.uml`, `.json`, `.csv`, `*_output.txt`) — моделі кейсу та збережені результати запусків, на які посилається книга.
+Other files (`.puml`, `.ocl`, `.uml`, `.json`, `.csv`, `*_output.txt`) are the case models and the saved run results the book refers to.
