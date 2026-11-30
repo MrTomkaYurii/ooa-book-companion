@@ -88,5 +88,5 @@ Status: chapters 1–6, sections 7.1–7.3 and 8.1–8.2, and part of 8.3, 9.2 a
 | Part | Status |
 | --- | --- |
 | This README and the chapter READMEs | translated |
-| `solutions/ch01` … `solutions/ch04` | translated |
-| all other solution files (5.1 … 9.3) | not yet translated (Ukrainian text) |
+| `solutions/ch01` … `solutions/ch05` | translated |
+| all other solution files (6.1 … 9.3) | not yet translated (Ukrainian text) |
