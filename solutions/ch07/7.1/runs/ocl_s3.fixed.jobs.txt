@@ -1,0 +1,11 @@
+# Р1
+context Замовлення
+inv Р1: Платіж.allInstances()->forAll(p | p.сума.валюта = self.продавець.мінімальнаСума.валюта) and ПозиціяЗамовлення.allInstances()->forAll(pz | pz.ціна.валюта = self.продавець.мінімальнаСума.валюта)
+====
+# Р2
+context Доставка
+inv Р2: Доставка.allInstances()->forAll(d | d.фактичнийЧас = null implies d.курʼєр.доставки->forAll(d2 | d2.фактичнийЧас = null implies d2 = d))
+====
+# Р3
+context Замовлення
+inv Р3: if self.спосібОплати = СпосібОплати::готівка and self.статус <> СтатусЗамовлення::доставлено then Платіж.allInstances()->isEmpty() else true endif
