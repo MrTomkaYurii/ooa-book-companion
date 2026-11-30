@@ -90,11 +90,14 @@ for level in level_order:
             continue
         seen.add((a, b))
         out.append(f"        {ids[a]} -> {ids[b]} {q(label)}" + (f" {q(tech)}" if tech else ""))
-out += ["    }", "    views {",
-        f"        systemContext platform {q('Context')} {{ include * autolayout lr }}",
-        f"        container platform {q('Containers')} {{ include * autolayout tb }}",
-        f"        component {ids[ORDERS]} {q('OrdersComponents')} {{ include * autolayout lr }}",
-        "    }", "}"]
+out += ["    }", "    views {"]
+# кожна властивість подання — на окремому рядку: однорядковий блок Structurizr DSL не приймає
+for kind, element, key, layout in (("systemContext", "platform", "Context", "lr"),
+                                   ("container", "platform", "Containers", "tb"),
+                                   ("component", ids[ORDERS], "OrdersComponents", "lr")):
+    out += [f"        {kind} {element} {q(key)} {{", "            include *", f"            autolayout {layout}",
+            "        }"]
+out += ["    }", "}"]
 (ТУТ / "workspace.dsl").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
 
 total = sum(len(v) for v in rels.values())
