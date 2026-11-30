@@ -94,7 +94,7 @@ def fig215(els):
 dsl = (ТУТ / "workspace.dsl").read_text(encoding="utf-8")
 els, rels = parse(dsl)
 for level in ("Context", "Containers"):
-    puml, edges = view(els, rels, level, "платформа")
+    puml, edges = view(els, rels, level, "platform")
     (ТУТ / f"c4_{level.lower()}.puml").write_text(puml, encoding="utf-8")
     print(f"Подання {level}: зв’язків {len(edges)}")
 r = subprocess.run(["java", "-Djava.awt.headless=true", "-jar", str(JAR), "-charset", "UTF-8", "-tpng",
@@ -108,13 +108,13 @@ print(f"Залежності між контекстами: рис. 2.15 — {le
       f"лише на рис. 2.15 — {len(ref - mine)}, лише в C4 — {len(mine - ref)}")
 
 # перейменування контексту «Доставка» → «Логістика»: змінюється лише назва в оголошенні
-new = dsl.replace('доставка = container "Доставка"', 'доставка = container "Логістика"')
+new = dsl.replace('delivery = container "Доставка"', 'delivery = container "Логістика"')
 n_els, n_rels = parse(new)
 print(f"Перейменування «Доставка» → «Логістика»: рядків DSL змінено {changed(dsl, new) // 2}")
 for level in ("Context", "Containers"):
-    a, b = view(els, rels, level, "платформа")[0], view(n_els, n_rels, level, "платформа")[0]
+    a, b = view(els, rels, level, "platform")[0], view(n_els, n_rels, level, "platform")[0]
     print(f"  подання {level}: рядків змінено {changed(a, b) // 2} (генерується, вручну не редагується)")
 fig = (КОРІНЬ / "chapters/ch02/code/p23/models/contexts.puml").read_text(encoding="utf-8")
 print(f"  рис. 2.15 (окрема діаграма): рядок оголошення компонента треба правити вручну окремо; "
       f"рядків зі словом «Доставка»: {sum('Доставка' in l or 'Доставку' in l for l in fig.splitlines())}")
-print("  назви інтерфейсів, подій і псевдонім `доставка` не змінюються самі: «ДоставкуЗавершено» лишається в мітці зв’язку")
+print("  назви інтерфейсів, подій і ідентифікатор `delivery` не змінюються самі: «ДоставкуЗавершено» лишається в мітці зв’язку")

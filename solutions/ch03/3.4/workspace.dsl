@@ -56,8 +56,17 @@ workspace "Платформа доставки" {
         platform -> notify "Надсилає сповіщення" "HTTPS"
     }
     views {
-        systemContext platform "Context" { include * autolayout lr }
-        container platform "Containers" { include * autolayout tb }
-        component orders "OrdersComponents" { include * autolayout lr }
+        systemContext platform "Context" {
+            include *
+            autolayout lr
+        }
+        container platform "Containers" {
+            include *
+            autolayout tb
+        }
+        component orders "OrdersComponents" {
+            include *
+            autolayout lr
+        }
     }
 }
