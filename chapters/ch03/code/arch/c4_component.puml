@@ -1,0 +1,31 @@
+@startuml c4_component
+' Вид компонентів (C4, рівень 3) сервісу «Замовлення». Компоненти відповідають проєктним класам UC1 (підрозділ 1.4)
+' і автомату станів замовлення (підрозділи 2.3, 3.3).
+!include <C4/C4_Component>
+skinparam defaultFontName "Arial"
+
+Container(gateway, "API-шлюз", "шлюз")
+Container(catalog, "Сервіс «Каталог»", "Python")
+Container(payments, "Сервіс «Платежі»", "Python")
+ContainerQueue(broker, "Брокер подій", "брокер повідомлень")
+ContainerDb(db, "Бази даних сервісів", "реляційна СКБД")
+
+Container_Boundary(orders, "Сервіс «Замовлення»") {
+  Component(controller, "КонтролерОформлення", "клас «control»", "Системна операція оформити_замовлення (UC1)")
+  Component(machine, "АвтоматЗамовлення", "автомат станів", "Життєвий цикл замовлення (рис. 3.12)")
+  Component(repo, "РепозиторійЗамовлень", "клас «repository»", "Збереження замовлень")
+  Component(catalogClient, "КлієнтКаталогу", "адаптер", "Ціни й наявність товарів")
+  Component(paymentEvents, "ОбробникПодійОплати", "підписник", "Подія ЗамовленняОплачено → платіжПідтверджено")
+}
+
+Rel(gateway, controller, "оформити_замовлення, скасувати", "HTTP")
+Rel(controller, catalogClient, "Перевіряє ціни")
+Rel(catalogClient, catalog, "Ціни й наявність", "HTTP")
+Rel(controller, machine, "Подія оформити")
+Rel(controller, repo, "Зберігає замовлення")
+Rel(controller, payments, "Ініціює оплату", "HTTP")
+Rel(broker, paymentEvents, "ЗамовленняОплачено")
+Rel(paymentEvents, machine, "Сигнал платіжПідтверджено")
+Rel(machine, repo, "Зберігає стан")
+Rel(repo, db, "Читає й пише", "SQL")
+@enduml

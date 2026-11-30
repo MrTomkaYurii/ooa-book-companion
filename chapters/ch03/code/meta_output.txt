@@ -1,0 +1,17 @@
+1. Метамодель UML (Eclipse UML2, простір імен http://www.eclipse.org/uml2/5.0.0/UML)
+   метакласів: 243 (абстрактних 50, конкретних 193); переліків: 13; типів даних: 0
+   власних властивостей метакласів: атрибутів 112, посилань 482
+2. Метаклас Class: глибина ієрархії узагальнень 7
+   предки (12): EncapsulatedClassifier StructuredClassifier Classifier Namespace NamedElement Element RedefinableElement Type PackageableElement ParameterableElement TemplateableElement BehavioredClassifier
+   властивостей: власних 6, усього з успадкованими 52
+3. Розподіл метакласів за глибиною ієрархії: {0=2, 1=15, 2=23, 3=40, 4=39, 5=39, 6=42, 7=20, 8=14, 9=7, 10=2}
+   найглибший: ProtocolStateMachine (10)
+4. Метакласи з найбільшою кількістю нащадків (прямих підкласів):
+   Action                   23
+   NamedElement             18
+   Element                  15
+   DirectedRelationship     11
+   PackageableElement       10
+   RedefinableElement       9
+5. Стандартний профіль StandardProfile: стереотипів 33
+   Auxiliary→Class, Call→Usage, Create→BehavioralFeature/Usage, Derive→Abstraction, Destroy→BehavioralFeature, Document→Artifact, Entity→Component, Executable→Artifact, File→Artifact, Focus→Class, Framework→Package, Implement→Component, ImplementationClass→Class, Instantiate→Usage, Library→Artifact, Metaclass→Class, ModelLibrary→Package, Process→Component, Realization→Classifier, Refine→Abstraction, Responsibility→Usage, Script→Artifact, Send→Usage, Service→Component, Source→Artifact, Specification→Classifier, Subsystem→Component, Trace→Abstraction, Type→Class, Utility→Class, BuildComponent→Component, Metamodel→Model, SystemModel→Model

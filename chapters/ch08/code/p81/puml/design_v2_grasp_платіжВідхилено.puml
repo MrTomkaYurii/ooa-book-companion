@@ -1,0 +1,13 @@
+@startuml design_v2_grasp_платіжВідхилено
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+actor "Актор" as Система
+participant "КонтролерОплати" as КонтролерОплати <<control>>
+participant "Замовлення" as Замовлення
+Система -> КонтролерОплати : платіжВідхилено(замовлення, причина)
+КонтролерОплати -> Замовлення : перевіритиОчікуванняОплати()
+@enduml

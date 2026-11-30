@@ -1,0 +1,34 @@
+@startuml design_uc1_sequence
+' Проєктна діаграма послідовності для системної операції оформити_замовлення (UC1).
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam sequenceMessageAlign left
+hide footbox
+
+actor Клієнт as K
+participant ":КонтролерОформлення" as C
+participant ":РепозиторійЗамовлень" as R
+participant ":Каталог" as CAT
+participant "з : Замовлення" as Z
+participant "п : ПозиціяЗамовлення" as P
+
+K -> C : оформити_замовлення(клієнт_ід, продавець_ід, рядки)
+activate C
+C -> R : наступний_номер()
+R --> C : номер
+C -> Z ** : create(номер, клієнт_ід, продавець_ід)
+loop для кожного (товар_ід, кількість) у рядки
+  C -> CAT : знайти_товар(товар_ід)
+  CAT --> C : товар
+  C -> Z : додати(товар, кількість)
+  activate Z
+  Z -> P ** : create(товар.ід, кількість, товар.ціна)
+  deactivate Z
+end
+C -> Z : оформити()
+C -> R : зберегти(з)
+C --> K : з
+deactivate C
+@enduml

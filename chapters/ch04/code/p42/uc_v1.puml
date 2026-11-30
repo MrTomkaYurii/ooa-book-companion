@@ -1,0 +1,51 @@
+@startuml uc_v1
+' Чернетка діаграми прецедентів платформи доставки (версія 1) — до перевірки (підрозділ 4.2).
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+left to right direction
+
+actor "Клієнт" as Клієнт
+actor "Продавець" as Продавець
+actor "Курʼєр" as Курʼєр
+actor "Адміністратор" as Адміністратор
+actor "Система" as Система
+actor "Платіжний провайдер" as ПП
+
+rectangle "Платформа доставки" {
+  usecase "UC1 Оформити замовлення" as UC1
+  usecase "UC2 Оплатити замовлення" as UC2
+  usecase "UC3 Призначити курʼєра" as UC3
+  usecase "UC4 Підтвердити доставку" as UC4
+  usecase "UC5 Скасувати замовлення" as UC5
+  usecase "Відстежити замовлення" as UCa
+  usecase "Увійти в систему" as UCb
+  usecase "Перевірити мінімальну суму" as UCc
+  usecase "Розрахувати суму" as UCd
+  usecase "Натиснути «Оплатити»" as UCe
+  usecase "Компенсація продавцю" as UCf
+  usecase "Створити товар" as UCg
+  usecase "Редагувати товар" as UCh
+  usecase "Видалити товар" as UCi
+  usecase "Керувати користувачами" as UCj
+}
+
+Клієнт -- UC1
+Клієнт -- UC2
+Клієнт -- UC5
+UC2 -- ПП
+Система -- UC3
+Курʼєр -- UC4
+Продавець -- UCg
+Продавець -- UCh
+Продавець -- UCi
+Адміністратор -- UCj
+Клієнт -- Продавець
+UC1 ..> UCb : <<include>>
+UC2 ..> UCb : <<include>>
+UC1 ..> UCc : <<include>>
+UCc ..> UCd : <<include>>
+UC2 ..> UCe : <<include>>
+UCf ..> UC5 : <<extend>>
+@enduml

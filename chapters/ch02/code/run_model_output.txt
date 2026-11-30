@@ -1,0 +1,25 @@
+1. Валідація моделі за обмеженнями метамоделі UML: зауважень 0
+2. Збережено XMI: platform.uml; елементів моделі: 90
+3. Метарівні: елемент моделі (M1) → метаклас UML (M2) → метаклас метаметамоделі (M3)
+   Замовлення             → Class            → EClass
+   сума                   → Property         → EClass
+   СтатусЗамовлення       → Enumeration      → EClass
+   Гроші                  → DataType         → EClass
+   String                 → PrimitiveType    → EClass
+   містить                → Association      → EClass
+4. Навмисні порушення та відповідь валідатора:
+   • кратність [2..1] атрибута ПозиціяЗамовлення.знижка: зауважень 1
+       The upper bound of multiplicity element «ПлатформаДоставки::МодельПредметноїОбласті::ПозиціяЗамовлення::знижка» is not greater than or equal to its lower bound.
+   • кінець композиції з боку цілого має кратність [1..*]: зауважень 1
+       The multiplicity of composite aggregation «ПлатформаДоставки::МодельПредметноїОбласті::містить::замовлення» has an upper bound greater than 1.
+   • цикл узагальнень Замовлення ↔ Товар: зауважень 2
+       Classifier «ПлатформаДоставки::МодельПредметноїОбласті::Замовлення» is both a transitively general and transitively specific classifier of the same classifier.
+       Classifier «ПлатформаДоставки::МодельПредметноїОбласті::Товар» is both a transitively general and transitively specific classifier of the same classifier.
+   • два атрибути «телефон» у класі Клієнт: зауважень 3
+       Named element «ПлатформаДоставки::МодельПредметноїОбласті::Клієнт::телефон» is not distinguishable from all other members of namespace «ПлатформаДоставки::МодельПредметноїОбласті::Клієнт».
+       Named element «ПлатформаДоставки::МодельПредметноїОбласті::Клієнт::телефон» is not distinguishable from all other members of namespace «ПлатформаДоставки::МодельПредметноїОбласті::Клієнт».
+       Not all the members of namespace «ПлатформаДоставки::МодельПредметноїОбласті::Клієнт» are distinguishable within it.
+   після вилучення порушень зауважень: 0
+5. Згенеровано generated_domain.py: рядків 60
+
+6. M0: створено об'єкти за згенерованими класами: замовлення 1024, позицій 1, статус створено

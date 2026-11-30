@@ -1,0 +1,7 @@
+order.alf: рядків 39; синтаксичних помилок 0
+javaisms.alf: рядків 8; синтаксичних помилок 5
+   рядок 3: mismatched input '=' expecting ':'
+   рядок 3: mismatched input '0' expecting ')'
+   рядок 3: no viable alternative at input '++'
+   рядок 3: no viable alternative at input ')'
+   рядок 3: missing ';' at '{'

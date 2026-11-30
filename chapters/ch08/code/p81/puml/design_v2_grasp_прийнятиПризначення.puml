@@ -1,0 +1,15 @@
+@startuml design_v2_grasp_прийнятиПризначення
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+actor "Актор" as Система
+participant "КонтролерДоставки" as КонтролерДоставки <<control>>
+participant "Замовлення" as Замовлення
+participant "Доставка" as Доставка
+Система -> КонтролерДоставки : прийнятиПризначення(замовлення, курʼєр)
+КонтролерДоставки -> Замовлення : призначитиКурʼєра(курʼєр)
+Замовлення -> Доставка : призначити(курʼєр)\n<size:10>[звʼязати Доставка.курʼєр]</size>
+@enduml

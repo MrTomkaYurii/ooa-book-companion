@@ -1,0 +1,4 @@
+activity Bad(in n: Integer): Integer {
+  let x Integer = n + ;
+  return x
+}

@@ -1,0 +1,32 @@
+@startuml class_ancestors
+abstract class EncapsulatedClassifier
+abstract class StructuredClassifier
+abstract class Classifier
+abstract class Namespace
+abstract class NamedElement
+abstract class Element
+abstract class RedefinableElement
+abstract class Type
+abstract class PackageableElement
+abstract class ParameterableElement
+abstract class TemplateableElement
+abstract class BehavioredClassifier
+abstract class Class <<конкретний>>
+StructuredClassifier <|-- EncapsulatedClassifier
+Classifier <|-- StructuredClassifier
+Namespace <|-- Classifier
+RedefinableElement <|-- Classifier
+Type <|-- Classifier
+TemplateableElement <|-- Classifier
+NamedElement <|-- Namespace
+Element <|-- NamedElement
+NamedElement <|-- RedefinableElement
+PackageableElement <|-- Type
+NamedElement <|-- PackageableElement
+ParameterableElement <|-- PackageableElement
+Element <|-- ParameterableElement
+Element <|-- TemplateableElement
+Classifier <|-- BehavioredClassifier
+EncapsulatedClassifier <|-- Class
+BehavioredClassifier <|-- Class
+@enduml

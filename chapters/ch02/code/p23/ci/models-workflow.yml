@@ -1,0 +1,23 @@
+# Шаблон робочого процесу GitHub Actions: .github/workflows/models.yml
+name: models
+on:
+  pull_request:
+    paths: ["models/**", "order.py", "ci/models.json"]
+jobs:
+  check-models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "21"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Тести коду
+        run: python -m unittest -v test_order
+      - name: Перевірка моделей
+        run: python tools/model_ci.py .
+      - name: Звіт про зміни моделі
+        if: always()
+        run: python tools/model_diff.py models/domain_v1.puml models/domain_v2.puml >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: {name: model-diagrams, path: ci/svg}

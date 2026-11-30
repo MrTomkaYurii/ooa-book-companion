@@ -1,0 +1,4 @@
+activity Probe(in n: Integer): Integer {
+  let x: Integer = n + 1;
+  return x;
+}

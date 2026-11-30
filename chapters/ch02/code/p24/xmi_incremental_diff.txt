@@ -1,0 +1,15 @@
+@@ -66,0 +67,4 @@
++      <ownedAttribute xmi:id="_7tsGkOovEfGLJaIlDZIa-g" name="мінімальнаСума" type="_6flVCeovEfGFBuzv8Vk06Q">
++        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_7tvJ4OovEfGLJaIlDZIa-g" value="1"/>
++        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_7tvJ4eovEfGLJaIlDZIa-g" value="1"/>
++      </ownedAttribute>
+@@ -102,2 +106 @@
+-      <ownedAttribute xmi:id="_6flU8eovEfGFBuzv8Vk06Q" name="транспорт">
+-        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
++      <ownedAttribute xmi:id="_6flU8eovEfGFBuzv8Vk06Q" name="транспорт" type="_7tvJ4uovEfGLJaIlDZIa-g">
+@@ -235,0 +239,5 @@
++    </packagedElement>
++    <packagedElement xmi:type="uml:Enumeration" xmi:id="_7tvJ4uovEfGLJaIlDZIa-g" name="Транспорт">
++      <ownedLiteral xmi:id="_7tvw8OovEfGLJaIlDZIa-g" name="пішки"/>
++      <ownedLiteral xmi:id="_7tvw8eovEfGLJaIlDZIa-g" name="велосипед"/>
++      <ownedLiteral xmi:id="_7tvw8uovEfGLJaIlDZIa-g" name="автомобіль"/>

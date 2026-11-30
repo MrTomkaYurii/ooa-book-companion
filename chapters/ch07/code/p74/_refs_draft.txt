@@ -1,0 +1,39 @@
+## Список використаних джерел до підрозділу 7.4
+
+*Оформлено відповідно до ДСТУ 8302:2015.*
+
+1. Abukhalaf S., Hamdaqa M., Khomh F. On Codex Prompt Engineering for OCL Generation: An Empirical Study. *2023 IEEE/ACM 20th International Conference on Mining Software Repositories (MSR 2023)*. Los Alamitos : IEEE Computer Society, 2023. P. 148–157. arXiv:2303.16244.
+2. Abukhalaf S., Hamdaqa M., Khomh F. PathOCL: Path-Based Prompt Augmentation for OCL Generation with GPT-4. *2024 IEEE/ACM First International Conference on AI Foundation Models and Software Engineering (FORGE 2024)*. 2024. arXiv:2405.12450.
+3. Al-Shami H., Malik R., Ala-Laurinaho R., Vepsäläinen J., Viitala R. Automated Semantic Fault Localization in SysML v2: A Human-in-the-Loop Framework Using Knowledge-Graph Augmented LLMs. arXiv:2606.23395. 2026.
+4. Ammann P., Offutt J. Introduction to Software Testing. 2nd ed. Cambridge : Cambridge University Press, 2016. 364 p.
+5. Attarwala H., Chouchen M., Hamdaqa M., Alam O. Why Do LLMs Fail at OCL Generation? A Graph Reasoning Perspective. arXiv:2609.26122. 2026.
+6. Bajwa I. S., Lee M. G., Bordbar B. Translating natural language constraints to OCL. *Journal of King Saud University – Computer and Information Sciences*. 2012. Vol. 24. P. 117–128.
+7. Brown T. B., Mann B., Ryder N., Subbiah M. et al. Language Models are Few-Shot Learners. *Advances in Neural Information Processing Systems 33 (NeurIPS 2020)*. 2020. P. 1877–1901.
+8. Cabot J., Delgado D., Burgueño L. Combining OCL and natural language: a call for a community effort. *Proceedings of the 25th International Conference on Model Driven Engineering Languages and Systems: Companion Proceedings (MODELS 2022)*. New York : ACM, 2022. P. 908–912. DOI: 10.1145/3550356.3561542.
+9. Cámara J., Troya J., Burgueño L., Vallecillo A. On the assessment of generative AI in modeling tasks: an experience report with ChatGPT and UML. *Software and Systems Modeling*. 2023. Vol. 22. P. 781–793. DOI: 10.1007/s10270-023-01105-5.
+10. Chen M., Tworek J., Jun H., Yuan Q. et al. Evaluating Large Language Models Trained on Code. arXiv:2107.03374. 2021.
+11. Chou C. Y., Aydemir F. B., Dalpiaz F. A Comparative Study of Large and Small Language Models for Domain Model Extraction. *Requirements Engineering: Foundation for Software Quality (REFSQ 2026)*. 2026.
+12. Di Rocco J., Di Ruscio D., Di Sipio C., Nguyen P. T., Rubei R. On the use of Large Language Models in Model-Driven Engineering. arXiv:2410.17370. 2024.
+13. Formal T., Piwowarski B., Clinchant S. SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking. *Proceedings of the 44th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR 2021)*. New York : ACM, 2021. DOI: 10.1145/3404835.3463098.
+14. Gogolla M., Büttner F., Richters M. USE: A UML-based specification environment for validating UML and OCL. *Science of Computer Programming*. 2007. Vol. 69, No. 1–3. P. 27–34. DOI: 10.1016/j.scico.2007.01.013.
+15. Jaccard P. The distribution of the flora in the alpine zone. *New Phytologist*. 1912. Vol. 11, No. 2. P. 37–50.
+16. Ji Z., Lee N., Frieske R., Yu T. et al. Survey of Hallucination in Natural Language Generation. *ACM Computing Surveys*. 2023. Vol. 55, No. 12. Article 248. DOI: 10.1145/3571730.
+17. LaVoie C., Lugo E. A., Topcu T. G., Kara L. B. Natural-Language to SysMLv2 Translation via Conformance-Driven Iterative Refinement. arXiv:2607.14162. 2026.
+18. Lewis P., Perez E., Piktus A., Petroni F. et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. *Advances in Neural Information Processing Systems 33 (NeurIPS 2020)*. 2020.
+19. Li K. C., Zolfaghari V., Petrovic N., Pan F., Knoll A. Optimizing Retrieval Augmented Generation for Object Constraint Language. *First Workshop on Large Language Models for Generative Software Engineering (LLM4SE 2025)*. 2025. arXiv:2505.13129.
+20. Liang J., Liang P., Wang C. UML Class Diagram Evaluation and Repair Strategies based on LLMs. arXiv:2608.28800. 2026.
+21. Liu P., Yuan W., Fu J., Jiang Z. et al. Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing. *ACM Computing Surveys*. 2023. Vol. 55, No. 9. Article 195. DOI: 10.1145/3560815.
+22. Mazur L., Petrovic N., Miranda J. P., Radermacher A. et al. Querying Large Automotive Software Models: Agentic vs. Direct LLM Approaches. arXiv:2506.13171. 2025.
+23. McNemar Q. Note on the sampling error of the difference between correlated proportions or percentages. *Psychometrika*. 1947. Vol. 12, No. 2. P. 153–157. DOI: 10.1007/BF02295996.
+24. OMG Object Constraint Language (OCL) : specification. Version 2.4. Object Management Group, 2014. Document number formal/14-02-03. URL: https://www.omg.org/spec/OCL/2.4/
+25. OMG Unified Modeling Language (OMG UML) : specification. Version 2.5.1. Object Management Group, 2017. Document number formal/17-12-05. URL: https://www.omg.org/spec/UML/2.5.1/
+26. Pan F., Zolfaghari V., Wen L., Petrovic N., Lin J., Knoll A. Generative AI for OCL Constraint Generation: Dataset Collection and LLM Fine-tuning. Munich : Technical University of Munich, 2024. URL: https://mediatum.ub.tum.de/doc/1760400/1760400.pdf <!-- ПЕРЕВІРИТИ: площадка IEEE (документ 10741141 за посиланням у [19]) -->
+27. Poesia G., Polozov O., Le V., Tiwari A. et al. Synchromesh: Reliable code generation from pre-trained language models. *International Conference on Learning Representations (ICLR 2022)*. 2022. arXiv:2201.11227.
+28. Rahmanian M., Khomh F., Yu Y., Sami A. Tracing Hallucinations in LLM Reasoning for UML Class Diagram Generation: An Empirical Taxonomy and Mitigation Study. arXiv:2610.30946. 2026.
+29. Robertson S., Zaragoza H. The Probabilistic Relevance Framework: BM25 and Beyond. *Foundations and Trends in Information Retrieval*. 2009. Vol. 3, No. 4. P. 333–389. DOI: 10.1561/1500000019.
+30. Salemi S., Selamat A., Penhaker M. A model transformation framework to increase OCL usability. *Journal of King Saud University – Computer and Information Sciences*. 2016. Vol. 28, No. 1. P. 13–26.
+31. Văduva A., Andreescu A., Oprea S., Bâra A. Code2UML: Agentic LLMs with context engineering for scalable software visualization. arXiv:2605.24453. 2026.
+32. Wahler M. Using Patterns to Develop Consistent Design Constraints : doctoral thesis. Zürich : ETH Zurich, 2008.
+33. Wei J., Wang X., Schuurmans D., Bosma M. et al. Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. *Advances in Neural Information Processing Systems 35 (NeurIPS 2022)*. 2022. arXiv:2201.11903.
+34. Willard B. T., Louf R. Efficient Guided Generation for Large Language Models. arXiv:2307.09702. 2023.
+35. Yang A., Li A., Yang B., Zhang B. et al. Qwen3 Technical Report. arXiv:2505.09388. 2025.
