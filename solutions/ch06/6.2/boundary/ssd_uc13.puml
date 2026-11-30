@@ -1,0 +1,11 @@
+@startuml ssd_uc13
+' прецедент: UC13
+skinparam monochrome true
+hide footbox
+actor "Платіжний провайдер" as П
+participant ":Платформа доставки" as С <<система>>
+loop повторна доставка події
+  П -> С : обробитиСкасуванняЗамовлення(подія)
+  С --> П : прийнято
+end
+@enduml
