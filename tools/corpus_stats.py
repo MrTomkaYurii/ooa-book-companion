@@ -2,7 +2,7 @@
 
 Використання:  python tools/corpus_stats.py [--json out.json]
 
-Джерела: articles/metadata.json (назва + анотація для всіх 104 праць) і articles/_text/<код>.txt
+Джерела: articles/metadata.json (назва + анотація для всіх праць корпусу) і articles/_text/<код>.txt
 (повні тексти, де є). Праця «згадує» вид діаграми, якщо відповідний шаблон трапляється в назві
 чи анотації (рівень «фокус») або щонайменше 3 рази в повному тексті (рівень «використання»).
 """
@@ -13,7 +13,11 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ART = ROOT / "articles"
+# Корпус статей не публікується разом з репозиторієм (авторські права на PDF): змінна OOA_ARTICLES,
+# інакше articles/ у репозиторії або поруч із ним (структура робочого проєкту книги).
+import os  # noqa: E402
+ART = Path(os.environ.get("OOA_ARTICLES") or next((p for p in (ROOT / "articles", ROOT.parent / "articles")
+                                                   if (p / "metadata.json").exists()), ROOT / "articles"))
 
 DIAGRAMS = {
     "класів": r"class[- ]diagram|class model|domain model",
