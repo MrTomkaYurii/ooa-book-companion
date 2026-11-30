@@ -1,0 +1,51 @@
+@startuml fig4_7_uc_metamodel
+' Рис. 4.7 — Фрагмент метамоделі UML 2.5.1 для прецедентів (пакет UseCases; спрощено, лише основні властивості)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+hide empty members
+hide circle
+hide methods
+skinparam nodesep 40
+skinparam ranksep 45
+
+abstract class BehavioredClassifier
+abstract class Classifier
+abstract class DirectedRelationship
+abstract class RedefinableElement
+class UseCase
+class Actor
+class Include
+class Extend
+class ExtensionPoint
+class Constraint
+
+Classifier <|-- BehavioredClassifier
+BehavioredClassifier <|-- UseCase
+BehavioredClassifier <|-- Actor
+DirectedRelationship <|-- Include
+DirectedRelationship <|-- Extend
+RedefinableElement <|-- ExtensionPoint
+
+UseCase "*" -- "*" Classifier : subject\n/ useCase
+Classifier "0..1" *-- "*" UseCase : ownedUseCase >
+UseCase "1" *-- "*" Include : include >
+Include "*" --> "1" UseCase : addition
+UseCase "1" *-- "*" Extend : extend >
+Extend "*" --> "1" UseCase : extendedCase
+Extend "*" --> "1..*" ExtensionPoint : extensionLocation
+Extend "0..1" *-- "0..1" Constraint : condition
+UseCase "1" *-- "*" ExtensionPoint : extensionPoint >
+note bottom of Actor
+  лише бінарні асоціації
+  з UseCase, Class, Component;
+  обов'язкове ім'я
+end note
+note bottom of Include
+  без циклів
+  (прецедент не може
+  включати сам себе)
+end note
+@enduml

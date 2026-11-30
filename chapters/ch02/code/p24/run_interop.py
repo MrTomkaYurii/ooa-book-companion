@@ -1,7 +1,7 @@
 """Підрозділ 2.4. Експеримент взаємодії інструментів: одна модель предметної області (версії 1 і 2)
 у трьох форматах — PlantUML, Mermaid, XMI (Eclipse UML2 / Papyrus).
 
-Запуск з кореня проєкту:  python book/ch02/code/p24/run_interop.py
+Запуск з кореня проєкту:  python chapters/ch02/code/p24/run_interop.py
 """
 import difflib
 import os
@@ -18,7 +18,7 @@ sys.path.insert(0, str(КОРІНЬ / "tools"))
 from model_diff import diff  # noqa: E402
 from puml_convert import to_mermaid, to_tsv  # noqa: E402
 
-PLUG = КОРІНЬ / "tools/papyrus/Papyrus/plugins"
+PLUG = Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools")) / "papyrus/Papyrus/plugins"
 ПРЕФІКСИ = ["org.eclipse.uml2.uml_", "org.eclipse.uml2.uml.resources_", "org.eclipse.uml2.common_",
             "org.eclipse.uml2.types_", "org.eclipse.emf.ecore_", "org.eclipse.emf.common_",
             "org.eclipse.emf.ecore.xmi_", "org.eclipse.emf.mapping.ecore2xml_", "org.eclipse.uml2.uml.profile.standard_", "org.eclipse.emf.compare_", "com.google.guava_",
@@ -30,10 +30,10 @@ BIN.mkdir(exist_ok=True)
 ENV = dict(os.environ, JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8")
 OUT = ТУТ / "out"
 OUT.mkdir(exist_ok=True)
-MODELS = КОРІНЬ / "book/ch02/code/p23/models"
-PLANTUML = ["java", "-Djava.awt.headless=true", "-jar", str(КОРІНЬ / "tools/plantuml.jar"), "-charset", "UTF-8"]
-MMDC = ["node", str(КОРІНЬ / "tools/mermaid/node_modules/@mermaid-js/mermaid-cli/src/cli.js"),
-        "-p", str(КОРІНЬ / "tools/mermaid/puppeteer.json"), "-t", "neutral", "-s", "2"]
+MODELS = КОРІНЬ / "chapters/ch02/code/p23/models"
+PLANTUML = ["java", "-Djava.awt.headless=true", "-jar", str(Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools")) / "plantuml.jar"), "-charset", "UTF-8"]
+MMDC = ["node", str(Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools")) / "mermaid/node_modules/@mermaid-js/mermaid-cli/src/cli.js"),
+        "-p", str(Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools")) / "mermaid/puppeteer.json"), "-t", "neutral", "-s", "2"]
 
 r = subprocess.run(["java", "-jar", str(ECJ), "--release", "21", "-encoding", "UTF-8", "-nowarn", "-cp", CP,
                     "-d", str(BIN), str(ТУТ / "PumlToXmi.java"), str(ТУТ / "XmiEdit.java"), str(ТУТ / "XmiCompare.java")], capture_output=True, env=ENV)

@@ -14,9 +14,9 @@
 Автомат (order_states_v6.puml) і контракти (.ct) — у каркасі лише облік, переклад — TODO.
 
 Команди:
-  python book/ch09/code/p93/uml2sysml.py translate   # out/domain_v6.sysml
-  python book/ch09/code/p93/uml2sysml.py report      # out/coverage.json + таблиця в консоль
-  python book/ch09/code/p93/uml2sysml.py llm --dry-run   # лише готує запит до qwen3:14b (Ollama), НЕ надсилає
+  python chapters/ch09/code/p93/uml2sysml.py translate   # out/domain_v6.sysml
+  python chapters/ch09/code/p93/uml2sysml.py report      # out/coverage.json + таблиця в консоль
+  python chapters/ch09/code/p93/uml2sysml.py llm --dry-run   # лише готує запит до qwen3:14b (Ollama), НЕ надсилає
 
 Синтаксис SysML v2 скрипт не валідує; перевірка — локально в SysML v2 Pilot Implementation (якщо встановлено).
 Дані кейсу назовні не відправляються.

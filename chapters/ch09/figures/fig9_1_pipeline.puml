@@ -1,0 +1,47 @@
+@startuml fig9_1_pipeline
+' Рис. 9.1 — Наскрізний конвеєр аналізу з LLM-асистентом і оракулами (підрозділ 9.1)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+left to right direction
+rectangle "Вимоги,\nпрецеденти\n(розділ 4)" as R
+rectangle "Глосарій\n(5.1)" as G
+rectangle "Модель\nпредметної\nобласті (5.2–5.4)" as D
+rectangle "Поведінка:\nдіяльність, SSD,\nконтракти, автомат\n(розділ 6)" as B
+rectangle "Обмеження OCL\n(розділ 7)" as O
+rectangle "Проєкт:\nрозподіл\nобовʼязків (8.1)" as P
+rectangle "Код і перевірки\n(8.2)" as C
+R --> G
+G --> D
+D --> B
+B --> O
+O --> P
+P --> C
+note bottom of D
+  оракули: метамодель,
+  обґрунтованість текстом,
+  глосарій (4.4, 5.1)
+  людина: кратності, звʼязки
+end note
+note bottom of B
+  оракули: статичні правила,
+  виконання сценаріїв (6.4)
+  людина: числа, час, дії
+end note
+note bottom of O
+  оракули: Eclipse OCL,
+  простір знімків (7.4)
+  людина: межі, терміни
+end note
+note bottom of P
+  оракул: grasp_check (8.1)
+  + зайві обовʼязки, сеттери
+  людина: структура контролерів
+end note
+note bottom of C
+  оракули: тести з моделі,
+  мутації, узгодженість (8.2–8.3)
+  людина: складені зміни
+end note
+@enduml

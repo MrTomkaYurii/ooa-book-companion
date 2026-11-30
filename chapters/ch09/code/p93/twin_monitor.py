@@ -10,7 +10,7 @@
        («двійник розійшовся з оригіналом»);
   Р4 — замовлення не завершене на кінець журналу довше за SLA.
 
-  python book/ch09/code/p93/twin_monitor.py            # out/twin_report.txt, out/twin_report.json
+  python chapters/ch09/code/p93/twin_monitor.py            # out/twin_report.txt, out/twin_report.json
 
 Журнал подій — синтетичний (out/twin_events.json створюється скриптом), побудований так, щоб
 містити і нормальні потоки (ш1, ш2 з 6.3), і відхилення, характерні для експлуатації.

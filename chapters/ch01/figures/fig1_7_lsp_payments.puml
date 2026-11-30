@@ -1,0 +1,102 @@
+@startuml fig1_7_lsp_payments
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 16
+skinparam Padding 3
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #111111
+skinparam ArrowFontColor #111111
+skinparam ArrowFontSize 15
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #F2F2F2
+skinparam ClassBorderColor #111111
+skinparam ClassBorderThickness 1.2
+skinparam ClassFontColor #111111
+skinparam ClassFontSize 17
+skinparam ClassAttributeFontColor #111111
+skinparam ClassAttributeFontSize 16
+skinparam ClassStereotypeFontColor #222222
+skinparam ClassStereotypeFontSize 15
+skinparam PackageBackgroundColor #FFFFFF
+skinparam PackageBorderColor #222222
+skinparam PackageBorderThickness 1.2
+skinparam PackageFontColor #111111
+skinparam PackageFontSize 17
+skinparam NoteBackgroundColor #F7F7F7
+skinparam NoteBorderColor #333333
+skinparam NoteFontColor #111111
+skinparam NoteFontSize 15
+skinparam SequenceLifeLineBorderColor #222222
+skinparam SequenceLifeLineBackgroundColor #EDEDED
+skinparam SequenceParticipantBackgroundColor #F2F2F2
+skinparam SequenceParticipantBorderColor #111111
+skinparam SequenceParticipantFontColor #111111
+skinparam SequenceParticipantFontSize 16
+skinparam SequenceActorBorderColor #111111
+skinparam SequenceActorBackgroundColor #F2F2F2
+skinparam SequenceActorFontColor #111111
+skinparam SequenceActorFontSize 16
+skinparam SequenceGroupBackgroundColor #FFFFFF
+skinparam SequenceGroupBodyBackgroundColor #FFFFFF
+skinparam SequenceGroupBorderColor #222222
+skinparam SequenceGroupFontColor #111111
+skinparam SequenceGroupFontSize 15
+skinparam SequenceGroupHeaderFontSize 15
+skinparam ActivityBackgroundColor #F7F7F7
+skinparam ActivityBorderColor #111111
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #111111
+skinparam StateBackgroundColor #F7F7F7
+skinparam StateBorderColor #111111
+skinparam ComponentBackgroundColor #F7F7F7
+skinparam ComponentBorderColor #111111
+
+' Рис. 1.7 — Ієрархія платежів: порушення LSP (а) і проєкт за можливостями (б) (UML 2.5.1).
+skinparam nodesep 24
+skinparam ranksep 28
+hide circle
+hide empty members
+
+package "а) Порушення контракту базового типу (LSP)" as A {
+  abstract class Платіж {
+    +сплачено : Гроші
+    +повернено : Гроші
+    +{abstract} повернути(сума : Гроші)
+  }
+  class ПлатіжКарткою {
+    +повернути(сума : Гроші)
+  }
+  class ПлатіжГотівкою {
+    +повернути(сума : Гроші)
+  }
+  note right of ПлатіжГотівкою
+    завжди викидає
+    NotImplementedError —
+    передумова посилена
+    до «false»
+  end note
+  Платіж <|-- ПлатіжКарткою
+  Платіж <|-- ПлатіжГотівкою
+}
+
+package "б) Ієрархія за можливостями" as B {
+  abstract class Оплата {
+    +сплачено : Гроші
+  }
+  interface Повертана <<interface>> {
+    +повернути(сума : Гроші)
+  }
+  class ОплатаКарткою {
+    +повернено : Гроші
+    +повернути(сума : Гроші)
+  }
+  class ОплатаГотівкою
+  Оплата <|-- ОплатаКарткою
+  Оплата <|-- ОплатаГотівкою
+  Повертана <|.. ОплатаКарткою
+}
+
+A -[hidden]down- B
+ПлатіжГотівкою -[hidden]down- Оплата
+@enduml

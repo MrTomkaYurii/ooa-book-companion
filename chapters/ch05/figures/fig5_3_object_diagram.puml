@@ -1,0 +1,67 @@
+@startuml fig5_3_object_diagram
+' Рис. 5.3 — Діаграма об'єктів: стан системи для одного замовлення
+' Нотація: UML 2.5.1, InstanceSpecification (ім'я : Класифікатор), слоти «атрибут = значення».
+' Значення DataType «Гроші» подано скорочено як «сума валюта».
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam nodesep 50
+skinparam ranksep 45
+
+object "олена : Клієнт" as k {
+  імʼя = "Олена"
+}
+object "з1024 : Замовлення" as z {
+  номер = "1024"
+  статус = оплачено
+  сума = 385.00 UAH
+}
+object "п1 : ПозиціяЗамовлення" as p1 {
+  кількість = 2
+  ціна = 150.00 UAH
+}
+object "п2 : ПозиціяЗамовлення" as p2 {
+  кількість = 1
+  ціна = 85.00 UAH
+}
+object "борщ : Товар" as t1 {
+  назва = "Борщ"
+  ціна = 160.00 UAH
+}
+object "пампушки : Товар" as t2 {
+  назва = "Пампушки"
+  ціна = 85.00 UAH
+}
+object "кухня : Продавець" as s {
+  назва = "Кухня на Подолі"
+}
+object "пл1 : Платіж" as pay {
+  сума = 385.00 UAH
+  спосіб = картка
+}
+object "д1 : Доставка" as d {
+  плановийЧас = 2026-11-20T19:00
+}
+object "андрій : Курʼєр" as c {
+  транспорт = "велосипед"
+}
+
+k -- z
+z *-- p1
+z *-- p2
+p1 -- t1
+p2 -- t2
+z -- s
+s *-- t1
+s *-- t2
+z -- pay
+z -- d
+d -- c
+
+note right of t1
+  Поточна ціна в каталозі (160)
+  відрізняється від ціни
+  на момент замовлення (150)
+end note
+@enduml

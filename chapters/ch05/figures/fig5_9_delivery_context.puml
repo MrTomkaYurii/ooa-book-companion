@@ -1,0 +1,87 @@
+@startuml fig5_9_delivery_context
+' context: Доставка
+' Рис. 5.9 — Модель предметної області контексту «Доставка».
+' Нотація: UML 2.5.1, рівень аналізу. Посилання на поняття інших контекстів — лише ідентифікатори-значення.
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam nodesep 60
+skinparam ranksep 45
+skinparam packageStyle rectangle
+hide circle
+hide methods
+hide empty members
+
+class Відправлення {
+  номерЗамовлення : String {readOnly}
+  адресаОтримання : Адреса
+  одержувач : Одержувач
+  вікноДоставки : Інтервал
+  статус : СтатусВідправлення
+}
+class Вантаж {
+  кількістьМісць : Integer
+  потребуєТермобокса : Boolean
+}
+class Курʼєр {
+  імʼя : String
+  транспорт : ВидТранспорту
+}
+class Зміна {
+  початок : ДатаЧас
+  кінець : ДатаЧас
+}
+class Доставлення {
+  фактичнийЧас : ДатаЧас
+  підтвердження : ВидПідтвердження
+}
+
+package "Типи значень" {
+  class Адреса <<dataType>> {
+    місто : String
+    вулиця : String
+    будинок : String
+  }
+  class Одержувач <<dataType>> {
+    імʼя : String
+    телефон : String
+  }
+  class Інтервал <<dataType>> {
+    від : ДатаЧас
+    до : ДатаЧас
+  }
+  class ДатаЧас <<dataType>> {
+    значення : String
+  }
+  enum СтатусВідправлення <<enumeration>> {
+    очікуєКурʼєра
+    призначено
+    вДорозі
+    доставлено
+    невдалаСпроба
+  }
+  enum ВидТранспорту <<enumeration>> {
+    пішки
+    велосипед
+    автомобіль
+  }
+  enum ВидПідтвердження <<enumeration>> {
+    кодВідКлієнта
+    фото
+    підпис
+  }
+}
+
+Відправлення "1" *-- "1" Вантаж : містить >
+Відправлення "0..*" -- "0..1" Курʼєр : призначене >
+Курʼєр "1" *-- "0..*" Зміна : працює в >
+Відправлення "1" -- "0..1" Доставлення : завершується >
+
+Доставлення -[hidden]down- Адреса
+Зміна -[hidden]down- СтатусВідправлення
+Адреса -[hidden]right- Одержувач
+Одержувач -[hidden]right- Інтервал
+Інтервал -[hidden]right- ДатаЧас
+@enduml

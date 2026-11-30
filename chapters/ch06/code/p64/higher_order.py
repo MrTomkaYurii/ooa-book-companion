@@ -1,6 +1,6 @@
 """Підрозділ 6.4. Мутанти другого порядку для автомата v6: чи маскує одна вада іншу.
 
-  python -I book/ch06/code/p64/higher_order.py
+  python -I chapters/ch06/code/p64/higher_order.py
 Пари операторів з mutate_behavior.SM застосовуються послідовно; мутант виявлено, якщо змінилися
 зауваження hsm.py check або множина сценаріїв, що розходяться з v5 (як у mutate_behavior.py).
 """

@@ -1,10 +1,10 @@
 """Підрозділ 9.2. Як оцінювати LLM-асистента моделювання: метрики схожості, LLM-суддя й оракул.
 
 Дані: 350 кандидатів OCL з підрозділу 7.4 (14 конфігурацій × 25 завдань) з вердиктами оракула знімків.
-  python book/ch09/code/p92/eval_study.py metrics        — Е1: метрики схожості проти оракула
-  python book/ch09/code/p92/eval_study.py judge J1|J2 [t] [seed]   — Е2: LLM-суддя (кеш у judge/)
-  python book/ch09/code/p92/eval_study.py judge_eval     — Е2: точність судді
-  python book/ch09/code/p92/eval_study.py spread         — Е3: розкид і бутстреп
+  python chapters/ch09/code/p92/eval_study.py metrics        — Е1: метрики схожості проти оракула
+  python chapters/ch09/code/p92/eval_study.py judge J1|J2 [t] [seed]   — Е2: LLM-суддя (кеш у judge/)
+  python chapters/ch09/code/p92/eval_study.py judge_eval     — Е2: точність судді
+  python chapters/ch09/code/p92/eval_study.py spread         — Е3: розкид і бутстреп
 Істина: вердикт оракула «еквівалентне» (Eclipse OCL + простір знімків 7.3–7.4).
 """
 import collections
@@ -19,7 +19,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
-P74 = ROOT / "book/ch07/code/p74"
+P74 = ROOT / "chapters/ch07/code/p74"
 sys.path.insert(0, str(P74))
 sys.stdout.reconfigure(encoding="utf-8")
 import ocl_llm as O  # noqa: E402

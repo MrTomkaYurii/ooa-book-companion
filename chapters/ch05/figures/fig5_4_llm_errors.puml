@@ -1,0 +1,55 @@
+@startuml fig5_4_llm_errors
+' Рис. 5.4 — Фрагмент моделі з типовими помилками (номери відповідають табл. 5.5)
+' Навмисно хибний приклад для навчальних цілей.
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam nodesep 50
+skinparam ranksep 50
+hide circle
+hide empty members
+
+class БазаДаних {
+  +зберегти(з : Замовлення)
+}
+class Клієнт {
+  +імʼя : String
+}
+class Замовлення {
+  +номер : String
+  +клієнтId : String
+  +статус : String
+  +клієнт : Клієнт
+  +getTotal() : Real
+}
+class Товар {
+  +назва : String
+  +ціна : Real
+}
+class Платіж {
+  +сума : Real
+}
+class ОплатаКарткою
+class ОплатаГотівкою
+
+Клієнт "0..*" *-- "0..*" Замовлення : оформлює >
+Замовлення "0..*" -- "0..*" Товар
+Замовлення --> Платіж
+ОплатаКарткою --|> Платіж
+ОплатаГотівкою --|> Платіж
+БазаДаних ..> Замовлення
+
+note left of БазаДаних : (1) артефакт реалізації\n(6) операція
+note right of Замовлення
+  (2) клієнтId — зовнішній ключ
+  (3) статус : String замість переліку
+  (4) клієнт : Клієнт дублює асоціацію
+  (6) операція й видимість
+end note
+note bottom of ОплатаГотівкою : (3) спадкування замість переліку
+note top of Товар : (5) пропущено ПозиціяЗамовлення\n(9) ціна без валюти
+note "(7) композиція без спільного\nжиттєвого циклу; кратність\nцілого 0..* > 1" as N7
+N7 .. Клієнт
+@enduml

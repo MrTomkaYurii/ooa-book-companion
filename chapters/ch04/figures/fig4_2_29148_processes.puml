@@ -1,0 +1,38 @@
+@startuml fig4_2_29148_processes
+' Рис. 4.2 — Процеси інженерії вимог та інформаційні об'єкти за ISO/IEC/IEEE 29148:2018 (спрощено)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam rectangleBorderThickness 1
+skinparam nodesep 45
+skinparam ranksep 55
+left to right direction
+
+rectangle "Процеси визначення вимог" as P {
+  rectangle "Аналіз бізнесу\nабо місії" as BA
+  rectangle "Визначення потреб і вимог\nзацікавлених сторін" as SN
+  rectangle "Визначення вимог до\nсистеми / програмного\nзабезпечення" as SR
+}
+file "BRS\nспецифікація\nбізнес-вимог" as BRS
+file "StRS\nспецифікація вимог\nзацікавлених сторін" as StRS
+file "SyRS / SRS\nспецифікація вимог\nдо системи / ПЗ" as SRS
+
+rectangle "Інші технічні процеси" as O {
+  rectangle "Визначення\nархітектури" as AR
+  rectangle "Верифікація" as VE
+  rectangle "Валідація" as VA
+}
+rectangle "Керування вимогами:\nтрасування, базові лінії,\nкерування змінами, вимірювання" as RM
+
+BA --> BRS
+BRS --> SN
+SN --> StRS
+StRS --> SR
+SR --> SRS
+SRS --> AR
+SRS --> VE
+StRS --> VA
+RM .. P
+RM .. O
+@enduml

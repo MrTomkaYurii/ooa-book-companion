@@ -1,6 +1,6 @@
 """Підрозділ 7.2. Аналіз сили контрактів мутаціями ефекту.
 
-  python -I book/ch07/code/p72/contract_strength.py <contracts.ct> <delivery.ocl> [--json out.json]
+  python -I chapters/ch07/code/p72/contract_strength.py <contracts.ct> <delivery.ocl> [--json out.json]
 
 Три оператори мутації ефекту: ВД — вилучення дії (для «якщо»/«для» — разом з вкладеними діями);
 ЗН — заміна значення, що присвоюється, іншим значенням того самого типу; ДД — додаткова дія, що змінює те,
@@ -23,8 +23,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 P72 = Path(__file__).resolve().parent
-SM = ROOT / "book/ch05/code/p54/order_states_v5.puml"
-SSD = sorted((ROOT / "book/ch06/code/p62").glob("ssd_uc*.puml"))
+SM = ROOT / "chapters/ch05/code/p54/order_states_v5.puml"
+SSD = sorted((ROOT / "chapters/ch06/code/p62").glob("ssd_uc*.puml"))
 SCEN = sorted(P72.glob("с[0-9]_*.json"))
 MODEL = P72 / "domain_v6.puml"
 STATIC = {"КО1", "КО2", "КО3", "КО4", "КО9"}

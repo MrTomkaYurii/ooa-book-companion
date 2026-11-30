@@ -1,0 +1,69 @@
+@startuml fig6_1_activity_metamodel
+' Рис. 6.1 — Фрагмент метамоделі діяльностей UML 2.5.1 (спрощено; лише метакласи, що використовуються в підрозділі)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+hide circle
+hide methods
+hide empty members
+skinparam nodesep 25
+skinparam ranksep 40
+
+class Activity
+abstract class ActivityNode
+abstract class ActivityEdge
+class ControlFlow
+class ObjectFlow
+abstract class ActivityGroup
+class ActivityPartition
+class InterruptibleActivityRegion
+abstract class ExecutableNode
+abstract class Action
+class AcceptEventAction
+abstract class ObjectNode
+class Pin
+class ActivityParameterNode
+class CentralBufferNode
+class DataStoreNode
+abstract class ControlNode
+class InitialNode
+abstract class FinalNode
+class ActivityFinalNode
+class FlowFinalNode
+class DecisionNode
+class MergeNode
+class ForkNode
+class JoinNode
+class ValueSpecification
+
+Activity *-- "0..*" ActivityNode : node
+Activity *-- "0..*" ActivityEdge : edge
+Activity *-- "0..*" ActivityGroup : group
+ActivityEdge "0..*" --> "1" ActivityNode : source
+ActivityEdge "0..*" --> "1" ActivityNode : target
+ActivityEdge *-- "0..1" ValueSpecification : guard
+ActivityEdge <|-- ControlFlow
+ActivityEdge <|-- ObjectFlow
+ActivityGroup <|-- ActivityPartition
+ActivityGroup <|-- InterruptibleActivityRegion
+InterruptibleActivityRegion --> "0..*" ActivityEdge : interruptingEdge
+ActivityNode <|-- ExecutableNode
+ActivityNode <|-- ObjectNode
+ActivityNode <|-- ControlNode
+ExecutableNode <|-- Action
+Action <|-- AcceptEventAction
+ObjectNode <|-- Pin
+ObjectNode <|-- ActivityParameterNode
+ObjectNode <|-- CentralBufferNode
+CentralBufferNode <|-- DataStoreNode
+ControlNode <|-- InitialNode
+ControlNode <|-- FinalNode
+FinalNode <|-- ActivityFinalNode
+FinalNode <|-- FlowFinalNode
+ControlNode <|-- DecisionNode
+ControlNode <|-- MergeNode
+ControlNode <|-- ForkNode
+ControlNode <|-- JoinNode
+@enduml

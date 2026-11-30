@@ -1,0 +1,42 @@
+@startuml fig5_11_homonyms
+' Рис. 5.11 — Одне слово «товар» — три різні поняття в трьох обмежених контекстах.
+' Нотація: UML 2.5.1; пакети як простори імен; кваліфіковані імена Каталог::Товар тощо.
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam nodesep 50
+hide circle
+hide methods
+
+package "Каталог" {
+  class "Товар" as CT {
+    назва : String
+    опис : String
+    фото : String [0..*]
+    поточнаЦіна : Гроші
+    доступний : Boolean
+  }
+}
+package "Замовлення" {
+  class "ПозиціяЗамовлення" as OP {
+    ідентифікаторТовару : String
+    назваНаМоментЗамовлення : String
+    ціна : Гроші
+    кількість : Integer
+  }
+}
+package "Доставка" {
+  class "Вантаж" as DV {
+    кількістьМісць : Integer
+    потребуєТермобокса : Boolean
+  }
+}
+note bottom of CT : «товар» = позиція каталогу\nз описом і поточною ціною
+note bottom of OP : «товар» = знімок назви й ціни\nна момент оформлення
+note bottom of DV : «товар» = фізичний вантаж,\nціна не важлива
+CT -[hidden]right- OP
+OP -[hidden]right- DV
+@enduml

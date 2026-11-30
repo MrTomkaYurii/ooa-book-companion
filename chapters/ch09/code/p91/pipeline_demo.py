@@ -8,8 +8,8 @@
 Оракули: check_domain_model.py (А1–А5) на злитій моделі; розбір ocl_mini; контрольний перелік
 фактів еталона аналітика (записано ДО прогонів, див. REF).
 
-  python book/ch09/code/p91/pipeline_demo.py run
-  python book/ch09/code/p91/pipeline_demo.py eval
+  python chapters/ch09/code/p91/pipeline_demo.py run
+  python chapters/ch09/code/p91/pipeline_demo.py eval
 """
 import json
 import re
@@ -27,8 +27,8 @@ from ocl_mini import parse as ocl_parse  # noqa: E402
 HERE = Path(__file__).resolve().parent
 RUNS = HERE / "runs"
 RUNS.mkdir(exist_ok=True)
-DOMAIN = (ROOT / "book/ch07/code/p72/domain_v6.puml").read_text(encoding="utf-8")
-CT = (ROOT / "book/ch07/code/p73/contracts_v6.ct").read_text(encoding="utf-8")
+DOMAIN = (ROOT / "chapters/ch07/code/p72/domain_v6.puml").read_text(encoding="utf-8")
+CT = (ROOT / "chapters/ch07/code/p73/contracts_v6.ct").read_text(encoding="utf-8")
 OP = CT[CT.index("операція оформитиЗамовлення"):]
 OP = OP[:OP.index("\nоперація ", 10)]
 MODEL_CORE = DOMAIN[DOMAIN.index("class Клієнт"):DOMAIN.index("Товар -[hidden]")]

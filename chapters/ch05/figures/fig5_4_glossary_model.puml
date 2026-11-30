@@ -1,0 +1,61 @@
+@startuml fig5_4_glossary_model
+' Рис. 5.4 — Модель понять глосарію проєкту (діаграма класів UML 2.5.1; структура glossary_v2.csv)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+hide empty members
+hide circle
+hide methods
+skinparam nodesep 70
+skinparam ranksep 45
+
+class Поняття {
+  визначення : String
+}
+class Термін {
+  назва : String
+  статус : СтатусТерміна
+}
+class Синонім {
+  назва : String
+  /вживається в текстах : Boolean
+}
+class "ОбмеженийКонтекст" as Контекст {
+  назва : String
+}
+class "ДжерелоЗнання" as Джерело {
+  вид : ВидДжерела
+  ' документ | інтервʼю | сесія | вимога | модель | LLM
+  посилання : String
+}
+abstract class "ЕлементМоделі" as ЕМ
+class "Клас / Атрибут" as КА
+class "Стан / Подія" as СП
+class "СистемнаВимога" as СВ
+enum ВидПоняття <<enumeration>> {
+  клас
+  атрибут
+  тип даних
+  подія
+  процес
+  роль
+}
+
+Поняття "1" -down- "1" Термін : < позначає
+Поняття "*" -- "0..*" Поняття : визначається через >
+Термін "1" *-right- "0..*" Синонім : відхилені варіанти >
+Термін "*" -down-> "1" Контекст : належить
+Термін "*" -down-> "1..*" Джерело : обґрунтовано
+Термін "*" -down-> "0..*" ЕМ : відповідає
+Термін .down.> СВ : вживається в
+ЕМ <|-down- КА
+ЕМ <|-down- СП
+Поняття -left-> "1" ВидПоняття : вид
+note top of Поняття
+  визначення родо-видове:
+  рід + видова ознака;
+  без циклів (ДГ3)
+end note
+@enduml

@@ -1,0 +1,42 @@
+@startuml fig3_14_iso42010
+' Рис. 3.14 — Основні поняття опису архітектури за ISO/IEC/IEEE 42010:2022 (спрощено; нотація діаграми класів UML)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+hide empty members
+hide circle
+skinparam nodesep 35
+skinparam ranksep 50
+
+class "Предмет опису\n(entity of interest)" as EoI
+class "Архітектура" as Arch
+class "Опис архітектури\n(AD)" as AD
+class "Зацікавлена сторона" as SH
+class "Інтерес\n(concern)" as C
+class "Точка зору\n(viewpoint)" as VP
+class "Вид\n(view)" as V
+class "Вид моделі\n(model kind)" as MK
+class "Модель / компонент виду" as M
+class "Відповідність\n(correspondence)" as Corr
+class "Рішення та обґрунтування\n(decision, rationale)" as Dec
+class "Каркас опису архітектури\n(ADF)" as ADF
+
+EoI "1" -- "1" Arch : має >
+AD "1" -- "1" Arch : описує >
+SH "1..*" -- "1..*" C : має >
+AD *-- "1..*" SH
+AD *-- "1..*" VP
+AD *-- "1..*" V
+AD *-- "0..*" Corr
+AD *-- "0..*" Dec
+VP "1..*" -- "1..*" C : охоплює >
+VP "1" -- "1..*" MK : визначає >
+V "0..*" -- "1" VP : відповідає >
+V *-- "1..*" M
+M "0..*" -- "1" MK : за правилами >
+Corr "0..*" -- "2..*" M : пов'язує >
+Dec "0..*" -- "1..*" C : щодо >
+ADF o-- "1..*" VP
+@enduml

@@ -1,0 +1,23 @@
+@startuml fig3_13_timing_c3
+' Рис. 3.13 — Часова діаграма сценарію С3 (за трасою sm_exec.py, лістинг 3.13)
+skinparam monochrome true
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+concise "Замовлення" as З
+concise "doActivity\nприготування" as D
+scale 1 as 85 pixels
+@0
+З is створено
+D is {-}
+@5
+З is оплачено
+@6
+З is готується
+D is виконується
+@10
+З is скасовано
+D is перервано
+@11
+D is {-}
+@13
+@enduml

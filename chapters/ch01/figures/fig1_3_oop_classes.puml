@@ -1,0 +1,99 @@
+@startuml fig1_3_oop_classes
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 17
+skinparam Padding 3
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #111111
+skinparam ArrowFontColor #111111
+skinparam ArrowFontSize 17
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #F2F2F2
+skinparam ClassBorderColor #111111
+skinparam ClassBorderThickness 1.2
+skinparam ClassFontColor #111111
+skinparam ClassFontSize 17
+skinparam ClassAttributeFontColor #111111
+skinparam ClassAttributeFontSize 17
+skinparam ClassStereotypeFontColor #222222
+skinparam ClassStereotypeFontSize 17
+skinparam PackageBackgroundColor #FFFFFF
+skinparam PackageBorderColor #222222
+skinparam PackageBorderThickness 1.2
+skinparam PackageFontColor #111111
+skinparam PackageFontSize 17
+skinparam NoteBackgroundColor #F7F7F7
+skinparam NoteBorderColor #333333
+skinparam NoteFontColor #111111
+skinparam NoteFontSize 17
+skinparam SequenceLifeLineBorderColor #222222
+skinparam SequenceLifeLineBackgroundColor #EDEDED
+skinparam SequenceParticipantBackgroundColor #F2F2F2
+skinparam SequenceParticipantBorderColor #111111
+skinparam SequenceParticipantFontColor #111111
+skinparam SequenceParticipantFontSize 17
+skinparam SequenceActorBorderColor #111111
+skinparam SequenceActorBackgroundColor #F2F2F2
+skinparam SequenceActorFontColor #111111
+skinparam SequenceActorFontSize 17
+skinparam SequenceGroupBackgroundColor #FFFFFF
+skinparam SequenceGroupBodyBackgroundColor #FFFFFF
+skinparam SequenceGroupBorderColor #222222
+skinparam SequenceGroupFontColor #111111
+skinparam SequenceGroupFontSize 17
+skinparam SequenceGroupHeaderFontSize 17
+skinparam ActivityBackgroundColor #F7F7F7
+skinparam ActivityBorderColor #111111
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #111111
+skinparam StateBackgroundColor #F7F7F7
+skinparam StateBorderColor #111111
+skinparam ComponentBackgroundColor #F7F7F7
+skinparam ComponentBorderColor #111111
+
+' Рис. 1.3 — Проєктна діаграма класів об'єктної реалізації кейсу (UML 2.5.1).
+skinparam nodesep 18
+skinparam ranksep 24
+hide circle
+hide empty members
+
+class Замовлення {
+  +номер : String
+  +самовивіз : Boolean
+  +додати(п : ПозиціяЗамовлення)
+  +сума() : Гроші
+  +до_сплати(пр : ПравилоЗнижки,\n  дост : Гроші, поріг : Гроші) : Гроші
+}
+class ПозиціяЗамовлення <<dataType>> {
+  +назва : String
+  +ціна : Гроші
+  +кількість : Integer
+  +вартість() : Гроші
+}
+class Гроші <<dataType>> {
+  +сума : Decimal
+  +валюта : String = "UAH"
+  +__add__(інші : Гроші) : Гроші
+  +__sub__(інші : Гроші) : Гроші
+  +помножити(k : Decimal) : Гроші
+}
+abstract class ПравилоЗнижки {
+  +{abstract} знижка(сума : Гроші) : Гроші
+}
+class ЗнижкаВідСуми {
+  -поріг : Гроші
+  -частка : Decimal
+  +знижка(сума : Гроші) : Гроші
+}
+class БезЗнижки {
+  +знижка(сума : Гроші) : Гроші
+}
+
+Замовлення "1" *-right-> "0..*" ПозиціяЗамовлення : позиції
+Замовлення ..> ПравилоЗнижки : &#171;use&#187;
+ПозиціяЗамовлення ..> Гроші : &#171;use&#187;
+Замовлення ..> Гроші : &#171;use&#187;
+ПравилоЗнижки <|-- ЗнижкаВідСуми
+ПравилоЗнижки <|-- БезЗнижки
+@enduml

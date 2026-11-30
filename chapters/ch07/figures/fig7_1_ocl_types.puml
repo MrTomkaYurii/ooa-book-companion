@@ -1,0 +1,52 @@
+@startuml fig7_1_ocl_types
+' Рис. 7.1 — Система типів OCL 2.4 (спрощено) і типи моделі кейсу
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+hide circle
+hide members
+skinparam nodesep 22
+skinparam ranksep 38
+
+class OclAny
+class OclVoid
+class OclInvalid
+class "Boolean" as B
+class "String" as S
+class "Real" as R
+class "Integer" as I
+class "UnlimitedNatural" as UN
+class "Перелік\n(СтатусЗамовлення, …)" as E
+class "Клас моделі\n(Замовлення, Курʼєр, …)" as C
+class "Тип даних моделі\n(Гроші, Адреса, …)" as DT
+class "Tuple(…)" as T
+class "Collection(T)" as Col
+class "Set(T)" as Set
+class "OrderedSet(T)" as OS
+class "Bag(T)" as Bag
+class "Sequence(T)" as Seq
+
+OclAny <|-- B
+OclAny <|-- S
+OclAny <|-- R
+R <|-- I
+I <|-- UN
+OclAny <|-- E
+OclAny <|-- C
+OclAny <|-- DT
+OclAny <|-- T
+Col <|-- Set
+Col <|-- OS
+Col <|-- Bag
+Col <|-- Seq
+B <|-- OclVoid
+S <|-- OclVoid
+C <|-- OclVoid
+OclVoid <|-- OclInvalid
+OclInvalid -[hidden]down- Col
+UN -[hidden]down- Seq
+note right of OclVoid : єдине значення null;\nвідповідає будь-якому типу
+note right of OclInvalid : єдине значення invalid;\nрезультат помилки обчислення
+note bottom of Col : Collection(T1) відповідає Collection(T2),\nякщо T1 відповідає T2
+@enduml

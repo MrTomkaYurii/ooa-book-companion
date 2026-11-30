@@ -1,6 +1,6 @@
 """Підрозділ 8.2. Виконання 94 перевірок, згенерованих з моделі аналізу (підрозділ 7.3), на коді delivery.py.
 
-  python -I book/ch08/code/p82/run_cases.py [--post] [--inv] [-v]
+  python -I chapters/ch08/code/p82/run_cases.py [--post] [--inv] [-v]
 
 Переходи (47) і відмови (24): шлях системних операцій від початкового каталогу через контролери; перевіряється
 абстрактний стан (статус, спосіб оплати, курʼєр, фактичний час, платежі) і імена хибних передумов.
@@ -15,8 +15,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "tools"))
-sys.path.insert(0, str(ROOT / "book/ch07/code/p73"))
-CASES = json.loads((ROOT / "book/ch07/code/p73/generated/cases.json").read_text(encoding="utf-8"))["тести"]
+sys.path.insert(0, str(ROOT / "chapters/ch07/code/p73"))
+CASES = json.loads((ROOT / "chapters/ch07/code/p73/generated/cases.json").read_text(encoding="utf-8"))["тести"]
 ADDRESS = {"місто": "Київ", "вулиця": "Січових Стрільців", "будинок": "21"}
 
 

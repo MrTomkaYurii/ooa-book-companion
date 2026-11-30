@@ -1,0 +1,92 @@
+@startuml fig1_8b_couriers
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 16
+skinparam Padding 3
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #111111
+skinparam ArrowFontColor #111111
+skinparam ArrowFontSize 16
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #F2F2F2
+skinparam ClassBorderColor #111111
+skinparam ClassBorderThickness 1.2
+skinparam ClassFontColor #111111
+skinparam ClassFontSize 16
+skinparam ClassAttributeFontColor #111111
+skinparam ClassAttributeFontSize 16
+skinparam ClassStereotypeFontColor #222222
+skinparam ClassStereotypeFontSize 16
+skinparam PackageBackgroundColor #FFFFFF
+skinparam PackageBorderColor #222222
+skinparam PackageBorderThickness 1.2
+skinparam PackageFontColor #111111
+skinparam PackageFontSize 16
+skinparam NoteBackgroundColor #F7F7F7
+skinparam NoteBorderColor #333333
+skinparam NoteFontColor #111111
+skinparam NoteFontSize 16
+skinparam SequenceLifeLineBorderColor #222222
+skinparam SequenceLifeLineBackgroundColor #EDEDED
+skinparam SequenceParticipantBackgroundColor #F2F2F2
+skinparam SequenceParticipantBorderColor #111111
+skinparam SequenceParticipantFontColor #111111
+skinparam SequenceParticipantFontSize 16
+skinparam SequenceActorBorderColor #111111
+skinparam SequenceActorBackgroundColor #F2F2F2
+skinparam SequenceActorFontColor #111111
+skinparam SequenceActorFontSize 16
+skinparam SequenceGroupBackgroundColor #FFFFFF
+skinparam SequenceGroupBodyBackgroundColor #FFFFFF
+skinparam SequenceGroupBorderColor #222222
+skinparam SequenceGroupFontColor #111111
+skinparam SequenceGroupFontSize 16
+skinparam SequenceGroupHeaderFontSize 16
+skinparam ActivityBackgroundColor #F7F7F7
+skinparam ActivityBorderColor #111111
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #111111
+skinparam StateBackgroundColor #F7F7F7
+skinparam StateBorderColor #111111
+skinparam ComponentBackgroundColor #F7F7F7
+skinparam ComponentBorderColor #111111
+
+' Рис. 1.8б — Підсистема кур'єрів на основі композиції.
+skinparam nodesep 18
+skinparam ranksep 18
+hide circle
+hide empty members
+
+package "б) Композиція: 3 + U = 5 класів" as B {
+  class "Курʼєр" as K2 {
+    +імʼя : String
+    +може_взяти(вага) : Boolean
+    +винагорода(відстань) : Гроші
+    +пересісти(т : Транспорт)
+  }
+  class Транспорт <<dataType>> {
+    +назва : String
+    +макс_вага : Decimal
+    +базова_ставка : Гроші
+    +тариф_за_км : Гроші
+    +тариф(відстань) : Гроші
+  }
+  abstract class УмовиСпівпраці {
+    +{abstract} винагорода(тариф) : Гроші
+  }
+  class Штатна
+  class Позаштатна
+
+  note right of K2
+    ПІШКИ, ВЕЛОСИПЕД, АВТО —
+    екземпляри Транспорт,
+    а не підкласи
+  end note
+
+  K2 "0..*" ---> "1" Транспорт : транспорт
+  K2 "0..*" ---> "1" УмовиСпівпраці : умови
+  УмовиСпівпраці <|-- Штатна
+  УмовиСпівпраці <|-- Позаштатна
+}
+@enduml

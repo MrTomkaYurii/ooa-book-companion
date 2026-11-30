@@ -1,0 +1,40 @@
+@startuml fig3_2_class_ancestors
+' Рис. 3.2 — Метаклас Class і його предки в метамоделі UML 2.5.1 (згенеровано MetaIntrospect.java)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+hide empty members
+hide circle
+abstract class EncapsulatedClassifier
+abstract class StructuredClassifier
+abstract class Classifier
+abstract class Namespace
+abstract class NamedElement
+abstract class Element
+abstract class RedefinableElement
+abstract class Type
+abstract class PackageableElement
+abstract class ParameterableElement
+abstract class TemplateableElement
+abstract class BehavioredClassifier
+class Class
+StructuredClassifier <|-- EncapsulatedClassifier
+Classifier <|-- StructuredClassifier
+Namespace <|-- Classifier
+RedefinableElement <|-- Classifier
+Type <|-- Classifier
+TemplateableElement <|-- Classifier
+NamedElement <|-- Namespace
+Element <|-- NamedElement
+NamedElement <|-- RedefinableElement
+PackageableElement <|-- Type
+NamedElement <|-- PackageableElement
+ParameterableElement <|-- PackageableElement
+Element <|-- ParameterableElement
+Element <|-- TemplateableElement
+Classifier <|-- BehavioredClassifier
+EncapsulatedClassifier <|-- Class
+BehavioredClassifier <|-- Class
+@enduml

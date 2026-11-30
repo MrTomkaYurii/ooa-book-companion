@@ -1,8 +1,8 @@
 """Підрозділ 7.3. Валідація моделі аналізу: простір знімків, досяжність за контрактами, генерація перевірок.
 
-  python -I book/ch07/code/p73/model_validate.py space   [--json out.json]
-  python -I book/ch07/code/p73/model_validate.py explore [--json out.json]
-  python -I book/ch07/code/p73/model_validate.py gen     <out_dir>
+  python -I chapters/ch07/code/p73/model_validate.py space   [--json out.json]
+  python -I chapters/ch07/code/p73/model_validate.py explore [--json out.json]
+  python -I chapters/ch07/code/p73/model_validate.py gen     <out_dir>
 
 space   — генератор знімків агрегату «Замовлення» в обмеженому просторі (статус × спосіб оплати × курʼєр ×
           фактичний час × платежі × плановий час) і точкові збурення базового знімка. Для кожного знімка
@@ -30,12 +30,12 @@ from ocl_mini import Evaluator, OclError, Ref  # noqa: E402
 from ssd_check import (Model, World, check_invariants, check_multiplicities, frame_violations,  # noqa: E402
                        load_ocl, parse_contracts, run_effect)
 
-P72 = ROOT / "book/ch07/code/p72"
+P72 = ROOT / "chapters/ch07/code/p72"
 P73 = Path(__file__).resolve().parent
 VERSIONS = {"v6": (P72 / "delivery_v6.ocl", P72 / "contracts_v5.ct"), "v7": (P73 / "delivery_v7.ocl", P73 / "contracts_v6.ct")}
 DOMAIN = P72 / "domain_v6.puml"
 OCL, CT = VERSIONS["v6"]
-SM = ROOT / "book/ch05/code/p54/order_states_v5.puml"
+SM = ROOT / "chapters/ch05/code/p54/order_states_v5.puml"
 SNAP0 = json.loads((P72 / "snapshot_typed.json").read_text(encoding="utf-8"))
 STATUSES = ["створено", "оплачено", "готується", "готово", "переданоКурʼєру", "доставлено", "скасовано"]
 CLOCK0 = "2026-11-28T12:00"

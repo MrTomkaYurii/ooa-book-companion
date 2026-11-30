@@ -1,0 +1,37 @@
+@startuml fig3_3_profile_ddd
+' Рис. 3.3 — Профіль «ПрофільDDD» (діаграма профілів UML 2.5.1)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+hide empty methods
+hide circle
+skinparam nodesep 35
+skinparam ranksep 70
+
+package "<<profile>> ПрофільDDD" as P {
+  class "КоріньАгрегату" as SR <<stereotype>> {
+    межаТранзакції : Boolean = true
+  }
+  class "ПодіяПредметноїОбласті" as SE <<stereotype>> {
+    джерело : String
+  }
+  class "ОбʼєктЗначення" as SV <<stereotype>>
+  class "ОбмеженийКонтекст" as SC <<stereotype>> {
+    команда : String
+  }
+}
+class "Class" as MC <<metaclass>>
+class "DataType" as MD <<metaclass>>
+class "Package" as MP <<metaclass>>
+hide MC members
+hide MD members
+hide MP members
+hide SV members
+
+SR -down-> MC
+SE -down-> MC
+SV -down-> MD
+SC -down-> MP
+@enduml

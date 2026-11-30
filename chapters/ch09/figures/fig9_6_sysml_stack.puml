@@ -1,0 +1,38 @@
+@startuml fig9_6_sysml_stack
+' Рис. 9.6 — Архітектура мов: UML 2.5.1 / OCL 2.4 проти SysML v2 / KerML (підрозділ 9.3)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam packageStyle rectangle
+top to bottom direction
+
+package "UML 2.5.1 + OCL 2.4 (книга, розділи 2–8)" as U {
+  rectangle "Графічна нотація\n(первинна)" as UG
+  rectangle "Текстові подання поза стандартом\n(PlantUML, Mermaid)" as UT
+  rectangle "Метамодель UML\n(семантика — природною мовою)" as UM
+  rectangle "OCL 2.4\n(окрема мова обмежень)" as UO
+  rectangle "fUML / PSSM\n(окремі специфікації виконання)" as UF
+  rectangle "MOF" as UMOF
+  rectangle "Обмін: XMI-файли" as UX
+  UG --> UM
+  UT ..> UM : перетворення\nінструментом
+  UO --> UM : посилається на
+  UF --> UM : підмножина
+  UM --> UMOF
+  UM --> UX
+}
+
+package "SysML v2 (OMG, 2025)" as S {
+  rectangle "Графічна нотація" as SG
+  rectangle "Текстова нотація\n(стандартна, рівноправна)" as ST
+  rectangle "Бібліотеки SysML v2:\npart, item, attribute, port,\naction, state, constraint, requirement" as SL
+  rectangle "KerML: ядро з формальною\nсемантикою; вирази й обмеження —\nчастина мови" as SK
+  rectangle "Systems Modeling API\n(REST / сервіси)" as SA
+  SG --> SL
+  ST --> SL
+  SL --> SK : визначено\nмовою ядра
+  SK --> SA
+}
+UX -[hidden]right-> SA
+@enduml

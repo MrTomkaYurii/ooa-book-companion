@@ -1,0 +1,41 @@
+@startuml fig2_14_pipeline
+' Рис. 2.14 — Конвеєр перевірки моделей як коду (tools/model_ci.py)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+
+start
+:Запит на злиття
+(зміни моделей і коду);
+fork
+  :1. Синтаксис діаграм
+  (PlantUML -checkonly);
+fork again
+  :2. Правила моделі аналізу
+  А1–А5;
+fork again
+  :3. Семантичні зміни моделі
+  відносно базової версії;
+fork again
+  :4. Автомати станів ↔
+  таблиці переходів у коді;
+fork again
+  :Модульні тести коду;
+end fork
+if (Усі перевірки пройдено\nі немає несумісних змін?) then (так)
+  :5. Рендеринг SVG
+  і публікація документації;
+  :Рецензування людиною
+  (зміст моделі, звіт про зміни);
+  if (Рецензент схвалив?) then (так)
+    :Злиття в основну гілку;
+    stop
+  else (ні)
+  endif
+else (ні)
+endif
+:Злиття заблоковано:
+звіт автору;
+stop
+@enduml

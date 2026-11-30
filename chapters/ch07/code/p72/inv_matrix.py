@@ -1,6 +1,6 @@
 """Підрозділ 7.2. Матриця збереження інваріантів «операція × інваріант».
 
-  python -I book/ch07/code/p72/inv_matrix.py <domain.puml> <contracts.ct> <delivery.ocl> [--json out.json]
+  python -I chapters/ch07/code/p72/inv_matrix.py <domain.puml> <contracts.ct> <delivery.ocl> [--json out.json]
 
 Інваріант I зачіпає операцію O (зобовʼязання «O зберігає I»), якщо рамка O («зміни:») містить
   * властивість Клас.ф, яку I читає (навігацією чи через означення def), або

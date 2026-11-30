@@ -1,0 +1,20 @@
+@startuml fig2_3_mda
+' Рис. 2.3 — Рівні MDA (CIM, PIM, PSM) і трансформації на прикладі наскрізного кейсу.
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam nodesep 40
+skinparam ranksep 40
+
+rectangle "**CIM** — обчислювально-незалежна модель\nбізнес-процес «оформлення й доставка замовлення»;\nмодель предметної області; глосарій\n(рівень аналізу, підрозділ 1.4)" as CIM
+rectangle "**PIM** — платформо-незалежна модель\nпроєктні класи: Замовлення, КонтролерОформлення,\nРепозиторійЗамовлень; контракти операцій\n(мовно-нейтральна проєктна модель)" as PIM
+rectangle "**PSM** — платформо-специфічна модель\nPython: @dataclass, Enum, list[…];\nJava: record, sealed interface; РБД: таблиці" as PSM
+rectangle "**Код**\ngenerated_domain.py, uc1.py,\nOrder.java …" as CODE
+rectangle "**Відображення (mapping)**\nправила табл. 1.24;\nпрофілі UML; позначки" as MAP
+
+CIM -down-> PIM : уточнення\n(здебільшого вручну:\nрозподіл обовʼязків)
+PIM -down-> PSM : трансформація M2M\n(QVT, ATL, власні правила)
+PSM -down-> CODE : трансформація M2T\n(MOFM2T, Acceleo, шаблони)
+MAP .left.> PSM : керує
+@enduml
