@@ -1,66 +1,82 @@
-# Супровідний репозиторій книги «Об’єктно-орієнтований аналіз: перевірювані моделі UML і OCL в епоху великих мовних моделей»
+# Companion repository: *Object-Oriented Analysis — Verifiable UML and OCL Models in the Era of Large Language Models*
 
-Репозиторій містить проєкт книги за розділами: моделі наскрізного кейсу, програмні засоби перевірки, збережені результати запусків. Також тут розв’язки всіх 205 практичних завдань.
+This repository accompanies a two-volume Ukrainian textbook-monograph on object-oriented analysis (OOA) with UML 2.5.1 and OCL. It contains:
 
-Наскрізний кейс — платформа замовлення й доставки їжі. Модель кейсу проходить версії від канонічної до v7, і кожну версію спричиняє конкретна перевірка.
+- **the book project by chapter** — the models of the running case study, the verification tools and the saved outputs on which the book's tables and figures are based;
+- **worked solutions to the book's 205 practical exercises** (in progress, chapter by chapter).
 
-## Структура
+The running case is a food ordering and delivery platform. Its domain model evolves from a canonical version to v7, and each version is triggered by a concrete check (model rules, state-machine execution, OCL validation, traceability, LLM-generated artefacts).
 
-```
-chapters/            проєкт книги за розділами
-  ch01 … ch09/
-    README.md        підрозділи розділу і перелік засобів
-    code/            моделі (.puml, .ocl, .uml), засоби (.py, .java), результати запусків (*_output.txt)
-    figures/         вихідні коди діаграм-рисунків розділу в PlantUML (назви файлів — за робочою нумерацією;
-                     номер рисунка в книзі — у коментарі всередині файла)
-tools/               спільні засоби, що використовуються в кількох розділах
-solutions/           розв’язки практичних завдань
-  ch01 … ch09/
-    X.Y.md           умови й розв’язки завдань підрозділу X.Y
-    X.Y/             файли розв’язків (моделі, скрипти, виводи), якщо вони потрібні
-```
+## Branches and languages
 
-Карту засобів за етапами аналізу наведено в книзі, у табл. 9.5 «Засоби наскрізного конвеєра за етапами». Ядро засобів, які використовуються в кількох розділах, таке:
-
-| Засіб | Що перевіряє | Розділи |
+| Branch | Language | Contents |
 | --- | --- | --- |
-| `tools/check_domain_model.py` | правила моделі предметної області | 1–5, 9 |
-| `tools/sm_exec.py` | виконання автоматів станів, матриця «стан × подія» | 3–6 |
-| `tools/model_ci.py`, `tools/model_diff.py` | конвеєр перевірки моделей, семантичне порівняння версій | 2, 3, 6, 9 |
-| `tools/ssd_check.py`, `tools/ocl_mini.py` | SSD і контракти, мінімальний інтерпретатор OCL | 6–8 |
-| `tools/model_evolution.py` | класифікація змін і узгодженість після еволюції моделі | 5, 6, 8 |
-| `chapters/ch07/code/p73/model_validate.py`, `gen_checks.py` | несуперечність, досяжність, покриття; генерування перевірок | 7, 8 |
-| `chapters/ch08/code/p81/grasp_check.py` | правила розподілу обов’язків К1, П1, Т1, Е1, З1 | 8, 9 |
-| `chapters/ch08/code/p83/consistency.py` | узгодженість моделі й коду на трьох рівнях | 8, 9 |
+| `main` | English | English documentation; translation of the solutions and comments is in progress |
+| [`uk`](../../tree/uk) | Ukrainian | Full Ukrainian version, matching the book |
 
-## Що потрібно для запуску
+Identifiers in code and models (`Замовлення` = Order, `Гроші` = Money, `Оплата` = Payment, …) are kept in Ukrainian on both branches so that they match the listings in the book.
 
-- **Python 3.11+.** Засоби на Python використовують лише стандартну бібліотеку, тож окремо нічого встановлювати не треба.
-- **Java 17+** і бібліотеки Eclipse UML2 та Eclipse OCL із дистрибутива [Papyrus](https://eclipse.dev/papyrus/). Вони потрібні для програм `*.java` у розділах 2–4 і 7: валідація метамоделі, рушій OCL, ALF.
-- **PlantUML** (`plantuml.jar`) — для рендерингу діаграм.
-- **Компілятори для порівняння мов у підрозділі 1.3** (необов’язково): .NET 10, Node.js 22+, Kotlin 2 (`kotlinc`), Rust (`rustc`).
-
-Сторонні ланцюжки інструментів (Papyrus, `plantuml.jar`, Kotlin, Rust, mermaid-cli) у репозиторій не входять. Скрипти шукають їх у теці зі змінної середовища `OOA_TOOLCHAINS`, а якщо змінну не задано — у теці `tools/` поруч із репозиторієм (`../tools`). Очікувана структура: `papyrus/Papyrus/plugins/`, `plantuml.jar`, `kotlin_dl/kotlinc/`, `rust/cargo/bin/`, `mermaid/`.
+## Layout
 
 ```
-$env:OOA_TOOLCHAINS = "D:	oolchains"        # PowerShell
-export OOA_TOOLCHAINS=/opt/toolchains        # bash
+chapters/            the book project, one folder per chapter
+  ch01 … ch09/
+    README.md        sections of the chapter and the tools used
+    code/            models (.puml, .ocl, .uml), tools (.py, .java), saved runs (*_output.txt)
+    figures/         PlantUML sources of the chapter's UML figures
+tools/               tools shared by several chapters
+solutions/           solutions to the practical exercises
+  ch01 … ch09/
+    X.Y.md           exercises of section X.Y with solutions, commands and real tool output
+    X.Y/             models, scripts and outputs used by the solutions
 ```
-- **Ollama** з локальною моделлю `qwen3:14b` — лише для експериментів з LLM (розділи 7.4, 8.3, 9.1, 9.2). Журнали прогонів, на які спирається книга, збережено в `runs/` тек 7.4, 8.3 і 9.1 (у 9.2 — у файлах результатів теки `p92`), тож оцінювання можна повторити без виклику моделі.
 
-Приклад запуску:
+Core tools:
+
+| Tool | What it checks | Chapters |
+| --- | --- | --- |
+| `tools/check_domain_model.py` | analysis-level domain model rules (no operations, visibility, navigability, foreign keys) | 1–5, 9 |
+| `tools/trace_check.py` | traceability analysis model → design model → code | 1, 8 |
+| `tools/sm_exec.py` | executable state machines, state × event matrix | 3–6 |
+| `tools/model_ci.py`, `tools/model_diff.py` | model CI pipeline, semantic diff of model versions | 2, 3, 6, 9 |
+| `tools/ssd_check.py`, `tools/ocl_mini.py` | system sequence diagrams and contracts, minimal OCL interpreter | 6–8 |
+| `tools/model_evolution.py` | change classification and consistency after model evolution | 5, 6, 8 |
+| `chapters/ch07/code/p73/model_validate.py`, `gen_checks.py` | consistency, reachability, coverage; generated checks | 7, 8 |
+| `chapters/ch08/code/p81/grasp_check.py` | GRASP responsibility-assignment rules | 8, 9 |
+| `chapters/ch08/code/p83/consistency.py` | model–code consistency at three levels | 8, 9 |
+
+## Requirements
+
+- **Python 3.11+.** The Python tools use only the standard library.
+- **Java 17+** with Eclipse UML2 and Eclipse OCL from the [Papyrus](https://eclipse.dev/papyrus/) distribution — for the `*.java` programs of chapters 2–4 and 7 (metamodel validation, OCL engine, ALF).
+- **PlantUML** (`plantuml.jar`) — to render diagrams.
+- Optional, for the six-language comparison in section 1.3: .NET 10, Node.js 22+, Kotlin 2, Rust.
+- **Ollama** with `qwen3:14b` — only for the LLM experiments (sections 7.4, 8.3, 9.1, 9.2). The run logs used in the book are stored in `runs/` folders, so the evaluation can be repeated without calling a model.
+
+Third-party toolchains are not included. Scripts look for them in the folder given by the `OOA_TOOLCHAINS` environment variable, or in `../tools` next to the repository. Expected layout: `papyrus/Papyrus/plugins/`, `plantuml.jar`, `kotlin_dl/kotlinc/`, `rust/cargo/bin/`, `mermaid/`.
+
+```
+export OOA_TOOLCHAINS=/opt/toolchains          # bash
+$env:OOA_TOOLCHAINS = "D:\toolchains"          # PowerShell
+```
+
+Examples:
 
 ```
 python tools/check_domain_model.py chapters/ch05/code/p54/domain_v4.puml
 python tools/sm_exec.py chapters/ch03/code/order_states_exec_v2.puml
+python chapters/ch01/code/p13/run_all.py
+python solutions/ch01/1.4/test_uc5.py
 ```
 
-## Розв’язки завдань
+## Solutions
 
-Кожен файл `solutions/chNN/X.Y.md` містить умову завдання, розв’язок і, де це потрібно, команди та вивід засобів. Завдання бувають трьох видів:
+Each `solutions/chNN/X.Y.md` gives the solution and, where relevant, the commands and the actual output of the tools. Exercises are of three kinds:
 
-- **аналітичні** — розв’язок містить міркування й моделі в текстовій нотації;
-- **інструментальні** — розв’язок містить змінені моделі або скрипти й реальний вивід засобу;
-- **експерименти з LLM** — розв’язок містить протокол, запит, критерії оцінювання й еталон. Результат конкретного прогону залежить від моделі, тому наведено, як його перевірити, а не «правильну відповідь» мовної моделі.
+- **analytical** — reasoning and models in textual notation;
+- **tool-based** — modified models or scripts with real tool output (tests, mutation checks, traceability reports);
+- **LLM experiments** — protocol, prompt, evaluation criteria and a calibrated checker. The result of a particular run depends on the model, so the solution shows how to evaluate it rather than a "correct" LLM answer.
 
-Розв’язки — це зразки, а не єдині правильні відповіді. Де завдання допускає кілька рішень, розв’язок пояснює критерії, за якими їх порівнювати.
+Where a solution could not be verified in the authoring environment (a compiler or an LLM was not available), this is stated explicitly in the solution.
+
+Status: chapter 1 (sections 1.1–1.4, 24 exercises) is complete; chapters 2–9 are in progress.
