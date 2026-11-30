@@ -47,10 +47,10 @@ def spec(puml, config=ТУТ / "roles.json"):
     return "".join("\t".join(map(str, r)) + "\n" for r in rows)
 
 
-def ocl(script_rows, puml=DOMAIN):
+def ocl(script_rows, puml=DOMAIN, config=ТУТ / "roles.json"):
     """Виконує сценарій (список кортежів-команд) на моделі puml; повертає рядки виводу."""
     d = Path(tempfile.mkdtemp(prefix="oclkit_"))
-    (d / "model.spec").write_text(spec(puml), encoding="utf-8")
+    (d / "model.spec").write_text(spec(puml, config), encoding="utf-8")
     (d / "script.txt").write_text("".join("\t".join(map(str, r)) + "\n" for r in script_rows), encoding="utf-8")
     code, out, err = run([ТУТ / "OclTool.java"], [d / "model.spec", d / "script.txt"])
     if code:
