@@ -1,0 +1,34 @@
+@startuml fig5_8_context_map
+' Рис. 5.8 — Мапа обмежених контекстів платформи доставки.
+' Нотація: діаграма компонентів UML 2.5.1; контекст = компонент зі стереотипом «boundedContext»;
+' зв'язок = залежність від низового (D) до верхового (U) контексту з позначенням патернів.
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam componentStyle rectangle
+skinparam nodesep 70
+skinparam ranksep 80
+
+component "Каталог\n<<boundedContext>>\n(допоміжний)" as CAT
+component "Клієнти\n<<boundedContext>>\n(загальний)" as CUS
+component "Замовлення\n<<boundedContext>>\n(ключовий)" as ORD
+component "Платежі\n<<boundedContext>>\n(загальний)" as PAY
+component "Доставка\n<<boundedContext>>\n(ключовий)" as DEL
+component "Операції продавця\n<<boundedContext>>\n(допоміжний)" as SEL
+component "Платіжний провайдер\n<<external>>" as PSP
+
+ORD ..> CAT : "D [ACL]  ←  U [OHS, PL]"
+ORD ..> CUS : "D [CF]  ←  U [OHS]"
+DEL ..> CUS : "D [CF]  ←  U [OHS]"
+ORD ..> PAY : "D (замовник) ← U (постачальник)"
+PAY ..> PSP : "D [ACL]  ←  U (зовнішній)"
+DEL ..> ORD : "D [ACL] ← U [PL]: подія ЗамовленняОплачено"
+ORD ..> DEL : "D ← U [PL]: подія ДоставкуЗавершено"
+SEL ..> ORD : "D [ACL] ← U [PL]: подія ЗамовленняОплачено"
+ORD ..> SEL : "D ← U [PL]: подія ЗамовленняПрийнятоКухнею"
+ORD ..> SEL : "D ← U [PL]: подія ЗамовленняГотове"
+ORD ..> SEL : "D ← U [PL]: подія ЗамовленняВідхиленоКухнею"
+SEL ..> CAT : "D [ACL]  ←  U [OHS, PL]"
+CAT ..> SEL : "D ← U [PL]: подія СтравуЗнятоЗПродажу"
+@enduml

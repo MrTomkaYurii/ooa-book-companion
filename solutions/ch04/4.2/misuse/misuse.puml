@@ -1,0 +1,20 @@
+@startuml misuse
+' Прецедент зловживання «Забрати чуже замовлення» (за Сіндре й Опдалем); стереотипи — профіль misuse.profile.uml
+skinparam monochrome true
+skinparam defaultFontName "Arial"
+left to right direction
+actor "Курʼєр" as courier
+actor "Зловмисник" as bad <<зловмисник>>
+rectangle "Платформа доставки" {
+  usecase "UC8 Забрати\nзамовлення" as UC8
+  usecase "UC11 Ідентифікувати\nзамовлення" as UC11
+  usecase "UC14 Заблокувати\nперебір кодів" as UC14
+  usecase "MU1 Забрати чуже\nзамовлення" as MU1 <<прецедентЗловживання>> #333333;text:white
+}
+courier -- UC8
+bad -- MU1
+UC8 ..> UC11 : <<include>>
+MU1 ..> UC8 : <<загрожує>>
+UC11 ..> MU1 : <<помʼякшує>>
+UC14 ..> MU1 : <<помʼякшує>>
+@enduml

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="defs" targetNamespace="http://example.org/lambert/delivery">
+  <process id="vykonanniazamovlennia" isExecutable="false">
+    <laneSet id="ls">
+      <lane id="lane0" name="Клієнт"><flowNodeRef>a1</flowNodeRef><flowNodeRef>a2</flowNodeRef></lane>
+      <lane id="lane1" name="Платформа"><flowNodeRef>poch</flowNodeRef><flowNodeRef>r1</flowNodeRef><flowNodeRef>z1</flowNodeRef><flowNodeRef>z3</flowNodeRef><flowNodeRef>a13</flowNodeRef><flowNodeRef>kin2</flowNodeRef><flowNodeRef>a7</flowNodeRef></lane>
+      <lane id="lane2" name="Платіжний провайдер"><flowNodeRef>a3</flowNodeRef></lane>
+      <lane id="lane3" name="Продавець"><flowNodeRef>a4</flowNodeRef><flowNodeRef>f1</flowNodeRef><flowNodeRef>a5</flowNodeRef><flowNodeRef>a6</flowNodeRef></lane>
+      <lane id="lane4" name="Курʼєр"><flowNodeRef>a8</flowNodeRef><flowNodeRef>z1_</flowNodeRef><flowNodeRef>a9</flowNodeRef><flowNodeRef>a10</flowNodeRef><flowNodeRef>r2</flowNodeRef><flowNodeRef>a11</flowNodeRef><flowNodeRef>z2</flowNodeRef><flowNodeRef>a12</flowNodeRef><flowNodeRef>kin</flowNodeRef></lane>
+    </laneSet>
+    <startEvent id="poch"/>
+    <task id="a1" name="Оформити замовлення"/>
+    <exclusiveGateway id="r1"/>
+    <exclusiveGateway id="z1"/>
+    <parallelGateway id="f1"/>
+    <task id="a5" name="Приготувати і спакувати"/>
+    <task id="a6" name="Позначити готовим"/>
+    <task id="a7" name="Призначити курʼєра"/>
+    <task id="a8" name="Прибути до закладу"/>
+    <parallelGateway id="z1_"/>
+    <task id="a9" name="Забрати замовлення (звірка коду)"/>
+    <task id="a10" name="Доставити й звірити код"/>
+    <exclusiveGateway id="r2"/>
+    <task id="a11" name="Отримати готівку"/>
+    <exclusiveGateway id="z2"/>
+    <task id="a12" name="Підтвердити вручення"/>
+    <endEvent id="kin"><terminateEventDefinition/></endEvent>
+    <exclusiveGateway id="z3"/>
+    <task id="a13" name="Скасувати замовлення"/>
+    <endEvent id="kin2"><terminateEventDefinition/></endEvent>
+    <subProcess id="R1" name="Область R1">
+      <task id="a3" name="Підтвердити платіж"/>
+      <task id="a2" name="Оплатити онлайн"/>
+    </subProcess>
+    <boundaryEvent id="t1" attachedToRef="R1" cancelActivity="true"><timerEventDefinition><timeDuration>15 хв</timeDuration></timerEventDefinition></boundaryEvent>
+    <subProcess id="R2" name="Область R2">
+      <task id="a4" name="Прийняти замовлення"/>
+    </subProcess>
+    <boundaryEvent id="s1" attachedToRef="R2" cancelActivity="true"><messageEventDefinition messageRef="skasuvaty"/></boundaryEvent>
+    <dataObjectReference id="o1" name="Замовлення [створено]" dataObjectRef="do_zamovlennia"><dataState name="створено"/></dataObjectReference>
+    <dataObjectReference id="o2" name="Замовлення [оплачено]" dataObjectRef="do_zamovlennia"><dataState name="оплачено"/></dataObjectReference>
+    <dataObjectReference id="o3" name="Замовлення [готується]" dataObjectRef="do_zamovlennia"><dataState name="готується"/></dataObjectReference>
+    <dataObjectReference id="o4" name="Замовлення [готово]" dataObjectRef="do_zamovlennia"><dataState name="готово"/></dataObjectReference>
+    <dataObjectReference id="o5" name="Замовлення [переданоКурʼєру]" dataObjectRef="do_zamovlennia"><dataState name="переданоКурʼєру"/></dataObjectReference>
+    <dataObjectReference id="o6" name="Замовлення [доставлено]" dataObjectRef="do_zamovlennia"><dataState name="доставлено"/></dataObjectReference>
+    <dataObjectReference id="o7" name="Замовлення [скасовано]" dataObjectRef="do_zamovlennia"><dataState name="скасовано"/></dataObjectReference>
+    <sequenceFlow id="f0" sourceRef="poch" targetRef="a1"/>
+    <sequenceFlow id="f1_" sourceRef="a1" targetRef="r1"/>
+    <sequenceFlow id="f2" sourceRef="r1" targetRef="z1"><conditionExpression>спосібОплати = готівка</conditionExpression></sequenceFlow>
+    <sequenceFlow id="f3" sourceRef="r1" targetRef="a2"/>
+    <sequenceFlow id="f4" sourceRef="a2" targetRef="a3"/>
+    <sequenceFlow id="f5" sourceRef="a3" targetRef="z1"/>
+    <sequenceFlow id="f6" sourceRef="z1" targetRef="a4"/>
+    <sequenceFlow id="f7" sourceRef="a4" targetRef="f1"/>
+    <sequenceFlow id="f8" sourceRef="f1" targetRef="a5"/>
+    <sequenceFlow id="f9" sourceRef="f1" targetRef="a7"/>
+    <sequenceFlow id="f10" sourceRef="a5" targetRef="a6"/>
+    <sequenceFlow id="f11" sourceRef="a6" targetRef="z1_"/>
+    <sequenceFlow id="f12" sourceRef="a7" targetRef="a8"/>
+    <sequenceFlow id="f13" sourceRef="a8" targetRef="z1_"/>
+    <sequenceFlow id="f14" sourceRef="z1_" targetRef="a9"/>
+    <sequenceFlow id="f15" sourceRef="a9" targetRef="a10"/>
+    <sequenceFlow id="f16" sourceRef="a10" targetRef="r2"/>
+    <sequenceFlow id="f17" sourceRef="r2" targetRef="a11"><conditionExpression>спосібОплати = готівка</conditionExpression></sequenceFlow>
+    <sequenceFlow id="f18" sourceRef="r2" targetRef="z2"/>
+    <sequenceFlow id="f19" sourceRef="a11" targetRef="z2"/>
+    <sequenceFlow id="f20" sourceRef="z2" targetRef="a12"/>
+    <sequenceFlow id="f21" sourceRef="a12" targetRef="kin"/>
+    <sequenceFlow id="f22" sourceRef="z3" targetRef="a13"/>
+    <sequenceFlow id="f23" sourceRef="a13" targetRef="kin2"/>
+    <sequenceFlow id="f24" sourceRef="t1" targetRef="z3"/>
+    <sequenceFlow id="f25" sourceRef="s1" targetRef="z3"/>
+  </process>
+</definitions>

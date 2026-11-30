@@ -1,0 +1,19 @@
+{
+ "model": "qwen3:14b",
+ "options": {
+  "temperature": 0.4,
+  "seed": 2,
+  "num_predict": 6000,
+  "num_ctx": 16384
+ },
+ "messages": [
+  {
+   "role": "user",
+   "content": "Визнач профіль UML 2.5.1 з назвою ПрофільDDD для тактичного DDD у форматі XMI Eclipse UML2\n(файл .profile.uml, кореневий елемент uml:Profile). Стереотипи:\n- «КоріньАгрегату» розширює метаклас Class; тегове значення межаТранзакції : Boolean;\n- «ОбʼєктЗначення» розширює метаклас DataType;\n- «ПодіяПредметноїОбласті» розширює метаклас Class; тегове значення джерело : String;\n- «ОбмеженийКонтекст» розширює метаклас Package; тегове значення команда : String.\nВідповідь — лише XML в одному блоці ```, без пояснень."
+  }
+ ],
+ "content": "```xml\n<uml:Profile xmi:version=\"2.5\" xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:uml=\"http://www.eclipse.org/uml2/5.0.0/UML\" name=\"ПрофільDDD\">\n  <packagedElement xmi:type=\"uml:Stereotype\" xmi:id=\"Stereotype_1\" name=\"КоріньАгрегату\">\n    <extension xmi:type=\"uml:Extension\" xmi:id=\"Extension_1\" extendedElement=\"http://www.eclipse.org/uml2/5.0.0/UML#_Class\">\n      <stereotype xmi:type=\"uml:Stereotype\" xmi:id=\"Stereotype_1\" name=\"КоріньАгрегату\"/>\n    </extension>\n    <taggedValue xmi:type=\"uml:TaggedValue\" xmi:id=\"TaggedValue_1\" name=\"межаТранзакції\" value=\"true\"/>\n  </packagedElement>\n  <packagedElement xmi:type=\"uml:Stereotype\" xmi:id=\"Stereotype_2\" name=\"ОбʼєктЗначення\">\n    <extension xmi:type=\"uml:Extension\" xmi:id=\"Extension_2\" extendedElement=\"http://www.eclipse.org/uml2/5.0.0/UML#_DataType\">\n      <stereotype xmi:type=\"uml:Stereotype\" xmi:id=\"Stereotype_2\" name=\"ОбʼєктЗначення\"/>\n    </extension>\n  </packagedElement>\n  <packagedElement xmi:type=\"uml:Stereotype\" xmi:id=\"Stereotype_3\" name=\"ПодіяПредметноїОбласті\">\n    <extension xmi:type=\"uml:Extension\" xmi:id=\"Extension_3\" extendedElement=\"http://www.eclipse.org/uml2/5.0.0/UML#_Class\">\n      <stereotype xmi:type=\"uml:Stereotype\" xmi:id=\"Stereotype_3\" name=\"ПодіяПредметноїОбласті\"/>\n    </extension>\n    <taggedValue xmi:type=\"uml:TaggedValue\" xmi:id=\"TaggedValue_2\" name=\"джерело\" value=\"String\"/>\n  </packagedElement>\n  <packagedElement xmi:type=\"uml:Stereotype\" xmi:id=\"Stereotype_4\" name=\"ОбмеженийКонтекст\">\n    <extension xmi:type=\"uml:Extension\" xmi:id=\"Extension_4\" extendedElement=\"http://www.eclipse.org/uml2/5.0.0/UML#_Package\">\n      <stereotype xmi:type=\"uml:Stereotype\" xmi:id=\"Stereotype_4\" name=\"ОбмеженийКонтекст\"/>\n    </extension>\n    <taggedValue xmi:type=\"uml:TaggedValue\" xmi:id=\"TaggedValue_3\" name=\"команда\" value=\"String\"/>\n  </packagedElement>\n</uml:Profile>\n```",
+ "done_reason": "stop",
+ "eval_count": 665,
+ "seconds": 24.3
+}

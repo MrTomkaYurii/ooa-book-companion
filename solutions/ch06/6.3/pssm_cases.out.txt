@@ -1,0 +1,33 @@
+== Deferred 001: Start, Continue, AnotherSignal, Pending
+   еталон PSSM : S1(exit) S2(entry) T4 S3(entry)
+   hsm.py      : S1(exit) S2(entry) T4 S3(entry)   ЗБІГ
+   PssmRun     : S1(exit) S2(entry) T4 S3(entry)   ЗБІГ
+== Deferred 002: Start, Continue, AnotherSignal, Continue
+   еталон PSSM : S1(exit) T4 S2(entry) T6 S3(entry)
+   hsm.py      : S1(exit) T4 S2(entry) T6 S3(entry)   ЗБІГ
+   PssmRun     : S1(exit) T4 S2(entry) T6 S3(entry)   ЗБІГ
+== Deferred 003: Start, Continue, Continue, AnotherSignal, Pending
+   еталон PSSM : S1_1_1(exit) T1.1.2 S1_1(exit) T1.2 S1_2(exit) T1.3
+   hsm.py      : S1_1_1(exit) T1.1.2 S1_1(exit) T1.2 S1_2(exit) T1.3   ЗБІГ
+   PssmRun     : S1_1_1(exit) T1.1.2 S1_1(exit) T1.2 S1_2(exit) T1.3   ЗБІГ
+== Deferred 004-A: Start, Continue, Pending, AnotherSignal
+   еталон PSSM : S1_1(exit) T1.2 S2_1(exit) T2.2 S1(exit) T4
+   hsm.py      : S2_1(exit) T2.2 S1_1(exit) T1.2 S1(exit) T4   РОЗБІЖНІСТЬ
+   PssmRun     : S1_1(exit) T1.2 S2_1(exit) T2.2 S1(exit) T4   ЗБІГ
+== Deferred 004-B: Start, AnotherSignal, Continue, Pending
+   еталон PSSM : S1_1_1(exit) T1.1.2 S1_1(exit) S2_1(exit) T2.2 S1(exit)
+   hsm.py      : S2_1(exit) T2.2 S1_1_1(exit) T1.1.2 S1_1(exit) S1(exit)   РОЗБІЖНІСТЬ
+   PssmRun     : S1_1_1(exit) T1.1.2 S1_1(exit) S2_1(exit) T2.2 S1(exit)   ЗБІГ
+== Deferred 005: Start, Continue, AnotherSignal, Pending, Pending
+   еталон PSSM : T3 S2(entry) T4 S2(entry) T5 S2(entry)
+   hsm.py      : T3 S2(entry) T4 S2(entry) T5 S2(entry)   ЗБІГ
+   PssmRun     : T3 S2(entry) T4 S2(entry) T5 S2(entry)   ЗБІГ
+== Event 016-A: Start, Continue, Continue
+   еталон PSSM : T1.2 T3
+   hsm.py      : T1.2 T3   ЗБІГ
+   PssmRun     : T1.2 T3   ЗБІГ
+== Event 016-B: Start, Continue, Continue, Continue
+   еталон PSSM : T1.2 T2.1.2 T2.2.2 S2_1(exit) T2.2 S1_2(exit) S1(exit)
+   hsm.py      : T1.2 T2.1.2 T2.2.2 S1_2(exit) S2_1(exit) S1(exit)   РОЗБІЖНІСТЬ
+   PssmRun     : T1.2 T2.1.2 T2.2.2 S2_1(exit) T2.2 S1_2(exit) S1(exit)   ЗБІГ
+Підсумок з 8: hsm.py — 5, PssmRun — 8

@@ -1,0 +1,25 @@
+@startuml c4_containers
+skinparam monochrome true
+skinparam shadowing false
+rectangle "Платформа доставки" {
+  component "Клієнти" as customers
+  component "Каталог" as catalog
+  component "Замовлення" as orders
+  component "Платежі" as payments
+  component "Доставка" as delivery
+}
+actor "Клієнт" as client
+actor "Продавець" as seller
+actor "Курʼєр" as courier
+rectangle "Платіжний провайдер" as psp
+client --> customers : Оформлює замовлення
+seller --> orders : Приймає замовлення
+courier --> delivery : Оновлює стан доставки
+payments --> psp : Проводить платіж
+customers --> orders : ОформленняЗамовлення
+orders --> catalog : ПошукТоварів
+orders --> payments : Оплата
+orders --> delivery : ПризначенняКурʼєра
+orders --> payments : підписка: ЗамовленняОплачено
+orders --> delivery : підписка: ДоставкуЗавершено
+@enduml

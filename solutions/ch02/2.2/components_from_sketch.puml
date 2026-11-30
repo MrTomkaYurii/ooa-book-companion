@@ -1,0 +1,78 @@
+@startuml components_from_sketch
+' Завдання 2.2-5. Формалізація ескізу sketch_board.txt як діаграми компонентів UML 2.5.1.
+' Кожне рішення, якого на дошці не було, позначено приміткою Р1–Р6 (див. 2.2.md).
+skinparam componentStyle uml2
+hide stereotype
+
+package "Платформа доставки" {
+  component "Шлюз API" as API
+  component "Каталог" as C
+  component "Замовлення" as Z
+  component "Платежі" as P
+  component "Доставка" as D
+  component "Сповіщення" as N
+}
+component "Платіжний провайдер" as PSP <<external>>
+component "Мобільний застосунок клієнта" as MOB
+component "Застосунок курʼєра" as CA
+component "Кабінет продавця" as SELL
+
+interface "ОформленняЗамовлення" as I_Z
+interface "ПошукТоварів" as I_C
+interface "ЦінаНаМомент" as I_PRICE
+interface "Оплата" as I_P
+interface "Геопозиція" as I_GEO
+interface "КеруванняМеню" as I_MENU
+queue "Шина подій" as BUS
+
+API -up- I_Z
+C -up- I_C
+C - I_PRICE
+C -up- I_MENU
+P - I_P
+D - I_GEO
+
+MOB ..> I_Z : <<use>>
+MOB ..> I_C : <<use>>
+SELL ..> I_MENU : <<use>>
+CA ..> I_GEO : <<use>>
+API ..> Z : <<delegate>>
+Z ..> I_PRICE : <<use>>
+Z ..> I_P : <<use>>
+P ..> PSP : <<use>> HTTPS
+Z ..> BUS : публікує ЗамовленняОформлено
+P ..> BUS : публікує ЗамовленняОплачено / ОплатуВідхилено
+D ..> BUS : підписка ЗамовленняОплачено;\nпублікує ДоставкуЗавершено
+N ..> BUS : підписка на всі події
+
+note right of I_PRICE
+  Р1: ціну на момент замовлення
+  фіксує Замовлення, отримуючи її
+  в Каталогу (історична ціна, П3)
+end note
+note bottom of P
+  Р2: оплата асинхронна; таймаут
+  провайдера = стан «очікує оплати»,
+  а не помилка оформлення
+end note
+note bottom of BUS
+  Р3: стрілка «курʼєру» з ескізу —
+  подія ЗамовленняОплачено,
+  а не синхронний виклик
+end note
+note right of N
+  Р4: сповіщення — окремий компонент,
+  підписаний на події (не знає
+  внутрішніх правил контекстів)
+end note
+note left of D
+  Р5: власна база кожного
+  контексту; спільна БД з ескізу
+  відхилена (межі агрегатів, 5.3)
+end note
+note top of API
+  Р6: «API (бекенд)» з ескізу —
+  лише маршрутизація й автентифікація,
+  без бізнес-логіки
+end note
+@enduml

@@ -1,0 +1,19 @@
+{
+ "model": "qwen3:14b",
+ "options": {
+  "temperature": 0.4,
+  "seed": 2,
+  "num_predict": 6000,
+  "num_ctx": 16384
+ },
+ "messages": [
+  {
+   "role": "user",
+   "content": "Побудуй діаграму контейнерів моделі C4 в PlantUML (бібліотека <C4/C4_Container>) для платформи\nзамовлення та доставки їжі.\nОпис: клієнти користуються мобільним застосунком, продавці — вебкабінетом, курʼєри — своїм мобільним застосунком.\nУсі застосунки звертаються до платформи через API-шлюз. Платформа складається з сервісів за обмеженими\nконтекстами «Клієнти», «Каталог», «Замовлення», «Платежі», «Доставка» (назви контейнерів — «Сервіс «Назва»»).\nСервіс замовлень отримує ціни з каталогу й ініціює оплату в платежах. Платежі працюють із зовнішнім платіжним\nпровайдером. Платежі повідомляють замовленням про підтвердження оплати (подія ПлатіжПідтверджено), замовлення\nповідомляють доставку (подія ЗамовленняОплачено), доставка — замовлення (подія ДоставкуЗавершено); події\nпередаються через брокер подій. Кожен сервіс має власну схему даних у реляційній СКБД.\nВідповідь — лише PlantUML в одному блоці ```, без пояснень."
+  }
+ ],
+ "content": "```plantuml\n@startuml\n!include <C4/C4_Container>\n\ntitle Схема контейнерів для платформи замовлення та доставки їжі\n\nlandscape\n\nPerson(\"Клієнт\") as client\nPerson(\"Продавець\") as seller\nPerson(\"Кур'єр\") as courier\n\nContainer(\"Мобільний застосунок\", \"Мобільний клієнт\", \"Android/iOS\", $color:#4CAF50) as mobileApp\nContainer(\"Вебкабінет\", \"Веб-інтерфейс для продавців\", \"Web\", $color:#2196F3) as webPortal\nContainer(\"Мобільний застосунок\", \"Мобільний кур'єр\", \"Android/iOS\", $color:#FF9100) as courierApp\n\nContainer(\"API-шлюз\", \"API Gateway\", \"API Gateway\", $color:#FF5722) as apiGateway\n\nContainer(\"Сервіс «Клієнти»\", \"Клієнти\", \"Java\", $color:#8BC34A) as clientService\nContainer(\"Сервіс «Каталог»\", \"Каталог\", \"Java\", $color:#FFC107) as catalogService\nContainer(\"Сервіс «Замовлення»\", \"Замовлення\", \"Java\", $color:#9C27B0) as orderService\nContainer(\"Сервіс «Платежі»\", \"Платежі\", \"Java\", $color:#3F51B5) as paymentService\nContainer(\"Сервіс «Доставка»\", \"Доставка\", \"Java\", $color:#00BCD4) as deliveryService\n\nContainer(\"Брокер подій\", \"Event Broker\", \"Kafka\", $color:#FF5252) as eventBroker\n\nContainer(\"Реляційна СКБД\", \"Реляційна СКБД\", \"PostgreSQL\", $color:#795548) as dbClient\nContainer(\"Реляційна СКБД\", \"Реляційна СКБД\", \"PostgreSQL\", $color:#795548) as dbCatalog\nContainer(\"Реляційна СКБД\", \"Реляційна СКБД\", \"PostgreSQL\", $color:#795548) as dbOrder\nContainer(\"Реляційна СКБД\", \"Реляційна СКБД\", \"PostgreSQL\", $color:#795548) as dbPayment\nContainer(\"Реляційна СКБД\", \"Реляційна СКБД\", \"PostgreSQL\", $color:#795548) as dbDelivery\n\nContainer(\"Зовнішній платіжний провайдер\", \"External Payment Provider\", \"External\", $color:#009688) as paymentProvider\n\nclient --> (mobileApp)\nseller --> (webPortal)\ncourier --> (courierApp)\n\nmobileApp --> (apiGateway)\nwebPortal --> (apiGateway)\ncourierApp --> (apiGateway)\n\napiGateway --> (clientService)\napiGateway --> (catalogService)\napiGateway --> (orderService)\napiGateway --> (paymentService)\napiGateway --> (deliveryService)\n\norderService --> (catalogService)\norderService --> (paymentService)\npaymentService --> (paymentProvider)\npaymentService --> (eventBroker)\norderService --> (eventBroker)\ndeliveryService --> (eventBroker)\neventBroker --> (orderService)\neventBroker --> (deliveryService)\n\nclientService --> (dbClient)\ncatalogService --> (dbCatalog)\norderService --> (dbOrder)\npaymentService --> (dbPayment)\ndeliveryService --> (dbDelivery)\n@enduml\n```",
+ "done_reason": "stop",
+ "eval_count": 882,
+ "seconds": 35.4
+}

@@ -1,0 +1,13 @@
+@startuml відхилитиПризначення
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+actor "Актор" as Система
+participant "КонтролерДоставки" as КонтролерДоставки <<control>>
+participant "Замовлення" as Замовлення
+Система -> КонтролерДоставки : відхилитиПризначення(замовлення, курʼєр)
+КонтролерДоставки -> Замовлення : перевіритиПризначення(курʼєр)
+@enduml

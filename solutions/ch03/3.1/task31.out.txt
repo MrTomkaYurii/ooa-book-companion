@@ -1,0 +1,31 @@
+== Завдання 1. Предки метакласів
+   спільні для Association, StateMachine, UseCase (9): [Classifier, Namespace, NamedElement, Element, RedefinableElement, Type, PackageableElement, ParameterableElement, TemplateableElement]
+   Class: предків 12; понад спільні: [EncapsulatedClassifier, StructuredClassifier, BehavioredClassifier]
+   Association: предків 10; понад спільні: [Relationship]
+   StateMachine: предків 14; понад спільні: [Behavior, Class, EncapsulatedClassifier, StructuredClassifier, BehavioredClassifier]
+   UseCase: предків 10; понад спільні: [BehavioredClassifier]
+   прямі суперкласи Association: [Classifier, Relationship]
+   прямі суперкласи StateMachine: [Behavior]
+   прямі суперкласи UseCase: [BehavioredClassifier]
+   прямі суперкласи Behavior: [Class]
+   прямі суперкласи Class: [EncapsulatedClassifier, BehavioredClassifier]
+== Завдання 2. Стереотип «Репозиторій»
+   зауважень валідації профілю: 0
+   застосовано; агрегат = Замовлення
+   чи застосовний «Репозиторій» до класу Замовлення: false
+   зауважень валідації моделі: 0
+   профіль: рядків 100 → 158; модель: рядків 256
+   XMI: <packagedElement xmi:type="uml:Interface" xmi:id="_-qhGcezUEfG90MAvlbjTKA" name="РепозиторійЗамовлень"/>
+   XMI: <ПрофільDDD:Репозиторій xmi:id="_-qiUkOzUEfG90MAvlbjTKA" base_Interface="_-qhGcezUEfG90MAvlbjTKA" агрегат="_7IGtSOovEfGof9uWYqDgVQ"/>
+== Завдання 3. Застосовність «КоріньАгрегату»
+   «КоріньАгрегату» → Замовлення (Class): true
+   «КоріньАгрегату» → СтатусЗамовлення (Enumeration): false
+   «КоріньАгрегату» → пакет МодельПредметноїОбласті (Package): false
+   — якщо стереотип розширює Classifier:
+   «КоріньАгрегату» → Замовлення (Class): true
+   «КоріньАгрегату» → СтатусЗамовлення (Enumeration): true
+   «КоріньАгрегату» → Гроші (DataType): true
+   «КоріньАгрегату» → РепозиторійЗамовлень (Interface): true
+   «КоріньАгрегату» → пакет (Package): false
+   асоціації, до яких він став застосовним: 8 з 8
+   конкретних метакласів, охоплених розширенням: Class — 13, Classifier — 27

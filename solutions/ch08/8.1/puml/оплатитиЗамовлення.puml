@@ -1,0 +1,15 @@
+@startuml оплатитиЗамовлення
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+actor "Актор" as Система
+participant "КонтролерОформлення" as КонтролерОформлення <<control>>
+participant "Замовлення" as Замовлення
+participant "ПлатіжнийШлюз" as ПлатіжнийШлюз <<adapter>>
+Система -> КонтролерОформлення : оплатитиЗамовлення(замовлення)
+КонтролерОформлення -> Замовлення : перевіритиМожливістьОплати()
+КонтролерОформлення -> ПлатіжнийШлюз : ініціюватиОплату(замовлення)
+@enduml

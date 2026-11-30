@@ -1,0 +1,22 @@
+@startuml uc_v2
+left to right direction
+actor "Читач" as Reader
+actor "Бібліотекар" as Lib
+actor "Завідувач" as Head
+actor "Поштовий сервіс" as Post <<система>>
+rectangle "Бібліотека" {
+  usecase "UC1 Видати книгу\n--\nточки розширення:\nвідмова боржникові" as UC1
+  usecase "UC2 Продовжити видачу" as UC2
+  usecase "UC3 Повернути книгу" as UC3
+  usecase "UC4 Переглянути прострочені видачі" as UC4
+  usecase "UC5 Нагадати про повернення" as UC5
+  usecase "UC6 Пояснити відмову" as UC6
+}
+Lib -- UC1
+Reader -- UC2
+Lib -- UC3
+Head -- UC4
+Reader -- UC5
+Post -- UC5
+UC6 ..> UC1 : <<extend>>\n[читач має прострочену видачу]
+@enduml

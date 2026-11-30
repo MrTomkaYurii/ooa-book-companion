@@ -1,0 +1,1 @@
+[OK ] 6. OCL: delivery_v2.ocl ↔ domain_v2.puml; прикладів 7
