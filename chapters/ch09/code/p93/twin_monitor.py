@@ -21,7 +21,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BOOK = HERE.parents[2]
-sys.path.insert(0, str(BOOK.parent / "tools"))
+sys.path.insert(0, str(BOOK.parent / "tools" / "vendor"))
 from hsm import Machine, Run  # noqa: E402
 
 SM = BOOK / "ch06/code/p63/order_states_v6.puml"

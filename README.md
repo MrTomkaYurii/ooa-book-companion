@@ -53,7 +53,7 @@ Core tools:
 - Optional, for the six-language comparison in section 1.3: .NET 10, Node.js 22+, Kotlin 2, Rust.
 - **Ollama** with `qwen3:14b` — only for the LLM experiments (sections 7.4, 8.3, 9.1, 9.2). The run logs used in the book are stored in `runs/` folders, so the evaluation can be repeated without calling a model.
 
-Third-party toolchains are not included. Scripts look for them in the folder given by the `OOA_TOOLCHAINS` environment variable, or in `../tools` next to the repository. Expected layout: `papyrus/Papyrus/plugins/`, `plantuml.jar`, `kotlin_dl/kotlinc/`, `rust/cargo/bin/`, `mermaid/`.
+Third-party toolchains are not included. Scripts look for them in the folder given by the `OOA_TOOLCHAINS` environment variable, or in `../tools/vendor` (the layout of the book project). Expected layout: `papyrus/Papyrus/plugins/`, `plantuml.jar`, `kotlin_dl/kotlinc/`, `rust/cargo/bin/`, `mermaid/`.
 
 ```
 export OOA_TOOLCHAINS=/opt/toolchains          # bash
