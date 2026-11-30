@@ -1,0 +1,50 @@
+@startuml analysis_uc1
+' context: Замовлення
+' Фрагмент канонічної моделі предметної області (рис. 5.2), потрібний для UC1 «Оформити замовлення».
+' Рівень аналізу: без операцій, видимості й навігованості.
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+hide circle
+hide methods
+hide empty members
+
+class Клієнт {
+  імʼя : String
+  телефон : String
+}
+class Замовлення {
+  номер : String
+  статус : СтатусЗамовлення
+  /сума : Гроші
+}
+class ПозиціяЗамовлення {
+  кількість : Integer
+  ціна : Гроші
+}
+class Товар {
+  назва : String
+  ціна : Гроші
+}
+class Продавець {
+  назва : String
+  мінімальнаСума : Гроші
+}
+enum СтатусЗамовлення <<enumeration>> {
+  створено
+  оплачено
+  скасовано
+}
+class Гроші <<dataType>> {
+  сума : Real
+  валюта : String
+}
+
+Клієнт "1" -- "0..*" Замовлення : оформлює >
+Замовлення "0..*" -- "1" Продавець : розміщене в >
+Замовлення "1" *-- "1..*" ПозиціяЗамовлення : містить >
+ПозиціяЗамовлення "0..*" -- "1" Товар : стосується >
+Продавець "1" *-- "0..*" Товар : пропонує >
+@enduml
