@@ -1,0 +1,5 @@
+@startuml c4
+Container(web, "Каталог читача", "вебзастосунок")
+Container(api, "Сервіс видачі", "Python")
+Container(mail, "Сервіс сповіщень", "SMTP")
+@enduml

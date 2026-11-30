@@ -1,0 +1,13 @@
+@startuml позначитиГотовим
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+actor "Актор" as Система
+participant "КонтролерКухні" as КонтролерКухні <<control>>
+participant "Замовлення" as Замовлення
+Система -> КонтролерКухні : позначитиГотовим(замовлення)
+КонтролерКухні -> Замовлення : позначитиГотовим()\n<size:10>[встановити Замовлення.статус]</size>
+@enduml

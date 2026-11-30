@@ -1,0 +1,10 @@
+@startuml
+[*] --> wait
+wait --> S1 : Start
+state S1 {
+  [*] --> S1_1
+  S1_1 --> [*] : Continue / T1.2
+}
+S1 --> S2 : Continue / T3
+S2 --> [*]
+@enduml

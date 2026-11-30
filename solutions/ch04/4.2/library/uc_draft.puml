@@ -1,0 +1,24 @@
+@startuml uc_draft
+' Чернетка з типовими помилками (складена навмисно, щоб побачити реакцію обох засобів)
+left to right direction
+actor "Читач" as Reader
+actor "Бібліотекар" as Lib
+actor "Система" as Sys
+rectangle "Бібліотека" {
+  usecase "UC1 Видати книгу" as UC1
+  usecase "UC2 Продовжити видачу" as UC2
+  usecase "UC3 Повернути книгу" as UC3
+  usecase "Увійти в систему" as Login
+  usecase "Керувати книгами" as Manage
+  usecase "Повідомлення про прострочення" as Notice
+}
+Reader -- UC2
+Lib -- UC1
+Lib -- UC3
+Lib -- Manage
+Reader -- Lib
+Sys -- Notice
+UC1 ..> Login : <<include>>
+UC2 ..> Login : <<include>>
+Notice ..> UC1 : <<extend>>
+@enduml

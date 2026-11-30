@@ -1,0 +1,18 @@
+@startuml
+[*] --> wait
+wait --> S1 : Start
+state S1 {
+  [*] --> S1_1
+  S1_1 --> [*] : Pending / T1.2
+  S1_1 : exit / x
+  S1_1 : defer / Continue
+  --
+  [*] --> S2_1
+  S2_1 --> [*] : Continue / T2.2
+  S2_1 : exit / x
+}
+S1 : exit / x
+S1 --> end : Continue / T3
+S1 --> end : AnotherSignal / T4
+end --> [*]
+@enduml

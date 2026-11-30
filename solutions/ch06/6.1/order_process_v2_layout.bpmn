@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" id="defs" targetNamespace="http://example.org/lambert/delivery">
+  <process id="vykonanniazamovlennia" isExecutable="false">
+    <laneSet id="ls">
+      <lane id="lane0" name="Клієнт">
+        <flowNodeRef>a1</flowNodeRef>
+        <flowNodeRef>a2</flowNodeRef>
+      </lane>
+      <lane id="lane1" name="Платформа">
+        <flowNodeRef>poch</flowNodeRef>
+        <flowNodeRef>r1</flowNodeRef>
+        <flowNodeRef>z1</flowNodeRef>
+        <flowNodeRef>z3</flowNodeRef>
+        <flowNodeRef>a13</flowNodeRef>
+        <flowNodeRef>kin2</flowNodeRef>
+        <flowNodeRef>a7</flowNodeRef>
+      </lane>
+      <lane id="lane2" name="Платіжний провайдер">
+        <flowNodeRef>a3</flowNodeRef>
+      </lane>
+      <lane id="lane3" name="Продавець">
+        <flowNodeRef>a4</flowNodeRef>
+        <flowNodeRef>f1</flowNodeRef>
+        <flowNodeRef>a5</flowNodeRef>
+        <flowNodeRef>a6</flowNodeRef>
+      </lane>
+      <lane id="lane4" name="Курʼєр">
+        <flowNodeRef>a8</flowNodeRef>
+        <flowNodeRef>z1_</flowNodeRef>
+        <flowNodeRef>a9</flowNodeRef>
+        <flowNodeRef>a10</flowNodeRef>
+        <flowNodeRef>r2</flowNodeRef>
+        <flowNodeRef>a11</flowNodeRef>
+        <flowNodeRef>z2</flowNodeRef>
+        <flowNodeRef>a12</flowNodeRef>
+        <flowNodeRef>kin</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="poch" />
+    <task id="a1" name="Оформити замовлення" />
+    <exclusiveGateway id="r1" />
+    <exclusiveGateway id="z1" />
+    <parallelGateway id="f1" />
+    <task id="a5" name="Приготувати і спакувати" />
+    <task id="a6" name="Позначити готовим" />
+    <task id="a7" name="Призначити курʼєра" />
+    <task id="a8" name="Прибути до закладу" />
+    <parallelGateway id="z1_" />
+    <task id="a9" name="Забрати замовлення (звірка коду)" />
+    <task id="a10" name="Доставити й звірити код" />
+    <exclusiveGateway id="r2" />
+    <task id="a11" name="Отримати готівку" />
+    <exclusiveGateway id="z2" />
+    <task id="a12" name="Підтвердити вручення" />
+    <endEvent id="kin">
+      <terminateEventDefinition />
+    </endEvent>
+    <exclusiveGateway id="z3" />
+    <task id="a13" name="Скасувати замовлення" />
+    <endEvent id="kin2">
+      <terminateEventDefinition />
+    </endEvent>
+    <subProcess id="R1" name="Область R1">
+      <task id="a3" name="Підтвердити платіж" />
+      <task id="a2" name="Оплатити онлайн" />
+    </subProcess>
+    <boundaryEvent id="t1" attachedToRef="R1">
+      <timerEventDefinition>
+        <timeDuration>15 хв</timeDuration>
+      </timerEventDefinition>
+    </boundaryEvent>
+    <subProcess id="R2" name="Область R2">
+      <task id="a4" name="Прийняти замовлення" />
+    </subProcess>
+    <boundaryEvent id="s1" attachedToRef="R2">
+      <messageEventDefinition />
+    </boundaryEvent>
+    <dataObjectReference id="o1" name="Замовлення [створено]">
+      <dataState name="створено" />
+    </dataObjectReference>
+    <dataObjectReference id="o2" name="Замовлення [оплачено]">
+      <dataState name="оплачено" />
+    </dataObjectReference>
+    <dataObjectReference id="o3" name="Замовлення [готується]">
+      <dataState name="готується" />
+    </dataObjectReference>
+    <dataObjectReference id="o4" name="Замовлення [готово]">
+      <dataState name="готово" />
+    </dataObjectReference>
+    <dataObjectReference id="o5" name="Замовлення [переданоКурʼєру]">
+      <dataState name="переданоКурʼєру" />
+    </dataObjectReference>
+    <dataObjectReference id="o6" name="Замовлення [доставлено]">
+      <dataState name="доставлено" />
+    </dataObjectReference>
+    <dataObjectReference id="o7" name="Замовлення [скасовано]">
+      <dataState name="скасовано" />
+    </dataObjectReference>
+    <sequenceFlow id="f0" sourceRef="poch" targetRef="a1" />
+    <sequenceFlow id="f1_" sourceRef="a1" targetRef="r1" />
+    <sequenceFlow id="f2" sourceRef="r1" targetRef="z1">
+      <conditionExpression>спосібОплати = готівка</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f3" sourceRef="r1" targetRef="a2" />
+    <sequenceFlow id="f4" sourceRef="a2" targetRef="a3" />
+    <sequenceFlow id="f5" sourceRef="a3" targetRef="z1" />
+    <sequenceFlow id="f6" sourceRef="z1" targetRef="a4" />
+    <sequenceFlow id="f7" sourceRef="a4" targetRef="f1" />
+    <sequenceFlow id="f8" sourceRef="f1" targetRef="a5" />
+    <sequenceFlow id="f9" sourceRef="f1" targetRef="a7" />
+    <sequenceFlow id="f10" sourceRef="a5" targetRef="a6" />
+    <sequenceFlow id="f11" sourceRef="a6" targetRef="z1_" />
+    <sequenceFlow id="f12" sourceRef="a7" targetRef="a8" />
+    <sequenceFlow id="f13" sourceRef="a8" targetRef="z1_" />
+    <sequenceFlow id="f14" sourceRef="z1_" targetRef="a9" />
+    <sequenceFlow id="f15" sourceRef="a9" targetRef="a10" />
+    <sequenceFlow id="f16" sourceRef="a10" targetRef="r2" />
+    <sequenceFlow id="f17" sourceRef="r2" targetRef="a11">
+      <conditionExpression>спосібОплати = готівка</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f18" sourceRef="r2" targetRef="z2" />
+    <sequenceFlow id="f19" sourceRef="a11" targetRef="z2" />
+    <sequenceFlow id="f20" sourceRef="z2" targetRef="a12" />
+    <sequenceFlow id="f21" sourceRef="a12" targetRef="kin" />
+    <sequenceFlow id="f22" sourceRef="z3" targetRef="a13" />
+    <sequenceFlow id="f23" sourceRef="a13" targetRef="kin2" />
+    <sequenceFlow id="f24" sourceRef="t1" targetRef="z3" />
+    <sequenceFlow id="f25" sourceRef="s1" targetRef="z3" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_vykonanniazamovlennia">
+    <bpmndi:BPMNPlane id="BPMNPlane_vykonanniazamovlennia" bpmnElement="vykonanniazamovlennia">
+      <bpmndi:BPMNShape id="poch_di" bpmnElement="poch">
+        <dc:Bounds x="57" y="52" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a1_di" bpmnElement="a1">
+        <dc:Bounds x="25" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r1_di" bpmnElement="r1" isMarkerVisible="true">
+        <dc:Bounds x="50" y="325" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="z1_di" bpmnElement="z1" isMarkerVisible="true">
+        <dc:Bounds x="50" y="465" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="f1_di" bpmnElement="f1">
+        <dc:Bounds x="50" y="605" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a5_di" bpmnElement="a5">
+        <dc:Bounds x="25" y="730" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a6_di" bpmnElement="a6">
+        <dc:Bounds x="25" y="870" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a7_di" bpmnElement="a7">
+        <dc:Bounds x="25" y="1010" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a8_di" bpmnElement="a8">
+        <dc:Bounds x="25" y="1150" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="z1__di" bpmnElement="z1_">
+        <dc:Bounds x="50" y="1305" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a9_di" bpmnElement="a9">
+        <dc:Bounds x="25" y="1430" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a10_di" bpmnElement="a10">
+        <dc:Bounds x="25" y="1570" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r2_di" bpmnElement="r2" isMarkerVisible="true">
+        <dc:Bounds x="50" y="1725" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a11_di" bpmnElement="a11">
+        <dc:Bounds x="25" y="1850" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="z2_di" bpmnElement="z2" isMarkerVisible="true">
+        <dc:Bounds x="50" y="2005" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a12_di" bpmnElement="a12">
+        <dc:Bounds x="25" y="2130" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="kin_di" bpmnElement="kin">
+        <dc:Bounds x="57" y="2292" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="z3_di" bpmnElement="z3" isMarkerVisible="true">
+        <dc:Bounds x="50" y="2425" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a13_di" bpmnElement="a13">
+        <dc:Bounds x="25" y="2550" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="kin2_di" bpmnElement="kin2">
+        <dc:Bounds x="57" y="2712" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R1_di" bpmnElement="R1">
+        <dc:Bounds x="25" y="2830" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t1_di" bpmnElement="t1">
+        <dc:Bounds x="57" y="2892" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R2_di" bpmnElement="R2">
+        <dc:Bounds x="25" y="2970" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="s1_di" bpmnElement="s1">
+        <dc:Bounds x="57" y="3032" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o1_di" bpmnElement="o1">
+        <dc:Bounds x="57" y="3125" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o2_di" bpmnElement="o2">
+        <dc:Bounds x="57" y="3265" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o3_di" bpmnElement="o3">
+        <dc:Bounds x="57" y="3405" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o4_di" bpmnElement="o4">
+        <dc:Bounds x="57" y="3545" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o5_di" bpmnElement="o5">
+        <dc:Bounds x="57" y="3685" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o6_di" bpmnElement="o6">
+        <dc:Bounds x="57" y="3825" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o7_di" bpmnElement="o7">
+        <dc:Bounds x="57" y="3965" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a4_di" bpmnElement="a4">
+        <dc:Bounds x="25" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a3_di" bpmnElement="a3">
+        <dc:Bounds x="25" y="30" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a2_di" bpmnElement="a2">
+        <dc:Bounds x="25" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

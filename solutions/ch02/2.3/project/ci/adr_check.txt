@@ -1,0 +1,13 @@
+ADR-0008 (0008-minimalna-suma-za-zamovchuvanniam.md)
+  [OK] атрибут/літерал: Продавець.мінімальнаСума
+  [OK] класифікатор/стан: Продавець
+  [OK] файл моделі: models/domain_v2.puml
+ADR-0009 (0009-skasuvannia-pid-chas-pryhotuvannia.md)
+  [OK] перехід автомата: готується --скасувати--> скасовано
+  [OK] класифікатор/стан: переданоКурʼєру
+  [OK] перехід автомата: курʼєрПризначено --замовленняСкасовано--> скасовано
+  [OK] файл моделі: models/order_states.puml
+  [OK] файл моделі: models/delivery_states.puml
+[OK] models/domain_v2.puml → ADR-0008 і назад
+[OK] models/order_states.puml → ADR-0009 і назад
+Порушень: 0

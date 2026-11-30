@@ -1,0 +1,10 @@
+@startuml
+[*] --> wait
+wait --> S1 : Start
+S1 : defer / Continue, AnotherSignal
+S1 --> S2 : Pending / T3
+S2 : entry / e
+S2 --> S2 : Continue / T4
+S2 --> S2 : AnotherSignal / T5
+S2 --> [*] : Pending
+@enduml

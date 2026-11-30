@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uml:Model xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="_c_pHQOzUEfGIT8I4yy11Dw" name="ПлатформаДоставки">
+  <packagedElement xmi:type="uml:Package" xmi:id="_c_pHQezUEfGIT8I4yy11Dw" name="Поведінка">
+    <packagedElement xmi:type="uml:StateMachine" xmi:id="_c_pHQuzUEfGIT8I4yy11Dw" name="order_states">
+      <region xmi:id="_c_pHQ-zUEfGIT8I4yy11Dw" name="головний">
+        <transition xmi:id="_c_pHROzUEfGIT8I4yy11Dw" name="t1" source="_c_pHWuzUEfGIT8I4yy11Dw" target="_c_pHW-zUEfGIT8I4yy11Dw">
+          <trigger xmi:id="_c_pHRezUEfGIT8I4yy11Dw" name="оформити" event="_c_pHY-zUEfGIT8I4yy11Dw"/>
+        </transition>
+        <transition xmi:id="_c_pHRuzUEfGIT8I4yy11Dw" name="t2" source="_c_pHW-zUEfGIT8I4yy11Dw" target="_c_pHXOzUEfGIT8I4yy11Dw">
+          <trigger xmi:id="_c_pHR-zUEfGIT8I4yy11Dw" name="платіжПідтверджено" event="_c_pHZezUEfGIT8I4yy11Dw"/>
+        </transition>
+        <transition xmi:id="_c_pHSOzUEfGIT8I4yy11Dw" name="t3" source="_c_pHW-zUEfGIT8I4yy11Dw" target="_c_pHXezUEfGIT8I4yy11Dw">
+          <trigger xmi:id="_c_pHSezUEfGIT8I4yy11Dw" name="скасувати" event="_c_pHZ-zUEfGIT8I4yy11Dw"/>
+        </transition>
+        <transition xmi:id="_c_pHSuzUEfGIT8I4yy11Dw" name="t4" source="_c_pHW-zUEfGIT8I4yy11Dw" target="_c_pHXezUEfGIT8I4yy11Dw">
+          <trigger xmi:id="_c_pHS-zUEfGIT8I4yy11Dw" name="after(15 хв)" event="_c_pHaOzUEfGIT8I4yy11Dw"/>
+        </transition>
+        <transition xmi:id="_c_pHTOzUEfGIT8I4yy11Dw" name="t5" source="_c_pHXOzUEfGIT8I4yy11Dw" target="_c_pHXuzUEfGIT8I4yy11Dw">
+          <trigger xmi:id="_c_pHTezUEfGIT8I4yy11Dw" name="продавецьПрийняв" event="_c_pHbOzUEfGIT8I4yy11Dw"/>
+        </transition>
+        <transition xmi:id="_c_pHTuzUEfGIT8I4yy11Dw" name="t6" source="_c_pHXOzUEfGIT8I4yy11Dw" target="_c_pHXezUEfGIT8I4yy11Dw">
+          <effect xmi:type="uml:OpaqueBehavior" xmi:id="_c_pHT-zUEfGIT8I4yy11Dw" name="повернутиКошти"/>
+          <trigger xmi:id="_c_pHUOzUEfGIT8I4yy11Dw" name="скасувати" event="_c_pHZ-zUEfGIT8I4yy11Dw"/>
+        </transition>
+        <transition xmi:id="_c_pHUezUEfGIT8I4yy11Dw" name="t7" source="_c_pHXuzUEfGIT8I4yy11Dw" target="_c_pHX-zUEfGIT8I4yy11Dw">
+          <trigger xmi:id="_c_pHUuzUEfGIT8I4yy11Dw" name="курʼєрЗабрав" event="_c_pHbuzUEfGIT8I4yy11Dw"/>
+        </transition>
+        <transition xmi:id="_c_pHU-zUEfGIT8I4yy11Dw" name="t8" source="_c_pHXuzUEfGIT8I4yy11Dw" target="_c_pHXezUEfGIT8I4yy11Dw">
+          <effect xmi:type="uml:OpaqueBehavior" xmi:id="_c_pHVOzUEfGIT8I4yy11Dw" name="компенсуватиПродавцю"/>
+          <trigger xmi:id="_c_pHVezUEfGIT8I4yy11Dw" name="скасувати" event="_c_pHZ-zUEfGIT8I4yy11Dw"/>
+        </transition>
+        <transition xmi:id="_c_pHVuzUEfGIT8I4yy11Dw" name="t9" source="_c_pHX-zUEfGIT8I4yy11Dw" target="_c_pHYOzUEfGIT8I4yy11Dw">
+          <trigger xmi:id="_c_pHV-zUEfGIT8I4yy11Dw" name="підтвердитиДоставку" event="_c_pHcOzUEfGIT8I4yy11Dw"/>
+        </transition>
+        <transition xmi:id="_c_pHWOzUEfGIT8I4yy11Dw" name="t10" source="_c_pHYOzUEfGIT8I4yy11Dw" target="_c_pHYezUEfGIT8I4yy11Dw"/>
+        <transition xmi:id="_c_pHWezUEfGIT8I4yy11Dw" name="t11" source="_c_pHXezUEfGIT8I4yy11Dw" target="_c_pHYezUEfGIT8I4yy11Dw"/>
+        <subvertex xmi:type="uml:Pseudostate" xmi:id="_c_pHWuzUEfGIT8I4yy11Dw" name="початковий"/>
+        <subvertex xmi:type="uml:State" xmi:id="_c_pHW-zUEfGIT8I4yy11Dw" name="створено"/>
+        <subvertex xmi:type="uml:State" xmi:id="_c_pHXOzUEfGIT8I4yy11Dw" name="оплачено"/>
+        <subvertex xmi:type="uml:State" xmi:id="_c_pHXezUEfGIT8I4yy11Dw" name="скасовано"/>
+        <subvertex xmi:type="uml:State" xmi:id="_c_pHXuzUEfGIT8I4yy11Dw" name="готується"/>
+        <subvertex xmi:type="uml:State" xmi:id="_c_pHX-zUEfGIT8I4yy11Dw" name="переданоКурʼєру"/>
+        <subvertex xmi:type="uml:State" xmi:id="_c_pHYOzUEfGIT8I4yy11Dw" name="доставлено"/>
+        <subvertex xmi:type="uml:FinalState" xmi:id="_c_pHYezUEfGIT8I4yy11Dw" name="кінцевий"/>
+      </region>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Signal" xmi:id="_c_pHYuzUEfGIT8I4yy11Dw" name="оформити"/>
+    <packagedElement xmi:type="uml:SignalEvent" xmi:id="_c_pHY-zUEfGIT8I4yy11Dw" name="подія_оформити" signal="_c_pHYuzUEfGIT8I4yy11Dw"/>
+    <packagedElement xmi:type="uml:Signal" xmi:id="_c_pHZOzUEfGIT8I4yy11Dw" name="платіжПідтверджено"/>
+    <packagedElement xmi:type="uml:SignalEvent" xmi:id="_c_pHZezUEfGIT8I4yy11Dw" name="подія_платіжПідтверджено" signal="_c_pHZOzUEfGIT8I4yy11Dw"/>
+    <packagedElement xmi:type="uml:Signal" xmi:id="_c_pHZuzUEfGIT8I4yy11Dw" name="скасувати"/>
+    <packagedElement xmi:type="uml:SignalEvent" xmi:id="_c_pHZ-zUEfGIT8I4yy11Dw" name="подія_скасувати" signal="_c_pHZuzUEfGIT8I4yy11Dw"/>
+    <packagedElement xmi:type="uml:TimeEvent" xmi:id="_c_pHaOzUEfGIT8I4yy11Dw" name="after(15 хв)" isRelative="true">
+      <when xmi:id="_c_pHaezUEfGIT8I4yy11Dw" name="when">
+        <expr xmi:type="uml:LiteralString" xmi:id="_c_pHauzUEfGIT8I4yy11Dw" name="expr" value="15 хв"/>
+      </when>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Signal" xmi:id="_c_pHa-zUEfGIT8I4yy11Dw" name="продавецьПрийняв"/>
+    <packagedElement xmi:type="uml:SignalEvent" xmi:id="_c_pHbOzUEfGIT8I4yy11Dw" name="подія_продавецьПрийняв" signal="_c_pHa-zUEfGIT8I4yy11Dw"/>
+    <packagedElement xmi:type="uml:Signal" xmi:id="_c_pHbezUEfGIT8I4yy11Dw" name="курʼєрЗабрав"/>
+    <packagedElement xmi:type="uml:SignalEvent" xmi:id="_c_pHbuzUEfGIT8I4yy11Dw" name="подія_курʼєрЗабрав" signal="_c_pHbezUEfGIT8I4yy11Dw"/>
+    <packagedElement xmi:type="uml:Signal" xmi:id="_c_pHb-zUEfGIT8I4yy11Dw" name="підтвердитиДоставку"/>
+    <packagedElement xmi:type="uml:SignalEvent" xmi:id="_c_pHcOzUEfGIT8I4yy11Dw" name="подія_підтвердитиДоставку" signal="_c_pHb-zUEfGIT8I4yy11Dw"/>
+  </packagedElement>
+</uml:Model>
