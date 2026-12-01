@@ -3,7 +3,7 @@
 This repository accompanies a two-volume Ukrainian textbook-monograph on object-oriented analysis (OOA) with UML 2.5.1 and OCL. It contains:
 
 - **the book project by chapter** — the models of the running case study, the verification tools and the saved outputs on which the book's tables and figures are based;
-- **worked solutions to the book's 205 practical exercises** (177 solved so far; unsolved ones are marked in each file).
+- **worked solutions to the book's 205 practical exercises** (181 solved so far; unsolved ones are marked in each file).
 
 The running case is a food ordering and delivery platform. Its domain model evolves from a canonical version to v7, and each version is triggered by a concrete check (model rules, state-machine execution, OCL validation, traceability, LLM-generated artefacts).
 
@@ -11,7 +11,7 @@ The running case is a food ordering and delivery platform. Its domain model evol
 
 | Branch | Language | Contents |
 | --- | --- | --- |
-| `main` | English | English documentation; the solution texts are being translated chapter by chapter (see *Translation status*) |
+| `main` | English | English documentation and solution texts (see *Translation status*) |
 | [`uk`](../../tree/uk) | Ukrainian | Full Ukrainian version, matching the book |
 
 Identifiers in code and models (`Замовлення` = Order, `Гроші` = Money, `Оплата` = Payment, …) are kept in Ukrainian on both branches so that they match the listings in the book. The same applies to **code comments, tool output, scenario files, use case specifications, ADRs and other files that the tools read**: translating them would break the match with the book or the parsers.
@@ -81,12 +81,11 @@ Solutions are examples rather than the only correct answers. Where an exercise a
 
 Shared helpers are in `solutions/common/`: running Java on the Papyrus libraries, a local LLM client with a response cache, and a check of Structurizr DSL descriptions with the official CLI (the CLI itself is not part of the repository). Exercises that require the Papyrus GUI (2.4-3, 3.1-4) contain only a protocol and are marked as not done.
 
-Status: chapters 1–6, sections 7.1–7.3 and 8.1–8.2, and part of 8.3, 9.2 and 9.3 are solved (section 2.5 has no exercises).
+Status: chapters 1–6, sections 7.1–7.3, 8.1–8.2, 8.3 (except exercise 1), and part of 9.2 and 9.3 are solved (section 2.5 has no exercises).
 
 ## Translation status
 
 | Part | Status |
 | --- | --- |
 | This README and the chapter READMEs | translated |
-| `solutions/ch01` … `solutions/ch07` | translated |
-| all other solution files (8.1 … 9.3) | not yet translated (Ukrainian text) |
+| all solution files, `solutions/ch01` … `solutions/ch09` | translated |
