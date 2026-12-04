@@ -1,0 +1,12 @@
+Сума замовлення: 385.00 UAH
+Traceback (most recent call last):
+  File "<runs>\py_2.py", line 147, in <module>
+    print("До сплати зі знижкою 10% від 300.00:", замовлення.до_сплати(знижка_10_від_300))
+                                                  ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<runs>\py_2.py", line 123, in до_сплати
+    знижка = пр.знижка(сума_замовлення)
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<runs>\py_2.py", line 58, in знижка
+    if сума >= self.поріг:
+       ^^^^^^^^^^^^^^^^^^
+TypeError: '>=' not supported between instances of 'Гроші' and 'Гроші'
