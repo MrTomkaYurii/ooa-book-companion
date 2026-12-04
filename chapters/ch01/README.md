@@ -23,11 +23,11 @@ Artefacts of the running case (a food ordering and delivery platform) and the so
 - `p12_lsp.py` — Section 1.2. Liskov substitution principle: a violation in the payment hierarchy and its fix.
 - `run_all.py` — Runs three versions on the same data and checks that the results match.
 - `p13/` — 9 files (section 1.3)
-  - `Order.java` — Section 1.3. A fragment of the case in Java 21 (record, sealed interface, pattern switch).
+  - `OrderDemo.java` — Section 1.3. A fragment of the case in Java 21 (record, sealed interface, pattern switch).
   - `order.py` — Section 1.3. A fragment of the case in Python 3.12+ (dataclass, Protocol, Enum, match).
   - `run_all.py` — Section 1.3. Compiles and runs six implementations of the case fragment and compares their output.
 - `p14/` — 13 files (section 1.4)
-  - `test_uc1.py` — Section 1.4. Checks the contract of the operation оформити_замовлення: pre- and postconditions.
-  - `uc1.py` — Section 1.4. Implementation of the system operation оформити_замовлення (UC1) following the design model.
+  - `test_uc1.py` — Section 1.4. Checks the contract of the operation place_order: pre- and postconditions.
+  - `uc1.py` — Section 1.4. Implementation of the system operation place_order (UC1) following the design model.
 
 Other files (`.puml`, `.ocl`, `.uml`, `.json`, `.csv`, `*_output.txt`) are the case models and the saved run results the book refers to.
