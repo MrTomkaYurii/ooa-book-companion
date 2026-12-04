@@ -77,8 +77,8 @@ loop for each item
   Z -> P : subtotal()
   activate P
   P -> G : multiply(qty)
-  G --> P : m :
-  P --> Z : m :
+  G --> P : Money
+  P --> Z : Money
   deactivate P
 end
 deactivate Z
@@ -88,10 +88,10 @@ note over R
   late binding
   (polymorphism)
 end note
-R --> Z : m :
+R --> Z : Money
 deactivate R
 Z -> G : subtract the discount,\nadd delivery (“−”, “+”)
-G --> Z : m :
-Z --> C : m :
+G --> Z : Money
+Z --> C : Money
 deactivate Z
 @enduml

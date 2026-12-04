@@ -60,15 +60,15 @@ hide empty members
 
 package "a) Violation of the base type contract (LSP)" as A {
   abstract class Payment {
-    +paid : m :
-    +refunded : m :
-    +{abstract} refund(total : m :)
+    +paid : Money
+    +refunded : Money
+    +{abstract} refund(total : Money)
   }
   class CardCharge {
-    +refund(total : m :)
+    +refund(total : Money)
   }
   class CashCharge {
-    +refund(total : m :)
+    +refund(total : Money)
   }
   note right of CashCharge
     always throws
@@ -82,14 +82,14 @@ package "a) Violation of the base type contract (LSP)" as A {
 
 package "b) Hierarchy by capabilities" as B {
   abstract class Payment {
-    +paid : m :
+    +paid : Money
   }
   interface RefundableTrait <<interface>> {
-    +refund(total : m :)
+    +refund(total : Money)
   }
   class CardPayment {
-    +refunded : m :
-    +refund(total : m :)
+    +refunded : Money
+    +refund(total : Money)
   }
   class CashPayment
   Payment <|-- CardPayment
