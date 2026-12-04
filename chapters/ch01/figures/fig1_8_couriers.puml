@@ -52,37 +52,37 @@ skinparam StateBorderColor #111111
 skinparam ComponentBackgroundColor #F7F7F7
 skinparam ComponentBorderColor #111111
 
-' Рис. 1.8а — Підсистема кур'єрів на основі успадкування за двома вимірами.
+' Fig. 1.8a — Courier subsystem based on inheritance along two dimensions.
 left to right direction
 skinparam nodesep 14
 skinparam ranksep 28
 hide circle
 hide empty members
 
-package "а) Успадкування: 1 + T + T·U = 10 класів" as A {
-  abstract class Курʼєр {
-    +імʼя : String
-    +може_взяти(вага) : Boolean
-    +{abstract} винагорода(відстань) : Гроші
+package "a) Inheritance: 1 + T + T·U = 10 classes" as A {
+  abstract class Courier {
+    +name : String
+    +can_carry(weight) : Boolean
+    +{abstract} payout(distance) : m :
   }
-  abstract class ПішийКурʼєр
-  abstract class ВелоКурʼєр
-  abstract class АвтоКурʼєр
-  class ШтатнийПішийКурʼєр
-  class ПозаштатнийПішийКурʼєр
-  class ШтатнийВелоКурʼєр
-  class ПозаштатнийВелоКурʼєр
-  class ШтатнийАвтоКурʼєр
-  class ПозаштатнийАвтоКурʼєр
+  abstract class FootCourier
+  abstract class BikeCourier
+  abstract class CarCourier
+  class FullTimeFootCourier
+  class FreelanceFootCourier
+  class FullTimeBikeCourier
+  class FreelanceBikeCourier
+  class FullTimeCarCourier
+  class FreelanceCarCourier
 
-  Курʼєр <|-- ПішийКурʼєр
-  Курʼєр <|-- ВелоКурʼєр
-  Курʼєр <|-- АвтоКурʼєр
-  ПішийКурʼєр <|-- ШтатнийПішийКурʼєр
-  ПішийКурʼєр <|-- ПозаштатнийПішийКурʼєр
-  ВелоКурʼєр <|-- ШтатнийВелоКурʼєр
-  ВелоКурʼєр <|-- ПозаштатнийВелоКурʼєр
-  АвтоКурʼєр <|-- ШтатнийАвтоКурʼєр
-  АвтоКурʼєр <|-- ПозаштатнийАвтоКурʼєр
+  Courier <|-- FootCourier
+  Courier <|-- BikeCourier
+  Courier <|-- CarCourier
+  FootCourier <|-- FullTimeFootCourier
+  FootCourier <|-- FreelanceFootCourier
+  BikeCourier <|-- FullTimeBikeCourier
+  BikeCourier <|-- FreelanceBikeCourier
+  CarCourier <|-- FullTimeCarCourier
+  CarCourier <|-- FreelanceCarCourier
 }
 @enduml

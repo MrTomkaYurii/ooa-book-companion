@@ -52,7 +52,7 @@ skinparam StateBorderColor #111111
 skinparam ComponentBackgroundColor #F7F7F7
 skinparam ComponentBorderColor #111111
 
-' Рис. 1.4 — Обчислення суми до сплати як обмін повідомленнями (діаграма послідовності UML 2.5.1).
+' Fig. 1.4 — Computing the amount due as message exchange (UML 2.5.1 sequence diagram).
 <style>
 sequenceDiagram {
   participant {
@@ -63,35 +63,35 @@ sequenceDiagram {
 skinparam sequenceMessageAlign left
 hide footbox
 
-participant "клієнтський\nКод" as C
-participant "з1024 :\nЗамовлення" as Z
-participant "п : Позиція\nЗамовлення" as P
-participant "правило :\nЗнижкаВідСуми" as R
-participant "г :\nГроші" as G
+participant "client\ncode" as C
+participant "o1024 :\nOrder" as Z
+participant "it : Item\nOrder" as P
+participant "rule :\nThresholdDiscount" as R
+participant "г :\nm :" as G
 
-C -> Z : до_сплати(правило,\n  доставка, поріг)
+C -> Z : amount_due(rule,\n  delivery, threshold)
 activate Z
-Z -> Z : сума()
+Z -> Z : total()
 activate Z
-loop для кожної позиції
-  Z -> P : вартість()
+loop for each item
+  Z -> P : subtotal()
   activate P
-  P -> G : помножити(кількість)
-  G --> P : Гроші
-  P --> Z : Гроші
+  P -> G : multiply(qty)
+  G --> P : m :
+  P --> Z : m :
   deactivate P
 end
 deactivate Z
-Z -> R : знижка(сума)
+Z -> R : discount(total)
 activate R
 note over R
-  пізнє зв’язування
-  (поліморфізм)
+  late binding
+  (polymorphism)
 end note
-R --> Z : Гроші
+R --> Z : m :
 deactivate R
-Z -> G : відняти знижку,\nдодати доставку («−», «+»)
-G --> Z : Гроші
-Z --> C : Гроші
+Z -> G : subtract the discount,\nadd delivery (“−”, “+”)
+G --> Z : m :
+Z --> C : m :
 deactivate Z
 @enduml

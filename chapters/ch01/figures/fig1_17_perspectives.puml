@@ -52,53 +52,53 @@ skinparam StateBorderColor #111111
 skinparam ComponentBackgroundColor #F7F7F7
 skinparam ComponentBorderColor #111111
 
-' Рис. 1.17 — Поняття «Замовлення» на трьох рівнях: аналіз, проєктування, реалізація.
+' Fig. 1.17 — The concept “Order” at three levels: analysis, design, implementation.
 skinparam nodesep 24
 skinparam ranksep 26
 hide circle
 hide empty members
 
-package "а) Модель аналізу (проблемна область)" as A {
-  class "Клієнт" as A3
-  class "Замовлення" as A1 {
-    номер : String
-    статус : СтатусЗамовлення
-    /сума : Гроші
+package "a) Analysis model (problem domain)" as A {
+  class "Customer" as A3
+  class "Order" as A1 {
+    number : String
+    status : OrderStatus
+    /total : m :
   }
-  class "ПозиціяЗамовлення" as A2 {
-    кількість : Integer
-    ціна : Гроші
+  class "OrderItem" as A2 {
+    qty : Integer
+    price : m :
   }
-  A3 "1" -right- "0..*" A1 : оформлює >
-  A1 "1" *-right- "1..*" A2 : містить >
+  A3 "1" -right- "0..*" A1 : places >
+  A1 "1" *-right- "1..*" A2 : contains >
 }
 
-package "б) Проєктна модель (область рішення)" as B {
-  class "Замовлення" as B1 {
-    -номер : String {readOnly}
-    -клієнт_ід : String {readOnly}
-    -статус : СтатусЗамовлення [0..1]
-    +додати(товар : Товар, кількість : Integer)
-    +оформити()
-    +сума() : Гроші
+package "b) Design model (solution domain)" as B {
+  class "Order" as B1 {
+    -number : String {readOnly}
+    -customer_id : String {readOnly}
+    -status : OrderStatus [0..1]
+    +add(product : Product, qty : Integer)
+    +place()
+    +total() : m :
   }
-  class "ПозиціяЗамовлення" as B2 <<dataType>> {
-    +товар_ід : String
-    +кількість : Integer
-    +ціна : Гроші
+  class "OrderItem" as B2 <<dataType>> {
+    +product_id : String
+    +qty : Integer
+    +price : m :
   }
-  B1 "1" *-right-> "1..*" B2 : -позиції
+  B1 "1" *-right-> "1..*" B2 : -items
 }
 
-package "в) Реалізація (Python)" as C {
-  class "Замовлення" as C1 {
-    _номер: str
-    _клієнт_ід: str
-    _статус: СтатусЗамовлення | None
-    _позиції: list[ПозиціяЗамовлення]
-    додати(товар, кількість) -> None
-    оформити() -> None
-    сума() -> Гроші
+package "c) Implementation (Python)" as C {
+  class "Order" as C1 {
+    _number: str
+    _customer_id: str
+    _status: OrderStatus | None
+    _items: list[OrderItem]
+    add(product, qty) -> None
+    place() -> None
+    total() -> m :
   }
 }
 

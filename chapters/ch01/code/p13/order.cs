@@ -1,99 +1,99 @@
-// Підрозділ 1.3. Фрагмент кейсу мовою C# 14 / .NET 10 (record, switch-вираз, інкапсуляція).
+// Section 1.3. A case-study fragment in C# 14 / .NET 10 (record, switch expression, encapsulation).
 using System;
 using System.Collections.Generic;
 
-Замовлення з = new("1024");
-з.Додати(new Позиція("Борщ", Гроші.Грн(15000), 2));
-з.Додати(new Позиція("Пампушки", Гроші.Грн(8500), 1));
-з.Оформити();
-Console.WriteLine($"Сума: {з.Сума()}");
-Console.WriteLine($"До сплати (знижка від суми): {з.ДоСплати(new ЗнижкаВідСуми(Гроші.Грн(30000), 10))}");
-Console.WriteLine($"До сплати (без знижки): {з.ДоСплати(new БезЗнижки())}");
+Order order = new("1024");
+order.Add(new Item("Borshch", Money.Uah(15000), 2));
+order.Add(new Item("Pampushky", Money.Uah(8500), 1));
+order.Place();
+Console.WriteLine($"Total: {order.Total()}");
+Console.WriteLine($"Amount due (threshold discount): {order.AmountDue(new ThresholdDiscount(Money.Uah(30000), 10))}");
+Console.WriteLine($"Amount due (no discount): {order.AmountDue(new NoDiscount())}");
 try
 {
-    з.Додати(new Позиція("Узвар", Гроші.Грн(4000), 1));
-    Console.WriteLine("Зміна після оформлення: дозволено");
+    order.Add(new Item("Uzvar", Money.Uah(4000), 1));
+    Console.WriteLine("Change after placing: allowed");
 }
 catch (InvalidOperationException)
 {
-    Console.WriteLine("Зміна після оформлення: відхилено");
+    Console.WriteLine("Change after placing: rejected");
 }
-foreach (Оплата о in new Оплата[] { new Картка("**** 4242"), new Готівка(), new Бонуси(500) })
-    Console.WriteLine($"{Оплати.Опис(о)} | повернення: {Оплати.ТакНі(Оплати.МожнаПовернути(о))}");
-Console.WriteLine($"Гроші рівні за значенням: {Оплати.ТакНі(Гроші.Грн(100) == Гроші.Грн(100))}");
+foreach (Payment p in new Payment[] { new Card("**** 4242"), new Cash(), new LoyaltyPoints(500) })
+    Console.WriteLine($"{Payments.Describe(p)} | refund: {Payments.YesNo(Payments.Refundable(p))}");
+Console.WriteLine($"Money equal by value: {Payments.YesNo(Money.Uah(100) == Money.Uah(100))}");
 
-record Гроші(long Копійки, string Валюта)                      // тип даних: == за значенням
+record Money(long Kopiykas, string Currency)                      // data type: == by value
 {
-    public static readonly Гроші Нуль = new(0, "UAH");
-    public static Гроші Грн(long копійки) => new(копійки, "UAH");
-    public Гроші Плюс(Гроші інші) => інші.Валюта == Валюта
-        ? this with { Копійки = Копійки + інші.Копійки }
-        : throw new ArgumentException("різні валюти");
-    public Гроші Мінус(Гроші інші) => Плюс(інші with { Копійки = -інші.Копійки });
-    public Гроші Помножити(int n) => this with { Копійки = Копійки * n };
-    public Гроші Частка(int відсотки) => this with { Копійки = Копійки * відсотки / 100 };
-    public override string ToString() => $"{Копійки / 100}.{Копійки % 100:00} {Валюта}";
-}
-
-enum СтатусЗамовлення { Чернетка, Оформлено, Оплачено }
-
-interface ПравилоЗнижки { Гроші Знижка(Гроші сума); }          // відкрита ієрархія
-
-record ЗнижкаВідСуми(Гроші Поріг, int Відсотки) : ПравилоЗнижки
-{
-    public Гроші Знижка(Гроші сума) => сума.Копійки >= Поріг.Копійки ? сума.Частка(Відсотки) : Гроші.Нуль;
+    public static readonly Money Zero = new(0, "UAH");
+    public static Money Uah(long kopiykas) => new(kopiykas, "UAH");
+    public Money Plus(Money other) => other.Currency == Currency
+        ? this with { Kopiykas = Kopiykas + other.Kopiykas }
+        : throw new ArgumentException("different currencies");
+    public Money Minus(Money other) => Plus(other with { Kopiykas = -other.Kopiykas });
+    public Money Multiply(int n) => this with { Kopiykas = Kopiykas * n };
+    public Money Share(int percent) => this with { Kopiykas = Kopiykas * percent / 100 };
+    public override string ToString() => $"{Kopiykas / 100}.{Kopiykas % 100:00} {Currency}";
 }
 
-sealed class БезЗнижки : ПравилоЗнижки
+enum OrderStatus { Draft, Placed, Paid }
+
+interface DiscountRule { Money Discount(Money total); }          // open hierarchy
+
+record ThresholdDiscount(Money Threshold, int Percent) : DiscountRule
 {
-    public Гроші Знижка(Гроші сума) => Гроші.Нуль;
+    public Money Discount(Money total) => total.Kopiykas >= Threshold.Kopiykas ? total.Share(Percent) : Money.Zero;
 }
 
-abstract record Оплата;                                         // «закритість» — лише угодою
-sealed record Картка(string Маска) : Оплата;
-sealed record Готівка : Оплата;
-sealed record Бонуси(int Кількість) : Оплата;
-
-static class Оплати
+sealed class NoDiscount : DiscountRule
 {
-    public static string Опис(Оплата оплата) => оплата switch
+    public Money Discount(Money total) => Money.Zero;
+}
+
+abstract record Payment;                                         // "closedness" only by convention
+sealed record Card(string Mask) : Payment;
+sealed record Cash : Payment;
+sealed record LoyaltyPoints(int Qty) : Payment;
+
+static class Payments
+{
+    public static string Describe(Payment payment) => payment switch
     {
-        Картка к => $"картка {к.Маска}",
-        Готівка => "готівка курʼєру",
-        Бонуси б => $"{б.Кількість} бонусів",
-        _ => throw new ArgumentOutOfRangeException(nameof(оплата))   // повноту не перевірено
+        Card k => $"card {k.Mask}",
+        Cash => "cash to the courier",
+        LoyaltyPoints b => $"{b.Qty} points",
+        _ => throw new ArgumentOutOfRangeException(nameof(payment))   // exhaustiveness not checked
     };
-    public static bool МожнаПовернути(Оплата оплата) => оплата is not Готівка;
-    public static string ТакНі(bool b) => b ? "так" : "ні";
+    public static bool Refundable(Payment payment) => payment is not Cash;
+    public static string YesNo(bool b) => b ? "yes" : "no";
 }
 
-record Позиція(string Назва, Гроші Ціна, int Кількість);
+record Item(string Name, Money Price, int Qty);
 
-sealed class Замовлення(string номер)
+sealed class Order(string number)
 {
-    private readonly List<Позиція> позиції = new();
-    public string Номер { get; } = номер;
-    public СтатусЗамовлення Статус { get; private set; } = СтатусЗамовлення.Чернетка;
+    private readonly List<Item> items = new();
+    public string Number { get; } = number;
+    public OrderStatus Status { get; private set; } = OrderStatus.Draft;
 
-    public void Додати(Позиція п)
+    public void Add(Item it)
     {
-        if (Статус != СтатусЗамовлення.Чернетка) throw new InvalidOperationException("замовлення вже оформлено");
-        позиції.Add(п);
+        if (Status != OrderStatus.Draft) throw new InvalidOperationException("the order has already been placed");
+        items.Add(it);
     }
-    public void Оформити()
+    public void Place()
     {
-        if (позиції.Count == 0) throw new InvalidOperationException("порожнє замовлення");
-        Статус = СтатусЗамовлення.Оформлено;
+        if (items.Count == 0) throw new InvalidOperationException("empty order");
+        Status = OrderStatus.Placed;
     }
-    public Гроші Сума()
+    public Money Total()
     {
-        var с = Гроші.Нуль;
-        foreach (var п in позиції) с = с.Плюс(п.Ціна.Помножити(п.Кількість));
-        return с;
+        var s = Money.Zero;
+        foreach (var it in items) s = s.Plus(it.Price.Multiply(it.Qty));
+        return s;
     }
-    public Гроші ДоСплати(ПравилоЗнижки правило)
+    public Money AmountDue(DiscountRule rule)
     {
-        var с = Сума();
-        return с.Мінус(правило.Знижка(с));
+        var s = Total();
+        return s.Minus(rule.Discount(s));
     }
 }

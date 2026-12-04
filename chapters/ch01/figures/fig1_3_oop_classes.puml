@@ -52,48 +52,48 @@ skinparam StateBorderColor #111111
 skinparam ComponentBackgroundColor #F7F7F7
 skinparam ComponentBorderColor #111111
 
-' Рис. 1.3 — Проєктна діаграма класів об'єктної реалізації кейсу (UML 2.5.1).
+' Fig. 1.3 — Design class diagram of the object-oriented implementation of the case (UML 2.5.1).
 skinparam nodesep 18
 skinparam ranksep 24
 hide circle
 hide empty members
 
-class Замовлення {
-  +номер : String
-  +самовивіз : Boolean
-  +додати(п : ПозиціяЗамовлення)
-  +сума() : Гроші
-  +до_сплати(пр : ПравилоЗнижки,\n  дост : Гроші, поріг : Гроші) : Гроші
+class Order {
+  +number : String
+  +pickup : Boolean
+  +add(it : OrderItem)
+  +total() : m :
+  +amount_due(r : DiscountRule,\n  fee : m :, threshold : m :) : m :
 }
-class ПозиціяЗамовлення <<dataType>> {
-  +назва : String
-  +ціна : Гроші
-  +кількість : Integer
-  +вартість() : Гроші
+class OrderItem <<dataType>> {
+  +name : String
+  +price : m :
+  +qty : Integer
+  +subtotal() : m :
 }
-class Гроші <<dataType>> {
-  +сума : Decimal
-  +валюта : String = "UAH"
-  +__add__(інші : Гроші) : Гроші
-  +__sub__(інші : Гроші) : Гроші
-  +помножити(k : Decimal) : Гроші
+class m : <<dataType>> {
+  +total : Decimal
+  +currency : String = "UAH"
+  +__add__(other : m :) : m :
+  +__sub__(other : m :) : m :
+  +multiply(k : Decimal) : m :
 }
-abstract class ПравилоЗнижки {
-  +{abstract} знижка(сума : Гроші) : Гроші
+abstract class DiscountRule {
+  +{abstract} discount(total : m :) : m :
 }
-class ЗнижкаВідСуми {
-  -поріг : Гроші
-  -частка : Decimal
-  +знижка(сума : Гроші) : Гроші
+class ThresholdDiscount {
+  -threshold : m :
+  -share : Decimal
+  +discount(total : m :) : m :
 }
-class БезЗнижки {
-  +знижка(сума : Гроші) : Гроші
+class NoDiscount {
+  +discount(total : m :) : m :
 }
 
-Замовлення "1" *-right-> "0..*" ПозиціяЗамовлення : позиції
-Замовлення ..> ПравилоЗнижки : &#171;use&#187;
-ПозиціяЗамовлення ..> Гроші : &#171;use&#187;
-Замовлення ..> Гроші : &#171;use&#187;
-ПравилоЗнижки <|-- ЗнижкаВідСуми
-ПравилоЗнижки <|-- БезЗнижки
+Order "1" *-right-> "0..*" OrderItem : items
+Order ..> DiscountRule : &#171;use&#187;
+OrderItem ..> m : : &#171;use&#187;
+Order ..> m : : &#171;use&#187;
+DiscountRule <|-- ThresholdDiscount
+DiscountRule <|-- NoDiscount
 @enduml

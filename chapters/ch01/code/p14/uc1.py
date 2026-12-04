@@ -1,122 +1,122 @@
-"""Підрозділ 1.4. Реалізація системної операції оформити_замовлення (UC1) за проєктною моделлю."""
+"""Section 1.4. Implementation of the system operation place_order (UC1) according to the design model."""
 from dataclasses import dataclass
 from enum import Enum
 
 
-class ПорушенняПередумови(Exception):
+class PreconditionViolation(Exception):
     pass
 
 
 @dataclass(frozen=True)
-class Гроші:
-    копійки: int
-    валюта: str = "UAH"
+class Money:
+    kopiykas: int
+    currency: str = "UAH"
 
-    def плюс(self, інші: "Гроші") -> "Гроші":
-        if інші.валюта != self.валюта:
-            raise ValueError("різні валюти")
-        return Гроші(self.копійки + інші.копійки, self.валюта)
+    def plus(self, other: "Money") -> "Money":
+        if other.currency != self.currency:
+            raise ValueError("different currencies")
+        return Money(self.kopiykas + other.kopiykas, self.currency)
 
-    def помножити(self, n: int) -> "Гроші":
-        return Гроші(self.копійки * n, self.валюта)
+    def multiply(self, n: int) -> "Money":
+        return Money(self.kopiykas * n, self.currency)
 
 
-class СтатусЗамовлення(Enum):
-    СТВОРЕНО = "створено"
-    ОПЛАЧЕНО = "оплачено"
-    СКАСОВАНО = "скасовано"
+class OrderStatus(Enum):
+    CREATED = "created"
+    PAID = "paid"
+    CANCELLED = "cancelled"
 
 
 @dataclass
-class Товар:
-    ід: str
-    назва: str
-    ціна: Гроші
-    продавець_ід: str
+class Product:
+    id: str
+    name: str
+    price: Money
+    merchant_id: str
 
 
 @dataclass(frozen=True)
-class ПозиціяЗамовлення:
-    товар_ід: str
-    кількість: int
-    ціна: Гроші                      # історична ціна на момент замовлення
+class OrderItem:
+    product_id: str
+    qty: int
+    price: Money                      # historical price at the time of ordering
 
-    def вартість(self) -> Гроші:
-        return self.ціна.помножити(self.кількість)
-
-
-class Замовлення:
-    def __init__(self, номер: str, клієнт_ід: str, продавець_ід: str):
-        self._номер = номер
-        self._клієнт_ід = клієнт_ід
-        self._продавець_ід = продавець_ід
-        self._статус: СтатусЗамовлення | None = None     # до оформлення статусу немає
-        self._позиції: list[ПозиціяЗамовлення] = []
-
-    номер = property(lambda self: self._номер)
-    клієнт_ід = property(lambda self: self._клієнт_ід)
-    продавець_ід = property(lambda self: self._продавець_ід)
-    статус = property(lambda self: self._статус)
-    позиції = property(lambda self: tuple(self._позиції))
-
-    def додати(self, товар: Товар, кількість: int) -> None:
-        if self._статус is not None:
-            raise ПорушенняПередумови("замовлення вже оформлено")
-        if кількість <= 0:
-            raise ПорушенняПередумови(f"кількість має бути додатною: {кількість}")
-        if товар.продавець_ід != self._продавець_ід:
-            raise ПорушенняПередумови(f"товар «{товар.назва}» не належить продавцю {self._продавець_ід}")
-        self._позиції.append(ПозиціяЗамовлення(товар.ід, кількість, товар.ціна))
-
-    def оформити(self) -> None:
-        if not self._позиції:
-            raise ПорушенняПередумови("замовлення має містити щонайменше одну позицію")
-        self._статус = СтатусЗамовлення.СТВОРЕНО
-
-    def сума(self) -> Гроші:
-        с = Гроші(0)
-        for п in self._позиції:
-            с = с.плюс(п.вартість())
-        return с
+    def subtotal(self) -> Money:
+        return self.price.multiply(self.qty)
 
 
-class Каталог:
-    def __init__(self, товари: list[Товар]):
-        self._товари = {т.ід: т for т in товари}
+class Order:
+    def __init__(self, number: str, customer_id: str, merchant_id: str):
+        self._number = number
+        self._customer_id = customer_id
+        self._merchant_id = merchant_id
+        self._status: OrderStatus | None = None     # no status before placing
+        self._items: list[OrderItem] = []
 
-    def знайти_товар(self, товар_ід: str) -> Товар:
-        if товар_ід not in self._товари:
-            raise ПорушенняПередумови(f"товар {товар_ід} відсутній у каталозі")
-        return self._товари[товар_ід]
+    number = property(lambda self: self._number)
+    customer_id = property(lambda self: self._customer_id)
+    merchant_id = property(lambda self: self._merchant_id)
+    status = property(lambda self: self._status)
+    items = property(lambda self: tuple(self._items))
+
+    def add(self, product: Product, qty: int) -> None:
+        if self._status is not None:
+            raise PreconditionViolation("the order has already been placed")
+        if qty <= 0:
+            raise PreconditionViolation(f"quantity must be positive: {qty}")
+        if product.merchant_id != self._merchant_id:
+            raise PreconditionViolation(f"product “{product.name}” does not belong to merchant {self._merchant_id}")
+        self._items.append(OrderItem(product.id, qty, product.price))
+
+    def place(self) -> None:
+        if not self._items:
+            raise PreconditionViolation("an order must contain at least one item")
+        self._status = OrderStatus.CREATED
+
+    def total(self) -> Money:
+        s = Money(0)
+        for it in self._items:
+            s = s.plus(it.subtotal())
+        return s
 
 
-class РепозиторійЗамовлень:
+class Catalog:
+    def __init__(self, products: list[Product]):
+        self._products = {t.id: t for t in products}
+
+    def find_product(self, product_id: str) -> Product:
+        if product_id not in self._products:
+            raise PreconditionViolation(f"product {product_id} is not in the catalogue")
+        return self._products[product_id]
+
+
+class OrderRepository:
     def __init__(self):
-        self._записи: dict[str, Замовлення] = {}
-        self._лічильник = 1023
+        self._records: dict[str, Order] = {}
+        self._counter = 1023
 
-    def наступний_номер(self) -> str:
-        self._лічильник += 1
-        return str(self._лічильник)
+    def next_number(self) -> str:
+        self._counter += 1
+        return str(self._counter)
 
-    def зберегти(self, з: Замовлення) -> None:
-        self._записи[з.номер] = з
+    def save(self, order: Order) -> None:
+        self._records[order.number] = order
 
 
-class КонтролерОформлення:
-    """Контролер системної операції (GRASP «Контролер»): приймає подію від інтерфейсу і делегує її."""
+class CheckoutController:
+    """System operation controller (GRASP "Controller"): receives the event from the UI and delegates it."""
 
-    def __init__(self, каталог: Каталог, замовлення: РепозиторійЗамовлень):
-        self._каталог = каталог
-        self._замовлення = замовлення
+    def __init__(self, catalog: Catalog, order: OrderRepository):
+        self._catalog = catalog
+        self._order = order
 
-    def оформити_замовлення(self, клієнт_ід: str, продавець_ід: str,
-                            рядки: list[tuple[str, int]]) -> Замовлення:
-        if not рядки:
-            raise ПорушенняПередумови("кошик порожній")
-        з = Замовлення(self._замовлення.наступний_номер(), клієнт_ід, продавець_ід)
-        for товар_ід, кількість in рядки:
-            з.додати(self._каталог.знайти_товар(товар_ід), кількість)
-        з.оформити()
-        self._замовлення.зберегти(з)
-        return з
+    def place_order(self, customer_id: str, merchant_id: str,
+                            lines: list[tuple[str, int]]) -> Order:
+        if not lines:
+            raise PreconditionViolation("the cart is empty")
+        order = Order(self._order.next_number(), customer_id, merchant_id)
+        for product_id, qty in lines:
+            order.add(self._catalog.find_product(product_id), qty)
+        order.place()
+        self._order.save(order)
+        return order

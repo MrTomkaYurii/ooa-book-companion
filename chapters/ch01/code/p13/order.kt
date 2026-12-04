@@ -1,79 +1,79 @@
-// Підрозділ 1.3. Фрагмент кейсу мовою Kotlin 2.4 (data class, sealed interface, when).
+// Section 1.3. A case-study fragment in Kotlin 2.4 (data class, sealed interface, when).
 
-data class Гроші(val копійки: Long, val валюта: String = "UAH") {   // equals/hashCode/copy
-    operator fun plus(інші: Гроші): Гроші {
-        require(інші.валюта == валюта) { "різні валюти" }
-        return copy(копійки = копійки + інші.копійки)
+data class Money(val kopiykas: Long, val currency: String = "UAH") {   // equals/hashCode/copy
+    operator fun plus(other: Money): Money {
+        require(other.currency == currency) { "different currencies" }
+        return copy(kopiykas = kopiykas + other.kopiykas)
     }
-    operator fun minus(інші: Гроші): Гроші = this + інші.copy(копійки = -інші.копійки)
-    operator fun times(n: Int): Гроші = copy(копійки = копійки * n)
-    fun частка(відсотки: Int): Гроші = copy(копійки = копійки * відсотки / 100)
-    override fun toString(): String = "%d.%02d %s".format(копійки / 100, копійки % 100, валюта)
+    operator fun minus(other: Money): Money = this + other.copy(kopiykas = -other.kopiykas)
+    operator fun times(n: Int): Money = copy(kopiykas = kopiykas * n)
+    fun share(percent: Int): Money = copy(kopiykas = kopiykas * percent / 100)
+    override fun toString(): String = "%d.%02d %s".format(kopiykas / 100, kopiykas % 100, currency)
 
-    companion object { val НУЛЬ = Гроші(0) }
+    companion object { val ZERO = Money(0) }
 }
 
-enum class СтатусЗамовлення { ЧЕРНЕТКА, ОФОРМЛЕНО, ОПЛАЧЕНО }
+enum class OrderStatus { DRAFT, PLACED, PAID }
 
-fun interface ПравилоЗнижки { fun знижка(сума: Гроші): Гроші }      // відкрита ієрархія
+fun interface DiscountRule { fun discount(total: Money): Money }      // open hierarchy
 
-data class ЗнижкаВідСуми(val поріг: Гроші, val відсотки: Int) : ПравилоЗнижки {
-    override fun знижка(сума: Гроші) = if (сума.копійки >= поріг.копійки) сума.частка(відсотки) else Гроші.НУЛЬ
+data class ThresholdDiscount(val threshold: Money, val percent: Int) : DiscountRule {
+    override fun discount(total: Money) = if (total.kopiykas >= threshold.kopiykas) total.share(percent) else Money.ZERO
 }
 
-object БезЗнижки : ПравилоЗнижки {                                   // одинак на рівні мови
-    override fun знижка(сума: Гроші) = Гроші.НУЛЬ
+object NoDiscount : DiscountRule {                                   // a language-level singleton
+    override fun discount(total: Money) = Money.ZERO
 }
 
-sealed interface Оплата                                              // закрита ієрархія
-data class Картка(val маска: String) : Оплата
-data object Готівка : Оплата
-data class Бонуси(val кількість: Int) : Оплата
+sealed interface Payment                                              // closed hierarchy
+data class Card(val mask: String) : Payment
+data object Cash : Payment
+data class LoyaltyPoints(val qty: Int) : Payment
 
-fun опис(оплата: Оплата): String = when (оплата) {                  // повнота перевіряється
-    is Картка -> "картка ${оплата.маска}"
-    Готівка -> "готівка курʼєру"
-    is Бонуси -> "${оплата.кількість} бонусів"
+fun describe(payment: Payment): String = when (payment) {                  // exhaustiveness is checked
+    is Card -> "card ${payment.mask}"
+    Cash -> "cash to the courier"
+    is LoyaltyPoints -> "${payment.qty} points"
 }
 
-fun можнаПовернути(оплата: Оплата) = оплата !is Готівка
+fun canRefund(payment: Payment) = payment !is Cash
 
-data class Позиція(val назва: String, val ціна: Гроші, val кількість: Int)
+data class Item(val name: String, val price: Money, val qty: Int)
 
-class Замовлення(val номер: String) {
-    private val позиції = mutableListOf<Позиція>()
-    var статус = СтатусЗамовлення.ЧЕРНЕТКА
+class Order(val number: String) {
+    private val items = mutableListOf<Item>()
+    var status = OrderStatus.DRAFT
         private set
 
-    fun додати(п: Позиція) {
-        check(статус == СтатусЗамовлення.ЧЕРНЕТКА) { "замовлення вже оформлено" }
-        позиції += п
+    fun add(it: Item) {
+        check(status == OrderStatus.DRAFT) { "the order has already been placed" }
+        items += it
     }
-    fun оформити() {
-        check(позиції.isNotEmpty()) { "порожнє замовлення" }
-        статус = СтатусЗамовлення.ОФОРМЛЕНО
+    fun place() {
+        check(items.isNotEmpty()) { "empty order" }
+        status = OrderStatus.PLACED
     }
-    fun сума(): Гроші = позиції.fold(Гроші.НУЛЬ) { с, п -> с + п.ціна * п.кількість }
-    fun доСплати(правило: ПравилоЗнижки): Гроші = сума().let { с -> с - правило.знижка(с) }
+    fun total(): Money = items.fold(Money.ZERO) { s, it -> s + it.price * it.qty }
+    fun amountDue(rule: DiscountRule): Money = total().let { s -> s - rule.discount(s) }
 }
 
-fun такНі(b: Boolean) = if (b) "так" else "ні"
+fun yesNo(b: Boolean) = if (b) "yes" else "no"
 
 fun main() {
-    val з = Замовлення("1024")
-    з.додати(Позиція("Борщ", Гроші(15000), 2))
-    з.додати(Позиція("Пампушки", Гроші(8500), 1))
-    з.оформити()
-    println("Сума: ${з.сума()}")
-    println("До сплати (знижка від суми): ${з.доСплати(ЗнижкаВідСуми(Гроші(30000), 10))}")
-    println("До сплати (без знижки): ${з.доСплати(БезЗнижки)}")
+    val order = Order("1024")
+    order.add(Item("Borshch", Money(15000), 2))
+    order.add(Item("Pampushky", Money(8500), 1))
+    order.place()
+    println("Total: ${order.total()}")
+    println("Amount due (threshold discount): ${order.amountDue(ThresholdDiscount(Money(30000), 10))}")
+    println("Amount due (no discount): ${order.amountDue(NoDiscount)}")
     try {
-        з.додати(Позиція("Узвар", Гроші(4000), 1))
-        println("Зміна після оформлення: дозволено")
+        order.add(Item("Uzvar", Money(4000), 1))
+        println("Change after placing: allowed")
     } catch (e: IllegalStateException) {
-        println("Зміна після оформлення: відхилено")
+        println("Change after placing: rejected")
     }
-    for (о in listOf(Картка("**** 4242"), Готівка, Бонуси(500)))
-        println("${опис(о)} | повернення: ${такНі(можнаПовернути(о))}")
-    println("Гроші рівні за значенням: ${такНі(Гроші(100) == Гроші(100))}")
+    for (p in listOf(Card("**** 4242"), Cash, LoyaltyPoints(500)))
+        println("${describe(p)} | refund: ${yesNo(canRefund(p))}")
+    println("Money equal by value: ${yesNo(Money(100) == Money(100))}")
 }

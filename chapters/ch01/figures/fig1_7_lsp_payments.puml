@@ -52,51 +52,51 @@ skinparam StateBorderColor #111111
 skinparam ComponentBackgroundColor #F7F7F7
 skinparam ComponentBorderColor #111111
 
-' Рис. 1.7 — Ієрархія платежів: порушення LSP (а) і проєкт за можливостями (б) (UML 2.5.1).
+' Fig. 1.7 — Payment hierarchy: LSP violation (a) and capability-based design (b) (UML 2.5.1).
 skinparam nodesep 24
 skinparam ranksep 28
 hide circle
 hide empty members
 
-package "а) Порушення контракту базового типу (LSP)" as A {
-  abstract class Платіж {
-    +сплачено : Гроші
-    +повернено : Гроші
-    +{abstract} повернути(сума : Гроші)
+package "a) Violation of the base type contract (LSP)" as A {
+  abstract class Payment {
+    +paid : m :
+    +refunded : m :
+    +{abstract} refund(total : m :)
   }
-  class ПлатіжКарткою {
-    +повернути(сума : Гроші)
+  class CardCharge {
+    +refund(total : m :)
   }
-  class ПлатіжГотівкою {
-    +повернути(сума : Гроші)
+  class CashCharge {
+    +refund(total : m :)
   }
-  note right of ПлатіжГотівкою
-    завжди викидає
+  note right of CashCharge
+    always throws
     NotImplementedError —
-    передумова посилена
-    до «false»
+    precondition strengthened
+    to “false”
   end note
-  Платіж <|-- ПлатіжКарткою
-  Платіж <|-- ПлатіжГотівкою
+  Payment <|-- CardCharge
+  Payment <|-- CashCharge
 }
 
-package "б) Ієрархія за можливостями" as B {
-  abstract class Оплата {
-    +сплачено : Гроші
+package "b) Hierarchy by capabilities" as B {
+  abstract class Payment {
+    +paid : m :
   }
-  interface Повертана <<interface>> {
-    +повернути(сума : Гроші)
+  interface RefundableTrait <<interface>> {
+    +refund(total : m :)
   }
-  class ОплатаКарткою {
-    +повернено : Гроші
-    +повернути(сума : Гроші)
+  class CardPayment {
+    +refunded : m :
+    +refund(total : m :)
   }
-  class ОплатаГотівкою
-  Оплата <|-- ОплатаКарткою
-  Оплата <|-- ОплатаГотівкою
-  Повертана <|.. ОплатаКарткою
+  class CashPayment
+  Payment <|-- CardPayment
+  Payment <|-- CashPayment
+  RefundableTrait <|.. CardPayment
 }
 
 A -[hidden]down- B
-ПлатіжГотівкою -[hidden]down- Оплата
+CashCharge -[hidden]down- Payment
 @enduml

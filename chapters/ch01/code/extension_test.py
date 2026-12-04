@@ -1,4 +1,4 @@
-"""Перевірка зміни А (лістинг 1.6): правило «знижка 15 % на товар дня» в об'єктній і функційній версіях."""
+"""Check of change A (Listing 1.6): the "15 % off the product of the day" rule in the object-oriented and functional versions."""
 import sys
 from decimal import Decimal as D
 
@@ -8,28 +8,28 @@ import order_oop as o
 sys.stdout.reconfigure(encoding="utf-8")
 
 
-class ЗнижкаНаТоварДня(o.ПравилоЗнижки):
-    def __init__(self, замовлення, назва_товару, частка):
-        self._з, self._назва, self._частка = замовлення, назва_товару, частка
+class DailyProductDiscount(o.DiscountRule):
+    def __init__(self, order, product_name, share):
+        self._з, self._name, self._share = order, product_name, share
 
-    def знижка(self, сума):
-        вартість = o.НУЛЬ
-        for п in self._з.позиції:
-            if п.назва == self._назва:
-                вартість = вартість + п.вартість()
-        return вартість.помножити(self._частка)
-
-
-def знижка_на_товар_дня(з, назва_товару, частка):
-    return lambda с: (sum((п.ціна * п.кількість for п in з.позиції if п.назва == назва_товару),
-                          D("0")) * частка).quantize(D("0.01"))
+    def discount(self, total):
+        subtotal = o.ZERO
+        for it in self._з.items:
+            if it.name == self._name:
+                subtotal = subtotal + it.subtotal()
+        return subtotal.multiply(self._share)
 
 
-з = o.Замовлення("1027")
-з.додати(o.ПозиціяЗамовлення("Борщ", o.Гроші(D("150")), 2))
-з.додати(o.ПозиціяЗамовлення("Пампушки", o.Гроші(D("85")), 1))
-r_oop = з.до_сплати(ЗнижкаНаТоварДня(з, "Борщ", D("0.15")), o.Гроші(D("49")), o.Гроші(D("500"))).сума
-зf = f.Замовлення((f.Позиція("Борщ", D("150"), 2), f.Позиція("Пампушки", D("85"), 1)))
-r_fn = f.до_сплати(зf, знижка_на_товар_дня(зф := зf, "Борщ", D("0.15")), f.доставка(D("49"), D("500")))
-print("Об'єктна:", r_oop, "| Функційна:", r_fn)
+def daily_product_discount(order, product_name, share):
+    return lambda s: (sum((it.price * it.qty for it in order.items if it.name == product_name),
+                          D("0")) * share).quantize(D("0.01"))
+
+
+order = o.Order("1027")
+order.add(o.OrderItem("Borshch", o.Money(D("150")), 2))
+order.add(o.OrderItem("Pampushky", o.Money(D("85")), 1))
+r_oop = order.amount_due(DailyProductDiscount(order, "Borshch", D("0.15")), o.Money(D("49")), o.Money(D("500"))).total
+order_f = f.Order((f.Item("Borshch", D("150"), 2), f.Item("Pampushky", D("85"), 1)))
+r_fn = f.amount_due(order_f, daily_product_discount(order_f := order_f, "Borshch", D("0.15")), f.delivery(D("49"), D("500")))
+print("Object-oriented:", r_oop, "| Functional:", r_fn)
 assert r_oop == r_fn

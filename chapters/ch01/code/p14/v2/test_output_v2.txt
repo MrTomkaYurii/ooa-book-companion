@@ -1,15 +1,15 @@
-test_П1_створено_замовлення_з_номером_і_звʼязками ... ok
-test_П2_створено_позицію_для_кожного_рядка ... ok
-test_П3_позиція_зберігає_історичну_ціну ... ok
-test_П4_статус_створено_і_замовлення_збережене ... ok
-test_П5_сума_дорівнює_сумі_вартостей ... ok
-test_Р1_порожній_кошик_відхилено ... ok
-test_Р2_товар_іншого_продавця_відхилено ... ok
-test_Р3_недодатна_кількість_відхилена ... ok
-test_Р4_невідомий_товар_відхилено ... ok
-test_Р5_межа_рівно_мінімальна_сума_прийнята ... ok
-test_Р5_сума_менша_за_мінімальну_відхилена ... ok
-test_Р6_невдала_операція_нічого_не_зберігає ... ok
+test_P1_order_created_with_number_and_links (__main__.UC1ContractTest.test_P1_order_created_with_number_and_links) ... ok
+test_P2_item_created_for_each_line (__main__.UC1ContractTest.test_P2_item_created_for_each_line) ... ok
+test_P3_item_keeps_historical_price (__main__.UC1ContractTest.test_P3_item_keeps_historical_price) ... ok
+test_P4_status_created_and_order_saved (__main__.UC1ContractTest.test_P4_status_created_and_order_saved) ... ok
+test_P5_total_equals_sum_of_subtotals (__main__.UC1ContractTest.test_P5_total_equals_sum_of_subtotals) ... ok
+test_R1_empty_cart_rejected (__main__.UC1ContractTest.test_R1_empty_cart_rejected) ... ok
+test_R2_other_merchant_product_rejected (__main__.UC1ContractTest.test_R2_other_merchant_product_rejected) ... ok
+test_R3_nonpositive_qty_rejected (__main__.UC1ContractTest.test_R3_nonpositive_qty_rejected) ... ok
+test_R4_unknown_product_rejected (__main__.UC1ContractTest.test_R4_unknown_product_rejected) ... ok
+test_R5_below_minimum_rejected (__main__.UC1ContractTest.test_R5_below_minimum_rejected) ... ok
+test_R5_exact_minimum_accepted (__main__.UC1ContractTest.test_R5_exact_minimum_accepted) ... ok
+test_R6_failed_operation_saves_nothing (__main__.UC1ContractTest.test_R6_failed_operation_saves_nothing) ... ok
 
 ----------------------------------------------------------------------
 Ran 12 tests in 0.000s

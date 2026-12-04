@@ -1,38 +1,38 @@
-1. Поняття моделі аналізу
-  Клієнт: проєкт −, код −
-      атрибути: імʼя [проєкт −, код −]; телефон [проєкт −, код −]
-  Замовлення: проєкт +, код +
-      атрибути: номер; статус; /сума (операція)
-  ПозиціяЗамовлення: проєкт +, код +
-      атрибути: кількість; ціна
-  Товар: проєкт +, код +
-      атрибути: назва; ціна
-  Продавець: проєкт +, код +
-      атрибути: назва; мінімальнаСума
-  СтатусЗамовлення: проєкт +, код +
-  Гроші: проєкт +, код +
-      атрибути: сума [проєкт −, код −]; валюта
+1. Analysis model concepts
+  Customer: design −, code −
+      attributes: name [design −, code −]; phone [design −, code −]
+  Order: design +, code +
+      attributes: number; status; /total (operation)
+  OrderItem: design +, code +
+      attributes: qty; price
+  Product: design +, code +
+      attributes: name; price
+  Merchant: design +, code +
+      attributes: name; minOrder
+  OrderStatus: design +, code +
+  Money: design +, code +
+      attributes: total [design −, code −]; currency
 
-2. Асоціації моделі аналізу
-  Клієнт -- Замовлення «оформлює»:
-      за ідентифікатором Замовлення.клієнт_ід
-  Замовлення -- Продавець «розміщене в»:
-      за ідентифікатором Замовлення.продавець_ід
-  Замовлення *-- ПозиціяЗамовлення «містить»:
-      композиція у проєкті
-  ПозиціяЗамовлення -- Товар «стосується»:
-      за ідентифікатором ПозиціяЗамовлення.товар_ід
-  Продавець *-- Товар «пропонує»:
-      за ідентифікатором Товар.продавець_ід
+2. Analysis model associations
+  Customer -- Order «places»:
+      by identifier Order.customer_id
+  Order -- Merchant «placed at»:
+      by identifier Order.merchant_id
+  Order *-- OrderItem «contains»:
+      composition in the design
+  OrderItem -- Product «applies»:
+      by identifier OrderItem.product_id
+  Merchant *-- Product «offers»:
+      by identifier Product.merchant_id
 
-3. Проєктні класи без відповідника в аналізі (артефакти проєктування)
-  КонтролерОформлення «control» → код: КонтролерОформлення
-  Каталог «repository» → код: Каталог
-  РепозиторійЗамовлень «repository» → код: РепозиторійЗамовлень
-  РепозиторійПродавців «repository» → код: РепозиторійПродавців
+3. Design classes with no analysis counterpart (design artefacts)
+  CheckoutController «control» → code: CheckoutController
+  Catalog «repository» → code: Catalog
+  OrderRepository «repository» → code: OrderRepository
+  MerchantRepository «repository» → code: MerchantRepository
 
-4. Проєкт → код: операції й атрибути
-  Клас коду поза моделями: ПорушенняПередумови
+4. Design → code: operations and attributes
+  Code class outside the models: PreconditionViolation
 
-Підсумок: понять аналізу 7 (у проєкті 6, у коді 6);
-атрибутів аналізу 13 (простежено до коду 10); розбіжностей проєкт→код 1
+Summary: analysis concepts 7 (in design 6, in code 6);
+analysis attributes 13 (traced to code 10); design→code differences 1

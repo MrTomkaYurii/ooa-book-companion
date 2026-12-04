@@ -1,14 +1,14 @@
-"""Трасування «модель аналізу → проєктна модель → код» для одного прецедента.
+"""Traceability "analysis model -> design model -> code" for one use case.
 
-Використання:
-  python tools/trace_check.py <аналіз.puml> <проєкт.puml> <код.py>
+Usage:
+  python tools/trace_check.py <analysis.puml> <design.puml> <code.py>
 
-Для кожного поняття моделі аналізу визначає, чи має воно відповідник у проєктній моделі та в коді;
-для атрибутів — чи збережено їх (похідний атрибут «/x» шукається серед операцій); для асоціацій —
-як їх реалізовано в проєкті (асоціація/композиція чи посилання за ідентифікатором «x_ід»).
-Окремо виводить проєктні класи без відповідника в аналізі (артефакти проєктування) та
-розбіжності між проєктом і кодом (операції й атрибути).
-Порівняння імен нечутливе до регістру, «_», пробілів і апострофа ʼ.
+For every analysis concept reports whether it has a counterpart in the design model and in the code;
+for attributes, whether they are preserved (a derived attribute "/x" is looked up among operations);
+for associations, how they are realised in the design (association/composition or a reference by an
+identifier "x_id"). Also lists design classes with no analysis counterpart (design artefacts) and
+differences between design and code (operations and attributes).
+Names are compared ignoring case, "_" and spaces.
 """
 import ast
 import re
@@ -19,7 +19,7 @@ CLASS_RE = re.compile(r'^\s*(?:abstract\s+)?(class|enum|interface)\s+"?([^\s"{<]
 ASSOC_RE = re.compile(r'^\s*"?([^\s"]+)"?\s+(?:"[^"]*"\s+)?([*o<]?(?:-+|\.+)[*o>|]*)\s+(?:"[^"]*"\s+)?"?([^\s":]+)"?\s*(?::\s*(.+))?$')
 
 
-def н(s: str) -> str:
+def norm(s: str) -> str:
     return s.lower().replace("ʼ", "").replace("_", "").replace(" ", "").lstrip("/")
 
 
@@ -80,83 +80,83 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     an, an_as = parse_puml(sys.argv[1])
     pr, pr_as = parse_puml(sys.argv[2])
-    код = parse_code(sys.argv[3])
-    пр_н = {н(k): k for k in pr}
-    код_н = {н(k): k for k in код}
-    стат = {"класів": 0, "у проєкті": 0, "у коді": 0, "атрибутів": 0, "атр. збережено": 0}
+    code = parse_code(sys.argv[3])
+    design_names = {norm(k): k for k in pr}
+    code_names = {norm(k): k for k in code}
+    stats = {"classes": 0, "in design": 0, "in code": 0, "attributes": 0, "attr kept": 0}
 
-    print("1. Поняття моделі аналізу")
-    for імʼя, c in an.items():
-        стат["класів"] += 1
-        p = пр_н.get(н(імʼя))
-        k = код_н.get(н(імʼя))
-        стат["у проєкті"] += bool(p)
-        стат["у коді"] += bool(k)
-        атр = []
+    print("1. Analysis model concepts")
+    for name, c in an.items():
+        stats["classes"] += 1
+        p = design_names.get(norm(name))
+        k = code_names.get(norm(name))
+        stats["in design"] += bool(p)
+        stats["in code"] += bool(k)
+        attrs_out = []
         for kind, a, derived in c["members"]:
             if kind != "attr":
                 continue
-            стат["атрибутів"] += 1
+            stats["attributes"] += 1
             if p:
-                pm = {н(x[1]): x[0] for x in pr[p]["members"]}
-                in_p = н(a) in pm
-                in_p_kind = pm.get(н(a), "")
+                pm = {norm(x[1]): x[0] for x in pr[p]["members"]}
+                in_p = norm(a) in pm
+                in_p_kind = pm.get(norm(a), "")
             else:
                 in_p, in_p_kind = False, ""
-            in_k = bool(k) and (н(a) in {н(x) for x in код[k]["attrs"] | код[k]["ops"]})
-            стат["атр. збережено"] += in_p and in_k
-            позн = a
+            in_k = bool(k) and (norm(a) in {norm(x) for x in code[k]["attrs"] | code[k]["ops"]})
+            stats["attr kept"] += in_p and in_k
+            label_ = a
             if in_p and in_k:
-                атр.append(позн + (" (операція)" if in_p_kind == "op" else ""))
+                attrs_out.append(label_ + (" (operation)" if in_p_kind == "op" else ""))
             else:
-                атр.append(позн + f" [проєкт {'+' if in_p else '−'}, код {'+' if in_k else '−'}]")
-        print(f"  {імʼя}: проєкт {'+' if p else '−'}, код {'+' if k else '−'}")
-        if атр:
-            print(f"      атрибути: {'; '.join(атр)}")
+                attrs_out.append(label_ + f" [design {'+' if in_p else '−'}, code {'+' if in_k else '−'}]")
+        print(f"  {name}: design {'+' if p else '−'}, code {'+' if k else '−'}")
+        if attrs_out:
+            print(f"      attributes: {'; '.join(attrs_out)}")
 
-    print("\n2. Асоціації моделі аналізу")
+    print("\n2. Analysis model associations")
     for a, rel, b, label in an_as:
-        pa, pb = пр_н.get(н(a)), пр_н.get(н(b))
-        спосіб = "не реалізовано в межах прецедента"
+        pa, pb = design_names.get(norm(a)), design_names.get(norm(b))
+        how = "not realised within the use case"
         if pa and pb and any({x[0], x[2]} == {pa, pb} for x in pr_as):
             r = next(x for x in pr_as if {x[0], x[2]} == {pa, pb})
-            спосіб = "композиція у проєкті" if "*" in r[1] else ("агрегація/асоціація у проєкті" if "o" in r[1] else "асоціація у проєкті")
+            how = "composition in the design" if "*" in r[1] else ("aggregation/association in the design" if "o" in r[1] else "association in the design")
         else:
             for src, dst in ((pa, b), (pb, a)):
-                if src and any(н(m[1]) == н(dst) + "ід" for m in pr[src]["members"]):
-                    спосіб = f"за ідентифікатором {src}.{н(dst)}_ід"
-        print(f"  {a} {rel} {b} «{label.rstrip(' >')}»:\n      {спосіб}")
+                if src and any(norm(m[1]) == norm(dst) + "id" for m in pr[src]["members"]):
+                    how = f"by identifier {src}.{norm(dst)}_id"
+        print(f"  {a} {rel} {b} «{label.rstrip(' >')}»:\n      {how}")
 
-    print("\n3. Проєктні класи без відповідника в аналізі (артефакти проєктування)")
+    print("\n3. Design classes with no analysis counterpart (design artefacts)")
     for p, c in pr.items():
-        if н(p) not in {н(x) for x in an}:
-            print(f"  {p} «{c['stereo'] or c['kind']}» → код: {код_н.get(н(p), '—')}")
+        if norm(p) not in {norm(x) for x in an}:
+            print(f"  {p} «{c['stereo'] or c['kind']}» → code: {code_names.get(norm(p), '—')}")
 
-    print("\n4. Проєкт → код: операції й атрибути")
-    розбіжн = 0
+    print("\n4. Design → code: operations and attributes")
+    diffs = 0
     for p, c in pr.items():
-        k = код_н.get(н(p))
+        k = code_names.get(norm(p))
         if not k:
-            print(f"  {p}: класу в коді немає")
-            розбіжн += 1
+            print(f"  {p}: no such class in the code")
+            diffs += 1
             continue
         for kind, m, _ in c["members"]:
             if kind == "lit":
                 continue
-            набір = код[k]["ops"] if kind == "op" else код[k]["attrs"] | код[k]["ops"]
-            if н(m) not in {н(x) for x in набір}:
-                print(f"  {p}.{m} ({'операція' if kind == 'op' else 'атрибут'}): у коді відсутній")
-                розбіжн += 1
-    for k in код:
-        if н(k) not in пр_н and н(k) not in {н(x) for x in an}:
-            print(f"  Клас коду поза моделями: {k}")
-            розбіжн += 1
-    if not розбіжн:
-        print("  розбіжностей немає")
+            members_ = code[k]["ops"] if kind == "op" else code[k]["attrs"] | code[k]["ops"]
+            if norm(m) not in {norm(x) for x in members_}:
+                print(f"  {p}.{m} ({'operation' if kind == 'op' else 'attribute'}): missing in the code")
+                diffs += 1
+    for k in code:
+        if norm(k) not in design_names and norm(k) not in {norm(x) for x in an}:
+            print(f"  Code class outside the models: {k}")
+            diffs += 1
+    if not diffs:
+        print("  no differences")
 
-    print(f"\nПідсумок: понять аналізу {стат['класів']} (у проєкті {стат['у проєкті']}, у коді {стат['у коді']});\n"
-          f"атрибутів аналізу {стат['атрибутів']} (простежено до коду {стат['атр. збережено']}); "
-          f"розбіжностей проєкт→код {розбіжн}")
+    print(f"\nSummary: analysis concepts {stats['classes']} (in design {stats['in design']}, in code {stats['in code']});\n"
+          f"analysis attributes {stats['attributes']} (traced to code {stats['attr kept']}); "
+          f"design→code differences {diffs}")
 
 
 if __name__ == "__main__":

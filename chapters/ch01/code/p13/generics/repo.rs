@@ -1,27 +1,27 @@
-// Підрозділ 1.3. Параметричний поліморфізм у Rust: обмеження трейтом; мономорфізація.
+// Section 1.3. Parametric polymorphism in Rust: trait bounds; monomorphization.
 #![allow(non_snake_case, mixed_script_confusables, uncommon_codepoints)]
 use std::collections::BTreeMap;
 
-trait МаєІдентифікатор { fn ід(&self) -> &str; }
+trait Identifiable { fn id(&self) -> &str; }
 
-struct Курʼєр { ід: String, імʼя: String }
-struct Продавець { ід: String, назва: String }
-impl МаєІдентифікатор for Курʼєр { fn ід(&self) -> &str { &self.ід } }
-impl МаєІдентифікатор for Продавець { fn ід(&self) -> &str { &self.ід } }
+struct Courier { id: String, name: String }
+struct Merchant { id: String, name: String }
+impl Identifiable for Courier { fn id(&self) -> &str { &self.id } }
+impl Identifiable for Merchant { fn id(&self) -> &str { &self.id } }
 
-struct Репозиторій<T: МаєІдентифікатор> { записи: BTreeMap<String, T> }   // шаблон з обмеженням T
+struct Repository<T: Identifiable> { records: BTreeMap<String, T> }   // template with bound T
 
-impl<T: МаєІдентифікатор> Репозиторій<T> {
-    fn новий() -> Self { Репозиторій { записи: BTreeMap::new() } }
-    fn зберегти(&mut self, обʼєкт: T) { self.записи.insert(обʼєкт.ід().to_string(), обʼєкт); }
-    fn знайти(&self, ід: &str) -> Option<&T> { self.записи.get(ід) }
+impl<T: Identifiable> Repository<T> {
+    fn new_() -> Self { Repository { records: BTreeMap::new() } }
+    fn save(&mut self, obj: T) { self.records.insert(obj.id().to_string(), obj); }
+    fn find(&self, id: &str) -> Option<&T> { self.records.get(id) }
 }
 
 fn main() {
-    let mut курʼєри: Репозиторій<Курʼєр> = Репозиторій::новий();   // окрема копія коду для Курʼєр
-    курʼєри.зберегти(Курʼєр { ід: "k-1".into(), імʼя: "Олена".into() });
-    let mut продавці: Репозиторій<Продавець> = Репозиторій::новий(); // і окрема — для Продавець
-    продавці.зберегти(Продавець { ід: "p-1".into(), назва: "Вареничка".into() });
-    println!("{}", курʼєри.знайти("k-1").map(|к| к.імʼя.as_str()).unwrap_or("—"));
-    println!("Продавців: {}, перший: {}", продавці.записи.len(), продавці.знайти("p-1").map(|п| п.назва.as_str()).unwrap_or("—"));
+    let mut couriers: Repository<Courier> = Repository::new_();   // a separate copy of the code for Courier
+    couriers.save(Courier { id: "k-1".into(), name: "Olena".into() });
+    let mut merchants: Repository<Merchant> = Repository::new_(); // and a separate one for Merchant
+    merchants.save(Merchant { id: "p-1".into(), name: "Varenychka".into() });
+    println!("{}", couriers.find("k-1").map(|k| k.name.as_str()).unwrap_or("—"));
+    println!("Merchants: {}, first: {}", merchants.records.len(), merchants.find("p-1").map(|it| it.name.as_str()).unwrap_or("—"));
 }

@@ -1,51 +1,51 @@
-"""Підрозділ 1.2. Курʼєри: ті самі два виміри через композицію та делегування."""
+"""Section 1.2. Couriers: the same two dimensions through composition and delegation."""
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from decimal import Decimal as D
 
 
 @dataclass(frozen=True)
-class Транспорт:                      # варіація ДАНИХ → екземпляри, а не підкласи
-    назва: str
-    максимальна_вага: D
-    базова_ставка: D
-    тариф_за_км: D
+class Vehicle:                      # variation in DATA → instances, not subclasses
+    name: str
+    max_weight: D
+    base_rate: D
+    rate_per_km: D
 
-    def тариф(self, відстань: D) -> D:
-        return self.базова_ставка + self.тариф_за_км * відстань
-
-
-ПІШКИ = Транспорт("пішки", D("5"), D("30"), D("12"))
-ВЕЛОСИПЕД = Транспорт("велосипед", D("10"), D("35"), D("10"))
-АВТОМОБІЛЬ = Транспорт("автомобіль", D("40"), D("50"), D("9"))
+    def fare(self, distance: D) -> D:
+        return self.base_rate + self.rate_per_km * distance
 
 
-class УмовиСпівпраці(ABC):            # варіація ПОВЕДІНКИ → поліморфізм
+FOOT = Vehicle("foot", D("5"), D("30"), D("12"))
+BICYCLE = Vehicle("bicycle", D("10"), D("35"), D("10"))
+CAR = Vehicle("car", D("40"), D("50"), D("9"))
+
+
+class ContractTerms(ABC):            # variation in BEHAVIOUR → polymorphism
     @abstractmethod
-    def винагорода(self, тариф: D) -> D: ...
+    def payout(self, fare: D) -> D: ...
 
 
-class Штатна(УмовиСпівпраці):
-    def винагорода(self, тариф):
-        return тариф.quantize(D("0.01"))
+class FullTime(ContractTerms):
+    def payout(self, fare):
+        return fare.quantize(D("0.01"))
 
 
-class Позаштатна(УмовиСпівпраці):
-    def винагорода(self, тариф):
-        return (тариф * D("1.15")).quantize(D("0.01"))
+class Freelance(ContractTerms):
+    def payout(self, fare):
+        return (fare * D("1.15")).quantize(D("0.01"))
 
 
-class Курʼєр:
-    def __init__(self, імʼя: str, транспорт: Транспорт, умови: УмовиСпівпраці):
-        self.імʼя = імʼя
-        self.транспорт = транспорт
-        self.умови = умови
+class Courier:
+    def __init__(self, name: str, vehicle: Vehicle, terms: ContractTerms):
+        self.name = name
+        self.vehicle = vehicle
+        self.terms = terms
 
-    def може_взяти(self, вага: D) -> bool:
-        return вага <= self.транспорт.максимальна_вага
+    def can_carry(self, weight: D) -> bool:
+        return weight <= self.vehicle.max_weight
 
-    def винагорода(self, відстань: D) -> D:
-        return self.умови.винагорода(self.транспорт.тариф(відстань))   # делегування
+    def payout(self, distance: D) -> D:
+        return self.terms.payout(self.vehicle.fare(distance))   # delegation
 
-    def пересісти(self, транспорт: Транспорт) -> None:   # зміна «виду» без зміни ідентичності
-        self.транспорт = транспорт
+    def switch_vehicle(self, vehicle: Vehicle) -> None:   # a change of "kind" without a change of identity
+        self.vehicle = vehicle

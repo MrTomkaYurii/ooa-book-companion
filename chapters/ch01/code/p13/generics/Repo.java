@@ -1,26 +1,26 @@
-// Підрозділ 1.3. Параметричний поліморфізм у Java: обмежений параметр типу; стирання типів.
+// Section 1.3. Parametric polymorphism in Java: bounded type parameter; type erasure.
 import java.util.*;
 
-interface МаєІдентифікатор { String ід(); }
+interface Identifiable { String id(); }
 
-record Курʼєр(String ід, String імʼя) implements МаєІдентифікатор {}
-record Продавець(String ід, String назва) implements МаєІдентифікатор {}
+record Courier(String id, String name) implements Identifiable {}
+record Merchant(String id, String name) implements Identifiable {}
 
-final class Репозиторій<T extends МаєІдентифікатор> {      // шаблон з обмеженням T
-    private final Map<String, T> записи = new LinkedHashMap<>();
-    void зберегти(T обʼєкт) { записи.put(обʼєкт.ід(), обʼєкт); }
-    Optional<T> знайти(String ід) { return Optional.ofNullable(записи.get(ід)); }
-    int кількість() { return записи.size(); }
+final class Repository<T extends Identifiable> {      // template with bound T
+    private final Map<String, T> records = new LinkedHashMap<>();
+    void save(T obj) { records.put(obj.id(), obj); }
+    Optional<T> find(String id) { return Optional.ofNullable(records.get(id)); }
+    int qty() { return records.size(); }
 }
 
 public class Repo {
     public static void main(String[] args) {
-        var курʼєри = new Репозиторій<Курʼєр>();               // звʼязування T := Курʼєр
-        курʼєри.зберегти(new Курʼєр("k-1", "Олена"));
-        // курʼєри.зберегти(new Продавець("p-1", "Вареничка"));  // помилка компіляції
-        var продавці = new Репозиторій<Продавець>();
-        продавці.зберегти(new Продавець("p-1", "Вареничка"));
-        System.out.println(курʼєри.знайти("k-1").map(Курʼєр::імʼя).orElse("—"));
-        System.out.println("Один клас під час виконання: " + (курʼєри.getClass() == продавці.getClass()));
+        var couriers = new Repository<Courier>();               // binding T := Courier
+        couriers.save(new Courier("k-1", "Olena"));
+        // couriers.save(new Merchant("p-1", "Varenychka"));  // compile error
+        var merchants = new Repository<Merchant>();
+        merchants.save(new Merchant("p-1", "Varenychka"));
+        System.out.println(couriers.find("k-1").map(Courier::name).orElse("—"));
+        System.out.println("A single class at run time: " + (couriers.getClass() == merchants.getClass()));
     }
 }
