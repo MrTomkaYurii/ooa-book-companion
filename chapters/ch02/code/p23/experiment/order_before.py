@@ -1,45 +1,45 @@
-"""Життєвий цикл замовлення (реалізація автомата models/order_states.puml).
+"""Order life cycle (implementation of the state machine models/order_states.puml).
 
-Таблиця ПЕРЕХОДИ — єдине місце, де код задає допустимі переходи; конвеєр моделей
-(ci/model_ci.py) порівнює її з автоматом станів у PlantUML.
+The TRANSITIONS table is the only place where the code defines the allowed transitions; the model pipeline
+(ci/model_ci.py) compares it with the PlantUML state machine.
 """
 from enum import Enum
 
 
-class СтатусЗамовлення(Enum):
-    СТВОРЕНО = "створено"
-    ОПЛАЧЕНО = "оплачено"
-    ГОТУЄТЬСЯ = "готується"
-    ПЕРЕДАНО_КУРʼЄРУ = "переданоКурʼєру"
-    ДОСТАВЛЕНО = "доставлено"
-    СКАСОВАНО = "скасовано"
+class OrderStatus(Enum):
+    CREATED = "created"
+    PAID = "paid"
+    PREPARING = "preparing"
+    HANDED_TO_COURIER = "handedToCourier"
+    DELIVERED = "delivered"
+    CANCELLED = "cancelled"
 
 
-S = СтатусЗамовлення
-ПЕРЕХОДИ = {
-    (S.СТВОРЕНО, "платіжПідтверджено"): S.ОПЛАЧЕНО,
-    (S.СТВОРЕНО, "скасувати"): S.СКАСОВАНО,
-    (S.СТВОРЕНО, "after(15 хв)"): S.СКАСОВАНО,
-    (S.ОПЛАЧЕНО, "продавецьПрийняв"): S.ГОТУЄТЬСЯ,
-    (S.ОПЛАЧЕНО, "скасувати"): S.СКАСОВАНО,
-    (S.ГОТУЄТЬСЯ, "курʼєрЗабрав"): S.ПЕРЕДАНО_КУРʼЄРУ,
-    (S.ГОТУЄТЬСЯ, "скасувати"): S.СКАСОВАНО,          # додано в коді, але не в моделі
-    (S.ПЕРЕДАНО_КУРʼЄРУ, "підтвердитиДоставку"): S.ДОСТАВЛЕНО,
+S = OrderStatus
+TRANSITIONS = {
+    (S.CREATED, "paymentConfirmed"): S.PAID,
+    (S.CREATED, "cancel"): S.CANCELLED,
+    (S.CREATED, "after(15 min)"): S.CANCELLED,
+    (S.PAID, "merchantAccepted"): S.PREPARING,
+    (S.PAID, "cancel"): S.CANCELLED,
+    (S.PREPARING, "courierPickedUp"): S.HANDED_TO_COURIER,
+    (S.PREPARING, "cancel"): S.CANCELLED,          # added in the code but not in the model
+    (S.HANDED_TO_COURIER, "confirmDelivery"): S.DELIVERED,
 }
 
 
-class НедопустимийПерехід(Exception):
+class InvalidTransition(Exception):
     pass
 
 
-class Замовлення:
-    def __init__(self, номер):
-        self.номер = номер
-        self.статус = S.СТВОРЕНО
+class Order:
+    def __init__(self, number):
+        self.number = number
+        self.status = S.CREATED
 
-    def обробити(self, подія):
-        новий = ПЕРЕХОДИ.get((self.статус, подія))
-        if новий is None:
-            raise НедопустимийПерехід(f"{self.статус.value} --{подія}-->?")
-        self.статус = новий
-        return новий
+    def handle(self, event):
+        new_status = TRANSITIONS.get((self.status, event))
+        if new_status is None:
+            raise InvalidTransition(f"{self.status.value} --{event}-->?")
+        self.status = new_status
+        return new_status
