@@ -63,11 +63,11 @@ package "a) Analysis model (problem domain)" as A {
   class "Order" as A1 {
     number : String
     status : OrderStatus
-    /total : m :
+    /total : Money
   }
   class "OrderItem" as A2 {
     qty : Integer
-    price : m :
+    price : Money
   }
   A3 "1" -right- "0..*" A1 : places >
   A1 "1" *-right- "1..*" A2 : contains >
@@ -80,12 +80,12 @@ package "b) Design model (solution domain)" as B {
     -status : OrderStatus [0..1]
     +add(product : Product, qty : Integer)
     +place()
-    +total() : m :
+    +total() : Money
   }
   class "OrderItem" as B2 <<dataType>> {
     +product_id : String
     +qty : Integer
-    +price : m :
+    +price : Money
   }
   B1 "1" *-right-> "1..*" B2 : -items
 }
@@ -98,7 +98,7 @@ package "c) Implementation (Python)" as C {
     _items: list[OrderItem]
     add(product, qty) -> None
     place() -> None
-    total() -> m :
+    total() -> Money
   }
 }
 

@@ -62,38 +62,38 @@ class Order {
   +number : String
   +pickup : Boolean
   +add(it : OrderItem)
-  +total() : m :
-  +amount_due(r : DiscountRule,\n  fee : m :, threshold : m :) : m :
+  +total() : Money
+  +amount_due(r : DiscountRule,\n  fee : Money, threshold : Money) : Money
 }
 class OrderItem <<dataType>> {
   +name : String
-  +price : m :
+  +price : Money
   +qty : Integer
-  +subtotal() : m :
+  +subtotal() : Money
 }
-class m : <<dataType>> {
+class Money <<dataType>> {
   +total : Decimal
   +currency : String = "UAH"
-  +__add__(other : m :) : m :
-  +__sub__(other : m :) : m :
-  +multiply(k : Decimal) : m :
+  +__add__(other : Money) : Money
+  +__sub__(other : Money) : Money
+  +multiply(k : Decimal) : Money
 }
 abstract class DiscountRule {
-  +{abstract} discount(total : m :) : m :
+  +{abstract} discount(total : Money) : Money
 }
 class ThresholdDiscount {
-  -threshold : m :
+  -threshold : Money
   -share : Decimal
-  +discount(total : m :) : m :
+  +discount(total : Money) : Money
 }
 class NoDiscount {
-  +discount(total : m :) : m :
+  +discount(total : Money) : Money
 }
 
 Order "1" *-right-> "0..*" OrderItem : items
 Order ..> DiscountRule : &#171;use&#187;
-OrderItem ..> m : : &#171;use&#187;
-Order ..> m : : &#171;use&#187;
+OrderItem ..> Money : &#171;use&#187;
+Order ..> Money : &#171;use&#187;
 DiscountRule <|-- ThresholdDiscount
 DiscountRule <|-- NoDiscount
 @enduml

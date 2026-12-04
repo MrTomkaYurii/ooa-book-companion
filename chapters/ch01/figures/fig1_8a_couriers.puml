@@ -63,7 +63,7 @@ package "a) Inheritance: 1 + T + T·U = 10 classes" as A {
   abstract class Courier {
     +name : String
     +can_carry(weight) : Boolean
-    +{abstract} payout(distance) : m :
+    +{abstract} payout(distance) : Money
   }
   abstract class FootCourier
   abstract class BikeCourier

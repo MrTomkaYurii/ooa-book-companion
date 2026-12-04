@@ -63,33 +63,33 @@ class Order {
   -status : OrderStatus
   +add(it : Item)
   +place()
-  +total() : m :
-  +amount_due(r : DiscountRule) : m :
+  +total() : Money
+  +amount_due(r : DiscountRule) : Money
 }
 class Item <<dataType>> {
   +name : String
-  +price : m :
+  +price : Money
   +qty : Integer
 }
 interface DiscountRule <<interface>> {
-  +discount(total : m :) : m :
+  +discount(total : Money) : Money
 }
 class ThresholdDiscount {
-  -threshold : m :
+  -threshold : Money
   -percent : Integer
-  +discount(total : m :) : m :
+  +discount(total : Money) : Money
 }
 class NoDiscount {
-  +discount(total : m :) : m :
+  +discount(total : Money) : Money
 }
 
-class m : <<dataType>> {
+class Money <<dataType>> {
   +kopiykas : Integer {readOnly}
   +currency : String = "UAH" {readOnly}
-  +plus(other : m :) : m :
-  +minus(other : m :) : m :
-  +multiply(n : Integer) : m :
-  +share(percent : Integer) : m :
+  +plus(other : Money) : Money
+  +minus(other : Money) : Money
+  +multiply(n : Integer) : Money
+  +share(percent : Integer) : Money
 }
 enum OrderStatus <<enumeration>> {
   DRAFT
@@ -123,7 +123,7 @@ note top of Payment
   closed hierarchy
 end note
 
-Item -[hidden]down- m :
+Item -[hidden]down- Money
 ThresholdDiscount -[hidden]down- OrderStatus
 OrderStatus -[hidden]right- Payment
 @enduml

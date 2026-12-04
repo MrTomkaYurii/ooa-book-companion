@@ -62,18 +62,18 @@ package "b) Composition: 3 + U = 5 classes" as B {
   class "Courier" as K2 {
     +name : String
     +can_carry(weight) : Boolean
-    +payout(distance) : m :
+    +payout(distance) : Money
     +switch_vehicle(t : Vehicle)
   }
   class Vehicle <<dataType>> {
     +name : String
     +max_weight : Decimal
-    +base_rate : m :
-    +rate_per_km : m :
-    +fare(distance) : m :
+    +base_rate : Money
+    +rate_per_km : Money
+    +fare(distance) : Money
   }
   abstract class ContractTerms {
-    +{abstract} payout(fare) : m :
+    +{abstract} payout(fare) : Money
   }
   class FullTime
   class Freelance
