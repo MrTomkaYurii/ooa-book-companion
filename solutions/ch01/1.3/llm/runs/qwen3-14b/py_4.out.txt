@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<runs>\py_4.py", line 205, in <module>
+    main()
+    ~~~~^^
+  File "<runs>\py_4.py", line 174, in main
+    print(f"Сума замовлення: {замовлення.сума()}")
+                              ~~~~~~~~~~~~~~~^^
+  File "<runs>\py_4.py", line 98, in сума
+    return sum(п.сума() for п in self.позиції)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported operand type(s) for +: 'int' and 'Гроші'

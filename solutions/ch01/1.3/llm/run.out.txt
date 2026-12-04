@@ -1,0 +1,20 @@
+[llm] java_1: 2515 токенів, 46.8 с
+java_1: код повернення 1; П.2+ П.5− П.6+ П.9+; Error: A JNI error has occurred, please check your installation and try again
+[llm] java_2: 2845 токенів, 50.1 с
+java_2: код повернення 1; П.2+ П.5− П.6+ П.9+; Error: A JNI error has occurred, please check your installation and try again
+[llm] java_3: 2636 токенів, 46.3 с
+java_3: код повернення 1; П.2+ П.5− П.6+ П.9+; Error: A JNI error has occurred, please check your installation and try again
+[llm] java_4: 2881 токенів, 50.5 с
+java_4: код повернення 1; П.2+ П.5− П.6+ П.9+; Error: A JNI error has occurred, please check your installation and try again
+[llm] java_5: 2423 токенів, 42.2 с
+java_5: код повернення 1; П.2+ П.5− П.6− П.9+; Error: A JNI error has occurred, please check your installation and try again
+[llm] py_1: 2662 токенів, 46.9 с
+py_1: код повернення 1; П.2+ П.5− П.6− П.9+; TypeError: unsupported operand type(s) for +: 'int' and 'Гроші'
+[llm] py_2: 2031 токенів, 35.5 с
+py_2: код повернення 1; П.2+ П.5− П.6− П.9+; TypeError: '>=' not supported between instances of 'Гроші' and 'Гроші'
+[llm] py_3: 2234 токенів, 38.9 с
+py_3: код повернення 1; П.2+ П.5− П.6− П.9+; TypeError: unsupported operand type(s) for +: 'int' and 'Гроші'
+[llm] py_4: 2541 токенів, 44.4 с
+py_4: код повернення 1; П.2+ П.5− П.6− П.9+; TypeError: unsupported operand type(s) for +: 'int' and 'Гроші'
+[llm] py_5: 2891 токенів, 50.5 с
+py_5: код повернення 1; П.2+ П.5− П.6− П.9+; TypeError: unsupported operand type(s) for +: 'int' and 'Гроші'

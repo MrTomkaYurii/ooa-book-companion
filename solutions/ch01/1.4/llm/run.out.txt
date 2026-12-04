@@ -1,0 +1,63 @@
+[llm] A1: 1166 токенів, 34.7 с
+A1.py:
+модуль не імпортується: SyntaxError: unterminated string literal (detected at line 57) (A1.py, line 57)
+  0/7
+[llm] B1-1: 270 токенів, 8.4 с
+B1 модель: check_domain_model код 1
+[llm] B1-1r: 264 токенів, 8.8 с
+[llm] B1-2: 400 токенів, 11.7 с
+[llm] B1-3: 617 токенів, 16.8 с
+[llm] B1-4: 1510 токенів, 40.2 с
+B1.py:
+FAIL допустиме замовлення прийнято (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р1 порожній кошик (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р2 товар іншого продавця (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р3 нульова кількість (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р4 невідомий товар (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р5 менше мінімальної суми (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р5 межа: більше мінімальної (AttributeError: 'tuple' object has no attribute 'ід')
+  0/7
+[llm] A2: 912 токенів, 23.9 с
+A2.py:
+FAIL допустиме замовлення прийнято (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р1 порожній кошик (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р2 товар іншого продавця (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р3 нульова кількість (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р4 невідомий товар (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р5 менше мінімальної суми (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р5 межа: більше мінімальної (AttributeError: 'tuple' object has no attribute 'ід')
+  0/7
+[llm] B2-1: 291 токенів, 9.2 с
+B2 модель: check_domain_model код 1
+[llm] B2-1r: 341 токенів, 11.0 с
+[llm] B2-2: 532 токенів, 15.4 с
+[llm] B2-3: 548 токенів, 15.7 с
+[llm] B2-4: 1902 токенів, 49.8 с
+B2.py:
+модуль не імпортується: SyntaxError: unterminated string literal (detected at line 59) (B2.py, line 59)
+  0/7
+[llm] A3: 925 токенів, 24.2 с
+A3.py:
+FAIL допустиме замовлення прийнято (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р1 порожній кошик (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р2 товар іншого продавця (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р3 нульова кількість (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р4 невідомий товар (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р5 менше мінімальної суми (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р5 межа: більше мінімальної (AttributeError: 'tuple' object has no attribute 'ід')
+  0/7
+[llm] B3-1: 226 токенів, 7.4 с
+B3 модель: check_domain_model код 1
+[llm] B3-1r: 263 токенів, 8.7 с
+[llm] B3-2: 649 токенів, 17.6 с
+[llm] B3-3: 705 токенів, 18.8 с
+[llm] B3-4: 1117 токенів, 29.9 с
+B3.py:
+FAIL допустиме замовлення прийнято (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р1 порожній кошик (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р2 товар іншого продавця (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р3 нульова кількість (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р4 невідомий товар (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р5 менше мінімальної суми (AttributeError: 'tuple' object has no attribute 'ід')
+  FAIL Р5 межа: більше мінімальної (AttributeError: 'tuple' object has no attribute 'ід')
+  0/7
