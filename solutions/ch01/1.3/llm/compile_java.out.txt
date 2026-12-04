@@ -1,0 +1,5 @@
+java_1: не компілюється, помилок 10: р.136: kopійки cannot be resolved to a variable; р.215: The method оформити() is undefined for the type Замовлення; р.248: oplата cannot be resolved to a variable
+java_2: не компілюється, помилок 8: р.87: The field Гроші.копійки is not visible; р.87: The field Гроші.копійки is not visible; р.204: The final field Замовлення.статус cannot be assigned
+java_3: не компілюється, помилок 3: р.84: suma cannot be resolved; р.158: kopійки cannot be resolved to a variable; р.228: The method оформити() is undefined for the type Замовлення
+java_4: не компілюється, помилок 4: р.32: The method add(BigDecimal) in the type BigDecimal is not applicable for the arguments (Гроші); р.90: The method копійки() is undefined for the type Гроші; р.90: The method копійки() is undefined for the type Гроші
+java_5: не компілюється, помилок 2: р.138: The final field UMLModelImplementation.Замовлення.статус cannot be assigned; р.225: No enclosing instance of type UMLModelImplementation is accessible. Must qualify the allocation with an enclosing instance of type UMLModelImplementation (e.g. x.new A() where x is an instance of UMLModelImplementation).
