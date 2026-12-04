@@ -1,0 +1,19 @@
+
+правиловий переклад (книга): рядків 275; назв інваріантів 24 з 25; дужки {}: 140/140
+  конструкції: part def 8, attribute def 4, enum def 4, ref part 14, assert constraint 52, default 1, state def 1, transition 16, action def 13
+  чужий синтаксис: `Type::allInstances` 1
+[llm] task5-s1: 2861 токенів, 134.0 с
+
+LLM, зерно 1 (завершення: stop): рядків 168; назв інваріантів 25 з 25; дужки {}: 30/30
+  конструкції: part def 0, attribute def 0, enum def 0, ref part 0, assert constraint 0, default 0, state def 0, transition 0, action def 0
+  чужий синтаксис: `class` 12, `<>` замість `!=` 10, `context`/`inv` OCL 36, `Type::allInstances` 2, `self.` 58, стрілки асоціацій PlantUML 8
+[llm] task5-s2: 2677 токенів, 120.5 с
+
+LLM, зерно 2 (завершення: stop): рядків 177; назв інваріантів 25 з 25; дужки {}: 18/18
+  конструкції: part def 0, attribute def 0, enum def 0, ref part 0, assert constraint 0, default 0, state def 0, transition 0, action def 0
+  чужий синтаксис: `class` 12, `<>` замість `!=` 10, `context`/`inv` OCL 25, `Type::allInstances` 2, `self.` 58
+[llm] task5-s3: 2600 токенів, 117.1 с
+
+LLM, зерно 3 (завершення: stop): рядків 151; назв інваріантів 25 з 25; дужки {}: 18/18
+  конструкції: part def 0, attribute def 0, enum def 0, ref part 0, assert constraint 0, default 0, state def 0, transition 0, action def 0
+  чужий синтаксис: `class` 12, `<>` замість `!=` 10, `context`/`inv` OCL 33, `Type::allInstances` 2, `self.` 58

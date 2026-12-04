@@ -3,7 +3,7 @@
 This repository accompanies a two-volume Ukrainian textbook-monograph on object-oriented analysis (OOA) with UML 2.5.1 and OCL. It contains:
 
 - **the book project by chapter** — the models of the running case study, the verification tools and the saved outputs on which the book's tables and figures are based;
-- **worked solutions to the book's 205 practical exercises** (181 solved so far; unsolved ones are marked in each file).
+- **worked solutions to the book's 205 practical exercises** (197 solved; 3 more have only a protocol and 5 are not done).
 
 The running case is a food ordering and delivery platform. Its domain model evolves from a canonical version to v7, and each version is triggered by a concrete check (model rules, state-machine execution, OCL validation, traceability, LLM-generated artefacts).
 
@@ -79,9 +79,20 @@ Each `solutions/chNN/X.Y.md` gives the exercise, its solution and, where relevan
 
 Solutions are examples rather than the only correct answers. Where an exercise admits several solutions, the criteria for comparing them are explained. Anything that was not executed or not verified is stated in the solution itself.
 
-Shared helpers are in `solutions/common/`: running Java on the Papyrus libraries, a local LLM client with a response cache, and a check of Structurizr DSL descriptions with the official CLI (the CLI itself is not part of the repository). Exercises that require the Papyrus GUI (2.4-3, 3.1-4) contain only a protocol and are marked as not done.
+Shared helpers are in `solutions/common/`: running Java on the Papyrus libraries, a local LLM client with a response cache, and a check of Structurizr DSL descriptions with the official CLI (the CLI itself is not part of the repository).
 
-Status: chapters 1–6, sections 7.1–7.3, 8.1–8.2, 8.3 (except exercise 1), and part of 9.2 and 9.3 are solved (section 2.5 has no exercises).
+Exercise status (section 2.5 has no exercises):
+
+| Exercises | Status | What is missing |
+| --- | --- | --- |
+| 2.4-3, 3.1-4 | protocol only | the Papyrus GUI |
+| 5.1-1 | protocol only | an interview with a person |
+| 7.4-1, 8.3-1 | not done | a second (larger or cloud) model |
+| 9.1-7 | not done | a session with a person |
+| 9.3-2 | not done | the SysML v2 Pilot Implementation |
+| 9.3-6 | not done | a low-code platform |
+
+The rest are solved; departures from the exercise and limitations (few runs, some checks done by hand) are stated with each solution.
 
 ## Translation status
 
