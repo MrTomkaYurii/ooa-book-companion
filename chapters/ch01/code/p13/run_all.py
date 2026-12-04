@@ -1,8 +1,8 @@
-"""Підрозділ 1.3. Компіляція й запуск шести реалізацій фрагмента кейсу; порівняння виводу.
+"""Section 1.3. Compiling and running six implementations of the case-study fragment; comparing the output.
 
-Запуск з кореня проєкту:  python chapters/ch01/code/p13/run_all.py
-Інструменти: Python; Java 21 + ECJ із Papyrus; .NET 10 (dotnet run файл.cs); Node.js (вилучення типів);
-Kotlin (tools/kotlin_dl/kotlinc, компілятор викликається через java); Rust (tools/rust, хост x86_64-pc-windows-gnu).
+Run from the project root:  python chapters/ch01/code/p13/run_all.py
+Tools: Python; Java 21 + ECJ from Papyrus; .NET 10 (dotnet run file.cs); Node.js (type stripping);
+Kotlin (tools/kotlin_dl/kotlinc, the compiler is invoked through java); Rust (tools/rust, host x86_64-pc-windows-gnu).
 """
 import os
 import shutil
@@ -12,69 +12,69 @@ import tempfile
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
-ТУТ = Path(__file__).resolve().parent
-КОРІНЬ = ТУТ.parents[3]
-ЗБІРКА = Path(tempfile.gettempdir()) / "lambert_p13"
-ЗБІРКА.mkdir(exist_ok=True)
-ECJ = next((Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools" / "vendor")) / "papyrus/Papyrus/plugins").glob("org.eclipse.jdt.core.compiler.batch_*.jar"))
-KOTLIN_HOME = Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools" / "vendor")) / "kotlin_dl/kotlinc"
-CARGO_BIN = Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools" / "vendor")) / "rust/cargo/bin"
-ENV = dict(os.environ, RUSTUP_HOME=str(Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools" / "vendor")) / "rust/rustup"), CARGO_HOME=str(Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools" / "vendor")) / "rust/cargo"),
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+BUILD = Path(tempfile.gettempdir()) / "lambert_p13"
+BUILD.mkdir(exist_ok=True)
+ECJ = next((Path(os.environ.get("OOA_TOOLCHAINS", ROOT.parent / "tools" / "vendor")) / "papyrus/Papyrus/plugins").glob("org.eclipse.jdt.core.compiler.batch_*.jar"))
+KOTLIN_HOME = Path(os.environ.get("OOA_TOOLCHAINS", ROOT.parent / "tools" / "vendor")) / "kotlin_dl/kotlinc"
+CARGO_BIN = Path(os.environ.get("OOA_TOOLCHAINS", ROOT.parent / "tools" / "vendor")) / "rust/cargo/bin"
+ENV = dict(os.environ, RUSTUP_HOME=str(Path(os.environ.get("OOA_TOOLCHAINS", ROOT.parent / "tools" / "vendor")) / "rust/rustup"), CARGO_HOME=str(Path(os.environ.get("OOA_TOOLCHAINS", ROOT.parent / "tools" / "vendor")) / "rust/cargo"),
            PATH=str(CARGO_BIN) + os.pathsep + os.environ["PATH"], DOTNET_CLI_TELEMETRY_OPTOUT="1",
            JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8")
 
 
-def виконати(cmd, **kw):
+def execute(cmd, **kw):
     r = subprocess.run(cmd, capture_output=True, env=ENV, **kw)
-    вихід = r.stdout.decode("utf-8", "replace")
+    output = r.stdout.decode("utf-8", "replace")
     if r.returncode != 0:
-        raise RuntimeError(f"{cmd[0]}: код {r.returncode}\n{вихід}\n{r.stderr.decode('utf-8', 'replace')}")
-    return вихід
+        raise RuntimeError(f"{cmd[0]}: exit code {r.returncode}\n{output}\n{r.stderr.decode('utf-8', 'replace')}")
+    return output
 
 
 def python():
-    return виконати([sys.executable, str(ТУТ / "order.py")])
+    return execute([sys.executable, str(HERE / "order.py")])
 
 
 def java():
-    out = ЗБІРКА / "java"
-    виконати(["java", "-jar", str(ECJ), "--release", "21", "-encoding", "UTF-8", "-d", str(out),
-              "-nowarn", str(ТУТ / "Order.java")])
-    return виконати(["java", "-cp", str(out), "Order"])
+    out = BUILD / "java"
+    execute(["java", "-jar", str(ECJ), "--release", "21", "-encoding", "UTF-8", "-d", str(out),
+              "-nowarn", str(HERE / "OrderDemo.java")])
+    return execute(["java", "-cp", str(out), "OrderDemo"])
 
 
 def csharp():
-    return виконати(["dotnet", "run", str(ТУТ / "order.cs")])
+    return execute(["dotnet", "run", str(HERE / "order.cs")])
 
 
 def typescript():
-    return виконати(["node", str(ТУТ / "order.ts")])
+    return execute(["node", str(HERE / "order.ts")])
 
 
 def kotlin():
-    jar = ЗБІРКА / "order_kt.jar"
-    виконати(["java", "-Xmx1g", "-cp", str(KOTLIN_HOME / "lib" / "*"), "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
-              "-kotlin-home", str(KOTLIN_HOME), "-no-reflect", str(ТУТ / "order.kt"), "-include-runtime", "-d", str(jar)])
-    return виконати(["java", "-jar", str(jar)])
+    jar = BUILD / "order_kt.jar"
+    execute(["java", "-Xmx1g", "-cp", str(KOTLIN_HOME / "lib" / "*"), "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+              "-kotlin-home", str(KOTLIN_HOME), "-no-reflect", str(HERE / "order.kt"), "-include-runtime", "-d", str(jar)])
+    return execute(["java", "-jar", str(jar)])
 
 
 def rust():
-    exe = ЗБІРКА / "order_rs.exe"
-    виконати([str(CARGO_BIN / "rustc.exe"), "--edition", "2021", "-O", "-o", str(exe), str(ТУТ / "order.rs")])
-    return виконати([str(exe)])
+    exe = BUILD / "order_rs.exe"
+    execute([str(CARGO_BIN / "rustc.exe"), "--edition", "2021", "-O", "-o", str(exe), str(HERE / "order.rs")])
+    return execute([str(exe)])
 
 
-МОВИ = [("Python", python), ("Java", java), ("C#", csharp), ("TypeScript", typescript),
+LANGUAGES = [("Python", python), ("Java", java), ("C#", csharp), ("TypeScript", typescript),
         ("Kotlin", kotlin), ("Rust", rust)]
 
 if __name__ == "__main__":
-    результати = {}
-    for назва, f in МОВИ:
+    results = {}
+    for name, f in LANGUAGES:
         try:
-            результати[назва] = f().replace("\r\n", "\n").strip()
-            print(f"{назва:<11} OK")
+            results[name] = f().replace("\r\n", "\n").strip()
+            print(f"{name:<11} OK")
         except Exception as e:  # noqa: BLE001
-            print(f"{назва:<11} ПОМИЛКА: {e}")
-    еталон = результати.get("Python")
-    print("\nВивід (Python):\n" + (еталон or "—"))
-    print("\nЗбіг з еталоном:", ", ".join(f"{н}: {'так' if в == еталон else 'НІ'}" for н, в in результати.items()))
+            print(f"{name:<11} ERROR: {e}")
+    reference = results.get("Python")
+    print("\nOutput (Python):\n" + (reference or "—"))
+    print("\nMatch with the reference:", ", ".join(f"{n}: {'yes' if v == reference else 'NO'}" for n, v in results.items()))

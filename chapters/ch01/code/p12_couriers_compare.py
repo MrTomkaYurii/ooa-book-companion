@@ -1,4 +1,4 @@
-"""Підрозділ 1.2. Порівняння двох проєктів курʼєрів: однакові результати, різна вартість змін."""
+"""Section 1.2. Comparing the two courier designs: same results, different cost of change."""
 import sys
 from decimal import Decimal as D
 
@@ -7,31 +7,31 @@ import p12_couriers_inheritance as u
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-ВИПАДКИ = [  # (транспорт, штатний?, відстань, вага)
-    ("пішки", True, D("2.5"), D("3")),
-    ("пішки", False, D("2.5"), D("3")),
-    ("велосипед", True, D("4"), D("8")),
-    ("велосипед", False, D("4"), D("8")),
-    ("автомобіль", True, D("12"), D("25")),
-    ("автомобіль", False, D("12"), D("25")),
+CASES = [  # (vehicle, full_time?, distance, weight)
+    ("foot", True, D("2.5"), D("3")),
+    ("foot", False, D("2.5"), D("3")),
+    ("bicycle", True, D("4"), D("8")),
+    ("bicycle", False, D("4"), D("8")),
+    ("car", True, D("12"), D("25")),
+    ("car", False, D("12"), D("25")),
 ]
-КЛАСИ_У = {("пішки", True): u.ШтатнийПішийКурʼєр, ("пішки", False): u.ПозаштатнийПішийКурʼєр,
-           ("велосипед", True): u.ШтатнийВелоКурʼєр, ("велосипед", False): u.ПозаштатнийВелоКурʼєр,
-           ("автомобіль", True): u.ШтатнийАвтоКурʼєр, ("автомобіль", False): u.ПозаштатнийАвтоКурʼєр}
-ТРАНСПОРТ_К = {"пішки": k.ПІШКИ, "велосипед": k.ВЕЛОСИПЕД, "автомобіль": k.АВТОМОБІЛЬ}
+CLASSES_IN = {("foot", True): u.FullTimeFootCourier, ("foot", False): u.FreelanceFootCourier,
+           ("bicycle", True): u.FullTimeBikeCourier, ("bicycle", False): u.FreelanceBikeCourier,
+           ("car", True): u.FullTimeCarCourier, ("car", False): u.FreelanceCarCourier}
+VEHICLE_K = {"foot": k.FOOT, "bicycle": k.BICYCLE, "car": k.CAR}
 
-print(f"{'Транспорт':<12}{'Умови':<13}{'км':>5}{'успадкування':>14}{'композиція':>12}")
-for т, штат, км, вага in ВИПАДКИ:
-    а = КЛАСИ_У[(т, штат)]("Олена")
-    б = k.Курʼєр("Олена", ТРАНСПОРТ_К[т], k.Штатна() if штат else k.Позаштатна())
-    assert а.винагорода(км) == б.винагорода(км) and а.може_взяти(вага) == б.може_взяти(вага)
-    print(f"{т:<12}{'штатна' if штат else 'позаштатна':<13}{км:>5}{а.винагорода(км):>14}{б.винагорода(км):>12}")
+print(f"{'Vehicle':<12}{'Terms':<13}{'km':>5}{'inheritance':>14}{'composition':>12}")
+for t, staff, km, weight in CASES:
+    a = CLASSES_IN[(t, staff)]("Olena")
+    b = k.Courier("Olena", VEHICLE_K[t], k.FullTime() if staff else k.Freelance())
+    assert a.payout(km) == b.payout(km) and a.can_carry(weight) == b.can_carry(weight)
+    print(f"{t:<12}{'full-time' if staff else 'freelance':<13}{km:>5}{a.payout(km):>14}{b.payout(km):>12}")
 
-# Зміна стану реального світу: курʼєрка Олена пересіла з велосипеда на автомобіль
-б = k.Курʼєр("Олена", k.ВЕЛОСИПЕД, k.Позаштатна())
-ід = id(б)
-б.пересісти(k.АВТОМОБІЛЬ)
-print(f"\nКомпозиція: та сама особа (id збережено: {id(б) == ід}), може взяти 25 кг: {б.може_взяти(D('25'))}")
-а = u.ПозаштатнийВелоКурʼєр("Олена")
-print(f"Успадкування: клас об'єкта не змінити; потрібен новий об'єкт "
-      f"{u.ПозаштатнийАвтоКурʼєр.__name__}, історію доставок треба переносити вручну")
+# A change of real-world state: courier Olena has switched from a bicycle to a car
+b = k.Courier("Olena", k.BICYCLE, k.Freelance())
+saved_id = id(b)
+b.switch_vehicle(k.CAR)
+print(f"\nComposition: the same person (id preserved: {id(b) == saved_id}), can carry 25 kg: {b.can_carry(D('25'))}")
+a = u.FreelanceBikeCourier("Olena")
+print(f"Inheritance: the class of an object cannot change; a new object is needed "
+      f"{u.FreelanceCarCourier.__name__}, the delivery history has to be moved by hand")

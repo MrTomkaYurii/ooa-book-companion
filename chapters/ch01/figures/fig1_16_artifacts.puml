@@ -1,5 +1,5 @@
 @startuml fig1_16_artifacts
-' Рис. 1.16 — Артефакти ООА, ООП (проєктування) і програмування та зв'язки трасування між ними.
+' Fig. 1.16 — Artefacts of OOA, OOD and programming and the trace links between them.
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -8,25 +8,25 @@ skinparam nodesep 25
 skinparam ranksep 40
 
 
-rectangle "**Вимоги**" as REQ {
-  rectangle "Прецеденти\n(UC1–UC5)" as UC
-  rectangle "Глосарій" as GL
-  rectangle "Нефункціональні\nвимоги" as NFR
+rectangle "**Requirements**" as REQ {
+  rectangle "Use cases\n(UC1–UC5)" as UC
+  rectangle "Glossary" as GL
+  rectangle "Non-functional\nrequirements" as NFR
 }
-rectangle "**ООА: що робить система і про що вона**\n(проблемна область)" as OOA {
-  rectangle "Модель предметної\nобласті" as DM
-  rectangle "Системні діаграми\nпослідовності" as SSD
-  rectangle "Контракти системних\nоперацій" as OC
-  rectangle "Автомати станів\nпонять" as SM
+rectangle "**OOA: what the system does and what it is about**\n(problem domain)" as OOA {
+  rectangle "Domain\nmodel" as DM
+  rectangle "System sequence\ndiagrams" as SSD
+  rectangle "System operation\ncontracts" as OC
+  rectangle "Concept state\nmachines" as SM
 }
-rectangle "**ООП (проєктування): як система це зробить**\n(область рішення)" as OOD {
-  rectangle "Проєктні діаграми\nвзаємодії" as SD
-  rectangle "Проєктна діаграма\nкласів" as DCD
-  rectangle "Діаграми пакетів\nі компонентів" as PKG
+rectangle "**OOD: how the system will do it**\n(solution domain)" as OOD {
+  rectangle "Design interaction\ndiagrams" as SD
+  rectangle "Design class\ndiagram" as DCD
+  rectangle "Package and\ncomponent diagrams" as PKG
 }
-rectangle "**Програмування: реалізація**\n(конкретна мова й платформа)" as IMPL {
-  rectangle "Код класів" as CODE
-  rectangle "Тести контрактів" as TEST
+rectangle "**Programming: implementation**\n(specific language and platform)" as IMPL {
+  rectangle "Class code" as CODE
+  rectangle "Contract tests" as TEST
 }
 
 UC -down-> SSD

@@ -52,32 +52,32 @@ skinparam StateBorderColor #111111
 skinparam ComponentBackgroundColor #F7F7F7
 skinparam ComponentBorderColor #111111
 
-' Рис. 1.19 — Проєктна діаграма послідовності системної операції оформити_замовлення (UML 2.5.1).
+' Fig. 1.19 — Design sequence diagram of system operation place_order (UML 2.5.1).
 skinparam sequenceMessageAlign left
 hide footbox
 
-actor Клієнт as K
-participant ":Контролер\nОформлення" as C
-participant ":Репозиторій\nЗамовлень" as R
-participant ":Каталог" as CAT
-participant "з :\nЗамовлення" as Z
-participant "п : Позиція\nЗамовлення" as P
+actor Customer as K
+participant ":Checkout\nController" as C
+participant ":Order\nRepository" as R
+participant ":Catalog" as CAT
+participant "order :\nOrder" as Z
+participant "it : Item\nOrder" as P
 
-K -> C : оформити_замовлення(\n  клієнт_ід, продавець_ід, рядки)
+K -> C : place_order(\n  customer_id, merchant_id, lines)
 activate C
-C -> R : наступний_номер()
-R --> C : номер
-C --> Z ** : «create»(номер,\n  клієнт_ід, продавець_ід)
-loop &#91;для кожного (товар_ід, кількість) у рядки&#93;
-  C -> CAT : знайти_товар(товар_ід)
-  CAT --> C : товар
-  C -> Z : додати(товар, кількість)
+C -> R : next_number()
+R --> C : number
+C --> Z ** : «create»(number,\n  customer_id, merchant_id)
+loop &#91;for each (product_id, qty) in lines&#93;
+  C -> CAT : find_product(product_id)
+  CAT --> C : product
+  C -> Z : add(product, qty)
   activate Z
-  Z --> P ** : «create»(товар.ід,\n  кількість, товар.ціна)
+  Z --> P ** : «create»(product.id,\n  qty, product.price)
   deactivate Z
 end
-C -> Z : оформити()
-C -> R : зберегти(з)
-C --> K : з
+C -> Z : place()
+C -> R : save(order)
+C --> K : order
 deactivate C
 @enduml

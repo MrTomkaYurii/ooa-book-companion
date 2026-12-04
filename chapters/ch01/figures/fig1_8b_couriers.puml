@@ -52,41 +52,41 @@ skinparam StateBorderColor #111111
 skinparam ComponentBackgroundColor #F7F7F7
 skinparam ComponentBorderColor #111111
 
-' Рис. 1.8б — Підсистема кур'єрів на основі композиції.
+' Fig. 1.8b — Courier subsystem based on composition.
 skinparam nodesep 18
 skinparam ranksep 18
 hide circle
 hide empty members
 
-package "б) Композиція: 3 + U = 5 класів" as B {
-  class "Курʼєр" as K2 {
-    +імʼя : String
-    +може_взяти(вага) : Boolean
-    +винагорода(відстань) : Гроші
-    +пересісти(т : Транспорт)
+package "b) Composition: 3 + U = 5 classes" as B {
+  class "Courier" as K2 {
+    +name : String
+    +can_carry(weight) : Boolean
+    +payout(distance) : m :
+    +switch_vehicle(t : Vehicle)
   }
-  class Транспорт <<dataType>> {
-    +назва : String
-    +макс_вага : Decimal
-    +базова_ставка : Гроші
-    +тариф_за_км : Гроші
-    +тариф(відстань) : Гроші
+  class Vehicle <<dataType>> {
+    +name : String
+    +max_weight : Decimal
+    +base_rate : m :
+    +rate_per_km : m :
+    +fare(distance) : m :
   }
-  abstract class УмовиСпівпраці {
-    +{abstract} винагорода(тариф) : Гроші
+  abstract class ContractTerms {
+    +{abstract} payout(fare) : m :
   }
-  class Штатна
-  class Позаштатна
+  class FullTime
+  class Freelance
 
   note right of K2
-    ПІШКИ, ВЕЛОСИПЕД, АВТО —
-    екземпляри Транспорт,
-    а не підкласи
+    FOOT, BICYCLE, CAR —
+    instances of Vehicle,
+    not subclasses
   end note
 
-  K2 "0..*" ---> "1" Транспорт : транспорт
-  K2 "0..*" ---> "1" УмовиСпівпраці : умови
-  УмовиСпівпраці <|-- Штатна
-  УмовиСпівпраці <|-- Позаштатна
+  K2 "0..*" ---> "1" Vehicle : vehicle
+  K2 "0..*" ---> "1" ContractTerms : terms
+  ContractTerms <|-- FullTime
+  ContractTerms <|-- Freelance
 }
 @enduml

@@ -52,78 +52,78 @@ skinparam StateBorderColor #111111
 skinparam ComponentBackgroundColor #F7F7F7
 skinparam ComponentBorderColor #111111
 
-' Рис. 1.14 — Мовно-нейтральна проєктна модель фрагмента кейсу (UML 2.5.1).
+' Fig. 1.14 — Language-neutral design model of the case fragment (UML 2.5.1).
 skinparam nodesep 20
 skinparam ranksep 28
 hide circle
 hide empty members
 
-class Замовлення {
-  -номер : String
-  -статус : СтатусЗамовлення
-  +додати(п : Позиція)
-  +оформити()
-  +сума() : Гроші
-  +до_сплати(пр : ПравилоЗнижки) : Гроші
+class Order {
+  -number : String
+  -status : OrderStatus
+  +add(it : Item)
+  +place()
+  +total() : m :
+  +amount_due(r : DiscountRule) : m :
 }
-class Позиція <<dataType>> {
-  +назва : String
-  +ціна : Гроші
-  +кількість : Integer
+class Item <<dataType>> {
+  +name : String
+  +price : m :
+  +qty : Integer
 }
-interface ПравилоЗнижки <<interface>> {
-  +знижка(сума : Гроші) : Гроші
+interface DiscountRule <<interface>> {
+  +discount(total : m :) : m :
 }
-class ЗнижкаВідСуми {
-  -поріг : Гроші
-  -відсотки : Integer
-  +знижка(сума : Гроші) : Гроші
+class ThresholdDiscount {
+  -threshold : m :
+  -percent : Integer
+  +discount(total : m :) : m :
 }
-class БезЗнижки {
-  +знижка(сума : Гроші) : Гроші
-}
-
-class Гроші <<dataType>> {
-  +копійки : Integer {readOnly}
-  +валюта : String = "UAH" {readOnly}
-  +плюс(інші : Гроші) : Гроші
-  +мінус(інші : Гроші) : Гроші
-  +помножити(n : Integer) : Гроші
-  +частка(відсотки : Integer) : Гроші
-}
-enum СтатусЗамовлення <<enumeration>> {
-  ЧЕРНЕТКА
-  ОФОРМЛЕНО
-  ОПЛАЧЕНО
-}
-abstract class Оплата
-class Картка {
-  +маска : String
-}
-class Готівка
-class Бонуси {
-  +кількість : Integer
+class NoDiscount {
+  +discount(total : m :) : m :
 }
 
-Замовлення "1" *--> "0..*" Позиція : -позиції
-Замовлення .right.> ПравилоЗнижки : «use»
-ПравилоЗнижки <|.. ЗнижкаВідСуми
-ПравилоЗнижки <|.. БезЗнижки
+class m : <<dataType>> {
+  +kopiykas : Integer {readOnly}
+  +currency : String = "UAH" {readOnly}
+  +plus(other : m :) : m :
+  +minus(other : m :) : m :
+  +multiply(n : Integer) : m :
+  +share(percent : Integer) : m :
+}
+enum OrderStatus <<enumeration>> {
+  DRAFT
+  PLACED
+  PAID
+}
+abstract class Payment
+class Card {
+  +mask : String
+}
+class Cash
+class LoyaltyPoints {
+  +qty : Integer
+}
 
-note top of ПравилоЗнижки
-  відкрита ієрархія: нові правила
-  без змін клієнтів
+Order "1" *--> "0..*" Item : -items
+Order .right.> DiscountRule : «use»
+DiscountRule <|.. ThresholdDiscount
+DiscountRule <|.. NoDiscount
+
+note top of DiscountRule
+  open hierarchy: new rules
+  without changing clients
 end note
 
-Оплата <|-- Картка
-Оплата <|-- Готівка
-Оплата <|-- Бонуси
-note top of Оплата
+Payment <|-- Card
+Payment <|-- Cash
+Payment <|-- LoyaltyPoints
+note top of Payment
   {complete, disjoint}
-  закрита ієрархія
+  closed hierarchy
 end note
 
-Позиція -[hidden]down- Гроші
-ЗнижкаВідСуми -[hidden]down- СтатусЗамовлення
-СтатусЗамовлення -[hidden]right- Оплата
+Item -[hidden]down- m :
+ThresholdDiscount -[hidden]down- OrderStatus
+OrderStatus -[hidden]right- Payment
 @enduml

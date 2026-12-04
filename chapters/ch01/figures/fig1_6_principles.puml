@@ -1,5 +1,5 @@
 @startuml fig1_6_principles
-' Рис. 1.6 — Ієрархія понять об'єктного підходу: від об'єкта до метрик.
+' Fig. 1.6 — Hierarchy of object-approach concepts: from objects to metrics.
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -7,31 +7,31 @@ skinparam defaultFontSize 15
 skinparam nodesep 40
 skinparam ranksep 60
 
-rectangle "**Об’єкт**\nстан + поведінка + ідентичність" as OBJ
+rectangle "**Object**\nstate + behaviour + identity" as OBJ
 
-rectangle "**Рівень 1. Фундаментальні принципи**" as L1 {
-  rectangle "Абстракція\n(суттєве для\nспостерігача)" as ABS
-  rectangle "Інкапсуляція\n(межа й\nприховування)" as ENC
-  rectangle "Поліморфізм\n(одне повідомлення —\nрізна поведінка)" as POL
-  rectangle "Успадкування\n(підтипи й\nповторне використання)" as INH
-  rectangle "Композиція\n(ціле — частини,\nделегування)" as COM
+rectangle "**Level 1. Fundamental principles**" as L1 {
+  rectangle "Abstraction\n(what matters to\nthe observer)" as ABS
+  rectangle "Encapsulation\n(boundary and\nhiding)" as ENC
+  rectangle "Polymorphism\n(one message —\ndifferent behaviour)" as POL
+  rectangle "Inheritance\n(subtypes and\nreuse)" as INH
+  rectangle "Composition\n(whole and parts,\ndelegation)" as COM
 }
 
-rectangle "**Рівень 2. Правила проєктування**" as L2 {
+rectangle "**Level 2. Design rules**" as L2 {
   rectangle "SOLID\n(SRP, OCP, LSP,\nISP, DIP)" as SOLID
-  rectangle "GRASP\n(Інформаційний експерт,\nНизька звʼязаність …)" as GRASP
-  rectangle "Закон Деметри;\n«композиція переважає\nуспадкування»" as LOD
+  rectangle "GRASP\n(Information Expert,\nLow Coupling …)" as GRASP
+  rectangle "Law of Demeter;\n“composition over\ninheritance”" as LOD
 }
 
-rectangle "**Рівень 3. Вимірювання**\nметрики CK: WMC, DIT, NOC, CBO, RFC, LCOM" as L3
+rectangle "**Level 3. Measurement**\nCK metrics: WMC, DIT, NOC, CBO, RFC, LCOM" as L3
 
 OBJ -down-> L1
 ABS -right-> ENC : (1)
 ENC -right-> POL : (2)
 INH -left-> POL : (3)
 COM -left-> INH : (4)
-L1 -down-> L2 : конкретизуються в
-L2 -down-> L3 : перевіряються
+L1 -down-> L2 : made concrete by v
+L2 -down-> L3 : checked by
 SOLID -[hidden]right- GRASP
 GRASP -[hidden]right- LOD
 @enduml

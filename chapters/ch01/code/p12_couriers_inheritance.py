@@ -1,73 +1,73 @@
-"""Підрозділ 1.2. Курʼєри: варіація за двома вимірами через успадкування (вибух підкласів)."""
+"""Section 1.2. Couriers: variation along two dimensions through inheritance (subclass explosion)."""
 from abc import ABC, abstractmethod
 from decimal import Decimal as D
 
 
-class Курʼєр(ABC):
-    def __init__(self, імʼя: str):
-        self.імʼя = імʼя
+class Courier(ABC):
+    def __init__(self, name: str):
+        self.name = name
 
     @abstractmethod
-    def максимальна_вага(self) -> D: ...
+    def max_weight(self) -> D: ...
 
     @abstractmethod
-    def базова_ставка(self) -> D: ...
+    def base_rate(self) -> D: ...
 
     @abstractmethod
-    def тариф_за_км(self) -> D: ...
+    def rate_per_km(self) -> D: ...
 
-    def може_взяти(self, вага: D) -> bool:
-        return вага <= self.максимальна_вага()
+    def can_carry(self, weight: D) -> bool:
+        return weight <= self.max_weight()
 
     @abstractmethod
-    def винагорода(self, відстань: D) -> D: ...
+    def payout(self, distance: D) -> D: ...
 
 
-# --- вимір 1: вид транспорту ---
-class ПішийКурʼєр(Курʼєр):
-    def максимальна_вага(self): return D("5")
-    def базова_ставка(self): return D("30")
-    def тариф_за_км(self): return D("12")
+# --- dimension 1: kind of vehicle ---
+class FootCourier(Courier):
+    def max_weight(self): return D("5")
+    def base_rate(self): return D("30")
+    def rate_per_km(self): return D("12")
 
 
-class ВелоКурʼєр(Курʼєр):
-    def максимальна_вага(self): return D("10")
-    def базова_ставка(self): return D("35")
-    def тариф_за_км(self): return D("10")
+class BikeCourier(Courier):
+    def max_weight(self): return D("10")
+    def base_rate(self): return D("35")
+    def rate_per_km(self): return D("10")
 
 
-class АвтоКурʼєр(Курʼєр):
-    def максимальна_вага(self): return D("40")
-    def базова_ставка(self): return D("50")
-    def тариф_за_км(self): return D("9")
+class CarCourier(Courier):
+    def max_weight(self): return D("40")
+    def base_rate(self): return D("50")
+    def rate_per_km(self): return D("9")
 
 
-# --- вимір 2: умови співпраці (дублюються для кожного виду транспорту) ---
-class ШтатнийПішийКурʼєр(ПішийКурʼєр):
-    def винагорода(self, відстань):
-        return (self.базова_ставка() + self.тариф_за_км() * відстань).quantize(D("0.01"))
+# --- dimension 2: contract terms (duplicated for every kind of vehicle) ---
+class FullTimeFootCourier(FootCourier):
+    def payout(self, distance):
+        return (self.base_rate() + self.rate_per_km() * distance).quantize(D("0.01"))
 
 
-class ПозаштатнийПішийКурʼєр(ПішийКурʼєр):
-    def винагорода(self, відстань):
-        return ((self.базова_ставка() + self.тариф_за_км() * відстань) * D("1.15")).quantize(D("0.01"))
+class FreelanceFootCourier(FootCourier):
+    def payout(self, distance):
+        return ((self.base_rate() + self.rate_per_km() * distance) * D("1.15")).quantize(D("0.01"))
 
 
-class ШтатнийВелоКурʼєр(ВелоКурʼєр):
-    def винагорода(self, відстань):
-        return (self.базова_ставка() + self.тариф_за_км() * відстань).quantize(D("0.01"))
+class FullTimeBikeCourier(BikeCourier):
+    def payout(self, distance):
+        return (self.base_rate() + self.rate_per_km() * distance).quantize(D("0.01"))
 
 
-class ПозаштатнийВелоКурʼєр(ВелоКурʼєр):
-    def винагорода(self, відстань):
-        return ((self.базова_ставка() + self.тариф_за_км() * відстань) * D("1.15")).quantize(D("0.01"))
+class FreelanceBikeCourier(BikeCourier):
+    def payout(self, distance):
+        return ((self.base_rate() + self.rate_per_km() * distance) * D("1.15")).quantize(D("0.01"))
 
 
-class ШтатнийАвтоКурʼєр(АвтоКурʼєр):
-    def винагорода(self, відстань):
-        return (self.базова_ставка() + self.тариф_за_км() * відстань).quantize(D("0.01"))
+class FullTimeCarCourier(CarCourier):
+    def payout(self, distance):
+        return (self.base_rate() + self.rate_per_km() * distance).quantize(D("0.01"))
 
 
-class ПозаштатнийАвтоКурʼєр(АвтоКурʼєр):
-    def винагорода(self, відстань):
-        return ((self.базова_ставка() + self.тариф_за_км() * відстань) * D("1.15")).quantize(D("0.01"))
+class FreelanceCarCourier(CarCourier):
+    def payout(self, distance):
+        return ((self.base_rate() + self.rate_per_km() * distance) * D("1.15")).quantize(D("0.01"))

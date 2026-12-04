@@ -1,23 +1,23 @@
 == p12_couriers_inheritance.py
-Клас                       DIT  NOC  WMC  CBO  LCOM
-Курʼєр                       0    3    6    0     1
-ПішийКурʼєр                  1    2    3    0     3
-ВелоКурʼєр                   1    2    3    0     3
-АвтоКурʼєр                   1    2    3    0     3
-ШтатнийПішийКурʼєр           2    0    1    0     0
-ПозаштатнийПішийКурʼєр       2    0    1    0     0
-ШтатнийВелоКурʼєр            2    0    1    0     0
-ПозаштатнийВелоКурʼєр        2    0    1    0     0
-ШтатнийАвтоКурʼєр            2    0    1    0     0
-ПозаштатнийАвтоКурʼєр        2    0    1    0     0
-Підсумок: класів 10; методів 21; макс. DIT 2; сер. WMC 2.10; сума CBO 0; дубльованих методів 6; LOC 45
+Class                      DIT  NOC  WMC  CBO  LCOM
+Courier                      0    3    6    0     1
+FootCourier                  1    2    3    0     3
+BikeCourier                  1    2    3    0     3
+CarCourier                   1    2    3    0     3
+FullTimeFootCourier          2    0    1    0     0
+FreelanceFootCourier         2    0    1    0     0
+FullTimeBikeCourier          2    0    1    0     0
+FreelanceBikeCourier         2    0    1    0     0
+FullTimeCarCourier           2    0    1    0     0
+FreelanceCarCourier          2    0    1    0     0
+Summary: classes 10; methods 21; max DIT 2; mean WMC 2.10; total CBO 0; duplicated methods 6; LOC 45
 
 == p12_couriers_composition.py
-Клас                       DIT  NOC  WMC  CBO  LCOM
-Транспорт                    0    0    1    0     0
-УмовиСпівпраці               0    2    1    0     0
-Штатна                       1    0    1    0     0
-Позаштатна                   1    0    1    0     0
-Курʼєр                       0    0    4    2     0
-Підсумок: класів 5; методів 8; макс. DIT 1; сер. WMC 1.60; сума CBO 2; дубльованих методів 0; LOC 34
+Class                      DIT  NOC  WMC  CBO  LCOM
+Vehicle                      0    0    1    0     0
+ContractTerms                0    2    1    0     0
+FullTime                     1    0    1    0     0
+Freelance                    1    0    1    0     0
+Courier                      0    0    4    2     0
+Summary: classes 5; methods 8; max DIT 1; mean WMC 1.60; total CBO 2; duplicated methods 0; LOC 34
 

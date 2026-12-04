@@ -1,76 +1,76 @@
-"""Підрозділ 1.4. Перевірка контракту операції оформити_замовлення: післяумови й передумови."""
+"""Section 1.4. Checking the contract of operation place_order: postconditions and preconditions."""
 import sys
 import unittest
 
-from uc1 import (Гроші, Каталог, КонтролерОформлення, ПорушенняПередумови, Продавець, РепозиторійЗамовлень,
-                 РепозиторійПродавців, СтатусЗамовлення, Товар)
+from uc1 import (Money, Catalog, CheckoutController, PreconditionViolation, Merchant, OrderRepository,
+                 MerchantRepository, OrderStatus, Product)
 
 
-class ТестКонтрактуUC1(unittest.TestCase):
+class UC1ContractTest(unittest.TestCase):
     def setUp(self):
-        self.борщ = Товар("t-1", "Борщ", Гроші(15000), "p-1")
-        self.пампушки = Товар("t-2", "Пампушки", Гроші(8500), "p-1")
-        self.піца = Товар("t-9", "Піца", Гроші(21000), "p-2")
-        self.репо = РепозиторійЗамовлень()
-        продавці = РепозиторійПродавців([Продавець("p-1", "Вареничка", Гроші(20000)),
-                                         Продавець("p-2", "Піцерія", Гроші(0))])
-        self.к = КонтролерОформлення(Каталог([self.борщ, self.пампушки, self.піца]), self.репо, продавці)
+        self.borshch = Product("t-1", "Borshch", Money(15000), "p-1")
+        self.pampushky = Product("t-2", "Pampushky", Money(8500), "p-1")
+        self.pizza = Product("t-9", "Pizza", Money(21000), "p-2")
+        self.repo = OrderRepository()
+        merchants = MerchantRepository([Merchant("p-1", "Varenychka", Money(20000)),
+                                         Merchant("p-2", "Pizzeria", Money(0))])
+        self.k = CheckoutController(Catalog([self.borshch, self.pampushky, self.pizza]), self.repo, merchants)
 
-    # --- післяумови ---
-    def test_П1_створено_замовлення_з_номером_і_звʼязками(self):
-        з = self.к.оформити_замовлення("c-7", "p-1", [("t-1", 2), ("t-2", 1)])
-        self.assertEqual((з.номер, з.клієнт_ід, з.продавець_ід), ("1024", "c-7", "p-1"))
+    # --- postconditions ---
+    def test_P1_order_created_with_number_and_links(self):
+        order = self.k.place_order("c-7", "p-1", [("t-1", 2), ("t-2", 1)])
+        self.assertEqual((order.number, order.customer_id, order.merchant_id), ("1024", "c-7", "p-1"))
 
-    def test_П2_створено_позицію_для_кожного_рядка(self):
-        з = self.к.оформити_замовлення("c-7", "p-1", [("t-1", 2), ("t-2", 1)])
-        self.assertEqual([(п.товар_ід, п.кількість) for п in з.позиції], [("t-1", 2), ("t-2", 1)])
+    def test_P2_item_created_for_each_line(self):
+        order = self.k.place_order("c-7", "p-1", [("t-1", 2), ("t-2", 1)])
+        self.assertEqual([(it.product_id, it.qty) for it in order.items], [("t-1", 2), ("t-2", 1)])
 
-    def test_П3_позиція_зберігає_історичну_ціну(self):
-        з = self.к.оформити_замовлення("c-7", "p-1", [("t-1", 2)])                 # 300,00 ≥ 200,00
-        self.борщ.ціна = Гроші(17000)                    # продавець змінив ціну після замовлення
-        self.assertEqual(з.позиції[0].ціна, Гроші(15000))
-        self.assertEqual(з.сума(), Гроші(30000))
+    def test_P3_item_keeps_historical_price(self):
+        order = self.k.place_order("c-7", "p-1", [("t-1", 2)])                 # 300,00 ≥ 200,00
+        self.borshch.price = Money(17000)                    # the merchant changed the price after the order
+        self.assertEqual(order.items[0].price, Money(15000))
+        self.assertEqual(order.total(), Money(30000))
 
-    def test_П4_статус_створено_і_замовлення_збережене(self):
-        з = self.к.оформити_замовлення("c-7", "p-1", [("t-1", 2)])
-        self.assertIs(з.статус, СтатусЗамовлення.СТВОРЕНО)
-        self.assertIs(self.репо._записи[з.номер], з)
+    def test_P4_status_created_and_order_saved(self):
+        order = self.k.place_order("c-7", "p-1", [("t-1", 2)])
+        self.assertIs(order.status, OrderStatus.CREATED)
+        self.assertIs(self.repo._records[order.number], order)
 
-    def test_П5_сума_дорівнює_сумі_вартостей(self):
-        з = self.к.оформити_замовлення("c-7", "p-1", [("t-1", 2), ("t-2", 1)])
-        self.assertEqual(з.сума(), Гроші(38500))
+    def test_P5_total_equals_sum_of_subtotals(self):
+        order = self.k.place_order("c-7", "p-1", [("t-1", 2), ("t-2", 1)])
+        self.assertEqual(order.total(), Money(38500))
 
-    # --- передумови ---
-    def test_Р1_порожній_кошик_відхилено(self):
-        with self.assertRaises(ПорушенняПередумови):
-            self.к.оформити_замовлення("c-7", "p-1", [])
+    # --- preconditions ---
+    def test_R1_empty_cart_rejected(self):
+        with self.assertRaises(PreconditionViolation):
+            self.k.place_order("c-7", "p-1", [])
 
-    def test_Р2_товар_іншого_продавця_відхилено(self):
-        with self.assertRaises(ПорушенняПередумови):
-            self.к.оформити_замовлення("c-7", "p-1", [("t-1", 1), ("t-9", 1)])
+    def test_R2_other_merchant_product_rejected(self):
+        with self.assertRaises(PreconditionViolation):
+            self.k.place_order("c-7", "p-1", [("t-1", 1), ("t-9", 1)])
 
-    def test_Р3_недодатна_кількість_відхилена(self):
-        with self.assertRaises(ПорушенняПередумови):
-            self.к.оформити_замовлення("c-7", "p-1", [("t-1", 0)])
+    def test_R3_nonpositive_qty_rejected(self):
+        with self.assertRaises(PreconditionViolation):
+            self.k.place_order("c-7", "p-1", [("t-1", 0)])
 
-    def test_Р4_невідомий_товар_відхилено(self):
-        with self.assertRaises(ПорушенняПередумови):
-            self.к.оформити_замовлення("c-7", "p-1", [("t-404", 1)])
+    def test_R4_unknown_product_rejected(self):
+        with self.assertRaises(PreconditionViolation):
+            self.k.place_order("c-7", "p-1", [("t-404", 1)])
 
-    def test_Р5_сума_менша_за_мінімальну_відхилена(self):                       # нова передумова
-        with self.assertRaises(ПорушенняПередумови):
-            self.к.оформити_замовлення("c-7", "p-1", [("t-2", 1)])               # 85,00 < 200,00
-        self.assertEqual(self.репо._записи, {})
+    def test_R5_below_minimum_rejected(self):                       # new precondition
+        with self.assertRaises(PreconditionViolation):
+            self.k.place_order("c-7", "p-1", [("t-2", 1)])               # 85,00 < 200,00
+        self.assertEqual(self.repo._records, {})
 
-    def test_Р5_межа_рівно_мінімальна_сума_прийнята(self):
-        self.к._продавці._продавці["p-1"].мінімальна_сума = Гроші(15000)
-        з = self.к.оформити_замовлення("c-7", "p-1", [("t-1", 1)])               # 150,00 = 150,00
-        self.assertIs(з.статус, СтатусЗамовлення.СТВОРЕНО)
+    def test_R5_exact_minimum_accepted(self):
+        self.k._merchants._merchants["p-1"].min_order = Money(15000)
+        order = self.k.place_order("c-7", "p-1", [("t-1", 1)])               # 150,00 = 150,00
+        self.assertIs(order.status, OrderStatus.CREATED)
 
-    def test_Р6_невдала_операція_нічого_не_зберігає(self):
-        with self.assertRaises(ПорушенняПередумови):
-            self.к.оформити_замовлення("c-7", "p-1", [("t-1", 1), ("t-9", 1)])
-        self.assertEqual(self.репо._записи, {})
+    def test_R6_failed_operation_saves_nothing(self):
+        with self.assertRaises(PreconditionViolation):
+            self.k.place_order("c-7", "p-1", [("t-1", 1), ("t-9", 1)])
+        self.assertEqual(self.repo._records, {})
 
 
 if __name__ == "__main__":

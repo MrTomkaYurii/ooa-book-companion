@@ -1,4 +1,4 @@
-"""Підрозділ 1.2. Принцип підстановки Лісков: порушення в ієрархії платежів і його усунення."""
+"""Section 1.2. Liskov substitution principle: a violation in the payment hierarchy and its removal."""
 import sys
 from abc import ABC, abstractmethod
 from decimal import Decimal
@@ -6,76 +6,76 @@ from decimal import Decimal
 sys.stdout.reconfigure(encoding="utf-8")
 
 
-# ---------- Варіант 1: «зручне» успадкування, що порушує контракт ----------
-class Платіж(ABC):
-    """Контракт: повернути(сума) повертає клієнтові кошти, якщо 0 < сума <= сплачено."""
+# ---------- Variant 1: "convenient" inheritance that breaks the contract ----------
+class Payment(ABC):
+    """Contract: refund(total) returns money to the customer if 0 < total <= paid."""
 
-    def __init__(self, сплачено: Decimal):
-        self.сплачено = сплачено
-        self.повернено = Decimal("0")
+    def __init__(self, paid: Decimal):
+        self.paid = paid
+        self.refunded = Decimal("0")
 
     @abstractmethod
-    def повернути(self, сума: Decimal) -> None: ...
+    def refund(self, total: Decimal) -> None: ...
 
 
-class ПлатіжКарткою(Платіж):
-    def повернути(self, сума):
-        if not (0 < сума <= self.сплачено - self.повернено):
-            raise ValueError("Сума повернення поза межами")
-        self.повернено += сума                    # запит до еквайра опущено
+class CardCharge(Payment):
+    def refund(self, total):
+        if not (0 < total <= self.paid - self.refunded):
+            raise ValueError("Refund amount out of range")
+        self.refunded += total                    # the request to the acquirer is omitted
 
 
-class ПлатіжГотівкою(Платіж):
-    def повернути(self, сума):                    # посилює передумову до «false»
-        raise NotImplementedError("Готівку курʼєр уже передав — повернення неможливе")
+class CashCharge(Payment):
+    def refund(self, total):                    # strengthens the precondition to "false"
+        raise NotImplementedError("The courier has already handed over the cash — no refund possible")
 
 
-def скасувати_оплачене(платіж: Платіж) -> str:
-    """Клієнтський код, написаний для базового типу."""
-    платіж.повернути(платіж.сплачено)
-    return f"повернено {платіж.повернено}"
+def cancel_paid(charge: Payment) -> str:
+    """Client code written for the base type."""
+    charge.refund(charge.paid)
+    return f"refunded {charge.refunded}"
 
 
-# ---------- Варіант 2: ієрархія за можливостями (сегрегація інтерфейсів) ----------
-class Оплата(ABC):
-    def __init__(self, сплачено: Decimal):
-        self.сплачено = сплачено
+# ---------- Variant 2: a hierarchy by capabilities (interface segregation) ----------
+class Payment(ABC):
+    def __init__(self, paid: Decimal):
+        self.paid = paid
 
 
-class Повертана(ABC):
+class RefundableTrait(ABC):
     @abstractmethod
-    def повернути(self, сума: Decimal) -> None: ...
+    def refund(self, total: Decimal) -> None: ...
 
 
-class ОплатаКарткою(Оплата, Повертана):
-    def __init__(self, сплачено):
-        super().__init__(сплачено)
-        self.повернено = Decimal("0")
+class CardPayment(Payment, RefundableTrait):
+    def __init__(self, paid):
+        super().__init__(paid)
+        self.refunded = Decimal("0")
 
-    def повернути(self, сума):
-        if not (0 < сума <= self.сплачено - self.повернено):
-            raise ValueError("Сума повернення поза межами")
-        self.повернено += сума
-
-
-class ОплатаГотівкою(Оплата):
-    pass                                          # повернення не обіцяє — і не порушує
+    def refund(self, total):
+        if not (0 < total <= self.paid - self.refunded):
+            raise ValueError("Refund amount out of range")
+        self.refunded += total
 
 
-def скасувати(оплата: Оплата) -> str:
-    if isinstance(оплата, Повертана):
-        оплата.повернути(оплата.сплачено)
-        return f"повернено {оплата.повернено}"
-    return "створено заявку на компенсацію бонусами"   # окремий бізнес-процес
+class CashPayment(Payment):
+    pass                                          # does not promise a refund — and breaks nothing
+
+
+def cancel(payment: Payment) -> str:
+    if isinstance(payment, RefundableTrait):
+        payment.refund(payment.paid)
+        return f"refunded {payment.refunded}"
+    return "a bonus-point compensation request has been created"   # a separate business process
 
 
 if __name__ == "__main__":
-    print("Варіант 1:")
-    for п in (ПлатіжКарткою(Decimal("434.00")), ПлатіжГотівкою(Decimal("434.00"))):
+    print("Variant 1:")
+    for it in (CardCharge(Decimal("434.00")), CashCharge(Decimal("434.00"))):
         try:
-            print(f"  {type(п).__name__}: {скасувати_оплачене(п)}")
+            print(f"  {type(it).__name__}: {cancel_paid(it)}")
         except Exception as e:
-            print(f"  {type(п).__name__}: ЗБІЙ {type(e).__name__}: {e}")
-    print("Варіант 2:")
-    for о in (ОплатаКарткою(Decimal("434.00")), ОплатаГотівкою(Decimal("434.00"))):
-        print(f"  {type(о).__name__}: {скасувати(о)}")
+            print(f"  {type(it).__name__}: FAILURE {type(e).__name__}: {e}")
+    print("Variant 2:")
+    for p in (CardPayment(Decimal("434.00")), CashPayment(Decimal("434.00"))):
+        print(f"  {type(p).__name__}: {cancel(p)}")

@@ -1,21 +1,21 @@
 @startmindmap fig1_2_paradigms
-' Рис. 1.2 — Таксономія основних парадигм програмування (за ключовими поняттями).
+' Fig. 1.2 — Taxonomy of the main programming paradigms (by key concepts).
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
-* Парадигми\nпрограмування
-** Імперативні\n(явний стан і послідовність дій)
-*** Процедурна\nпроцедури, змінні, цикли
-*** Структурна\nпослідовність, вибір, повторення
-*** Об’єктно-орієнтована\nоб’єкти, класи, повідомлення,\nполіморфізм
-**** Класова\n(Simula, C++, Java, C#)
-**** Прототипна\n(Self, JavaScript)
-*** Акторна\nконкурентні об’єкти, асинхронні повідомлення
+* Programming\nparadigms
+** Imperative\n(explicit state and sequence of actions)
+*** Procedural\nprocedures, variables, loops
+*** Structured\nsequence, selection, iteration
+*** Object-oriented\nobjects, classes, messages,\npolymorphism
+**** Class-based\n(Simula, C++, Java, C#)
+**** Prototype-based\n(Self, JavaScript)
+*** Actor\nconcurrent objects, asynchronous messages
 left side
-** Декларативні\n(що обчислити, а не як)
-*** Функційна\nчисті функції, незмінні дані,\nфункції вищого порядку
-*** Логічна\nфакти, правила, виведення
-*** Реляційна та запитова\nмножини, запити (SQL)
-*** Реактивна / потокова\nпотоки подій, перетворення
+** Declarative\n(what to compute, not how)
+*** Functional\npure functions, immutable data,\nhigher-order functions
+*** Logic\nfacts, rules, inference
+*** Relational and query\nsets, queries (SQL)
+*** Reactive / dataflow\nevent streams, transformations
 @endmindmap

@@ -1,4 +1,4 @@
-"""Підрозділ 1.2. Інкапсуляція: «анемічне» замовлення проти замовлення, що охороняє свої інваріанти."""
+"""Section 1.2. Encapsulation: an "anaemic" order versus an order that guards its invariants."""
 import sys
 from dataclasses import dataclass, field
 from decimal import Decimal
@@ -7,100 +7,100 @@ from enum import Enum
 sys.stdout.reconfigure(encoding="utf-8")
 
 
-class СтатусЗамовлення(Enum):
-    ЧЕРНЕТКА = "чернетка"
-    ОФОРМЛЕНО = "оформлено"
-    ОПЛАЧЕНО = "оплачено"
-    СКАСОВАНО = "скасовано"
+class OrderStatus(Enum):
+    DRAFT = "draft"
+    PLACED = "placed"
+    PAID = "paid"
+    CANCELLED = "cancelled"
 
 
-# ---------- Варіант А: структура даних з відкритими полями ----------
+# ---------- Variant A: a data structure with public fields ----------
 @dataclass
-class ЗамовленняА:
-    номер: str
-    позиції: list = field(default_factory=list)      # будь-хто може змінити список
-    статус: СтатусЗамовлення = СтатусЗамовлення.ЧЕРНЕТКА
-    сума: Decimal = Decimal("0")                      # збережене, а не обчислене значення
+class OrderA:
+    number: str
+    items: list = field(default_factory=list)      # anyone can change the list
+    status: OrderStatus = OrderStatus.DRAFT
+    total: Decimal = Decimal("0")                      # a stored value, not a computed one
 
 
-# ---------- Варіант Б: об'єкт, що охороняє інваріанти ----------
-class ПорушенняПравила(Exception):
+# ---------- Variant B: an object that guards its invariants ----------
+class RuleViolation(Exception):
     pass
 
 
 @dataclass(frozen=True)
-class Позиція:
-    назва: str
-    ціна: Decimal
-    кількість: int
+class Item:
+    name: str
+    price: Decimal
+    qty: int
 
     def __post_init__(self):
-        if self.ціна < 0 or self.кількість <= 0:
-            raise ПорушенняПравила(f"Некоректна позиція: {self}")
+        if self.price < 0 or self.qty <= 0:
+            raise RuleViolation(f"Invalid item: {self}")
 
-    def вартість(self) -> Decimal:
-        return self.ціна * self.кількість
+    def subtotal(self) -> Decimal:
+        return self.price * self.qty
 
 
-class ЗамовленняБ:
-    """Інваріанти: (І1) змінювати склад можна лише в статусі ЧЕРНЕТКА;
-    (І2) оформити можна лише непорожнє замовлення; (І3) сума завжди дорівнює
-    сумі вартостей позицій (похідна, не зберігається)."""
+class OrderB:
+    """Invariants: (I1) the contents may change only in the DRAFT status;
+    (I2) only a non-empty order can be placed; (I3) the total always equals
+    the sum of item costs (derived, not stored)."""
 
-    def __init__(self, номер: str):
-        self._номер = номер
-        self._позиції: list[Позиція] = []
-        self._статус = СтатусЗамовлення.ЧЕРНЕТКА
-
-    @property
-    def статус(self) -> СтатусЗамовлення:
-        return self._статус
+    def __init__(self, number: str):
+        self._number = number
+        self._items: list[Item] = []
+        self._status = OrderStatus.DRAFT
 
     @property
-    def позиції(self) -> tuple[Позиція, ...]:      # назовні — лише незмінна копія
-        return tuple(self._позиції)
+    def status(self) -> OrderStatus:
+        return self._status
 
-    def сума(self) -> Decimal:                          # І3
-        return sum((п.вартість() for п in self._позиції), Decimal("0"))
+    @property
+    def items(self) -> tuple[Item, ...]:      # outside — only an immutable copy
+        return tuple(self._items)
 
-    def додати(self, позиція: Позиція) -> None:
-        if self._статус is not СтатусЗамовлення.ЧЕРНЕТКА:   # І1
-            raise ПорушенняПравила(f"Не можна змінювати замовлення у статусі «{self._статус.value}»")
-        self._позиції.append(позиція)
+    def total(self) -> Decimal:                          # I3
+        return sum((it.subtotal() for it in self._items), Decimal("0"))
 
-    def оформити(self) -> None:
-        if not self._позиції:                                 # І2
-            raise ПорушенняПравила("Не можна оформити порожнє замовлення")
-        self._статус = СтатусЗамовлення.ОФОРМЛЕНО
+    def add(self, item: Item) -> None:
+        if self._status is not OrderStatus.DRAFT:   # I1
+            raise RuleViolation(f"Cannot change an order in the “{self._status.value}” status")
+        self._items.append(item)
 
-    def позначити_оплаченим(self) -> None:
-        if self._статус is not СтатусЗамовлення.ОФОРМЛЕНО:
-            raise ПорушенняПравила("Оплатити можна лише оформлене замовлення")
-        self._статус = СтатусЗамовлення.ОПЛАЧЕНО
+    def place(self) -> None:
+        if not self._items:                                 # I2
+            raise RuleViolation("Cannot place an empty order")
+        self._status = OrderStatus.PLACED
+
+    def mark_paid(self) -> None:
+        if self._status is not OrderStatus.PLACED:
+            raise RuleViolation("Only a placed order can be paid")
+        self._status = OrderStatus.PAID
 
 
 if __name__ == "__main__":
-    print("Варіант А (відкриті поля):")
-    а = ЗамовленняА("1024")
-    а.позиції.append({"назва": "Борщ", "ціна": Decimal("150"), "кількість": 2})
-    а.сума = Decimal("300")
-    а.статус = СтатусЗамовлення.ОПЛАЧЕНО
-    а.позиції.append({"назва": "Пампушки", "ціна": Decimal("85"), "кількість": 1})  # після оплати!
-    print(f"  статус={а.статус.value}, позицій={len(а.позиції)}, збережена сума={а.сума}"
-          f" — фактична вартість 385, інваріант порушено мовчки")
+    print("Variant A (public fields):")
+    a = OrderA("1024")
+    a.items.append({"name": "Borshch", "price": Decimal("150"), "qty": 2})
+    a.total = Decimal("300")
+    a.status = OrderStatus.PAID
+    a.items.append({"name": "Pampushky", "price": Decimal("85"), "qty": 1})  # after payment!
+    print(f"  status={a.status.value}, items={len(a.items)}, stored total={a.total}"
+          f" — actual cost 385, the invariant is silently broken")
 
-    print("Варіант Б (інкапсуляція):")
-    б = ЗамовленняБ("1024")
-    б.додати(Позиція("Борщ", Decimal("150"), 2))
-    б.оформити()
-    б.позначити_оплаченим()
-    for спроба, дія in [("додати позицію після оплати", lambda: б.додати(Позиція("Пампушки", Decimal("85"), 1))),
-                        ("змінити список ззовні", lambda: б.позиції.append(None)),
-                        ("оформити порожнє", lambda: ЗамовленняБ("1025").оформити()),
-                        ("від’ємна ціна", lambda: Позиція("Узвар", Decimal("-5"), 1))]:
+    print("Variant B (encapsulation):")
+    b = OrderB("1024")
+    b.add(Item("Borshch", Decimal("150"), 2))
+    b.place()
+    b.mark_paid()
+    for attempt, action in [("add an item after payment", lambda: b.add(Item("Pampushky", Decimal("85"), 1))),
+                        ("change the list from outside", lambda: b.items.append(None)),
+                        ("place an empty one", lambda: OrderB("1025").place()),
+                        ("negative price", lambda: Item("Uzvar", Decimal("-5"), 1))]:
         try:
-            дія()
-            print(f"  {спроба}: ДОЗВОЛЕНО")
-        except (ПорушенняПравила, AttributeError) as e:
-            print(f"  {спроба}: відхилено ({type(e).__name__}: {e})")
-    print(f"  статус={б.статус.value}, позицій={len(б.позиції)}, сума={б.сума()}")
+            action()
+            print(f"  {attempt}: ALLOWED")
+        except (RuleViolation, AttributeError) as e:
+            print(f"  {attempt}: rejected ({type(e).__name__}: {e})")
+    print(f"  status={b.status.value}, items={len(b.items)}, total={b.total()}")

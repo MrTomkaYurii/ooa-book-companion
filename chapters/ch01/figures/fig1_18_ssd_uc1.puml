@@ -52,23 +52,23 @@ skinparam StateBorderColor #111111
 skinparam ComponentBackgroundColor #F7F7F7
 skinparam ComponentBorderColor #111111
 
-' Рис. 1.18 — Системна діаграма послідовності UC1 «Оформити замовлення» (UML 2.5.1).
+' Fig. 1.18 — System sequence diagram of UC1 «Place order» (UML 2.5.1).
 skinparam sequenceMessageAlign left
 hide footbox
 
-actor Клієнт as K
-participant ":Система" as S
+actor Customer as K
+participant ":System" as S
 
-K -> S : переглянути_меню(продавець_ід)
-S --> K : перелік товарів і цін
-loop поки клієнт додає товари
-  K -> S : додати_до_кошика(товар_ід, кількість)
-  S --> K : вміст кошика і проміжна сума
+K -> S : view_menu(merchant_id)
+S --> K : list of products and prices
+loop while the customer adds products
+  K -> S : add_to_cart(product_id, qty)
+  S --> K : cart contents and running total
 end
-K -> S : оформити_замовлення(\n  клієнт_ід, продавець_ід, рядки)
-S --> K : номер замовлення, сума
+K -> S : place_order(\n  customer_id, merchant_id, lines)
+S --> K : number order, total
 note over S
-  Контракт операції
-  оформити_замовлення — лістинг 1.19
+  Operation contract
+  place_order — listing 1.19
 end note
 @enduml
