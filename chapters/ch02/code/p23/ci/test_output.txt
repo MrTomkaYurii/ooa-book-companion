@@ -1,8 +1,9 @@
-test_не_можна_скасувати_передане_курʼєру (test_order.ТестЖиттєвогоЦиклу.test_не_можна_скасувати_передане_курʼєру) ... ok
-test_скасування_до_оплати (test_order.ТестЖиттєвогоЦиклу.test_скасування_до_оплати) ... ok
-test_скасування_під_час_приготування (test_order.ТестЖиттєвогоЦиклу.test_скасування_під_час_приготування) ... ok
-test_тайм_аут_оплати (test_order.ТестЖиттєвогоЦиклу.test_тайм_аут_оплати) ... ok
-test_успішна_доставка (test_order.ТестЖиттєвогоЦиклу.test_успішна_доставка) ... ok
+test_cancel_before_payment (__main__.OrderLifecycleTest.test_cancel_before_payment) ... ok
+test_cancel_while_preparing (__main__.OrderLifecycleTest.test_cancel_while_preparing) ... ok
+test_cannot_cancel_after_courier_pickup (__main__.OrderLifecycleTest.test_cannot_cancel_after_courier_pickup) ... ok
+test_delivered_is_final (__main__.OrderLifecycleTest.test_delivered_is_final) ... ok
+test_payment_timeout (__main__.OrderLifecycleTest.test_payment_timeout) ... ok
+test_successful_delivery (__main__.OrderLifecycleTest.test_successful_delivery) ... ok
 
 ----------------------------------------------------------------------
 Ran 6 tests in 0.000s
