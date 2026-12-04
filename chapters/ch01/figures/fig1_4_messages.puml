@@ -67,7 +67,7 @@ participant "client\ncode" as C
 participant "o1024 :\nOrder" as Z
 participant "it : Item\nOrder" as P
 participant "rule :\nThresholdDiscount" as R
-participant "г :\nm :" as G
+participant "m :\nMoney" as G
 
 C -> Z : amount_due(rule,\n  delivery, threshold)
 activate Z
