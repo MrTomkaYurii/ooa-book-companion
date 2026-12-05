@@ -1,10 +1,10 @@
-Прецедент сервісу → прецеденти платформи, у реалізації яких сервіс бере участь
-   UC101 Створити замовлення                      → UC1 Оформити замовлення, UC2 Оплатити замовлення
-   UC102 Скасувати замовлення за командою         → UC5 Скасувати замовлення
-   UC103 Прийняти й позначити готовність          → UC6 Прийняти замовлення, UC7 Позначити замовлення готовим
-   UC104 Зафіксувати оплату замовлення            → UC2 Оплатити замовлення
-   UC105 Зафіксувати доставку замовлення          → UC4 Підтвердити доставку, UC8 Забрати замовлення
-   UC106 Скасувати неоплачене замовлення          → UC5 Скасувати замовлення
-   UC107 Видати стан замовлення                   → UC9 Відстежити замовлення
-Прецеденти платформи без участі сервісу «Замовлення»: UC3 Призначити курʼєра; UC10 Встановити мінімальну суму; UC11 Ідентифікувати замовлення; UC12 Нарахувати компенсацію продавцю; UC13 Повернути кошти
-Акторів сервісу 5; спільних з акторами платформи: 0
+Service use case → platform use cases in whose realisation the service takes part
+   UC101 Create order                             → UC1 Place order, UC2 Pay for order
+   UC102 Cancel order on command                  → UC5 Cancel order
+   UC103 Accept and mark readiness                → UC6 Accept order, UC7 Mark order ready
+   UC104 Record order payment                     → UC2 Pay for order
+   UC105 Record order delivery                    → UC4 Confirm delivery, UC8 Pick up order
+   UC106 Cancel unpaid order                      → UC5 Cancel order
+   UC107 Return order status                      → UC9 Track order
+Platform use cases without the «Order» service: UC3 Assign courier; UC10 Set minimum amount; UC11 Identify order; UC12 Accrue merchant compensation; UC13 Refund money
+Service actors 5; shared with platform actors: 0

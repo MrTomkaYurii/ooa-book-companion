@@ -1,41 +1,41 @@
-Модель: ПрецедентиПлатформиДоставки; предмет «Сервіс «Замовлення»»
-Акторів 5, прецедентів 7, точок розширення 0, асоціацій 11, include 0, extend 0
-Валідатор метамоделі UML: порушень немає
-XMI збережено: svc.uml
-Модель прецедентів: предмет «Сервіс «Замовлення»»; акторів 5, прецедентів 7, асоціацій 11, include 0, extend 0
-[так] ДП1: зауважень 0
-[так] ДП2: зауважень 0
-[так] ДП3: зауважень 0
-[так] ДП4: зауважень 0
-[так] ДП5: зауважень 0
-[так] ДП6: зауважень 0
-[так] ДП7: зауважень 0
-[так] ДП8: зауважень 0
-[НІ ] ДП9: зауважень 20
-      UC101 «Створити замовлення»: жодна системна вимога не посилається на прецедент
-      UC102 «Скасувати замовлення за командою»: жодна системна вимога не посилається на прецедент
-      UC103 «Прийняти й позначити готовність»: жодна системна вимога не посилається на прецедент
-      UC104 «Зафіксувати оплату замовлення»: жодна системна вимога не посилається на прецедент
-      UC105 «Зафіксувати доставку замовлення»: жодна системна вимога не посилається на прецедент
-      UC106 «Скасувати неоплачене замовлення»: жодна системна вимога не посилається на прецедент
-      UC107 «Видати стан замовлення»: жодна системна вимога не посилається на прецедент
-      вимоги СВ-01, СВ-02, СВ-12, СВ-19 посилаються на UC1, якого немає в моделі
-      вимоги СВ-03 посилаються на UC2, якого немає в моделі
-      вимоги СВ-08 посилаються на UC3, якого немає в моделі
-      вимоги СВ-11, СВ-25 посилаються на UC4, якого немає в моделі
-      вимоги СВ-05, СВ-06, СВ-21 посилаються на UC5, якого немає в моделі
-      вимоги СВ-18 посилаються на UC6, якого немає в моделі
-      вимоги СВ-08, СВ-24 посилаються на UC7, якого немає в моделі
-      вимоги СВ-09, СВ-22, СВ-25 посилаються на UC8, якого немає в моделі
-      вимоги СВ-10 посилаються на UC9, якого немає в моделі
-      вимоги СВ-16 посилаються на UC10, якого немає в моделі
-      вимоги СВ-25 посилаються на UC11, якого немає в моделі
-      вимоги СВ-07 посилаються на UC12, якого немає в моделі
-      вимоги СВ-06 посилаються на UC13, якого немає в моделі
-[НІ ] ДП10: зауважень 5
-      актор «API-шлюз» не є ні зацікавленою стороною, ні зовнішньою системою опису архітектури
-      актор «Сервіс «Каталог»» не є ні зацікавленою стороною, ні зовнішньою системою опису архітектури
-      актор «Сервіс «Платежі»» не є ні зацікавленою стороною, ні зовнішньою системою опису архітектури
-      актор «Брокер подій» не є ні зацікавленою стороною, ні зовнішньою системою опису архітектури
-      актор «Планувальник часу» не є ні зацікавленою стороною, ні зовнішньою системою опису архітектури
-Підсумок: зауважень 25; прецедентів з вимогами 0 з 7
+Model: DeliveryPlatformUseCases; subject «Order service»
+Actors 5, use cases 7, extension points 0, associations 11, include 0, extend 0
+UML metamodel validator: no violations
+XMI saved: svc.uml
+Use case model: subject "Order service"; actors 5, use cases 7, associations 11, include 0, extend 0
+[yes] UR1: findings 0
+[yes] UR2: findings 0
+[yes] UR3: findings 0
+[yes] UR4: findings 0
+[yes] UR5: findings 0
+[yes] UR6: findings 0
+[yes] UR7: findings 0
+[yes] UR8: findings 0
+[NO ] UR9: findings 20
+      UC101 "Create order": no system requirement refers to the use case
+      UC102 "Cancel order on command": no system requirement refers to the use case
+      UC103 "Accept and mark readiness": no system requirement refers to the use case
+      UC104 "Record order payment": no system requirement refers to the use case
+      UC105 "Record order delivery": no system requirement refers to the use case
+      UC106 "Cancel unpaid order": no system requirement refers to the use case
+      UC107 "Return order status": no system requirement refers to the use case
+      requirements SR-01, SR-02, SR-12, SR-19 refer to UC1, which is not in the model
+      requirements SR-03 refer to UC2, which is not in the model
+      requirements SR-08 refer to UC3, which is not in the model
+      requirements SR-11, SR-25 refer to UC4, which is not in the model
+      requirements SR-05, SR-06, SR-21 refer to UC5, which is not in the model
+      requirements SR-18 refer to UC6, which is not in the model
+      requirements SR-08, SR-24 refer to UC7, which is not in the model
+      requirements SR-09, SR-22, SR-25 refer to UC8, which is not in the model
+      requirements SR-10 refer to UC9, which is not in the model
+      requirements SR-16 refer to UC10, which is not in the model
+      requirements SR-25 refer to UC11, which is not in the model
+      requirements SR-07 refer to UC12, which is not in the model
+      requirements SR-06 refer to UC13, which is not in the model
+[NO ] UR10: findings 5
+      actor "API gateway" is neither a stakeholder nor an external system of the architecture description
+      actor "Catalog service" is neither a stakeholder nor an external system of the architecture description
+      actor "Payments service" is neither a stakeholder nor an external system of the architecture description
+      actor "Event broker" is neither a stakeholder nor an external system of the architecture description
+      actor "Time scheduler" is neither a stakeholder nor an external system of the architecture description
+Summary: findings 25; use cases with requirements 0 of 7

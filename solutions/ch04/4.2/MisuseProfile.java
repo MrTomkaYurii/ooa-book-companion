@@ -1,5 +1,5 @@
-// Завдання 4.2-3. Профіль прецедентів зловживання (за Сіндре й Опдалем) і його застосування.
-// Використання: java MisuseProfile <вихідна_тека>
+// Exercise 4.2-3. A misuse case profile (after Sindre and Opdahl) and its application.
+// Usage: java MisuseProfile <output_dir>
 import java.nio.file.Path;
 import java.util.*;
 
@@ -44,26 +44,26 @@ public class MisuseProfile {
     public static void main(String[] args) throws Exception {
         UMLResourcesUtil.init(RS);
         Profile pr = UMLFactory.eINSTANCE.createProfile();
-        pr.setName("ПрофільЗловживань");
+        pr.setName("MisuseProfile");
         pr.setURI("http://lambert.book/profiles/misuse/1.0");
-        Stereotype misuser = stereo(pr, "зловмисник", "Actor");
-        Stereotype misuse = stereo(pr, "прецедентЗловживання", "UseCase");
-        Stereotype threatens = stereo(pr, "загрожує", "Dependency");
-        Stereotype mitigates = stereo(pr, "помʼякшує", "Dependency");
+        Stereotype misuser = stereo(pr, "misuser", "Actor");
+        Stereotype misuse = stereo(pr, "misuseCase", "UseCase");
+        Stereotype threatens = stereo(pr, "threatens", "Dependency");
+        Stereotype mitigates = stereo(pr, "mitigates", "Dependency");
         pr.define();
         save(pr, Path.of(args[0], "misuse.profile.uml"));
-        System.out.println("1. Профіль: стереотипів " + pr.getOwnedStereotypes().size() + "; зауважень " + problems(pr));
+        System.out.println("1. Profile: stereotypes " + pr.getOwnedStereotypes().size() + "; warnings " + problems(pr));
 
         Model m = UMLFactory.eINSTANCE.createModel();
-        m.setName("БезпекаДоставки");
+        m.setName("DeliverySecurity");
         save(m, Path.of(args[0], "misuse_model.uml"));
         m.applyProfile(pr);
-        Component subj = (Component) m.createPackagedElement("Платформа доставки", UMLPackage.Literals.COMPONENT);
-        Actor courier = (Actor) m.createPackagedElement("Курʼєр", UMLPackage.Literals.ACTOR);
-        Actor bad = (Actor) m.createPackagedElement("Зловмисник", UMLPackage.Literals.ACTOR);
+        Component subj = (Component) m.createPackagedElement("Delivery platform", UMLPackage.Literals.COMPONENT);
+        Actor courier = (Actor) m.createPackagedElement("Courier", UMLPackage.Literals.ACTOR);
+        Actor bad = (Actor) m.createPackagedElement("Misuser", UMLPackage.Literals.ACTOR);
         Map<String, UseCase> uc = new LinkedHashMap<>();
-        for (String n : List.of("UC8 Забрати замовлення", "UC11 Ідентифікувати замовлення",
-                "UC14 Заблокувати перебір кодів", "MU1 Забрати чуже замовлення")) {
+        for (String n : List.of("UC8 Pick up order", "UC11 Identify order",
+                "UC14 Block code guessing", "MU1 Pick up someone else's order")) {
             UseCase u = subj.createOwnedUseCase(n);
             u.getSubjects().add(subj);
             uc.put(n.split(" ")[0], u);
@@ -77,18 +77,18 @@ public class MisuseProfile {
         dependency(m, uc.get("MU1"), uc.get("UC8"), threatens);
         dependency(m, uc.get("UC11"), uc.get("MU1"), mitigates);
         dependency(m, uc.get("UC14"), uc.get("MU1"), mitigates);
-        System.out.println("2. Модель із застосованим профілем: зауважень " + problems(m));
-        System.out.println("3. Застосовність: «зловмисник» → Курʼєр (Actor): " + courier.isStereotypeApplicable(misuser)
+        System.out.println("2. Model with the applied profile: warnings " + problems(m));
+        System.out.println("3. Applicability: «misuser» → Courier (Actor): " + courier.isStereotypeApplicable(misuser)
                 + "; → UC8 (UseCase): " + uc.get("UC8").isStereotypeApplicable(misuser)
-                + "; «прецедентЗловживання» → MU1: " + uc.get("MU1").isStereotypeApplicable(misuse)
-                + "; «загрожує» → include: " + uc.get("UC8").getIncludes().get(0).isStereotypeApplicable(threatens));
-        System.out.println("4. Кожен прецедент зловживання має хоча б одну «помʼякшує»:");
+                + "; «misuseCase» → MU1: " + uc.get("MU1").isStereotypeApplicable(misuse)
+                + "; «threatens» → include: " + uc.get("UC8").getIncludes().get(0).isStereotypeApplicable(threatens));
+        System.out.println("4. Every misuse case has at least one «mitigates»:");
         for (UseCase u : uc.values())
-            if (u.getAppliedStereotype("ПрофільЗловживань::прецедентЗловживання") != null) {
+            if (u.getAppliedStereotype("MisuseProfile::misuseCase") != null) {
                 long k = m.getPackagedElements().stream().filter(e -> e instanceof Dependency d
                         && d.getSuppliers().contains(u)
-                        && d.getAppliedStereotype("ПрофільЗловживань::помʼякшує") != null).count();
-                System.out.println("      " + u.getName() + ": помʼякшень " + k);
+                        && d.getAppliedStereotype("MisuseProfile::mitigates") != null).count();
+                System.out.println("      " + u.getName() + ": mitigations " + k);
             }
         m.eResource().save(Map.of());
     }

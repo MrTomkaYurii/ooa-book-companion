@@ -1,75 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<uml:Profile xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="_qfOVAOzYEfGPC8Maa7GFkg" name="ПрофільЗловживань" URI="http://lambert.book/profiles/misuse/1.0" metaclassReference="_qfOVE-zYEfGPC8Maa7GFkg _qfOVFOzYEfGPC8Maa7GFkg _qfOVFezYEfGPC8Maa7GFkg _qfOVFuzYEfGPC8Maa7GFkg">
-  <eAnnotations xmi:id="_qfOVAezYEfGPC8Maa7GFkg" source="http://www.eclipse.org/uml2/2.0.0/UML">
-    <contents xmi:type="ecore:EPackage" xmi:id="_qfOVAuzYEfGPC8Maa7GFkg" name="ПрофільЗловживань" nsURI="http://lambert.book/profiles/misuse/1.0" nsPrefix="ПрофільЗловживань">
-      <eClassifiers xmi:type="ecore:EClass" xmi:id="_qfOVA-zYEfGPC8Maa7GFkg" name="зловмисник">
-        <eAnnotations xmi:id="_qfOVBOzYEfGPC8Maa7GFkg" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_qfOVF-zYEfGPC8Maa7GFkg"/>
-        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_qfOVBezYEfGPC8Maa7GFkg" name="base_Actor" ordered="false" lowerBound="1">
+<uml:Profile xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="_LxwGgPDHEfG3zMW1dBMq1g" name="MisuseProfile" URI="http://lambert.book/profiles/misuse/1.0" metaclassReference="_LxwGk_DHEfG3zMW1dBMq1g _LxwGlPDHEfG3zMW1dBMq1g _LxwGlfDHEfG3zMW1dBMq1g _LxwGlvDHEfG3zMW1dBMq1g">
+  <eAnnotations xmi:id="_LxwGgfDHEfG3zMW1dBMq1g" source="http://www.eclipse.org/uml2/2.0.0/UML">
+    <contents xmi:type="ecore:EPackage" xmi:id="_LxwGgvDHEfG3zMW1dBMq1g" name="MisuseProfile" nsURI="http://lambert.book/profiles/misuse/1.0" nsPrefix="MisuseProfile">
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_LxwGg_DHEfG3zMW1dBMq1g" name="misuser">
+        <eAnnotations xmi:id="_LxwGhPDHEfG3zMW1dBMq1g" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_LxwGl_DHEfG3zMW1dBMq1g"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_LxwGhfDHEfG3zMW1dBMq1g" name="base_Actor" ordered="false" lowerBound="1">
           <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Actor"/>
         </eStructuralFeatures>
       </eClassifiers>
-      <eClassifiers xmi:type="ecore:EClass" xmi:id="_qfOVB-zYEfGPC8Maa7GFkg" name="прецедентЗловживання">
-        <eAnnotations xmi:id="_qfOVCOzYEfGPC8Maa7GFkg" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_qfOVG-zYEfGPC8Maa7GFkg"/>
-        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_qfOVCezYEfGPC8Maa7GFkg" name="base_UseCase" ordered="false" lowerBound="1">
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_LxwGh_DHEfG3zMW1dBMq1g" name="misuseCase">
+        <eAnnotations xmi:id="_LxwGiPDHEfG3zMW1dBMq1g" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_LxwGm_DHEfG3zMW1dBMq1g"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_LxwGifDHEfG3zMW1dBMq1g" name="base_UseCase" ordered="false" lowerBound="1">
           <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//UseCase"/>
         </eStructuralFeatures>
       </eClassifiers>
-      <eClassifiers xmi:type="ecore:EClass" xmi:id="_qfOVC-zYEfGPC8Maa7GFkg" name="загрожує">
-        <eAnnotations xmi:id="_qfOVDOzYEfGPC8Maa7GFkg" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_qfOVH-zYEfGPC8Maa7GFkg"/>
-        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_qfOVDezYEfGPC8Maa7GFkg" name="base_Dependency" ordered="false" lowerBound="1">
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_LxwGi_DHEfG3zMW1dBMq1g" name="threatens">
+        <eAnnotations xmi:id="_LxwGjPDHEfG3zMW1dBMq1g" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_LxwGn_DHEfG3zMW1dBMq1g"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_LxwGjfDHEfG3zMW1dBMq1g" name="base_Dependency" ordered="false" lowerBound="1">
           <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Dependency"/>
         </eStructuralFeatures>
       </eClassifiers>
-      <eClassifiers xmi:type="ecore:EClass" xmi:id="_qfOVD-zYEfGPC8Maa7GFkg" name="помʼякшує">
-        <eAnnotations xmi:id="_qfOVEOzYEfGPC8Maa7GFkg" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_qfOVI-zYEfGPC8Maa7GFkg"/>
-        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_qfOVEezYEfGPC8Maa7GFkg" name="base_Dependency" ordered="false" lowerBound="1">
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_LxwGj_DHEfG3zMW1dBMq1g" name="mitigates">
+        <eAnnotations xmi:id="_LxwGkPDHEfG3zMW1dBMq1g" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_LxwGo_DHEfG3zMW1dBMq1g"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_LxwGkfDHEfG3zMW1dBMq1g" name="base_Dependency" ordered="false" lowerBound="1">
           <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Dependency"/>
         </eStructuralFeatures>
       </eClassifiers>
     </contents>
   </eAnnotations>
-  <elementImport xmi:id="_qfOVE-zYEfGPC8Maa7GFkg">
+  <elementImport xmi:id="_LxwGk_DHEfG3zMW1dBMq1g">
     <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Actor"/>
   </elementImport>
-  <elementImport xmi:id="_qfOVFOzYEfGPC8Maa7GFkg">
+  <elementImport xmi:id="_LxwGlPDHEfG3zMW1dBMq1g">
     <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#UseCase"/>
   </elementImport>
-  <elementImport xmi:id="_qfOVFezYEfGPC8Maa7GFkg">
+  <elementImport xmi:id="_LxwGlfDHEfG3zMW1dBMq1g">
     <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Dependency"/>
   </elementImport>
-  <elementImport xmi:id="_qfOVFuzYEfGPC8Maa7GFkg">
+  <elementImport xmi:id="_LxwGlvDHEfG3zMW1dBMq1g">
     <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Dependency"/>
   </elementImport>
-  <packagedElement xmi:type="uml:Stereotype" xmi:id="_qfOVF-zYEfGPC8Maa7GFkg" name="зловмисник">
-    <ownedAttribute xmi:id="_qfOVGOzYEfGPC8Maa7GFkg" name="base_Actor" association="_qfOVGezYEfGPC8Maa7GFkg">
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_LxwGl_DHEfG3zMW1dBMq1g" name="misuser">
+    <ownedAttribute xmi:id="_LxwGmPDHEfG3zMW1dBMq1g" name="base_Actor" association="_LxwGmfDHEfG3zMW1dBMq1g">
       <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Actor"/>
     </ownedAttribute>
   </packagedElement>
-  <packagedElement xmi:type="uml:Extension" xmi:id="_qfOVGezYEfGPC8Maa7GFkg" name="Actor_зловмисник" memberEnd="_qfOVGuzYEfGPC8Maa7GFkg _qfOVGOzYEfGPC8Maa7GFkg">
-    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_qfOVGuzYEfGPC8Maa7GFkg" name="extension_зловмисник" type="_qfOVF-zYEfGPC8Maa7GFkg" aggregation="composite" association="_qfOVGezYEfGPC8Maa7GFkg"/>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_LxwGmfDHEfG3zMW1dBMq1g" name="Actor_misuser" memberEnd="_LxwGmvDHEfG3zMW1dBMq1g _LxwGmPDHEfG3zMW1dBMq1g">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_LxwGmvDHEfG3zMW1dBMq1g" name="extension_misuser" type="_LxwGl_DHEfG3zMW1dBMq1g" aggregation="composite" association="_LxwGmfDHEfG3zMW1dBMq1g"/>
   </packagedElement>
-  <packagedElement xmi:type="uml:Stereotype" xmi:id="_qfOVG-zYEfGPC8Maa7GFkg" name="прецедентЗловживання">
-    <ownedAttribute xmi:id="_qfOVHOzYEfGPC8Maa7GFkg" name="base_UseCase" association="_qfOVHezYEfGPC8Maa7GFkg">
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_LxwGm_DHEfG3zMW1dBMq1g" name="misuseCase">
+    <ownedAttribute xmi:id="_LxwGnPDHEfG3zMW1dBMq1g" name="base_UseCase" association="_LxwGnfDHEfG3zMW1dBMq1g">
       <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#UseCase"/>
     </ownedAttribute>
   </packagedElement>
-  <packagedElement xmi:type="uml:Extension" xmi:id="_qfOVHezYEfGPC8Maa7GFkg" name="UseCase_прецедентЗловживання" memberEnd="_qfOVHuzYEfGPC8Maa7GFkg _qfOVHOzYEfGPC8Maa7GFkg">
-    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_qfOVHuzYEfGPC8Maa7GFkg" name="extension_прецедентЗловживання" type="_qfOVG-zYEfGPC8Maa7GFkg" aggregation="composite" association="_qfOVHezYEfGPC8Maa7GFkg"/>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_LxwGnfDHEfG3zMW1dBMq1g" name="UseCase_misuseCase" memberEnd="_LxwGnvDHEfG3zMW1dBMq1g _LxwGnPDHEfG3zMW1dBMq1g">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_LxwGnvDHEfG3zMW1dBMq1g" name="extension_misuseCase" type="_LxwGm_DHEfG3zMW1dBMq1g" aggregation="composite" association="_LxwGnfDHEfG3zMW1dBMq1g"/>
   </packagedElement>
-  <packagedElement xmi:type="uml:Stereotype" xmi:id="_qfOVH-zYEfGPC8Maa7GFkg" name="загрожує">
-    <ownedAttribute xmi:id="_qfOVIOzYEfGPC8Maa7GFkg" name="base_Dependency" association="_qfOVIezYEfGPC8Maa7GFkg">
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_LxwGn_DHEfG3zMW1dBMq1g" name="threatens">
+    <ownedAttribute xmi:id="_LxwGoPDHEfG3zMW1dBMq1g" name="base_Dependency" association="_LxwGofDHEfG3zMW1dBMq1g">
       <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Dependency"/>
     </ownedAttribute>
   </packagedElement>
-  <packagedElement xmi:type="uml:Extension" xmi:id="_qfOVIezYEfGPC8Maa7GFkg" name="Dependency_загрожує" memberEnd="_qfOVIuzYEfGPC8Maa7GFkg _qfOVIOzYEfGPC8Maa7GFkg">
-    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_qfOVIuzYEfGPC8Maa7GFkg" name="extension_загрожує" type="_qfOVH-zYEfGPC8Maa7GFkg" aggregation="composite" association="_qfOVIezYEfGPC8Maa7GFkg"/>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_LxwGofDHEfG3zMW1dBMq1g" name="Dependency_threatens" memberEnd="_LxwGovDHEfG3zMW1dBMq1g _LxwGoPDHEfG3zMW1dBMq1g">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_LxwGovDHEfG3zMW1dBMq1g" name="extension_threatens" type="_LxwGn_DHEfG3zMW1dBMq1g" aggregation="composite" association="_LxwGofDHEfG3zMW1dBMq1g"/>
   </packagedElement>
-  <packagedElement xmi:type="uml:Stereotype" xmi:id="_qfOVI-zYEfGPC8Maa7GFkg" name="помʼякшує">
-    <ownedAttribute xmi:id="_qfOVJOzYEfGPC8Maa7GFkg" name="base_Dependency" association="_qfOVJezYEfGPC8Maa7GFkg">
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_LxwGo_DHEfG3zMW1dBMq1g" name="mitigates">
+    <ownedAttribute xmi:id="_LxwGpPDHEfG3zMW1dBMq1g" name="base_Dependency" association="_LxwGpfDHEfG3zMW1dBMq1g">
       <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Dependency"/>
     </ownedAttribute>
   </packagedElement>
-  <packagedElement xmi:type="uml:Extension" xmi:id="_qfOVJezYEfGPC8Maa7GFkg" name="Dependency_помʼякшує" memberEnd="_qfOVJuzYEfGPC8Maa7GFkg _qfOVJOzYEfGPC8Maa7GFkg">
-    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_qfOVJuzYEfGPC8Maa7GFkg" name="extension_помʼякшує" type="_qfOVI-zYEfGPC8Maa7GFkg" aggregation="composite" association="_qfOVJezYEfGPC8Maa7GFkg"/>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_LxwGpfDHEfG3zMW1dBMq1g" name="Dependency_mitigates" memberEnd="_LxwGpvDHEfG3zMW1dBMq1g _LxwGpPDHEfG3zMW1dBMq1g">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_LxwGpvDHEfG3zMW1dBMq1g" name="extension_mitigates" type="_LxwGo_DHEfG3zMW1dBMq1g" aggregation="composite" association="_LxwGpfDHEfG3zMW1dBMq1g"/>
   </packagedElement>
 </uml:Profile>

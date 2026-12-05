@@ -1,15 +1,15 @@
 == ep/uc_client_ep
-[так] ДП11: звʼязків extend 2, зауважень 0
-Підсумок: зауважень 0; прецедентів з вимогами 13 з 13
+[yes] UR11: extend relationships 2, findings 0
+Summary: findings 0; use cases with requirements 13 of 13
 == ep/uc_client_ep_m4
-[НІ ] ДП11: звʼязків extend 2, зауважень 1
-      extend «UC13 Повернути кошти» → «UC5 Скасувати замовлення»: точка «після оформлення» не належить розширюваному прецеденту (вона належить «UC1 Оформити замовлення»)
-Підсумок: зауважень 1; прецедентів з вимогами 13 з 13
+[NO ] UR11: extend relationships 2, findings 1
+      extend «UC13 Refund money» → «UC5 Cancel order»: point «after placement» does not belong to the extended use case (it belongs to «UC1 Place order»)
+Summary: findings 1; use cases with requirements 13 of 13
 == ep/uc_client_ep_typo
-[НІ ] ДП11: звʼязків extend 2, зауважень 1
-      extend «UC13 Повернути кошти» → «UC5 Скасувати замовлення»: точка «після відміни» не належить розширюваному прецеденту і ніде не оголошена
-Підсумок: зауважень 1; прецедентів з вимогами 13 з 13
+[NO ] UR11: extend relationships 2, findings 1
+      extend «UC13 Refund money» → «UC5 Cancel order»: point «after annulment» does not belong to the extended use case and is declared nowhere
+Summary: findings 1; use cases with requirements 13 of 13
 == ep/uc_client_ep_missing
-[НІ ] ДП11: звʼязків extend 2, зауважень 1
-      extend «UC13 Повернути кошти» → «UC5 Скасувати замовлення»: не названо точку розширення
-Підсумок: зауважень 1; прецедентів з вимогами 13 з 13
+[NO ] UR11: extend relationships 2, findings 1
+      extend «UC13 Refund money» → «UC5 Cancel order»: no extension point named
+Summary: findings 1; use cases with requirements 13 of 13
