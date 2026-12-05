@@ -1,31 +1,31 @@
-== Завдання 1. Предки метакласів
-   спільні для Association, StateMachine, UseCase (9): [Classifier, Namespace, NamedElement, Element, RedefinableElement, Type, PackageableElement, ParameterableElement, TemplateableElement]
-   Class: предків 12; понад спільні: [EncapsulatedClassifier, StructuredClassifier, BehavioredClassifier]
-   Association: предків 10; понад спільні: [Relationship]
-   StateMachine: предків 14; понад спільні: [Behavior, Class, EncapsulatedClassifier, StructuredClassifier, BehavioredClassifier]
-   UseCase: предків 10; понад спільні: [BehavioredClassifier]
-   прямі суперкласи Association: [Classifier, Relationship]
-   прямі суперкласи StateMachine: [Behavior]
-   прямі суперкласи UseCase: [BehavioredClassifier]
-   прямі суперкласи Behavior: [Class]
-   прямі суперкласи Class: [EncapsulatedClassifier, BehavioredClassifier]
-== Завдання 2. Стереотип «Репозиторій»
-   зауважень валідації профілю: 0
-   застосовано; агрегат = Замовлення
-   чи застосовний «Репозиторій» до класу Замовлення: false
-   зауважень валідації моделі: 0
-   профіль: рядків 100 → 158; модель: рядків 256
-   XMI: <packagedElement xmi:type="uml:Interface" xmi:id="_-qhGcezUEfG90MAvlbjTKA" name="РепозиторійЗамовлень"/>
-   XMI: <ПрофільDDD:Репозиторій xmi:id="_-qiUkOzUEfG90MAvlbjTKA" base_Interface="_-qhGcezUEfG90MAvlbjTKA" агрегат="_7IGtSOovEfGof9uWYqDgVQ"/>
-== Завдання 3. Застосовність «КоріньАгрегату»
-   «КоріньАгрегату» → Замовлення (Class): true
-   «КоріньАгрегату» → СтатусЗамовлення (Enumeration): false
-   «КоріньАгрегату» → пакет МодельПредметноїОбласті (Package): false
-   — якщо стереотип розширює Classifier:
-   «КоріньАгрегату» → Замовлення (Class): true
-   «КоріньАгрегату» → СтатусЗамовлення (Enumeration): true
-   «КоріньАгрегату» → Гроші (DataType): true
-   «КоріньАгрегату» → РепозиторійЗамовлень (Interface): true
-   «КоріньАгрегату» → пакет (Package): false
-   асоціації, до яких він став застосовним: 8 з 8
-   конкретних метакласів, охоплених розширенням: Class — 13, Classifier — 27
+== Exercise 1. Ancestors of metaclasses
+   common to Association, StateMachine, UseCase (9): [Classifier, Namespace, NamedElement, Element, RedefinableElement, Type, PackageableElement, ParameterableElement, TemplateableElement]
+   Class: ancestors 12; beyond the common ones: [EncapsulatedClassifier, StructuredClassifier, BehavioredClassifier]
+   Association: ancestors 10; beyond the common ones: [Relationship]
+   StateMachine: ancestors 14; beyond the common ones: [Behavior, Class, EncapsulatedClassifier, StructuredClassifier, BehavioredClassifier]
+   UseCase: ancestors 10; beyond the common ones: [BehavioredClassifier]
+   direct superclasses of Association: [Classifier, Relationship]
+   direct superclasses of StateMachine: [Behavior]
+   direct superclasses of UseCase: [BehavioredClassifier]
+   direct superclasses of Behavior: [Class]
+   direct superclasses of Class: [EncapsulatedClassifier, BehavioredClassifier]
+== Exercise 2. The «Repository» stereotype
+   profile validation warnings: 0
+   applied; aggregate = Order
+   is «Repository» applicable to class Order: false
+   model validation warnings: 0
+   profile: lines 100 → 158; model: lines 256
+   XMI: <packagedElement xmi:type="uml:Interface" xmi:id="_mR-u0PDFEfGQW7vv1cVSXA" name="OrderRepository"/>
+   XMI: <DDDProfile:Repository xmi:id="_mR_V4PDFEfGQW7vv1cVSXA" base_Interface="_mR-u0PDFEfGQW7vv1cVSXA" aggregate="_F8iPyfA8EfGXgY_M3GGUyg"/>
+== Exercise 3. Applicability of «AggregateRoot»
+   «AggregateRoot» → Order (Class): true
+   «AggregateRoot» → OrderStatus (Enumeration): false
+   «AggregateRoot» → package DomainModel (Package): false
+   — if the stereotype extends Classifier:
+   «AggregateRoot» → Order (Class): true
+   «AggregateRoot» → OrderStatus (Enumeration): true
+   «AggregateRoot» → Money (DataType): true
+   «AggregateRoot» → OrderRepository (Interface): true
+   «AggregateRoot» → package (Package): false
+   associations it became applicable to: 8 of 8
+   concrete metaclasses covered by the extension: Class — 13, Classifier — 27

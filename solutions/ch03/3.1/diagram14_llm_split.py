@@ -1,17 +1,17 @@
-"""Завдання 3.1-5. Згадки 14 видів діаграм окремо в працях про LLM і в інших.
+"""Exercise 3.1-5. Mentions of the 14 diagram kinds, separately for works on LLMs and the others.
 
   python solutions/ch03/3.1/diagram14_llm_split.py
 
-Праця «про LLM» — шаблон LLM з corpus_stats.py у назві чи анотації; рівні «фокус» і «використання» —
-як у tools/diagram14_stats.py.
+A work is "about LLMs" if the LLM pattern of corpus_stats.py occurs in its title or abstract; the "focus"
+and "use" levels are those of tools/diagram14_stats.py.
 """
 import json
 import re
 import sys
 from pathlib import Path
 
-ТУТ = Path(__file__).resolve().parent
-sys.path.insert(0, str(ТУТ.parents[2] / "tools"))
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[2] / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
 from corpus_stats import LLM  # noqa: E402
 from diagram14_stats import ART, KINDS  # noqa: E402
@@ -25,8 +25,8 @@ for a in items:
     groups[bool(re.search(LLM, head, re.I))].append((head, txt.read_text(encoding="utf-8", errors="ignore") if txt.exists() else ""))
 
 n1, n0 = len(groups[True]), len(groups[False])
-print(f"Праць: {len(items)}; про LLM: {n1}; інших: {n0}")
-print(f"{'Вид діаграми':<24}{'LLM, фокус':>12}{'LLM, викор.':>13}{'%':>5}{'інші, фокус':>13}{'інші, викор.':>14}{'%':>5}{'різниця, п.п.':>15}")
+print(f"Works: {len(items)}; about LLMs: {n1}; others: {n0}")
+print(f"{'Diagram kind':<24}{'LLM, focus':>12}{'LLM, use':>13}{'%':>5}{'other, focus':>13}{'other, use':>14}{'%':>5}{'diff., pp':>15}")
 for name, _group, pat in KINDS:
     row = []
     for g in (True, False):

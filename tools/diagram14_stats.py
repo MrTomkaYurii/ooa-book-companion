@@ -53,7 +53,7 @@ def main():
     for r in res:
         print(f"{r['kind']:<24}{r['group']:<12}{r['focus']:>18}{r['use']:>17}")
     zero = [r["kind"] for r in res if r["use"] == 0]
-    print(f"Kinds without a single work (level "use"): {len(zero)}" + (f" — {', '.join(zero)}" if zero else ""))
+    print(f"Kinds without a single work (level 'use'): {len(zero)}" + (f" — {', '.join(zero)}" if zero else ""))
     if "--json" in sys.argv:
         json.dump(res, open(sys.argv[sys.argv.index("--json") + 1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
