@@ -1,54 +1,95 @@
-@startuml
-' Версія 5 автомата замовлення (підрозділ 5.4): оплата готівкою, звільнення призначеного курʼєра під час скасування
-' Уточнений автомат з урахуванням внутрішніх переходів, регіонів, ієрархії, синхронізації через oclIsInState
-' Стани: створено, оплачено, готується, готово, переданоКурʼєру, доставлено, скасовано
-' Події: оформлення, платіж підтверджено, скасування, продавець прийняв, продавець позначив готовим, курʼєр забрав, підтвердити доставку
-' Змінений автомат з використанням регіонів, ієрархії, синхронізації
-
+@startuml order_states_v6_fixed
+' Version 6: hierarchical state machine with composite states for grouping common transitions
+' and handling guards based on Order.paymentMethod and OrderStatus
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
 
-' Регіон: Статус замовлення
-region СтатусЗамовлення
-  [*] --> створено : оформлення
-  створено --> оплачено : платіжПідтверджено
-  створено --> скасовано : скасувати
-  створено --> готується : продавецьПрийняв [спосібОплати = готівка]
-  створено --> скасовано : after(15 хв) [спосібОплати <> готівка]
-  оплачено --> готується : продавецьПрийняв
-  оплачено --> скасовано : скасувати / повернутиКошти
-  готується --> готово : продавецьПозначивГотовим
-  готується --> скасовано : скасувати / компенсуватиПродавцю; звільнитиКурʼєра
-  готово --> переданоКурʼєру : курʼєрЗабрав
-  готово --> скасовано : скасувати / компенсуватиПродавцю; звільнитиКурʼєра
-  переданоКурʼєру --> доставлено : підтвердитиДоставку [спосібОплати = готівка] / зафіксуватиОплатуГотівкою
-  переданоКурʼєру --> доставлено : підтвердитиДоставку [спосібОплати <> готівка]
-  доставлено --> [*]
-  скасовано --> [*]
-end region
+' Define OrderStatus and PaymentMethod as top-level elements
+enum OrderStatus: created, paid, preparing, ready, handedToCourier, delivered, cancelled
+enum PaymentMethod: card, cash, wallet
 
-' Регіон: Кур'єр
-region Кур'єр
-  [*] --> вільний
-  вільний --> зайнятий : взятиЗамовлення
-  зайнятий --> вільний : завершитиЗамовлення
-  ЗмінаКурʼєра --> поза_зміною : завершитиЗміну
-end region
+' Define the main state machine
+[*] --> created
+created --> paid : paymentConfirmed
+created --> cancelled : cancel
+created --> preparing : merchantAccepted [paymentMethod = cash]
+created --> cancelled : after(15 min) [paymentMethod <> cash]
+paid --> preparing : merchantAccepted
+paid --> cancelled : cancel / refundMoney
+preparing --> ready : merchantMarkedReady
+preparing --> cancelled : cancel / compensateMerchant; releaseCourier
+ready --> handedToCourier : courierPickedUp
+ready --> cancelled : cancel / compensateMerchant; releaseCourier
+handedToCourier --> delivered : confirmDelivery [paymentMethod = cash] / recordCashPayment
+handedToCourier --> delivered : confirmDelivery [paymentMethod <> cash]
+delivered --> [*]
+cancelled --> [*]
 
-' Синхронізація регіонів
-[*] --> створено
-[*] --> вільний
+' Composite state for Payment Method
+state "Payment Method" {
+  [*] --> card
+  [*] --> cash
+  [*] --> wallet
+}
 
-' Синхронізація через умову
-state готується {
-  when (oclIsInState(Кур'єр, зайнятий)) : призначитиКурʼєра
+' Composite state for Order Status
+state "Order Status" {
+  [*] --> created
+  created --> paid : paymentConfirmed
+  created --> cancelled : cancel
+  created --> preparing : merchantAccepted [paymentMethod = cash]
+  created --> cancelled : after(15 min) [paymentMethod <> cash]
+  paid --> preparing : merchantAccepted
+  paid --> cancelled : cancel / refundMoney
+  preparing --> ready : merchantMarkedReady
+  preparing --> cancelled : cancel / compensateMerchant; releaseCourier
+  ready --> handedToCourier : courierPickedUp
+  ready --> cancelled : cancel / compensateMerchant; releaseCourier
+  handedToCourier --> delivered : confirmDelivery [paymentMethod = cash] / recordCashPayment
+  handedToCourier --> delivered : confirmDelivery [paymentMethod <> cash]
+  delivered --> [*]
+  cancelled --> [*]
 }
-state готується {
-  when (oclIsInState(Кур'єр, вільний)) : звільнитиКухню
+
+' Composite state for Order
+state "Order" as order {
+  [*] --> created
+  created --> paid : paymentConfirmed
+  created --> cancelled : cancel
+  created --> preparing : merchantAccepted [paymentMethod = cash]
+  created --> cancelled : after(15 min) [paymentMethod <> cash]
+  paid --> preparing : merchantAccepted
+  paid --> cancelled : cancel / refundMoney
+  preparing --> ready : merchantMarkedReady
+  preparing --> cancelled : cancel / compensateMerchant; releaseCourier
+  ready --> handedToCourier : courierPickedUp
+  ready --> cancelled : cancel / compensateMerchant; releaseCourier
+  handedToCourier --> delivered : confirmDelivery [paymentMethod = cash] / recordCashPayment
+  handedToCourier --> delivered : confirmDelivery [paymentMethod <> cash]
+  delivered --> [*]
+  cancelled --> [*]
 }
-state готується {
-  when (oclIsInState(Кур'єр, зайнятий)) : defer / курʼєрЗабрав
+
+' Composite states for payment types
+state "Cash Payment" {
+  [*] --> paid
+  paid --> preparing : merchantAccepted
+  preparing --> ready : merchantMarkedReady
+  ready --> handedToCourier : courierPickedUp
+  handedToCourier --> delivered : confirmDelivery / recordCashPayment
 }
+
+state "Non-Cash Payment" {
+  [*] --> paid
+  paid --> preparing : merchantAccepted
+  preparing --> ready : merchantMarkedReady
+  ready --> handedToCourier : courierPickedUp
+  handedToCourier --> delivered : confirmDelivery
+}
+
+' Transition from Order to CashPayment or Non-CashPayment
+order --> CashPayment [paymentMethod = cash]
+order --> NonCashPayment [paymentMethod <> cash]
 @enduml

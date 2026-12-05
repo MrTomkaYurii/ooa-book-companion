@@ -1,62 +1,62 @@
-@startuml
-' Ієрархічний автомат замовлення (версія 5)
-' Підтримує: внутрішній перехід має пріоритет, RTC
-' Стани: створено, оплачено, готується, готово, переданоКурʼєру, доставлено, скасовано
-' Синхронізація через oclIsInState(…)
-' Застосовується: умови з [АВТОМАТ] збережені
-
+@startuml order_states_v6_fixed
+' Version 6 (section 5.4): hierarchical state machine with composite states
+' Based on the original state machine and contracts, with grouping for clarity and reuse
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
 
-package "Замовлення" {
-  state "Створено" : entry / зарезервуватиТовари
-  state "Оплачене" : entry / повідомитиПродавця
-  state "Готується" : entry / призначитиКурʼєра; exit / звільнитиКухню; defer / курʼєрЗабрав
-  state "Готово" : exit / звільнитиКурʼєра
-  state "Передано курʼєру" : entry / повідомитиКлієнта
-  state "Скасовано" : entry / зняттяРезерву
-  state "Доставлено" : entry / зафіксуватиОплатуГотівкою
+' Define the main region for OrderStatus
+[*] --> created : place
+created --> paid : paymentConfirmed
+created --> cancelled : cancel
+created --> preparing : merchantAccepted [paymentMethod = cash]
+created --> cancelled : after(15 min) [paymentMethod <> cash]
+paid --> preparing : merchantAccepted
+paid --> cancelled : cancel / refundMoney
+preparing --> ready : merchantMarkedReady
+preparing --> cancelled : cancel / compensateMerchant; releaseCourier
+ready --> handedToCourier : courierPickedUp
+ready --> cancelled : cancel / compensateMerchant; releaseCourier
+handedToCourier --> delivered : confirmDelivery [paymentMethod = cash] / recordCashPayment
+handedToCourier --> delivered : confirmDelivery [paymentMethod <> cash]
+delivered --> [*]
+cancelled --> [*]
 
-  [*] --> Створено : оформити
-  Створено --> Оплачене : платіжПідтверджено
-  Створено --> Скасовано : скасувати
-  Створено --> Готується : продавецьПрийняв [спосібОплати = готівка]
-  Створено --> Скасовано : after(15 хв) [спосібОплати <> готівка]
-  Оплачене --> Готується : продавецьПрийняв
-  Оплачене --> Скасовано : скасувати / повернутиКошти
-  Готується --> Готово : продавецьПозначивГотовим
-  Готується --> Скасовано : скасувати / компенсуватиПродавцю; звільнитиКурʼєра
-  Готово --> Передано курʼєру : курʼєрЗабрав
-  Готово --> Скасовано : скасувати / компенсуватиПродавцю; звільнитиКурʼєра
-  Передано курʼєру --> Доставлено : підтвердитиДоставку [спосібОплати = готівка]
-  Передано курʼєру --> Доставлено : підтвердитиДоставку [спосібОплати <> готівка]
-  Доставлено --> [*]
-  Скасовано --> [*]
+' Define the composite state "preparing" with internal transitions
+state preparing {
+  entry / assignCourier
+  exit / releaseKitchen
+  defer / courierPickedUp
 }
 
-package "Курʼєр" {
-  state "Вільний"
-  state "Зайнятий"
-  state "Поза зміною"
-
-  [*] --> Вільний
-  Вільний --> Зайнятий : взятиЗамовлення
-  Зайнятий --> Вільний : завершитиЗамовлення
-  Зайнятий --> Поза зміною : завершитиЗміну
+' Define the composite state "ready" with internal transitions
+state ready {
+  entry / notifyCustomer
 }
 
-' Синхронізація регіонів
-' Якщо замовлення в стані "Готується", курʼєр має бути "Зайнятий"
-' Якщо замовлення в стані "Передано курʼєру", курʼєр має бути "Зайнятий"
-' Якщо замовлення в стані "Скасовано", курʼєр має бути "Вільний"
-' Якщо замовлення в стані "Доставлено", курʼєр має бути "Поза зміною"
+' Define the composite state "cancelled" with internal transitions
+state cancelled {
+  entry / releaseReservation
+}
 
-' Синхронізація через умови
-' Умови визначені в контрактах, які виконуються в регіоні "Курʼєр"
-' Умови визначені в регіоні "Замовлення", виконуються через oclIsInState(…)
+' Define the composite state "handedToCourier" with internal transitions
+state handedToCourier {
+  entry / notifyCustomer
+}
 
-' Синхронізація: оцінюється в кожному переході, якщо не виконано
-' У регіоні "Курʼєр" умови визначені через oclIsInState(…)
+' Define the composite state "delivered" with internal transitions
+state delivered {
+  exit / completeOrder
+}
+
+' Define the composite state "paid" with internal transitions
+state paid {
+  entry / notifyMerchant
+}
+
+' Define the composite state "created" with internal transitions
+state created {
+  entry / reserveProducts
+}
 @enduml

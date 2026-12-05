@@ -1,21 +1,21 @@
-== чернетка 1: ітерація 0: помилок 19, попереджень 1; розбіжностей з v5 9 з 9
-[llm] repair_s1_i1: 2921 токенів, 140.4 с
-   ітерація 1 (2921 токенів, stop): помилок 16, попереджень 1; розбіжностей з v5 9 з 9; переходів не менше
-[llm] repair_s1_i2: 2573 токенів, 121.8 с
-   ітерація 2 (2573 токенів, stop): помилок 15, попереджень 1; розбіжностей з v5 9 з 9; переходів не менше
-[llm] repair_s1_i3: 2519 токенів, 117.4 с
-   ітерація 3 (2519 токенів, stop): помилок 16, попереджень 1; розбіжностей з v5 9 з 9; переходів не менше
-== чернетка 2: ітерація 0: помилок 35, попереджень 0; розбіжностей з v5 9 з 9
-[llm] repair_s2_i1: 2012 токенів, 104.2 с
-   ітерація 1 (2012 токенів, stop): помилок 35, попереджень 0; розбіжностей з v5 9 з 9; переходів не менше; МОДЕЛЬ НЕ ЗМІНИЛАСЯ
-[llm] repair_s2_i2: 2008 токенів, 98.7 с
-   ітерація 2 (2008 токенів, stop): помилок 35, попереджень 0; розбіжностей з v5 9 з 9; переходів не менше; МОДЕЛЬ НЕ ЗМІНИЛАСЯ
-[llm] repair_s2_i3: 2008 токенів, 99.2 с
-   ітерація 3 (2008 токенів, stop): помилок 35, попереджень 0; розбіжностей з v5 9 з 9; переходів не менше; МОДЕЛЬ НЕ ЗМІНИЛАСЯ
-== чернетка 3: ітерація 0: помилок 14, попереджень 1; розбіжностей з v5 9 з 9
-[llm] repair_s3_i1: 2264 токенів, 106.5 с
-   ітерація 1 (2264 токенів, stop): помилок 12, попереджень 1; розбіжностей з v5 9 з 9; переходів не менше
-[llm] repair_s3_i2: 2283 токенів, 106.5 с
-   ітерація 2 (2283 токенів, stop): помилок 12, попереджень 0; розбіжностей з v5 9 з 9; переходів не менше
-[llm] repair_s3_i3: 1979 токенів, 94.1 с
-   ітерація 3 (1979 токенів, stop): помилок 12, попереджень 0; розбіжностей з v5 9 з 9; переходів не менше; МОДЕЛЬ НЕ ЗМІНИЛАСЯ
+== draft 1: iteration 0: errors 153, warnings 3; divergences from v5 1 of 9
+[llm] repair_s1_i1: 3632 tokens, 211.9 s
+   iteration 1 (3632 tokens, stop): errors 91, warnings 3; divergences from v5 9 of 9; transitions fewer by 15
+[llm] repair_s1_i2: 3888 tokens, 208.1 s
+   iteration 2 (3888 tokens, stop): errors 85, warnings 0; divergences from v5 1 of 9; transitions not fewer
+[llm] repair_s1_i3: 4089 tokens, 216.0 s
+   iteration 3 (4089 tokens, stop): errors 85, warnings 0; divergences from v5 1 of 9; transitions not fewer
+== draft 2: iteration 0: errors 11, warnings 0; divergences from v5 7 of 9
+[llm] repair_s2_i1: 939 tokens, 40.7 s
+   iteration 1 (939 tokens, stop): errors 9, warnings 0; divergences from v5 7 of 9; transitions not fewer
+[llm] repair_s2_i2: 998 tokens, 42.8 s
+   iteration 2 (998 tokens, stop): errors 9, warnings 0; divergences from v5 7 of 9; transitions not fewer; THE MODEL DID NOT CHANGE
+[llm] repair_s2_i3: 998 tokens, 42.0 s
+   iteration 3 (998 tokens, stop): errors 9, warnings 0; divergences from v5 7 of 9; transitions not fewer; THE MODEL DID NOT CHANGE
+== draft 3: iteration 0: errors 26, warnings 0; divergences from v5 1 of 9
+[llm] repair_s3_i1: 2259 tokens, 100.8 s
+   iteration 1 (2259 tokens, stop): errors 26, warnings 0; divergences from v5 1 of 9; transitions not fewer
+[llm] repair_s3_i2: 2452 tokens, 109.4 s
+   iteration 2 (2452 tokens, stop): errors 26, warnings 0; divergences from v5 1 of 9; transitions not fewer; THE MODEL DID NOT CHANGE
+[llm] repair_s3_i3: 2584 tokens, 112.7 s
+   iteration 3 (2584 tokens, stop): errors 26, warnings 0; divergences from v5 1 of 9; transitions not fewer; THE MODEL DID NOT CHANGE
