@@ -1,18 +1,18 @@
-Автомат order_states_v6.puml: станів 11 (складених 2, регіонів у них 3), переходів 16, подій 8, відкладень 1
+State machine order_states_v6.puml: states 11 (composite 2, with 3 regions), transitions 16, events 8, deferrals 1
 
-Матриця «стан × подія» (п — перехід, в — відкладено, · — відкинуто; у дужках — стан-власник):
-  стан | відхилитиПризначення | курʼєрЗабрав | платіжПідтверджено | прийнятиПризначення | продавецьПозначивГотовим | продавецьПрийняв | підтвердитиДоставку | скасувати
-  створено | · | · | п | · | · | п | · | п(ДоПриготування)
-  оплачено | · | · | · | · | · | п | · | п
-  скасовано | · | · | · | · | · | · | · | ·
-  готується | · | в | · | · | п | · | · | п(Виконання)
-  готово | · | п(Виконання) | · | · | · | · | · | п(Виконання)
-  пошукКурʼєра | п | п(Виконання) | · | п | · | · | · | п(Виконання)
-  курʼєрПризначений | · | п(Виконання) | · | · | · | · | · | п(Виконання)
-  переданоКурʼєру | · | · | · | · | · | · | п | ·
-  доставлено | · | · | · | · | · | · | · | ·
-  оброблено або відкладено: 17 з 72 пар
+Matrix "state × event" (t — transition, d — deferred, · — discarded; in brackets — the owning state):
+  state | acceptAssignment | cancel | confirmDelivery | courierPickedUp | merchantAccepted | merchantMarkedReady | paymentConfirmed | rejectAssignment
+  created | · | t(BeforeCooking) | · | · | t | · | t | ·
+  paid | · | t | · | · | t | · | · | ·
+  cancelled | · | · | · | · | · | · | · | ·
+  preparing | · | t(Execution) | · | d | · | t | · | ·
+  ready | · | t(Execution) | · | t(Execution) | · | · | · | ·
+  courierSearch | t | t(Execution) | · | t(Execution) | · | · | · | t
+  courierAssigned | · | t(Execution) | · | t(Execution) | · | · | · | ·
+  handedToCourier | · | · | t | · | · | · | · | ·
+  delivered | · | · | · | · | · | · | · | ·
+  handled or deferred: 17 of 72 pairs
 
-Зауваження:
+Findings:
 
-Підсумок: помилок 0, попереджень 0; зауважень немає
+Summary: errors 0, warnings 0; no findings

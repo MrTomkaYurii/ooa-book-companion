@@ -1,102 +1,102 @@
 {
- "помилок": 0,
- "попереджень": 0,
- "за_правилами": {},
- "станів": 11,
- "переходів": 16,
- "матриця": {
-  "створено": {
-   "відхилитиПризначення": "відкинуто",
-   "курʼєрЗабрав": "відкинуто",
-   "платіжПідтверджено": "перехід",
-   "прийнятиПризначення": "відкинуто",
-   "продавецьПозначивГотовим": "відкинуто",
-   "продавецьПрийняв": "перехід",
-   "підтвердитиДоставку": "відкинуто",
-   "скасувати": "перехід (ДоПриготування)"
+ "errors": 0,
+ "warnings": 0,
+ "by_rule": {},
+ "states": 11,
+ "transitions": 16,
+ "matrix": {
+  "created": {
+   "acceptAssignment": "discarded",
+   "cancel": "transition (BeforeCooking)",
+   "confirmDelivery": "discarded",
+   "courierPickedUp": "discarded",
+   "merchantAccepted": "transition",
+   "merchantMarkedReady": "discarded",
+   "paymentConfirmed": "transition",
+   "rejectAssignment": "discarded"
   },
-  "оплачено": {
-   "відхилитиПризначення": "відкинуто",
-   "курʼєрЗабрав": "відкинуто",
-   "платіжПідтверджено": "відкинуто",
-   "прийнятиПризначення": "відкинуто",
-   "продавецьПозначивГотовим": "відкинуто",
-   "продавецьПрийняв": "перехід",
-   "підтвердитиДоставку": "відкинуто",
-   "скасувати": "перехід"
+  "paid": {
+   "acceptAssignment": "discarded",
+   "cancel": "transition",
+   "confirmDelivery": "discarded",
+   "courierPickedUp": "discarded",
+   "merchantAccepted": "transition",
+   "merchantMarkedReady": "discarded",
+   "paymentConfirmed": "discarded",
+   "rejectAssignment": "discarded"
   },
-  "скасовано": {
-   "відхилитиПризначення": "відкинуто",
-   "курʼєрЗабрав": "відкинуто",
-   "платіжПідтверджено": "відкинуто",
-   "прийнятиПризначення": "відкинуто",
-   "продавецьПозначивГотовим": "відкинуто",
-   "продавецьПрийняв": "відкинуто",
-   "підтвердитиДоставку": "відкинуто",
-   "скасувати": "відкинуто"
+  "cancelled": {
+   "acceptAssignment": "discarded",
+   "cancel": "discarded",
+   "confirmDelivery": "discarded",
+   "courierPickedUp": "discarded",
+   "merchantAccepted": "discarded",
+   "merchantMarkedReady": "discarded",
+   "paymentConfirmed": "discarded",
+   "rejectAssignment": "discarded"
   },
-  "готується": {
-   "відхилитиПризначення": "відкинуто",
-   "курʼєрЗабрав": "відкладено",
-   "платіжПідтверджено": "відкинуто",
-   "прийнятиПризначення": "відкинуто",
-   "продавецьПозначивГотовим": "перехід",
-   "продавецьПрийняв": "відкинуто",
-   "підтвердитиДоставку": "відкинуто",
-   "скасувати": "перехід (Виконання)"
+  "preparing": {
+   "acceptAssignment": "discarded",
+   "cancel": "transition (Execution)",
+   "confirmDelivery": "discarded",
+   "courierPickedUp": "deferred",
+   "merchantAccepted": "discarded",
+   "merchantMarkedReady": "transition",
+   "paymentConfirmed": "discarded",
+   "rejectAssignment": "discarded"
   },
-  "готово": {
-   "відхилитиПризначення": "відкинуто",
-   "курʼєрЗабрав": "перехід (Виконання)",
-   "платіжПідтверджено": "відкинуто",
-   "прийнятиПризначення": "відкинуто",
-   "продавецьПозначивГотовим": "відкинуто",
-   "продавецьПрийняв": "відкинуто",
-   "підтвердитиДоставку": "відкинуто",
-   "скасувати": "перехід (Виконання)"
+  "ready": {
+   "acceptAssignment": "discarded",
+   "cancel": "transition (Execution)",
+   "confirmDelivery": "discarded",
+   "courierPickedUp": "transition (Execution)",
+   "merchantAccepted": "discarded",
+   "merchantMarkedReady": "discarded",
+   "paymentConfirmed": "discarded",
+   "rejectAssignment": "discarded"
   },
-  "пошукКурʼєра": {
-   "відхилитиПризначення": "перехід",
-   "курʼєрЗабрав": "перехід (Виконання)",
-   "платіжПідтверджено": "відкинуто",
-   "прийнятиПризначення": "перехід",
-   "продавецьПозначивГотовим": "відкинуто",
-   "продавецьПрийняв": "відкинуто",
-   "підтвердитиДоставку": "відкинуто",
-   "скасувати": "перехід (Виконання)"
+  "courierSearch": {
+   "acceptAssignment": "transition",
+   "cancel": "transition (Execution)",
+   "confirmDelivery": "discarded",
+   "courierPickedUp": "transition (Execution)",
+   "merchantAccepted": "discarded",
+   "merchantMarkedReady": "discarded",
+   "paymentConfirmed": "discarded",
+   "rejectAssignment": "transition"
   },
-  "курʼєрПризначений": {
-   "відхилитиПризначення": "відкинуто",
-   "курʼєрЗабрав": "перехід (Виконання)",
-   "платіжПідтверджено": "відкинуто",
-   "прийнятиПризначення": "відкинуто",
-   "продавецьПозначивГотовим": "відкинуто",
-   "продавецьПрийняв": "відкинуто",
-   "підтвердитиДоставку": "відкинуто",
-   "скасувати": "перехід (Виконання)"
+  "courierAssigned": {
+   "acceptAssignment": "discarded",
+   "cancel": "transition (Execution)",
+   "confirmDelivery": "discarded",
+   "courierPickedUp": "transition (Execution)",
+   "merchantAccepted": "discarded",
+   "merchantMarkedReady": "discarded",
+   "paymentConfirmed": "discarded",
+   "rejectAssignment": "discarded"
   },
-  "переданоКурʼєру": {
-   "відхилитиПризначення": "відкинуто",
-   "курʼєрЗабрав": "відкинуто",
-   "платіжПідтверджено": "відкинуто",
-   "прийнятиПризначення": "відкинуто",
-   "продавецьПозначивГотовим": "відкинуто",
-   "продавецьПрийняв": "відкинуто",
-   "підтвердитиДоставку": "перехід",
-   "скасувати": "відкинуто"
+  "handedToCourier": {
+   "acceptAssignment": "discarded",
+   "cancel": "discarded",
+   "confirmDelivery": "transition",
+   "courierPickedUp": "discarded",
+   "merchantAccepted": "discarded",
+   "merchantMarkedReady": "discarded",
+   "paymentConfirmed": "discarded",
+   "rejectAssignment": "discarded"
   },
-  "доставлено": {
-   "відхилитиПризначення": "відкинуто",
-   "курʼєрЗабрав": "відкинуто",
-   "платіжПідтверджено": "відкинуто",
-   "прийнятиПризначення": "відкинуто",
-   "продавецьПозначивГотовим": "відкинуто",
-   "продавецьПрийняв": "відкинуто",
-   "підтвердитиДоставку": "відкинуто",
-   "скасувати": "відкинуто"
+  "delivered": {
+   "acceptAssignment": "discarded",
+   "cancel": "discarded",
+   "confirmDelivery": "discarded",
+   "courierPickedUp": "discarded",
+   "merchantAccepted": "discarded",
+   "merchantMarkedReady": "discarded",
+   "paymentConfirmed": "discarded",
+   "rejectAssignment": "discarded"
   }
  },
- "зауваження": [],
- "оброблено_пар": 17,
- "усього_пар": 72
+ "findings": [],
+ "handled_pairs": 17,
+ "total_pairs": 72
 }

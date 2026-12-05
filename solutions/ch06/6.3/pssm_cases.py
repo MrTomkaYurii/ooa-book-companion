@@ -16,7 +16,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(HERE))
 sys.stdout.reconfigure(encoding="utf-8")
-import hsm  # noqa: E402
+import hsm_uk as hsm  # noqa: E402
 from pssm_run import PssmRun  # noqa: E402
 
 CASES = {}

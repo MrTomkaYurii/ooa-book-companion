@@ -1,0 +1,13 @@
+{
+ "title": "Time-out of the online payment (UC2 *a)",
+ "context": {
+  "paymentMethod": "card"
+ },
+ "events": [
+  [
+   0,
+   "place"
+  ]
+ ],
+ "end": 20
+}

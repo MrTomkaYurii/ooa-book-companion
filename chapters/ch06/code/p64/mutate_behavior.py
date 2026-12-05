@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 T = ROOT / "tools"
 P54, P61, P62, P63 = (ROOT / "chapters/ch05/code/p54-uk", ROOT / "chapters/ch06/code/p61-uk", ROOT / "chapters/ch06/code/p62-uk",
-                      ROOT / "chapters/ch06/code/p63")
+                      ROOT / "chapters/ch06/code/p63-uk")
 STATIC_SSD = re.compile(r"^(СП([1-9]|10)|КО[012349])$")
 
 
@@ -129,9 +129,9 @@ HSC = sorted(str(p) for p in P63.glob("ш*.json"))
 
 
 def hsm_oracle(path):
-    chk = run([T / "hsm.py", "check", path, "--contracts", P62 / "contracts_v2.ct", "--model", P62 / "domain_v5.puml"])
+    chk = run([T / "hsm_uk.py", "check", path, "--contracts", P62 / "contracts_v2.ct", "--model", P62 / "domain_v5.puml"])
     c = rules(chk.split("Зауваження:")[-1])
-    dif = run([T / "hsm.py", "diff", P54 / "order_states_v5.puml", path] + HSC + ["--model", P62 / "domain_v5.puml"])
+    dif = run([T / "hsm_uk.py", "diff", P54 / "order_states_v5.puml", path] + HSC + ["--model", P62 / "domain_v5.puml"])
     bad = sorted(re.findall(r"\s(ш\d)_\S+: .*РОЗБІЖНІСТЬ", dif))
     c["розбіжності"] = ",".join(bad)
     return c, lambda k: k == "розбіжності"

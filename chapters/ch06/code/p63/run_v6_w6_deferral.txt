@@ -1,0 +1,12 @@
+Scenario w6_deferral.json: The courier arrived before the order was ready (UC7 1a); context {'paymentMethod': 'card'}
+  time | event | source | result | status after | actions
+    0 | place | pool | [*]→created | created | entry created/reserveProducts
+    2 | paymentConfirmed | pool | created→paid | paid | entry paid/notifyMerchant
+    5 | merchantAccepted | pool | paid→Execution | preparing | entry courierSearch/offerToNearest
+    6 | acceptAssignment | pool | courierSearch→courierAssigned | preparing | acceptAssignment/bindCourier
+   20 | courierPickedUp | pool | deferred | preparing | 
+   25 | merchantMarkedReady | pool | preparing→ready | ready | exit preparing/releaseKitchen
+   25 | courierPickedUp | deferred | Execution→handedToCourier | handedToCourier | entry handedToCourier/notifyCustomer
+   50 | confirmDelivery | pool | handedToCourier→delivered | delivered | 
+   50 | completion(delivered) | completion | delivered→⊙top1 | delivered | 
+  final configuration: ⊙top1; deferred: —

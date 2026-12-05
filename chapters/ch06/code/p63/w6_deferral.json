@@ -1,0 +1,36 @@
+{
+ "title": "The courier arrived before the order was ready (UC7 1a)",
+ "context": {
+  "paymentMethod": "card"
+ },
+ "events": [
+  [
+   0,
+   "place"
+  ],
+  [
+   2,
+   "paymentConfirmed"
+  ],
+  [
+   5,
+   "merchantAccepted"
+  ],
+  [
+   6,
+   "acceptAssignment"
+  ],
+  [
+   20,
+   "courierPickedUp"
+  ],
+  [
+   25,
+   "merchantMarkedReady"
+  ],
+  [
+   50,
+   "confirmDelivery"
+  ]
+ ]
+}

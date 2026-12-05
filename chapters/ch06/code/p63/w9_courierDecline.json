@@ -1,0 +1,36 @@
+{
+ "title": "The courier declines the assignment, a repeated search (UC3 4a, 2a)",
+ "context": {
+  "paymentMethod": "card"
+ },
+ "events": [
+  [
+   0,
+   "place"
+  ],
+  [
+   2,
+   "paymentConfirmed"
+  ],
+  [
+   5,
+   "merchantAccepted"
+  ],
+  [
+   6,
+   "rejectAssignment"
+  ],
+  [
+   10,
+   "acceptAssignment"
+  ],
+  [
+   25,
+   "merchantMarkedReady"
+  ],
+  [
+   27,
+   "courierPickedUp"
+  ]
+ ]
+}

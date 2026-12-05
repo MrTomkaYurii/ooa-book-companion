@@ -15,10 +15,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
-import hsm  # noqa: E402
+import hsm_uk as hsm  # noqa: E402
 from model_evolution_uk import parse_domain  # noqa: E402
 
-P63 = ROOT / "chapters/ch06/code/p63"
+P63 = ROOT / "chapters/ch06/code/p63-uk"
 DOMAIN = ROOT / "chapters/ch06/code/p62-uk/domain_v5.puml"
 STATUSES = set(parse_domain(DOMAIN)["enums"]["СтатусЗамовлення"])
 V6 = (P63 / "order_states_v6.puml").read_text(encoding="utf-8")
@@ -135,7 +135,7 @@ for label, text in (("A: кухня завершується за «познач
     path = write(f"order_states_join_{label[0].lower()}.puml", text)
     print(f"-- варіант {label}")
     for command in (["check", path], ["diff", P63 / "order_states_v6.puml", path, *sorted(P63.glob("ш*.json"))]):
-        out = subprocess.run([sys.executable, str(ROOT / "tools/hsm.py"), *map(str, command), "--model", str(DOMAIN)],
+        out = subprocess.run([sys.executable, str(ROOT / "tools/hsm_uk.py"), *map(str, command), "--model", str(DOMAIN)],
                              capture_output=True, encoding="utf-8").stdout.strip().splitlines()
         notes = [x.strip() for x in out if x.strip().startswith("[") or "розбіжн" in x.lower() or "ш" == x.strip()[:1]]
         print(f"   hsm {command[0]}: {out[-1]}")

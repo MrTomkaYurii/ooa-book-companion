@@ -1,0 +1,9 @@
+Scenario w5_operatorCancel.json: Cancellation while cooking (UC5 2b); context {'paymentMethod': 'card'}
+  time | event | source | result | status after | actions
+    0 | place | pool | [*]→created | created | entry created/reserveProducts
+    2 | paymentConfirmed | pool | created→paid | paid | entry paid/notifyMerchant
+    5 | merchantAccepted | pool | paid→Execution | preparing | entry courierSearch/offerToNearest
+    6 | acceptAssignment | pool | courierSearch→courierAssigned | preparing | acceptAssignment/bindCourier
+   12 | cancel | pool | Execution→cancelled | cancelled | exit preparing/releaseKitchen, cancel/compensateMerchant, cancel/releaseCourier, cancel/refundMoney, entry cancelled/releaseReservation
+   12 | completion(cancelled) | completion | cancelled→⊙top1 | cancelled | 
+  final configuration: ⊙top1; deferred: —

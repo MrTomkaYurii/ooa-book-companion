@@ -15,7 +15,7 @@ ROOT = HERE.parents[2]
 for p in (ROOT / "chapters/ch09/code/p93", ROOT / "tools"):
     sys.path.insert(0, str(p))
 import twin_monitor as tm  # noqa: E402
-from hsm import Run  # noqa: E402
+from hsm_uk import Run  # noqa: E402
 from ocl_mini_uk import Evaluator, OclError, Ref  # noqa: E402
 from ssd_check_uk import parse_contracts, parse_domain  # noqa: E402
 

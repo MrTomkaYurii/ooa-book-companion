@@ -1,0 +1,18 @@
+Scenario w7_noCourier.json: The order is ready, no courier assigned, a "courier" tries to pick it up; context {'paymentMethod': 'card'}
+  time | event | source | result | status after | actions
+    0 | place | pool | [*]→created | created | entry created/reserveProducts
+    2 | paymentConfirmed | pool | created→paid | paid | entry paid/notifyMerchant
+    5 | merchantAccepted | pool | paid→Execution | preparing | entry courierSearch/offerToNearest
+    7 | after(2 min) | time | courierSearch→courierSearch | preparing | entry courierSearch/offerToNearest
+    9 | after(2 min) | time | courierSearch→courierSearch | preparing | entry courierSearch/offerToNearest
+   11 | after(2 min) | time | courierSearch→courierSearch | preparing | entry courierSearch/offerToNearest
+   13 | after(2 min) | time | courierSearch→courierSearch | preparing | entry courierSearch/offerToNearest
+   15 | after(2 min) | time | courierSearch→courierSearch | preparing | entry courierSearch/offerToNearest
+   17 | after(2 min) | time | courierSearch→courierSearch | preparing | entry courierSearch/offerToNearest
+   19 | after(2 min) | time | courierSearch→courierSearch | preparing | entry courierSearch/offerToNearest
+   20 | merchantMarkedReady | pool | preparing→ready | ready | exit preparing/releaseKitchen
+   21 | after(2 min) | time | courierSearch→courierSearch | ready | entry courierSearch/offerToNearest
+   23 | after(2 min) | time | courierSearch→courierSearch | ready | entry courierSearch/offerToNearest
+   25 | after(2 min) | time | courierSearch→courierSearch | ready | entry courierSearch/offerToNearest
+   25 | courierPickedUp | pool | discarded | ready | 
+  final configuration: Execution, courierSearch, ready; deferred: —

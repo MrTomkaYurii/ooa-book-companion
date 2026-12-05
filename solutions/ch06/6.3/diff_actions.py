@@ -13,10 +13,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
-from hsm import Machine, run_scenario  # noqa: E402
+from hsm_uk import Machine, run_scenario  # noqa: E402
 from model_evolution_uk import parse_domain  # noqa: E402
 
-P63 = ROOT / "chapters/ch06/code/p63"
+P63 = ROOT / "chapters/ch06/code/p63-uk"
 V5 = ROOT / "chapters/ch05/code/p54-uk/order_states_v5.puml"
 V6 = P63 / "order_states_v6.puml"
 DOMAIN = ROOT / "chapters/ch06/code/p62-uk/domain_v5.puml"
@@ -79,6 +79,6 @@ print("== 4. Виправлення: два переходи з умовами �
 n = compare(V5, fixed, files + [cash, late])
 print(f"   v5 ↔ v6fix на {len(files) + 2} сценаріях: кроків з різними діями {n}")
 for command in (["check", fixed], ["diff", V6, fixed, *files]):
-    r = subprocess.run([sys.executable, str(ROOT / "tools/hsm.py"), *map(str, command), "--model", str(DOMAIN)],
+    r = subprocess.run([sys.executable, str(ROOT / "tools/hsm_uk.py"), *map(str, command), "--model", str(DOMAIN)],
                        capture_output=True, encoding="utf-8")
     print(f"   hsm {command[0]}: " + r.stdout.strip().splitlines()[-1])

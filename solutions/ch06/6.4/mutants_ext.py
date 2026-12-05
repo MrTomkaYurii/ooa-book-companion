@@ -19,7 +19,7 @@ ROOT = HERE.parents[2]
 for p in (ROOT / "tools", ROOT / "chapters/ch06/code/p64", HERE):
     sys.path.insert(0, str(p))
 import ad11  # noqa: E402
-import hsm  # noqa: E402
+import hsm_uk as hsm  # noqa: E402
 import mutate_behavior as mb  # noqa: E402
 import negative  # noqa: E402
 from model_evolution_uk import parse_domain  # noqa: E402

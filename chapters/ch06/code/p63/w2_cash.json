@@ -1,0 +1,32 @@
+{
+ "title": "Cash payment",
+ "context": {
+  "paymentMethod": "cash"
+ },
+ "events": [
+  [
+   0,
+   "place"
+  ],
+  [
+   3,
+   "merchantAccepted"
+  ],
+  [
+   6,
+   "acceptAssignment"
+  ],
+  [
+   25,
+   "merchantMarkedReady"
+  ],
+  [
+   28,
+   "courierPickedUp"
+  ],
+  [
+   50,
+   "confirmDelivery"
+  ]
+ ]
+}
