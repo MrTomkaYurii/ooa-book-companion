@@ -1,6 +1,6 @@
 @startuml fig4_13_spec_concepts
-' Рис. 4.13 — Модель понять специфікації прецедента і користувацьких історій (діаграма класів UML 2.5.1;
-' розмітка файлів uc_specs_v2.md і stories_v2.feature)
+' Fig. 4.13 — Concept model of use case specification and user stories (UML 2.5.1 class diagram;
+' markup of the files uc_specs_v2.md and stories_v2.feature)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -12,63 +12,63 @@ hide methods
 skinparam nodesep 30
 skinparam ranksep 40
 
-class Прецедент {
+class UseCase {
   id : String
-  рівень : РівеньЦілі
-  тригер : String
+  level : GoalLevel
+  trigger : String
 }
-class "ЗацікавленаСторона" as ЗС
-class Інтерес {
-  текст : String
+class "Stakeholder" as SH
+class Interest {
+  text : String
 }
-class Умова {
-  текст : String
-  /стан : String [0..1]
+class Condition {
+  text : String
+  /state : String [0..1]
 }
-class Сценарій
-class "ОсновнийСценарій" as ОС
-class Розширення {
-  мітка : String
-  умова : String
-  завершення : String
+class Scenario
+class "MainScenario" as MS
+class Extension {
+  label : String
+  condition : String
+  ending : String
 }
-class Крок {
-  номер : Integer
-  субʼєкт : String
-  текст : String
-  /подія : String [0..1]
+class Step {
+  number : Integer
+  subject : String
+  text : String
+  /event : String [0..1]
 }
-class Зріз {
-  назва : String
+class Slice {
+  name : String
 }
-class "КористувацькаІсторія" as Історія {
+class "UserStory" as Story {
   id : String
-  роль : String
-  дія : String
-  мета : String
+  role : String
+  action : String
+  goal : String
 }
-class "КритерійПриймання" as КП {
-  дано : String
-  коли : String
-  тоді : String
+class "AcceptanceCriterion" as AC {
+  given : String
+  when : String
+  then : String
 }
-class "СистемнаВимога" as СВ
+class "SystemRequirement" as SR
 
-Прецедент "1" *-- "1..*" Інтерес
-Інтерес "*" --> "1" ЗС
-Прецедент "1" *-- "*" Умова : передумови
-Прецедент "1" *-- "*" Умова : мінімальні гарантії
-Прецедент "1" *-- "1..*" Умова : гарантії успіху
-Сценарій <|-- ОС
-Сценарій <|-- Розширення
-Прецедент "1" *-- "1" ОС
-Прецедент "1" *-- "*" Розширення
-Розширення "*" --> "0..1" Крок : точка відгалуження
-Сценарій "1" *-- "1..*" Крок
-Крок "*" --> "*" СВ : трасується до
-Прецедент "1" *-- "1..*" Зріз
-Зріз "1" *-- "*" Сценарій : охоплює
-Зріз "1" -- "1..*" Історія : реалізується
-Історія "1" *-- "1..*" КП
-Історія "*" --> "*" СВ
+UseCase "1" *-- "1..*" Interest
+Interest "*" --> "1" SH
+UseCase "1" *-- "*" Condition : preconditions
+UseCase "1" *-- "*" Condition : minimal guarantees
+UseCase "1" *-- "1..*" Condition : success guarantees
+Scenario <|-- MS
+Scenario <|-- Extension
+UseCase "1" *-- "1" MS
+UseCase "1" *-- "*" Extension
+Extension "*" --> "0..1" Step : branching point
+Scenario "1" *-- "1..*" Step
+Step "*" --> "*" SR : traces to
+UseCase "1" *-- "1..*" Slice
+Slice "1" *-- "*" Scenario : covers
+Slice "1" -- "1..*" Story : is realized by
+Story "1" *-- "1..*" AC
+Story "*" --> "*" SR
 @enduml

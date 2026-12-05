@@ -1,33 +1,33 @@
 @startuml fig4_14_uc2_activity
-' Рис. 4.14 — Сценарії прецедента UC2 «Оплатити замовлення» як діаграма діяльності UML 2.5.1
-' (основний сценарій і розширення 3а, *а специфікації uc_specs_v2.md; розділи — актори і система)
+' Fig. 4.14 — Scenarios of use case UC2 "Pay for the order" as a UML 2.5.1 activity diagram
+' (main scenario and extensions 3a, *a of the specification uc_specs_v2.md; partitions are actors and the system)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 12
 skinparam ActivityFontSize 12
 
-|Клієнт|
+|Customer|
 start
-:1. Обрати оплату\nі спосіб оплати;
-|Платформа доставки|
-:2. Передати провайдеру суму\nі номер замовлення\n(без даних картки) [СВ-15];
-|Платіжний провайдер|
-if (3. Платіж підтверджено?) then (так)
-  |Платформа доставки|
-  :4. Перевести замовлення в стан\n«оплачено», повідомити продавця\n[СВ-03, СВ-20];
-  :5. Показати підтвердження;
+:1. Choose payment\nand payment method;
+|Delivery platform|
+:2. Send the provider the amount\nand order number\n(no card data) [SR-15];
+|Payment provider|
+if (3. Payment confirmed?) then (yes)
+  |Delivery platform|
+  :4. Move the order to state\n"paid", notify the merchant\n[SR-03, SR-20];
+  :5. Show the confirmation;
   stop
-else (ні — розширення 3а)
-  |Платформа доставки|
-  :3а.1. Показати причину відмови;
-  |Клієнт|
-  :повернення до кроку 1;
+else (no — extension 3a)
+  |Delivery platform|
+  :3a.1. Show the reason for refusal;
+  |Customer|
+  :return to step 1;
   detach
 endif
-|Платформа доставки|
-partition "Розширення ~*а. Будь-коли: минуло 15 хв без підтвердження" {
-  :after(15 хв): скасувати замовлення,\nзняти резерв [СВ-04];
+|Delivery platform|
+partition "Extension ~*a. At any time: 15 min passed without confirmation" {
+  :after(15 min): cancel the order,\nrelease the reservation [SR-04];
   end
 }
 @enduml

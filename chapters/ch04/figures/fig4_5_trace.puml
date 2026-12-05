@@ -8,29 +8,29 @@ skinparam ranksep 70
 left to right direction
 hide empty members
 hide circle
-rectangle "ВЗС-03\n(Клієнт)" as n150158888
-rectangle "ВЗС-05\n(Продавець)" as n575977514
-rectangle "ВЗС-06\n(Курʼєр)" as n258839026
-rectangle "ВЗС-09\n(Оператор підтримки)" as n459699340
-rectangle "СВ-05\nфункціональна" as n913908385
-rectangle "СВ-06\nфункціональна" as n423603230
-rectangle "СВ-21\nфункціональна" as n909384826
-rectangle "СВ-07\nфункціональна" as n488046092
-rectangle "СВ-08\nфункціональна" as n573586318
-rectangle "СВ-09\nфункціональна" as n332944422
-card "«прецедент»\nUC5" as n293339663
-card "«перехід»\nстворено->скасовано" as n359218596
-card "«перехід»\nоплачено->скасовано" as n235975430
-card "«перехід»\nготується->скасовано" as n824560524
-card "«перехід»\nготово->скасовано" as n50606611
-card "«атрибут»\nЗамовлення.сума" as n104910442
-card "«прецедент»\nUC3" as n981215604
-card "«клас»\nКурʼєр" as n966697584
-card "«клас»\nДоставка" as n302441748
-card "«стан»\nготово" as n86284222
+rectangle "StR-03\n(Customer)" as n150158888
+rectangle "StR-05\n(Merchant)" as n575977514
+rectangle "StR-06\n(Courier)" as n258839026
+rectangle "StR-09\n(Support operator)" as n459699340
+rectangle "SR-05\nfunctional" as n913908385
+rectangle "SR-06\nfunctional" as n423603230
+rectangle "SR-21\nfunctional" as n909384826
+rectangle "SR-07\nfunctional" as n488046092
+rectangle "SR-08\nfunctional" as n573586318
+rectangle "SR-09\nfunctional" as n332944422
+card "«use case»\nUC5" as n293339663
+card "«transition»\ncreated->cancelled" as n359218596
+card "«transition»\npaid->cancelled" as n235975430
+card "«transition»\npreparing->cancelled" as n824560524
+card "«transition»\nready->cancelled" as n50606611
+card "«attribute»\nOrder.total" as n104910442
+card "«use case»\nUC3" as n981215604
+card "«class»\nCourier" as n966697584
+card "«class»\nDelivery" as n302441748
+card "«state»\nready" as n86284222
 card "«C4»\nmaps" as n952606836
-card "«стан»\nготується" as n719171696
-card "«подія»\nкурʼєрЗабрав" as n967449535
+card "«state»\npreparing" as n719171696
+card "«event»\ncourierPickedUp" as n967449535
 card "«ADR»\n0003" as n925963535
 n150158888 --> n913908385
 n913908385 ..> n293339663

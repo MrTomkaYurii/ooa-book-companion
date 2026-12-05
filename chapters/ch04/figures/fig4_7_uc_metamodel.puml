@@ -1,5 +1,5 @@
 @startuml fig4_7_uc_metamodel
-' Рис. 4.7 — Фрагмент метамоделі UML 2.5.1 для прецедентів (пакет UseCases; спрощено, лише основні властивості)
+' Fig. 4.7 — Fragment of the UML 2.5.1 metamodel for use cases (package UseCases; simplified, main properties only)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -39,13 +39,13 @@ Extend "*" --> "1..*" ExtensionPoint : extensionLocation
 Extend "0..1" *-- "0..1" Constraint : condition
 UseCase "1" *-- "*" ExtensionPoint : extensionPoint >
 note bottom of Actor
-  лише бінарні асоціації
-  з UseCase, Class, Component;
-  обов'язкове ім'я
+  only binary associations
+  with UseCase, Class, Component;
+  a name is mandatory
 end note
 note bottom of Include
-  без циклів
-  (прецедент не може
-  включати сам себе)
+  no cycles
+  (a use case cannot
+  include itself)
 end note
 @enduml
