@@ -1,7 +1,7 @@
-"""Завдання 1.1-1. Акторна версія задачі п. 1.1.4: замовлення, правило знижки й тариф доставки — окремі актори.
+"""Exercise 1.1-1. The actor version of the task of 1.1.4: the order, the discount rule and the delivery tariff are separate actors.
 
-Кожен актор має власну чергу повідомлень і приватний стан; спільного стану немає, взаємодія — лише
-повідомленнями. Результат повертається через future, вкладений у повідомлення.
+Every actor has its own message queue and private state; there is no shared state, the actors interact only
+by messages. The result comes back through a future embedded in the message.
 """
 import asyncio
 import sys
@@ -12,94 +12,94 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 
 @dataclass(frozen=True)
-class Порахувати:            # повідомлення актору замовлення
-    позиції: tuple           # ((назва, ціна, кількість), ...)
-    самовивіз: bool
-    відповідь: asyncio.Future
+class Calculate:            # message to the order actor
+    items: tuple           # ((name, price, qty), ...)
+    pickup: bool
+    reply: asyncio.Future
 
 
 @dataclass(frozen=True)
-class ЗастосуватиЗнижку:     # повідомлення актору знижки
-    сума: D
-    самовивіз: bool
-    відповідь: asyncio.Future
+class ApplyDiscount:     # message to the discount actor
+    total: D
+    pickup: bool
+    reply: asyncio.Future
 
 
 @dataclass(frozen=True)
-class ДодатиДоставку:        # повідомлення актору доставки
-    після_знижки: D
-    самовивіз: bool
-    відповідь: asyncio.Future
+class AddDelivery:        # message to the delivery actor
+    after_discount: D
+    pickup: bool
+    reply: asyncio.Future
 
 
-class Актор:
+class Actor:
     def __init__(self):
-        self.пошта = asyncio.Queue()
+        self.mailbox = asyncio.Queue()
 
-    async def працювати(self):
+    async def run(self):
         while True:
-            повідомлення = await self.пошта.get()
-            if повідомлення is None:
+            message = await self.mailbox.get()
+            if message is None:
                 return
-            await self.обробити(повідомлення)
+            await self.handle(message)
 
-    async def обробити(self, повідомлення): ...
+    async def handle(self, message): ...
 
 
-class АкторДоставки(Актор):
-    def __init__(self, вартість: D, поріг: D):
+class DeliveryActor(Actor):
+    def __init__(self, fee: D, threshold: D):
         super().__init__()
-        self._вартість, self._поріг = вартість, поріг           # приватний стан актора
+        self._fee, self._threshold = fee, threshold           # private state of the actor
 
-    async def обробити(self, п: ДодатиДоставку):
-        доставка = D("0") if п.самовивіз or п.після_знижки >= self._поріг else self._вартість
-        п.відповідь.set_result(п.після_знижки + доставка)
+    async def handle(self, m: AddDelivery):
+        delivery = D("0") if m.pickup or m.after_discount >= self._threshold else self._fee
+        m.reply.set_result(m.after_discount + delivery)
 
 
-class АкторЗнижки(Актор):
-    def __init__(self, поріг: D, частка: D, доставка: АкторДоставки):
+class DiscountActor(Actor):
+    def __init__(self, threshold: D, share: D, delivery: DeliveryActor):
         super().__init__()
-        self._поріг, self._частка, self._доставка = поріг, частка, доставка
+        self._threshold, self._share, self._delivery = threshold, share, delivery
 
-    async def обробити(self, п: ЗастосуватиЗнижку):
-        знижка = (п.сума * self._частка).quantize(D("0.01")) if п.сума >= self._поріг else D("0")
-        await self._доставка.пошта.put(ДодатиДоставку(п.сума - знижка, п.самовивіз, п.відповідь))
+    async def handle(self, m: ApplyDiscount):
+        discount = (m.total * self._share).quantize(D("0.01")) if m.total >= self._threshold else D("0")
+        await self._delivery.mailbox.put(AddDelivery(m.total - discount, m.pickup, m.reply))
 
 
-class АкторЗамовлення(Актор):
-    def __init__(self, знижка: АкторЗнижки):
+class OrderActor(Actor):
+    def __init__(self, discount: DiscountActor):
         super().__init__()
-        self._знижка = знижка
+        self._discount = discount
 
-    async def обробити(self, п: Порахувати):
-        if any(к <= 0 for _, _, к in п.позиції):
-            п.відповідь.set_exception(ValueError("Кількість має бути додатною"))
+    async def handle(self, m: Calculate):
+        if any(q <= 0 for _, _, q in m.items):
+            m.reply.set_exception(ValueError("Quantity must be positive"))
             return
-        сума = sum((D(ц) * к for _, ц, к in п.позиції), D("0"))
-        await self._знижка.пошта.put(ЗастосуватиЗнижку(сума, п.самовивіз, п.відповідь))
+        total = sum((D(price) * q for _, price, q in m.items), D("0"))
+        await self._discount.mailbox.put(ApplyDiscount(total, m.pickup, m.reply))
 
 
-ДАНІ = [  # ті самі дані, що в run_all.py (п. 1.1.4)
-    ("1024", (("Борщ", "150", 2), ("Пампушки", "85", 1)), False),
-    ("1025", (("Вареники", "160", 3), ("Узвар", "85", 2)), False),
-    ("1026", (("Деруни", "120", 2),), True),
+DATA = [  # the same data as in run_all.py (1.1.4)
+    ("1024", (("Borshch", "150", 2), ("Pampushky", "85", 1)), False),
+    ("1025", (("Varenyky", "160", 3), ("Uzvar", "85", 2)), False),
+    ("1026", (("Deruny", "120", 2),), True),
 ]
 
 
 async def main():
-    доставка = АкторДоставки(D("49"), D("500"))
-    знижка = АкторЗнижки(D("500"), D("0.10"), доставка)
-    замовлення = АкторЗамовлення(знижка)
-    актори = [доставка, знижка, замовлення]
-    задачі = [asyncio.create_task(а.працювати()) for а in актори]
-    цикл = asyncio.get_running_loop()
-    for номер, позиції, самовивіз in ДАНІ:
-        відповідь = цикл.create_future()
-        await замовлення.пошта.put(Порахувати(позиції, самовивіз, відповідь))
-        print(f"{номер}: до сплати {await відповідь} UAH")
-    for а in актори:
-        await а.пошта.put(None)
-    await asyncio.gather(*задачі)
+    delivery = DeliveryActor(D("49"), D("500"))
+    discount = DiscountActor(D("500"), D("0.10"), delivery)
+    orders = OrderActor(discount)
+    actors = [delivery, discount, orders]
+    tasks = [asyncio.create_task(a.run()) for a in actors]
+    loop = asyncio.get_running_loop()
+    for number, items, pickup in DATA:
+        reply = loop.create_future()
+        await orders.mailbox.put(Calculate(items, pickup, reply))
+        print(f"{number}: amount due {await reply} UAH")
+    for a in actors:
+        await a.mailbox.put(None)
+    await asyncio.gather(*tasks)
 
 
 if __name__ == "__main__":

@@ -1,41 +1,41 @@
-"""Зміна Б (вага замовлення) у функційній версії. Функційна версія: незмінні дані, чисті функції, правила — функції вищого порядку."""
+"""Change B (order weight) in the functional version: immutable data, pure functions, rules are higher-order functions."""
 from decimal import Decimal
 from functools import reduce
 from typing import Callable, NamedTuple
 
 
-class Позиція(NamedTuple):
-    назва: str
-    ціна: Decimal
-    кількість: int
-    вага_г: int = 0                                 # зміна Б: нове поле
+class Item(NamedTuple):
+    name: str
+    price: Decimal
+    qty: int
+    weight_g: int = 0                                 # change B: new field
 
 
-class Замовлення(NamedTuple):
-    позиції: tuple
-    самовивіз: bool = False
+class Order(NamedTuple):
+    items: tuple
+    pickup: bool = False
 
 
-Правило = Callable[[Decimal], Decimal]            # правило знижки — просто функція
+Rule = Callable[[Decimal], Decimal]            # a discount rule is just a function
 
 
-def сума(з: Замовлення) -> Decimal:
-    return reduce(lambda акум, п: акум + п.ціна * п.кількість, з.позиції, Decimal("0"))
+def total(order: Order) -> Decimal:
+    return reduce(lambda acc, it: acc + it.price * it.qty, order.items, Decimal("0"))
 
 
-def знижка_від_суми(поріг: Decimal, частка: Decimal) -> Правило:
-    return lambda с: (с * частка).quantize(Decimal("0.01")) if с >= поріг else Decimal("0")
+def threshold_discount(threshold: Decimal, share: Decimal) -> Rule:
+    return lambda s: (s * share).quantize(Decimal("0.01")) if s >= threshold else Decimal("0")
 
 
-def доставка(вартість: Decimal, поріг: Decimal) -> Callable[[Замовлення, Decimal], Decimal]:
-    return lambda з, с: Decimal("0") if з.самовивіз or с >= поріг else вартість
+def delivery(subtotal: Decimal, threshold: Decimal) -> Callable[[Order, Decimal], Decimal]:
+    return lambda order, s: Decimal("0") if order.pickup or s >= threshold else subtotal
 
 
-def до_сплати(з: Замовлення, правило: Правило, тариф) -> Decimal:
-    с = сума(з)
-    після_знижки = с - правило(с)
-    return після_знижки + тариф(з, після_знижки)
+def amount_due(order: Order, rule: Rule, fare) -> Decimal:
+    s = total(order)
+    after_discount = s - rule(s)
+    return after_discount + fare(order, after_discount)
 
 
-def вага(з: Замовлення) -> int:                     # зміна Б: нова функція
-    return sum(п.вага_г * п.кількість for п in з.позиції)
+def weight(order: Order) -> int:                     # change B: new function
+    return sum(it.weight_g * it.qty for it in order.items)

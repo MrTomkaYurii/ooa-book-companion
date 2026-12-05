@@ -1,11 +1,11 @@
-"""Завдання 1.1-2. Скільки наявних функцій/класів змінено і скільки нових додано зміною Б (порівняння AST)."""
+"""Exercise 1.1-2. How many existing functions/classes change B modified and how many new ones it added (AST comparison)."""
 import ast
 import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 
 
-def одиниці(path):
+def units(path):
     tree = ast.parse(open(path, encoding="utf-8").read())
     out = {}
     for n in tree.body:
@@ -14,10 +14,10 @@ def одиниці(path):
     return out
 
 
-for стара, нова in [("order_procedural", "order_procedural_b"), ("order_oop", "order_oop_b"),
+for old, new in [("order_procedural", "order_procedural_b"), ("order_oop", "order_oop_b"),
                     ("order_functional", "order_functional_b")]:
-    a = одиниці(f"chapters/ch01/code/{стара}.py")
-    b = одиниці(f"solutions/ch01/1.1/{нова}.py")
-    змінені = sorted(k for k in a if k in b and a[k] != b[k])
-    нові = sorted(k for k in b if k not in a)
-    print(f"{стара:<18} змінено наявних: {len(змінені)} {змінені}; додано нових: {len(нові)} {нові}")
+    a = units(f"chapters/ch01/code/{old}.py")
+    b = units(f"solutions/ch01/1.1/{new}.py")
+    changed = sorted(k for k in a if k in b and a[k] != b[k])
+    added = sorted(k for k in b if k not in a)
+    print(f"{old:<18} existing changed: {len(changed)} {changed}; new added: {len(added)} {added}")
