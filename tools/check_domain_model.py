@@ -1,14 +1,14 @@
-"""Автоматизована перевірка моделі предметної області, записаної в PlantUML.
+"""Automated check of a domain model written in PlantUML.
 
-Реалізує перевірки (А1)–(А5) контрольного переліку з підрозділу 5.2.6:
-  А1 — немає операцій, позначок видимості та навігованих асоціацій;
-  А2 — атрибути не посилаються на класи моделі й не є зовнішніми ключами (…Id);
-  А3 — типи атрибутів є примітивами UML або оголошеними DataType/Enumeration;
-  А4 — кратність кінця з боку композита не перевищує 1;
-  А5 — кожна асоціація має назву та кратності на обох кінцях.
+Implements checks (A1)–(A5) of the checklist in section 5.2.6:
+  A1 — no operations, visibility marks or navigable associations;
+  A2 — attributes do not refer to model classes and are not foreign keys (…Id);
+  A3 — attribute types are UML primitives or declared DataType/Enumeration;
+  A4 — the multiplicity of the composite end does not exceed 1;
+  A5 — every association has a name and multiplicities at both ends.
 
-Використання:  python check_domain_model.py <model.puml>
-Код повернення: 0 — порушень немає, 1 — є порушення.
+Usage:  python check_domain_model.py <model.puml>
+Exit code: 0 — no violations, 1 — violations found.
 """
 import re
 import sys
@@ -68,38 +68,38 @@ def check(path):
             continue
         for mbr in members[c]:
             if "(" in mbr:
-                problems.append(("А1", f"{c}: операція «{mbr}» на рівні аналізу"))
+                problems.append(("A1", f"{c}: operation '{mbr}' at the analysis level"))
                 continue
             if mbr.startswith(VISIBILITY):
-                problems.append(("А1", f"{c}: позначка видимості в «{mbr}»"))
+                problems.append(("A1", f"{c}: visibility mark in '{mbr}'"))
             mbr_clean = mbr.lstrip("+-#~ ")
             if ":" not in mbr_clean:
-                problems.append(("А3", f"{c}: атрибут «{mbr_clean}» без типу"))
+                problems.append(("A3", f"{c}: attribute '{mbr_clean}' has no type"))
                 continue
             name, typ = [s.strip() for s in mbr_clean.split(":", 1)]
-            typ = re.sub(r"\[.*\]|\{.*\}", "", typ).strip()  # прибрати кратність і модифікатори
+            typ = re.sub(r"\[.*\]|\{.*\}", "", typ).strip()  # strip multiplicity and modifiers
             if re.search(r"Id$|ID$", name):
-                problems.append(("А2", f"{c}.{name}: зовнішній ключ замість асоціації"))
+                problems.append(("A2", f"{c}.{name}: foreign key instead of an association"))
             if typ in model_classes:
-                problems.append(("А2", f"{c}.{name}: тип «{typ}» — клас моделі (дублює асоціацію)"))
+                problems.append(("A2", f"{c}.{name}: type '{typ}' is a model class (duplicates an association)"))
             elif typ not in PRIMITIVES and typ not in datatypes:
-                problems.append(("А3", f"{c}.{name}: тип «{typ}» не оголошено в моделі"))
+                problems.append(("A3", f"{c}.{name}: type '{typ}' is not declared in the model"))
     for left, lmult, arrow, rmult, right, label in assocs:
         if arrow.endswith("|>") or arrow.startswith("<|"):
             continue
         if arrow.startswith(".") or "." in arrow:
-            problems.append(("А1", f"{left} {arrow} {right}: залежність — елемент проєктної моделі"))
+            problems.append(("A1", f"{left} {arrow} {right}: a dependency is a design model element"))
             continue
         if arrow.endswith(">") or arrow.startswith("<"):
-            problems.append(("А1", f"{left} {arrow} {right}: навігована асоціація"))
+            problems.append(("A1", f"{left} {arrow} {right}: navigable association"))
         if arrow.startswith("*") and (upper_bound(lmult) or 1) > 1:
-            problems.append(("А4", f"{left} *-- {right}: кратність композита «{lmult}» > 1"))
+            problems.append(("A4", f"{left} *-- {right}: composite multiplicity '{lmult}' > 1"))
         if arrow.endswith("*") and (upper_bound(rmult) or 1) > 1:
-            problems.append(("А4", f"{left} --* {right}: кратність композита «{rmult}» > 1"))
+            problems.append(("A4", f"{left} --* {right}: composite multiplicity '{rmult}' > 1"))
         if not label:
-            problems.append(("А5", f"{left} — {right}: асоціація без назви"))
+            problems.append(("A5", f"{left} — {right}: association without a name"))
         if not lmult or not rmult:
-            problems.append(("А5", f"{left} — {right}: не вказано кратність на одному з кінців"))
+            problems.append(("A5", f"{left} — {right}: multiplicity missing at one end"))
     return classes, assocs, problems
 
 
@@ -107,12 +107,12 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     path = sys.argv[1]
     classes, assocs, problems = check(path)
-    print(f"Модель: {path}")
-    print(f"Класифікаторів: {len(classes)}; асоціацій і зв'язків: {len(assocs)}")
+    print(f"Model: {path}")
+    print(f"Classifiers: {len(classes)}; associations and links: {len(assocs)}")
     if not problems:
-        print("Порушень перевірок А1–А5 не виявлено.")
+        print("No violations of checks A1–A5 found.")
         sys.exit(0)
-    print(f"Виявлено порушень: {len(problems)}")
+    print(f"Violations found: {len(problems)}")
     for code, msg in sorted(problems):
         print(f"  [{code}] {msg}")
     sys.exit(1)

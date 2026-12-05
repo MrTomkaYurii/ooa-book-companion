@@ -14,6 +14,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "tools/frozen-uk"))
 sys.path.insert(0, str(HERE.parents[1] / "common"))
 sys.stdout.reconfigure(encoding="utf-8")
 import json  # noqa: E402
@@ -50,7 +51,7 @@ BASE = f"""РОЛЬ: Ти — аналітик, що будує модель п�
 
 
 def oracles(path):
-    a = subprocess.run([sys.executable, str(ROOT / "tools/check_domain_model.py"), str(path)], capture_output=True,
+    a = subprocess.run([sys.executable, str(ROOT / "tools/frozen-uk/check_domain_model.py"), str(path)], capture_output=True,
                        encoding="utf-8").stdout
     g = subprocess.run([sys.executable, str(ROOT / "tools/model_grounding.py"), str(path), *map(str, TEXTS),
                         "--glossary", str(GLOSSARY)], capture_output=True, encoding="utf-8").stdout

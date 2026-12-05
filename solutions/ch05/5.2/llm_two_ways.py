@@ -17,6 +17,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(HERE.parents[1] / "common"))
 sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, str(ROOT / "tools/frozen-uk"))
 from check_domain_model import check, parse  # noqa: E402
 from llm import ask, code_block  # noqa: E402
 from model_diff import ATTR_RE  # noqa: E402

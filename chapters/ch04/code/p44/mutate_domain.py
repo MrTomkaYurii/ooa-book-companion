@@ -48,8 +48,8 @@ MUT = [
 def counts(path):
     a = subprocess.run([sys.executable, str(ROOT / "tools/check_domain_model.py"), str(path)],
                        capture_output=True, text=True, encoding="utf-8")
-    na = len(re.findall(r"^\s*\[?А\d", a.stdout, re.M)) or (0 if "не виявлено" in a.stdout else
-                                                          len([l for l in a.stdout.splitlines() if "А" in l[:8]]))
+    na = len(re.findall(r"^\s*\[?A\d", a.stdout, re.M)) or (0 if "No violations" in a.stdout else
+                                                          len([l for l in a.stdout.splitlines() if "A" in l[:8]]))
     g = subprocess.run([sys.executable, str(ROOT / "tools/model_grounding.py"), str(path)] + TEXTS,
                        capture_output=True, text=True, encoding="utf-8")
     m = re.search(r"Г1 — (\d+), Г2 — (\d+), Г3 — (\d+)", g.stdout)
