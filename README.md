@@ -14,9 +14,9 @@ The running case is a food ordering and delivery platform. Its domain model evol
 | `main` | English | English documentation and solution texts (see *Translation status*) |
 | [`uk`](../../tree/uk) | Ukrainian | Full Ukrainian version, matching the book |
 
-Identifiers in code and models (`Замовлення` = Order, `Гроші` = Money, `Оплата` = Payment, …) are kept in Ukrainian on both branches so that they match the listings in the book. The same applies to **code comments, tool output, scenario files, use case specifications, ADRs and other files that the tools read**: translating them would break the match with the book or the parsers.
+On `main` the identifiers, code comments, tool output and the files the tools read are in English and follow the listings of the English edition of the book. The `uk` branch keeps the Ukrainian versions.
 
-**Translation in progress.** The code is being translated into English; inputs of the LLM experiments stay Ukrainian so that the recorded runs (`runs/` folders) are scored as in the book: the runs themselves, the reference models and the checker variants used to score them. Frozen copies of checkers that have an English version are in `frozen-uk/` folders (`tools/frozen-uk/` and `chapters/ch02/code/frozen-uk/`, the Ukrainian chapter 2 models that later chapters and solutions still use). Chapter 2 code, models and figure sources are translated, except the corpus statistics, modeling profile and tool-criteria files read by shared tools that are not yet translated.
+**What stays Ukrainian on `main`.** Experiments with a language model and exercises that analyse Ukrainian text keep their Ukrainian inputs, so that the recorded runs (`runs/` folders) are scored as in the book: the runs themselves, the reference models and the checker variants used to score them (files and folders marked `uk`, such as `frozen-uk/`). Where this applies, the solution says **FOR UKRAINIAN TEXT**.
 
 ## Layout
 
@@ -44,7 +44,7 @@ Core tools:
 | `tools/ssd_check.py`, `tools/ocl_mini.py` | system sequence diagrams and contracts, minimal OCL interpreter | 6–8 |
 | `tools/model_evolution.py` | change classification and consistency after model evolution | 5, 6, 8 |
 | `chapters/ch07/code/p73/model_validate.py`, `gen_checks.py` | consistency, reachability, coverage; generated checks | 7, 8 |
-| `chapters/ch08/code/p81/grasp_check.py` | GRASP responsibility-assignment rules К1, П1, Т1, Е1, З1 | 8, 9 |
+| `chapters/ch08/code/p81/grasp_check.py` | GRASP responsibility-assignment rules K1, R1, C1, E1, V1 | 8, 9 |
 | `chapters/ch08/code/p83/consistency.py` | model–code consistency at three levels | 8, 9 |
 
 ## Requirements
