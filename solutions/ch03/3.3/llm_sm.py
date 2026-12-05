@@ -1,51 +1,51 @@
-"""Завдання 3.3-5. Автомат станів замовлення від LLM: матриця «стан × подія» проти лістингу 3.15.
+"""Exercise 3.3-5. The order state machine from an LLM: the "state x event" matrix against listing 3.15.
 
-  python solutions/ch03/3.3/llm_sm.py     — 3 прогони (кеш у runs/) і порівняння
+  python solutions/ch03/3.3/llm_sm.py     - 3 runs (cache in runs/) and the comparison
 
-Назви станів і подій задано в запиті, інакше матриці непорівнювані. Бізнес-правила описано природною мовою.
-Еталон — order_states_exec_v2.puml. Порівнюються 30 клітинок і дії (ефекти переходів, entry, exit).
+State and event names are given in the request, otherwise the matrices are not comparable. Business rules are in
+natural language. The reference is order_states_exec_v2.puml. 30 cells and actions (transition effects, entry, exit) are compared.
 """
 import re
 import sys
 import tempfile
 from pathlib import Path
 
-ТУТ = Path(__file__).resolve().parent
-КОРІНЬ = ТУТ.parents[2]
-sys.path.insert(0, str(КОРІНЬ / "tools"))
-sys.path.insert(0, str(ТУТ.parents[1] / "common"))
-sys.path.insert(0, str(ТУТ / "frozen-uk"))  # FOR UKRAINIAN TEXT
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(HERE.parents[1] / "common"))
 sys.stdout.reconfigure(encoding="utf-8")
-import sm_exec_uk as sm_exec  # noqa: E402
-from conformance_uk import model_cell  # noqa: E402
+sys.path.insert(0, str(HERE))
+import sm_exec  # noqa: E402
+from conformance_v2 import model_cell  # noqa: E402
 from llm import ask, code_block  # noqa: E402
 
-STATES = ["створено", "оплачено", "готується", "готово", "переданоКурʼєру"]
-EVENTS = ["after(15 хв)", "курʼєрЗабрав", "платіжПідтверджено", "продавецьПрийняв", "підтвердитиДоставку", "скасувати"]
-PROMPT = """Побудуй автомат станів UML замовлення платформи доставки їжі в PlantUML.
-Стани (саме ці назви): створено, оплачено, готується, готово, переданоКурʼєру, доставлено, скасовано.
-Події (саме ці назви): платіжПідтверджено, продавецьПрийняв, курʼєрЗабрав, підтвердитиДоставку, скасувати,
-after(15 хв).
-Бізнес-правила:
-1. Нове замовлення має статус «створено»; товари резервуються.
-2. Якщо оплату не підтверджено за 15 хвилин, замовлення скасовується.
-3. Після підтвердження оплати продавця повідомляють; коли продавець прийняв замовлення, воно готується.
-4. Клієнт може скасувати замовлення, доки його не передано курʼєру. Після оплати клієнту повертають кошти;
-   якщо вже готували, продавцю компенсують витрати.
-5. Коли приготування завершилося, замовлення стає готовим. Курʼєр може забрати лише готове замовлення.
-6. Якщо курʼєр повідомив «забрав», поки замовлення ще готується, подію треба зберегти й обробити після готовності.
-7. Після передавання курʼєру клієнта повідомляють; доставку підтверджують, і замовлення завершується.
-8. Під час скасування резерв товарів знімається.
-Синтаксис: переходи «A --> B : подія / дія»; перехід за завершенням приготування — без події;
-дії стану — «state A : entry / дія» (також exit, do); відкладена подія — «state A : defer / подія».
-Назви дій: зарезервуватиТовари, зняттяРезерву, повідомитиПродавця, повідомитиКлієнта, повернутиКошти,
-компенсуватиПродавцю, приготування.
-Відповідь — лише PlantUML в одному блоці ```, без пояснень."""
+STATES = ["created", "paid", "preparing", "ready", "handedToCourier"]
+EVENTS = ["after(15 min)", "courierPickedUp", "paymentConfirmed", "merchantAccepted", "confirmDelivery", "cancel"]
+PROMPT = """Build a UML state machine of an order of a food delivery platform in PlantUML.
+States (exactly these names): created, paid, preparing, ready, handedToCourier, delivered, cancelled.
+Events (exactly these names): paymentConfirmed, merchantAccepted, courierPickedUp, confirmDelivery, cancel,
+after(15 min).
+Business rules:
+1. A new order has the status "created"; the products are reserved.
+2. If the payment is not confirmed within 15 minutes, the order is cancelled.
+3. After the payment is confirmed the merchant is notified; when the merchant accepts the order, it is being prepared.
+4. The customer may cancel the order until it is handed to the courier. After payment the money is refunded;
+   if cooking has started, the merchant is compensated.
+5. When cooking completes, the order becomes ready. The courier may pick up only a ready order.
+6. If the courier reports "picked up" while the order is still being prepared, the event must be kept and handled after it is ready.
+7. After handing over to the courier the customer is notified; the delivery is confirmed and the order is finished.
+8. On cancellation the product reservation is released.
+Syntax: transitions "A --> B : event / action"; the transition on completion of cooking has no event;
+state actions "state A : entry / action" (also exit, do); a deferred event "state A : defer / event".
+Action names: reserveProducts, releaseReservation, notifyMerchant, notifyCustomer, refundMoney,
+compensateMerchant, cooking.
+Answer with PlantUML only in a single ``` block, without explanations."""
 
 
 def normalize(text):
-    """Коректний PlantUML, якого не розуміє спрощений розбір sm_exec: псевдоніми «state "назва" as id»
-    і дії стану без слова state. Зміст моделі не змінюється."""
+    """Valid PlantUML that the simplified parser of sm_exec does not understand: aliases 'state "name" as id'
+    and state actions without the word state. The content of the model does not change."""
     alias = dict((a, n) for n, a in re.findall(r'^\s*state\s+"([^"]+)"\s+as\s+(\w+)', text, re.M))
     out = []
     for line in text.splitlines():
@@ -70,26 +70,26 @@ def actions(trans, behav):
 
 def cell(trans, behav, s, e):
     kind, target = model_cell(trans, behav, s, e)
-    return {"перехід": target, "відкинуто": "—", "відкладено": "відкл."}[kind]
+    return {"transition": target, "discarded": "-", "deferred": "defer"}[kind]
 
 
-gold_t, gold_b = sm_exec.load(КОРІНЬ / "chapters/ch03/code/frozen-uk/order_states_exec_v2.puml")
+gold_t, gold_b = sm_exec.load(ROOT / "chapters/ch03/code/order_states_exec_v2.puml")
 gold = {(s, e): cell(gold_t, gold_b, s, e) for s in STATES for e in EVENTS}
 for seed in (1, 2, 3):
-    rec = ask(ТУТ, f"sm_s{seed}", PROMPT, seed=seed)
+    rec = ask(HERE, f"sm_s{seed}", PROMPT, seed=seed)
     f = Path(tempfile.mkdtemp()) / "sm.puml"
     text, aliases = normalize(code_block(rec["content"]))
     f.write_text(text, encoding="utf-8")
     trans, behav = sm_exec.load(f)
     got = {k: cell(trans, behav, *k) for k in gold}
     diffs = [k for k in gold if gold[k] != got[k]]
-    print(f"== прогін {seed}: переходів {len(trans)}; псевдонімів розгорнуто {aliases}; клітинок, що збігаються: {len(gold) - len(diffs)} з {len(gold)}")
+    print(f"== run {seed}: transitions {len(trans)}; aliases expanded {aliases}; matching cells: {len(gold) - len(diffs)} of {len(gold)}")
     for s, e in diffs:
-        print(f"   {s} × {e}: еталон {gold[(s, e)]}, LLM {got[(s, e)]}")
+        print(f"   {s} x {e}: reference {gold[(s, e)]}, LLM {got[(s, e)]}")
     guards = [t for t in trans if t["guard"]]
     completion = [(t["src"], t["dst"]) for t in trans if t["trigger"] == "" and t["src"] != "[*]" and t["dst"] != "[*]"]
-    print(f"   сторожових умов: {len(guards)}" + "".join(f" [{t['guard']}]" for t in guards)
-          + f"; переходи за завершенням: {completion}")
+    print(f"   guards: {len(guards)}" + "".join(f" [{t['guard']}]" for t in guards)
+          + f"; completion transitions: {completion}")
     (ge, gs), (le, ls) = actions(gold_t, gold_b), actions(trans, behav)
-    print(f"   ефекти переходів: еталон {len(ge)}, збіглося {len(ge & le)}; пропущено {sorted(ge - le)}; зайві {sorted(le - ge)}")
-    print(f"   дії станів: еталон {len(gs)}, збіглося {len(gs & ls)}; пропущено {sorted(gs - ls)}; зайві {sorted(ls - gs)}")
+    print(f"   transition effects: reference {len(ge)}, matched {len(ge & le)}; missed {sorted(ge - le)}; extra {sorted(le - ge)}")
+    print(f"   state actions: reference {len(gs)}, matched {len(gs & ls)}; missed {sorted(gs - ls)}; extra {sorted(ls - gs)}")

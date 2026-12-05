@@ -1,6 +1,4 @@
 // Exercise 3.1-6. Checks the LLM-generated profile and tries to apply it to the case model.
-// FOR UKRAINIAN TEXT: the recorded LLM profiles were requested in Ukrainian, so the model is the frozen
-// Ukrainian domain_v2.uml and the package and class are looked up by their Ukrainian names.
 // Usage: java CheckProfile <profile.uml> <domain.uml>
 import java.nio.file.Path;
 import java.util.*;
@@ -58,9 +56,9 @@ public class CheckProfile {
             Model m = (Model) rs.getResource(URI.createFileURI(Path.of(args[1]).toAbsolutePath().toString()), true)
                     .getContents().get(0);
             m.applyProfile(pr);
-            Type order = m.getNestedPackage("МодельПредметноїОбласті").getOwnedType("Замовлення");
+            Type order = m.getNestedPackage("DomainModel").getOwnedType("Order");
             List<String> ok = order.getApplicableStereotypes().stream().map(Stereotype::getName).toList();
-            System.out.println("5. defining and applying the profile: yes; applicable to class Замовлення (Order): " + ok);
+            System.out.println("5. defining and applying the profile: yes; applicable to class Order: " + ok);
         } catch (Exception e) {
             System.out.println("5. defining or applying the profile: NO — " + cut(e.getClass().getSimpleName() + ": " + e.getMessage()));
         }
