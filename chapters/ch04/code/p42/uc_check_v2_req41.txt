@@ -16,6 +16,5 @@ Use case model: subject "Delivery platform"; actors 6, use cases 13, association
       UC7 "Mark order ready": no system requirement refers to the use case
       UC8 "Pick up order": no system requirement refers to the use case
       UC11 "Identify order": no system requirement refers to the use case
-[NO ] UR10: findings 1
-      actor "Mapping service" is neither a stakeholder nor an external system of the architecture description
-Summary: findings 9; use cases with requirements 5 of 13
+[yes] UR10: findings 0
+Summary: findings 8; use cases with requirements 5 of 13

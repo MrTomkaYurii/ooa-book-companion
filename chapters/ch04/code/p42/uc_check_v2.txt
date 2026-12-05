@@ -8,6 +8,5 @@ Use case model: subject "Delivery platform"; actors 6, use cases 13, association
 [yes] UR7: findings 0
 [yes] UR8: findings 0
 [yes] UR9: findings 0
-[NO ] UR10: findings 1
-      actor "Mapping service" is neither a stakeholder nor an external system of the architecture description
-Summary: findings 1; use cases with requirements 13 of 13
+[yes] UR10: findings 0
+Summary: findings 0; use cases with requirements 13 of 13
