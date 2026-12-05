@@ -174,7 +174,7 @@
     {
       "назва": "В3 компоненти ↔ проєктні класи UC1",
       "вид": "елементи",
-      "джерело": "../../../../chapters/ch01/code/p14/design_uc1_classes.puml",
+      "джерело": "../../../../chapters/ch01/code/frozen-uk/design_uc1_classes.puml",
       "відбір": {
         "regex": "^\\s*class\\s+(\\S+)\\s+<<(?:control|repository)>>"
       },
