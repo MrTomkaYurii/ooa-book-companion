@@ -17,7 +17,7 @@ sys.path.insert(0, str(HERE.parents[1] / "common"))
 sys.stdout.reconfigure(encoding="utf-8")
 from llm import ask, code_block  # noqa: E402
 
-V1 = ROOT / "chapters/ch04/code/p41/requirements_v1.json"
+V1 = ROOT / "chapters/ch04/code/frozen-uk/requirements_v1.json"
 spec = json.loads(V1.read_text(encoding="utf-8"))
 texts = "\n".join(f"{r['id']}: {r['текст']}" for r in spec["системні_вимоги"])
 PROMPT = f"""Перепиши системні вимоги платформи замовлення та доставки їжі за шаблонами EARS українською мовою.
@@ -31,7 +31,7 @@ PROMPT = f"""Перепиши системні вимоги платформи �
 
 
 def sections(path):
-    out = subprocess.run([sys.executable, str(ROOT / "tools/req_check.py"), str(path)], capture_output=True,
+    out = subprocess.run([sys.executable, str(ROOT / "tools/req_check_uk.py"), str(path)], capture_output=True,
                          encoding="utf-8").stdout.splitlines()
     return [x for x in out if re.match(r"\s+СВ-\S+ ДВ(1|2|3|4|5|6|9):", x)]
 
@@ -47,7 +47,7 @@ def language_issues(lines):
 base = sections(V1)
 print(f"Версія 1: мовних зауважень {len(base)}: {language_issues(base)}")
 v2 = {r["id"]: r["текст"] for r in
-      json.loads((ROOT / "chapters/ch04/code/p41/requirements_v2.json").read_text(encoding="utf-8"))["системні_вимоги"]}
+      json.loads((ROOT / "chapters/ch04/code/frozen-uk/requirements_v2.json").read_text(encoding="utf-8"))["системні_вимоги"]}
 for seed in (1, 2, 3):
     rec = ask(HERE, f"ears_s{seed}", PROMPT, seed=seed)
     answer = json.loads(code_block(rec["content"]))

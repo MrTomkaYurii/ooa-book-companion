@@ -1,22 +1,22 @@
-Специфікація: Вимоги до платформи замовлення та доставки їжі (ітерація 1), версія 2 (після перевірки і рецензування)
-Системних вимог 22, вимог зацікавлених сторін 10; елементів моделей: класифікаторів 14, атрибутів 27, станів 7, переходів 12, подій 6, обмежень OCL 5
-1. Атрибути вимог
-   [так] без зауважень 22 з 22
-2. Мовні критерії (нечіткі терміни)
-   [так] без зауважень 22 з 22
-3. Формулювання і шаблон
-   [так] без зауважень 22 з 22
-   розпізнані шаблони EARS: подієва (Коли…) — 9; повсюдна — 8; станова (Поки…) — 3; небажана поведінка (Якщо…, то…) — 2
-4. Одиничність
-   [так] без зауважень 22 з 22
-5. Вимірюваність вимог якості
-   [так] без зауважень 22 з 22
-6. Трасування до моделей ООА
-   [так] без зауважень 22 з 22
-7. Узгодженість з автоматом станів
-   [так] без зауважень 22 з 22
-8. Набір вимог
-   [так] прогалин і порушень набору: 0
-9. Зворотне трасування автомата станів (інформативно)
-   [інфо] переходів без жодної вимоги: 1 з 9 (готується->готово)
-Підсумок: вимог без зауважень 22 з 22; зауважень 0; 
+Specification: Requirements for the food ordering and delivery platform (iteration 1), version 2 (after checking and review)
+System requirements 22, stakeholder requirements 10; model elements: classifiers 14, attributes 27, states 7, transitions 12, events 6, OCL constraints 5
+1. Requirement attributes
+   [yes] without findings 22 of 22
+2. Language criteria (vague terms)
+   [yes] without findings 22 of 22
+3. Wording and template
+   [yes] without findings 22 of 22
+   recognised EARS patterns: event-driven (When…) — 9; ubiquitous — 8; state-driven (While…) — 3; unwanted behaviour (If…, then…) — 2
+4. Singularity
+   [yes] without findings 22 of 22
+5. Measurability of quality requirements
+   [yes] without findings 22 of 22
+6. Traceability to the OOA models
+   [yes] without findings 22 of 22
+7. Consistency with the state machine
+   [yes] without findings 22 of 22
+8. Requirement set
+   [yes] gaps and violations of the set: 0
+9. Backward traceability of the state machine (informative)
+   [info] transitions without any requirement: 1 of 9 (preparing->ready)
+Summary: requirements without findings 22 of 22; findings 0; 

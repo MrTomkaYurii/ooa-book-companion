@@ -1,6 +1,6 @@
 {
- "версія": "2 (після перевірки і рецензування)",
- "вимог": 22,
- "без_зауважень": 22,
- "дефекти": {}
+ "version": "2 (after checking and review)",
+ "requirements": 22,
+ "without_findings": 22,
+ "defects": {}
 }

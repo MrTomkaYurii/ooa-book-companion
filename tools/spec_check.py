@@ -21,7 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from sm_exec import load as load_sm  # noqa: E402
 from uc_check import parse as parse_uc  # noqa: E402
-from req_check import VAGUE, NONSINGULAR  # noqa: E402
+from req_check_uk import VAGUE, NONSINGULAR  # noqa: E402
 
 UI = re.compile(r"\b(?:натиска\w*|кнопк\w*|екран\w*|вводить|клацає|меню|форм[уаиі])\b|баз[іуа] даних", re.I)
 SECTIONS = ["Рівень", "Основний актор", "Зацікавлені сторони та інтереси", "Передумови", "Мінімальні гарантії",
