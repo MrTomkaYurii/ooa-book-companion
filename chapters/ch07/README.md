@@ -10,6 +10,10 @@ Artefacts of the running case (a food ordering and delivery platform) and the so
 - 7.4. Generating OCL with large language models
 - 7.5. Research 2022–2026: OCL generation, oracles and model checking
 
+## Language of the files
+
+`p71/`–`p73/` are in English. `p74/` is a recorded experiment with a language model on the **Ukrainian** model and specifications (its prompts and answers cannot be translated without re-running it), so it stays **for Ukrainian text** and reads the frozen copies `p71-uk/`–`p73-uk/`.
+
 ## Contents of `code/`
 
 - `p71/` — 17 files (section 7.1)

@@ -1,4 +1,7 @@
-"""Підрозділ 7.4. Зведений аналіз результатів експерименту (за eval_summary.json і журналами runs/).
+"""FOR UKRAINIAN TEXT: the recorded experiment works on the Ukrainian model, specifications and logs (runs/);
+it uses the frozen Ukrainian files of sections 7.1–7.3 (p71-uk, p72-uk, p73-uk). Messages are Ukrainian.
+
+Підрозділ 7.4. Зведений аналіз результатів експерименту (за eval_summary.json і журналами runs/).
 
   python -I chapters/ch07/code/p74/analyze.py
 Виводить: типологію помилок дійсності (усі недійсні відповіді), ефект ремонту, стабільність повторів,
