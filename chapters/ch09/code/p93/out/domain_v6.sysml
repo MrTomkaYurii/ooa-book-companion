@@ -1,275 +1,275 @@
-package Доставка {
+package Delivery {
     private import ScalarValues::*;
 
-    enum def СтатусЗамовлення { enum створено; enum оплачено; enum готується; enum готово; enum переданоКурʼєру; enum доставлено; enum скасовано; }
-    enum def ВидПлатежу { enum оплата; enum повернення; }
-    enum def Транспорт { enum пішки; enum велосипед; enum автомобіль; }
-    enum def СпосібОплати { enum картка; enum готівка; enum гаманець; }
+    enum def OrderStatus { enum created; enum paid; enum preparing; enum ready; enum handedToCourier; enum delivered; enum cancelled; }
+    enum def PaymentKind { enum payment; enum refund; }
+    enum def VehicleType { enum foot; enum bicycle; enum car; }
+    enum def PaymentMethod { enum card; enum cash; enum wallet; }
 
-    attribute def Адреса {
-        attribute місто : String;
-        attribute вулиця : String;
-        attribute будинок : String;
+    attribute def Address {
+        attribute city : String;
+        attribute street : String;
+        attribute building : String;
     }
-    attribute def Гроші {
-        attribute сума : Real;
-        attribute валюта : String;
+    attribute def Money {
+        attribute total : Real;
+        attribute currency : String;
     }
-    attribute def ДатаЧас {
-        attribute значення : String;
+    attribute def DateTime {
+        attribute value : String;
     }
-    attribute def КодЗамовлення {
-        attribute значення : String;
-    }
-
-    part def Клієнт {
-        attribute імʼя : String;
-        attribute телефон : String;
-        ref part замовлення : Замовлення[0..*];  // «оформлює»
-    }
-    part def Замовлення {
-        attribute код : КодЗамовлення;
-        attribute номер : String;
-        attribute часСтворення : ДатаЧас;
-        attribute спосібОплати : СпосібОплати;
-        attribute статус : СтатусЗамовлення default створено;
-        attribute сума : Гроші;  // похідний (/): вираз — рішення аналітика
-        ref part клієнт : Клієнт;  // «оформлює»
-        ref part продавець : Продавець;  // «розміщене в»
-        part позиції : ПозиціяЗамовлення[1..*];  // композиція «містить»
-        ref part платежі : Платіж[0..*];  // «оплачується»
-        ref part доставка : Доставка;  // «доставляється»
-        assert constraint І1_непорожнє { позиції->notEmpty() }  // перевірити
-        assert constraint І2_кількістьДодатна { позиції->forAll {in п; п.кількість > 0} }  // перевірити
-        assert constraint І3_ціниНевідʼємні { позиції->forAll {in п; п.ціна.сума >= 0} }  // перевірити
-        assert constraint В6_мінімальнаСума { сумаЗначення >= продавець.мінімальнаСума.сума }  // перевірити
-        assert constraint В7_однаВалюта { позиції->forAll {in п; п.ціна.валюта == продавець.мінімальнаСума.валюта} and платежі->forAll {in п; п.сума.валюта == продавець.мінімальнаСума.валюта} }  // перевірити
-        assert constraint Г1_готівкаБезПлатежуДоВручення { (спосібОплати == СпосібОплати::готівка and статус != СтатусЗамовлення::доставлено) implies платежі->isEmpty() }  // перевірити
-        assert constraint П1_поверненняНеБільшеОплати { платежі->select {in п; п.вид == ВидПлатежу::повернення}->collect {in п; п.сума.сума}->sum() <= платежі->select {in п; п.вид == ВидПлатежу::оплата}->collect {in п; п.сума.сума}->sum() }  // перевірити
-        assert constraint П2_скасованеБезСписання { статус == СтатусЗамовлення::скасовано implies платежі->select {in п; п.вид == ВидПлатежу::повернення}->collect {in п; п.сума.сума}->sum() == платежі->select {in п; п.вид == ВидПлатежу::оплата}->collect {in п; п.сума.сума}->sum() }  // перевірити
-        assert constraint Ж1_курʼєрПісляГотовності { (статус == СтатусЗамовлення::готово or статус == СтатусЗамовлення::переданоКурʼєру or статус == СтатусЗамовлення::доставлено) implies доставка.курʼєр != null }  // перевірити
-        assert constraint Ж2_доставленеМаєЧас { статус == СтатусЗамовлення::доставлено implies доставка.фактичнийЧас != null }  // перевірити
-        assert constraint Ж3_часЛишеДоставленого { доставка.фактичнийЧас != null implies статус == СтатусЗамовлення::доставлено }  // перевірити
-        assert constraint Ж4_скасованеБезКурʼєра { статус == СтатусЗамовлення::скасовано implies доставка.курʼєр == null }  // перевірити
-        assert constraint Ж5_онлайнОплаченоПовністю { (спосібОплати != СпосібОплати::готівка and статус != СтатусЗамовлення::створено and статус != СтатусЗамовлення::скасовано) implies платежі->select {in п; п.вид == ВидПлатежу::оплата}->collect {in п; п.сума.сума}->sum() == сумаЗначення }  // перевірити
-        assert constraint Ж6_готівкаПісляВручення { (спосібОплати == СпосібОплати::готівка and статус == СтатусЗамовлення::доставлено) implies платежі->select {in п; п.вид == ВидПлатежу::оплата}->collect {in п; п.сума.сума}->sum() == сумаЗначення }  // перевірити
-        // НЕ ПЕРЕНЕСЕНО У1_унікальнийНомер: квантор за екстенсіоналом класу — немає прямого відповідника
-        // НЕ ПЕРЕНЕСЕНО У2_унікальнийКод: квантор за екстенсіоналом класу — немає прямого відповідника
-        assert constraint Ж7_курʼєрНеРаншеПриготування { доставка.курʼєр != null implies (статус == СтатусЗамовлення::готується or статус == СтатусЗамовлення::готово or статус == СтатусЗамовлення::переданоКурʼєру or статус == СтатусЗамовлення::доставлено) }  // перевірити
-        assert constraint Ж8_створенеБезПлатежів { статус == СтатусЗамовлення::створено implies платежі->isEmpty() }  // перевірити
-        assert constraint Ж9_оплаченоЛишеОнлайн { статус == СтатусЗамовлення::оплачено implies спосібОплати != СпосібОплати::готівка }  // перевірити
-        assert constraint П3_поверненняЛишеСкасованого { платежі->exists {in п; п.вид == ВидПлатежу::повернення} implies статус == СтатусЗамовлення::скасовано }  // перевірити
-    }
-    part def ПозиціяЗамовлення {
-        attribute кількість : Integer;
-        attribute ціна : Гроші;
-        ref part замовлення : Замовлення;  // «містить»
-        ref part товар : Товар;  // «стосується»
-    }
-    part def Товар {
-        attribute назва : String;
-        attribute ціна : Гроші;
-        ref part позиції : ПозиціяЗамовлення[0..*];  // «стосується»
-        ref part продавець : Продавець;  // «пропонує»
-    }
-    part def Продавець {
-        attribute назва : String;
-        attribute адреса : Адреса;
-        attribute мінімальнаСума : Гроші;
-        ref part замовлення : Замовлення[0..*];  // «розміщене в»
-        part товари : Товар[0..*];  // композиція «пропонує»
-    }
-    part def Платіж {
-        attribute вид : ВидПлатежу;
-        attribute сума : Гроші;
-        attribute час : ДатаЧас;
-        ref part замовлення : Замовлення;  // «оплачується»
-        assert constraint Т2_платіжНеРаншеОформлення { час.значення >= замовлення.часСтворення.значення }  // перевірити
-    }
-    part def Доставка {
-        attribute адреса : Адреса;
-        attribute плановийЧас : ДатаЧас;
-        attribute фактичнийЧас : ДатаЧас[0..1];
-        ref part замовлення : Замовлення;  // «доставляється»
-        ref part курʼєр : Курʼєр[0..1];  // «виконується»
-        assert constraint Д1а_фактичнийПісляОформлення { фактичнийЧас != null implies фактичнийЧас.значення > замовлення.часСтворення.значення }  // перевірити
-        assert constraint Т1_плановийПісляОформлення { плановийЧас.значення > замовлення.часСтворення.значення }  // перевірити
-    }
-    part def Курʼєр {
-        attribute імʼя : String;
-        attribute транспорт : Транспорт;
-        ref part доставки : Доставка[0..*];  // «виконується»
-        assert constraint Кр1_неБільшеОднієїАктивної { доставки->select {in д; д.фактичнийЧас == null}->size() <= 1 }  // перевірити
+    attribute def OrderCode {
+        attribute value : String;
     }
 
-    state def ЖиттєвийЦиклЗамовлення {
-        entry; then ДоПриготування;
-        state ДоПриготування {
-            entry; then створено;
-            state створено {
-                entry action зарезервуватиТовари;
+    part def Customer {
+        attribute name : String;
+        attribute phone : String;
+        ref part order : Order[0..*];  // "places"
+    }
+    part def Order {
+        attribute code : OrderCode;
+        attribute number : String;
+        attribute createdAt : DateTime;
+        attribute paymentMethod : PaymentMethod;
+        attribute status : OrderStatus default created;
+        attribute total : Money;  // derived (/): the expression is the analyst's decision
+        ref part customer : Customer;  // "places"
+        ref part merchant : Merchant;  // "placed at"
+        part items : OrderItem[1..*];  // composition "contains"
+        ref part payments : Payment[0..*];  // "paid by"
+        ref part delivery : Delivery;  // "delivered by"
+        assert constraint I1_notEmpty { items->notEmpty() }  // check
+        assert constraint I2_positiveQty { items->forAll {in i; i.qty > 0} }  // check
+        assert constraint I3_nonNegativePrices { items->forAll {in i; i.price.total >= 0} }  // check
+        assert constraint B6_minOrder { totalValue >= merchant.minOrder.total }  // check
+        assert constraint B7_oneCurrency { items->forAll {in i; i.price.currency == merchant.minOrder.currency} and payments->forAll {in p; p.amount.currency == merchant.minOrder.currency} }  // check
+        assert constraint G1_cashNoPaymentBeforeHandover { (paymentMethod == PaymentMethod::cash and status != OrderStatus::delivered) implies payments->isEmpty() }  // check
+        assert constraint P1_refundNotAbovePayment { payments->select {in p; p.kind == PaymentKind::refund}->collect {in p; p.amount.total}->sum() <= payments->select {in p; p.kind == PaymentKind::payment}->collect {in p; p.amount.total}->sum() }  // check
+        assert constraint P2_cancelledWithoutCharge { status == OrderStatus::cancelled implies payments->select {in p; p.kind == PaymentKind::refund}->collect {in p; p.amount.total}->sum() == payments->select {in p; p.kind == PaymentKind::payment}->collect {in p; p.amount.total}->sum() }  // check
+        assert constraint G1_courierAfterReady { (status == OrderStatus::ready or status == OrderStatus::handedToCourier or status == OrderStatus::delivered) implies delivery.courier != null }  // check
+        assert constraint G2_deliveredHasTime { status == OrderStatus::delivered implies delivery.actualTime != null }  // check
+        assert constraint G3_timeOnlyWhenDelivered { delivery.actualTime != null implies status == OrderStatus::delivered }  // check
+        assert constraint G4_cancelledWithoutCourier { status == OrderStatus::cancelled implies delivery.courier == null }  // check
+        assert constraint G5_onlinePaidInFull { (paymentMethod != PaymentMethod::cash and status != OrderStatus::created and status != OrderStatus::cancelled) implies payments->select {in p; p.kind == PaymentKind::payment}->collect {in p; p.amount.total}->sum() == totalValue }  // check
+        assert constraint G6_cashAfterHandover { (paymentMethod == PaymentMethod::cash and status == OrderStatus::delivered) implies payments->select {in p; p.kind == PaymentKind::payment}->collect {in p; p.amount.total}->sum() == totalValue }  // check
+        // NOT CARRIED OVER U1_uniqueNumber: quantifier over the class extent — no direct counterpart
+        // NOT CARRIED OVER U2_uniqueCode: quantifier over the class extent — no direct counterpart
+        assert constraint G7_courierNotBeforePreparing { delivery.courier != null implies (status == OrderStatus::preparing or status == OrderStatus::ready or status == OrderStatus::handedToCourier or status == OrderStatus::delivered) }  // check
+        assert constraint G8_createdWithoutPayments { status == OrderStatus::created implies payments->isEmpty() }  // check
+        assert constraint G9_paidOnlyOnline { status == OrderStatus::paid implies paymentMethod != PaymentMethod::cash }  // check
+        assert constraint P3_refundOnlyWhenCancelled { payments->exists {in p; p.kind == PaymentKind::refund} implies status == OrderStatus::cancelled }  // check
+    }
+    part def OrderItem {
+        attribute qty : Integer;
+        attribute price : Money;
+        ref part order : Order;  // "contains"
+        ref part product : Product;  // "applies"
+    }
+    part def Product {
+        attribute name : String;
+        attribute price : Money;
+        ref part items : OrderItem[0..*];  // "applies"
+        ref part merchant : Merchant;  // "offers"
+    }
+    part def Merchant {
+        attribute name : String;
+        attribute address : Address;
+        attribute minOrder : Money;
+        ref part order : Order[0..*];  // "placed at"
+        part products : Product[0..*];  // composition "offers"
+    }
+    part def Payment {
+        attribute kind : PaymentKind;
+        attribute amount : Money;
+        attribute time : DateTime;
+        ref part order : Order;  // "paid by"
+        assert constraint T2_paymentNotBeforePlacing { time.value >= order.createdAt.value }  // check
+    }
+    part def Delivery {
+        attribute address : Address;
+        attribute plannedTime : DateTime;
+        attribute actualTime : DateTime[0..1];
+        ref part order : Order;  // "delivered by"
+        ref part courier : Courier[0..1];  // "performed by"
+        assert constraint D1a_actualAfterPlaced { actualTime != null implies actualTime.value > order.createdAt.value }  // check
+        assert constraint T1_plannedAfterPlacing { plannedTime.value > order.createdAt.value }  // check
+    }
+    part def Courier {
+        attribute name : String;
+        attribute transport : VehicleType;
+        ref part deliveries : Delivery[0..*];  // "performed by"
+        assert constraint Cr1_atMostOneActive { deliveries->select {in d; d.actualTime == null}->size() <= 1 }  // check
+    }
+
+    state def OrderLifecycle {
+        entry; then BeforeCooking;
+        state BeforeCooking {
+            entry; then created;
+            state created {
+                entry action reserveProducts;
             }
-            state оплачено {
-                entry action повідомитиПродавця;
+            state paid {
+                entry action notifyMerchant;
             }
-            transition t3 first створено accept ПлатіжПідтверджено then оплачено;
+            transition t3 first created accept PaymentConfirmed then paid;
         }
-        state скасовано {
-            entry action зняттяРезерву;
+        state cancelled {
+            entry action releaseReservation;
         }
-        state Виконання parallel {
-            state Кухня {
-                entry; then готується;
-                state готується {
-                    exit action звільнитиКухню;
-                    // НЕ ПЕРЕНЕСЕНО: defer / курʼєрЗабрав — у SysML v2 немає відкладених подій
+        state Execution parallel {
+            state Kitchen {
+                entry; then preparing;
+                state preparing {
+                    exit action releaseKitchen;
+                    // NOT CARRIED OVER: defer / courierPickedUp — there are no deferred events
                 }
-                state готово;
-                transition t10 first готується accept ПродавецьПозначивГотовим then готово;
+                state ready;
+                transition t10 first preparing accept MerchantMarkedReady then ready;
             }
-            state Курʼєр {
-                entry; then пошукКурʼєра;
-                state пошукКурʼєра {
-                    entry action запропонуватиНайближчому;
+            state Courier {
+                entry; then courierSearch;
+                state courierSearch {
+                    entry action offerToNearest;
                 }
-                state курʼєрПризначений;
-                transition t12 first пошукКурʼєра accept ВідхилитиПризначення then пошукКурʼєра;
-                transition t13 first пошукКурʼєра accept after 2 [min] then пошукКурʼєра;
-                transition t14 first пошукКурʼєра accept ПрийнятиПризначення do action закріпитиКурʼєра then курʼєрПризначений;
+                state courierAssigned;
+                transition t12 first courierSearch accept RejectAssignment then courierSearch;
+                transition t13 first courierSearch accept after 2 [min] then courierSearch;
+                transition t14 first courierSearch accept AcceptAssignment do action bindCourier then courierAssigned;
             }
         }
-        state переданоКурʼєру {
-            entry action повідомитиКлієнта;
+        state handedToCourier {
+            entry action notifyCustomer;
         }
-        state доставлено;
-        transition t4 first ДоПриготування accept Скасувати then скасовано;
-        transition t5 first ДоПриготування::оплачено accept Скасувати do action повернутиКошти then скасовано;
-        transition t6 first ДоПриготування::створено accept after 15 [min] if спосібОплати != СпосібОплати::готівка then скасовано;
-        transition t7 first ДоПриготування::створено accept ПродавецьПрийняв if спосібОплати == СпосібОплати::готівка then Виконання;
-        transition t8 first ДоПриготування::оплачено accept ПродавецьПрийняв then Виконання;
-        transition t15 first Виконання accept КурʼєрЗабрав /* сторож за станами регіонів — рішення аналітика */ then переданоКурʼєру;
-        transition t16 first Виконання accept Скасувати do action компенсуватиПродавцю then скасовано;
-        transition t17 first переданоКурʼєру accept ПідтвердитиДоставку if спосібОплати == СпосібОплати::готівка do action зафіксуватиОплатуГотівкою then доставлено;
-        transition t18 first переданоКурʼєру accept ПідтвердитиДоставку if спосібОплати != СпосібОплати::готівка then доставлено;
-        transition t19 first доставлено then done;
-        transition t20 first скасовано then done;
+        state delivered;
+        transition t4 first BeforeCooking accept Cancel then cancelled;
+        transition t5 first BeforeCooking::paid accept Cancel do action refundMoney then cancelled;
+        transition t6 first BeforeCooking::created accept after 15 [min] if paymentMethod != PaymentMethod::cash then cancelled;
+        transition t7 first BeforeCooking::created accept MerchantAccepted if paymentMethod == PaymentMethod::cash then Execution;
+        transition t8 first BeforeCooking::paid accept MerchantAccepted then Execution;
+        transition t15 first Execution accept CourierPickedUp /* guard on region states — the analyst's decision */ then handedToCourier;
+        transition t16 first Execution accept Cancel do action compensateMerchant then cancelled;
+        transition t17 first handedToCourier accept ConfirmDelivery if paymentMethod == PaymentMethod::cash do action recordCashPayment then delivered;
+        transition t18 first handedToCourier accept ConfirmDelivery if paymentMethod != PaymentMethod::cash then delivered;
+        transition t19 first delivered then done;
+        transition t20 first cancelled then done;
     }
 
-    action def ОформитиЗамовлення {
-        in клієнт : Клієнт;
-        in продавець : Продавець;
-        in позиції : Позиція[1..*];
-        in адреса : Адреса;
-        in спосібОплати : СпосібОплати;
-        out result : Замовлення;
-        assert constraint П1_непорожнє { позиції->notEmpty() }  // pre; перевірити
-        assert constraint П2_одинПродавець { позиції->forAll {in е; е.товар.продавець == продавець} }  // pre; перевірити
-        assert constraint П3_кількістьДодатна { позиції->forAll {in е; е.кількість > 0} }  // pre; перевірити
-        assert constraint П4_мінімальнаСума { позиції->collect {in е; е.товар.ціна.сума * е.кількість}->sum() >= продавець.мінімальнаСума.сума }  // pre; перевірити
-        // НЕ ПЕРЕНЕСЕНО post Q1_новеЗамовлення: @pre/oclIsNew — немає прямого відповідника, рішення
-        // post Q2_позиціїЗкошика: { result.позиції->size() == позиції->size() } — місце (після дії) обирає аналітик
-        // post Q3_історичніЦіни: { result.позиції->forAll {in п; п.ціна.сума == п.товар.ціна.сума and п.ціна.валюта == п.товар.ціна.валюта} } — місце (після дії) обирає аналітик
-        // post Q4_доставкаБезКурʼєра: { result.доставка.адреса.місто == адреса.місто and result.доставка.адреса.вулиця == адреса.вулиця and result.доставка.адреса.будинок == адреса.будинок and result.доставка.курʼєр == null } — місце (після дії) обирає аналітик
-        // post Q5_звʼязки: { result.клієнт == клієнт and result.продавець == продавець and клієнт.замовлення->includes(result) } — місце (після дії) обирає аналітик
+    action def PlaceOrder {
+        in customer : Customer;
+        in merchant : Merchant;
+        in items : OrderItem[1..*];
+        in address : Address;
+        in paymentMethod : PaymentMethod;
+        out result : Order;
+        assert constraint R1_notEmpty { items->notEmpty() }  // pre; check
+        assert constraint R2_oneMerchant { items->forAll {in e; e.product.merchant == merchant} }  // pre; check
+        assert constraint R3_positiveQty { items->forAll {in e; e.qty > 0} }  // pre; check
+        assert constraint R4_minOrder { items->collect {in e; e.product.price.total * e.qty}->sum() >= merchant.minOrder.total }  // pre; check
+        // NOT CARRIED OVER post Q1_newOrder: @pre/oclIsNew — no direct counterpart, a decision
+        // post Q2_itemsFromCart: { result.items->size() == items->size() } — the analyst chooses the place (after the action)
+        // post Q3_historicalPrices: { result.items->forAll {in i; i.price.total == i.product.price.total and i.price.currency == i.product.price.currency} } — the analyst chooses the place (after the action)
+        // post Q4_deliveryWithoutCourier: { result.delivery.address.city == address.city and result.delivery.address.street == address.street and result.delivery.address.building == address.building and result.delivery.courier == null } — the analyst chooses the place (after the action)
+        // post Q5_links: { result.customer == customer and result.merchant == merchant and customer.order->includes(result) } — the analyst chooses the place (after the action)
     }
 
-    action def ОплатитиЗамовлення {
-        in замовлення : Замовлення;
-        assert constraint П1_створено { замовлення.статус == СтатусЗамовлення::створено }  // pre; перевірити
-        assert constraint П2_онлайн { замовлення.спосібОплати != СпосібОплати::готівка }  // pre; перевірити
+    action def PayOrder {
+        in order : Order;
+        assert constraint R1_created { order.status == OrderStatus::created }  // pre; check
+        assert constraint R2_online { order.paymentMethod != PaymentMethod::cash }  // pre; check
     }
 
-    action def ПлатіжПідтверджено {
-        in замовлення : Замовлення;
-        in сума : Real;
-        assert constraint П1_створено { замовлення.статус == СтатусЗамовлення::створено }  // pre; перевірити
-        assert constraint П2_онлайн { замовлення.спосібОплати != СпосібОплати::готівка }  // pre; перевірити
-        assert constraint П3_повнаСума { сума == замовлення.сумаЗначення }  // pre; перевірити
-        // post Q1_оплачено: { замовлення.статус == СтатусЗамовлення::оплачено } — місце (після дії) обирає аналітик
-        // НЕ ПЕРЕНЕСЕНО post Q2_платіж: @pre/oclIsNew — немає прямого відповідника, рішення
-        // post Q3_сума: { замовлення.платежі->select {in п; п.вид == ВидПлатежу::оплата}->collect {in п; п.сума.сума}->sum() == замовлення.сумаЗначення } — місце (після дії) обирає аналітик
+    action def PaymentConfirmed {
+        in order : Order;
+        in amount : Real;
+        assert constraint R1_created { order.status == OrderStatus::created }  // pre; check
+        assert constraint R2_online { order.paymentMethod != PaymentMethod::cash }  // pre; check
+        assert constraint R3_fullAmount { amount == order.totalValue }  // pre; check
+        // post Q1_paid: { order.status == OrderStatus::paid } — the analyst chooses the place (after the action)
+        // NOT CARRIED OVER post Q2_payment: @pre/oclIsNew — no direct counterpart, a decision
+        // post Q3_amount: { order.payments->select {in p; p.kind == PaymentKind::payment}->collect {in p; p.amount.total}->sum() == order.totalValue } — the analyst chooses the place (after the action)
     }
 
-    action def ПлатіжВідхилено {
-        in замовлення : Замовлення;
-        in причина : String;
-        assert constraint П1_створено { замовлення.статус == СтатусЗамовлення::створено }  // pre; перевірити
-        assert constraint П2_причина { причина.size() > 0 }  // pre; перевірити
+    action def PaymentDeclined {
+        in order : Order;
+        in reason : String;
+        assert constraint R1_created { order.status == OrderStatus::created }  // pre; check
+        assert constraint R2_reason { reason.size() > 0 }  // pre; check
     }
 
-    action def СкасуватиНеоплачене {
-        in замовлення : Замовлення;
-        assert constraint П1_створено { замовлення.статус == СтатусЗамовлення::створено }  // pre; перевірити
-        assert constraint П2_онлайн { замовлення.спосібОплати != СпосібОплати::готівка }  // pre; перевірити
-        // post Q1_скасовано: { замовлення.статус == СтатусЗамовлення::скасовано } — місце (після дії) обирає аналітик
-        // post Q2_безПлатежів: { замовлення.платежі->isEmpty() } — місце (після дії) обирає аналітик
+    action def CancelUnpaid {
+        in order : Order;
+        assert constraint R1_created { order.status == OrderStatus::created }  // pre; check
+        assert constraint R2_online { order.paymentMethod != PaymentMethod::cash }  // pre; check
+        // post Q1_cancelled: { order.status == OrderStatus::cancelled } — the analyst chooses the place (after the action)
+        // post Q2_noPayments: { order.payments->isEmpty() } — the analyst chooses the place (after the action)
     }
 
-    action def ПрийнятиЗамовлення {
-        in замовлення : Замовлення;
-        assert constraint П1_можнаГотувати { замовлення.статус == СтатусЗамовлення::оплачено or (замовлення.статус == СтатусЗамовлення::створено and замовлення.спосібОплати == СпосібОплати::готівка) }  // pre; перевірити
-        // post Q1_готується: { замовлення.статус == СтатусЗамовлення::готується } — місце (після дії) обирає аналітик
-        // post Q2_безКурʼєра: { замовлення.доставка.курʼєр == null } — місце (після дії) обирає аналітик
+    action def AcceptOrder {
+        in order : Order;
+        assert constraint R1_canCook { order.status == OrderStatus::paid or (order.status == OrderStatus::created and order.paymentMethod == PaymentMethod::cash) }  // pre; check
+        // post Q1_preparing: { order.status == OrderStatus::preparing } — the analyst chooses the place (after the action)
+        // post Q2_noCourier: { order.delivery.courier == null } — the analyst chooses the place (after the action)
     }
 
-    action def ПрийнятиПризначення {
-        in замовлення : Замовлення;
-        in курʼєр : Курʼєр;
-        assert constraint П1_готується { замовлення.статус == СтатусЗамовлення::готується }  // pre; перевірити
-        assert constraint П2_неПризначено { замовлення.доставка.курʼєр == null }  // pre; перевірити
-        assert constraint П3_вільний { курʼєр.доставки->forAll {in д; д.фактичнийЧас != null} }  // pre; перевірити
-        // post Q1_призначено: { замовлення.доставка.курʼєр == курʼєр } — місце (після дії) обирає аналітик
-        // post Q2_одинАктивний: { курʼєр.доставки->select {in д; д.фактичнийЧас == null}->size() == 1 } — місце (після дії) обирає аналітик
+    action def AcceptAssignment {
+        in order : Order;
+        in courier : Courier;
+        assert constraint R1_preparing { order.status == OrderStatus::preparing }  // pre; check
+        assert constraint R2_notAssigned { order.delivery.courier == null }  // pre; check
+        assert constraint R3_free { courier.deliveries->forAll {in d; d.actualTime != null} }  // pre; check
+        // post Q1_assigned: { order.delivery.courier == courier } — the analyst chooses the place (after the action)
+        // post Q2_oneActive: { courier.deliveries->select {in d; d.actualTime == null}->size() == 1 } — the analyst chooses the place (after the action)
     }
 
-    action def ВідхилитиПризначення {
-        in замовлення : Замовлення;
-        in курʼєр : Курʼєр;
-        assert constraint П0_готується { замовлення.статус == СтатусЗамовлення::готується }  // pre; перевірити
-        assert constraint П1_неПризначено { замовлення.доставка.курʼєр == null }  // pre; перевірити
-        assert constraint П2_відомийКурʼєр { Курʼєр.allInstances()->includes(курʼєр) }  // pre; перевірити
+    action def RejectAssignment {
+        in order : Order;
+        in courier : Courier;
+        assert constraint P0_preparing { order.status == OrderStatus::preparing }  // pre; check
+        assert constraint R1_notAssigned { order.delivery.courier == null }  // pre; check
+        assert constraint R2_knownCourier { Courier.allInstances()->includes(courier) }  // pre; check
     }
 
-    action def ПозначитиГотовим {
-        in замовлення : Замовлення;
-        assert constraint П1_готується { замовлення.статус == СтатусЗамовлення::готується }  // pre; перевірити
-        assert constraint П2_курʼєрПризначений { замовлення.доставка.курʼєр != null }  // pre; перевірити
-        // post Q1_готово: { замовлення.статус == СтатусЗамовлення::готово } — місце (після дії) обирає аналітик
+    action def MarkReady {
+        in order : Order;
+        assert constraint R1_preparing { order.status == OrderStatus::preparing }  // pre; check
+        assert constraint R2_courierAssigned { order.delivery.courier != null }  // pre; check
+        // post Q1_ready: { order.status == OrderStatus::ready } — the analyst chooses the place (after the action)
     }
 
-    action def ЗабратиЗамовлення {
-        in замовлення : Замовлення;
-        in курʼєр : Курʼєр;
-        in код : String;
-        assert constraint П1_готово { замовлення.статус == СтатусЗамовлення::готово }  // pre; перевірити
-        assert constraint П2_свійКурʼєр { замовлення.доставка.курʼєр == курʼєр }  // pre; перевірити
-        assert constraint П3_код { замовлення.код.значення == код }  // pre; перевірити
-        // post Q1_передано: { замовлення.статус == СтатусЗамовлення::переданоКурʼєру } — місце (після дії) обирає аналітик
+    action def PickUpOrder {
+        in order : Order;
+        in courier : Courier;
+        in code : String;
+        assert constraint R1_ready { order.status == OrderStatus::ready }  // pre; check
+        assert constraint R2_ownCourier { order.delivery.courier == courier }  // pre; check
+        assert constraint R3_code { order.code.value == code }  // pre; check
+        // post Q1_handedOver: { order.status == OrderStatus::handedToCourier } — the analyst chooses the place (after the action)
     }
 
-    action def ПідтвердитиДоставку {
-        in замовлення : Замовлення;
-        in код : String;
-        assert constraint П1_передано { замовлення.статус == СтатусЗамовлення::переданоКурʼєру }  // pre; перевірити
-        assert constraint П2_код { замовлення.код.значення == код }  // pre; перевірити
-        // post Q1_доставлено: { замовлення.статус == СтатусЗамовлення::доставлено and замовлення.доставка.фактичнийЧас != null } — місце (після дії) обирає аналітик
-        // post Q2_оплаченоПовністю: { замовлення.платежі->select {in п; п.вид == ВидПлатежу::оплата}->collect {in п; п.сума.сума}->sum() == замовлення.сумаЗначення } — місце (після дії) обирає аналітик
-        // НЕ ПЕРЕНЕСЕНО post Q3_готівкаЗафіксована: @pre/oclIsNew — немає прямого відповідника, рішення
+    action def ConfirmDelivery {
+        in order : Order;
+        in code : String;
+        assert constraint R1_handedOver { order.status == OrderStatus::handedToCourier }  // pre; check
+        assert constraint R2_code { order.code.value == code }  // pre; check
+        // post Q1_delivered: { order.status == OrderStatus::delivered and order.delivery.actualTime != null } — the analyst chooses the place (after the action)
+        // post Q2_paidInFull: { order.payments->select {in p; p.kind == PaymentKind::payment}->collect {in p; p.amount.total}->sum() == order.totalValue } — the analyst chooses the place (after the action)
+        // NOT CARRIED OVER post Q3_cashRecorded: @pre/oclIsNew — no direct counterpart, a decision
     }
 
-    action def СкасуватиЗамовлення {
-        in замовлення : Замовлення;
-        assert constraint П1_клієнтМожеСкасувати { замовлення.статус == СтатусЗамовлення::створено or замовлення.статус == СтатусЗамовлення::оплачено }  // pre; перевірити
-        // post Q1_скасовано: { замовлення.статус == СтатусЗамовлення::скасовано } — місце (після дії) обирає аналітик
-        // НЕ ПЕРЕНЕСЕНО post Q2_повернення: @pre/oclIsNew — немає прямого відповідника, рішення
+    action def CancelOrder {
+        in order : Order;
+        assert constraint R1_customerMayCancel { order.status == OrderStatus::created or order.status == OrderStatus::paid }  // pre; check
+        // post Q1_cancelled: { order.status == OrderStatus::cancelled } — the analyst chooses the place (after the action)
+        // NOT CARRIED OVER post Q2_refund: @pre/oclIsNew — no direct counterpart, a decision
     }
 
-    action def СкасуватиОператором {
-        in замовлення : Замовлення;
-        in причина : String;
-        assert constraint П1_готуєтьсяАбоГотово { замовлення.статус == СтатусЗамовлення::готується or замовлення.статус == СтатусЗамовлення::готово }  // pre; перевірити
-        assert constraint П2_причина { причина.size() > 0 }  // pre; перевірити
-        // post Q1_скасовано: { замовлення.статус == СтатусЗамовлення::скасовано } — місце (після дії) обирає аналітик
-        // post Q2_курʼєраЗвільнено: { замовлення.доставка.курʼєр == null } — місце (після дії) обирає аналітик
+    action def CancelByOperator {
+        in order : Order;
+        in reason : String;
+        assert constraint R1_preparingOrReady { order.status == OrderStatus::preparing or order.status == OrderStatus::ready }  // pre; check
+        assert constraint R2_reason { reason.size() > 0 }  // pre; check
+        // post Q1_cancelled: { order.status == OrderStatus::cancelled } — the analyst chooses the place (after the action)
+        // post Q2_courierReleased: { order.delivery.courier == null } — the analyst chooses the place (after the action)
     }
 }

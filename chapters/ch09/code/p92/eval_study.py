@@ -1,4 +1,7 @@
-"""Підрозділ 9.2. Як оцінювати LLM-асистента моделювання: метрики схожості, LLM-суддя й оракул.
+"""FOR UKRAINIAN TEXT: a recorded experiment with Ukrainian prompts and the Ukrainian model (frozen -uk folders).
+Prompts, facts of the reference and messages are Ukrainian.
+
+Підрозділ 9.2. Як оцінювати LLM-асистента моделювання: метрики схожості, LLM-суддя й оракул.
 
 Дані: 350 кандидатів OCL з підрозділу 7.4 (14 конфігурацій × 25 завдань) з вердиктами оракула знімків.
   python chapters/ch09/code/p92/eval_study.py metrics        — Е1: метрики схожості проти оракула

@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "chapters/ch09/code/p92"))
+sys.path.insert(0, str(ROOT / "chapters/ch09/code/p92-uk"))
 sys.path.insert(0, str(ROOT / "tools"))
 import eval_study as e  # noqa: E402
 from ocl_mini_uk import names_in, parse  # noqa: E402

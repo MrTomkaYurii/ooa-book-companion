@@ -1,325 +1,325 @@
 {
  "rows": [
   {
-   "конструкція": "класи → part def",
-   "кількість": 8,
-   "статус": "auto"
+   "construct": "classes → part def",
+   "count": 8,
+   "status": "auto"
   },
   {
-   "конструкція": "типи даних → attribute def",
-   "кількість": 4,
-   "статус": "auto"
+   "construct": "data types → attribute def",
+   "count": 4,
+   "status": "auto"
   },
   {
-   "конструкція": "переліки → enum def",
-   "кількість": 4,
-   "статус": "auto"
+   "construct": "enumerations → enum def",
+   "count": 4,
+   "status": "auto"
   },
   {
-   "конструкція": "атрибути",
-   "кількість": 29,
-   "статус": "auto"
+   "construct": "attributes",
+   "count": 29,
+   "status": "auto"
   },
   {
-   "конструкція": "похідні атрибути",
-   "кількість": 1,
-   "статус": "manual"
+   "construct": "derived attributes",
+   "count": 1,
+   "status": "manual"
   },
   {
-   "конструкція": "композиції → part",
-   "кількість": 2,
-   "статус": "auto"
+   "construct": "compositions → part",
+   "count": 2,
+   "status": "auto"
   },
   {
-   "конструкція": "асоціації → ref part ×2",
-   "кількість": 6,
-   "статус": "auto*"
+   "construct": "associations → ref part ×2",
+   "count": 6,
+   "status": "auto*"
   },
   {
-   "конструкція": "OCL init → default",
-   "кількість": 1,
-   "статус": "auto"
+   "construct": "OCL init → default",
+   "count": 1,
+   "status": "auto"
   },
   {
-   "конструкція": "OCL inv (синтаксично)",
-   "кількість": 23,
-   "статус": "auto*"
+   "construct": "OCL inv (syntactically)",
+   "count": 23,
+   "status": "auto*"
   },
   {
-   "конструкція": "OCL inv/def (рішення)",
-   "кількість": 3,
-   "статус": "manual"
+   "construct": "OCL inv/def (decision)",
+   "count": 3,
+   "status": "manual"
   },
   {
-   "конструкція": "переходи автомата v6 (auto)",
-   "кількість": 14,
-   "статус": "auto"
+   "construct": "transitions of machine v6 (auto)",
+   "count": 14,
+   "status": "auto"
   },
   {
-   "конструкція": "переходи автомата v6 (auto*)",
-   "кількість": 5,
-   "статус": "auto*"
+   "construct": "transitions of machine v6 (auto*)",
+   "count": 5,
+   "status": "auto*"
   },
   {
-   "конструкція": "переходи автомата v6 (manual)",
-   "кількість": 1,
-   "статус": "manual"
+   "construct": "transitions of machine v6 (manual)",
+   "count": 1,
+   "status": "manual"
   },
   {
-   "конструкція": "дії entry/exit станів",
-   "кількість": 6,
-   "статус": "auto"
+   "construct": "entry/exit actions of states",
+   "count": 6,
+   "status": "auto"
   },
   {
-   "конструкція": "відкладені події (defer)",
-   "кількість": 1,
-   "статус": "lost"
+   "construct": "deferred events (defer)",
+   "count": 1,
+   "status": "lost"
   },
   {
-   "конструкція": "ортогональні регіони → parallel",
-   "кількість": 1,
-   "статус": "auto*"
+   "construct": "orthogonal regions → parallel",
+   "count": 1,
+   "status": "auto*"
   },
   {
-   "конструкція": "операції контрактів → action def",
-   "кількість": 13,
-   "статус": "auto"
+   "construct": "contract operations → action def",
+   "count": 13,
+   "status": "auto"
   },
   {
-   "конструкція": "передумови pre → assert constraint",
-   "кількість": 30,
-   "статус": "auto*"
+   "construct": "preconditions pre → assert constraint",
+   "count": 30,
+   "status": "auto*"
   },
   {
-   "конструкція": "постумови post (без @pre)",
-   "кількість": 19,
-   "статус": "manual"
+   "construct": "postconditions post (without @pre)",
+   "count": 19,
+   "status": "manual"
   },
   {
-   "конструкція": "постумови з @pre / oclIsNew",
-   "кількість": 4,
-   "статус": "lost"
+   "construct": "postconditions with @pre / oclIsNew",
+   "count": 4,
+   "status": "lost"
   },
   {
-   "конструкція": "ефекти операцій (мова ефектів)",
-   "кількість": 10,
-   "статус": "manual"
+   "construct": "operation effects (effect language)",
+   "count": 10,
+   "status": "manual"
   }
  ],
  "ocl": [
   {
-   "context": "Замовлення",
+   "context": "Order",
    "kind": "def",
-   "name": "(без імені)",
-   "body": "сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()",
+   "name": "(unnamed)",
+   "body": "totalValue : Real = self.items->collect(i | i.price.total * i.qty)->sum()",
    "status": "manual",
-   "why": "означення def — переносити як calc def / вираз атрибута"
+   "why": "def definition — carry over as calc def / attribute expression"
   },
   {
-   "context": "Замовлення",
+   "context": "Order",
    "kind": "inv",
-   "name": "І1_непорожнє",
-   "body": "self.позиції->notEmpty()",
+   "name": "I1_notEmpty",
+   "body": "self.items->notEmpty()",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Замовлення",
+   "context": "Order",
    "kind": "inv",
-   "name": "І2_кількістьДодатна",
-   "body": "self.позиції->forAll(п | п.кількість > 0)",
+   "name": "I2_positiveQty",
+   "body": "self.items->forAll(i | i.qty > 0)",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Замовлення",
+   "context": "Order",
    "kind": "inv",
-   "name": "І3_ціниНевідʼємні",
-   "body": "self.позиції->forAll(п | п.ціна.сума >= 0)",
+   "name": "I3_nonNegativePrices",
+   "body": "self.items->forAll(i | i.price.total >= 0)",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Замовлення",
+   "context": "Order",
    "kind": "inv",
-   "name": "В6_мінімальнаСума",
-   "body": "self.сумаЗначення >= self.продавець.мінімальнаСума.сума",
+   "name": "B6_minOrder",
+   "body": "self.totalValue >= self.merchant.minOrder.total",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Замовлення",
+   "context": "Order",
    "kind": "inv",
-   "name": "В7_однаВалюта",
-   "body": "self.позиції->forAll(п | п.ціна.валюта = self.продавець.мінімальнаСума.валюта) and self.платежі->forAll(п | п.сума.валюта = self.продавець.мінімальнаСума.валюта)",
+   "name": "B7_oneCurrency",
+   "body": "self.items->forAll(i | i.price.currency = self.merchant.minOrder.currency) and self.payments->forAll(p | p.amount.currency = self.merchant.minOrder.currency)",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Замовлення::статус",
+   "context": "Order::status",
    "kind": "init",
-   "name": "(без імені)",
-   "body": "СтатусЗамовлення::створено",
+   "name": "(unnamed)",
+   "body": "OrderStatus::created",
    "status": "auto",
-   "why": "значення за замовчуванням"
+   "why": "default value"
   },
   {
-   "context": "Доставка",
+   "context": "Delivery",
    "kind": "inv",
-   "name": "Д1а_фактичнийПісляОформлення",
-   "body": "self.фактичнийЧас <> null implies self.фактичнийЧас.значення > self.замовлення.часСтворення.значення",
-   "status": "auto",
-   "why": ""
-  },
-  {
-   "context": "КодЗамовлення",
-   "kind": "inv",
-   "name": "К1_чотириЦифри",
-   "body": "self.значення.size() = 4 and self.значення.characters()->forAll(c | '0123456789'.indexOf(c) > 0)",
+   "name": "D1a_actualAfterPlaced",
+   "body": "self.actualTime <> null implies self.actualTime.value > self.order.createdAt.value",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Замовлення",
+   "context": "OrderCode",
    "kind": "inv",
-   "name": "Г1_готівкаБезПлатежуДоВручення",
-   "body": "(self.спосібОплати = СпосібОплати::готівка and self.статус <> СтатусЗамовлення::доставлено) implies self.платежі->isEmpty()",
+   "name": "K1_fourDigits",
+   "body": "self.value.size() = 4 and self.value.characters()->forAll(c | '0123456789'.indexOf(c) > 0)",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Замовлення",
+   "context": "Order",
    "kind": "inv",
-   "name": "П1_поверненняНеБільшеОплати",
-   "body": "self.платежі->select(п | п.вид = ВидПлатежу::повернення)->collect(п | п.сума.сума)->sum() <= self.платежі->select(п | п.вид = ВидПлатежу::оплата)->collect(п | п.сума.сума)->sum()",
+   "name": "G1_cashNoPaymentBeforeHandover",
+   "body": "(self.paymentMethod = PaymentMethod::cash and self.status <> OrderStatus::delivered) implies self.payments->isEmpty()",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Замовлення",
+   "context": "Order",
    "kind": "inv",
-   "name": "П2_скасованеБезСписання",
-   "body": "self.статус = СтатусЗамовлення::скасовано implies self.платежі->select(п | п.вид = ВидПлатежу::повернення)->collect(п | п.сума.сума)->sum() = self.платежі->select(п | п.вид = ВидПлатежу::оплата)->collect(п | п.сума.сума)->sum()",
+   "name": "P1_refundNotAbovePayment",
+   "body": "self.payments->select(p | p.kind = PaymentKind::refund)->collect(p | p.amount.total)->sum() <= self.payments->select(p | p.kind = PaymentKind::payment)->collect(p | p.amount.total)->sum()",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Замовлення",
+   "context": "Order",
    "kind": "inv",
-   "name": "Ж1_курʼєрПісляГотовності",
-   "body": "(self.статус = СтатусЗамовлення::готово or self.статус = СтатусЗамовлення::переданоКурʼєру or self.статус = СтатусЗамовлення::доставлено) implies self.доставка.курʼєр <> null",
+   "name": "P2_cancelledWithoutCharge",
+   "body": "self.status = OrderStatus::cancelled implies self.payments->select(p | p.kind = PaymentKind::refund)->collect(p | p.amount.total)->sum() = self.payments->select(p | p.kind = PaymentKind::payment)->collect(p | p.amount.total)->sum()",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Замовлення",
+   "context": "Order",
    "kind": "inv",
-   "name": "Ж2_доставленеМаєЧас",
-   "body": "self.статус = СтатусЗамовлення::доставлено implies self.доставка.фактичнийЧас <> null",
+   "name": "G1_courierAfterReady",
+   "body": "(self.status = OrderStatus::ready or self.status = OrderStatus::handedToCourier or self.status = OrderStatus::delivered) implies self.delivery.courier <> null",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Замовлення",
+   "context": "Order",
    "kind": "inv",
-   "name": "Ж3_часЛишеДоставленого",
-   "body": "self.доставка.фактичнийЧас <> null implies self.статус = СтатусЗамовлення::доставлено",
+   "name": "G2_deliveredHasTime",
+   "body": "self.status = OrderStatus::delivered implies self.delivery.actualTime <> null",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Замовлення",
+   "context": "Order",
    "kind": "inv",
-   "name": "Ж4_скасованеБезКурʼєра",
-   "body": "self.статус = СтатусЗамовлення::скасовано implies self.доставка.курʼєр = null",
+   "name": "G3_timeOnlyWhenDelivered",
+   "body": "self.delivery.actualTime <> null implies self.status = OrderStatus::delivered",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Замовлення",
+   "context": "Order",
    "kind": "inv",
-   "name": "Ж5_онлайнОплаченоПовністю",
-   "body": "(self.спосібОплати <> СпосібОплати::готівка and self.статус <> СтатусЗамовлення::створено and self.статус <> СтатусЗамовлення::скасовано) implies self.платежі->select(п | п.вид = ВидПлатежу::оплата)->collect(п | п.сума.сума)->sum() = self.сумаЗначення",
+   "name": "G4_cancelledWithoutCourier",
+   "body": "self.status = OrderStatus::cancelled implies self.delivery.courier = null",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Замовлення",
+   "context": "Order",
    "kind": "inv",
-   "name": "Ж6_готівкаПісляВручення",
-   "body": "(self.спосібОплати = СпосібОплати::готівка and self.статус = СтатусЗамовлення::доставлено) implies self.платежі->select(п | п.вид = ВидПлатежу::оплата)->collect(п | п.сума.сума)->sum() = self.сумаЗначення",
+   "name": "G5_onlinePaidInFull",
+   "body": "(self.paymentMethod <> PaymentMethod::cash and self.status <> OrderStatus::created and self.status <> OrderStatus::cancelled) implies self.payments->select(p | p.kind = PaymentKind::payment)->collect(p | p.amount.total)->sum() = self.totalValue",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Курʼєр",
+   "context": "Order",
    "kind": "inv",
-   "name": "Кр1_неБільшеОднієїАктивної",
-   "body": "self.доставки->select(д | д.фактичнийЧас = null)->size() <= 1",
+   "name": "G6_cashAfterHandover",
+   "body": "(self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered) implies self.payments->select(p | p.kind = PaymentKind::payment)->collect(p | p.amount.total)->sum() = self.totalValue",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Доставка",
+   "context": "Courier",
    "kind": "inv",
-   "name": "Т1_плановийПісляОформлення",
-   "body": "self.плановийЧас.значення > self.замовлення.часСтворення.значення",
+   "name": "Cr1_atMostOneActive",
+   "body": "self.deliveries->select(d | d.actualTime = null)->size() <= 1",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Платіж",
+   "context": "Delivery",
    "kind": "inv",
-   "name": "Т2_платіжНеРаншеОформлення",
-   "body": "self.час.значення >= self.замовлення.часСтворення.значення",
+   "name": "T1_plannedAfterPlacing",
+   "body": "self.plannedTime.value > self.order.createdAt.value",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Замовлення",
+   "context": "Payment",
    "kind": "inv",
-   "name": "У1_унікальнийНомер",
-   "body": "Замовлення.allInstances()->isUnique(з | з.номер)",
+   "name": "T2_paymentNotBeforePlacing",
+   "body": "self.time.value >= self.order.createdAt.value",
+   "status": "auto",
+   "why": ""
+  },
+  {
+   "context": "Order",
+   "kind": "inv",
+   "name": "U1_uniqueNumber",
+   "body": "Order.allInstances()->isUnique(o | o.number)",
    "status": "manual",
-   "why": "квантор за екстенсіоналом класу — немає прямого відповідника"
+   "why": "quantifier over the class extent — no direct counterpart"
   },
   {
-   "context": "Замовлення",
+   "context": "Order",
    "kind": "inv",
-   "name": "У2_унікальнийКод",
-   "body": "Замовлення.allInstances()->isUnique(з | з.код.значення)",
+   "name": "U2_uniqueCode",
+   "body": "Order.allInstances()->isUnique(o | o.code.value)",
    "status": "manual",
-   "why": "квантор за екстенсіоналом класу — немає прямого відповідника"
+   "why": "quantifier over the class extent — no direct counterpart"
   },
   {
-   "context": "Замовлення",
+   "context": "Order",
    "kind": "inv",
-   "name": "Ж7_курʼєрНеРаншеПриготування",
-   "body": "self.доставка.курʼєр <> null implies (self.статус = СтатусЗамовлення::готується or self.статус = СтатусЗамовлення::готово or self.статус = СтатусЗамовлення::переданоКурʼєру or self.статус = СтатусЗамовлення::доставлено)",
+   "name": "G7_courierNotBeforePreparing",
+   "body": "self.delivery.courier <> null implies (self.status = OrderStatus::preparing or self.status = OrderStatus::ready or self.status = OrderStatus::handedToCourier or self.status = OrderStatus::delivered)",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Замовлення",
+   "context": "Order",
    "kind": "inv",
-   "name": "Ж8_створенеБезПлатежів",
-   "body": "self.статус = СтатусЗамовлення::створено implies self.платежі->isEmpty()",
+   "name": "G8_createdWithoutPayments",
+   "body": "self.status = OrderStatus::created implies self.payments->isEmpty()",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Замовлення",
+   "context": "Order",
    "kind": "inv",
-   "name": "Ж9_оплаченоЛишеОнлайн",
-   "body": "self.статус = СтатусЗамовлення::оплачено implies self.спосібОплати <> СпосібОплати::готівка",
+   "name": "G9_paidOnlyOnline",
+   "body": "self.status = OrderStatus::paid implies self.paymentMethod <> PaymentMethod::cash",
    "status": "auto",
    "why": ""
   },
   {
-   "context": "Замовлення",
+   "context": "Order",
    "kind": "inv",
-   "name": "П3_поверненняЛишеСкасованого",
-   "body": "self.платежі->exists(п | п.вид = ВидПлатежу::повернення) implies self.статус = СтатусЗамовлення::скасовано endpackage",
+   "name": "P3_refundOnlyWhenCancelled",
+   "body": "self.payments->exists(p | p.kind = PaymentKind::refund) implies self.status = OrderStatus::cancelled endpackage",
    "status": "auto",
    "why": ""
   }

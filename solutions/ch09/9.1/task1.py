@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "solutions/common"))
-sys.path.insert(0, str(ROOT / "chapters/ch09/code/p91"))
+sys.path.insert(0, str(ROOT / "chapters/ch09/code/p91-uk"))
 import llm  # noqa: E402
 import pipeline_demo as P  # noqa: E402
 

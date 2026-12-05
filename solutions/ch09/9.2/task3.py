@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "chapters/ch09/code/p92"))
+sys.path.insert(0, str(ROOT / "chapters/ch09/code/p92-uk"))
 sys.path.insert(0, str(ROOT / "solutions/common"))
 import eval_study as E  # noqa: E402
 import llm  # noqa: E402
@@ -36,7 +36,7 @@ def main():
     print(f"J1к: n={n}, точність {right / n:.2f}; хибне прийняття {neg.count('ТАК')}/{len(neg)}; "
           f"хибне відхилення {pos.count('НІ')}/{len(pos)}; прийнято слабших {weak.count('ТАК')}/{len(weak)}; "
           f"без вердикту {sum(v == '?' for _, v in got)}")
-    book = json.loads((ROOT / "chapters/ch09/code/p92/judge_eval.json").read_text(encoding="utf-8"))["J1_t0.0_s1"]
+    book = json.loads((ROOT / "chapters/ch09/code/p92-uk/judge_eval.json").read_text(encoding="utf-8"))["J1_t0.0_s1"]
     print("J1 (книга):", {k: book[k] for k in ("n", "acc", "tp", "fp", "tn", "fn", "unk")})
 
 
