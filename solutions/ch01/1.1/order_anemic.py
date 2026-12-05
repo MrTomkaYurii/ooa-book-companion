@@ -1,54 +1,54 @@
-"""Завдання 1.1-6. Анемічна версія: класи понять містять лише поля, уся логіка — у СервісРозрахунку."""
+"""Exercise 1.1-6. The anaemic version: concept classes hold only fields, all the logic is in CalculationService."""
 from dataclasses import dataclass, field
 from decimal import Decimal
 
 
 @dataclass
-class ПозиціяЗамовлення:          # лише дані: ціна й кількість без поведінки
-    назва: str
-    ціна: Decimal
-    кількість: int
+class OrderItem:          # data only: price and quantity without behaviour
+    name: str
+    price: Decimal
+    qty: int
 
 
 @dataclass
-class Замовлення:                 # лише дані: список позицій відкритий для будь-якої зміни
-    номер: str
-    самовивіз: bool = False
-    позиції: list = field(default_factory=list)
+class Order:                 # data only: the item list is open to any change
+    number: str
+    pickup: bool = False
+    items: list = field(default_factory=list)
 
 
-class СервісРозрахунку:           # уся поведінка тут; правило знижки знову зашите в умову
-    def __init__(self, поріг_знижки: Decimal, частка: Decimal, доставка: Decimal, поріг_доставки: Decimal):
-        self.поріг_знижки, self.частка = поріг_знижки, частка
-        self.доставка, self.поріг_доставки = доставка, поріг_доставки
+class CalculationService:           # all behaviour is here; the discount rule is hard-wired into a condition again
+    def __init__(self, discount_threshold: Decimal, share: Decimal, delivery_fee: Decimal, free_threshold: Decimal):
+        self.discount_threshold, self.share = discount_threshold, share
+        self.delivery_fee, self.free_threshold = delivery_fee, free_threshold
 
-    def додати(self, з: Замовлення, п: ПозиціяЗамовлення) -> None:
-        if п.кількість <= 0:                       # інваріант охороняє сервіс, а не об'єкт:
-            raise ValueError("Кількість має бути додатною")   # з.позиції.append(...) його обходить
-        з.позиції.append(п)
+    def add(self, order: Order, item: OrderItem) -> None:
+        if item.qty <= 0:                       # the service guards the invariant, not the object:
+            raise ValueError("Quantity must be positive")   # order.items.append(...) bypasses it
+        order.items.append(item)
 
-    def сума(self, з: Замовлення) -> Decimal:
-        return sum((п.ціна * п.кількість for п in з.позиції), Decimal("0"))
+    def total(self, order: Order) -> Decimal:
+        return sum((item.price * item.qty for item in order.items), Decimal("0"))
 
-    def знижка(self, сума: Decimal) -> Decimal:
-        return (сума * self.частка).quantize(Decimal("0.01")) if сума >= self.поріг_знижки else Decimal("0")
+    def discount(self, total: Decimal) -> Decimal:
+        return (total * self.share).quantize(Decimal("0.01")) if total >= self.discount_threshold else Decimal("0")
 
-    def до_сплати(self, з: Замовлення) -> Decimal:
-        після = self.сума(з) - self.знижка(self.сума(з))
-        return після if з.самовивіз or після >= self.поріг_доставки else після + self.доставка
+    def amount_due(self, order: Order) -> Decimal:
+        after = self.total(order) - self.discount(self.total(order))
+        return after if order.pickup or after >= self.free_threshold else after + self.delivery_fee
 
 
 if __name__ == "__main__":
     import sys
     sys.stdout.reconfigure(encoding="utf-8")
-    с = СервісРозрахунку(Decimal("500"), Decimal("0.10"), Decimal("49"), Decimal("500"))
-    for номер, позиції, самовивіз in [("1024", [("Борщ", "150", 2), ("Пампушки", "85", 1)], False),
-                                       ("1025", [("Вареники", "160", 3), ("Узвар", "85", 2)], False),
-                                       ("1026", [("Деруни", "120", 2)], True)]:
-        з = Замовлення(номер, самовивіз)
-        for н, ц, к in позиції:
-            с.додати(з, ПозиціяЗамовлення(н, Decimal(ц), к))
-        print(f"{номер}: {с.до_сплати(з)}")
-    з = Замовлення("bad")
-    з.позиції.append(ПозиціяЗамовлення("Борщ", Decimal("150"), -3))   # інваріант порушено в обхід сервісу
-    print(f"Обхід інваріанта: замовлення з кількістю −3 має суму {с.сума(з)}")
+    service = CalculationService(Decimal("500"), Decimal("0.10"), Decimal("49"), Decimal("500"))
+    for number, items, pickup in [("1024", [("Borshch", "150", 2), ("Pampushky", "85", 1)], False),
+                                       ("1025", [("Varenyky", "160", 3), ("Uzvar", "85", 2)], False),
+                                       ("1026", [("Deruny", "120", 2)], True)]:
+        order = Order(number, pickup)
+        for name, price, qty in items:
+            service.add(order, OrderItem(name, Decimal(price), qty))
+        print(f"{number}: {service.amount_due(order)}")
+    order = Order("bad")
+    order.items.append(OrderItem("Borshch", Decimal("150"), -3))   # invariant broken by bypassing the service
+    print(f"Invariant bypassed: an order with quantity −3 has total {service.total(order)}")

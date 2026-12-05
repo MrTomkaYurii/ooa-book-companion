@@ -1,45 +1,45 @@
-"""Зміна Б (вага замовлення) у процедурній версії. Процедурна версія: дані — словники, поведінка — окремі функції, що змінюють спільний стан."""
+"""Change B (order weight) in the procedural version: data are dictionaries, behaviour is separate functions that mutate shared state."""
 from decimal import Decimal
 
-ПОРІГ_ЗНИЖКИ = Decimal("500")
-ВІДСОТОК_ЗНИЖКИ = Decimal("0.10")
-ВАРТІСТЬ_ДОСТАВКИ = Decimal("49")
-ПОРІГ_БЕЗКОШТОВНОЇ_ДОСТАВКИ = Decimal("500")
+DISCOUNT_THRESHOLD = Decimal("500")
+DISCOUNT_PERCENT = Decimal("0.10")
+DELIVERY_FEE = Decimal("49")
+FREE_DELIVERY_THRESHOLD = Decimal("500")
 
 
-def обчислити_суму(замовлення):
-    сума = Decimal("0")
-    for позиція in замовлення["позиції"]:
-        сума += позиція["ціна"] * позиція["кількість"]
-    замовлення["сума"] = сума                      # зміна спільного стану
+def compute_total(order):
+    total = Decimal("0")
+    for item in order["items"]:
+        total += item["price"] * item["qty"]
+    order["total"] = total                      # mutation of shared state
 
 
-def застосувати_знижку(замовлення):
-    if замовлення["сума"] >= ПОРІГ_ЗНИЖКИ:
-        замовлення["знижка"] = (замовлення["сума"] * ВІДСОТОК_ЗНИЖКИ).quantize(Decimal("0.01"))
+def apply_discount(order):
+    if order["total"] >= DISCOUNT_THRESHOLD:
+        order["discount"] = (order["total"] * DISCOUNT_PERCENT).quantize(Decimal("0.01"))
     else:
-        замовлення["знижка"] = Decimal("0")
+        order["discount"] = Decimal("0")
 
 
-def додати_доставку(замовлення):
-    після_знижки = замовлення["сума"] - замовлення["знижка"]
-    if замовлення["самовивіз"] or після_знижки >= ПОРІГ_БЕЗКОШТОВНОЇ_ДОСТАВКИ:
-        замовлення["доставка"] = Decimal("0")
+def add_delivery(order):
+    after_discount = order["total"] - order["discount"]
+    if order["pickup"] or after_discount >= FREE_DELIVERY_THRESHOLD:
+        order["delivery"] = Decimal("0")
     else:
-        замовлення["доставка"] = ВАРТІСТЬ_ДОСТАВКИ
-    замовлення["до_сплати"] = після_знижки + замовлення["доставка"]
+        order["delivery"] = DELIVERY_FEE
+    order["amount_due"] = after_discount + order["delivery"]
 
 
-def обробити(замовлення):
-    обчислити_суму(замовлення)                     # порядок викликів важливий:
-    застосувати_знижку(замовлення)                 # кожна функція покладається
-    додати_доставку(замовлення)                    # на результат попередньої
-    return замовлення["до_сплати"]
+def handle(order):
+    compute_total(order)                     # the order of calls matters:
+    apply_discount(order)                 # each function relies
+    add_delivery(order)                    # on the result of the previous one
+    return order["amount_due"]
 
 
-def обчислити_вагу(замовлення):                     # зміна Б: нова функція
-    вага = 0
-    for позиція in замовлення["позиції"]:
-        вага += позиція["вага_г"] * позиція["кількість"]   # нове поле в словнику позиції
-    замовлення["вага_г"] = вага
-    return вага
+def compute_weight(order):                     # change B: new function
+    weight = 0
+    for item in order["items"]:
+        weight += item["weight_g"] * item["qty"]   # a new field in the item dictionary
+    order["weight_g"] = weight
+    return weight
