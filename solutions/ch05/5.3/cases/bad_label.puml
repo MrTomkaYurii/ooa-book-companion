@@ -1,7 +1,7 @@
 @startuml fig5_8_context_map
-' Рис. 5.8 — Мапа обмежених контекстів платформи доставки.
-' Нотація: діаграма компонентів UML 2.5.1; контекст = компонент зі стереотипом «boundedContext»;
-' зв'язок = залежність від низового (D) до верхового (U) контексту з позначенням патернів.
+' Fig. 5.8 — Context map of the delivery platform.
+' Notation: UML 2.5.1 component diagram; a context = a component with the «boundedContext» stereotype;
+' a relation = a dependency from the downstream (D) to the upstream (U) context, with the patterns.
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -10,18 +10,18 @@ skinparam componentStyle rectangle
 skinparam nodesep 70
 skinparam ranksep 80
 
-component "Каталог\n<<boundedContext>>\n(допоміжний)" as CAT
-component "Клієнти\n<<boundedContext>>\n(загальний)" as CUS
-component "Замовлення\n<<boundedContext>>\n(ключовий)" as ORD
-component "Платежі\n<<boundedContext>>\n(загальний)" as PAY
-component "Доставка\n<<boundedContext>>\n(ключовий)" as DEL
-component "Платіжний провайдер\n<<external>>" as PSP
+component "Catalog\n<<boundedContext>>\n(supporting)" as CAT
+component "Customers\n<<boundedContext>>\n(generic)" as CUS
+component "Order\n<<boundedContext>>\n(core)" as ORD
+component "Payments\n<<boundedContext>>\n(generic)" as PAY
+component "Delivery\n<<boundedContext>>\n(core)" as DEL
+component "Payment provider\n<<external>>" as PSP
 
 ORD ..> CAT : "D [ACL]  ←  U [OHS, PL]"
 ORD ..> CUS : "D [CF]  ←  U [OHS]"
 DEL ..> CUS : "D [CF]  ←  U [OHS]"
-ORD ..> PAY : "D (замовник) ← U (постачальник)"
-PAY ..> PSP : "D [ACL]  ←  U (зовнішній)"
-DEL ..> ORD : "D [ACL] ← U [PL]: подія"
-ORD ..> DEL : "D ← U [PL]: подія ДоставкуЗавершено"
+ORD ..> PAY : "D (customer) ← U (supplier)"
+PAY ..> PSP : "D [ACL]  ←  U (external)"
+DEL ..> ORD : "D [ACL] ← U [PL]: event"
+ORD ..> DEL : "D ← U [PL]: event DeliveryCompleted"
 @enduml

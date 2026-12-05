@@ -1,53 +1,53 @@
 @startuml ctx_orders
-' context: Замовлення
-' Завдання 5.3-4. Модель контексту «Замовлення»: на поняття інших контекстів — лише ідентифікатори-значення.
+' context: Orders
+' Exercise 5.3-4. Model of the "Orders" context: concepts of other contexts appear only as identifier values.
 hide circle
 hide empty members
-class Замовлення {
-  номер : НомерЗамовлення
-  часСтворення : ДатаЧас
-  статус : СтатусЗамовлення
-  /сума : Гроші
-  покупець : ІдентифікаторКлієнта
-  продавець : ІдентифікаторПродавця
-  адресаДоставки : Адреса [0..1]
+class Order {
+  number : OrderNumber
+  created : DateTime
+  status : OrderStatus
+  /total : Money
+  buyer : CustomerId
+  merchant : MerchantId
+  deliveryAddress : Address [0..1]
 }
-class ПозиціяЗамовлення {
-  товар : ІдентифікаторТовару
-  назваТовару : String
-  ціна : Гроші
-  кількість : Integer
+class OrderItem {
+  product : ProductId
+  productName : String
+  price : Money
+  qty : Integer
 }
-class НомерЗамовлення <<dataType>> {
-  значення : String
+class OrderNumber <<dataType>> {
+  value : String
 }
-class ІдентифікаторКлієнта <<dataType>> {
-  значення : String
+class CustomerId <<dataType>> {
+  value : String
 }
-class ІдентифікаторПродавця <<dataType>> {
-  значення : String
+class MerchantId <<dataType>> {
+  value : String
 }
-class ІдентифікаторТовару <<dataType>> {
-  значення : String
+class ProductId <<dataType>> {
+  value : String
 }
-class Гроші <<dataType>> {
-  сума : Real
-  валюта : String
+class Money <<dataType>> {
+  amount : Real
+  currency : String
 }
-class Адреса <<dataType>> {
-  рядок : String
+class Address <<dataType>> {
+  line : String
 }
-class ДатаЧас <<dataType>> {
-  значення : String
+class DateTime <<dataType>> {
+  value : String
 }
-enum СтатусЗамовлення <<enumeration>> {
-  створено
-  оплачено
-  готується
-  готово
-  переданоКурʼєру
-  доставлено
-  скасовано
+enum OrderStatus <<enumeration>> {
+  created
+  paid
+  preparing
+  ready
+  handedToCourier
+  delivered
+  cancelled
 }
-Замовлення "1" *-- "1..*" ПозиціяЗамовлення : містить >
+Order "1" *-- "1..*" OrderItem : contains >
 @enduml

@@ -1,38 +1,38 @@
 @startuml ctx_seller_ops
-' context: Операції продавця
-' Завдання 5.3-2. Контекст операцій продавця (кухня).
+' context: Seller operations
+' Exercise 5.3-2. The context of seller operations (the kitchen).
 hide circle
 hide empty members
-class КухоннеЗавдання {
-  номерЗамовлення : String {readOnly}
-  стан : СтанЗавдання
-  прийнятоО : ДатаЧас [0..1]
-  очікуванаГотовність : ДатаЧас [0..1]
+class KitchenTask {
+  orderNumber : String {readOnly}
+  state : TaskStatus
+  acceptedAt : DateTime [0..1]
+  expectedReadiness : DateTime [0..1]
 }
-class ПозиціяЗавдання {
-  товар : String {readOnly}
-  назва : String
-  кількість : Integer
+class TaskItem {
+  product : String {readOnly}
+  name : String
+  qty : Integer
 }
-class РобочаЗміна {
-  початок : ДатаЧас
-  кінець : ДатаЧас
-  приймаєЗамовлення : Boolean
+class WorkShift {
+  start : DateTime
+  end : DateTime
+  acceptsOrders : Boolean
 }
-class СтопПозиція {
-  товар : String
-  причина : String
-  до : ДатаЧас [0..1]
+class StopListItem {
+  product : String
+  reason : String
+  until : DateTime [0..1]
 }
-class ДатаЧас <<dataType>> {
-  значення : String
+class DateTime <<dataType>> {
+  value : String
 }
-enum СтанЗавдання <<enumeration>> {
-  очікуєРішення
-  прийнято
-  відхилено
-  готове
+enum TaskStatus <<enumeration>> {
+  awaitingDecision
+  accepted
+  rejected
+  ready
 }
-КухоннеЗавдання "1" *-- "1..*" ПозиціяЗавдання : містить >
-РобочаЗміна "1" -- "0..*" КухоннеЗавдання : виконує >
+KitchenTask "1" *-- "1..*" TaskItem : contains >
+WorkShift "1" -- "0..*" KitchenTask : performs >
 @enduml

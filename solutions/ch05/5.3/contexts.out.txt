@@ -1,44 +1,44 @@
 == check_domain_model
-Модель: solutions/ch05/5.3/ctx_orders.puml
-Класифікаторів: 10; асоціацій і зв'язків: 1
-Порушень перевірок А1–А5 не виявлено.
-Модель: solutions/ch05/5.3/ctx_seller_ops.puml
-Класифікаторів: 6; асоціацій і зв'язків: 2
-Порушень перевірок А1–А5 не виявлено.
+Model: solutions/ch05/5.3/ctx_orders.puml
+Classifiers: 10; associations and links: 1
+No violations of checks A1–A5 found.
+Model: solutions/ch05/5.3/ctx_seller_ops.puml
+Classifiers: 6; associations and links: 2
+No violations of checks A1–A5 found.
 == check_glossary
-Глосарій: 29 термінів у 4 контекстах; моделей: 3
-  [Г4] «Адреса» у контекстах Доставка, Замовлення: різні визначення (омонімія — допустимо)
-  [Г4] «ДатаЧас» у контекстах Доставка, Замовлення, Операції продавця: однакові визначення — кандидат у спільне ядро
-Порушень Г1–Г3 не виявлено.
-== негативна перевірка: пряме посилання на клас чужого контексту та зовнішній ключ
-Модель: solutions/ch05/5.3/cases/ctx_orders_bad.puml
-Класифікаторів: 10; асоціацій і зв'язків: 1
-Виявлено порушень: 2
-  [А2] ПозиціяЗамовлення.товарId: зовнішній ключ замість асоціації
-  [А3] ПозиціяЗамовлення.товар: тип «Товар» не оголошено в моделі
-Глосарій: 29 термінів у 4 контекстах; моделей: 1
-  [Г4] «Адреса» у контекстах Доставка, Замовлення: різні визначення (омонімія — допустимо)
-  [Г4] «ДатаЧас» у контекстах Доставка, Замовлення, Операції продавця: однакові визначення — кандидат у спільне ядро
-Виявлено порушень: 1
-  [Г3] [Замовлення] ПозиціяЗамовлення.товар : Товар — пряме посилання на клас контексту «Каталог»; використовуйте ідентифікатор або значення
-== цикли на оновленій мапі
-context_map_v2.puml: контекстів і систем 7, залежностей 13 (асинхронних 7), циклів 6
-   [допустимий: синхронний цикл розірвано подією] Каталог → Операції продавця → Замовлення → Каталог
-        Каталог ..> Операції продавця: асинхронна: СтравуЗнятоЗПродажу
-        Операції продавця ..> Замовлення: асинхронна: ЗамовленняОплачено
-        Замовлення ..> Каталог: синхронна: D [ACL]  ←  U [OHS, PL]
-   [допустимий: синхронний цикл розірвано подією] Каталог → Операції продавця → Каталог
-        Каталог ..> Операції продавця: асинхронна: СтравуЗнятоЗПродажу
-        Операції продавця ..> Каталог: синхронна: D [ACL]  ←  U [OHS, PL]
-   [подійний цикл: допустимий, перевірити ідемпотентність і завершення] Доставка → Замовлення → Доставка
-        Доставка ..> Замовлення: асинхронна: ЗамовленняОплачено
-        Замовлення ..> Доставка: асинхронна: ДоставкуЗавершено
-   [подійний цикл: допустимий, перевірити ідемпотентність і завершення] Замовлення → Операції продавця → Замовлення
-        Замовлення ..> Операції продавця: асинхронна: ЗамовленняПрийнятоКухнею
-        Операції продавця ..> Замовлення: асинхронна: ЗамовленняОплачено
-   [подійний цикл: допустимий, перевірити ідемпотентність і завершення] Замовлення → Операції продавця → Замовлення
-        Замовлення ..> Операції продавця: асинхронна: ЗамовленняГотове
-        Операції продавця ..> Замовлення: асинхронна: ЗамовленняОплачено
-   [подійний цикл: допустимий, перевірити ідемпотентність і завершення] Замовлення → Операції продавця → Замовлення
-        Замовлення ..> Операції продавця: асинхронна: ЗамовленняВідхиленоКухнею
-        Операції продавця ..> Замовлення: асинхронна: ЗамовленняОплачено
+Glossary: 29 terms in 4 contexts; models: 3
+  [G4] "Address" in contexts Delivery, Orders: different definitions (homonymy is allowed)
+  [G4] "DateTime" in contexts Delivery, Orders, Seller operations: identical definitions — a candidate for a shared kernel
+No violations of G1–G3 found.
+== negative check: a direct reference to a class of another context and a foreign key
+Model: solutions/ch05/5.3/cases/ctx_orders_bad.puml
+Classifiers: 10; associations and links: 1
+Violations found: 2
+  [A2] OrderItem.productId: foreign key instead of an association
+  [A3] OrderItem.product: type 'Product' is not declared in the model
+Glossary: 29 terms in 4 contexts; models: 1
+  [G4] "Address" in contexts Delivery, Orders: different definitions (homonymy is allowed)
+  [G4] "DateTime" in contexts Delivery, Orders, Seller operations: identical definitions — a candidate for a shared kernel
+Violations found: 1
+  [G3] [Orders] OrderItem.product : Product — a direct reference to a class of the context "Catalog"; use an identifier or a value
+== cycles on the updated map
+context_map_v2.puml: contexts and systems 7, dependencies 13 (asynchronous 7), cycles 6
+   [admissible: the synchronous cycle is broken by an event] Catalog → Seller operations → Order → Catalog
+        Catalog ..> Seller operations: asynchronous: DishWithdrawn
+        Seller operations ..> Order: asynchronous: OrderPaid
+        Order ..> Catalog: synchronous: D [ACL]  ←  U [OHS, PL]
+   [admissible: the synchronous cycle is broken by an event] Catalog → Seller operations → Catalog
+        Catalog ..> Seller operations: asynchronous: DishWithdrawn
+        Seller operations ..> Catalog: synchronous: D [ACL]  ←  U [OHS, PL]
+   [event cycle: admissible, check idempotency and termination] Delivery → Order → Delivery
+        Delivery ..> Order: asynchronous: OrderPaid
+        Order ..> Delivery: asynchronous: DeliveryCompleted
+   [event cycle: admissible, check idempotency and termination] Order → Seller operations → Order
+        Order ..> Seller operations: asynchronous: OrderAcceptedByKitchen
+        Seller operations ..> Order: asynchronous: OrderPaid
+   [event cycle: admissible, check idempotency and termination] Order → Seller operations → Order
+        Order ..> Seller operations: asynchronous: OrderReady
+        Seller operations ..> Order: asynchronous: OrderPaid
+   [event cycle: admissible, check idempotency and termination] Order → Seller operations → Order
+        Order ..> Seller operations: asynchronous: OrderRejectedByKitchen
+        Seller operations ..> Order: asynchronous: OrderPaid
