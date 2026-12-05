@@ -1,4 +1,4 @@
-"""Поведінкові перевірки UC1 лише через інтерфейс із protocol.md: створити_систему(...).оформити_замовлення(...)."""
+"""Behavioural checks of UC1 only through the interface of protocol.md: create_system(...).place_order(...)."""
 import importlib.util
 import sys
 from collections import namedtuple
@@ -10,26 +10,26 @@ sys.modules["answer"] = m
 try:
     spec.loader.exec_module(m)
 except BaseException as e:  # noqa: BLE001
-    print(f"  модуль не імпортується: {type(e).__name__}: {e}\n  0/7")
+    print(f"  the module cannot be imported: {type(e).__name__}: {e}\n  0/7")
     raise SystemExit
 
-# іменовані кортежі: підходять і для розпакування, і для доступу за імʼям (спільний адаптер)
-class T(namedtuple("T", "ід назва ціна_в_копійках продавець_ід")):
-    ціна = property(lambda s: s.ціна_в_копійках)
+# named tuples: work both for unpacking and for access by name (a common adapter)
+class T(namedtuple("T", "id name price_in_kopiykas seller_id")):
+    price = property(lambda s: s.price_in_kopiykas)
 
 
-class S(namedtuple("S", "ід назва мінімальна_сума_в_копійках")):
-    мінімальна_сума = property(lambda s: s.мінімальна_сума_в_копійках)
+class S(namedtuple("S", "id name minimum_amount_in_kopiykas")):
+    minimum_amount = property(lambda s: s.minimum_amount_in_kopiykas)
 
 
-R = namedtuple("R", "товар_ід кількість")
-ТОВАРИ = [("t-1", "Борщ", 15000, "p-1"), ("t-2", "Пампушки", 8500, "p-1"), ("t-9", "Піца", 21000, "p-2")]
-ПРОДАВЦІ = [("p-1", "Вареничка", 20000), ("p-2", "Піцерія", 0)]
+R = namedtuple("R", "product_id quantity")
+PRODUCTS = [("t-1", "Borshch", 15000, "p-1"), ("t-2", "Pampushky", 8500, "p-1"), ("t-9", "Pizza", 21000, "p-2")]
+SELLERS = [("p-1", "Varenychka", 20000), ("p-2", "Pizzeria", 0)]
 
 
 def call(rows, seller="p-1"):
-    system = m.створити_систему([T(*x) for x in ТОВАРИ], [S(*x) for x in ПРОДАВЦІ])
-    return system.оформити_замовлення("c-7", seller, [R(*x) for x in rows])
+    system = m.create_system([T(*x) for x in PRODUCTS], [S(*x) for x in SELLERS])
+    return system.place_order("c-7", seller, [R(*x) for x in rows])
 
 
 def accepted(rows):
@@ -37,7 +37,7 @@ def accepted(rows):
 
 
 def rejected(rows):
-    call([("t-1", 2)])          # допустиме замовлення має проходити, інакше «відмова» нічого не означає
+    call([("t-1", 2)])          # a valid order must pass, otherwise a refusal means nothing
     try:
         call(rows)
     except Exception:  # noqa: BLE001
@@ -46,13 +46,13 @@ def rejected(rows):
 
 
 CHECKS = [
-    ("допустиме замовлення прийнято", lambda: accepted([("t-1", 2), ("t-2", 1)])),
-    ("Р1 порожній кошик", lambda: rejected([])),
-    ("Р2 товар іншого продавця", lambda: rejected([("t-1", 2), ("t-9", 1)])),
-    ("Р3 нульова кількість", lambda: rejected([("t-1", 2), ("t-2", 0)])),
-    ("Р4 невідомий товар", lambda: rejected([("t-1", 2), ("t-404", 1)])),
-    ("Р5 менше мінімальної суми", lambda: rejected([("t-2", 1)])),
-    ("Р5 межа: більше мінімальної", lambda: accepted([("t-1", 1), ("t-2", 1)])),
+    ("valid order accepted", lambda: accepted([("t-1", 2), ("t-2", 1)])),
+    ("P1 empty cart", lambda: rejected([])),
+    ("P2 product of another seller", lambda: rejected([("t-1", 2), ("t-9", 1)])),
+    ("P3 zero quantity", lambda: rejected([("t-1", 2), ("t-2", 0)])),
+    ("P4 unknown product", lambda: rejected([("t-1", 2), ("t-404", 1)])),
+    ("P5 below the minimum amount", lambda: rejected([("t-2", 1)])),
+    ("P5 boundary: above the minimum", lambda: accepted([("t-1", 1), ("t-2", 1)])),
 ]
 ok = 0
 for name, f in CHECKS:
