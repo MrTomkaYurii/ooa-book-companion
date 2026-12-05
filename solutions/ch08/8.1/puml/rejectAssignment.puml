@@ -1,0 +1,13 @@
+@startuml rejectAssignment
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+actor "Actor" as System
+participant "DeliveryController" as DeliveryController <<control>>
+participant "Order" as Order
+System -> DeliveryController : rejectAssignment(order, courier)
+DeliveryController -> Order : checkAssignment(courier)
+@enduml

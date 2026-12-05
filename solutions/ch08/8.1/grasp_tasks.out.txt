@@ -1,67 +1,67 @@
-===== Завдання 1. Класи станів (за автоматом 6.3)
--- стан вирішує, статус змінює Замовлення (design_v3_state.grasp): К1 0, П1 0, Т1 0, Е1 0, З1 8
-   обовʼязки: Замовлення 30, Платіж 12, Доставка 5, ПозиціяЗамовлення 3, Клієнт 1
-   [З1] платіжПідтверджено: СтанСтворено не має видимості Замовлення (немає асоціації, параметра чи створення)
-   [З1] скасуватиНеоплачене: СтанСтворено не має видимості Замовлення (немає асоціації, параметра чи створення)
-   [З1] прийнятиЗамовлення: СтанДоПриготування не має видимості Замовлення (немає асоціації, параметра чи створення)
-   порівняння з v2:
-   класів у взаємодіях                                  15     19  ← змінилося
-   повідомлень                                          56     72  ← змінилося
-   пар залежностей                                      18     26  ← змінилося
-   макс. вихідних залежностей                            6     10  ← змінилося
-   обов’язків                                           51     51
-   частка обов’язків контролерів, %                    0.0    0.0
-   макс. обов’язків на клас                             30     30
-   контролерів                                           5      5
-   макс. системних операцій на контролер                 4      4
--- альтернатива: статус «встановлює» обʼєкт стану (design_v3_state_sets_status.grasp): К1 0, П1 0, Т1 0, Е1 8, З1 0
-   обовʼязки: Замовлення 22, Платіж 12, Доставка 5, ПозиціяЗамовлення 3, СтанВиконання 3, СтанСтворено 2, СтанДоПриготування 2, Клієнт 1, СтанПереданоКурʼєру 1
-   [Е1] платіжПідтверджено: «встановити Замовлення.статус» виконує СтанСтворено, а не власник даних Замовлення
-   [Е1] скасуватиНеоплачене: «встановити Замовлення.статус» виконує СтанСтворено, а не власник даних Замовлення
-===== Завдання 2. ФабрикаЗамовлень
--- фабрика замість Клієнта (design_v2_factory.grasp): К1 0, П1 0, Т1 0, Е1 0, З1 0
-   обовʼязки: Замовлення 30, Платіж 12, Доставка 5, ПозиціяЗамовлення 3, ФабрикаЗамовлень 1
-   класів у взаємодіях                                  15     15
-   повідомлень                                          56     56
-   пар залежностей                                      18     18
-   макс. вихідних залежностей                            6      6
-   обов’язків                                           51     51
-   частка обов’язків контролерів, %                    0.0    0.0
-   макс. обов’язків на клас                             30     30
-   контролерів                                           5      5
-   макс. системних операцій на контролер                 4      4
--- фабрика сама заповнює нове замовлення (design_v2_factory_fills.grasp): К1 0, П1 0, Т1 0, Е1 4, З1 0
-   обовʼязки: Замовлення 26, Платіж 12, ФабрикаЗамовлень 5, Доставка 5, ПозиціяЗамовлення 3
-   [Е1] оформитиЗамовлення: «звʼязати Замовлення.клієнт» виконує ФабрикаЗамовлень, а не Замовлення
-   [Е1] оформитиЗамовлення: «звʼязати Замовлення.продавець» виконує ФабрикаЗамовлень, а не Замовлення
-   [Е1] оформитиЗамовлення: «встановити Замовлення.спосібОплати» виконує ФабрикаЗамовлень, а не власник даних Замовлення
-   [Е1] оформитиЗамовлення: «встановити Замовлення.статус» виконує ФабрикаЗамовлень, а не власник даних Замовлення
-===== Завдання 3. Вибір найближчого вільного курʼєра
-   duties прийнятиЗамовлення було: ['встановити Замовлення.статус']
-   стало: ['встановити Замовлення.статус', 'звʼязати Доставка.курʼєр']
--- диспетчер обирає, звʼязок створює Доставка (design_v2_dispatch.grasp): К1 0, П1 0, Т1 0, Е1 0, З1 0
-   обовʼязки: Замовлення 30, Платіж 12, Доставка 6, ПозиціяЗамовлення 3, Клієнт 1
--- диспетчер сам створює звʼязок (design_v2_dispatch_links.grasp): К1 0, П1 0, Т1 0, Е1 1, З1 0
-   обовʼязки: Замовлення 30, Платіж 12, Доставка 5, ПозиціяЗамовлення 3, Клієнт 1, ДиспетчерКурʼєрів 1
-   [Е1] прийнятиЗамовлення: «звʼязати Доставка.курʼєр» виконує ДиспетчерКурʼєрів, а не Доставка
-===== Завдання 4. Правила П2 і Е2 для передумов
-   v2: передумов 30; П2 30, Е2 0
-   П4 перевіряє Продавець  : порушень П2/Е2 немає; порушень К1–З1: 1
-   П4 перевіряє Замовлення : Е2 — перевіряє Замовлення, а дані — у Продавець, Товар; порушень К1–З1: 0
-   П4 перевіряє Клієнт     : Е2 — перевіряє Клієнт, а дані — у Продавець, Товар; порушень К1–З1: 0
-   П4 перевіряє Продавець, викликає контролер: порушень П2/Е2 немає; порушень К1–З1: 0
-   варіант «Клієнт → Продавець»: [З1] Клієнт не має видимості Продавець (немає асоціації, параметра чи створення)
-   дані кожної передумови оформлення: П1_непорожнє: лише параметри; П2_одинПродавець: лише параметри; П3_кількістьДодатна: лише параметри; П4_мінімальнаСума: Продавець, Товар
-===== Завдання 6. Проєктні діаграми й порівняння з моделлю
-   діаграм послідовності 13, плюс діаграма проєктних класів
-   Клієнт — Замовлення: Клієнт → Замовлення
-   Замовлення — Продавець: повідомлень немає
-   Замовлення — ПозиціяЗамовлення: Замовлення → ПозиціяЗамовлення
-   ПозиціяЗамовлення — Товар: ПозиціяЗамовлення → Товар
-   Продавець — Товар: повідомлень немає
-   Замовлення — Платіж: Замовлення → Платіж
-   Замовлення — Доставка: Замовлення → Доставка
-   Доставка — Курʼєр: повідомлень немає
-   асоціацій моделі 8: {'один напрям': 5, 'жодного': 3}
-   залежностей без асоціації в моделі: 11: Замовлення ⇢ ГенераторНомерів, Замовлення ⇢ Годинник, КонтролерДоставки ⇢ Замовлення, КонтролерКухні ⇢ Замовлення, КонтролерОплати ⇢ Замовлення, КонтролерОформлення ⇢ Замовлення, КонтролерОформлення ⇢ Клієнт, КонтролерОформлення ⇢ ПлатіжнийШлюз, КонтролерОформлення ⇢ РепозиторійЗамовлень, КонтролерСкасування ⇢ Замовлення, КонтролерСкасування ⇢ ПлатіжнийШлюз
-   пар із повідомленнями в обидва боки (puml_dcd малює лише одну стрілку): 0 []
+===== Exercise 1. State classes (after the state machine of 6.3)
+-- the state decides, Order changes the status (design_v3_state.grasp): K1 0, R1 0, C1 0, E1 0, V1 8
+   responsibilities: Order 30, Payment 12, Delivery 5, OrderItem 3, Customer 1
+   [V1] paymentConfirmed: CreatedState has no visibility of Order (no association, parameter or creation)
+   [V1] cancelUnpaid: CreatedState has no visibility of Order (no association, parameter or creation)
+   [V1] acceptOrder: BeforeCookingState has no visibility of Order (no association, parameter or creation)
+   comparison with v2:
+   classes in interactions                              15     19  ← changed
+   messages                                             56     72  ← changed
+   dependency pairs                                     18     26  ← changed
+   max. outgoing dependencies                            6     10  ← changed
+   responsibilities                                     51     51
+   share of controller responsibilities, %             0.0    0.0
+   max. responsibilities per class                      30     30
+   controllers                                           5      5
+   max. system operations per controller                 4      4
+-- alternative: the state object "sets" the status (design_v3_state_sets_status.grasp): K1 0, R1 0, C1 0, E1 8, V1 0
+   responsibilities: Order 22, Payment 12, Delivery 5, OrderItem 3, ExecutionState 3, CreatedState 2, BeforeCookingState 2, Customer 1, HandedToCourierState 1
+   [E1] paymentConfirmed: "set Order.status" is performed by CreatedState, not by the owner of the Order data
+   [E1] cancelUnpaid: "set Order.status" is performed by CreatedState, not by the owner of the Order data
+===== Exercise 2. OrderFactory
+-- factory instead of Customer (design_v2_factory.grasp): K1 0, R1 0, C1 0, E1 0, V1 0
+   responsibilities: Order 30, Payment 12, Delivery 5, OrderItem 3, OrderFactory 1
+   classes in interactions                              15     15
+   messages                                             56     56
+   dependency pairs                                     18     18
+   max. outgoing dependencies                            6      6
+   responsibilities                                     51     51
+   share of controller responsibilities, %             0.0    0.0
+   max. responsibilities per class                      30     30
+   controllers                                           5      5
+   max. system operations per controller                 4      4
+-- the factory itself fills the new order (design_v2_factory_fills.grasp): K1 0, R1 0, C1 0, E1 4, V1 0
+   responsibilities: Order 26, Payment 12, OrderFactory 5, Delivery 5, OrderItem 3
+   [E1] placeOrder: "link Order.customer" is performed by OrderFactory, not by Order
+   [E1] placeOrder: "link Order.merchant" is performed by OrderFactory, not by Order
+   [E1] placeOrder: "set Order.paymentMethod" is performed by OrderFactory, not by the owner of the Order data
+   [E1] placeOrder: "set Order.status" is performed by OrderFactory, not by the owner of the Order data
+===== Exercise 3. Choosing the nearest free courier
+   duties of acceptOrder before: ['set Order.status']
+   after: ['set Order.status', 'link Delivery.courier']
+-- the dispatcher chooses, Delivery creates the link (design_v2_dispatch.grasp): K1 0, R1 0, C1 0, E1 0, V1 0
+   responsibilities: Order 30, Payment 12, Delivery 6, OrderItem 3, Customer 1
+-- the dispatcher creates the link itself (design_v2_dispatch_links.grasp): K1 0, R1 0, C1 0, E1 1, V1 0
+   responsibilities: Order 30, Payment 12, Delivery 5, OrderItem 3, Customer 1, CourierDispatcher 1
+   [E1] acceptOrder: "link Delivery.courier" is performed by CourierDispatcher, not by Delivery
+===== Exercise 4. Rules R2 and E2 for preconditions
+   v2: preconditions 30; R2 30, E2 0
+   R4 checked by Merchant : no R2/E2 violations; K1–V1 violations: 1
+   R4 checked by Order    : E2 — checked by Order, but the data is in Merchant, Product; K1–V1 violations: 0
+   R4 checked by Customer : E2 — checked by Customer, but the data is in Merchant, Product; K1–V1 violations: 0
+   R4 checked by Merchant, called by the controller: no R2/E2 violations; K1–V1 violations: 0
+   variant "Customer → Merchant": [V1] Customer has no visibility of Merchant (no association, parameter or creation)
+   data of each precondition of order placement: R1_notEmpty: parameters only; R2_oneMerchant: parameters only; R3_positiveQty: parameters only; R4_minOrder: Merchant, Product
+===== Exercise 6. Design diagrams and comparison with the model
+   sequence diagrams 13, plus the design class diagram
+   Customer — Order: Customer → Order
+   Order — Merchant: no messages
+   Order — OrderItem: Order → OrderItem
+   OrderItem — Product: OrderItem → Product
+   Merchant — Product: no messages
+   Order — Payment: Order → Payment
+   Order — Delivery: Order → Delivery
+   Delivery — Courier: no messages
+   model associations 8: {'one direction': 5, 'none': 3}
+   dependencies without an association in the model: 11: CancellationController ⇢ Order, CancellationController ⇢ PaymentGateway, CheckoutController ⇢ Customer, CheckoutController ⇢ Order, CheckoutController ⇢ OrderRepository, CheckoutController ⇢ PaymentGateway, DeliveryController ⇢ Order, KitchenController ⇢ Order, Order ⇢ Clock, Order ⇢ NumberGenerator, PaymentController ⇢ Order
+   pairs with messages both ways (puml_dcd draws only one arrow): 0 []
