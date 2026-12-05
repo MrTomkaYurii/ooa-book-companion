@@ -1,25 +1,25 @@
-A1. Розібрано інваріантів контексту Замовлення: 4; запит /сума — розібрано
-A2. Перевірка інваріантів на об'єктах M0 (мінімальна сума продавця 200,00):
-   об'єкт /сума    І1        І2        І3        В6       
-   З-1    389,00   так       так       так       так      
-   З-2    0,00     ПОРУШЕНО  так       так       ПОРУШЕНО 
-   З-3    200,00   так       ПОРУШЕНО  так       так      
-   З-4    120,00   так       так       так       ПОРУШЕНО 
-A3. Пре- й постумови операції Замовлення::додатиПозицію(кількість, ціна):
-   pre:  кількість > 0 and ціна >= 0 and self.статус = СтатусЗамовлення::створено  — розібрано
-   post: self.позиції->size() = self.позиції@pre->size() + 1  — розібрано
-A4. Типові помилки виразів і відповідь аналізатора:
-   «self.товари->notEmpty()»
-      → Unrecognized variable: (товари)
-   «self.позиції.кількість > 0»
-      → Cannot find operation (>(Integer)) for the type (Sequence(Integer))
-   «self.статус = СтатусЗамовлення::виконано»
-      → Unknown enumeration literal (виконано)
-   «self.позиції->forAll(п | п.кількість > 0»
-      → 1:1:1:40 missing ")" to complete scope
-A5. Документ delivery.ocl розібрано: обмежень і визначень 9
-B1. Обмеження профілю ПрофільDDD (контекст — метакласи UML): розібрано 3
-   перевірок: 21; порушень: 0
-B2. Навмисне порушення: «КоріньАгрегату» застосовано до ПозиціяЗамовлення
-   перевірок: 21; порушень: 
-      КА1 порушено: ПозиціяЗамовлення
+A1. Invariants of context Order parsed: 4; query /total parsed
+A2. Checking the invariants on M0 objects (merchant minimum order 200.00):
+   object /total   I1        I2        I3        B6       
+   O-1    389.00   yes       yes       yes       yes      
+   O-2    0.00     VIOLATED  yes       yes       VIOLATED 
+   O-3    200.00   yes       VIOLATED  yes       yes      
+   O-4    120.00   yes       yes       yes       VIOLATED 
+A3. Pre- and postconditions of operation Order::addItem(qty, price):
+   pre:  qty > 0 and price >= 0 and self.status = OrderStatus::created  — parsed
+   post: self.items->size() = self.items@pre->size() + 1  — parsed
+A4. Typical expression errors and the parser's response:
+   «self.products->notEmpty()»
+      → Unrecognized variable: (products)
+   «self.items.qty > 0»
+      → Cannot find operation (>(Integer)) for the type (Sequence(Integer))
+   «self.status = OrderStatus::completed»
+      → Unknown enumeration literal (completed)
+   «self.items->forAll(i | i.qty > 0»
+      → 1:1:1:32 missing ")" to complete scope
+A5. Document delivery.ocl parsed: 9 constraints and definitions
+B1. Constraints of profile DDDProfile (context: UML metaclasses): 3 parsed
+   checks: 21; violations: 0
+B2. Deliberate violation: «AggregateRoot» applied to OrderItem
+   checks: 21; violations: 
+      AR1 violated: OrderItem

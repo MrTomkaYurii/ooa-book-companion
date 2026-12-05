@@ -4,7 +4,7 @@
  "моделі": {
   "предметна_область": "../../../ch02/code/frozen-uk/domain_v2.puml",
   "автомат": "order_states_v3.puml",
-  "ocl": "../../../ch03/code/delivery.ocl",
+  "ocl": "../../../ch03/code/frozen-uk/delivery.ocl",
   "c4": [
    "../../../ch03/code/frozen-uk/arch/c4_context.puml",
    "../../../ch03/code/frozen-uk/arch/c4_container.puml",
