@@ -1,7 +1,7 @@
-"""Запити до локальної моделі Ollama з кешем відповідей — спільне для завдань з LLM.
+"""Requests to a local Ollama model with a response cache, shared by the LLM exercises.
 
-Відповідь зберігається в <тека>/runs/<назва>.json разом із запитом і параметрами. Якщо файл уже є,
-модель не викликається, тож оцінювання відтворюється без Ollama.
+The answer is stored in <folder>/runs/<name>.json together with the request and parameters. If the file already
+exists, the model is not called, so the evaluation can be repeated without Ollama.
 """
 import json
 import re
@@ -29,11 +29,11 @@ def ask(folder, name, prompt, seed=1, temperature=0.4, num_predict=6000, num_ctx
               "seconds": round(time.time() - t0, 1)}
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
-    print(f"[llm] {name}: {record['eval_count']} токенів, {record['seconds']} с", flush=True)
+    print(f"[llm] {name}: {record['eval_count']} tokens, {record['seconds']} s", flush=True)
     return record
 
 
 def code_block(text):
-    """Перший блок ```…``` відповіді, а якщо блоків немає — уся відповідь."""
+    """The first ```…``` block of the answer, or the whole answer if there are no blocks."""
     m = re.search(r"```[A-Za-z]*[ \t]*\r?\n(.*?)```", text, re.S)
     return (m.group(1) if m else text).strip() + "\n"

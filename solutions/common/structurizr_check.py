@@ -1,9 +1,9 @@
-"""Перевірка й експорт workspace.dsl офіційним Structurizr CLI.
+"""Validates and exports workspace.dsl with the official Structurizr CLI.
 
   python solutions/common/structurizr_check.py <workspace.dsl> [...]
 
-CLI у репозиторій не входить. Теку з розпакованим structurizr-cli (з підтекою lib/) задає змінна
-STRUCTURIZR_CLI; типово — ~/ooa_isolated/structurizr/cli. Перевірено з v2025.11.09.
+The CLI is not part of the repository. STRUCTURIZR_CLI sets the folder with the unpacked structurizr-cli (with its
+lib/ subfolder); default ~/ooa_isolated/structurizr/cli. Tested with v2025.11.09.
 """
 import os
 import shutil
@@ -28,17 +28,17 @@ if __name__ == "__main__":
         shutil.copy(source, work / "workspace.dsl")
         r = cli("validate", "-workspace", str(work / "workspace.dsl"))
         text = (r.stdout + r.stderr).decode("utf-8", "replace").strip()
-        print(f"{source.as_posix()}: validate — " + ("OK" if r.returncode == 0 else "ПОМИЛКА"))
+        print(f"{source.as_posix()}: validate — " + ("OK" if r.returncode == 0 else "ERROR"))
         if r.returncode:
             print("   " + text.splitlines()[-1].replace(str(work) + os.sep, ""))
             continue
         r = cli("export", "-workspace", str(work / "workspace.dsl"), "-format", "plantuml/c4plantuml",
                 "-output", str(work / "out"))
         if r.returncode:
-            print("   export: ПОМИЛКА " + (r.stdout + r.stderr).decode("utf-8", "replace")[-300:])
+            print("   export: ERROR " + (r.stdout + r.stderr).decode("utf-8", "replace")[-300:])
             continue
         for f in sorted((work / "out").glob("*.puml")):
             if f.stem.endswith("-key"):
                 continue
             lines = f.read_text(encoding="utf-8").splitlines()
-            print(f"   export {f.name}: звʼязків {sum(x.strip().startswith('Rel') for x in lines)}")
+            print(f"   export {f.name}: relationships {sum(x.strip().startswith('Rel') for x in lines)}")
