@@ -2387,7 +2387,7 @@
   "class": "Customer",
   "method": "place",
   "line": 308,
-  "mutation": "removed: self.orders.append(o)",
+  "mutation": "removed: self.order.append(o)",
   "A": false,
   "A_tests": 0,
   "B": true,

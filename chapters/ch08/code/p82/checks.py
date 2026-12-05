@@ -41,7 +41,7 @@ def postconditions(name, arguments, pre, r):
              ("Q2_itemsFromCart", len(o.items) == len(items)),
              ("Q3_historicalPrices", all(i.price == i.product.price for i in o.items)),
              ("Q4_deliveryWithoutCourier", d is not None and d.address == address and d.courier is None),
-             ("Q5_links", o.customer is customer and o.merchant is merchant and o in customer.orders)]
+             ("Q5_links", o.customer is customer and o.merchant is merchant and o in customer.order)]
     elif name == "payment_confirmed":
         q = [("Q1_paid", o.status.value == "paid"), ("Q2_payment", len(o.payments) == pre["payments_before"] + 1),
              ("Q3_amount", _paid(o) == o.total_value())]

@@ -2,10 +2,9 @@
  {
   "file": "delivery.py",
   "M↔C": {
-   "found": 29,
+   "found": 30,
    "missing": [
     "Customer.phone",
-    "Customer.order (role)",
     "Merchant.address",
     "Courier.transport"
    ],
