@@ -1,0 +1,55 @@
+{
+ "snapshot": "snapshot_typed.json",
+ "clock": "2026-11-28T12:00",
+ "step_min": 5,
+ "title": "an empty street — rejection",
+ "segments": [
+  {
+   "ssd": "ssd_uc1.puml",
+   "steps": [
+    {
+     "op": "placeOrder",
+     "args": {
+      "customer": "@c1",
+      "merchant": "@pr1",
+      "items": [
+       {
+        "product": "@prod1",
+        "qty": 1
+       },
+       {
+        "product": "@prod2",
+        "qty": 1
+       }
+      ],
+      "address": {
+       "city": "Kyiv",
+       "street": "Sichovykh Striltsiv",
+       "building": "21"
+      },
+      "paymentMethod": "PaymentMethod::card"
+     },
+     "as": "o1",
+     "expected": "success"
+    }
+   ]
+  },
+  {
+   "ssd": "ssd_uc14.puml",
+   "steps": [
+    {
+     "op": "changeDeliveryAddress",
+     "args": {
+      "order": "@o1",
+      "address": {
+       "city": "Kyiv",
+       "street": "",
+       "building": "7"
+      }
+     },
+     "expected": "rejected: R2_addressComplete"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "snapshot": "snapshot_typed.json",
+ "clock": "2026-11-28T12:00",
+ "step_min": 5,
+ "title": "UC5: cancellation by the customer after payment (UC13 — refund) (+ an unrelated order)",
+ "segments": [
+  {
+   "ssd": "ssd_uc1.puml",
+   "steps": [
+    {
+     "op": "placeOrder",
+     "args": {
+      "customer": "@c1",
+      "merchant": "@pr1",
+      "items": [
+       {
+        "product": "@prod1",
+        "qty": 1
+       },
+       {
+        "product": "@prod2",
+        "qty": 1
+       }
+      ],
+      "address": {
+       "city": "Kyiv",
+       "street": "Sichovykh Striltsiv",
+       "building": "21"
+      },
+      "paymentMethod": "PaymentMethod::wallet"
+     },
+     "as": "o1",
+     "expected": "success"
+    }
+   ]
+  },
+  {
+   "ssd": "ssd_uc1.puml",
+   "steps": [
+    {
+     "op": "placeOrder",
+     "args": {
+      "customer": "@c1",
+      "merchant": "@pr2",
+      "items": [
+       {
+        "product": "@prod3",
+        "qty": 1
+       }
+      ],
+      "address": {
+       "city": "Kyiv",
+       "street": "Sichovykh Striltsiv",
+       "building": "21"
+      },
+      "paymentMethod": "PaymentMethod::cash"
+     },
+     "as": "other",
+     "expected": "success"
+    }
+   ]
+  },
+  {
+   "ssd": "ssd_uc2.puml",
+   "steps": [
+    {
+     "op": "payOrder",
+     "args": {
+      "order": "@o1"
+     },
+     "expected": "success"
+    },
+    {
+     "op": "paymentConfirmed",
+     "args": {
+      "order": "@o1",
+      "amount": 225
+     },
+     "expected": "success"
+    }
+   ]
+  },
+  {
+   "ssd": "ssd_uc5.puml",
+   "steps": [
+    {
+     "op": "cancelOrder",
+     "args": {
+      "order": "@o1"
+     },
+     "expected": "success"
+    }
+   ]
+  }
+ ]
+}

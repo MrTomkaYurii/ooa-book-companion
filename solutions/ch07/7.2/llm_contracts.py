@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from kit import HERE, P72, ROOT, analyse, cs, run  # noqa: E402
+from kit_uk import HERE, P72, ROOT, analyse, cs, run  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "solutions/common"))
 sys.stdout.reconfigure(encoding="utf-8")

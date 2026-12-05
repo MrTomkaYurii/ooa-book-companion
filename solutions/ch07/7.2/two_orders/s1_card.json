@@ -1,0 +1,138 @@
+{
+ "snapshot": "snapshot_typed.json",
+ "clock": "2026-11-28T12:00",
+ "step_min": 5,
+ "title": "Main flow: UC1 → UC2 → UC6/UC3 → UC7 → UC8 → UC4, card payment (+ an unrelated order)",
+ "segments": [
+  {
+   "ssd": "ssd_uc1.puml",
+   "steps": [
+    {
+     "op": "placeOrder",
+     "args": {
+      "customer": "@c1",
+      "merchant": "@pr1",
+      "items": [
+       {
+        "product": "@prod1",
+        "qty": 1
+       },
+       {
+        "product": "@prod2",
+        "qty": 1
+       }
+      ],
+      "address": {
+       "city": "Kyiv",
+       "street": "Sichovykh Striltsiv",
+       "building": "21"
+      },
+      "paymentMethod": "PaymentMethod::card"
+     },
+     "as": "o1",
+     "expected": "success"
+    }
+   ]
+  },
+  {
+   "ssd": "ssd_uc1.puml",
+   "steps": [
+    {
+     "op": "placeOrder",
+     "args": {
+      "customer": "@c1",
+      "merchant": "@pr2",
+      "items": [
+       {
+        "product": "@prod3",
+        "qty": 1
+       }
+      ],
+      "address": {
+       "city": "Kyiv",
+       "street": "Sichovykh Striltsiv",
+       "building": "21"
+      },
+      "paymentMethod": "PaymentMethod::cash"
+     },
+     "as": "other",
+     "expected": "success"
+    }
+   ]
+  },
+  {
+   "ssd": "ssd_uc2.puml",
+   "steps": [
+    {
+     "op": "payOrder",
+     "args": {
+      "order": "@o1"
+     },
+     "expected": "success"
+    },
+    {
+     "op": "paymentConfirmed",
+     "args": {
+      "order": "@o1",
+      "amount": 225
+     },
+     "expected": "success"
+    }
+   ]
+  },
+  {
+   "ssd": "ssd_uc3_6.puml",
+   "steps": [
+    {
+     "op": "acceptOrder",
+     "args": {
+      "order": "@o1"
+     },
+     "expected": "success"
+    },
+    {
+     "op": "acceptAssignment",
+     "args": {
+      "order": "@o1",
+      "courier": "@cr1"
+     },
+     "expected": "success"
+    }
+   ]
+  },
+  {
+   "ssd": "ssd_uc7_8.puml",
+   "steps": [
+    {
+     "op": "markReady",
+     "args": {
+      "order": "@o1"
+     },
+     "expected": "success"
+    },
+    {
+     "op": "pickUpOrder",
+     "args": {
+      "order": "@o1",
+      "courier": "@cr1",
+      "code": "6200"
+     },
+     "expected": "success"
+    }
+   ]
+  },
+  {
+   "ssd": "ssd_uc4.puml",
+   "steps": [
+    {
+     "op": "confirmDelivery",
+     "args": {
+      "order": "@o1",
+      "code": "6200"
+     },
+     "expected": "success"
+    }
+   ]
+  }
+ ]
+}

@@ -1,72 +1,72 @@
-вихідна версія на с7: зауважень 0
-== сценарій с7: мутантів 3, виявлено 3
-   оформитиЗамовлення     статус інших → скасовано → КО10, КО4, КО8
-   оформитиЗамовлення     статус інших → оплачено  → КО10, КО4, КО6, КО8
-   оформитиЗамовлення     статус інших → доставлено → КО10, КО4, КО6, КО8
-   решта операцій у с7 не виконуються, тож їхні мутанти невиявні за визначенням: 22 виявлено з 27
-вихідна версія на с1–с6 зі стороннім замовленням + с7: зауважень 0
-== контракти v5: мутантів 30, виявлено 26
-   оформитиЗамовлення     статус інших → скасовано → КО10, КО4, КО7, КО8
-   оформитиЗамовлення     статус інших → оплачено  → КО10, КО4, КО5, КО6, КО7, КО8
-   оформитиЗамовлення     статус інших → доставлено → КО10, КО4, КО6, КО7, КО8
-   платіжПідтверджено     статус інших → скасовано → КО4, КО8
-   платіжПідтверджено     статус інших → оплачено  → ВИЖИВ
-   платіжПідтверджено     статус інших → доставлено → КО4, КО6, КО8
-   скасуватиНеоплачене    статус інших → скасовано → ВИЖИВ
-   скасуватиНеоплачене    статус інших → оплачено  → КО4, КО8
-   скасуватиНеоплачене    статус інших → доставлено → КО4, КО6, КО8
-   прийнятиЗамовлення     статус інших → скасовано → КО4, КО8
-   прийнятиЗамовлення     статус інших → оплачено  → КО4, КО8
-   прийнятиЗамовлення     статус інших → доставлено → КО4, КО6, КО8
-   прийнятиПризначення    статус інших → скасовано → КО10, КО4, КО8
-   прийнятиПризначення    статус інших → оплачено  → КО10, КО4, КО8
-   прийнятиПризначення    статус інших → доставлено → КО10, КО4, КО6, КО8
-   позначитиГотовим       статус інших → скасовано → КО4, КО8
-   позначитиГотовим       статус інших → оплачено  → КО4, КО8
-   позначитиГотовим       статус інших → доставлено → КО4, КО6, КО8
-   забратиЗамовлення      статус інших → скасовано → КО4, КО8
-   забратиЗамовлення      статус інших → оплачено  → КО4, КО8
-   забратиЗамовлення      статус інших → доставлено → КО4, КО6, КО8
-   підтвердитиДоставку    статус інших → скасовано → КО4, КО8
-   підтвердитиДоставку    статус інших → оплачено  → КО4, КО8
-   підтвердитиДоставку    статус інших → доставлено → КО6, КО8
-   скасуватиЗамовлення    статус інших → скасовано → ВИЖИВ
-   скасуватиЗамовлення    статус інших → оплачено  → КО4, КО8
-   скасуватиЗамовлення    статус інших → доставлено → КО4, КО6, КО8
-   скасуватиОператором    статус інших → скасовано → ВИЖИВ
-   скасуватиОператором    статус інших → оплачено  → КО4, КО8
-   скасуватиОператором    статус інших → доставлено → КО4, КО6, КО8
-версія з постумовою: зауважень 0
-== контракти v5 + постумова Qі: мутантів 30, виявлено 30
-   оформитиЗамовлення     статус інших → скасовано → КО10, КО4, КО5, КО7, КО8
-   оформитиЗамовлення     статус інших → оплачено  → КО10, КО4, КО5, КО6, КО7, КО8
-   оформитиЗамовлення     статус інших → доставлено → КО10, КО4, КО5, КО6, КО7, КО8
-   платіжПідтверджено     статус інших → скасовано → КО4, КО5, КО8
-   платіжПідтверджено     статус інших → оплачено  → КО5
-   платіжПідтверджено     статус інших → доставлено → КО4, КО5, КО6, КО8
-   скасуватиНеоплачене    статус інших → скасовано → КО5
-   скасуватиНеоплачене    статус інших → оплачено  → КО4, КО5, КО8
-   скасуватиНеоплачене    статус інших → доставлено → КО4, КО5, КО6, КО8
-   прийнятиЗамовлення     статус інших → скасовано → КО4, КО5, КО8
-   прийнятиЗамовлення     статус інших → оплачено  → КО4, КО5, КО8
-   прийнятиЗамовлення     статус інших → доставлено → КО4, КО5, КО6, КО8
-   прийнятиПризначення    статус інших → скасовано → КО10, КО4, КО5, КО8
-   прийнятиПризначення    статус інших → оплачено  → КО10, КО4, КО5, КО8
-   прийнятиПризначення    статус інших → доставлено → КО10, КО4, КО5, КО6, КО8
-   позначитиГотовим       статус інших → скасовано → КО4, КО5, КО8
-   позначитиГотовим       статус інших → оплачено  → КО4, КО5, КО8
-   позначитиГотовим       статус інших → доставлено → КО4, КО5, КО6, КО8
-   забратиЗамовлення      статус інших → скасовано → КО4, КО5, КО8
-   забратиЗамовлення      статус інших → оплачено  → КО4, КО5, КО8
-   забратиЗамовлення      статус інших → доставлено → КО4, КО5, КО6, КО8
-   підтвердитиДоставку    статус інших → скасовано → КО4, КО5, КО8
-   підтвердитиДоставку    статус інших → оплачено  → КО4, КО5, КО8
-   підтвердитиДоставку    статус інших → доставлено → КО5, КО6, КО8
-   скасуватиЗамовлення    статус інших → скасовано → КО5
-   скасуватиЗамовлення    статус інших → оплачено  → КО4, КО5, КО8
-   скасуватиЗамовлення    статус інших → доставлено → КО4, КО5, КО6, КО8
-   скасуватиОператором    статус інших → скасовано → КО5
-   скасуватиОператором    статус інших → оплачено  → КО4, КО5, КО8
-   скасуватиОператором    статус інших → доставлено → КО4, КО5, КО6, КО8
-постумова (КО5) спрацювала на 30 з 30
-== громіздкість: властивостей і кінців асоціацій 38; операцій з рамкою 10; у рамках 18 елементів; постумов незмінності замість них — 369
+original version on s7: findings 0
+== scenario s7: mutants 3, detected 3
+   placeOrder             other status → cancelled → CO10, CO4, CO8
+   placeOrder             other status → paid      → CO10, CO4, CO6, CO8
+   placeOrder             other status → delivered → CO10, CO4, CO6, CO8
+   the other operations are not executed in s7, so their mutants are undetectable by definition: 22 detected of 27
+original version on s1–s6 with an unrelated order + s7: findings 0
+== contracts v5: mutants 30, detected 26
+   placeOrder             other status → cancelled → CO10, CO4, CO7, CO8
+   placeOrder             other status → paid      → CO10, CO4, CO5, CO6, CO7, CO8
+   placeOrder             other status → delivered → CO10, CO4, CO6, CO7, CO8
+   paymentConfirmed       other status → cancelled → CO4, CO8
+   paymentConfirmed       other status → paid      → SURVIVED
+   paymentConfirmed       other status → delivered → CO4, CO6, CO8
+   cancelUnpaid           other status → cancelled → SURVIVED
+   cancelUnpaid           other status → paid      → CO4, CO8
+   cancelUnpaid           other status → delivered → CO4, CO6, CO8
+   acceptOrder            other status → cancelled → CO4, CO8
+   acceptOrder            other status → paid      → CO4, CO8
+   acceptOrder            other status → delivered → CO4, CO6, CO8
+   acceptAssignment       other status → cancelled → CO10, CO4, CO8
+   acceptAssignment       other status → paid      → CO10, CO4, CO8
+   acceptAssignment       other status → delivered → CO10, CO4, CO6, CO8
+   markReady              other status → cancelled → CO4, CO8
+   markReady              other status → paid      → CO4, CO8
+   markReady              other status → delivered → CO4, CO6, CO8
+   pickUpOrder            other status → cancelled → CO4, CO8
+   pickUpOrder            other status → paid      → CO4, CO8
+   pickUpOrder            other status → delivered → CO4, CO6, CO8
+   confirmDelivery        other status → cancelled → CO4, CO8
+   confirmDelivery        other status → paid      → CO4, CO8
+   confirmDelivery        other status → delivered → CO6, CO8
+   cancelOrder            other status → cancelled → SURVIVED
+   cancelOrder            other status → paid      → CO4, CO8
+   cancelOrder            other status → delivered → CO4, CO6, CO8
+   cancelByOperator       other status → cancelled → SURVIVED
+   cancelByOperator       other status → paid      → CO4, CO8
+   cancelByOperator       other status → delivered → CO4, CO6, CO8
+version with the postcondition: findings 0
+== contracts v5 + postcondition Qi: mutants 30, detected 30
+   placeOrder             other status → cancelled → CO10, CO4, CO5, CO7, CO8
+   placeOrder             other status → paid      → CO10, CO4, CO5, CO6, CO7, CO8
+   placeOrder             other status → delivered → CO10, CO4, CO5, CO6, CO7, CO8
+   paymentConfirmed       other status → cancelled → CO4, CO5, CO8
+   paymentConfirmed       other status → paid      → CO5
+   paymentConfirmed       other status → delivered → CO4, CO5, CO6, CO8
+   cancelUnpaid           other status → cancelled → CO5
+   cancelUnpaid           other status → paid      → CO4, CO5, CO8
+   cancelUnpaid           other status → delivered → CO4, CO5, CO6, CO8
+   acceptOrder            other status → cancelled → CO4, CO5, CO8
+   acceptOrder            other status → paid      → CO4, CO5, CO8
+   acceptOrder            other status → delivered → CO4, CO5, CO6, CO8
+   acceptAssignment       other status → cancelled → CO10, CO4, CO5, CO8
+   acceptAssignment       other status → paid      → CO10, CO4, CO5, CO8
+   acceptAssignment       other status → delivered → CO10, CO4, CO5, CO6, CO8
+   markReady              other status → cancelled → CO4, CO5, CO8
+   markReady              other status → paid      → CO4, CO5, CO8
+   markReady              other status → delivered → CO4, CO5, CO6, CO8
+   pickUpOrder            other status → cancelled → CO4, CO5, CO8
+   pickUpOrder            other status → paid      → CO4, CO5, CO8
+   pickUpOrder            other status → delivered → CO4, CO5, CO6, CO8
+   confirmDelivery        other status → cancelled → CO4, CO5, CO8
+   confirmDelivery        other status → paid      → CO4, CO5, CO8
+   confirmDelivery        other status → delivered → CO5, CO6, CO8
+   cancelOrder            other status → cancelled → CO5
+   cancelOrder            other status → paid      → CO4, CO5, CO8
+   cancelOrder            other status → delivered → CO4, CO5, CO6, CO8
+   cancelByOperator       other status → cancelled → CO5
+   cancelByOperator       other status → paid      → CO4, CO5, CO8
+   cancelByOperator       other status → delivered → CO4, CO5, CO6, CO8
+the postcondition (CO5) fired on 30 of 30
+== verbosity: properties and association ends 38; operations with a frame 10; elements in the frames 18; invariance postconditions instead of them — 369

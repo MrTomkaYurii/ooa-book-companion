@@ -1,15 +1,15 @@
-Версія 5 (відтворення результату книги): зауважень у вихідній версії 0; мутантів 140, виявлено 138, вижило 2
-   вижив: ЗН оформитиЗамовлення: встановити з.часСтворення := тепер() ⇒ := черезХв(-120)
-   вижив: ДД скасуватиЗамовлення: спосіб оплати
-===== Завдання 2
-з годинником і Q6: зауважень у вихідній версії 0; мутантів 140, виявлено 139, вижило 1
-   вижив: ДД скасуватиЗамовлення: спосіб оплати
-   мутант «встановити з.часСтворення := тепер() ⇒ := черезХв(-120)» → КО5
-   змінено: модель +1 клас (1 атрибут); знімок +1 обʼєкт; контрактів 1 (+1 рядок); файлів сценаріїв 0 з 7
-===== Завдання 3
-П1, П2, Ж5, Ж6 через сплачено(): зауважень у вихідній версії 0; мутантів 140, виявлено 138, вижило 2
-   вижив: ЗН оформитиЗамовлення: встановити з.часСтворення := тепер() ⇒ := черезХв(-120)
-   вижив: ДД скасуватиЗамовлення: спосіб оплати
-   мутантів з іншим вердиктом: 0; з іншим набором правил: 2
-   ('ВД', 'скасуватиЗамовлення', 'встановити замовлення.статус := СтатусЗамовлення::скасовано'): було ['КО5'], стало ['КО5', 'КО6']
-   ('ВД', 'скасуватиОператором', 'встановити замовлення.статус := СтатусЗамовлення::скасовано'): було ['КО5'], стало ['КО5', 'КО6']
+Version 5 (reproducing the result of the book): findings in the original version 0; mutants 140, detected 138, survived 2
+   survived: RV placeOrder: set o.createdAt := now() ⇒ := inMinutes(-120)
+   survived: ED cancelOrder: payment method
+===== Exercise 2
+with the clock and Q6: findings in the original version 0; mutants 140, detected 139, survived 1
+   survived: ED cancelOrder: payment method
+   mutant "set o.createdAt := now() ⇒ := inMinutes(-120)" → CO5
+   changed: model +1 class (1 attribute); snapshot +1 object; contracts 1 (+1 line); scenario files 0 of 7
+===== Exercise 3
+P1, P2, G5, G6 through paid(): findings in the original version 0; mutants 140, detected 138, survived 2
+   survived: RV placeOrder: set o.createdAt := now() ⇒ := inMinutes(-120)
+   survived: ED cancelOrder: payment method
+   mutants with a different verdict: 0; with a different set of rules: 2
+   ('DE', 'cancelOrder', 'set order.status := OrderStatus::cancelled'): was ['CO5'], became ['CO5', 'CO6']
+   ('DE', 'cancelByOperator', 'set order.status := OrderStatus::cancelled'): was ['CO5'], became ['CO5', 'CO6']

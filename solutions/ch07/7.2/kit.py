@@ -1,6 +1,6 @@
-"""Спільне для завдань 7.2: запуск перевірки з довільними моделлю й сценаріями та мутаційний аналіз.
+"""Common code of exercises 7.2: running the check with arbitrary models and scenarios, and mutation analysis.
 
-Мутанти й оператори беруться з chapters/ch07/code/p72-uk/contract_strength.py без змін.
+The mutants and operators are taken from chapters/ch07/code/p72/contract_strength.py unchanged.
 """
 import json
 import subprocess
@@ -11,13 +11,13 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-P72 = ROOT / "chapters/ch07/code/p72-uk"
+P72 = ROOT / "chapters/ch07/code/p72"
 sys.path.insert(0, str(P72))
 import contract_strength as cs  # noqa: E402
 
 
 def run(ct, ocl, model=cs.MODEL, scenarios=None, ssds=None):
-    """Множина зауважень (правило, файл, крок, опис) від ssd_ext.py."""
+    """The set of findings (rule, file, step, message) of ssd_ext.py."""
     with tempfile.TemporaryDirectory() as td:
         report = Path(td) / "s.json"
         args = [sys.executable, "-I", HERE / "ssd_ext.py", "--model", model, "--sm", cs.SM, "--ocl", ocl,
@@ -25,13 +25,13 @@ def run(ct, ocl, model=cs.MODEL, scenarios=None, ssds=None):
                 "--json", report]
         r = subprocess.run([str(a) for a in args], capture_output=True, encoding="utf-8")
         if not report.exists():
-            return {("ЗБІЙ", "", 0, r.stderr[-300:])}
+            return {("FAILURE", "", 0, r.stderr[-300:])}
         data = json.loads(report.read_text(encoding="utf-8"))
-    return {(f["правило"], f["файл"], f["рядок"], f["опис"]) for f in data["зауваження"]}
+    return {(f["rule"], f["file"], f["line"], f["message"]) for f in data["findings"]}
 
 
 def analyse(ct, ocl, mutants=None, **kwargs):
-    """[(оператор, операція, рядок, опис, множина правил)] — порожня множина означає «мутант вижив»."""
+    """[(operator, operation, line, description, set of rules)] — an empty set means "the mutant survived"."""
     ct = Path(ct)
     lines = ct.read_text(encoding="utf-8").split("\n")
     base = run(ct, ocl, **kwargs)
@@ -51,4 +51,4 @@ def analyse(ct, ocl, mutants=None, **kwargs):
 
 def summary(rows):
     alive = [r for r in rows if not r[4]]
-    return f"мутантів {len(rows)}, виявлено {len(rows) - len(alive)}, вижило {len(alive)}", alive
+    return f"mutants {len(rows)}, detected {len(rows) - len(alive)}, survived {len(alive)}", alive
