@@ -1,10 +1,10 @@
-"""Вибір інструмента моделювання методом зваженої суми з аналізом чутливості (підрозділ 2.4).
+"""Choosing a modelling tool by the weighted sum method with sensitivity analysis (section 2.4).
 
   python tools/tool_choice.py <criteria.json>
 
-Оцінки інструментів (1–5) і профілі ваг задаються у JSON. Для кожного профілю виводиться рейтинг;
-аналіз чутливості перевіряє, чи змінюється лідер, якщо вагу будь-якого критерію змінити на ±0,05
-(з пропорційним перерозподілом решти ваг).
+Tool marks (1–5) and weight profiles are given in JSON. A ranking is printed for every profile; the sensitivity
+analysis checks whether the leader changes when the weight of any criterion changes by ±0.05
+(the other weights are redistributed proportionally).
 """
 import json
 import sys
@@ -15,7 +15,7 @@ def score(marks, weights):
 
 
 def ranking(data, weights):
-    return sorted(((score(m, weights), t) for t, m in data["оцінки"].items()), reverse=True)
+    return sorted(((score(m, weights), t) for t, m in data["marks"].items()), reverse=True)
 
 
 def perturb(weights, key, delta):
@@ -30,8 +30,8 @@ def perturb(weights, key, delta):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     data = json.load(open(sys.argv[1], encoding="utf-8"))
-    for name, weights in data["профілі_ваг"].items():
-        print(f"Профіль {name}")
+    for name, weights in data["weight_profiles"].items():
+        print(f"Profile {name}")
         rank = ranking(data, weights)
         for i, (s, t) in enumerate(rank, 1):
             print(f"  {i}. {t:<22}{s:5.2f}")
@@ -41,10 +41,10 @@ def main():
             for delta in (-0.05, 0.05):
                 new_leader = ranking(data, perturb(weights, key, delta))[0][1]
                 if new_leader != leader:
-                    flips.add(f"{key}{'+' if delta > 0 else '−'}0,05 → {new_leader}")
+                    flips.add(f"{key}{'+' if delta > 0 else '−'}0.05 → {new_leader}")
         gap = rank[0][0] - rank[1][0]
-        print(f"  Відрив лідера: {gap:.2f}; зміна лідера при ±0,05: "
-              + (", ".join(sorted(flips)) if flips else "немає"))
+        print(f"  Lead of the leader: {gap:.2f}; change of leader at ±0.05: "
+              + (", ".join(sorted(flips)) if flips else "none"))
     return 0
 
 
