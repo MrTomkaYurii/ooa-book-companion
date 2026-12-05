@@ -1,9 +1,9 @@
-"""Завдання 7.3-5. Незалежність інваріантів v6 валідатором моделей USE.
+"""Exercise 7.3-5. Independence of the invariants of v6 by the USE model validator.
 
-  python solutions/ch07/7.3/task5.py [тека USE 7.0.x]
+  python solutions/ch07/7.3/task5.py [USE 7.0.x folder]
 
-Потрібен USE 7.0.1: плагін ModelValidator 5.2.0 не працює з ядром USE 7.5.0 (NoSuchMethodError).
-Типова тека — ~/ooa_isolated/use701/use-7.0.1. Файли меж лежать у теці use/.
+USE 7.0.1 is needed: the ModelValidator 5.2.0 plugin does not work with the USE 7.5.0 core (NoSuchMethodError).
+The default folder is ~/ooa_isolated/use701/use-7.0.1. The bounds files are in use/.
 """
 import re
 import subprocess
@@ -12,10 +12,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "7.1"))
 sys.stdout.reconfigure(encoding="utf-8")
-from use_catalog import latin  # noqa: E402
-
 HOME = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / "ooa_isolated/use701/use-7.0.1"
 USE = HERE / "use"
 
@@ -27,9 +24,7 @@ def shell(folder, model, command):
     return r.stdout + r.stderr
 
 
-source = (USE / "v6_uk.use").read_text(encoding="utf-8")
-(USE / "v6.use").write_text(latin(source), encoding="utf-8", newline="\n")
-names = {latin(n): n for n in re.findall(r"inv (\S+):", source)}
+
 
 
 def independence(bounds, invariant="all"):
@@ -37,22 +32,22 @@ def independence(bounds, invariant="all"):
     out = shell(USE, "v6.use", f"modelvalidator -invIndep {bounds} {invariant}")
     found = re.findall(r"INFO: \S+::(\S+): (.+)", out)
     assert found, out[-1500:]
-    return {names[n]: verdict.strip() for n, verdict in found}, time.perf_counter() - start
+    return {n: verdict.strip() for n, verdict in found}, time.perf_counter() - start
 
 
-for title, bounds in (("одне замовлення, типові межі атрибутів", "one_order_default_attrs.properties"),
-                      ("одне замовлення, фактичнийЧас може бути порожнім", "one_order.properties")):
+for title, bounds in (("one order, default attribute bounds", "one_order_default_attrs.properties"),
+                      ("one order, actualTime may be empty", "one_order.properties")):
     verdicts, seconds = independence(bounds)
-    print(f"== {title} ({seconds:.1f} с разом із запуском USE)")
+    print(f"== {title} ({seconds:.1f} s including the start of USE)")
     for name, verdict in verdicts.items():
         print(f"   {name:34} {verdict}")
-    print(f"   незалежних: {sum(v == 'Independent' for v in verdicts.values())} з {len(verdicts)}")
-print("== два замовлення: інваріанти, яких не можна порушити з одним")
-for invariant in ("Курєр::Кр1_неБільшеОднієїАктивної", "Замовлення::У1_унікальнийНомер", "Замовлення::У2_унікальнийКод"):
-    verdicts, _ = independence("two_orders.properties", latin(invariant))
+    print(f"   independent: {sum(v == 'Independent' for v in verdicts.values())} of {len(verdicts)}")
+print("== two orders: invariants that cannot be violated with one")
+for invariant in ("Courier::Cr1_atMostOneActive", "Order::U1_uniqueNumber", "Order::U2_uniqueCode"):
+    verdicts, _ = independence("two_orders.properties", invariant)
     for name, verdict in verdicts.items():
         print(f"   {name:34} {verdict}")
-print("== проба суми: 2 елементи зі значенням 2, сума = 4 (очевидно здійсненно)")
+print("== sum probe: 2 elements with the value 2, sum = 4 (obviously satisfiable)")
 for line in shell(USE / "probe_sum", "probe.use", "modelvalidator -validate probe.properties").splitlines():
     if re.search(r"INFO: (UN)?(TRIVIALLY_)?(UN)?SATISFIABLE|sum expression", line):
         print("   " + re.sub(r"^.*?(INFO|WARN): ", "", line))

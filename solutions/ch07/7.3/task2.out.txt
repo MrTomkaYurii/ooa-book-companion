@@ -1,13 +1,13 @@
-===== Досяжність
-замовлень 1: станів 24, увімкнених викликів 40, вимкнених 464, зауважень 0, час 0.02 с
-замовлень 2: станів 504, увімкнених викликів 1632, вимкнених 19536, зауважень 0, час 1.25 с
-замовлень 1: відмов прийнятиПризначення, де хибна ЛИШЕ П3_вільний: 0
-замовлень 2: відмов прийнятиПризначення, де хибна ЛИШЕ П3_вільний: 48
-пар «операція, передумова» з тестом відмови: 1 замовлення — 24, 2 замовлення — 25; нові: [('прийнятиПризначення', 'П3_вільний')]
-===== Простір пар
-пар із 24 досяжних одиночних станів: 576; допустимих 504; час 0.29 с
-досяжних пар 504; спільних 504; досяжні й недопустимі 0; допустимі й недосяжні 0
-пар «обидві доставки активні з тим самим курʼєром»: 72; з них допустимих 0, досяжних 0
-===== Мутант «дубль номера»
-замовлень 1: зауважень 0 — мутант НЕ виявлено; час 0.02 с
-замовлень 2: зауважень 3272 ['У1_унікальнийНомер']; час 1.19 с
+===== Reachability
+orders 1: states 24, enabled calls 40, disabled 464, findings 0, time 0.02 s
+orders 2: states 504, enabled calls 1632, disabled 19536, findings 0, time 1.26 s
+orders 1: refusals of acceptAssignment where ONLY R3_free is false: 0
+orders 2: refusals of acceptAssignment where ONLY R3_free is false: 48
+"operation, precondition" pairs with a refusal test: 1 order — 24, 2 orders — 25; new: [('acceptAssignment', 'R3_free')]
+===== Space of pairs
+pairs of 24 reachable single states: 576; valid 504; time 0.29 s
+reachable pairs 504; common 504; reachable but invalid 0; valid but unreachable 0
+pairs "both deliveries active with the same courier": 72; of them valid 0, reachable 0
+===== Mutant "duplicate number"
+orders 1: findings 0 — mutant NOT detected; time 0.02 s
+orders 2: findings 3272 ['U1_uniqueNumber']; time 1.19 s

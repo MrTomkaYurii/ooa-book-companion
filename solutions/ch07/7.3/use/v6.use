@@ -1,128 +1,128 @@
-model DostavkaV6
+model DeliveryV6
 
--- Model v6 i obmezhennia versiyi 6 dlia validatora modelej USE. Sproshchennia porivniano z delivery_v6.ocl:
---  * Hroshi rozhornuto v paru atrybutiv «…Suma : Integer» i «…Valiuta : String» (validator ne maie Real);
---  * sumy v umovnykh odynytsiakh; chas — tsile chyslo;
---  * K1_chotyryTsyfry propushcheno: riadkovi operatsiyi validator ne perekladaie.
+-- Model v6 and the constraints of version 6 for the USE model validator. Simplifications compared with delivery_v6.ocl:
+--  * Money is unfolded into a pair of attributes "…Total : Integer" and "…Currency : String" (the validator has no Real);
+--  * amounts are in arbitrary units; time is an integer;
+--  * K1_fourDigits is omitted: the validator does not translate string operations.
 
-enum StatusZamovlennia { stvoreno, oplacheno, hotuietsia, hotovo, peredanoKurieru, dostavleno, skasovano }
-enum VydPlatezhu { oplata, povernennia }
-enum SposibOplaty { kartka, hotivka, hamanets }
+enum OrderStatus { created, paid, preparing, ready, handedToCourier, delivered, cancelled }
+enum PaymentKind { payment, refund }
+enum PaymentMethod { card, cash, wallet }
 
-class Zamovlennia
+class Order
   attributes
-    nomer : String
-    kod : String
-    chasStvorennia : Integer
-    sposibOplaty : SposibOplaty
-    status : StatusZamovlennia
+    number : String
+    code : String
+    createdAt : Integer
+    paymentMethod : PaymentMethod
+    status : OrderStatus
 end
 
-class PozytsiiaZamovlennia
+class OrderItem
   attributes
-    kilkist : Integer
-    tsinaSuma : Integer
-    tsinaValiuta : String
+    qty : Integer
+    priceTotal : Integer
+    priceCurrency : String
 end
 
-class Prodavets
+class Merchant
   attributes
-    minSuma : Integer
-    minValiuta : String
+    minTotal : Integer
+    minCurrency : String
 end
 
-class Platizh
+class Payment
   attributes
-    vyd : VydPlatezhu
-    sumaPlatezhu : Integer
-    valiuta : String
-    chas : Integer
+    kind : PaymentKind
+    amountTotal : Integer
+    currency : String
+    time : Integer
 end
 
-class Dostavka
+class Delivery
   attributes
-    planovyjChas : Integer
-    faktychnyjChas : Integer
+    plannedTime : Integer
+    actualTime : Integer
 end
 
-class Kurier
+class Courier
 end
 
-composition Sklad between
-  Zamovlennia [1] role zamovlennia
-  PozytsiiaZamovlennia [1..*] role pozytsiyi
+composition Contains between
+  Order [1] role order
+  OrderItem [1..*] role items
 end
 
-association Rozmishchene between
-  Zamovlennia [0..*] role zamovlennia
-  Prodavets [1] role prodavets
+association PlacedWith between
+  Order [0..*] role order
+  Merchant [1] role merchant
 end
 
-association Oplachuietsia between
-  Zamovlennia [1] role zamovlennia
-  Platizh [0..*] role platezhi
+association PaidBy between
+  Order [1] role order
+  Payment [0..*] role payments
 end
 
-association Dostavliaietsia between
-  Zamovlennia [1] role zamovlennia
-  Dostavka [1] role dostavka
+association DeliveredBy between
+  Order [1] role order
+  Delivery [1] role delivery
 end
 
-association Vykonuietsia between
-  Dostavka [0..*] role dostavky
-  Kurier [0..1] role kurier
+association CarriedOutBy between
+  Delivery [0..*] role deliveries
+  Courier [0..1] role courier
 end
 
 constraints
 
-context Zamovlennia inv I1_neporozhnie:
-  self.pozytsiyi->notEmpty()
-context Zamovlennia inv I2_kilkistDodatna:
-  self.pozytsiyi->forAll(p | p.kilkist > 0)
-context Zamovlennia inv I3_tsinyNevidiemni:
-  self.pozytsiyi->forAll(p | p.tsinaSuma >= 0)
-context Zamovlennia inv V6_minimalnaSuma:
-  self.pozytsiyi->collect(p | p.tsinaSuma * p.kilkist)->sum() >= self.prodavets.minSuma
-context Zamovlennia inv V7_odnaValiuta:
-  self.pozytsiyi->forAll(p | p.tsinaValiuta = self.prodavets.minValiuta)
-    and self.platezhi->forAll(p | p.valiuta = self.prodavets.minValiuta)
-context Dostavka inv D1a_faktychnyjPisliaOformlennia:
-  self.faktychnyjChas.isDefined() implies self.faktychnyjChas > self.zamovlennia.chasStvorennia
-context Zamovlennia inv H1_hotivkaBezPlatezhuDoVruchennia:
-  (self.sposibOplaty = SposibOplaty::hotivka and self.status <> StatusZamovlennia::dostavleno)
-    implies self.platezhi->isEmpty()
-context Zamovlennia inv P1_povernenniaNeBilsheOplaty:
-  self.platezhi->select(p | p.vyd = VydPlatezhu::povernennia)->collect(p | p.sumaPlatezhu)->sum()
-    <= self.platezhi->select(p | p.vyd = VydPlatezhu::oplata)->collect(p | p.sumaPlatezhu)->sum()
-context Zamovlennia inv P2_skasovaneBezSpysannia:
-  self.status = StatusZamovlennia::skasovano
-    implies self.platezhi->select(p | p.vyd = VydPlatezhu::povernennia)->collect(p | p.sumaPlatezhu)->sum()
-          = self.platezhi->select(p | p.vyd = VydPlatezhu::oplata)->collect(p | p.sumaPlatezhu)->sum()
-context Zamovlennia inv Zh1_kurierPisliaHotovnosti:
-  (self.status = StatusZamovlennia::hotovo or self.status = StatusZamovlennia::peredanoKurieru
-    or self.status = StatusZamovlennia::dostavleno) implies self.dostavka.kurier.isDefined()
-context Zamovlennia inv Zh2_dostavleneMaieChas:
-  self.status = StatusZamovlennia::dostavleno implies self.dostavka.faktychnyjChas.isDefined()
-context Zamovlennia inv Zh3_chasLysheDostavlenoho:
-  self.dostavka.faktychnyjChas.isDefined() implies self.status = StatusZamovlennia::dostavleno
-context Zamovlennia inv Zh4_skasovaneBezKuriera:
-  self.status = StatusZamovlennia::skasovano implies self.dostavka.kurier.isUndefined()
-context Zamovlennia inv Zh5_onlajnOplachenoPovnistiu:
-  (self.sposibOplaty <> SposibOplaty::hotivka and self.status <> StatusZamovlennia::stvoreno
-    and self.status <> StatusZamovlennia::skasovano)
-    implies self.platezhi->select(p | p.vyd = VydPlatezhu::oplata)->collect(p | p.sumaPlatezhu)->sum()
-          = self.pozytsiyi->collect(p | p.tsinaSuma * p.kilkist)->sum()
-context Zamovlennia inv Zh6_hotivkaPisliaVruchennia:
-  (self.sposibOplaty = SposibOplaty::hotivka and self.status = StatusZamovlennia::dostavleno)
-    implies self.platezhi->select(p | p.vyd = VydPlatezhu::oplata)->collect(p | p.sumaPlatezhu)->sum()
-          = self.pozytsiyi->collect(p | p.tsinaSuma * p.kilkist)->sum()
-context Kurier inv Kr1_neBilsheOdniieyiAktyvnoyi:
-  self.dostavky->select(d | d.faktychnyjChas.isUndefined())->size() <= 1
-context Dostavka inv T1_planovyjPisliaOformlennia:
-  self.planovyjChas > self.zamovlennia.chasStvorennia
-context Platizh inv T2_platizhNeRansheOformlennia:
-  self.chas >= self.zamovlennia.chasStvorennia
-context Zamovlennia inv U1_unikalnyjNomer:
-  Zamovlennia.allInstances()->isUnique(z | z.nomer)
-context Zamovlennia inv U2_unikalnyjKod:
-  Zamovlennia.allInstances()->isUnique(z | z.kod)
+context Order inv I1_notEmpty:
+  self.items->notEmpty()
+context Order inv I2_positiveQty:
+  self.items->forAll(i | i.qty > 0)
+context Order inv I3_nonNegativePrices:
+  self.items->forAll(i | i.priceTotal >= 0)
+context Order inv B6_minOrder:
+  self.items->collect(i | i.priceTotal * i.qty)->sum() >= self.merchant.minTotal
+context Order inv B7_oneCurrency:
+  self.items->forAll(i | i.priceCurrency = self.merchant.minCurrency)
+    and self.payments->forAll(i | i.currency = self.merchant.minCurrency)
+context Delivery inv D1a_actualAfterPlaced:
+  self.actualTime.isDefined() implies self.actualTime > self.order.createdAt
+context Order inv G1_cashNoPaymentBeforeHandover:
+  (self.paymentMethod = PaymentMethod::cash and self.status <> OrderStatus::delivered)
+    implies self.payments->isEmpty()
+context Order inv P1_refundNotAbovePayment:
+  self.payments->select(i | i.kind = PaymentKind::refund)->collect(i | i.amountTotal)->sum()
+    <= self.payments->select(i | i.kind = PaymentKind::payment)->collect(i | i.amountTotal)->sum()
+context Order inv P2_cancelledWithoutCharge:
+  self.status = OrderStatus::cancelled
+    implies self.payments->select(i | i.kind = PaymentKind::refund)->collect(i | i.amountTotal)->sum()
+          = self.payments->select(i | i.kind = PaymentKind::payment)->collect(i | i.amountTotal)->sum()
+context Order inv G1_courierAfterReady:
+  (self.status = OrderStatus::ready or self.status = OrderStatus::handedToCourier
+    or self.status = OrderStatus::delivered) implies self.delivery.courier.isDefined()
+context Order inv G2_deliveredHasTime:
+  self.status = OrderStatus::delivered implies self.delivery.actualTime.isDefined()
+context Order inv G3_timeOnlyWhenDelivered:
+  self.delivery.actualTime.isDefined() implies self.status = OrderStatus::delivered
+context Order inv G4_cancelledWithoutCourier:
+  self.status = OrderStatus::cancelled implies self.delivery.courier.isUndefined()
+context Order inv G5_onlinePaidInFull:
+  (self.paymentMethod <> PaymentMethod::cash and self.status <> OrderStatus::created
+    and self.status <> OrderStatus::cancelled)
+    implies self.payments->select(i | i.kind = PaymentKind::payment)->collect(i | i.amountTotal)->sum()
+          = self.items->collect(i | i.priceTotal * i.qty)->sum()
+context Order inv G6_cashAfterHandover:
+  (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered)
+    implies self.payments->select(i | i.kind = PaymentKind::payment)->collect(i | i.amountTotal)->sum()
+          = self.items->collect(i | i.priceTotal * i.qty)->sum()
+context Courier inv Cr1_atMostOneActive:
+  self.deliveries->select(d | d.actualTime.isUndefined())->size() <= 1
+context Delivery inv T1_plannedAfterPlacing:
+  self.plannedTime > self.order.createdAt
+context Payment inv T2_paymentNotBeforePlacing:
+  self.time >= self.order.createdAt
+context Order inv U1_uniqueNumber:
+  Order.allInstances()->isUnique(o | o.number)
+context Order inv U2_uniqueCode:
+  Order.allInstances()->isUnique(o | o.code)

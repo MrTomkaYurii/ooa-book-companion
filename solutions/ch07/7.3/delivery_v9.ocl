@@ -1,113 +1,114 @@
--- Обмеження моделі предметної області, версія 7 (підрозділ 7.3): версія 6 + Ж7–Ж9, П3 за результатами валідації (табл. 7.25).
--- Версія 6 (підрозділ 7.2): версія 5 + часові інваріанти Т1, Т2 і унікальність У1, У2.
--- Версія 5 (підрозділ 7.2).
--- Версія 4 (підрозділ 7.1): тип значення Гроші замість Real (закриває НЗ-1).
--- Версія 5: модель domain_v6.puml (Замовлення — Доставка 1); інваріанти життєвого циклу Ж1–Ж6 і Кр1 (табл. 7.14);
---   С1 виведено з виконання — див. коментар біля нього.
--- Рішення (табл. 7.5): похідну суму подано означенням def сумаЗначення : Real, бо OCL не створює нових
--- значень типу даних з атрибутами; атрибут /сума : Гроші визначається парою «сумаЗначення + валюта продавця».
-package доставка
+-- Constraints of the domain model, version 7 (section 7.3): version 6 + G7–G9, P3 from the validation results (table 7.25).
+-- Version 6 (section 7.2): version 5 + temporal invariants T1, T2 and uniqueness U1, U2.
+-- Version 5 (section 7.2).
+-- Version 4 (section 7.1): the value type Money instead of Real (closes NC-1).
+-- Version 5: model domain_v6.puml (Order — Delivery 1); life-cycle invariants G1–G6 and Cr1 (table 7.14);
+--   S1 is withdrawn from execution — see the comment next to it.
+-- Decision (table 7.5): the derived total is given by the definition def totalValue : Real, because OCL does not
+-- create new values of a data type with attributes; the attribute /total : Money is the pair
+-- “totalValue + currency of the merchant”.
+package delivery
 
-context Замовлення
-def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
+context Order
+def: totalValue : Real = self.items->collect(i | i.price.total * i.qty)->sum()
 
-context Замовлення
-inv І1_непорожнє:       self.позиції->notEmpty()
-inv І2_кількістьДодатна: self.позиції->forAll(п | п.кількість > 0)
-inv І3_ціниНевідʼємні:   self.позиції->forAll(п | п.ціна.сума >= 0)
-inv В6_мінімальнаСума:   self.сумаЗначення >= self.продавець.мінімальнаСума.сума
-inv В7_однаВалюта:
-    self.позиції->forAll(п | п.ціна.валюта = self.продавець.мінімальнаСума.валюта)
-      and self.платежі->forAll(п | п.сума.валюта = self.продавець.мінімальнаСума.валюта)
--- С1 не виконується на знімках: /сума — похідний атрибут, на рівні аналізу його значення не зберігається,
--- а обчислюється (означення сумаЗначення); інваріант С1 є означенням похідного атрибута, а не обмеженням стану.
--- inv С1_сумаЗамовлення:
---     self.сума.сума = self.сумаЗначення and self.сума.валюта = self.продавець.мінімальнаСума.валюта
+context Order
+inv I1_notEmpty:          self.items->notEmpty()
+inv I2_positiveQty:       self.items->forAll(i | i.qty > 0)
+inv I3_nonNegativePrices: self.items->forAll(i | i.price.total >= 0)
+inv B6_minOrder:          self.totalValue >= self.merchant.minOrder.total
+inv B7_oneCurrency:
+    self.items->forAll(i | i.price.currency = self.merchant.minOrder.currency)
+      and self.payments->forAll(p | p.amount.currency = self.merchant.minOrder.currency)
+-- S1 is not checked on snapshots: /total is a derived attribute, at the analysis level its value is not stored
+-- but computed (definition totalValue); invariant S1 defines the derived attribute and does not constrain a state.
+-- inv S1_orderTotal:
+--     self.total.total = self.totalValue and self.total.currency = self.merchant.minOrder.currency
 
-context Замовлення::статус : СтатусЗамовлення
-init: СтатусЗамовлення::створено
+context Order::status : OrderStatus
+init: OrderStatus::created
 
-context Доставка
-inv Д1а_фактичнийПісляОформлення:
-    self.фактичнийЧас <> null
-      implies self.фактичнийЧас.значення > self.замовлення.часСтворення.значення
+context Delivery
+inv D1a_actualAfterPlaced:
+    self.actualTime <> null
+      implies self.actualTime.value > self.order.createdAt.value
 
-context КодЗамовлення
-inv К1_чотириЦифри:
-    self.значення.size() = 4
-      and self.значення.characters()->forAll(c | '0123456789'.indexOf(c) > 0)
+context OrderCode
+inv K1_fourDigits:
+    self.value.size() = 4
+      and self.value.characters()->forAll(c | '0123456789'.indexOf(c) > 0)
 
-context Замовлення
-inv Г1_готівкаБезПлатежуДоВручення:
-    (self.спосібОплати = СпосібОплати::готівка
-      and self.статус <> СтатусЗамовлення::доставлено)
-      implies self.платежі->isEmpty()
-inv П1_поверненняНеБільшеОплати:
-    self.платежі->select(п | п.вид = ВидПлатежу::повернення)->collect(п | п.сума.сума)->sum()
-      <= self.платежі->select(п | п.вид = ВидПлатежу::оплата)->collect(п | п.сума.сума)->sum()
-inv П2_скасованеБезСписання:
-    self.статус = СтатусЗамовлення::скасовано
-      implies self.платежі->select(п | п.вид = ВидПлатежу::повернення)->collect(п | п.сума.сума)->sum()
-            = self.платежі->select(п | п.вид = ВидПлатежу::оплата)->collect(п | п.сума.сума)->sum()
+context Order
+inv G1_cashNoPaymentBeforeHandover:
+    (self.paymentMethod = PaymentMethod::cash
+      and self.status <> OrderStatus::delivered)
+      implies self.payments->isEmpty()
+inv P1_refundNotAbovePayment:
+    self.payments->select(p | p.kind = PaymentKind::refund)->collect(p | p.amount.total)->sum()
+      <= self.payments->select(p | p.kind = PaymentKind::payment)->collect(p | p.amount.total)->sum()
+inv P2_cancelledWithoutCharge:
+    self.status = OrderStatus::cancelled
+      implies self.payments->select(p | p.kind = PaymentKind::refund)->collect(p | p.amount.total)->sum()
+            = self.payments->select(p | p.kind = PaymentKind::payment)->collect(p | p.amount.total)->sum()
 
--- Версія 5 (підрозділ 7.2): інваріанти життєвого циклу — звʼязок статусу з об'єктами-учасниками
-context Замовлення
-inv Ж1_курʼєрПісляГотовності:
-    (self.статус = СтатусЗамовлення::готово or self.статус = СтатусЗамовлення::переданоКурʼєру
-      or self.статус = СтатусЗамовлення::доставлено)
-      implies self.доставка.курʼєр <> null
-inv Ж2_доставленеМаєЧас:
-    self.статус = СтатусЗамовлення::доставлено implies self.доставка.фактичнийЧас <> null
-inv Ж3_часЛишеДоставленого:
-    self.доставка.фактичнийЧас <> null implies self.статус = СтатусЗамовлення::доставлено
-inv Ж4_скасованеБезКурʼєра:
-    self.статус = СтатусЗамовлення::скасовано implies self.доставка.курʼєр = null
-inv Ж5_онлайнОплаченоПовністю:
-    (self.спосібОплати <> СпосібОплати::готівка and self.статус <> СтатусЗамовлення::створено
-      and self.статус <> СтатусЗамовлення::скасовано)
-      implies self.платежі->select(п | п.вид = ВидПлатежу::оплата)->collect(п | п.сума.сума)->sum() = self.сумаЗначення
-inv Ж6_готівкаПісляВручення:
-    (self.спосібОплати = СпосібОплати::готівка and self.статус = СтатусЗамовлення::доставлено)
-      implies self.платежі->select(п | п.вид = ВидПлатежу::оплата)->collect(п | п.сума.сума)->sum() = self.сумаЗначення
+-- Version 5 (section 7.2): life-cycle invariants — the link of the status with the participating objects
+context Order
+inv G1_courierAfterReady:
+    (self.status = OrderStatus::ready or self.status = OrderStatus::handedToCourier
+      or self.status = OrderStatus::delivered)
+      implies self.delivery.courier <> null
+inv G2_deliveredHasTime:
+    self.status = OrderStatus::delivered implies self.delivery.actualTime <> null
+inv G3_timeOnlyWhenDelivered:
+    self.delivery.actualTime <> null implies self.status = OrderStatus::delivered
+inv G4_cancelledWithoutCourier:
+    self.status = OrderStatus::cancelled implies self.delivery.courier = null
+inv G5_onlinePaidInFull:
+    (self.paymentMethod <> PaymentMethod::cash and self.status <> OrderStatus::created
+      and self.status <> OrderStatus::cancelled)
+      implies self.payments->select(p | p.kind = PaymentKind::payment)->collect(p | p.amount.total)->sum() = self.totalValue
+inv G6_cashAfterHandover:
+    (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered)
+      implies self.payments->select(p | p.kind = PaymentKind::payment)->collect(p | p.amount.total)->sum() = self.totalValue
 
-context Курʼєр
-inv Кр1_неБільшеОднієїАктивної:
-    self.доставки->select(д | д.фактичнийЧас = null)->size() <= 1
+context Courier
+inv Cr1_atMostOneActive:
+    self.deliveries->select(d | d.actualTime = null)->size() <= 1
 
--- Версія 6 (підрозділ 7.2): інваріанти, яких бракувало за результатами мутаційного аналізу (табл. 7.17)
-context Доставка
-inv Т1_плановийПісляОформлення:
-    self.плановийЧас.значення > self.замовлення.часСтворення.значення
+-- Version 6 (section 7.2): invariants found missing by mutation analysis (table 7.17)
+context Delivery
+inv T1_plannedAfterPlacing:
+    self.plannedTime.value > self.order.createdAt.value
 
-context Платіж
-inv Т2_платіжНеРаншеОформлення:
-    self.час.значення >= self.замовлення.часСтворення.значення
+context Payment
+inv T2_paymentNotBeforePlacing:
+    self.time.value >= self.order.createdAt.value
 
-context Замовлення
-inv У1_унікальнийНомер: Замовлення.allInstances()->isUnique(з | з.номер)
-inv У2_унікальнийКод:   Замовлення.allInstances()->isUnique(з | з.код.значення)
+context Order
+inv U1_uniqueNumber: Order.allInstances()->isUnique(o | o.number)
+inv U2_uniqueCode:   Order.allInstances()->isUnique(o | o.code.value)
 
--- Версія 7 (підрозділ 7.3): стани, допустимі за версією 6, але недосяжні жодною послідовністю операцій
-context Замовлення
-inv Ж7_курʼєрНеРаншеПриготування:
-    self.доставка.курʼєр <> null
-      implies (self.статус = СтатусЗамовлення::готується or self.статус = СтатусЗамовлення::готово
-               or self.статус = СтатусЗамовлення::переданоКурʼєру or self.статус = СтатусЗамовлення::доставлено)
-inv Ж8_створенеБезПлатежів:
-    self.статус = СтатусЗамовлення::створено implies self.платежі->isEmpty()
-inv Ж9_оплаченоЛишеОнлайн:
-    self.статус = СтатусЗамовлення::оплачено implies self.спосібОплати <> СпосібОплати::готівка
-inv П3_поверненняЛишеСкасованого:
-    self.платежі->exists(п | п.вид = ВидПлатежу::повернення)
-      implies (self.статус <> СтатусЗамовлення::створено and self.статус <> СтатусЗамовлення::оплачено)
+-- Version 7 (section 7.3): states admitted by version 6 but unreachable by any sequence of operations
+context Order
+inv G7_courierNotBeforePreparing:
+    self.delivery.courier <> null
+      implies (self.status = OrderStatus::preparing or self.status = OrderStatus::ready
+               or self.status = OrderStatus::handedToCourier or self.status = OrderStatus::delivered)
+inv G8_createdWithoutPayments:
+    self.status = OrderStatus::created implies self.payments->isEmpty()
+inv G9_paidOnlyOnline:
+    self.status = OrderStatus::paid implies self.paymentMethod <> PaymentMethod::cash
+inv P3_refundOnlyWhenCancelled:
+    self.payments->exists(p | p.kind = PaymentKind::refund)
+      implies (self.status <> OrderStatus::created and self.status <> OrderStatus::paid)
 
 
-context Замовлення
-inv Ж10_нескасованеМаєЗалишок:
-    (self.статус <> СтатусЗамовлення::скасовано and self.платежі->exists(п | п.вид = ВидПлатежу::повернення))
-      implies self.платежі->select(п | п.вид = ВидПлатежу::повернення)->collect(п | п.сума.сума)->sum() < self.платежі->select(п | п.вид = ВидПлатежу::оплата)->collect(п | п.сума.сума)->sum()
-inv Ж11_готівкаБезПовернень:
-    self.спосібОплати = СпосібОплати::готівка
-      implies not self.платежі->exists(п | п.вид = ВидПлатежу::повернення)
+context Order
+inv G10_notCancelledKeepsBalance:
+    (self.status <> OrderStatus::cancelled and self.payments->exists(p | p.kind = PaymentKind::refund))
+      implies self.payments->select(p | p.kind = PaymentKind::refund)->collect(p | p.amount.total)->sum() < self.payments->select(p | p.kind = PaymentKind::payment)->collect(p | p.amount.total)->sum()
+inv G11_cashWithoutRefunds:
+    self.paymentMethod = PaymentMethod::cash
+      implies not self.payments->exists(p | p.kind = PaymentKind::refund)
 
 endpackage

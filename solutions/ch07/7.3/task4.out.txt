@@ -1,18 +1,18 @@
-сценаріїв для трьох операцій: 23 (переходів 18, відмов 5)
-правильна реалізація: провалів 0
-== В1 — побічна зміна: адресу доставки замінено адресою продавця
-   лише сценарії (твердження вимкнено)    провалено сценаріїв  0
-   твердження + сценарії                  провалено сценаріїв  9  → твердження: рамка: змінено адреса
-   те саме + Платіж.час і В7              провалено сценаріїв  9  → твердження: рамка: змінено адреса
-== В2 — момент часу: платіж-повернення без часу
-   лише сценарії (твердження вимкнено)    провалено сценаріїв  0
-   твердження + сценарії                  провалено сценаріїв  0
-   те саме + Платіж.час і В7              провалено сценаріїв  6  → твердження: інваріанти кратність Платіж.час
-== В3 — валюта: повернення в EUR
-   лише сценарії (твердження вимкнено)    провалено сценаріїв  0
-   твердження + сценарії                  провалено сценаріїв  0
-   те саме + Платіж.час і В7              провалено сценаріїв  6  → твердження: інваріанти В7
-== В3а — сума: повернення на 1 грн менше (приклад із табл. 7.26)
-   лише сценарії (твердження вимкнено)    провалено сценаріїв  6  → сценарій: стан ('скасовано', 'гаманець', 'не призначений', 'відсутній', "[('оплата', 225), ('повернення', 224)]")
-   твердження + сценарії                  провалено сценаріїв  6  → сценарій: стан ('скасовано', 'гаманець', 'не призначений', 'відсутній', "[('оплата', 225), ('повернення', 224)]")
-   те саме + Платіж.час і В7              провалено сценаріїв  6  → сценарій: стан ('скасовано', 'гаманець', 'не призначений', 'відсутній', "[('оплата', 225), ('повернення', 224)]")
+scenarios for the three operations: 23 (transitions 18, refusals 5)
+correct implementation: failures 0
+== F1 — side effect: the delivery address is replaced by the merchant address
+   scenarios only (assertions off)        scenarios failed  0
+   assertions + scenarios                 scenarios failed  9  → assertion: frame: changed address
+   the same + Payment.time and B7         scenarios failed  9  → assertion: frame: changed address
+== F2 — point in time: a refund payment without time
+   scenarios only (assertions off)        scenarios failed  0
+   assertions + scenarios                 scenarios failed  0
+   the same + Payment.time and B7         scenarios failed  6  → assertion: invariants multiplicity Payment.time
+== F3 — currency: the refund is in EUR
+   scenarios only (assertions off)        scenarios failed  0
+   assertions + scenarios                 scenarios failed  0
+   the same + Payment.time and B7         scenarios failed  6  → assertion: invariants B7
+== F3a — amount: the refund is 1 UAH less (the example of table 7.26)
+   scenarios only (assertions off)        scenarios failed  6  → scenario: state ('cancelled', 'card', 'no courier assigned', 'no actual time', "[('payment', 225), ('refund', 224)]")
+   assertions + scenarios                 scenarios failed  6  → scenario: state ('cancelled', 'card', 'no courier assigned', 'no actual time', "[('payment', 225), ('refund', 224)]")
+   the same + Payment.time and B7         scenarios failed  6  → scenario: state ('cancelled', 'card', 'no courier assigned', 'no actual time', "[('payment', 225), ('refund', 224)]")
