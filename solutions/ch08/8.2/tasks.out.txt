@@ -1,57 +1,57 @@
-Мутантів 172; відтворення книги: А 134, Б 136, В 142, Г 168
-===== Завдання 1. Q6 про плановий час
-   мутант: [АК] Замовлення.призначити_доставку:222 константа 45 → 46
-   без Q6: оракул Б виявляє його — ні
-   з Q6: оракул Б виявляє — так; Б: 136/172 = 79.1 % → 140/172 = 81.4 %
-   нові виявлені: ['[АК] Годинник.через_хв:80 Add → Sub у «self.поточний - dt.timedelta(minutes=хв)»', '[АК] Замовлення.призначити_доставку:222 константа 45 → 46', "[ВІ] Годинник.через_хв:80 вилучено: return (self.поточний + dt.timedelta(minutes=хв)).strftime('%Y-%m-%dT%", '[ВІ] Замовлення.__init__:200 вилучено: self.час_створення = годинник.тепер()']
-===== Завдання 2. Відмови оформлення й граничні знімки П4
-   порожній кошик                   очікування моделі: П1_непорожнє, П4_мінімальнаСума
-   товар іншого продавця            очікування моделі: П2_одинПродавець
-   нульова кількість                очікування моделі: П3_кількістьДодатна
-   сума менша за мінімальну         очікування моделі: П4_мінімальнаСума
-   межа: рівно мінімальна (200)     очікування моделі: успіх
-   межа: 45 × 5 = 225               очікування моделі: успіх
-   один товар по 180 (нижче)        очікування моделі: П4_мінімальнаСума
-   межа: 199 грн                    очікування моделі: П4_мінімальнаСума
-   оракул А: 134/172 = 77.9 % → 143/172 = 83.1 % (8 нових випадків)
-      + [АК] Клієнт.оформити:299 константа 0 → 1
-      + [АК] Продавець.перевірити_мінімальну_суму:137 Mult → Add у «т.ціна.сума + к»
-      + [ВІ] Клієнт.оформити:299 вилучено: відмова_якщо([('П1_непорожнє', len(позиції) > 0), ('П2_одинПродавець',
-      + [ВІ] КонтролерОформлення.оформити_замовлення:342 вилучено: self.с.репозиторій.зберегти(з)
-      + [ВІ] РепозиторійЗамовлень.зберегти:106 вилучено: self.замовлення.append(з)
-      + [ПО] Клієнт.оформити:299 Gt → GtE у «len(позиції) >= 0»
-      + [ПО] Клієнт.оформити:301 Gt → GtE у «к >= 0»
-      + [ПО] Продавець.перевірити_мінімальну_суму:137 GtE → Gt у «sum((т.ціна.сума * к for т, к in позиції)) > self.мінімальна»
-      + [ПО] РепозиторійЗамовлень.зберегти:105 NotIn → In у «з in self.замовлення»
-===== Завдання 3. Контракт шлюзу провайдера
-   Б: 136/172 = 79.1 % → 145/172 = 84.3 %; В: 142/172 = 82.6 % → 151/172 = 87.8 %
-   мутантів, які Д5 виявляє понад В: 11; з них контракт шлюзу виявляє 9
-      не виявляє контракт: [ВІ] ГенераторНомерів.новий_номер:92 вилучено: self.лічильник_номерів += 1
-      не виявляє контракт: [ВІ] ГенераторНомерів.новий_номер:93 вилучено: return f'З-{self.лічильник_номерів:04d}'
-   оракул Г без Д5, з контрактом шлюзу: 168/172 = 97.7 % (повний Г книги: 168/172 = 97.7 %); втрачено проти Г: 0
-===== Завдання 4. Інваріант двонапрямленої асоціації Доставка — Курʼєр
-   В: 142/172 = 82.6 % → 143/172 = 83.1 %; нові: ['[ВІ] Доставка.звільнити_курʼєра:175 вилучено: self.курʼєр.доставки.remove(self)']
-   мутантів, які Д4 виявляє понад В: 4; з них інваріант на 94 перевірках: 1
-      інші Д: [ВІ] ГенераторНомерів.новий_номер:92 вилучено: self.лічильник_номерів += 1
-      інші Д: [ВІ] ГенераторНомерів.новий_номер:93 вилучено: return f'З-{self.лічильник_номерів:04d}'
-      інваріант: [ВІ] Доставка.звільнити_курʼєра:175 вилучено: self.курʼєр.доставки.remove(self)
-      ЛИШЕ Д4: [ПО] Курʼєр.вільний:146 IsNot → Is у «д.фактичний_час is None»
-===== Завдання 5. Оператор ОА: інший обʼєкт того самого класу
-   точок: 59; підміна хоч раз відбулася: 17 (решта аргументів — не обʼєкти або іншого обʼєкта того самого класу під час тестів немає)
-   серед спрацьованих: А виявляє 8, В — 9, з Д1–Д7 — 16
-      вцілів у В (д1, д3, д4, д5): [ОА] РепозиторійЗамовлень.зберегти:106 «self.замовлення.append(з)», аргумент 1
-      вцілів у В (д4): [ОА] Доставка.призначити:171 «курʼєр.доставки.append(self)», аргумент 1
-      вцілів у В (д4): [ОА] Доставка.звільнити_курʼєра:175 «self.курʼєр.доставки.remove(self)», аргумент 1
-      вцілів у В (д1, д3, д4, д5): [ОА] Клієнт.оформити:307 «self.замовлення.append(з)», аргумент 1
-      вцілів у В (д1, д5): [ОА] Система.виконати:331 «checks.після(self, операція.__name__, аргументи, до, результ», аргумент 5
-      вцілів у В (д3): [ОА] КонтролерОформлення.оформити_замовлення:342 «self.с.репозиторій.зберегти(з)», аргумент 1
-      вцілів у В (і в Г): [ОА] КонтролерДоставки.відхилити_призначення:383 «з.перевірити_призначення(курʼєр, self.с.курʼєри)», аргумент 1
-      вцілів у В (д5): [ОА] КонтролерСкасування.скасувати_оператором:404 «self.с.шлюз.повернути_кошти(з)», аргумент 1
-   НЕ спрацювали жодного разу на 94 перевірках: 42
-      серед них виклики, куди передаються клієнт, продавець і адреса: 9 — у тестах клієнт і адреса лише одні
-===== Завдання 6. Час 94 перевірок залежно від розміру репозиторію
-   замовлень  без інваріантів, мс  з інваріантами, мс  у скільки разів  на операцію з інв., мс
-          10                 1.33                11.1                8                   0.045
-         100                 2.10                83.8               40                   0.337
-        1000                 5.08               876.8              173                   3.521
-   перевірок із викликами операцій: 71; викликів виконати: 249; постумови ввімкнено в обох стовпцях
+Mutants 172; the book reproduced: A 134, B 136, C 142, D 168
+===== Exercise 1. Q6 on the planned time
+   mutant: [AC] Order.assign_delivery:223 constant 45 → 46
+   without Q6: oracle B detects it — no
+   with Q6: oracle B detects it — yes; B: 136/172 = 79.1 % → 140/172 = 81.4 %
+   newly detected: ['[AC] Clock.in_minutes:81 Add → Sub in "self.current - dt.timedelta(minutes=minutes)"', '[AC] Order.assign_delivery:223 constant 45 → 46', "[RS] Clock.in_minutes:81 removed: return (self.current + dt.timedelta(minutes=minutes)).strftime('%Y-%m-", '[RS] Order.__init__:201 removed: self.created_at = clock.now()']
+===== Exercise 2. Checkout refusals and boundary snapshots of R4
+   empty cart                           model expects: R1_notEmpty, R4_minOrder
+   product of another merchant          model expects: R2_oneMerchant
+   zero quantity                        model expects: R3_positiveQty
+   sum below the minimum                model expects: R4_minOrder
+   boundary: exactly the minimum (200)  model expects: success
+   boundary: 45 × 5 = 225               model expects: success
+   one product at 180 (below)           model expects: R4_minOrder
+   boundary: 199 UAH                    model expects: R4_minOrder
+   oracle A: 134/172 = 77.9 % → 143/172 = 83.1 % (8 new cases)
+      + [AC] Customer.place:300 constant 0 → 1
+      + [AC] Merchant.check_min_order:138 Mult → Add in "t.price.total + q"
+      + [CR] Customer.place:300 Gt → GtE in "len(items) >= 0"
+      + [CR] Customer.place:302 Gt → GtE in "q >= 0"
+      + [CR] Merchant.check_min_order:138 GtE → Gt in "sum((t.price.total * q for t, q in items)) > self.min_order."
+      + [CR] OrderRepository.save:106 NotIn → In in "o in self.orders"
+      + [RS] CheckoutController.place_order:343 removed: self.s.repository.save(o)
+      + [RS] Customer.place:300 removed: refuse_if([('R1_notEmpty', len(items) > 0), ('R2_oneMerchant', all((t.
+      + [RS] OrderRepository.save:107 removed: self.orders.append(o)
+===== Exercise 3. The contract of the provider gateway
+   B: 136/172 = 79.1 % → 145/172 = 84.3 %; C: 142/172 = 82.6 % → 151/172 = 87.8 %
+   mutants that d5 detects beyond C: 11; of them the gateway contract detects 9
+      not detected by the contract: [RS] NumberGenerator.new_number:93 removed: self.number_counter += 1
+      not detected by the contract: [RS] NumberGenerator.new_number:94 removed: return f'O-{self.number_counter:04d}'
+   oracle D without d5, with the gateway contract: 168/172 = 97.7 % (the book's full D: 168/172 = 97.7 %); lost against D: 0
+===== Exercise 4. An invariant of the bidirectional association Delivery — Courier
+   C: 142/172 = 82.6 % → 143/172 = 83.1 %; new: ['[RS] Delivery.release_courier:176 removed: self.courier.deliveries.remove(self)']
+   mutants that d4 detects beyond C: 4; of them the invariant on the 94 checks: 1
+      ONLY d4: [CR] Courier.free:147 IsNot → Is in "d.actual_time is None"
+      invariant: [RS] Delivery.release_courier:176 removed: self.courier.deliveries.remove(self)
+      other d: [RS] NumberGenerator.new_number:93 removed: self.number_counter += 1
+      other d: [RS] NumberGenerator.new_number:94 removed: return f'O-{self.number_counter:04d}'
+===== Exercise 5. Operator OA: another object of the same class
+   points: 59; the swap happened at least once: 17 (the other arguments are not objects or there is no other object of the same class during the tests)
+   among the triggered: A detects 8, C — 9, with d1–d7 — 16
+      survived C (d1, d3, d4, d5): [OA] OrderRepository.save:107 "self.orders.append(o)", argument 1
+      survived C (d4): [OA] Delivery.assign:172 "courier.deliveries.append(self)", argument 1
+      survived C (d4): [OA] Delivery.release_courier:176 "self.courier.deliveries.remove(self)", argument 1
+      survived C (d1, d3, d4, d5): [OA] Customer.place:308 "self.order.append(o)", argument 1
+      survived C (d1, d5): [OA] System.execute:332 "checks.after(self, operation.__name__, arguments, pre, resul", argument 5
+      survived C (d3): [OA] CheckoutController.place_order:343 "self.s.repository.save(o)", argument 1
+      survived C (and D): [OA] DeliveryController.reject_assignment:384 "o.check_assignment(courier, self.s.couriers)", argument 1
+      survived C (d5): [OA] CancellationController.cancel_by_operator:405 "self.s.gateway.refund_money(o)", argument 1
+   never triggered on the 94 checks: 42
+      among them calls that pass customer, merchant and address: 9 — the tests have only one customer and one address
+===== Exercise 6. Time of the 94 checks depending on the repository size
+      orders    no invariants, ms      invariants, ms            times    per op with inv., ms
+          10                 1.01                10.4               10                   0.042
+         100                 1.58                75.7               48                   0.304
+        1000                 3.32               774.1              233                   3.109
+   checks with operation calls: 71; calls of execute: 249; postconditions are on in both columns
