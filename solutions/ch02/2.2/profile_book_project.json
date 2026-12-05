@@ -1,13 +1,13 @@
 {
-  "проєкт": "Книга + супровідний репозиторій ooa-book-companion",
-  "вимоги": [
-    {"вид": "класів", "мінімум": 10, "мета": "версії моделі предметної області (v1–v7) і проєктні класи розд. 1, 8"},
-    {"вид": "послідовності", "мінімум": 10, "мета": "SSD і проєктні взаємодії прецедентів UC1–UC5"},
-    {"вид": "станів", "мінімум": 5, "мета": "життєві цикли замовлення й доставки, виконувані автомати розд. 3, 5, 6"},
-    {"вид": "діяльності", "мінімум": 5, "мета": "бізнес-процеси розд. 6"},
-    {"вид": "компонентів/розгортання", "мінімум": 3, "мета": "контексти й архітектура (розд. 2.3, 3.4, 5.3)"},
-    {"вид": "модель (XMI, без діаграм)", "мінімум": 1, "мета": "перевірка за метамоделлю UML (розд. 2.1, 2.4, 3, 7)"}
+  "project": "The book + the companion repository ooa-book-companion",
+  "requirements": [
+    {"kind": "class", "minimum": 10, "goal": "versions of the domain model (v1–v7) and design classes of chapters 1, 8"},
+    {"kind": "sequence", "minimum": 10, "goal": "SSDs and design interactions of use cases UC1–UC5"},
+    {"kind": "state", "minimum": 5, "goal": "life cycles of the order and delivery, executable machines of chapters 3, 5, 6"},
+    {"kind": "activity", "minimum": 5, "goal": "business processes of chapter 6"},
+    {"kind": "component/deployment", "minimum": 3, "goal": "contexts and architecture (sections 2.3, 3.4, 5.3)"},
+    {"kind": "model (XMI, no diagrams)", "minimum": 1, "goal": "check against the UML metamodel (sections 2.1, 2.4, 3, 7)"}
   ],
-  "формати_дозволені": ["PlantUML (.puml)", "UML XMI (.uml/.xmi)", "Mermaid (.mmd)"],
-  "максимум_неформальних_частка": 0.15
+  "formats_allowed": ["PlantUML (.puml)", "UML XMI (.uml/.xmi)", "Mermaid (.mmd)"],
+  "max_informal_share": 0.15
 }
