@@ -1,10 +1,11 @@
-"""Підрозділ 8.2. Реалізація проєкту v2 (підрозділ 8.1) платформи доставки мовою Python.
+"""Section 8.2. A Python implementation of design v2 (section 8.1) of the delivery platform.
 
-Розподіл обов’язків — за design_v2_grasp.grasp: контролери прецедентів делегують кореню агрегату Замовлення;
-обʼєкти створюють класи, що їх містять або записують; час, номери, зберігання й провайдер — у штучних класах.
-Передумови контрактів (contracts_v6.ct) перевіряються в методах класів-експертів і є частиною поведінки:
-порушення дає виняток ВідмоваОперації з іменами всіх хибних передумов (як у моделі аналізу, підрозділ 7.3).
-Постумови й інваріанти — у модулі checks.py; вони вмикаються прапорцями й не належать до «реалізації».
+Responsibility assignment follows design_v2_grasp.grasp: use case controllers delegate to the aggregate root Order;
+objects are created by the classes that contain or record them; time, numbers, storage and the provider are invented
+classes. Preconditions of the contracts (contracts_v6.ct) are checked in the methods of the expert classes and are
+part of the behaviour: a violation raises OperationRefused with the names of all false preconditions (as in the
+analysis model, section 7.3).
+Postconditions and invariants are in checks.py; they are switched on by flags and are not part of the implementation.
 """
 from __future__ import annotations
 
@@ -15,390 +16,390 @@ from enum import Enum
 import checks
 
 
-class Статус(Enum):
-    створено = "створено"
-    оплачено = "оплачено"
-    готується = "готується"
-    готово = "готово"
-    переданоКурʼєру = "переданоКурʼєру"
-    доставлено = "доставлено"
-    скасовано = "скасовано"
+class Status(Enum):
+    created = "created"
+    paid = "paid"
+    preparing = "preparing"
+    ready = "ready"
+    handedToCourier = "handedToCourier"
+    delivered = "delivered"
+    cancelled = "cancelled"
 
 
-class Спосіб(Enum):
-    картка = "картка"
-    готівка = "готівка"
-    гаманець = "гаманець"
+class PaymentMethod(Enum):
+    card = "card"
+    cash = "cash"
+    wallet = "wallet"
 
 
-class Вид(Enum):
-    оплата = "оплата"
-    повернення = "повернення"
+class Kind(Enum):
+    payment = "payment"
+    refund = "refund"
 
 
-class ВідмоваОперації(Exception):
-    """Порушено передумови системної операції; names — імена хибних передумов."""
+class OperationRefused(Exception):
+    """Preconditions of a system operation are violated; names are the false preconditions."""
 
     def __init__(self, names):
         super().__init__(", ".join(names))
         self.names = list(names)
 
 
-def відмова_якщо(перевірки):
-    """перевірки — список (імʼя, умова); виняток з іменами всіх хибних передумов."""
-    хибні = [n for n, ok in перевірки if not ok]
-    if хибні:
-        raise ВідмоваОперації(хибні)
+def refuse_if(checks_list):
+    """checks_list — a list of (name, condition); raises with the names of all false preconditions."""
+    false_names = [n for n, ok in checks_list if not ok]
+    if false_names:
+        raise OperationRefused(false_names)
 
 
-# ------------------------------------------------------------------------------- обʼєкти-значення
+# ------------------------------------------------------------------------------- value objects
 @dataclass(frozen=True)
-class Гроші:
-    сума: float
-    валюта: str
+class Money:
+    total: float
+    currency: str
 
 
 @dataclass(frozen=True)
-class Адреса:
-    місто: str
-    вулиця: str
-    будинок: str
+class Address:
+    city: str
+    street: str
+    building: str
 
 
-# ------------------------------------------------------------------------------- штучні класи
-class Годинник:
-    """Посередник між моделлю і системним часом (п. 8.1.4, табл. 8.7); у тестах — керований."""
+# ------------------------------------------------------------------------------- invented classes
+class Clock:
+    """Indirection between the model and system time (subsection 8.1.4, table 8.7); controlled in tests."""
 
-    def __init__(self, початок="2026-11-28T12:00", крок_хв=5):
-        self.поточний = dt.datetime.fromisoformat(початок)
-        self.крок = dt.timedelta(minutes=крок_хв)
+    def __init__(self, start="2026-11-28T12:00", step_min=5):
+        self.current = dt.datetime.fromisoformat(start)
+        self.step = dt.timedelta(minutes=step_min)
 
-    def тепер(self):
-        return self.поточний.strftime("%Y-%m-%dT%H:%M")
+    def now(self):
+        return self.current.strftime("%Y-%m-%dT%H:%M")
 
-    def через_хв(self, хв):
-        return (self.поточний + dt.timedelta(minutes=хв)).strftime("%Y-%m-%dT%H:%M")
+    def in_minutes(self, minutes):
+        return (self.current + dt.timedelta(minutes=minutes)).strftime("%Y-%m-%dT%H:%M")
 
-    def крок_операції(self):
-        self.поточний += self.крок
+    def operation_step(self):
+        self.current += self.step
 
 
-class ГенераторНомерів:
+class NumberGenerator:
     def __init__(self):
-        self.лічильник_номерів = 0
-        self.лічильник_кодів = 0
+        self.number_counter = 0
+        self.code_counter = 0
 
-    def новий_номер(self):
-        self.лічильник_номерів += 1
-        return f"З-{self.лічильник_номерів:04d}"
+    def new_number(self):
+        self.number_counter += 1
+        return f"O-{self.number_counter:04d}"
 
-    def новий_код(self):
-        self.лічильник_кодів += 1
-        return f"{(4821 + 1379 * self.лічильник_кодів) % 10000:04d}"
+    def new_code(self):
+        self.code_counter += 1
+        return f"{(4821 + 1379 * self.code_counter) % 10000:04d}"
 
 
-class РепозиторійЗамовлень:
+class OrderRepository:
     def __init__(self):
-        self.замовлення = []
+        self.orders = []
 
-    def зберегти(self, з):
-        if з not in self.замовлення:
-            self.замовлення.append(з)
+    def save(self, o):
+        if o not in self.orders:
+            self.orders.append(o)
 
 
-class ПлатіжнийШлюз:
-    """Адаптер провайдера (Захищені варіації); у тестах лише журналює запити."""
+class PaymentGateway:
+    """Provider adapter (Protected Variations); in tests it only logs the requests."""
 
     def __init__(self):
-        self.журнал = []
+        self.log = []
 
-    def ініціювати_оплату(self, з):
-        self.журнал.append(("оплата", з.номер))
+    def initiate_payment(self, o):
+        self.log.append(("payment", o.number))
 
-    def повернути_кошти(self, з):
-        self.журнал.append(("повернення", з.номер))
+    def refund_money(self, o):
+        self.log.append(("refund", o.number))
 
 
-# ------------------------------------------------------------------------------- предметна область
+# ------------------------------------------------------------------------------- domain
 @dataclass(eq=False)
-class Товар:
-    назва: str
-    ціна: Гроші
-    продавець: "Продавець" = None
-
-
-@dataclass(eq=False)
-class Продавець:
-    назва: str
-    мінімальна_сума: Гроші
-    товари: list = field(default_factory=list)
-
-    def перевірити_мінімальну_суму(self, позиції):
-        return sum(т.ціна.сума * к for т, к in позиції) >= self.мінімальна_сума.сума
+class Product:
+    name: str
+    price: Money
+    merchant: "Merchant" = None
 
 
 @dataclass(eq=False)
-class Курʼєр:
-    імʼя: str
-    доставки: list = field(default_factory=list)
+class Merchant:
+    name: str
+    min_order: Money
+    products: list = field(default_factory=list)
 
-    def вільний(self):
-        return all(д.фактичний_час is not None for д in self.доставки)
-
-
-@dataclass(eq=False)
-class ПозиціяЗамовлення:
-    товар: Товар
-    кількість: int
-    ціна: Гроші = None
-
-    def зафіксувати_ціну(self):
-        self.ціна = self.товар.ціна
-
-    def підсумок(self):
-        return self.ціна.сума * self.кількість
+    def check_min_order(self, items):
+        return sum(t.price.total * q for t, q in items) >= self.min_order.total
 
 
 @dataclass(eq=False)
-class Доставка:
-    адреса: Адреса
-    плановий_час: str
-    курʼєр: Курʼєр = None
-    фактичний_час: str = None
+class Courier:
+    name: str
+    deliveries: list = field(default_factory=list)
 
-    def призначити(self, курʼєр):
-        self.курʼєр = курʼєр
-        курʼєр.доставки.append(self)
-
-    def звільнити_курʼєра(self):
-        if self.курʼєр is not None:
-            self.курʼєр.доставки.remove(self)
-        self.курʼєр = None
-
-    def завершити(self, час):
-        self.фактичний_час = час
+    def free(self):
+        return all(d.actual_time is not None for d in self.deliveries)
 
 
 @dataclass(eq=False)
-class Платіж:
-    вид: Вид
-    сума: Гроші
-    час: str
+class OrderItem:
+    product: Product
+    qty: int
+    price: Money = None
 
+    def fix_price(self):
+        self.price = self.product.price
 
-class Замовлення:
-    """Корінь агрегату: усі зміни позицій, доставки й платежів — через його методи (Експерт, п. 8.1)."""
-
-    def __init__(self, клієнт, продавець, спосіб, годинник, генератор):
-        self.клієнт = клієнт
-        self.продавець = продавець
-        self.спосіб_оплати = спосіб
-        self.статус = Статус.створено
-        self.годинник = годинник
-        self.номер = генератор.новий_номер()
-        self.код = генератор.новий_код()
-        self.час_створення = годинник.тепер()
-        self.позиції = []
-        self.платежі = []
-        self.доставка = None
-
-    # --- знання
-    def сума_значення(self):
-        return sum(п.підсумок() for п in self.позиції)
-
-    def валюта(self):
-        return self.продавець.мінімальна_сума.валюта
-
-    def онлайн(self):
-        return self.спосіб_оплати != Спосіб.готівка
-
-    # --- побудова (викликає творець — Клієнт)
-    def додати_позицію(self, товар, кількість):
-        п = ПозиціяЗамовлення(товар, кількість)
-        п.зафіксувати_ціну()
-        self.позиції.append(п)
-
-    def призначити_доставку(self, адреса):
-        self.доставка = Доставка(адреса, self.годинник.через_хв(45))
-
-    def _додати_платіж(self, вид):
-        п = Платіж(вид, Гроші(self.сума_значення(), self.валюта()), self.годинник.тепер())
-        self.платежі.append(п)
-        return п
-
-    # --- переходи автомата (підрозділ 6.3)
-    def перевірити_можливість_оплати(self):
-        відмова_якщо([("П1_створено", self.статус == Статус.створено), ("П2_онлайн", self.онлайн())])
-
-    def зарахувати_оплату(self, сума):
-        відмова_якщо([("П1_створено", self.статус == Статус.створено), ("П2_онлайн", self.онлайн()),
-                      ("П3_повнаСума", сума == self.сума_значення())])
-        self._додати_платіж(Вид.оплата)
-        self.статус = Статус.оплачено
-
-    def перевірити_очікування_оплати(self, причина):
-        відмова_якщо([("П1_створено", self.статус == Статус.створено), ("П2_причина", len(причина) > 0)])
-
-    def скасувати_за_таймаутом(self):
-        відмова_якщо([("П1_створено", self.статус == Статус.створено), ("П2_онлайн", self.онлайн())])
-        self.статус = Статус.скасовано
-
-    def прийняти(self):
-        відмова_якщо([("П1_можнаГотувати", self.статус == Статус.оплачено or
-                       (self.статус == Статус.створено and self.спосіб_оплати == Спосіб.готівка))])
-        self.статус = Статус.готується
-
-    def призначити_курʼєра(self, курʼєр):
-        відмова_якщо([("П1_готується", self.статус == Статус.готується),
-                      ("П2_неПризначено", self.доставка.курʼєр is None), ("П3_вільний", курʼєр.вільний())])
-        self.доставка.призначити(курʼєр)
-
-    def перевірити_призначення(self, курʼєр, відомі):
-        відмова_якщо([("П0_готується", self.статус == Статус.готується),
-                      ("П1_неПризначено", self.доставка.курʼєр is None), ("П2_відомийКурʼєр", курʼєр in відомі)])
-
-    def позначити_готовим(self):
-        відмова_якщо([("П1_готується", self.статус == Статус.готується),
-                      ("П2_курʼєрПризначений", self.доставка.курʼєр is not None)])
-        self.статус = Статус.готово
-
-    def передати_курʼєру(self, курʼєр, код):
-        відмова_якщо([("П1_готово", self.статус == Статус.готово), ("П2_свійКурʼєр", self.доставка.курʼєр is курʼєр),
-                      ("П3_код", self.код == код)])
-        self.статус = Статус.переданоКурʼєру
-
-    def підтвердити_доставку(self, код):
-        відмова_якщо([("П1_передано", self.статус == Статус.переданоКурʼєру), ("П2_код", self.код == код)])
-        self.доставка.завершити(self.годинник.тепер())
-        if self.спосіб_оплати == Спосіб.готівка:
-            self._додати_платіж(Вид.оплата)
-        self.статус = Статус.доставлено
-
-    def скасувати(self):
-        відмова_якщо([("П1_клієнтМожеСкасувати", self.статус in (Статус.створено, Статус.оплачено))])
-        if self.статус == Статус.оплачено:
-            self._додати_платіж(Вид.повернення)
-        self.статус = Статус.скасовано
-
-    def скасувати_оператором(self, причина):
-        відмова_якщо([("П1_готуєтьсяАбоГотово", self.статус in (Статус.готується, Статус.готово)),
-                      ("П2_причина", len(причина) > 0)])
-        if self.платежі:
-            self._додати_платіж(Вид.повернення)
-        self.доставка.звільнити_курʼєра()
-        self.статус = Статус.скасовано
+    def subtotal(self):
+        return self.price.total * self.qty
 
 
 @dataclass(eq=False)
-class Клієнт:
-    імʼя: str
-    замовлення: list = field(default_factory=list)
+class Delivery:
+    address: Address
+    planned_time: str
+    courier: Courier = None
+    actual_time: str = None
 
-    def оформити(self, продавець, позиції, адреса, спосіб, годинник, генератор):
-        """Творець замовлення (табл. 8.6); мінімальну суму перевіряє Продавець (Експерт)."""
-        відмова_якщо([("П1_непорожнє", len(позиції) > 0),
-                      ("П2_одинПродавець", all(т.продавець is продавець for т, _ in позиції)),
-                      ("П3_кількістьДодатна", all(к > 0 for _, к in позиції)),
-                      ("П4_мінімальнаСума", продавець.перевірити_мінімальну_суму(позиції))])
-        з = Замовлення(self, продавець, спосіб, годинник, генератор)
-        for т, к in позиції:
-            з.додати_позицію(т, к)
-        з.призначити_доставку(адреса)
-        self.замовлення.append(з)
-        return з
+    def assign(self, courier):
+        self.courier = courier
+        courier.deliveries.append(self)
 
+    def release_courier(self):
+        if self.courier is not None:
+            self.courier.deliveries.remove(self)
+        self.courier = None
 
-# ------------------------------------------------------------------------------- контролери (шар застосунку)
-class Система:
-    """Спільні служби й контролери прецедентів; кожна системна операція — метод контролера."""
-
-    def __init__(self, курʼєри, годинник=None):
-        self.годинник = годинник or Годинник()
-        self.генератор = ГенераторНомерів()
-        self.репозиторій = РепозиторійЗамовлень()
-        self.шлюз = ПлатіжнийШлюз()
-        self.курʼєри = курʼєри
-        self.оформлення = КонтролерОформлення(self)
-        self.оплата = КонтролерОплати(self)
-        self.кухня = КонтролерКухні(self)
-        self.доставка = КонтролерДоставки(self)
-        self.скасування = КонтролерСкасування(self)
-
-    def виконати(self, операція, *аргументи):
-        """Обгортка системної операції: постумови й інваріанти (checks.py) — коли ввімкнено; крок годинника."""
-        до = checks.знімок_до(self, операція, аргументи)
-        результат = операція(*аргументи)
-        checks.після(self, операція.__name__, аргументи, до, результат)
-        self.годинник.крок_операції()
-        return результат
+    def complete(self, time):
+        self.actual_time = time
 
 
-class КонтролерОформлення:
-    def __init__(self, с):
-        self.с = с
-
-    def оформити_замовлення(self, клієнт, продавець, позиції, адреса, спосіб):
-        з = клієнт.оформити(продавець, позиції, адреса, спосіб, self.с.годинник, self.с.генератор)
-        self.с.репозиторій.зберегти(з)
-        return з
-
-    def оплатити_замовлення(self, з):
-        з.перевірити_можливість_оплати()
-        self.с.шлюз.ініціювати_оплату(з)
+@dataclass(eq=False)
+class Payment:
+    kind: Kind
+    amount: Money
+    time: str
 
 
-class КонтролерОплати:
-    def __init__(self, с):
-        self.с = с
+class Order:
+    """Aggregate root: all changes of items, delivery and payments go through its methods (Expert, 8.1)."""
 
-    def платіж_підтверджено(self, з, сума):
-        з.зарахувати_оплату(сума)
+    def __init__(self, customer, merchant, method, clock, generator):
+        self.customer = customer
+        self.merchant = merchant
+        self.payment_method = method
+        self.status = Status.created
+        self.clock = clock
+        self.number = generator.new_number()
+        self.code = generator.new_code()
+        self.created_at = clock.now()
+        self.items = []
+        self.payments = []
+        self.delivery = None
 
-    def платіж_відхилено(self, з, причина):
-        з.перевірити_очікування_оплати(причина)
+    # --- knowing
+    def total_value(self):
+        return sum(i.subtotal() for i in self.items)
 
-    def скасувати_неоплачене(self, з):
-        з.скасувати_за_таймаутом()
+    def currency(self):
+        return self.merchant.min_order.currency
+
+    def online(self):
+        return self.payment_method != PaymentMethod.cash
+
+    # --- construction (called by the creator, Customer)
+    def add_item(self, product, qty):
+        i = OrderItem(product, qty)
+        i.fix_price()
+        self.items.append(i)
+
+    def assign_delivery(self, address):
+        self.delivery = Delivery(address, self.clock.in_minutes(45))
+
+    def _add_payment(self, kind):
+        p = Payment(kind, Money(self.total_value(), self.currency()), self.clock.now())
+        self.payments.append(p)
+        return p
+
+    # --- transitions of the state machine (section 6.3)
+    def check_payable(self):
+        refuse_if([("R1_created", self.status == Status.created), ("R2_online", self.online())])
+
+    def register_payment(self, amount):
+        refuse_if([("R1_created", self.status == Status.created), ("R2_online", self.online()),
+                      ("R3_fullAmount", amount == self.total_value())])
+        self._add_payment(Kind.payment)
+        self.status = Status.paid
+
+    def check_awaiting_payment(self, reason):
+        refuse_if([("R1_created", self.status == Status.created), ("R2_reason", len(reason) > 0)])
+
+    def cancel_on_timeout(self):
+        refuse_if([("R1_created", self.status == Status.created), ("R2_online", self.online())])
+        self.status = Status.cancelled
+
+    def accept(self):
+        refuse_if([("R1_canCook", self.status == Status.paid or
+                       (self.status == Status.created and self.payment_method == PaymentMethod.cash))])
+        self.status = Status.preparing
+
+    def assign_courier(self, courier):
+        refuse_if([("R1_preparing", self.status == Status.preparing),
+                      ("R2_notAssigned", self.delivery.courier is None), ("R3_free", courier.free())])
+        self.delivery.assign(courier)
+
+    def check_assignment(self, courier, known):
+        refuse_if([("P0_preparing", self.status == Status.preparing),
+                      ("R1_notAssigned", self.delivery.courier is None), ("R2_knownCourier", courier in known)])
+
+    def mark_ready(self):
+        refuse_if([("R1_preparing", self.status == Status.preparing),
+                      ("R2_courierAssigned", self.delivery.courier is not None)])
+        self.status = Status.ready
+
+    def hand_over(self, courier, code):
+        refuse_if([("R1_ready", self.status == Status.ready), ("R2_ownCourier", self.delivery.courier is courier),
+                      ("R3_code", self.code == code)])
+        self.status = Status.handedToCourier
+
+    def confirm_delivery(self, code):
+        refuse_if([("R1_handedOver", self.status == Status.handedToCourier), ("R2_code", self.code == code)])
+        self.delivery.complete(self.clock.now())
+        if self.payment_method == PaymentMethod.cash:
+            self._add_payment(Kind.payment)
+        self.status = Status.delivered
+
+    def cancel(self):
+        refuse_if([("R1_customerMayCancel", self.status in (Status.created, Status.paid))])
+        if self.status == Status.paid:
+            self._add_payment(Kind.refund)
+        self.status = Status.cancelled
+
+    def cancel_by_operator(self, reason):
+        refuse_if([("R1_preparingOrReady", self.status in (Status.preparing, Status.ready)),
+                      ("R2_reason", len(reason) > 0)])
+        if self.payments:
+            self._add_payment(Kind.refund)
+        self.delivery.release_courier()
+        self.status = Status.cancelled
 
 
-class КонтролерКухні:
-    def __init__(self, с):
-        self.с = с
+@dataclass(eq=False)
+class Customer:
+    name: str
+    orders: list = field(default_factory=list)
 
-    def прийняти_замовлення(self, з):
-        з.прийняти()
-
-    def позначити_готовим(self, з):
-        з.позначити_готовим()
-
-
-class КонтролерДоставки:
-    def __init__(self, с):
-        self.с = с
-
-    def прийняти_призначення(self, з, курʼєр):
-        з.призначити_курʼєра(курʼєр)
-
-    def відхилити_призначення(self, з, курʼєр):
-        з.перевірити_призначення(курʼєр, self.с.курʼєри)
-
-    def забрати_замовлення(self, з, курʼєр, код):
-        з.передати_курʼєру(курʼєр, код)
-
-    def підтвердити_доставку(self, з, код):
-        з.підтвердити_доставку(код)
+    def place(self, merchant, items, address, method, clock, generator):
+        """Creator of the order (table 8.6); the minimum amount is checked by Merchant (Expert)."""
+        refuse_if([("R1_notEmpty", len(items) > 0),
+                      ("R2_oneMerchant", all(t.merchant is merchant for t, _ in items)),
+                      ("R3_positiveQty", all(q > 0 for _, q in items)),
+                      ("R4_minOrder", merchant.check_min_order(items))])
+        o = Order(self, merchant, method, clock, generator)
+        for t, q in items:
+            o.add_item(t, q)
+        o.assign_delivery(address)
+        self.orders.append(o)
+        return o
 
 
-class КонтролерСкасування:
-    def __init__(self, с):
-        self.с = с
+# ------------------------------------------------------------------------------- controllers (application layer)
+class System:
+    """Shared services and use case controllers; every system operation is a method of a controller."""
 
-    def скасувати_замовлення(self, з):
-        з.скасувати()
-        if з.платежі and з.платежі[-1].вид == Вид.повернення:
-            self.с.шлюз.повернути_кошти(з)
+    def __init__(self, couriers, clock=None):
+        self.clock = clock or Clock()
+        self.generator = NumberGenerator()
+        self.repository = OrderRepository()
+        self.gateway = PaymentGateway()
+        self.couriers = couriers
+        self.checkout = CheckoutController(self)
+        self.payment = PaymentController(self)
+        self.kitchen = KitchenController(self)
+        self.delivery = DeliveryController(self)
+        self.cancellation = CancellationController(self)
 
-    def скасувати_оператором(self, з, причина):
-        з.скасувати_оператором(причина)
-        if з.платежі and з.платежі[-1].вид == Вид.повернення:
-            self.с.шлюз.повернути_кошти(з)
+    def execute(self, operation, *arguments):
+        """Wrapper of a system operation: postconditions and invariants (checks.py) when on; a step of the clock."""
+        pre = checks.snapshot_before(self, operation, arguments)
+        result = operation(*arguments)
+        checks.after(self, operation.__name__, arguments, pre, result)
+        self.clock.operation_step()
+        return result
+
+
+class CheckoutController:
+    def __init__(self, s):
+        self.s = s
+
+    def place_order(self, customer, merchant, items, address, method):
+        o = customer.place(merchant, items, address, method, self.s.clock, self.s.generator)
+        self.s.repository.save(o)
+        return o
+
+    def pay_order(self, o):
+        o.check_payable()
+        self.s.gateway.initiate_payment(o)
+
+
+class PaymentController:
+    def __init__(self, s):
+        self.s = s
+
+    def payment_confirmed(self, o, amount):
+        o.register_payment(amount)
+
+    def payment_declined(self, o, reason):
+        o.check_awaiting_payment(reason)
+
+    def cancel_unpaid(self, o):
+        o.cancel_on_timeout()
+
+
+class KitchenController:
+    def __init__(self, s):
+        self.s = s
+
+    def accept_order(self, o):
+        o.accept()
+
+    def mark_ready(self, o):
+        o.mark_ready()
+
+
+class DeliveryController:
+    def __init__(self, s):
+        self.s = s
+
+    def accept_assignment(self, o, courier):
+        o.assign_courier(courier)
+
+    def reject_assignment(self, o, courier):
+        o.check_assignment(courier, self.s.couriers)
+
+    def pick_up_order(self, o, courier, code):
+        o.hand_over(courier, code)
+
+    def confirm_delivery(self, o, code):
+        o.confirm_delivery(code)
+
+
+class CancellationController:
+    def __init__(self, s):
+        self.s = s
+
+    def cancel_order(self, o):
+        o.cancel()
+        if o.payments and o.payments[-1].kind == Kind.refund:
+            self.s.gateway.refund_money(o)
+
+    def cancel_by_operator(self, o, reason):
+        o.cancel_by_operator(reason)
+        if o.payments and o.payments[-1].kind == Kind.refund:
+            self.s.gateway.refund_money(o)
