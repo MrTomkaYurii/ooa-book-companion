@@ -1,6 +1,6 @@
 """Підрозділ 8.3. Перевірка узгодженості моделі аналізу, проєкту і коду.
 
-  python -I chapters/ch08/code/p83/consistency.py [code.py ...]   (типово — chapters/ch08/code/p82/delivery.py)
+  python -I chapters/ch08/code/p83/consistency.py [code.py ...]   (типово — chapters/ch08/code/p82-uk/delivery.py)
 
 Три рівні відповідності (імена моделі camelCase ↔ імена коду snake_case):
   М↔К  модель предметної області (domain_v6.puml, ролі contracts_v6.ct) ↔ класи й атрибути коду;
@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "chapters/ch08/code/p81-uk"))
 sys.stdout.reconfigure(encoding="utf-8")
 import grasp_check as gc  # noqa: E402
 
-P82 = ROOT / "chapters/ch08/code/p82"
+P82 = ROOT / "chapters/ch08/code/p82-uk"
 DESIGN = ROOT / "chapters/ch08/code/p81-uk/design_v2_grasp.grasp"
 OCL = "\n".join(re.sub(r"--.*", "", ln) for ln in
                 (ROOT / "chapters/ch07/code/p73-uk/delivery_v7.ocl").read_text(encoding="utf-8").splitlines())

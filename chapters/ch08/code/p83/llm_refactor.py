@@ -21,7 +21,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-P82 = ROOT / "chapters/ch08/code/p82"
+P82 = ROOT / "chapters/ch08/code/p82-uk"
 sys.path.insert(0, str(P82))
 sys.stdout.reconfigure(encoding="utf-8")
 import checks  # noqa: E402

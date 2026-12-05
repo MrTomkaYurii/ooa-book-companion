@@ -2,7 +2,7 @@
 
   python solutions/ch08/8.2/tasks.py
 
-Реалізація, перевірки, тести й мутаційний аналіз книги (chapters/ch08/code/p82) не змінюються: мутанти
+Реалізація, перевірки, тести й мутаційний аналіз книги (chapters/ch08/code/p82-uk) не змінюються: мутанти
 створює книжковий mutate.py, а нові перевірки й тести додаються тут обгортками над його модулями.
 Мутаційна оцінка кожного оракула: А — лише очікування тестів; Б — плюс постумови; В — плюс інваріанти.
 """
@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-P82, P73 = ROOT / "chapters/ch08/code/p82", ROOT / "chapters/ch07/code/p73-uk"
+P82, P73 = ROOT / "chapters/ch08/code/p82-uk", ROOT / "chapters/ch07/code/p73-uk"
 for p in (P82, P73, ROOT / "tools"):
     sys.path.insert(0, str(p))
 import checks  # noqa: E402

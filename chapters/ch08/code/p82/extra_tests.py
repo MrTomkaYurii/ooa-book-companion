@@ -1,14 +1,14 @@
-"""Підрозділ 8.2. Доповнювальні перевірки, додані за вцілілими мутантами (оракул Г = В + ці перевірки).
+"""Section 8.2. Complementary checks added for surviving mutants (oracle D = C + these checks).
 
-Кожна перевірка закриває одну групу вцілілих мутантів табл. 8.x:
-  Д1 межі передумов оформлення (П1–П4) і граничні значення сум;
-  Д2 причина з одного символу (межа П2_причина);
-  Д3 два замовлення: різні номери й коди, інваріанти над репозиторієм;
-  Д4 курʼєр: зайнятий не приймає другого призначення (П3_вільний), звільнений після скасування — приймає;
-  Д5 шлюз провайдера: запити оплати й повернення (взаємодія поза моделлю аналізу);
-  Д6 плановий час доставки = час створення + 45 хв (ефект без постумови в контракті);
-  Д7 самоперевірка оракула: зіпсований стан мусить дати ПорушенняКонтракту.
-Запуск: python -I chapters/ch08/code/p82/extra_tests.py
+Each check closes one group of surviving mutants of table 8.x:
+  d1 boundaries of the checkout preconditions (R1–R4) and boundary amounts;
+  d2 a reason of one character (boundary of R2_reason);
+  d3 two orders: different numbers and codes, invariants over the repository;
+  d4 courier: a busy one does not accept a second assignment (R3_free), a released one does;
+  d5 provider gateway: payment and refund requests (an interaction outside the analysis model);
+  d6 planned delivery time = creation time + 45 min (an effect without a postcondition in the contract);
+  d7 self-check of the oracle: a spoiled state must raise ContractViolation.
+Run: python -I chapters/ch08/code/p82/extra_tests.py
 """
 import sys
 from pathlib import Path
@@ -22,100 +22,100 @@ ADDR = run_cases.ADDRESS
 
 def fresh(m):
     obj = run_cases.catalog(m)
-    с = m.Система([obj["кр1"], obj["кр2"]])
-    return obj, с
+    s = m.System([obj["cr1"], obj["cr2"]])
+    return obj, s
 
 
-def order(m, с, obj, поз=None, спосіб="картка"):
-    поз = поз if поз is not None else [(obj["т1"], 1), (obj["т2"], 1)]
-    return с.виконати(с.оформлення.оформити_замовлення, obj["к1"], obj["пр1"], поз, m.Адреса(**ADDR), m.Спосіб(спосіб))
+def order(m, s, obj, items=None, method="card"):
+    items = items if items is not None else [(obj["prod1"], 1), (obj["prod2"], 1)]
+    return s.execute(s.checkout.place_order, obj["c1"], obj["pr1"], items, m.Address(**ADDR), m.PaymentMethod(method))
 
 
 def refused(m, f, expected):
     try:
         f()
-    except m.ВідмоваОперації as e:
+    except m.OperationRefused as e:
         return e.names == expected
     return False
 
 
-def д1(m, checks):
-    obj, с = fresh(m)
-    ok = refused(m, lambda: order(m, с, obj, []), ["П1_непорожнє", "П4_мінімальнаСума"])
-    ok &= refused(m, lambda: order(m, с, obj, [(obj["т1"], 1), (obj["т3"], 1)]), ["П2_одинПродавець"])
-    ok &= refused(m, lambda: order(m, с, obj, [(obj["т1"], 2), (obj["т2"], 0)]), ["П3_кількістьДодатна"])
-    ok &= refused(m, lambda: order(m, с, obj, [(obj["т2"], 1)]), ["П4_мінімальнаСума"])
-    вода = m.Товар("Вода", m.Гроші(20, "UAH"), obj["пр1"])
-    з = order(m, с, obj, [(obj["т1"], 1), (вода, 1)])                     # рівно мінімальна сума 200
-    з2 = order(m, с, obj, [(obj["т2"], 5)])                               # 45 × 5 = 225
-    return ok and з.сума_значення() == 200 and з2.сума_значення() == 225
+def d1(m, checks):
+    obj, s = fresh(m)
+    ok = refused(m, lambda: order(m, s, obj, []), ["R1_notEmpty", "R4_minOrder"])
+    ok &= refused(m, lambda: order(m, s, obj, [(obj["prod1"], 1), (obj["prod3"], 1)]), ["R2_oneMerchant"])
+    ok &= refused(m, lambda: order(m, s, obj, [(obj["prod1"], 2), (obj["prod2"], 0)]), ["R3_positiveQty"])
+    ok &= refused(m, lambda: order(m, s, obj, [(obj["prod2"], 1)]), ["R4_minOrder"])
+    water = m.Product("Water", m.Money(20, "UAH"), obj["pr1"])
+    o = order(m, s, obj, [(obj["prod1"], 1), (water, 1)])                     # exactly the minimum amount 200
+    o2 = order(m, s, obj, [(obj["prod2"], 5)])                               # 45 × 5 = 225
+    return ok and o.total_value() == 200 and o2.total_value() == 225
 
 
-def д2(m, checks):
-    obj, с = fresh(m)
-    з = order(m, с, obj)
-    с.виконати(с.оплата.платіж_відхилено, з, "x")
-    с.виконати(с.оплата.платіж_підтверджено, з, 225)
-    с.виконати(с.кухня.прийняти_замовлення, з)
-    с.виконати(с.скасування.скасувати_оператором, з, "x")
-    return з.статус.value == "скасовано"
+def d2(m, checks):
+    obj, s = fresh(m)
+    o = order(m, s, obj)
+    s.execute(s.payment.payment_declined, o, "x")
+    s.execute(s.payment.payment_confirmed, o, 225)
+    s.execute(s.kitchen.accept_order, o)
+    s.execute(s.cancellation.cancel_by_operator, o, "x")
+    return o.status.value == "cancelled"
 
 
-def д3(m, checks):
-    obj, с = fresh(m)
-    з1, з2 = order(m, с, obj), order(m, с, obj, спосіб="готівка")
-    return (з1.номер != з2.номер and з1.код != з2.код and len(с.репозиторій.замовлення) == 2
-            and з1 in с.репозиторій.замовлення and checks.інваріанти(с.репозиторій.замовлення, с.курʼєри) == [])
+def d3(m, checks):
+    obj, s = fresh(m)
+    o1, o2 = order(m, s, obj), order(m, s, obj, method="cash")
+    return (o1.number != o2.number and o1.code != o2.code and len(s.repository.orders) == 2
+            and o1 in s.repository.orders and checks.invariants(s.repository.orders, s.couriers) == [])
 
 
-def д4(m, checks):
-    obj, с = fresh(m)
-    кр = obj["кр1"]
-    з1, з2 = order(m, с, obj, спосіб="готівка"), order(m, с, obj, спосіб="готівка")
-    for з in (з1, з2):
-        с.виконати(с.кухня.прийняти_замовлення, з)
-    с.виконати(с.доставка.прийняти_призначення, з1, кр)
-    ok = refused(m, lambda: с.виконати(с.доставка.прийняти_призначення, з2, кр), ["П3_вільний"])
-    с.виконати(с.скасування.скасувати_оператором, з1, "стоп-лист")
-    с.виконати(с.доставка.прийняти_призначення, з2, кр)                  # звільнений курʼєр приймає
-    return ok and з2.доставка.курʼєр is кр and з1.доставка not in кр.доставки
+def d4(m, checks):
+    obj, s = fresh(m)
+    cr = obj["cr1"]
+    o1, o2 = order(m, s, obj, method="cash"), order(m, s, obj, method="cash")
+    for o in (o1, o2):
+        s.execute(s.kitchen.accept_order, o)
+    s.execute(s.delivery.accept_assignment, o1, cr)
+    ok = refused(m, lambda: s.execute(s.delivery.accept_assignment, o2, cr), ["R3_free"])
+    s.execute(s.cancellation.cancel_by_operator, o1, "stop list")
+    s.execute(s.delivery.accept_assignment, o2, cr)                  # a released courier accepts
+    return ok and o2.delivery.courier is cr and o1.delivery not in cr.deliveries
 
 
-def д5(m, checks):
-    obj, с = fresh(m)
-    з1 = order(m, с, obj)
-    с.виконати(с.оформлення.оплатити_замовлення, з1)
-    с.виконати(с.оплата.платіж_підтверджено, з1, 225)
-    с.виконати(с.скасування.скасувати_замовлення, з1)
-    з2 = order(m, с, obj)
-    с.виконати(с.скасування.скасувати_замовлення, з2)                    # неоплачене — без повернення
-    з3 = order(m, с, obj)
-    с.виконати(с.оплата.платіж_підтверджено, з3, 225)
-    с.виконати(с.кухня.прийняти_замовлення, з3)
-    с.виконати(с.скасування.скасувати_оператором, з3, "стоп-лист")
-    return с.шлюз.журнал == [("оплата", з1.номер), ("повернення", з1.номер), ("повернення", з3.номер)]
+def d5(m, checks):
+    obj, s = fresh(m)
+    o1 = order(m, s, obj)
+    s.execute(s.checkout.pay_order, o1)
+    s.execute(s.payment.payment_confirmed, o1, 225)
+    s.execute(s.cancellation.cancel_order, o1)
+    o2 = order(m, s, obj)
+    s.execute(s.cancellation.cancel_order, o2)                    # unpaid: no refund
+    o3 = order(m, s, obj)
+    s.execute(s.payment.payment_confirmed, o3, 225)
+    s.execute(s.kitchen.accept_order, o3)
+    s.execute(s.cancellation.cancel_by_operator, o3, "stop list")
+    return s.gateway.log == [("payment", o1.number), ("refund", o1.number), ("refund", o3.number)]
 
 
-def д6(m, checks):
-    obj, с = fresh(m)
-    з = order(m, с, obj)
-    return з.доставка.плановий_час == "2026-11-28T12:45" and з.час_створення == "2026-11-28T12:00"
+def d6(m, checks):
+    obj, s = fresh(m)
+    o = order(m, s, obj)
+    return o.delivery.planned_time == "2026-11-28T12:45" and o.created_at == "2026-11-28T12:00"
 
 
-def д7(m, checks):
+def d7(m, checks):
     if not checks.INV:
         return True
-    obj, с = fresh(m)
-    з = order(m, с, obj)
-    з.статус = m.Статус.доставлено                                        # стан в обхід операцій
+    obj, s = fresh(m)
+    o = order(m, s, obj)
+    o.status = m.Status.delivered                                        # a state bypassing the operations
     try:
-        с.виконати(с.оплата.платіж_відхилено, order(m, с, obj), "x")
-    except checks.ПорушенняКонтракту:
+        s.execute(s.payment.payment_declined, order(m, s, obj), "x")
+    except checks.ContractViolation:
         return True
     return False
 
 
-TESTS = [д1, д2, д3, д4, д5, д6, д7]
+TESTS = [d1, d2, d3, d4, d5, d6, d7]
 
 
 def run_extra(m, checks):
@@ -134,4 +134,4 @@ if __name__ == "__main__":
     import checks
     import delivery
     checks.POST = checks.INV = True
-    print("Не пройдено:", run_extra(delivery, checks) or "немає")
+    print("Failed:", run_extra(delivery, checks) or "none")

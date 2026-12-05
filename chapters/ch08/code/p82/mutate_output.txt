@@ -1,64 +1,64 @@
-Мутантів: 172 (точок мутації 172); час 3 с
-оператор   мутантів            А            Б            В            Г
-ВІ               80   61 (76.2 %)   63 (78.8 %)   68 (85.0 %)   78 (97.5 %)
-ЗЛ               34   32 (94.1 %)   32 (94.1 %)   32 (94.1 %)   34 (100.0 %)
-ПО               36   29 (80.6 %)   29 (80.6 %)   29 (80.6 %)   36 (100.0 %)
-ЛО                5    5 (100.0 %)    5 (100.0 %)    5 (100.0 %)    5 (100.0 %)
-АК               17    7 (41.2 %)    7 (41.2 %)    8 (47.1 %)   15 (88.2 %)
-Разом           172  134 (77.9 %)  136 (79.1 %)  142 (82.6 %)  168 (97.7 %)
+Mutants: 172 (mutation points 172); time 3 s
+operator    mutants            A            B            C            D
+RS               80   61 (76.2 %)   63 (78.8 %)   68 (85.0 %)   78 (97.5 %)
+EL               34   32 (94.1 %)   32 (94.1 %)   32 (94.1 %)   34 (100.0 %)
+CR               36   29 (80.6 %)   29 (80.6 %)   29 (80.6 %)   36 (100.0 %)
+LO                5    5 (100.0 %)    5 (100.0 %)    5 (100.0 %)    5 (100.0 %)
+AC               17    7 (41.2 %)    7 (41.2 %)    8 (47.1 %)   15 (88.2 %)
+Total           172  134 (77.9 %)  136 (79.1 %)  142 (82.6 %)  168 (97.7 %)
 
-Виявлені лише контрактами (не тестами А):
-  [ВІ] Годинник.через_хв (рядок 80): вилучено: return (self.поточний + dt.timedelta(minutes=хв)).strftime('%Y-%m-%dT% — інваріант
-  [АК] Годинник.через_хв (рядок 80): Add → Sub у «self.поточний - dt.timedelta(minutes=хв)» — інваріант
-  [ВІ] Годинник.крок_операції (рядок 83): вилучено: self.поточний += self.крок — інваріант
-  [ВІ] Замовлення.__init__ (рядок 193): вилучено: self.клієнт = клієнт — постумова
-  [ВІ] Замовлення.__init__ (рядок 200): вилучено: self.час_створення = годинник.тепер() — інваріант
-  [ВІ] Замовлення.валюта (рядок 210): вилучено: return self.продавець.мінімальна_сума.валюта — інваріант
-  [ВІ] Клієнт.оформити (рядок 307): вилучено: self.замовлення.append(з) — постумова
-  [ВІ] Система.виконати (рядок 332): вилучено: self.годинник.крок_операції() — інваріант
+Detected only by contracts (not by tests A):
+  [RS] Clock.in_minutes (line 81): removed: return (self.current + dt.timedelta(minutes=minutes)).strftime('%Y-%m- — invariant
+  [AC] Clock.in_minutes (line 81): Add → Sub in "self.current - dt.timedelta(minutes=minutes)" — invariant
+  [RS] Clock.operation_step (line 84): removed: self.current += self.step — invariant
+  [RS] Order.__init__ (line 194): removed: self.customer = customer — postcondition
+  [RS] Order.__init__ (line 201): removed: self.created_at = clock.now() — invariant
+  [RS] Order.currency (line 211): removed: return self.merchant.min_order.currency — invariant
+  [RS] Customer.place (line 308): removed: self.orders.append(o) — postcondition
+  [RS] System.execute (line 333): removed: self.clock.operation_step() — invariant
 
-Вцілілі оракулом В (у дужках — доповнювальні перевірки, що їх виявили; «—» — вціліли й оракулом Г):
-  [ВІ] ГенераторНомерів.новий_номер (рядок 92): вилучено: self.лічильник_номерів += 1 (д1, д3, д4, д5)
-  [ВІ] ГенераторНомерів.новий_номер (рядок 93): вилучено: return f'З-{self.лічильник_номерів:04d}' (д1, д3, д4, д5)
-  [АК] ГенераторНомерів.новий_номер (рядок 92): константа 1 → 2 (—)
-  [АК] ГенераторНомерів.новий_код (рядок 97): константа 10000 → 10001 (—)
-  [ПО] РепозиторійЗамовлень.зберегти (рядок 105): NotIn → In у «з in self.замовлення» (д3, д7)
-  [ВІ] РепозиторійЗамовлень.зберегти (рядок 106): вилучено: self.замовлення.append(з) (д3, д7)
-  [ПО] Продавець.перевірити_мінімальну_суму (рядок 137): GtE → Gt у «sum((т.ціна.сума * к for т, к in позиції)) > self.мінімальна» (д1)
-  [АК] Продавець.перевірити_мінімальну_суму (рядок 137): Mult → Add у «т.ціна.сума + к» (д1)
-  [ПО] Курʼєр.вільний (рядок 146): IsNot → Is у «д.фактичний_час is None» (д4)
-  [ВІ] Доставка.звільнити_курʼєра (рядок 175): вилучено: self.курʼєр.доставки.remove(self) (д4)
-  [ВІ] Замовлення.__init__ (рядок 203): вилучено: self.доставка = None (—)
-  [АК] Замовлення.призначити_доставку (рядок 222): константа 45 → 46 (д6)
-  [ВІ] Замовлення._додати_платіж (рядок 227): вилучено: return п (—)
-  [АК] Замовлення.перевірити_очікування_оплати (рядок 240): константа 0 → 1 (д2)
-  [АК] Замовлення.скасувати_оператором (рядок 285): константа 0 → 1 (д2)
-  [ВІ] Клієнт.оформити (рядок 299): вилучено: відмова_якщо([('П1_непорожнє', len(позиції) > 0), ('П2_одинПродавець', (д1)
-  [ПО] Клієнт.оформити (рядок 299): Gt → GtE у «len(позиції) >= 0» (д1)
-  [АК] Клієнт.оформити (рядок 299): константа 0 → 1 (д1)
-  [ПО] Клієнт.оформити (рядок 301): Gt → GtE у «к >= 0» (д1)
-  [ВІ] Система.виконати (рядок 331): вилучено: checks.після(self, операція.__name__, аргументи, до, результат) (д7)
-  [ВІ] КонтролерОформлення.оформити_замовлення (рядок 342): вилучено: self.с.репозиторій.зберегти(з) (д3, д7)
-  [ВІ] КонтролерОформлення.оплатити_замовлення (рядок 347): вилучено: self.с.шлюз.ініціювати_оплату(з) (д5)
-  [ВІ] КонтролерСкасування.скасувати_замовлення (рядок 399): вилучено: self.с.шлюз.повернути_кошти(з) (д5)
-  [ПО] КонтролерСкасування.скасувати_замовлення (рядок 398): Eq → NotEq у «з.платежі[-1].вид != Вид.повернення» (д5)
-  [ЗЛ] КонтролерСкасування.скасувати_замовлення (рядок 398): Вид.повернення → оплата (д5)
-  [АК] КонтролерСкасування.скасувати_замовлення (рядок 398): константа 1 → 2 (д5)
-  [ВІ] КонтролерСкасування.скасувати_оператором (рядок 404): вилучено: self.с.шлюз.повернути_кошти(з) (д5)
-  [ПО] КонтролерСкасування.скасувати_оператором (рядок 403): Eq → NotEq у «з.платежі[-1].вид != Вид.повернення» (д5)
-  [ЗЛ] КонтролерСкасування.скасувати_оператором (рядок 403): Вид.повернення → оплата (д5)
-  [АК] КонтролерСкасування.скасувати_оператором (рядок 403): константа 1 → 2 (д5)
+Survived oracle C (in brackets the complementary checks that detected them; “—” survived oracle D too):
+  [RS] NumberGenerator.new_number (line 93): removed: self.number_counter += 1 (d1, d3, d4, d5)
+  [RS] NumberGenerator.new_number (line 94): removed: return f'O-{self.number_counter:04d}' (d1, d3, d4, d5)
+  [AC] NumberGenerator.new_number (line 93): constant 1 → 2 (—)
+  [AC] NumberGenerator.new_code (line 98): constant 10000 → 10001 (—)
+  [CR] OrderRepository.save (line 106): NotIn → In in "o in self.orders" (d3, d7)
+  [RS] OrderRepository.save (line 107): removed: self.orders.append(o) (d3, d7)
+  [CR] Merchant.check_min_order (line 138): GtE → Gt in "sum((t.price.total * q for t, q in items)) > self.min_order." (d1)
+  [AC] Merchant.check_min_order (line 138): Mult → Add in "t.price.total + q" (d1)
+  [CR] Courier.free (line 147): IsNot → Is in "d.actual_time is None" (d4)
+  [RS] Delivery.release_courier (line 176): removed: self.courier.deliveries.remove(self) (d4)
+  [RS] Order.__init__ (line 204): removed: self.delivery = None (—)
+  [AC] Order.assign_delivery (line 223): constant 45 → 46 (d6)
+  [RS] Order._add_payment (line 228): removed: return p (—)
+  [AC] Order.check_awaiting_payment (line 241): constant 0 → 1 (d2)
+  [AC] Order.cancel_by_operator (line 286): constant 0 → 1 (d2)
+  [RS] Customer.place (line 300): removed: refuse_if([('R1_notEmpty', len(items) > 0), ('R2_oneMerchant', all((t. (d1)
+  [CR] Customer.place (line 300): Gt → GtE in "len(items) >= 0" (d1)
+  [AC] Customer.place (line 300): constant 0 → 1 (d1)
+  [CR] Customer.place (line 302): Gt → GtE in "q >= 0" (d1)
+  [RS] System.execute (line 332): removed: checks.after(self, operation.__name__, arguments, pre, result) (d7)
+  [RS] CheckoutController.place_order (line 343): removed: self.s.repository.save(o) (d3, d7)
+  [RS] CheckoutController.pay_order (line 348): removed: self.s.gateway.initiate_payment(o) (d5)
+  [RS] CancellationController.cancel_order (line 400): removed: self.s.gateway.refund_money(o) (d5)
+  [CR] CancellationController.cancel_order (line 399): Eq → NotEq in "o.payments[-1].kind != Kind.refund" (d5)
+  [EL] CancellationController.cancel_order (line 399): Kind.refund → payment (d5)
+  [AC] CancellationController.cancel_order (line 399): constant 1 → 2 (d5)
+  [RS] CancellationController.cancel_by_operator (line 405): removed: self.s.gateway.refund_money(o) (d5)
+  [CR] CancellationController.cancel_by_operator (line 404): Eq → NotEq in "o.payments[-1].kind != Kind.refund" (d5)
+  [EL] CancellationController.cancel_by_operator (line 404): Kind.refund → payment (d5)
+  [AC] CancellationController.cancel_by_operator (line 404): constant 1 → 2 (d5)
 
-За класами (мутантів; виявлено А/Б/В/Г):
-  Замовлення              100    92   93   95   98
-  Система                  16    14   14   15   16
-  ГенераторНомерів         11     7    7    7    9
-  Клієнт                   11     6    7    7   11
-  КонтролерСкасування      10     2    2    2   10
-  Доставка                  6     5    5    5    6
-  Годинник                  4     1    1    4    4
-  КонтролерОформлення       4     2    2    2    4
-  Продавець                 3     1    1    1    3
-  ПозиціяЗамовлення         3     3    3    3    3
-  РепозиторійЗамовлень      2     0    0    0    2
-  Курʼєр                    2     1    1    1    2
+By class (mutants; detected A/B/C/D):
+  Order                   100    92   93   95   98
+  System                   16    14   14   15   16
+  NumberGenerator          11     7    7    7    9
+  Customer                 11     6    7    7   11
+  CancellationController   10     2    2    2   10
+  Delivery                  6     5    5    5    6
+  Clock                     4     1    1    4    4
+  CheckoutController        4     2    2    2    4
+  Merchant                  3     1    1    1    3
+  OrderItem                 3     3    3    3    3
+  OrderRepository           2     0    0    0    2
+  Courier                   2     1    1    1    2
