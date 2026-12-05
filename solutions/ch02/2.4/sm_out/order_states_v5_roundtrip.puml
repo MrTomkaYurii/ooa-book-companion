@@ -2,7 +2,7 @@
 state created : entry / reserveProducts
 state paid : entry / notifyMerchant
 state preparing : entry / assignCourier
-state preparing : exit / freeKitchen
+state preparing : exit / releaseKitchen
 state preparing : defer / courierPickedUp
 state handedToCourier : entry / notifyCustomer
 state cancelled : entry / releaseReservation

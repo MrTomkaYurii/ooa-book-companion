@@ -15,7 +15,7 @@ Stories: 9; acceptance criteria 8
 [NO ] StoryR7: findings 1
       US-06: "the operator cancels the order": unknown in the state machine: canceled
 [NO ] StoryR8: findings 2
-      US-05: "cancellation during cooking": expected "cancelled" and actions ['refundMoney'], the state machine gave "cancelled", actions ['freeKitchen', 'compensateMerchant', 'releaseReservation']
+      US-05: "cancellation during cooking": expected "cancelled" and actions ['refundMoney'], the state machine gave "cancelled", actions ['releaseKitchen', 'compensateMerchant', 'releaseReservation']
       US-08: "the courier arrived early": expected "handedToCourier", the state machine gave "preparing"
 [NO ] StoryR9: findings 2
       US-03: the story is duplicated

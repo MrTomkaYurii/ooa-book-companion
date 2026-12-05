@@ -4,7 +4,7 @@ from order_v4 import TRANSITIONS, Order as BaseOrder
 
 ON_ENTRY = {S.CREATED: "reserveProducts", S.PAID: "notifyMerchant", S.PREPARING: "assignCourier",
             S.HANDED_TO_COURIER: "notifyCustomer", S.CANCELLED: "releaseReservation"}
-ON_EXIT = {S.PREPARING: "freeKitchen"}
+ON_EXIT = {S.PREPARING: "releaseKitchen"}
 EFFECTS = {(S.PAID, "cancel"): ("refundMoney",),
            (S.PREPARING, "cancel"): ("compensateMerchant",),
            (S.READY, "cancel"): ("compensateMerchant",)}

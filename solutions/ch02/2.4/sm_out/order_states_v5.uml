@@ -77,7 +77,7 @@
         <subvertex xmi:type="uml:State" xmi:id="_qjAUv_DEEfGCc7Sbd98iyg" name="preparing">
           <deferrableTrigger xmi:id="_qjAUwPDEEfGCc7Sbd98iyg" name="courierPickedUp" event="_qjAUzPDEEfGCc7Sbd98iyg"/>
           <entry xmi:type="uml:OpaqueBehavior" xmi:id="_qjAUwfDEEfGCc7Sbd98iyg" name="assignCourier"/>
-          <exit xmi:type="uml:OpaqueBehavior" xmi:id="_qjAUwvDEEfGCc7Sbd98iyg" name="freeKitchen"/>
+          <exit xmi:type="uml:OpaqueBehavior" xmi:id="_qjAUwvDEEfGCc7Sbd98iyg" name="releaseKitchen"/>
         </subvertex>
         <subvertex xmi:type="uml:State" xmi:id="_qjAUw_DEEfGCc7Sbd98iyg" name="handedToCourier">
           <entry xmi:type="uml:OpaqueBehavior" xmi:id="_qjAUxPDEEfGCc7Sbd98iyg" name="notifyCustomer"/>

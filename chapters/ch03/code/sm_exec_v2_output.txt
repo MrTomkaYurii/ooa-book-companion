@@ -9,7 +9,7 @@ Machine: order_states_exec_v2.puml; transitions 13; states with behavior 5
    t= 7 min  doActivity cooking started (will take 20 min)
    t=27 min  doActivity cooking finished → completion event of state preparing
    t=27 min  RTC step: completion event of state preparing → ready
-   t=27 min  exit preparing / freeKitchen
+   t=27 min  exit preparing / releaseKitchen
    t=30 min  RTC step: event «courierPickedUp»: ready → handedToCourier
    t=30 min  entry handedToCourier / notifyCustomer
    t=55 min  RTC step: event «confirmDelivery»: handedToCourier → delivered
@@ -27,7 +27,7 @@ Machine: order_states_exec_v2.puml; transitions 13; states with behavior 5
    t=20 min  event «courierPickedUp» in state preparing: DEFERRED (defer)
    t=26 min  doActivity cooking finished → completion event of state preparing
    t=26 min  RTC step: completion event of state preparing → ready
-   t=26 min  exit preparing / freeKitchen
+   t=26 min  exit preparing / releaseKitchen
    t=26 min  deferred event «courierPickedUp» returned to the pool
    t=26 min  RTC step: event «courierPickedUp»: ready → handedToCourier
    t=26 min  entry handedToCourier / notifyCustomer
