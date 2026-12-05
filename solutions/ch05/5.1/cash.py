@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-P43, P51, P54 = (ROOT / x for x in ("chapters/ch04/code/p43", "chapters/ch05/code/p51", "chapters/ch05/code/p54"))
+P43, P51, P54 = (ROOT / x for x in ("chapters/ch04/code/p43-uk", "chapters/ch05/code/p51", "chapters/ch05/code/p54"))
 sys.stdout.reconfigure(encoding="utf-8")
 
 
@@ -32,7 +32,7 @@ base = {"requirements.json": read(P43 / "requirements_v4.json"), "uc_specs.md": 
 
 # спільне для обох: відносні шляхи моделей у вимогах
 req = json.loads(base["requirements.json"])
-rel = "../../../../chapters/ch04/code/p43/"
+rel = "../../../../chapters/ch04/code/p43-uk/"
 req["моделі"]["автомат"] = "order_states.puml"
 req["моделі"]["предметна_область"] = "domain.puml"
 for k in ("ocl", "adr"):

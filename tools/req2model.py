@@ -1,16 +1,21 @@
-"""Правилове (NLP-евристичне) виведення елементів моделей з вимог кейсу і порівняння з еталонними моделями (підрозділ 4.4).
+"""Rule-based (NLP heuristic) derivation of model elements from the case study requirements and comparison with the
+reference models (section 4.4).
 
-  python tools/req2model.py <вхід: I1|I2|I3> <requirements.json> <uc_specs.md> <stories.feature>
-                            <domain.puml> <автомат.puml> <діаграма прецедентів.puml>... [--json out] [--details]
+  python tools/req2model.py <input: I1|I2|I3> <requirements.json> <uc_specs.md> <stories.feature>
+                            <domain.puml> <machine.puml> <use case diagram.puml>... [--json out] [--details]
 
-Входи: I1 — тексти вимог зацікавлених сторін і системних вимог; I2 — I1 + кроки специфікацій прецедентів;
-I3 — I2 + користувацькі історії. Евристики (у дусі Р. Ебботта і Visual Narrator, без морфологічного аналізатора):
-  * актори — підмети речень «Коли <X> …», «Як <X>, я хочу», «дозволяти <X-давальний>», підмети кроків сценаріїв;
-  * класи — іменникоподібні слова (не дієслова, не прикметники, не службові) з частотою ≥ 3, зведені до основи;
-  * атрибути — словосполуки «<прикметник> <іменник> <іменник-клас у родовому>» і «<іменник> <іменник-клас>»;
-  * події — тригери «Коли <актор> <дієслово> <обʼєкт>», кроки «<актор> <дієслово> …» і «протягом N хв» → after(N хв);
-  * прецеденти — «я хочу <дієслово> <обʼєкт>», «дозволяти <актору> <дієслово> <обʼєкт>».
-Порівняння з еталоном — за основами слів (перші 4–5 літер); метрики — точність, повнота, F1.
+The experiment of the book is run on UKRAINIAN texts, so the language rules below (stop words, verb and adjective
+endings, trigger words) are deliberately Ukrainian, and so are the candidates it prints. Pass it the Ukrainian
+inputs (the *-uk and frozen-uk folders under chapters/).
+
+Inputs: I1 — texts of stakeholder and system requirements; I2 — I1 + steps of use case specifications;
+I3 — I2 + user stories. Heuristics (after R. Abbott and Visual Narrator, without a morphological analyser):
+  * actors — subjects of "When <X> …" sentences, "As <X>, I want", "allow <X>", subjects of scenario steps;
+  * classes — noun-like words (not verbs, adjectives or function words) with frequency >= 3, reduced to a stem;
+  * attributes — phrases "<adjective> <noun> <class noun in the genitive>" and "<noun> <class noun>";
+  * events — triggers "When <actor> <verb> <object>", steps "<actor> <verb> …" and "within N min" -> after(N min);
+  * use cases — "I want <verb> <object>", "allow <actor> <verb> <object>".
+Comparison with the reference — by word stems (first 4–5 letters); metrics — precision, recall, F1.
 """
 import json
 import re
@@ -116,7 +121,7 @@ def extract(sents, known_roles):
     for kind, s in sents:
         ws = words(s)
         low = [w.lower() for w in ws]
-        # актори і події з тригерів «Коли X дієслово обʼєкт»
+        # actors and events from the triggers "When X verb object"
         for m in re.finditer(r"(?:^|,\s*)(?:Коли|коли)\s+([^,]+)", s):
             tk = words(m.group(1))
             if len(tk) < 2 or tk[0].lower() in STOP:
@@ -149,7 +154,7 @@ def extract(sents, known_roles):
                 vi = next((i for i, w in enumerate(sw) if is_verb(w)), None)
                 if vi is not None:
                     events.add(" ".join(sw[:1] + sw[vi:vi + 3]))
-        # класи й атрибути
+        # classes and attributes
         for i, w in enumerate(ws):
             lw = w.lower()
             if lw in STOP or len(w) < 4 or is_verb(w) or is_adj(w) or w[0].isdigit():
@@ -165,7 +170,7 @@ def extract(sents, known_roles):
 
 
 def match(kind, cand, gold):
-    """Повертає множини (влучні кандидати, знайдені елементи еталона)."""
+    """Returns the sets (relevant candidates, found reference elements)."""
     hit_c, hit_g = set(), set()
     for g in gold:
         if kind == "класи":
@@ -205,10 +210,11 @@ def main():
     sents = sentences(kind, req, spec_p, story_p)
     cand = extract(sents, gold["актори"])
     res = {}
-    print(f"Вхід {kind}: речень {len(sents)}; еталон: акторів {len(gold['актори'])}, прецедентів "
-          f"{len(gold['прецеденти'])}, класів {len(gold['класи'])}, атрибутів {len(gold['атрибути'])}, "
-          f"подій {len(gold['події'])}")
-    print(f"{'вид елемента':<12} {'кандидатів':>10} {'влучних':>8} {'знайдено':>9} {'точність':>9} {'повнота':>8} {'F1':>6}")
+    print(f"Input {kind}: sentences {len(sents)}; reference: actors {len(gold['актори'])}, use cases "
+          f"{len(gold['прецеденти'])}, classes {len(gold['класи'])}, attributes {len(gold['атрибути'])}, "
+          f"events {len(gold['події'])}")
+    print(f"{'element kind':<12} {'candidates':>10} {'relevant':>8} {'found':>9} {'precision':>9} {'recall':>8} {'F1':>6}")
+    label = {"актори": "actors", "прецеденти": "use cases", "класи": "classes", "атрибути": "attributes", "події": "events"}
     for k in ("актори", "прецеденти", "класи", "атрибути", "події"):
         hc, hg = match(k, cand[k], gold[k])
         p = len(hc) / len(cand[k]) if cand[k] else 0.0
@@ -216,11 +222,11 @@ def main():
         f = 2 * p * r / (p + r) if p + r else 0.0
         res[k] = {"кандидатів": len(cand[k]), "влучних": len(hc), "знайдено": len(hg), "еталон": len(gold[k]),
                   "точність": round(p, 3), "повнота": round(r, 3), "F1": round(f, 3)}
-        fmt = lambda x: f"{x:.2f}".replace(".", ",")
-        print(f"{k:<12} {len(cand[k]):>10} {len(hc):>8} {len(hg):>4} з {len(gold[k]):<3} {fmt(p):>8} {fmt(r):>8} {fmt(f):>6}")
+        fmt = lambda x: f"{x:.2f}"
+        print(f"{label[k]:<12} {len(cand[k]):>10} {len(hc):>8} {len(hg):>4} of {len(gold[k]):<3} {fmt(p):>8} {fmt(r):>8} {fmt(f):>6}")
         if details:
-            print("      пропущено: " + "; ".join(sorted(set(gold[k]) - hg)))
-            print("      хибні кандидати (до 12): " + "; ".join(sorted(set(cand[k]) - hc)[:12]))
+            print("      missed: " + "; ".join(sorted(set(gold[k]) - hg)))
+            print("      false candidates (up to 12): " + "; ".join(sorted(set(cand[k]) - hc)[:12]))
     if out_json:
         Path(out_json).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
 

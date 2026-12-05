@@ -1,13 +1,15 @@
-"""Перевірка обґрунтованості моделі предметної області текстом вимог — пошук можливих галюцинацій і пропусків (підрозділ 4.4).
+"""Checking that a domain model is grounded in the requirements text — a search for possible hallucinations and
+omissions (section 4.4).
 
-  python tools/model_grounding.py <модель.puml> <requirements.json> [<uc_specs.md> <stories.feature> ...] [--glossary csv]
+  python tools/model_grounding.py <model.puml> <requirements.json> [<uc_specs.md> <stories.feature> ...] [--glossary csv]
 
-Для кожного класу й атрибута моделі шукає їх основи (перші 4 літери кожної частини назви) у текстах вимог,
-специфікацій, історій і глосарію:
-  Г1 — клас не згадано в жодному тексті (можлива галюцинація);
-  Г2 — атрибут не згадано (можлива галюцинація або знання предметної області поза вимогами);
-  Г3 — два класи згадано в одному реченні щонайменше двічі, але асоціації між ними немає (можливий пропуск).
-Інструмент не вирішує, чи елемент хибний: він показує, які елементи не мають опори в текстах, — для рецензування.
+For every class and attribute of the model it looks for their stems (first 4 letters of each part of the name) in the
+texts of requirements, specifications, stories and the glossary:
+  G1 — the class is not mentioned in any text (possible hallucination);
+  G2 — the attribute is not mentioned (possible hallucination or domain knowledge outside the requirements);
+  G3 — two classes occur in one sentence at least twice but have no association (possible omission).
+The tool does not decide whether an element is wrong: it shows which elements have no support, for review.
+The experiment of the book is run on the Ukrainian model and texts, so names are split and stemmed as Ukrainian.
 """
 import json
 import re
@@ -73,19 +75,19 @@ def main():
     stems_in = [{stem(w) for w in re.findall(W, s)} for s in sents]
     allst = set().union(*stems_in)
     issues = Counter()
-    print(f"Модель: {Path(model).name}; класів {len(classes)}, атрибутів {len(attrs)}, асоціацій {len(assoc)}; "
-          f"речень у текстах {len(sents)}")
-    print("Г1 класи без опори в текстах:")
+    print(f"Model: {Path(model).name}; classes {len(classes)}, attributes {len(attrs)}, associations {len(assoc)}; "
+          f"sentences in the texts {len(sents)}")
+    print("G1 classes unsupported by the texts:")
     for c in classes:
         if not all(stem(p) in allst for p in parts(c)):
-            print(f"   [НІ ] {c}")
-            issues["Г1"] += 1
-    print("Г2 атрибути без опори в текстах:")
+            print(f"   [NO ] {c}")
+            issues["G1"] += 1
+    print("G2 attributes unsupported by the texts:")
     for c, at in attrs:
         if not all(stem(p) in allst for p in parts(at)):
-            print(f"   [НІ ] {c}.{at}")
-            issues["Г2"] += 1
-    print("Г3 класи, що двічі і більше трапляються в одному реченні, без асоціації:")
+            print(f"   [NO ] {c}.{at}")
+            issues["G2"] += 1
+    print("G3 classes occurring twice or more in one sentence, without an association:")
     co = Counter()
     for st in stems_in:
         present = [c for c in classes if all(stem(p) in st for p in parts(c))]
@@ -101,13 +103,13 @@ def main():
                 continue
             via = nbr.get(x, set()) & nbr.get(y, set())
             if via:
-                indirect.append(f"{x} — {y} (через {', '.join(sorted(via))})")
+                indirect.append(f"{x} — {y} (via {', '.join(sorted(via))})")
                 continue
-            print(f"   [?  ] {x} — {y}: спільних речень {n}")
-            issues["Г3"] += 1
+            print(f"   [?  ] {x} — {y}: shared sentences {n}")
+            issues["G3"] += 1
     if indirect:
-        print("   опосередковані зв'язки (не зауваження): " + "; ".join(indirect))
-    print(f"Підсумок: Г1 — {issues['Г1']}, Г2 — {issues['Г2']}, Г3 — {issues['Г3']}")
+        print("   indirect links (not findings): " + "; ".join(indirect))
+    print(f"Summary: G1 — {issues['G1']}, G2 — {issues['G2']}, G3 — {issues['G3']}")
 
 
 if __name__ == "__main__":

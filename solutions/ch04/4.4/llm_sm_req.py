@@ -19,7 +19,7 @@ sys.path.insert(0, str(HERE.parents[1] / "ch03/3.3"))
 sys.stdout.reconfigure(encoding="utf-8")
 from llm import ask, code_block  # noqa: E402
 
-P43 = ROOT / "chapters/ch04/code/p43"
+P43 = ROOT / "chapters/ch04/code/p43-uk"
 REQ = P43 / "requirements_v4.json"
 req = json.loads(REQ.read_text(encoding="utf-8"))
 source = (HERE.parents[1] / "ch03/3.3/llm_sm.py").read_text(encoding="utf-8")

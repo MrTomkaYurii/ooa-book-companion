@@ -15,7 +15,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-P43, P54 = ROOT / "chapters/ch04/code/p43", ROOT / "chapters/ch05/code/p54"
+P43, P54 = ROOT / "chapters/ch04/code/p43-uk", ROOT / "chapters/ch05/code/p54"
 sys.stdout.reconfigure(encoding="utf-8")
 UC = [P43 / "uc_v3_client.puml", P43 / "uc_v3_seller_courier.puml"]
 

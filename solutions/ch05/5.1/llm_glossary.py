@@ -20,7 +20,7 @@ sys.path.insert(0, str(HERE.parents[1] / "common"))
 sys.stdout.reconfigure(encoding="utf-8")
 from llm import ask, code_block  # noqa: E402
 
-P43, P51 = ROOT / "chapters/ch04/code/p43", ROOT / "chapters/ch05/code/p51"
+P43, P51 = ROOT / "chapters/ch04/code/p43-uk", ROOT / "chapters/ch05/code/p51"
 rows = list(csv.DictReader((P51 / "glossary_v1.csv").open(encoding="utf-8"), delimiter=";"))
 v2 = {r["термін"]: r["визначення"] for r in csv.DictReader((P51 / "glossary_v2.csv").open(encoding="utf-8"), delimiter=";")}
 PROMPT = """Перепиши визначення термінів глосарію платформи замовлення та доставки їжі у родо-видовій формі

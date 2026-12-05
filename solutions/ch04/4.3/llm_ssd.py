@@ -21,7 +21,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 from llm import ask, code_block  # noqa: E402
 
 JAR = Path(os.environ.get("OOA_TOOLCHAINS", ROOT.parent / "tools" / "vendor")) / "plantuml.jar"
-spec = (ROOT / "chapters/ch04/code/p43/uc_specs_v2.md").read_text(encoding="utf-8")
+spec = (ROOT / "chapters/ch04/code/p43-uk/uc_specs_v2.md").read_text(encoding="utf-8")
 uc2 = "# UC2" + spec.split("# UC2", 1)[1].split("\n# UC3", 1)[0]
 PROMPT = """Побудуй діаграму послідовності системного рівня (SSD) в PlantUML за специфікацією прецедента.
 На системному рівні система — «чорна скринька»: учасники лише актори прецедента і зовнішні системи та один
