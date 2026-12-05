@@ -1,19 +1,19 @@
 @startuml ctx_delivery_bad
-' context: Доставка
-' Навмисно хибний варіант моделі контексту «Доставка» для демонстрації check_glossary.py (лістинг 5.9).
-class Посилка {
-  замовлення : Замовлення
-  адресаОтримання : Адреса
+' context: Delivery
+' Deliberately faulty variant of the "Delivery" context model to demonstrate check_glossary.py (listing 5.9).
+class Parcel {
+  order : Order
+  deliveryAddress : Address
 }
-class Курʼєр {
-  імʼя : String
+class Courier {
+  name : String
 }
-class Маршрут {
-  довжинаКм : Real
+class Route {
+  lengthKm : Real
 }
-class Адреса <<dataType>> {
-  місто : String
+class Address <<dataType>> {
+  city : String
 }
-Посилка "0..*" -- "0..1" Курʼєр : призначена >
-Курʼєр "1" -- "0..*" Маршрут : проходить >
+Parcel "0..*" -- "0..1" Courier : assigned >
+Courier "1" -- "0..*" Route : follows >
 @enduml

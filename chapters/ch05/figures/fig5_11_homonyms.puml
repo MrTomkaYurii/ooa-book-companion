@@ -1,6 +1,6 @@
 @startuml fig5_11_homonyms
-' Рис. 5.11 — Одне слово «товар» — три різні поняття в трьох обмежених контекстах.
-' Нотація: UML 2.5.1; пакети як простори імен; кваліфіковані імена Каталог::Товар тощо.
+' Fig. 5.11 — One word "product": three different concepts in three bounded contexts.
+' Notation: UML 2.5.1; packages as namespaces; qualified names Catalog::Product etc.
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -11,32 +11,32 @@ skinparam nodesep 50
 hide circle
 hide methods
 
-package "Каталог" {
-  class "Товар" as CT {
-    назва : String
-    опис : String
-    фото : String [0..*]
-    поточнаЦіна : Гроші
-    доступний : Boolean
+package "Catalog" {
+  class "Product" as CT {
+    name : String
+    description : String
+    photo : String [0..*]
+    currentPrice : Money
+    available : Boolean
   }
 }
-package "Замовлення" {
-  class "ПозиціяЗамовлення" as OP {
-    ідентифікаторТовару : String
-    назваНаМоментЗамовлення : String
-    ціна : Гроші
-    кількість : Integer
+package "Order" {
+  class "OrderItem" as OP {
+    productId : String
+    nameAtOrderTime : String
+    price : Money
+    qty : Integer
   }
 }
-package "Доставка" {
-  class "Вантаж" as DV {
-    кількістьМісць : Integer
-    потребуєТермобокса : Boolean
+package "Delivery" {
+  class "Cargo" as DV {
+    packageCount : Integer
+    needsThermoBox : Boolean
   }
 }
-note bottom of CT : «товар» = позиція каталогу\nз описом і поточною ціною
-note bottom of OP : «товар» = знімок назви й ціни\nна момент оформлення
-note bottom of DV : «товар» = фізичний вантаж,\nціна не важлива
+note bottom of CT : "product" = a catalog entry\nwith description and current price
+note bottom of OP : "product" = a snapshot of name and price\nat placement time
+note bottom of DV : "product" = physical cargo,\nprice is irrelevant
 CT -[hidden]right- OP
 OP -[hidden]right- DV
 @enduml

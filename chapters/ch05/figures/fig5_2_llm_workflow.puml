@@ -1,35 +1,35 @@
 @startuml fig5_2_llm_workflow
-' Рис. 5.2 — Порядок роботи аналітика з LLM під час побудови моделі предметної області
-' Нотація: діаграма діяльності UML 2.5.1 з розділами (activity partitions).
-' Кроки спираються на: декомпозицію запиту (Chen R. et al., 2024),
-' цикл «генерація — перевірка — виправлення» (LaVoie et al., 2026),
-' ітеративний діалог (Cámara et al., 2023).
+' Fig. 5.2 — The analyst's workflow with an LLM when building a domain model
+' Notation: UML 2.5.1 activity diagram with activity partitions.
+' The steps rely on: prompt decomposition (Chen R. et al., 2024),
+' the generate — check — fix loop (LaVoie et al., 2026),
+' iterative dialog (Cámara et al., 2023).
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
 
-|Аналітик|
+|Analyst|
 start
 repeat
-  :Підготувати глосарій
-  і сценарії використання;
+  :Prepare the glossary
+  and usage scenarios;
   |LLM|
   repeat
-    :Згенерувати класи-кандидати;
-    :Додати атрибути;
-    :Додати асоціації та кратності;
-    |Автоматична перевірка|
-    :Перевірити синтаксис PlantUML
-    і правила чек-листа §5.2.6;
-  repeat while (Є порушення?) is (так)
-  -> ні;
-  |Аналітик|
-  :Пройти кожен сценарій моделлю
-  разом з експертом предметної області;
-repeat while (Модель неповна або хибна?) is (так)
--> ні;
-:Зафіксувати модель у Git
-(файл .puml);
+    :Generate candidate classes;
+    :Add attributes;
+    :Add associations and multiplicities;
+    |Automatic check|
+    :Check PlantUML syntax
+    and the checklist rules of §5.2.6;
+  repeat while (Violations remain?) is (yes)
+  -> no;
+  |Analyst|
+  :Walk through each scenario over the model
+  together with the domain expert;
+repeat while (Model incomplete or wrong?) is (yes)
+-> no;
+:Commit the model to Git
+(.puml file);
 stop
 @enduml

@@ -1,36 +1,36 @@
 @startuml fig5_17_evolution_cycle
-' Рис. 5.17 — Цикл керованої зміни моделі предметної області (діаграма діяльності UML 2.5.1)
+' Fig. 5.17 — Cycle of controlled change of the domain model (UML 2.5.1 activity diagram)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 12
 skinparam ActivityBorderThickness 1
-|Аналітик|
+|Analyst|
 start
-:Причина зміни\n(нове знання, вимога, дефект);
-:Перевірити узгодженість\nпоточних моделей (Н1–Н7);
-|Аналітик|
-if (Є неузгодженості?) then (так)
-  :Діагностувати причину\n(який елемент, чия власність);
-  :Побудувати дерево\nваріантів ремонту;
-  |Власник продукту / експерт|
-  :Обрати варіант\n(змістове рішення);
-  |Аналітик|
-  if (Ремонтувати зараз?) then (ні)
-    :Записати в журнал\nнеузгодженостей\n(стратегія «терпіти»);
-  else (так)
+:Reason for change\n(new knowledge, requirement, defect);
+:Check consistency of the\ncurrent models (C1–C7);
+|Analyst|
+if (Any inconsistencies?) then (yes)
+  :Diagnose the cause\n(which element, who owns it);
+  :Build a tree of\nrepair options;
+  |Product owner / expert|
+  :Choose an option\n(a substantive decision);
+  |Analyst|
+  if (Repair now?) then (no)
+    :Record in the log of\ninconsistencies\n("tolerate" strategy);
+  else (yes)
   endif
-else (ні)
+else (no)
 endif
-:Застосувати рефакторинг\nабо зміну моделі;
-:Поширити зміну:\nглосарій, вимоги, автомат,\nспецифікації, OCL;
-:Порівняти версії (diff):\nкласифікувати вплив\nна дані й код;
-:Регресія: перевірки\nта виконання сценаріїв;
-if (Нові зауваження?) then (так)
-  :Повернутися\nдо діагностики;
+:Apply a refactoring\nor a model change;
+:Propagate the change:\nglossary, requirements, state machine,\nspecifications, OCL;
+:Compare versions (diff):\nclassify the impact\non data and code;
+:Regression: checks\nand scenario execution;
+if (New findings?) then (yes)
+  :Return to\ndiagnosis;
   detach
-else (ні)
+else (no)
 endif
-:Зафіксувати версію\n(ADR, журнал змін);
+:Record the version\n(ADR, change log);
 stop
 @enduml

@@ -1,5 +1,5 @@
 @startuml fig5_4_glossary_model
-' Рис. 5.4 — Модель понять глосарію проєкту (діаграма класів UML 2.5.1; структура glossary_v2.csv)
+' Fig. 5.4 — Concept model of the project glossary (UML 2.5.1 class diagram; structure of glossary_v2.csv)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -11,51 +11,51 @@ hide methods
 skinparam nodesep 70
 skinparam ranksep 45
 
-class Поняття {
-  визначення : String
+class Concept {
+  definition : String
 }
-class Термін {
-  назва : String
-  статус : СтатусТерміна
+class Term {
+  name : String
+  status : TermStatus
 }
-class Синонім {
-  назва : String
-  /вживається в текстах : Boolean
+class Synonym {
+  name : String
+  /usedInTexts : Boolean
 }
-class "ОбмеженийКонтекст" as Контекст {
-  назва : String
+class "BoundedContext" as Ctx {
+  name : String
 }
-class "ДжерелоЗнання" as Джерело {
-  вид : ВидДжерела
-  ' документ | інтервʼю | сесія | вимога | модель | LLM
-  посилання : String
+class "KnowledgeSource" as Source {
+  kind : SourceKind
+  ' document | interview | session | requirement | model | LLM
+  reference : String
 }
-abstract class "ЕлементМоделі" as ЕМ
-class "Клас / Атрибут" as КА
-class "Стан / Подія" as СП
-class "СистемнаВимога" as СВ
-enum ВидПоняття <<enumeration>> {
-  клас
-  атрибут
-  тип даних
-  подія
-  процес
-  роль
+abstract class "ModelElement" as ME
+class "Class / Attribute" as CA
+class "State / Event" as SE
+class "SystemRequirement" as SR
+enum ConceptKind <<enumeration>> {
+  class
+  attribute
+  data type
+  event
+  process
+  role
 }
 
-Поняття "1" -down- "1" Термін : < позначає
-Поняття "*" -- "0..*" Поняття : визначається через >
-Термін "1" *-right- "0..*" Синонім : відхилені варіанти >
-Термін "*" -down-> "1" Контекст : належить
-Термін "*" -down-> "1..*" Джерело : обґрунтовано
-Термін "*" -down-> "0..*" ЕМ : відповідає
-Термін .down.> СВ : вживається в
-ЕМ <|-down- КА
-ЕМ <|-down- СП
-Поняття -left-> "1" ВидПоняття : вид
-note top of Поняття
-  визначення родо-видове:
-  рід + видова ознака;
-  без циклів (ДГ3)
+Concept "1" -down- "1" Term : < denotes
+Concept "*" -- "0..*" Concept : is defined through >
+Term "1" *-right- "0..*" Synonym : rejected variants >
+Term "*" -down-> "1" Ctx : belongs to
+Term "*" -down-> "1..*" Source : is grounded in
+Term "*" -down-> "0..*" ME : corresponds to
+Term .down.> SR : is used in
+ME <|-down- CA
+ME <|-down- SE
+Concept -left-> "1" ConceptKind : kind
+note top of Concept
+  genus-differentia definition:
+  genus + distinguishing feature;
+  no cycles (GR3)
 end note
 @enduml

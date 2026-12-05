@@ -1,6 +1,6 @@
 @startuml fig5_4_llm_errors
-' Рис. 5.4 — Фрагмент моделі з типовими помилками (номери відповідають табл. 5.5)
-' Навмисно хибний приклад для навчальних цілей.
+' Fig. 5.4 — Model fragment with typical errors (numbers correspond to table 5.5)
+' Deliberately faulty example for teaching purposes.
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -11,45 +11,45 @@ skinparam ranksep 50
 hide circle
 hide empty members
 
-class БазаДаних {
-  +зберегти(з : Замовлення)
+class Database {
+  +save(o : Order)
 }
-class Клієнт {
-  +імʼя : String
+class Customer {
+  +name : String
 }
-class Замовлення {
-  +номер : String
-  +клієнтId : String
-  +статус : String
-  +клієнт : Клієнт
+class Order {
+  +number : String
+  +customerId : String
+  +status : String
+  +customer : Customer
   +getTotal() : Real
 }
-class Товар {
-  +назва : String
-  +ціна : Real
+class Product {
+  +title : String
+  +price : Real
 }
-class Платіж {
-  +сума : Real
+class Payment {
+  +total : Real
 }
-class ОплатаКарткою
-class ОплатаГотівкою
+class CardPayment
+class CashPayment
 
-Клієнт "0..*" *-- "0..*" Замовлення : оформлює >
-Замовлення "0..*" -- "0..*" Товар
-Замовлення --> Платіж
-ОплатаКарткою --|> Платіж
-ОплатаГотівкою --|> Платіж
-БазаДаних ..> Замовлення
+Customer "0..*" *-- "0..*" Order : places >
+Order "0..*" -- "0..*" Product
+Order --> Payment
+CardPayment --|> Payment
+CashPayment --|> Payment
+Database ..> Order
 
-note left of БазаДаних : (1) артефакт реалізації\n(6) операція
-note right of Замовлення
-  (2) клієнтId — зовнішній ключ
-  (3) статус : String замість переліку
-  (4) клієнт : Клієнт дублює асоціацію
-  (6) операція й видимість
+note left of Database : (1) implementation artifact\n(6) operation
+note right of Order
+  (2) customerId — a foreign key
+  (3) status : String instead of an enumeration
+  (4) customer : Customer duplicates the association
+  (6) operation and visibility
 end note
-note bottom of ОплатаГотівкою : (3) спадкування замість переліку
-note top of Товар : (5) пропущено ПозиціяЗамовлення\n(9) ціна без валюти
-note "(7) композиція без спільного\nжиттєвого циклу; кратність\nцілого 0..* > 1" as N7
-N7 .. Клієнт
+note bottom of CashPayment : (3) inheritance instead of an enumeration
+note top of Product : (5) OrderItem is missing\n(9) price without currency
+note "(7) composition without a shared\nlifecycle; multiplicity of the\nwhole 0..* > 1" as N7
+N7 .. Customer
 @enduml
