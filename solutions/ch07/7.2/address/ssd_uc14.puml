@@ -1,9 +1,9 @@
 @startuml ssd_uc14
-' прецедент: UC14
+' use case: UC14
 skinparam monochrome true
 hide footbox
-actor "Клієнт" as К
-participant ":Платформа доставки" as С <<система>>
-К -> С : змінитиАдресуДоставки(замовлення, адреса)
-С --> К : підтвердження або відмова
+actor "Customer" as C
+participant ":Delivery platform" as S <<system>>
+C -> S : changeDeliveryAddress(order, address)
+S --> C : confirmation or rejection
 @enduml

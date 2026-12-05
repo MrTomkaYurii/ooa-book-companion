@@ -1,87 +1,87 @@
 {
- "опис": "Початковий знімок (підрозділ 7.2): ціни й мінімальні суми — значення типу даних Гроші",
- "обʼєкти": {
-  "к1": {
-   "клас": "Клієнт",
-   "імʼя": "Олена",
-   "телефон": "+380501112233"
+ "description": "Initial snapshot (section 7.2): prices and minimum amounts are values of the data type Money",
+ "objects": {
+  "c1": {
+   "class": "Customer",
+   "name": "Olena",
+   "phone": "+380501112233"
   },
-  "пр1": {
-   "клас": "Продавець",
-   "назва": "Піцерія «Тераса»",
-   "адреса": {
-    "місто": "Київ",
-    "вулиця": "Хрещатик",
-    "будинок": "10"
+  "pr1": {
+   "class": "Merchant",
+   "name": "Pizzeria \"Terrace\"",
+   "address": {
+    "city": "Kyiv",
+    "street": "Khreshchatyk",
+    "building": "10"
    },
-   "мінімальнаСума": {
-    "сума": 200,
-    "валюта": "UAH"
+   "minOrder": {
+    "total": 200,
+    "currency": "UAH"
    }
   },
-  "пр2": {
-   "клас": "Продавець",
-   "назва": "Суші «Хвиля»",
-   "адреса": {
-    "місто": "Київ",
-    "вулиця": "Велика Васильківська",
-    "будинок": "5"
+  "pr2": {
+   "class": "Merchant",
+   "name": "Sushi \"Wave\"",
+   "address": {
+    "city": "Kyiv",
+    "street": "Velyka Vasylkivska",
+    "building": "5"
    },
-   "мінімальнаСума": {
-    "сума": 300,
-    "валюта": "UAH"
+   "minOrder": {
+    "total": 300,
+    "currency": "UAH"
    }
   },
-  "т1": {
-   "клас": "Товар",
-   "назва": "Піца «Маргарита»",
-   "ціна": {
-    "сума": 180,
-    "валюта": "UAH"
+  "prod1": {
+   "class": "Product",
+   "name": "Pizza \"Margherita\"",
+   "price": {
+    "total": 180,
+    "currency": "UAH"
    }
   },
-  "т2": {
-   "клас": "Товар",
-   "назва": "Лимонад",
-   "ціна": {
-    "сума": 45,
-    "валюта": "UAH"
+  "prod2": {
+   "class": "Product",
+   "name": "Lemonade",
+   "price": {
+    "total": 45,
+    "currency": "UAH"
    }
   },
-  "т3": {
-   "клас": "Товар",
-   "назва": "Сет «Філадельфія»",
-   "ціна": {
-    "сума": 420,
-    "валюта": "UAH"
+  "prod3": {
+   "class": "Product",
+   "name": "Set \"Philadelphia\"",
+   "price": {
+    "total": 420,
+    "currency": "UAH"
    }
   },
-  "кр1": {
-   "клас": "Курʼєр",
-   "імʼя": "Андрій",
-   "транспорт": "велосипед"
+  "cr1": {
+   "class": "Courier",
+   "name": "Andrii",
+   "transport": "bicycle"
   },
-  "кр2": {
-   "клас": "Курʼєр",
-   "імʼя": "Ірина",
-   "транспорт": "автомобіль"
+  "cr2": {
+   "class": "Courier",
+   "name": "Iryna",
+   "transport": "car"
   }
  },
- "звʼязки": [
+ "links": [
   [
-   "т1",
-   "продавець",
-   "пр1"
+   "prod1",
+   "merchant",
+   "pr1"
   ],
   [
-   "т2",
-   "продавець",
-   "пр1"
+   "prod2",
+   "merchant",
+   "pr1"
   ],
   [
-   "т3",
-   "продавець",
-   "пр2"
+   "prod3",
+   "merchant",
+   "pr2"
   ]
  ]
 }

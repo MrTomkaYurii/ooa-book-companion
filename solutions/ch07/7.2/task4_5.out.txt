@@ -1,25 +1,25 @@
-===== Завдання 4
-пар «операція × інваріант»: 200; за іменами ролей: 100; з обома кінцями асоціацій: 102; нових зобовʼязань: 2; зниклих: 0
-   прийнятиПризначення × Кр1_неБільшеОднієїАктивної: Доставка.курʼєр → читає Курʼєр.доставки
-   скасуватиОператором × Кр1_неБільшеОднієїАктивної: Доставка.курʼєр → читає Курʼєр.доставки
-той самий скрипт на обмеженнях із сплачено() (завдання 3): 98 зобовʼязань; загублено порівняно з прямим записом: 4
-   платіжПідтверджено × П1_поверненняНеБільшеОплати
-   підтвердитиДоставку × П1_поверненняНеБільшеОплати
-   скасуватиЗамовлення × П1_поверненняНеБільшеОплати
-   скасуватиОператором × П1_поверненняНеБільшеОплати
-===== Завдання 5
-зауважень у вихідній версії: 0
-мутанти нової операції: мутантів 8, виявлено 8, вижило 0
-   ВД нехай д := замовлення.доставка                                         → КО5
-   ВД встановити д.адреса := адреса                                          → КО5
-   ЗН встановити д.адреса := адреса ⇒ := продавець.адреса                    → КО5
-   ДД спосіб оплати                                                          → КО10
-   ДД адреса доставки                                                        → КО5
-   ДД кількість позиції                                                      → КО10, КО5, КО6
-   ДД ціна в каталозі                                                        → КО10
-   ДД номер замовлення                                                       → КО10
-усі операції: мутантів 148, виявлено 146, вижило 2
-   вижив: ЗН оформитиЗамовлення: встановити з.часСтворення := тепер() ⇒ := черезХв(-120)
-   вижив: ДД скасуватиЗамовлення: спосіб оплати
-зобовʼязань нової операції: 0 []
-інваріантів, що читають Доставка.адреса: 0
+===== Exercise 4
+"operation × invariant" pairs: 200; by role names: 100; with both association ends: 102; new obligations: 2; vanished: 0
+   acceptAssignment × Cr1_atMostOneActive: Delivery.courier → reads Courier.deliveries
+   cancelByOperator × Cr1_atMostOneActive: Delivery.courier → reads Courier.deliveries
+the same script on the constraints with paid() (exercise 3): 98 obligations; lost compared with the direct notation: 4
+   cancelByOperator × P1_refundNotAbovePayment
+   cancelOrder × P1_refundNotAbovePayment
+   confirmDelivery × P1_refundNotAbovePayment
+   paymentConfirmed × P1_refundNotAbovePayment
+===== Exercise 5
+findings in the original version: 0
+mutants of the new operation: mutants 8, detected 8, survived 0
+   DE let d := order.delivery                                                → CO5
+   DE set d.address := address                                               → CO5
+   RV set d.address := address ⇒ := merchant.address                         → CO5
+   ED payment method                                                         → CO10
+   ED delivery address                                                       → CO5
+   ED item quantity                                                          → CO10, CO5, CO6
+   ED catalogue price                                                        → CO10
+   ED order number                                                           → CO10
+all operations: mutants 148, detected 146, survived 2
+   survived: RV placeOrder: set o.createdAt := now() ⇒ := inMinutes(-120)
+   survived: ED cancelOrder: payment method
+obligations of the new operation: 0 []
+invariants reading Delivery.address: 0
