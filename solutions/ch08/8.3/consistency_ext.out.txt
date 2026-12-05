@@ -1,26 +1,26 @@
 === delivery.py
-Рівень А. Асоціацій моделі 8: обидва кінці в коді — 3, лише один — 5
-   Замовлення.клієнт ⇔ Клієнт.замовлення
-      пишуть перший: Замовлення.__init__; другий: Клієнт.оформити
-      метод змінює лише один кінець (перевірити виклики): Клієнт.оформити
-   Товар.продавець ⇔ Продавець.товари
-      пишуть перший: —; другий: —
-   Курʼєр.доставки ⇔ Доставка.курʼєр
-      пишуть перший: Доставка.звільнити_курʼєра, Доставка.призначити; другий: Доставка.звільнити_курʼєра, Доставка.призначити
-   симетрія після кожної системної операції: перевірено 252 разів, порушень 0 ; непройдених перевірок 0
-Рівень М. Мутантів 172; обмежень моделі 78
-   передумови: 30, з мутантом, якого виявляють, — 24 (80 %); без жодного — 6
-      відхилитиПризначення.П2_відомийКурʼєр
-      оформитиЗамовлення.П1_непорожнє
-      оформитиЗамовлення.П2_одинПродавець
-      оформитиЗамовлення.П3_кількістьДодатна
-      оформитиЗамовлення.П4_мінімальнаСума
-      прийнятиПризначення.П3_вільний
-   постумови: 23, з мутантом, якого виявляють, — 21 (91 %); без жодного — 2
-      оформитиЗамовлення.Q3_історичніЦіни
-      прийнятиЗамовлення.Q2_безКурʼєра
-   інваріанти: 25, з мутантом, якого виявляють, — 22 (88 %); без жодного — 3
-      І3_ціниНевідʼємні
-      К1_чотириЦифри
-      Т2_платіжНеРаншеОформлення
-   спрацювали перевірки поза списком обмежень: ['кратність']
+Level A. Model associations 8: both ends in code — 3, only one — 5
+   Order.customer ⇔ Customer.order
+      write the first: Order.__init__; the second: Customer.place
+      a method changes only one end (check the calls): Customer.place
+   Product.merchant ⇔ Merchant.products
+      write the first: —; the second: —
+   Courier.deliveries ⇔ Delivery.courier
+      write the first: Delivery.assign, Delivery.release_courier; the second: Delivery.assign, Delivery.release_courier
+   symmetry after every system operation: checked 252 times, violations 0 ; failed checks 0
+Level M. Mutants 172; model constraints 78
+   preconditions: 30, with a mutant they detect — 24 (80 %); with none — 6
+      acceptAssignment.R3_free
+      placeOrder.R1_notEmpty
+      placeOrder.R2_oneMerchant
+      placeOrder.R3_positiveQty
+      placeOrder.R4_minOrder
+      rejectAssignment.R2_knownCourier
+   postconditions: 23, with a mutant they detect — 21 (91 %); with none — 2
+      acceptOrder.Q2_noCourier
+      placeOrder.Q3_historicalPrices
+   invariants: 25, with a mutant they detect — 22 (88 %); with none — 3
+      I3_nonNegativePrices
+      K1_fourDigits
+      T2_paymentNotBeforePlacing
+   checks outside the constraint list that fired: ['multiplicity']
