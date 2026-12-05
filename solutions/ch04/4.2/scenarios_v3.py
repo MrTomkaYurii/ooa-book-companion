@@ -15,7 +15,7 @@ import sm_exec_uk as sm_exec  # noqa: E402
 from conformance_v2 import model_cell  # noqa: E402
 
 V2 = ROOT / "chapters/ch03/code/frozen-uk/order_states_exec_v2.puml"
-V3 = ROOT / "chapters/ch04/code/p42/order_states_v3.puml"
+V3 = ROOT / "chapters/ch04/code/p42-uk/order_states_v3.puml"
 READY = "продавецьПозначивГотовим"
 SCENARIOS_V3 = {
     "С1 успішна доставка": [(5, "платіжПідтверджено"), (7, "продавецьПрийняв"), (27, READY),

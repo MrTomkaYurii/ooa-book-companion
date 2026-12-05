@@ -1,6 +1,6 @@
 @startuml uc_v2_seller_courier
-' Модель прецедентів платформи доставки, версія 2, діаграма 2 з 2: продавець і курʼєр (підрозділ 4.2).
-' Предмет (subject) — «Платформа доставки». Перша діаграма — uc_v2_client.puml.
+' Use case model of the delivery platform, version 2, diagram 2 of 2: merchant and courier (section 4.2).
+' Subject: "Delivery platform". The first diagram is uc_v2_client.puml.
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -8,28 +8,28 @@ skinparam defaultFontSize 12
 skinparam nodesep 25
 skinparam ranksep 45
 
-actor "Продавець" as Продавець
-actor "Курʼєр" as Курʼєр
-actor "Картографічний\nсервіс" as Карти <<система>>
+actor "Merchant" as Merchant
+actor "Courier" as Courier
+actor "Mapping\nservice" as Maps <<system>>
 
-rectangle "Платформа доставки" {
-  usecase "UC10 Встановити\nмінімальну суму" as UC10
-  usecase "UC6 Прийняти\nзамовлення" as UC6
-  usecase "UC7 Позначити\nзамовлення готовим" as UC7
-  usecase "UC3 Призначити\nкурʼєра" as UC3
-  usecase "UC8 Забрати\nзамовлення" as UC8
-  usecase "UC4 Підтвердити\nдоставку" as UC4
-  usecase "UC11 Ідентифікувати\nзамовлення" as UC11
+rectangle "Delivery platform" {
+  usecase "UC10 Set\nminimum amount" as UC10
+  usecase "UC6 Accept\norder" as UC6
+  usecase "UC7 Mark\norder ready" as UC7
+  usecase "UC3 Assign\ncourier" as UC3
+  usecase "UC8 Pick up\norder" as UC8
+  usecase "UC4 Confirm\ndelivery" as UC4
+  usecase "UC11 Identify\norder" as UC11
 }
 
-Продавець -- UC10
-Продавець -- UC6
-Продавець -- UC7
-Курʼєр -- UC8
-Курʼєр -- UC4
+Merchant -- UC10
+Merchant -- UC6
+Merchant -- UC7
+Courier -- UC8
+Courier -- UC4
 UC7 ..> UC3 : <<include>>
-UC3 -- Карти
-UC3 -- Курʼєр
+UC3 -- Maps
+UC3 -- Courier
 UC8 ..> UC11 : <<include>>
 UC4 ..> UC11 : <<include>>
 @enduml

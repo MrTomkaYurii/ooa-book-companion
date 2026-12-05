@@ -1,17 +1,17 @@
-Модель: ПрецедентиПлатформиДоставки; предмет «Платформа доставки»
-Акторів 6, прецедентів 13, точок розширення 1, асоціацій 14, include 3, extend 2
-Валідатор метамоделі UML: порушень немає
-XMI збережено: usecases_v2.uml
-Мутації (кожна — на свіжій копії моделі):
-   М1 асоціація між акторами Клієнт і Продавець: порушень 2
-      Actor «Клієнт» can only have binary associations to use cases, components, and classes.
-      Actor «Продавець» can only have binary associations to use cases, components, and classes.
-   М2 асоціація між прецедентами UC1 і UC2: порушень 1
-      Use case «UC2 Оплатити замовлення» is involved in an association with another use case «UC1 Оформити замовлення» having the same subject.
-   М3 цикл include: UC11 включає UC8, який включає UC11: порушень 2
-      Use case «UC8 Забрати замовлення» cannot include itself.
-      Use case «UC11 Ідентифікувати замовлення» cannot include itself.
-   М4 extend посилається на точку розширення іншого прецедента: валідатор не виявив
-   М5 актор без імені: порушень 1
+Model: DeliveryPlatformUseCases; subject «Delivery platform»
+Actors 6, use cases 13, extension points 1, associations 14, include 3, extend 2
+UML metamodel validator: no violations
+XMI saved: usecases_v2.uml
+Mutations (each on a fresh copy of the model):
+   M1 association between actors Customer and Merchant: violations 2
+      Actor «Customer» can only have binary associations to use cases, components, and classes.
+      Actor «Merchant» can only have binary associations to use cases, components, and classes.
+   M2 association between use cases UC1 and UC2: violations 1
+      Use case «UC2 Pay for order» is involved in an association with another use case «UC1 Place order» having the same subject.
+   M3 include cycle: UC11 includes UC8, which includes UC11: violations 2
+      Use case «UC8 Pick up order» cannot include itself.
+      Use case «UC11 Identify order» cannot include itself.
+   M4 extend refers to an extension point of another use case: not detected by the validator
+   M5 actor without a name: violations 1
       Actor «@packagedElement.1» must have a name.
-   М6 include і extend між тими самими прецедентами (UC12 включає UC5): валідатор не виявив
+   M6 include and extend between the same use cases (UC12 includes UC5): not detected by the validator

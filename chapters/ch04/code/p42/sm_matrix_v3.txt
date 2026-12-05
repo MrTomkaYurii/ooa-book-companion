@@ -1,85 +1,85 @@
-Автомат: order_states_v3.puml; переходів 13; станів з поведінкою 6
-== С1 успішна доставка
-   t= 0 хв  початковий крок: [*] → створено (оформити)
-   t= 0 хв  entry створено / зарезервуватиТовари
-   t= 5 хв  RTC-крок: подія «платіжПідтверджено»: створено → оплачено
-   t= 5 хв  подію часу after(15 хв) скасовано
-   t= 5 хв  entry оплачено / повідомитиПродавця
-   t= 7 хв  RTC-крок: подія «продавецьПрийняв»: оплачено → готується
-   t=30 хв  подія «курʼєрЗабрав» у стані готується: ВІДКЛАДЕНО (defer)
-   t=55 хв  подія «підтвердитиДоставку» у стані готується: придатного переходу немає — ВІДКИНУТО
-   підсумок: автомат залишився у стані готується
-== С2 тайм-аут оплати
-   t= 0 хв  початковий крок: [*] → створено (оформити)
-   t= 0 хв  entry створено / зарезервуватиТовари
-   t=15 хв  RTC-крок: подія «after(15 хв)»: створено → скасовано
-   t=15 хв  entry скасовано / зняттяРезерву
-   t=15 хв  RTC-крок: подія завершення стану скасовано → [*]
-   t=15 хв  автомат завершено (кінцевий стан)
-   підсумок: автомат завершено зі стану скасовано
-== С3 скасування під час приготування
-   t= 0 хв  початковий крок: [*] → створено (оформити)
-   t= 0 хв  entry створено / зарезервуватиТовари
-   t= 5 хв  RTC-крок: подія «платіжПідтверджено»: створено → оплачено
-   t= 5 хв  подію часу after(15 хв) скасовано
-   t= 5 хв  entry оплачено / повідомитиПродавця
-   t= 6 хв  RTC-крок: подія «продавецьПрийняв»: оплачено → готується
-   t=10 хв  RTC-крок: подія «скасувати»: готується → скасовано
-   t=10 хв  exit готується / звільнитиКухню
-   t=10 хв  effect / компенсуватиПродавцю
-   t=10 хв  entry скасовано / зняттяРезерву
-   t=10 хв  RTC-крок: подія завершення стану скасовано → [*]
-   t=10 хв  автомат завершено (кінцевий стан)
-   підсумок: автомат завершено зі стану скасовано
-== С4 подія без переходу
-   t= 0 хв  початковий крок: [*] → створено (оформити)
-   t= 0 хв  entry створено / зарезервуватиТовари
-   t= 5 хв  RTC-крок: подія «платіжПідтверджено»: створено → оплачено
-   t= 5 хв  подію часу after(15 хв) скасовано
-   t= 5 хв  entry оплачено / повідомитиПродавця
-   t= 6 хв  RTC-крок: подія «продавецьПрийняв»: оплачено → готується
-   t=20 хв  подія «курʼєрЗабрав» у стані готується: ВІДКЛАДЕНО (defer)
-   t=25 хв  RTC-крок: подія «скасувати»: готується → скасовано
-   t=25 хв  exit готується / звільнитиКухню
-   t=25 хв  effect / компенсуватиПродавцю
-   t=25 хв  відкладену подію «курʼєрЗабрав» повернуто до пулу
-   t=25 хв  entry скасовано / зняттяРезерву
-   t=25 хв  RTC-крок: подія завершення стану скасовано → [*]
-   t=25 хв  автомат завершено (кінцевий стан)
-   t=25 хв  подію «курʼєрЗабрав» відкинуто: автомат завершено
-   t=40 хв  подію «підтвердитиДоставку» відкинуто: автомат завершено
-   підсумок: автомат завершено зі стану скасовано
-== С6 курʼєр раніше за готовність
-   t= 0 хв  початковий крок: [*] → створено (оформити)
-   t= 0 хв  entry створено / зарезервуватиТовари
-   t= 5 хв  RTC-крок: подія «платіжПідтверджено»: створено → оплачено
-   t= 5 хв  подію часу after(15 хв) скасовано
-   t= 5 хв  entry оплачено / повідомитиПродавця
-   t= 6 хв  RTC-крок: подія «продавецьПрийняв»: оплачено → готується
-   t=20 хв  подія «курʼєрЗабрав» у стані готується: ВІДКЛАДЕНО (defer)
-   t=40 хв  подія «підтвердитиДоставку» у стані готується: придатного переходу немає — ВІДКИНУТО
-   підсумок: автомат залишився у стані готується
-== С5а оплата в момент тайм-ауту, подія часу першою
-   t= 0 хв  початковий крок: [*] → створено (оформити)
-   t= 0 хв  entry створено / зарезервуватиТовари
-   t=15 хв  RTC-крок: подія «after(15 хв)»: створено → скасовано
-   t=15 хв  entry скасовано / зняттяРезерву
-   t=15 хв  RTC-крок: подія завершення стану скасовано → [*]
-   t=15 хв  автомат завершено (кінцевий стан)
-   t=15 хв  подію «платіжПідтверджено» відкинуто: автомат завершено
-   підсумок: автомат завершено зі стану скасовано
-== С5б оплата в момент тайм-ауту, оплата першою
-   t= 0 хв  початковий крок: [*] → створено (оформити)
-   t= 0 хв  entry створено / зарезервуватиТовари
-   t=15 хв  RTC-крок: подія «платіжПідтверджено»: створено → оплачено
-   t=15 хв  подію часу after(15 хв) скасовано
-   t=15 хв  entry оплачено / повідомитиПродавця
-   підсумок: автомат залишився у стані оплачено
-Матриця «стан × подія» (автоматичні сценарії: шлях до стану, потім подія):
-   стан            after(15 хв  курʼєрЗабра  платіжПідтв  продавецьПо  продавецьПр  підтвердити  скасувати    
-   створено        скасовано    —            оплачено     —            —            —            скасовано    
-   оплачено        —            —            —            —            готується    —            скасовано    
-   готується       —            відкл.       —            готово       —            —            скасовано    
-   готово          —            переданоКур  —            —            —            —            скасовано    
-   переданоКурʼєру —            —            —            —            —            доставлено   —            
-   комбінацій 35: перехід 10, відкинуто 24, відкладено 1
+Machine: order_states_v3.puml; transitions 13; states with behavior 6
+== S1 successful delivery
+   t= 0 min  initial step: [*] → created (place)
+   t= 0 min  entry created / reserveProducts
+   t= 5 min  RTC step: event «paymentConfirmed»: created → paid
+   t= 5 min  time event after(15 min) cancelled
+   t= 5 min  entry paid / notifyMerchant
+   t= 7 min  RTC step: event «merchantAccepted»: paid → preparing
+   t=30 min  event «courierPickedUp» in state preparing: DEFERRED (defer)
+   t=55 min  event «confirmDelivery» in state preparing: no enabled transition — DISCARDED
+   result: machine remains in state preparing
+== S2 payment time-out
+   t= 0 min  initial step: [*] → created (place)
+   t= 0 min  entry created / reserveProducts
+   t=15 min  RTC step: event «after(15 min)»: created → cancelled
+   t=15 min  entry cancelled / releaseReservation
+   t=15 min  RTC step: completion event of state cancelled → [*]
+   t=15 min  machine terminated (final state)
+   result: machine terminated from state cancelled
+== S3 cancellation during cooking
+   t= 0 min  initial step: [*] → created (place)
+   t= 0 min  entry created / reserveProducts
+   t= 5 min  RTC step: event «paymentConfirmed»: created → paid
+   t= 5 min  time event after(15 min) cancelled
+   t= 5 min  entry paid / notifyMerchant
+   t= 6 min  RTC step: event «merchantAccepted»: paid → preparing
+   t=10 min  RTC step: event «cancel»: preparing → cancelled
+   t=10 min  exit preparing / freeKitchen
+   t=10 min  effect / compensateMerchant
+   t=10 min  entry cancelled / releaseReservation
+   t=10 min  RTC step: completion event of state cancelled → [*]
+   t=10 min  machine terminated (final state)
+   result: machine terminated from state cancelled
+== S4 event without a transition
+   t= 0 min  initial step: [*] → created (place)
+   t= 0 min  entry created / reserveProducts
+   t= 5 min  RTC step: event «paymentConfirmed»: created → paid
+   t= 5 min  time event after(15 min) cancelled
+   t= 5 min  entry paid / notifyMerchant
+   t= 6 min  RTC step: event «merchantAccepted»: paid → preparing
+   t=20 min  event «courierPickedUp» in state preparing: DEFERRED (defer)
+   t=25 min  RTC step: event «cancel»: preparing → cancelled
+   t=25 min  exit preparing / freeKitchen
+   t=25 min  effect / compensateMerchant
+   t=25 min  deferred event «courierPickedUp» returned to the pool
+   t=25 min  entry cancelled / releaseReservation
+   t=25 min  RTC step: completion event of state cancelled → [*]
+   t=25 min  machine terminated (final state)
+   t=25 min  event «courierPickedUp» discarded: machine terminated
+   t=40 min  event «confirmDelivery» discarded: machine terminated
+   result: machine terminated from state cancelled
+== S6 courier before the order is ready
+   t= 0 min  initial step: [*] → created (place)
+   t= 0 min  entry created / reserveProducts
+   t= 5 min  RTC step: event «paymentConfirmed»: created → paid
+   t= 5 min  time event after(15 min) cancelled
+   t= 5 min  entry paid / notifyMerchant
+   t= 6 min  RTC step: event «merchantAccepted»: paid → preparing
+   t=20 min  event «courierPickedUp» in state preparing: DEFERRED (defer)
+   t=40 min  event «confirmDelivery» in state preparing: no enabled transition — DISCARDED
+   result: machine remains in state preparing
+== S5a payment at the time-out moment, time event first
+   t= 0 min  initial step: [*] → created (place)
+   t= 0 min  entry created / reserveProducts
+   t=15 min  RTC step: event «after(15 min)»: created → cancelled
+   t=15 min  entry cancelled / releaseReservation
+   t=15 min  RTC step: completion event of state cancelled → [*]
+   t=15 min  machine terminated (final state)
+   t=15 min  event «paymentConfirmed» discarded: machine terminated
+   result: machine terminated from state cancelled
+== S5b payment at the time-out moment, payment first
+   t= 0 min  initial step: [*] → created (place)
+   t= 0 min  entry created / reserveProducts
+   t=15 min  RTC step: event «paymentConfirmed»: created → paid
+   t=15 min  time event after(15 min) cancelled
+   t=15 min  entry paid / notifyMerchant
+   result: machine remains in state paid
+State × event matrix (automatic scenarios: path to the state, then the event):
+   state           after(15 mi  cancel       confirmDeli  courierPick  merchantAcc  merchantMar  paymentConf  
+   created         cancelled    cancelled    —            —            —            —            paid         
+   paid            —            cancelled    —            —            preparing    —            —            
+   preparing       —            cancelled    —            defer        —            ready        —            
+   ready           —            cancelled    —            handedToCou  —            —            —            
+   handedToCourier —            —            delivered    —            —            —            —            
+   combinations 35: fired 10, discarded 24, deferred 1
