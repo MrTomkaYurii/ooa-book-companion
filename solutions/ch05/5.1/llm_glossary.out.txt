@@ -1,137 +1,138 @@
-v1: {'ДГ2': 3, 'ДГ3': 7, 'ДГ4': 3}
-[llm] gl_s1: 880 токенів, 33.3 с
-прогін 1: {'ДГ2': 0, 'ДГ3': 5, 'ДГ4': 2}; визначень у відповіді 19 з 19, змінено 19
-     Продавець: термін визначено через самого себе
-     Швидка доставка: термін визначено через самого себе
-     Замовлення ↔ Товар: терміни визначено один через одного
-     Замовлення ↔ Клієнт: терміни визначено один через одного
-     Продавець ↔ Товар: терміни визначено один через одного
-     Швидка доставка: найвищий ступінь: «максимально»
-     Швидка доставка: нечіткі прислівники й прикметники: «швидко»
-[llm] gl_s2: 825 токенів, 30.7 с
-прогін 2: {'ДГ2': 0, 'ДГ3': 5, 'ДГ4': 0}; визначень у відповіді 19 з 19, змінено 19
-     Замовлення: термін визначено через самого себе
-     Продавець: термін визначено через самого себе
-     Скасування: термін визначено через самого себе
-     Замовлення ↔ Клієнт: терміни визначено один через одного
-     Продавець ↔ Товар: терміни визначено один через одного
-[llm] gl_s3: 806 токенів, 30.0 с
-прогін 3: {'ДГ2': 0, 'ДГ3': 3, 'ДГ4': 0}; визначень у відповіді 19 з 19, змінено 19
-     Компенсація: термін визначено через самого себе
-     Замовлення ↔ Клієнт: терміни визначено один через одного
-     Продавець ↔ Товар: терміни визначено один через одного
+v1: {'GR2': 4, 'GR3': 8, 'GR4': 4}
+[llm] gl_s1: 386 tokens, 16.2 s
+run 1: {'GR2': 0, 'GR3': 4, 'GR4': 1}; definitions in the answer 19 of 19, changed 19
+     Order total: the term is defined through itself
+     Preparing: the term is defined through itself
+     Customer ↔ Order: terms are defined through each other
+     Customer ↔ Delivery: terms are defined through each other
+     Express shipping: comparison without a reference: "faster"
+[llm] gl_s2: 379 tokens, 16.0 s
+run 2: {'GR2': 0, 'GR3': 5, 'GR4': 0}; definitions in the answer 19 of 19, changed 19
+     Order total: the term is defined through itself
+     Preparing: the term is defined through itself
+     Merchant ↔ Product: terms are defined through each other
+     Customer ↔ Order: terms are defined through each other
+     Customer ↔ Delivery: terms are defined through each other
+[llm] gl_s3: 382 tokens, 15.9 s
+run 3: {'GR2': 0, 'GR3': 5, 'GR4': 1}; definitions in the answer 19 of 19, changed 19
+     Order total: the term is defined through itself
+     Preparing: the term is defined through itself
+     Merchant ↔ Product: terms are defined through each other
+     Customer ↔ Order: terms are defined through each other
+     Customer ↔ Delivery: terms are defined through each other
+     Express shipping: comparison without a reference: "faster"
 
-Замовлення
-   v1:    Це коли клієнт замовляє їжу в продавця
-   LLM1:  Клас, що описує дію клієнта, що включає вибір товарів, їх кількість і оформлення
-   LLM2:  Клас, що відображає дію клієнта щодо замовлення їжі у продавця
-   LLM3:  Клас, що описує дію клієнта, який вибирає товар у продавця для отримання
-   книга: Зобовʼязання клієнта купити товари одного продавця за зафіксованими на момент оформлення цінами
-ПозиціяЗамовлення
-   v1:    Рядок замовлення з товаром, кількістю і ціною на момент оформлення
-   LLM1:  Клас, що містить інформацію про конкретний товар, його кількість і ціну на момент оформлення замовлення
-   LLM2:  Клас, що описує окремий рядок замовлення з вказівкою товару, кількості та ціни на момент оформлення
-   LLM3:  Клас, що описує окремий елемент замовлення, включаючи товар, кількість та ціну на момент оформлення
-   книга: Рядок замовлення з товаром, кількістю й історичною ціною
-Товар
-   v1:    Страва або напій, який продавець пропонує в каталозі за поточною ціною
-   LLM1:  Клас, що описує страву або напій, який доступний для замовлення в каталозі продавця за поточною ціною
-   LLM2:  Клас, що представляє страву або напій, який продавець пропонує в каталозі за поточною ціною
-   LLM3:  Клас, що описує продукт, який продавець пропонує в каталозі за поточною ціною
-   книга: Позиція каталогу продавця з назвою і поточною ціною
-Продавець
-   v1:    Заклад, що продає товари через платформу
-   LLM1:  Клас, що описує заклад, який пропонує товари через платформу для продажу
-   LLM2:  Клас, що відповідає закладу, який продає товари через платформу
-   LLM3:  Клас, що описує заклад, який реалізує товари через платформу
-   книга: Заклад харчування, що пропонує їжу через платформу і готує її
-Клієнт
-   v1:    Користувач, який замовляє
-   LLM1:  Клас, що описує користувача, який здійснює замовлення через платформу
-   LLM2:  Клас, що описує користувача, який здійснює замовлення
-   LLM3:  Клас, що описує користувача, який здійснює замовлення
-   книга: Особа, яка купує їжу через платформу
-Курʼєр
-   v1:    Виконавець доставок, що працює змінами
-   LLM1:  Клас, що описує виконавця доставки, який працює за графіком змін
-   LLM2:  Клас, що відображає виконавця доставок, який працює змінами
-   LLM3:  Клас, що описує виконавця доставок, який працює змінами
-   книга: Особа, що перевозить оплачені замовлення від продавця до клієнта і працює змінами
-Доставка
-   v1:    Доставка замовлення клієнту
-   LLM1:  Клас, що описує процес вручення замовлення клієнту
-   LLM2:  Клас, що описує процес вручення замовлення клієнту
-   LLM3:  Клас, що описує процес передачі замовлення клієнту
-   книга: Доручення курʼєру привезти оплачене замовлення клієнту за вказаною адресою в запланований час
-Платіж
-   v1:    Оплата замовлення
-   LLM1:  Клас, що описує оплату замовлення, виконану клієнтом
-   LLM2:  Клас, що відображає оплату замовлення
-   LLM3:  Клас, що описує оплату замовлення
-   книга: Запис про списання коштів з клієнта за конкретне замовлення
-Мінімальна сума
-   v1:    Найменша сума замовлення, яку продавець погоджується прийняти
-   LLM1:  Атрибут, що визначає найменшу суму замовлення, яку продавець погоджується прийняти
-   LLM2:  Атрибут, що вказує найменшу суму замовлення, яку продавець погоджується прийняти
-   LLM3:  Атрибут, що вказує найменшу суму замовлення, яку продавець погоджується прийняти
-   книга: Найменша сума, з якої продавець приймає замовлення, за замовчуванням 0,00 грн
-Статус замовлення
-   v1:    Поточний стан замовлення
-   LLM1:  Атрибут, що визначає поточний стан замовлення на платформі
-   LLM2:  Атрибут, що відображає поточний стан замовлення
-   LLM3:  Атрибут, що вказує поточний стан замовлення
-   книга: Поточний етап життєвого циклу замовлення, один із станів автомата
-Сума замовлення
-   v1:    Сума всіх позицій
-   LLM1:  Атрибут, що визначає загальну суму всіх позицій замовлення
-   LLM2:  Атрибут, що вказує загальну суму всіх позицій замовлення
-   LLM3:  Атрибут, що вказує загальну суму всіх позицій замовлення
-   книга: Похідна величина: сума добутків історичної ціни на кількість для всіх позицій
-Фактичний час доставки
-   v1:    Момент вручення замовлення клієнту, зафіксований підтвердженням курʼєра
-   LLM1:  Атрибут, що визначає момент вручення замовлення клієнту, зафіксований курʼєром
-   LLM2:  Атрибут, що фіксує момент вручення замовлення клієнту, зафіксований підтвердженням курʼєра
-   LLM3:  Атрибут, що вказує момент вручення замовлення клієнту, зафіксований підтвердженням курʼєра
-   книга: —
-Готується
-   v1:    Стан замовлення, у якому воно готується
-   LLM1:  Стан, у якому замовлення перебуває під час приготування
-   LLM2:  Стан, у якому замовлення перебуває під час приготування
-   LLM3:  Стан, у якому замовлення перебуває під час приготування
-   книга: —
-Готово
-   v1:    Замовлення приготовлене
-   LLM1:  Стан, у якому замовлення перебуває після завершення приготування
-   LLM2:  Стан, у якому замовлення вважається приготовленим
-   LLM3:  Стан, у якому замовлення перебуває після приготування
-   книга: —
-Скасування
-   v1:    Скасування замовлення
-   LLM1:  Процес, що визначає припинення замовлення до виконання
-   LLM2:  Процес, що відображає скасування замовлення
-   LLM3:  Процес, що описує припинення замовлення
-   книга: Припинення обробки замовлення на вимогу клієнта, оператора підтримки чи за тайм-аутом оплати — переводить у стан «скасовано»
-Компенсація
-   v1:    Достатня виплата продавцю тощо
-   LLM1:  Процес, що визначає виплату, яка здійснюється продавцю у разі виникнення втрат
-   LLM2:  Процес, що відображає виплату, яка здійснюється продавцю
-   LLM3:  Процес, що описує виплату, яка компенсує втрати продавця
-   книга: Виплата продавцю суми замовлення, скасованого після початку приготування
-Рейтинг курʼєра
-   v1:    Середня оцінка курʼєра клієнтами за останні 30 днів
-   LLM1:  Атрибут, що визначає середню оцінку курʼєра, надану клієнтами за останні 30 днів
-   LLM2:  Атрибут, що відображає середню оцінку курʼєра, надану клієнтами за останні 30 днів
-   LLM3:  Атрибут, що вказує середню оцінку курʼєра, надану клієнтами за останні 30 днів
-   книга: —
-Швидка доставка
-   v1:    Доставка, що виконується якнайшвидше
-   LLM1:  Процес, що визначає доставку, яка виконується максимально швидко
-   LLM2:  Процес, що відображає доставку, яка виконується якнайшвидше
-   LLM3:  Процес, що описує доставку, яка виконується якнайшвидше
-   книга: —
-Програма лояльності
-   v1:    Система нарахування балів постійним клієнтам
-   LLM1:  Клас, що описує систему нарахування балів клієнтам, які регулярно користуються платформою
-   LLM2:  Клас, що описує систему нарахування балів постійним клієнтам
-   LLM3:  Клас, що описує систему нарахування балів для постійних клієнтів
-   книга: —
+Order
+   v1:    This is when a customer orders food from a merchant
+   LLM1:  A request for food items placed by a customer to a merchant through the platform
+   LLM2:  A request made by a customer for food items from a merchant
+   LLM3:  A request for food items placed by a customer through a merchant on the platform
+   book:  A commitment of a customer to buy products of one merchant at the prices fixed at the moment of placing
+OrderItem
+   v1:    A line of an order with a product, quantity and the price at the moment of placing
+   LLM1:  A specific product included in an order, with details on quantity and price at the time of ordering
+   LLM2:  An entry in an order that includes a product, its quantity, and the price at the time of ordering
+   LLM3:  A specific product included in an order, with details on quantity and price at the time of ordering
+   book:  A line of an order with a product, quantity and historical price
+Product
+   v1:    A dish or drink that a merchant offers in the catalog at the current price
+   LLM1:  A food or beverage item listed in a merchant's catalog with its current price
+   LLM2:  A specific food or beverage item available for purchase from a merchant's catalog at its current price
+   LLM3:  A food or beverage item available for purchase in a merchant's catalog at a set price
+   book:  A position of a merchant's catalog that a customer can choose
+Merchant
+   v1:    A merchant that sells products through the platform
+   LLM1:  A business entity that provides food items for sale through the platform
+   LLM2:  A business entity that provides products for sale through the platform
+   LLM3:  A business entity that offers products for sale through the platform
+   book:  A food establishment that offers meals through the platform and cooks them
+Customer
+   v1:    A user who places an order
+   LLM1:  An individual who uses the platform to place orders for food delivery
+   LLM2:  An individual who initiates an order for food delivery
+   LLM3:  An individual who uses the platform to place orders for food delivery
+   book:  A person who buys food through the platform
+Courier
+   v1:    A performer of deliveries who works in shifts
+   LLM1:  An individual employed to deliver orders during scheduled working periods
+   LLM2:  A person employed to deliver orders during scheduled working periods
+   LLM3:  An individual employed to deliver orders during scheduled work periods
+   book:  A person who carries paid orders from a merchant to a customer and works in shifts
+Delivery
+   v1:    Delivery of an order to a customer
+   LLM1:  The physical transfer of an ordered product from the merchant to the customer
+   LLM2:  The act of transporting an order from a merchant to a customer
+   LLM3:  The physical transportation of an order from a merchant to a customer
+   book:  An assignment to a courier to bring a paid order to a customer at a given address at a planned time
+Payment
+   v1:    Payment for an order
+   LLM1:  The monetary transaction made by the customer to cover the cost of an order
+   LLM2:  The monetary transaction made by a customer to complete an order
+   LLM3:  The financial transaction made by a customer to settle an order
+   book:  A record of charging money from a customer for a particular order
+Minimum amount
+   v1:    The smallest order amount that a merchant agrees to accept
+   LLM1:  The lowest total value of an order that a merchant is willing to accept
+   LLM2:  The least total value of an order that a merchant is willing to accept
+   LLM3:  The least total value of an order that a merchant is willing to accept
+   book:  The smallest amount from which a merchant accepts an order, 0.00 UAH by default
+Order status
+   v1:    The current state of an order
+   LLM1:  The current condition or stage of an order in its lifecycle
+   LLM2:  The current condition or stage of an order in its lifecycle
+   LLM3:  The current condition or stage of an order in its lifecycle
+   book:  The current stage of the life cycle of an order, one of the states of the state machine
+Order total
+   v1:    The sum of all items
+   LLM1:  The calculated total cost of all items included in an order
+   LLM2:  The total cost of all items included in an order
+   LLM3:  The total monetary value of all items in an order
+   book:  A derived value: the sum of products of historical price and quantity over all items
+Actual delivery time
+   v1:    The moment the order is handed to the customer, recorded by the courier's confirmation
+   LLM1:  The exact time recorded by the courier when the order is delivered to the customer
+   LLM2:  The exact time at which the order is received by the customer, as confirmed by the courier
+   LLM3:  The exact time at which an order is delivered to a customer, as confirmed by the courier
+   book:  -
+Preparing
+   v1:    The state of an order in which it is being prepared
+   LLM1:  The stage during which the merchant is preparing the ordered items
+   LLM2:  The stage where an order is being prepared for delivery by the merchant
+   LLM3:  The phase during which an order is being prepared by the merchant
+   book:  -
+Ready
+   v1:    A cooked order
+   LLM1:  The stage indicating that the order has been fully prepared and is available for delivery
+   LLM2:  The stage where an order has been fully prepared and is available for delivery
+   LLM3:  The phase indicating that an order has been completed and is available for delivery
+   book:  -
+Cancellation
+   v1:    Cancellation of an order
+   LLM1:  The process of terminating an order before it is delivered
+   LLM2:  The process of terminating an order before it is delivered
+   LLM3:  The process of terminating an order before it is delivered
+   book:  Stopping the processing of an order at the request of a customer or support operator or by the payment time-out, moves it to the state "cancelled"
+Compensation
+   v1:    A sufficient payment to the merchant and so on
+   LLM1:  A financial reimbursement provided to the merchant for an order that was not fulfilled
+   LLM2:  A payment made to a merchant to resolve an issue with an order
+   LLM3:  A financial reimbursement provided to a merchant for an order that was not fulfilled
+   book:  A payment to a merchant of the amount of an order cancelled after cooking has started
+Courier rating
+   v1:    The average mark given to a courier by customers over the last 30 days
+   LLM1:  The average score assigned to a courier by customers over the past 30 days
+   LLM2:  The average score assigned to a courier by customers over the past 30 days
+   LLM3:  The average score assigned to a courier by customers over the past 30 days
+   book:  -
+Express shipping
+   v1:    Shipping carried out as quickly as possible
+   LLM1:  A delivery method prioritized for faster processing and delivery of an order
+   LLM2:  A delivery method prioritized for speed and urgency
+   LLM3:  A delivery method prioritized for faster processing and delivery
+   book:  -
+Loyalty program
+   v1:    A system of awarding points to regular customers
+   LLM1:  A system that rewards customers with points for repeated use of the platform
+   LLM2:  A system that rewards customers with points based on their frequency of orders
+   LLM3:  A system that rewards customers with points based on their frequency of use
+   book:  -
