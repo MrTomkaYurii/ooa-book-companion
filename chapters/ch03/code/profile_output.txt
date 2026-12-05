@@ -1,12 +1,12 @@
-1. Профіль ПрофільDDD: стереотипів 4
-   «КоріньАгрегату» розширює Class; теговані значення: межаТранзакції : Boolean
-   «ОбʼєктЗначення» розширює DataType
-   «ПодіяПредметноїОбласті» розширює Class; теговані значення: джерело : String
-   «ОбмеженийКонтекст» розширює Package; теговані значення: команда : String
-2. Профіль визначено і збережено: ddd.profile.uml; зауважень валідації 0
-3. Профіль застосовано до моделі; стереотипів застосовано: 9
-   «КоріньАгрегату».межаТранзакції для Замовлення (за замовчуванням): true
-4. Чи можна застосувати «ОбʼєктЗначення» до класу Замовлення? false
-   applyStereotype відхилено: stereotype "ПрофільDDD::ОбʼєктЗначення" is not applicable to Class
-5. Валідація моделі з застосованим профілем: зауважень 0
-6. Збережено domain_ddd.uml: кореневих об'єктів застосувань стереотипів 9; рядків 268
+1. Profile DDDProfile: stereotypes 4
+   «AggregateRoot» extends Class; tagged values: transactionBoundary : Boolean
+   «ValueObject» extends DataType
+   «DomainEvent» extends Class; tagged values: source : String
+   «BoundedContext» extends Package; tagged values: team : String
+2. Profile defined and saved: ddd.profile.uml; validation warnings 0
+3. Profile applied to the model; stereotypes applied: 9
+   «AggregateRoot».transactionBoundary for Order (default): true
+4. Can «ValueObject» be applied to class Order? false
+   applyStereotype rejected: stereotype "DDDProfile::ValueObject" is not applicable to Class
+5. Validation of the model with the applied profile: warnings 0
+6. Saved domain_ddd.uml: root objects of stereotype applications 9; lines 268

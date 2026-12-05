@@ -1,8 +1,8 @@
-activity 'Сума'(in 'позиції': Integer[0..*]): Integer {
-  int 'с' = 0;
-  for (int 'і' = 0; 'і' < 'позиції'->size(); 'і'++) {
-    'с' = 'с' + 'позиції'['і'];
+activity 'Total'(in 'items': Integer[0..*]): Integer {
+  int 's' = 0;
+  for (int 'i' = 0; 'i' < 'items'->size(); 'i'++) {
+    's' = 's' + 'items'['i'];
   }
-  'позиції'.add(1);
-  return 'с';
+  'items'.add(1);
+  return 's';
 }

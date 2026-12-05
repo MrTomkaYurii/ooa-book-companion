@@ -1,8 +1,8 @@
-// Підрозділ 3.1. Дослідження метамоделі UML 2.5.1 у реалізації Eclipse UML2 (рівень M2):
-// кількість метакласів, абстрактні й конкретні метакласи, ланцюжок узагальнень метакласу Class,
-// успадковані властивості, стандартний профіль UML.
+// Section 3.1. Exploring the UML 2.5.1 metamodel as implemented in Eclipse UML2 (level M2):
+// number of metaclasses, abstract and concrete ones, the generalization chain of metaclass Class,
+// inherited properties, the UML standard profile.
 //
-// Використання: java MetaIntrospect <вихідна_тека>
+// Usage: java MetaIntrospect <output_dir>
 import java.io.FileWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -52,19 +52,19 @@ public class MetaIntrospect {
             } else if (c instanceof EEnum) enums++;
             else if (c instanceof EDataType) dataTypes++;
         }
-        System.out.println("1. Метамодель UML (Eclipse UML2, простір імен " + p.getNsURI() + ")");
-        System.out.printf("   метакласів: %d (абстрактних %d, конкретних %d); переліків: %d; типів даних: %d%n",
+        System.out.println("1. UML metamodel (Eclipse UML2, namespace " + p.getNsURI() + ")");
+        System.out.printf("   metaclasses: %d (abstract %d, concrete %d); enumerations: %d; data types: %d%n",
                 classes, abstracts, classes - abstracts, enums, dataTypes);
-        System.out.printf("   власних властивостей метакласів: атрибутів %d, посилань %d%n", attrs, refs);
+        System.out.printf("   own properties of metaclasses: attributes %d, references %d%n", attrs, refs);
 
         EClass cls = p.getClass_();
-        System.out.println("2. Метаклас Class: глибина ієрархії узагальнень " + depth(cls));
+        System.out.println("2. Metaclass Class: depth of the generalization hierarchy " + depth(cls));
         Set<EClass> anc = new LinkedHashSet<>();
         ancestors(cls, anc);
-        StringBuilder chain = new StringBuilder("   предки (" + anc.size() + "):");
+        StringBuilder chain = new StringBuilder("   ancestors (" + anc.size() + "):");
         for (EClass a : anc) chain.append(" ").append(a.getName());
         System.out.println(chain);
-        System.out.printf("   властивостей: власних %d, усього з успадкованими %d%n",
+        System.out.printf("   properties: own %d, total including inherited %d%n",
                 cls.getEStructuralFeatures().size(), cls.getEAllStructuralFeatures().size());
 
         Map<Integer, Integer> hist = new TreeMap<>();
@@ -73,10 +73,10 @@ public class MetaIntrospect {
             hist.merge(depth(c), 1, Integer::sum);
             if (deepest == null || depth(c) > depth(deepest)) deepest = c;
         }
-        System.out.println("3. Розподіл метакласів за глибиною ієрархії: " + hist);
-        System.out.println("   найглибший: " + deepest.getName() + " (" + depth(deepest) + ")");
+        System.out.println("3. Distribution of metaclasses by hierarchy depth: " + hist);
+        System.out.println("   deepest: " + deepest.getName() + " (" + depth(deepest) + ")");
 
-        System.out.println("4. Метакласи з найбільшою кількістю нащадків (прямих підкласів):");
+        System.out.println("4. Metaclasses with the most descendants (direct subclasses):");
         Map<String, Integer> subs = new TreeMap<>();
         for (EClass c : all) for (EClass s : c.getESuperTypes()) subs.merge(s.getName(), 1, Integer::sum);
         subs.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(6)
@@ -92,15 +92,15 @@ public class MetaIntrospect {
             s.getExtendedMetaclasses().forEach(m -> ext.add(m.getName()));
             st.add(s.getName() + "→" + String.join("/", ext));
         }
-        System.out.println("5. Стандартний профіль " + std.getName() + ": стереотипів " + st.size());
+        System.out.println("5. Standard profile " + std.getName() + ": stereotypes " + st.size());
         System.out.println("   " + String.join(", ", st));
 
-        // ланцюжок для рисунка: Class і його предки з прямими зв'язками
+        // chain for the figure: Class and its ancestors with direct relations
         try (FileWriter w = new FileWriter(args[0] + "/class_ancestors.puml", StandardCharsets.UTF_8)) {
             w.write("@startuml class_ancestors\n");
             Set<EClass> nodes = new LinkedHashSet<>(anc);
             nodes.add(cls);
-            for (EClass n : nodes) w.write("abstract class " + n.getName() + (n.isAbstract() ? "" : " <<конкретний>>") + "\n");
+            for (EClass n : nodes) w.write("abstract class " + n.getName() + (n.isAbstract() ? "" : " <<concrete>>") + "\n");
             for (EClass n : nodes) for (EClass s : n.getESuperTypes()) if (nodes.contains(s)) w.write(s.getName() + " <|-- " + n.getName() + "\n");
             w.write("@enduml\n");
         }

@@ -11,7 +11,7 @@ abstract class PackageableElement
 abstract class ParameterableElement
 abstract class TemplateableElement
 abstract class BehavioredClassifier
-abstract class Class <<конкретний>>
+abstract class Class <<concrete>>
 StructuredClassifier <|-- EncapsulatedClassifier
 Classifier <|-- StructuredClassifier
 Namespace <|-- Classifier

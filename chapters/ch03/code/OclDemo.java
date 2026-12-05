@@ -1,10 +1,10 @@
-// Підрозділ 3.2. Мова OCL на наскрізному кейсі засобами Eclipse OCL (з дистрибутива Papyrus).
-// Частина A: інваріанти, запити, пре- й постумови для фрагмента моделі предметної області (рівень M1),
-//            перевірка на об'єктах рівня M0; типові помилки виразів і відповідь аналізатора.
-// Частина B: обмеження профілю ПрофільDDD, записані мовою OCL у контексті метакласів UML (рівень M2),
-//            перевірка на моделі domain_ddd.uml.
+// Section 3.2. OCL on the running case with Eclipse OCL (from the Papyrus distribution).
+// Part A: invariants, queries, pre- and postconditions for a fragment of the domain model (level M1),
+//            checked on M0 objects; typical expression errors and the parser's response.
+// Part B: constraints of the DDDProfile profile written in OCL in the context of UML metaclasses (level M2),
+//            checked on the model domain_ddd.uml.
 //
-// Використання: java OclDemo <domain_ddd.uml>
+// Usage: java OclDemo <domain_ddd.uml>
 import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -40,132 +40,132 @@ public class OclDemo {
     }
 
     public static void main(String[] args) throws Exception {
-        // ---------- Частина A: фрагмент моделі предметної області як Ecore (M1) ----------
+        // ---------- Part A: a fragment of the domain model as Ecore (M1) ----------
         EPackage pk = F.createEPackage();
-        pk.setName("доставка"); pk.setNsURI("http://lambert.book/delivery"); pk.setNsPrefix("d");
-        EEnum статус = F.createEEnum(); статус.setName("СтатусЗамовлення"); pk.getEClassifiers().add(статус);
+        pk.setName("delivery"); pk.setNsURI("http://lambert.book/delivery"); pk.setNsPrefix("d");
+        EEnum status = F.createEEnum(); status.setName("OrderStatus"); pk.getEClassifiers().add(status);
         int i = 0;
-        for (String l : List.of("створено", "оплачено", "готується", "переданоКурʼєру", "доставлено", "скасовано")) {
-            EEnumLiteral lit = F.createEEnumLiteral(); lit.setName(l); lit.setValue(i++); статус.getELiterals().add(lit);
+        for (String l : List.of("created", "paid", "preparing", "handedToCourier", "delivered", "cancelled")) {
+            EEnumLiteral lit = F.createEEnumLiteral(); lit.setName(l); lit.setValue(i++); status.getELiterals().add(lit);
         }
-        EClass продавець = F.createEClass(); продавець.setName("Продавець"); pk.getEClassifiers().add(продавець);
-        attr(продавець, "назва", EcorePackage.Literals.ESTRING);
-        EAttribute мін = attr(продавець, "мінімальнаСума", EcorePackage.Literals.EDOUBLE);
-        EClass позиція = F.createEClass(); позиція.setName("ПозиціяЗамовлення"); pk.getEClassifiers().add(позиція);
-        EAttribute кількість = attr(позиція, "кількість", EcorePackage.Literals.EINT);
-        EAttribute ціна = attr(позиція, "ціна", EcorePackage.Literals.EDOUBLE);
-        EClass замовлення = F.createEClass(); замовлення.setName("Замовлення"); pk.getEClassifiers().add(замовлення);
-        EAttribute номер = attr(замовлення, "номер", EcorePackage.Literals.ESTRING);
-        EAttribute ст = attr(замовлення, "статус", статус);
-        EReference позиції = ref(замовлення, "позиції", позиція, -1, true);
-        EReference прод = ref(замовлення, "продавець", продавець, 1, false);
-        EOperation додати = F.createEOperation(); додати.setName("додатиПозицію"); замовлення.getEOperations().add(додати);
-        for (Object[] par : new Object[][]{{"кількість", EcorePackage.Literals.EINT}, {"ціна", EcorePackage.Literals.EDOUBLE}}) {
+        EClass merchant = F.createEClass(); merchant.setName("Merchant"); pk.getEClassifiers().add(merchant);
+        attr(merchant, "name", EcorePackage.Literals.ESTRING);
+        EAttribute minOrder = attr(merchant, "minOrder", EcorePackage.Literals.EDOUBLE);
+        EClass item = F.createEClass(); item.setName("OrderItem"); pk.getEClassifiers().add(item);
+        EAttribute qty = attr(item, "qty", EcorePackage.Literals.EINT);
+        EAttribute price = attr(item, "price", EcorePackage.Literals.EDOUBLE);
+        EClass order = F.createEClass(); order.setName("Order"); pk.getEClassifiers().add(order);
+        EAttribute number = attr(order, "number", EcorePackage.Literals.ESTRING);
+        EAttribute st = attr(order, "status", status);
+        EReference items = ref(order, "items", item, -1, true);
+        EReference seller = ref(order, "merchant", merchant, 1, false);
+        EOperation add = F.createEOperation(); add.setName("addItem"); order.getEOperations().add(add);
+        for (Object[] par : new Object[][]{{"qty", EcorePackage.Literals.EINT}, {"price", EcorePackage.Literals.EDOUBLE}}) {
             EParameter p = F.createEParameter(); p.setName((String) par[0]); p.setEType((EClassifier) par[1]);
-            додати.getEParameters().add(p);
+            add.getEParameters().add(p);
         }
 
         OCL ocl = OCL.newInstance();
         OCLHelper<EClassifier, EOperation, EStructuralFeature, Constraint> h = ocl.createOCLHelper();
-        h.setContext(замовлення);
+        h.setContext(order);
         Map<String, String> invs = new LinkedHashMap<>();
-        invs.put("І1 непорожнє", "self.позиції->notEmpty()");
-        invs.put("І2 кількістьДодатна", "self.позиції->forAll(п | п.кількість > 0)");
-        invs.put("І3 ціниНевідʼємні", "self.позиції->forAll(п | п.ціна >= 0)");
-        invs.put("В6 мінімальнаСума",
-                "self.позиції->collect(п | п.ціна * п.кількість)->sum() >= self.продавець.мінімальнаСума");
+        invs.put("I1 notEmpty", "self.items->notEmpty()");
+        invs.put("I2 positiveQty", "self.items->forAll(i | i.qty > 0)");
+        invs.put("I3 nonNegativePrices", "self.items->forAll(i | i.price >= 0)");
+        invs.put("B6 minOrder",
+                "self.items->collect(i | i.price * i.qty)->sum() >= self.merchant.minOrder");
         Map<String, Constraint> parsed = new LinkedHashMap<>();
         for (var e : invs.entrySet()) parsed.put(e.getKey(), h.createInvariant(e.getValue()));
-        var сума = ocl.createQuery(h.createQuery("self.позиції->collect(п | п.ціна * п.кількість)->sum()"));
-        System.out.println("A1. Розібрано інваріантів контексту Замовлення: " + parsed.size() + "; запит /сума — розібрано");
+        var total = ocl.createQuery(h.createQuery("self.items->collect(i | i.price * i.qty)->sum()"));
+        System.out.println("A1. Invariants of context Order parsed: " + parsed.size() + "; query /total parsed");
 
-        // об'єкти M0
+        // M0 objects
         EFactory fac = pk.getEFactoryInstance();
-        EObject піца = fac.create(продавець); піца.eSet(мін, 200.0);
-        Object[][] cases = {{"З-1", new double[][]{{2, 150}, {1, 89}}}, {"З-2", new double[][]{}},
-                {"З-3", new double[][]{{0, 150}, {2, 100}}}, {"З-4", new double[][]{{1, 120}}}};
-        System.out.println("A2. Перевірка інваріантів на об'єктах M0 (мінімальна сума продавця 200,00):");
-        System.out.printf("   %-6s %-8s", "об'єкт", "/сума");
+        EObject pizza = fac.create(merchant); pizza.eSet(minOrder, 200.0);
+        Object[][] cases = {{"O-1", new double[][]{{2, 150}, {1, 89}}}, {"O-2", new double[][]{}},
+                {"O-3", new double[][]{{0, 150}, {2, 100}}}, {"O-4", new double[][]{{1, 120}}}};
+        System.out.println("A2. Checking the invariants on M0 objects (merchant minimum order 200.00):");
+        System.out.printf("   %-6s %-8s", "object", "/total");
         for (String k : parsed.keySet()) System.out.printf(" %-9s", k.split(" ")[0]);
         System.out.println();
         for (Object[] cs : cases) {
-            EObject з = fac.create(замовлення); з.eSet(номер, cs[0]); з.eSet(прод, піца);
-            з.eSet(ст, статус.getEEnumLiteral("створено").getInstance());
-            @SuppressWarnings("unchecked") List<EObject> list = (List<EObject>) з.eGet(позиції);
+            EObject o1 = fac.create(order); o1.eSet(number, cs[0]); o1.eSet(seller, pizza);
+            o1.eSet(st, status.getEEnumLiteral("created").getInstance());
+            @SuppressWarnings("unchecked") List<EObject> list = (List<EObject>) o1.eGet(items);
             for (double[] p : (double[][]) cs[1]) {
-                EObject o = fac.create(позиція); o.eSet(кількість, (int) p[0]); o.eSet(ціна, p[1]); list.add(o);
+                EObject o = fac.create(item); o.eSet(qty, (int) p[0]); o.eSet(price, p[1]); list.add(o);
             }
-            System.out.printf("   %-6s %-8s", cs[0], String.format("%.2f", ((Number) сума.evaluate(з)).doubleValue()));
-            for (Constraint c : parsed.values()) System.out.printf(" %-9s", ocl.check(з, c) ? "так" : "ПОРУШЕНО");
+            System.out.printf("   %-6s %-8s", cs[0], String.format("%.2f", ((Number) total.evaluate(o1)).doubleValue()));
+            for (Constraint c : parsed.values()) System.out.printf(" %-9s", ocl.check(o1, c) ? "yes" : "VIOLATED");
             System.out.println();
         }
 
-        System.out.println("A3. Пре- й постумови операції Замовлення::додатиПозицію(кількість, ціна):");
-        h.setOperationContext(замовлення, додати);
-        String pre = "кількість > 0 and ціна >= 0 and self.статус = СтатусЗамовлення::створено";
-        String post = "self.позиції->size() = self.позиції@pre->size() + 1";
+        System.out.println("A3. Pre- and postconditions of operation Order::addItem(qty, price):");
+        h.setOperationContext(order, add);
+        String pre = "qty > 0 and price >= 0 and self.status = OrderStatus::created";
+        String post = "self.items->size() = self.items@pre->size() + 1";
         h.createPrecondition(pre);
         h.createPostcondition(post);
-        System.out.println("   pre:  " + pre + "  — розібрано");
-        System.out.println("   post: " + post + "  — розібрано");
+        System.out.println("   pre:  " + pre + "  — parsed");
+        System.out.println("   post: " + post + "  — parsed");
 
-        System.out.println("A4. Типові помилки виразів і відповідь аналізатора:");
-        h.setContext(замовлення);
-        for (String bad : List.of("self.товари->notEmpty()",
-                "self.позиції.кількість > 0",
-                "self.статус = СтатусЗамовлення::виконано",
-                "self.позиції->forAll(п | п.кількість > 0")) {
-            try { h.createInvariant(bad); System.out.println("   прийнято: " + bad); }
+        System.out.println("A4. Typical expression errors and the parser's response:");
+        h.setContext(order);
+        for (String bad : List.of("self.products->notEmpty()",
+                "self.items.qty > 0",
+                "self.status = OrderStatus::completed",
+                "self.items->forAll(i | i.qty > 0")) {
+            try { h.createInvariant(bad); System.out.println("   accepted: " + bad); }
             catch (ParserException ex) {
                 String m = ex.getMessage().replaceAll("\\s+", " ");
                 System.out.println("   «" + bad + "»\n      → " + (m.length() > 110 ? m.substring(0, 110) + "…" : m));
             }
         }
 
-        // ---------- A5: розбір повного документа Complete OCL (лістинг 3.5) ----------
-        EClass датаЧас = F.createEClass(); датаЧас.setName("ДатаЧас"); pk.getEClassifiers().add(датаЧас);
-        attr(датаЧас, "значення", EcorePackage.Literals.ESTRING);
-        EClass доставка = F.createEClass(); доставка.setName("Доставка"); pk.getEClassifiers().add(доставка);
-        EReference пч = ref(доставка, "плановийЧас", датаЧас, 1, true);
-        EReference фч = ref(доставка, "фактичнийЧас", датаЧас, 1, true); фч.setLowerBound(0);
-        EAttribute сумаАтр = attr(замовлення, "сума", EcorePackage.Literals.EDOUBLE);
-        сумаАтр.setDerived(true); сумаАтр.setTransient(true); сумаАтр.setVolatile(true); сумаАтр.setChangeable(false);
+        // ---------- A5: parsing a complete Complete OCL document (listing 3.5) ----------
+        EClass dateTime = F.createEClass(); dateTime.setName("DateTime"); pk.getEClassifiers().add(dateTime);
+        attr(dateTime, "value", EcorePackage.Literals.ESTRING);
+        EClass delivery = F.createEClass(); delivery.setName("Delivery"); pk.getEClassifiers().add(delivery);
+        ref(delivery, "plannedTime", dateTime, 1, true);
+        EReference actual = ref(delivery, "actualTime", dateTime, 1, true); actual.setLowerBound(0);
+        EAttribute totalAttr = attr(order, "total", EcorePackage.Literals.EDOUBLE);
+        totalAttr.setDerived(true); totalAttr.setTransient(true); totalAttr.setVolatile(true); totalAttr.setChangeable(false);
         EPackage.Registry.INSTANCE.put(pk.getNsURI(), pk);
         OCL docOcl = OCL.newInstance();
         String doc = java.nio.file.Files.readString(Path.of(args[0]).resolveSibling("delivery.ocl"));
         try {
             List<Constraint> all = docOcl.parse(new org.eclipse.ocl.OCLInput(doc));
-            System.out.println("A5. Документ delivery.ocl розібрано: обмежень і визначень " + all.size());
+            System.out.println("A5. Document delivery.ocl parsed: " + all.size() + " constraints and definitions");
         } catch (ParserException ex) {
-            System.out.println("A5. Документ delivery.ocl: ПОМИЛКА — " + ex.getMessage().replaceAll("\s+", " "));
+            System.out.println("A5. Document delivery.ocl: ERROR — " + ex.getMessage().replaceAll("\s+", " "));
         }
 
-        // ---------- Частина B: обмеження профілю на рівні метамоделі ----------
+        // ---------- Part B: profile constraints at the metamodel level ----------
         ResourceSet rs = new ResourceSetImpl();
         UMLResourcesUtil.init(rs);
         Resource res = rs.getResource(URI.createFileURI(Path.of(args[0]).toAbsolutePath().toString()), true);
         Model model = (Model) res.getContents().get(0);
-        Package dm = model.getNestedPackage("МодельПредметноїОбласті");
+        Package dm = model.getNestedPackage("DomainModel");
         OCL ocl2 = OCL.newInstance();
         OCLHelper<EClassifier, EOperation, EStructuralFeature, Constraint> h2 = ocl2.createOCLHelper();
         h2.setContext(UMLPackage.Literals.CLASS);
         Constraint ka1 = h2.createInvariant(
-                "self.getAppliedStereotype('ПрофільDDD::КоріньАгрегату') <> null implies " +
+                "self.getAppliedStereotype('DDDProfile::AggregateRoot') <> null implies " +
                 "self.getAssociations()->forAll(a | a.memberEnd->forAll(e | " +
                 "e.type = self implies e.aggregation <> AggregationKind::composite))");
         Constraint pp1 = h2.createInvariant(
-                "self.getAppliedStereotype('ПрофільDDD::ПодіяПредметноїОбласті') <> null implies " +
+                "self.getAppliedStereotype('DDDProfile::DomainEvent') <> null implies " +
                 "self.ownedAttribute->notEmpty()");
         h2.setContext(UMLPackage.Literals.DATA_TYPE);
         Constraint oz1 = h2.createInvariant(
-                "self.getAppliedStereotype('ПрофільDDD::ОбʼєктЗначення') <> null implies " +
+                "self.getAppliedStereotype('DDDProfile::ValueObject') <> null implies " +
                 "self.ownedAttribute->forAll(p | not p.type.oclIsKindOf(Class))");
-        System.out.println("B1. Обмеження профілю ПрофільDDD (контекст — метакласи UML): розібрано 3");
+        System.out.println("B1. Constraints of profile DDDProfile (context: UML metaclasses): 3 parsed");
         report(dm, ocl2, ka1, pp1, oz1);
 
-        System.out.println("B2. Навмисне порушення: «КоріньАгрегату» застосовано до ПозиціяЗамовлення");
-        Element part = dm.getOwnedType("ПозиціяЗамовлення");
-        Stereotype root = part.getApplicableStereotype("ПрофільDDD::КоріньАгрегату");
+        System.out.println("B2. Deliberate violation: «AggregateRoot» applied to OrderItem");
+        Element part = dm.getOwnedType("OrderItem");
+        Stereotype root = part.getApplicableStereotype("DDDProfile::AggregateRoot");
         part.applyStereotype(root);
         report(dm, ocl2, ka1, pp1, oz1);
     }
@@ -176,14 +176,14 @@ public class OclDemo {
         for (Type t : dm.getOwnedTypes()) {
             if (t.eClass() == UMLPackage.Literals.CLASS) {
                 checked += 2;
-                if (!ocl.check(t, ka1)) bad.append("      КА1 порушено: ").append(t.getName()).append("\n");
-                if (!ocl.check(t, pp1)) bad.append("      ПП1 порушено: ").append(t.getName()).append("\n");
+                if (!ocl.check(t, ka1)) bad.append("      AR1 violated: ").append(t.getName()).append("\n");
+                if (!ocl.check(t, pp1)) bad.append("      DE1 violated: ").append(t.getName()).append("\n");
             } else if (t.eClass() == UMLPackage.Literals.DATA_TYPE) {
                 checked++;
-                if (!ocl.check(t, oz1)) bad.append("      ОЗ1 порушено: ").append(t.getName()).append("\n");
+                if (!ocl.check(t, oz1)) bad.append("      VO1 violated: ").append(t.getName()).append("\n");
             }
         }
-        System.out.println("   перевірок: " + checked + "; порушень: " + (bad.length() == 0 ? "0" : ""));
+        System.out.println("   checks: " + checked + "; violations: " + (bad.length() == 0 ? "0" : ""));
         if (bad.length() > 0) System.out.print(bad);
     }
 }
