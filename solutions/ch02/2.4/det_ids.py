@@ -67,7 +67,7 @@ def рядків(a, b):
 def emf(a, b):
     r = subprocess.run(["java", "-cp", CP + os.pathsep + str(BIN), "XmiCompare", str(a), str(b)], capture_output=True, env=ENV)
     t = r.stdout.decode("utf-8", "replace").replace(chr(13), "")
-    m = re.search(r"відмінностей (\d+)", t)
+    m = re.search(r"differences (\d+)", t)
     kinds = re.findall(r"^\s+(\w+ \w+)\s+(\d+)$", t, re.M)
     return (int(m.group(1)) if m else -1), ", ".join(f"{k} {n}" for k, n in kinds)
 
