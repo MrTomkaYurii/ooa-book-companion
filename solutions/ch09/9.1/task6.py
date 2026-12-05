@@ -1,4 +1,6 @@
-"""Завдання 9.1-6. Правило А6 «клас не може бути частиною двох композицій» на відповідях конвеєра книги."""
+"""FOR UKRAINIAN TEXT: recorded experiment on the Ukrainian model, prompts and answers.
+
+Завдання 9.1-6. Правило А6 «клас не може бути частиною двох композицій» на відповідях конвеєра книги."""
 import json
 import sys
 import tempfile

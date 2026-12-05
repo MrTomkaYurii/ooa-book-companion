@@ -1,4 +1,6 @@
-"""Завдання 9.2-2. Знімки-контрприклади для пʼяти хибних кандидатів з найвищою тріграмною схожістю."""
+"""FOR UKRAINIAN TEXT: recorded experiment on the Ukrainian model, prompts and answers.
+
+Завдання 9.2-2. Знімки-контрприклади для пʼяти хибних кандидатів з найвищою тріграмною схожістю."""
 import json
 import sys
 from pathlib import Path

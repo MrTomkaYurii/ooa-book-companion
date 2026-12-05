@@ -1,4 +1,6 @@
-"""Досліди з локальною LLM: 8.1-5, 8.3-2, 8.3-3, 8.3-4.
+"""FOR UKRAINIAN TEXT: recorded experiment on the Ukrainian model, prompts and answers.
+
+Досліди з локальною LLM: 8.1-5, 8.3-2, 8.3-3, 8.3-4.
 
   python solutions/ch08/8.3/llm_ch8.py      (відповіді кешуються в runs/; без Ollama — лише оцінювання)
 

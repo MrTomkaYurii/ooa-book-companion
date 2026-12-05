@@ -1,4 +1,6 @@
-"""Завдання 9.1-3. Закономірності табл. 9.3 на іншому кейсі (бібліотека), два етапи: модель і OCL.
+"""FOR UKRAINIAN TEXT: recorded LLM experiment on Ukrainian requirements.
+
+Завдання 9.1-3. Закономірності табл. 9.3 на іншому кейсі (бібліотека), два етапи: модель і OCL.
 
 Еталон і знімки OCL — із завдання 9.2-4 (30 з 30 мутантів). Етап OCL: з моделлю класів (М) і без неї (Б),
 по 3 прогони; для М — один раунд ремонту за повідомленнями рушія. Етап моделі: 3 прогони.
@@ -14,9 +16,9 @@ sys.path.insert(0, str(ROOT / "solutions/common"))
 import llm  # noqa: E402
 
 HERE = Path(__file__).resolve().parent / "task3"
-src = (ROOT / "solutions/ch09/9.2/task4.py").read_text(encoding="utf-8")
-L = {"__file__": str(ROOT / "solutions/ch09/9.2/task4.py"), "__name__": "lib"}
-exec(src.replace("\nmain()\n", "\n"), L)
+src = (ROOT / "solutions/ch09/9.2/task4_uk.py").read_text(encoding="utf-8")
+L = {"__file__": str(ROOT / "solutions/ch09/9.2/task4_uk.py"), "__name__": "lib"}
+exec(src, L)
 
 RULES = {
     "Б1_строк": "Строк видачі — від 1 до 30 днів.",

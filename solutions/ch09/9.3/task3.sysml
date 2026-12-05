@@ -1,14 +1,14 @@
-// Завдання 9.3-3. Унікальність У1 і У2. НЕ перевірено інструментом SysML v2.
-package Унікальність {
+// Exercise 9.3-3. Uniqueness U1 and U2. NOT checked by a SysML v2 tool.
+package Uniqueness {
     import Delivery::*;
 
-    part def ПлатформаДоставки {
-        // Єдине місце, що володіє всіма замовленнями: тут визначено «множину всіх замовлень».
-        part замовлення : Замовлення[0..*];
+    part def DeliveryPlatform {
+        // The single place that owns all orders: "the set of all orders" is defined here.
+        part orders : Order[0..*];
 
-        assert constraint У1_унікальнийНомер {
-            замовлення->forAll {in a; замовлення->forAll {in b; a === b or a.номер != b.номер}} }
-        assert constraint У2_унікальнийКод {
-            замовлення->forAll {in a; замовлення->forAll {in b; a === b or a.код.значення != b.код.значення}} }
+        assert constraint U1_uniqueNumber {
+            orders->forAll {in a; orders->forAll {in b; a === b or a.number != b.number}} }
+        assert constraint U2_uniqueCode {
+            orders->forAll {in a; orders->forAll {in b; a === b or a.code.value != b.code.value}} }
     }
 }

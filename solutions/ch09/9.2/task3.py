@@ -1,4 +1,6 @@
-"""Завдання 9.2-3. Суддя J1 із вимогою спершу побудувати контрприклад (J1к). Ті самі унікальні дійсні кандидати."""
+"""FOR UKRAINIAN TEXT: recorded experiment on the Ukrainian model, prompts and answers.
+
+Завдання 9.2-3. Суддя J1 із вимогою спершу побудувати контрприклад (J1к). Ті самі унікальні дійсні кандидати."""
 import collections
 import json
 import re
