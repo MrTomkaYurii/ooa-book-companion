@@ -1,60 +1,60 @@
-# Проєкт v1 (підрозділ 8.1): «один контролер робить усе» — сценарій транзакції.
-# Типова перша спроба: системні операції реалізовано методами одного класу-фасаду, що сам змінює стан
-# обʼєктів предметної області. Класи предметної області лишаються структурами даних.
-клас КонтролерСистеми «control»
+# Design v1 (section 8.1): “one controller does everything” — a transaction script.
+# A typical first attempt: system operations are methods of one facade class that itself changes the state of the
+# domain objects. The domain classes remain data structures.
+class SystemController «control»
 
-операція оформитиЗамовлення
-  Система -> КонтролерСистеми : оформитиЗамовлення(клієнт, продавець, позиції, адреса, спосібОплати)
-  КонтролерСистеми -> Замовлення : «create»() [створити Замовлення]
-  КонтролерСистеми -> КонтролерСистеми : заповнитиЗамовлення(з) [встановити Замовлення.*; звʼязати Замовлення.клієнт, Замовлення.продавець, Замовлення.позиції, Замовлення.доставка]
-  КонтролерСистеми -> ПозиціяЗамовлення : «create»() [створити ПозиціяЗамовлення]
-  КонтролерСистеми -> КонтролерСистеми : заповнитиПозицію(п, е) [встановити ПозиціяЗамовлення.*; звʼязати ПозиціяЗамовлення.товар]
-  КонтролерСистеми -> Доставка : «create»() [створити Доставка]
-  КонтролерСистеми -> КонтролерСистеми : заповнитиДоставку(д, адреса) [встановити Доставка.*]
+operation placeOrder
+  System -> SystemController : placeOrder(customer, merchant, items, address, paymentMethod)
+  SystemController -> Order : «create»() [create Order]
+  SystemController -> SystemController : fillOrder(o) [set Order.*; link Order.customer, Order.merchant, Order.items, Order.delivery]
+  SystemController -> OrderItem : «create»() [create OrderItem]
+  SystemController -> SystemController : fillItem(i, e) [set OrderItem.*; link OrderItem.product]
+  SystemController -> Delivery : «create»() [create Delivery]
+  SystemController -> SystemController : fillDelivery(d, address) [set Delivery.*]
 
-операція оплатитиЗамовлення
-  Система -> КонтролерСистеми : оплатитиЗамовлення(замовлення)
+operation payOrder
+  System -> SystemController : payOrder(order)
 
-операція платіжПідтверджено
-  Система -> КонтролерСистеми : платіжПідтверджено(замовлення, сума)
-  КонтролерСистеми -> Платіж : «create»() [створити Платіж]
-  КонтролерСистеми -> КонтролерСистеми : записатиОплату(замовлення, п, сума) [встановити Платіж.*; звʼязати Замовлення.платежі; встановити Замовлення.статус]
+operation paymentConfirmed
+  System -> SystemController : paymentConfirmed(order, amount)
+  SystemController -> Payment : «create»() [create Payment]
+  SystemController -> SystemController : recordPayment(order, p, amount) [set Payment.*; link Order.payments; set Order.status]
 
-операція платіжВідхилено
-  Система -> КонтролерСистеми : платіжВідхилено(замовлення, причина)
+operation paymentDeclined
+  System -> SystemController : paymentDeclined(order, reason)
 
-операція скасуватиНеоплачене
-  Система -> КонтролерСистеми : скасуватиНеоплачене(замовлення) [встановити Замовлення.статус]
+operation cancelUnpaid
+  System -> SystemController : cancelUnpaid(order) [set Order.status]
 
-операція прийнятиЗамовлення
-  Система -> КонтролерСистеми : прийнятиЗамовлення(замовлення) [встановити Замовлення.статус]
+operation acceptOrder
+  System -> SystemController : acceptOrder(order) [set Order.status]
 
-операція прийнятиПризначення
-  Система -> КонтролерСистеми : прийнятиПризначення(замовлення, курʼєр) [звʼязати Доставка.курʼєр]
+operation acceptAssignment
+  System -> SystemController : acceptAssignment(order, courier) [link Delivery.courier]
 
-операція відхилитиПризначення
-  Система -> КонтролерСистеми : відхилитиПризначення(замовлення, курʼєр)
+operation rejectAssignment
+  System -> SystemController : rejectAssignment(order, courier)
 
-операція позначитиГотовим
-  Система -> КонтролерСистеми : позначитиГотовим(замовлення) [встановити Замовлення.статус]
+operation markReady
+  System -> SystemController : markReady(order) [set Order.status]
 
-операція забратиЗамовлення
-  Система -> КонтролерСистеми : забратиЗамовлення(замовлення, курʼєр, код) [встановити Замовлення.статус]
+operation pickUpOrder
+  System -> SystemController : pickUpOrder(order, courier, code) [set Order.status]
 
-операція підтвердитиДоставку
-  Система -> КонтролерСистеми : підтвердитиДоставку(замовлення, код) [встановити Доставка.фактичнийЧас; встановити Замовлення.статус]
-  КонтролерСистеми -> ПозиціяЗамовлення : сума() [знати Замовлення.сумаЗначення]
-  КонтролерСистеми -> Платіж : «create»() [створити Платіж]
-  КонтролерСистеми -> КонтролерСистеми : записатиОплату(замовлення, п, сума) [встановити Платіж.*; звʼязати Замовлення.платежі]
+operation confirmDelivery
+  System -> SystemController : confirmDelivery(order, code) [set Delivery.actualTime; set Order.status]
+  SystemController -> OrderItem : subtotal() [know Order.totalValue]
+  SystemController -> Payment : «create»() [create Payment]
+  SystemController -> SystemController : recordPayment(order, p, amount) [set Payment.*; link Order.payments]
 
-операція скасуватиЗамовлення
-  Система -> КонтролерСистеми : скасуватиЗамовлення(замовлення) [встановити Замовлення.статус]
-  КонтролерСистеми -> ПозиціяЗамовлення : сума() [знати Замовлення.сумаЗначення]
-  КонтролерСистеми -> Платіж : «create»() [створити Платіж]
-  КонтролерСистеми -> КонтролерСистеми : записатиПовернення(замовлення, п) [встановити Платіж.*; звʼязати Замовлення.платежі]
+operation cancelOrder
+  System -> SystemController : cancelOrder(order) [set Order.status]
+  SystemController -> OrderItem : subtotal() [know Order.totalValue]
+  SystemController -> Payment : «create»() [create Payment]
+  SystemController -> SystemController : recordRefund(order, p) [set Payment.*; link Order.payments]
 
-операція скасуватиОператором
-  Система -> КонтролерСистеми : скасуватиОператором(замовлення, причина) [встановити Замовлення.статус; розірвати Доставка.курʼєр]
-  КонтролерСистеми -> ПозиціяЗамовлення : сума() [знати Замовлення.сумаЗначення]
-  КонтролерСистеми -> Платіж : «create»() [створити Платіж]
-  КонтролерСистеми -> КонтролерСистеми : записатиПовернення(замовлення, п) [встановити Платіж.*; звʼязати Замовлення.платежі]
+operation cancelByOperator
+  System -> SystemController : cancelByOperator(order, reason) [set Order.status; unlink Delivery.courier]
+  SystemController -> OrderItem : subtotal() [know Order.totalValue]
+  SystemController -> Payment : «create»() [create Payment]
+  SystemController -> SystemController : recordRefund(order, p) [set Payment.*; link Order.payments]

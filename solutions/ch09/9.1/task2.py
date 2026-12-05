@@ -19,7 +19,7 @@ SAMPLE_OPS = ("оформитиЗамовлення", "платіжПідтве�
 
 
 def sample():
-    text = (ROOT / "chapters/ch08/code/p81/design_v2_grasp.grasp").read_text(encoding="utf-8")
+    text = (ROOT / "chapters/ch08/code/p81-uk/design_v2_grasp.grasp").read_text(encoding="utf-8")
     classes = [ln for ln in text.splitlines() if ln.startswith("клас ")]
     blocks = [b.strip() for b in re.split(r"\n(?=операція )", text)]
     return "\n".join(classes + [b for b in blocks if b.split("\n")[0][len("операція "):] in SAMPLE_OPS])

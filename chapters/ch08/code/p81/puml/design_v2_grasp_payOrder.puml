@@ -1,0 +1,15 @@
+@startuml design_v2_grasp_payOrder
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+actor "Actor" as System
+participant "CheckoutController" as CheckoutController <<control>>
+participant "Order" as Order
+participant "PaymentGateway" as PaymentGateway <<adapter>>
+System -> CheckoutController : payOrder(order)
+CheckoutController -> Order : checkPayable()
+CheckoutController -> PaymentGateway : initiatePayment(order)
+@enduml

@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-P81 = ROOT / "chapters/ch08/code/p81"
+P81 = ROOT / "chapters/ch08/code/p81-uk"
 sys.path.insert(0, str(P81))
 import grasp_check as gc  # noqa: E402
 from ssd_check_uk import parse_contracts  # noqa: E402

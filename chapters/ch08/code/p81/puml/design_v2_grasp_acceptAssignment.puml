@@ -1,0 +1,15 @@
+@startuml design_v2_grasp_acceptAssignment
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+actor "Actor" as System
+participant "DeliveryController" as DeliveryController <<control>>
+participant "Order" as Order
+participant "Delivery" as Delivery
+System -> DeliveryController : acceptAssignment(order, courier)
+DeliveryController -> Order : assignCourier(courier)
+Order -> Delivery : assign(courier)\n<size:10>[link Delivery.courier]</size>
+@enduml

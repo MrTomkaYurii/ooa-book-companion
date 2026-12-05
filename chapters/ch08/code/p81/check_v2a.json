@@ -1,79 +1,79 @@
 {
  "findings": [
   [
-   "Е1",
-   "оформитиЗамовлення",
+   "E1",
+   "placeOrder",
    20,
-   "«встановити Замовлення.статус» виконує Клієнт, а не власник даних Замовлення"
+   "\"set Order.status\" is performed by Customer, not by the owner of the Order data"
   ],
   [
-   "Т1",
-   "оформитиЗамовлення",
+   "C1",
+   "placeOrder",
    25,
-   "Продавець створює ПозиціяЗамовлення, але не містить і не записує його"
+   "Merchant creates OrderItem but neither contains nor records it"
   ],
   [
-   "К1",
-   "прийнятиЗамовлення",
+   "K1",
+   "acceptOrder",
    54,
-   "контролер КонтролерКухні сам виконує «встановити Замовлення.статус»"
+   "controller KitchenController performs \"set Order.status\" itself"
   ],
   [
-   "Е1",
-   "прийнятиЗамовлення",
+   "E1",
+   "acceptOrder",
    54,
-   "«встановити Замовлення.статус» виконує КонтролерКухні, а не власник даних Замовлення"
+   "\"set Order.status\" is performed by KitchenController, not by the owner of the Order data"
   ],
   [
-   "З1",
-   "прийнятиПризначення",
+   "V1",
+   "acceptAssignment",
    58,
-   "КонтролерДоставки не має видимості Доставка (немає асоціації, параметра чи створення)"
+   "DeliveryController has no visibility of Delivery (no association, parameter or creation)"
   ],
   [
-   "З1",
-   "скасуватиЗамовлення",
+   "V1",
+   "cancelOrder",
    84,
-   "КонтролерСкасування не має видимості ПозиціяЗамовлення (немає асоціації, параметра чи створення)"
+   "CancellationController has no visibility of OrderItem (no association, parameter or creation)"
   ],
   [
-   "Е1",
-   "скасуватиЗамовлення",
+   "E1",
+   "cancelOrder",
    84,
-   "«знати Замовлення.сумаЗначення» виконує ПозиціяЗамовлення, а не власник даних Замовлення"
+   "\"know Order.totalValue\" is performed by OrderItem, not by the owner of the Order data"
   ],
   [
-   "П1",
-   "скасуватиОператором",
+   "R1",
+   "cancelByOperator",
    0,
-   "обов’язок «розірвати Доставка.курʼєр» не призначено"
+   "responsibility \"unlink Delivery.courier\" is not assigned"
   ]
  ],
  "metrics": {
-  "класів у взаємодіях": 16,
-  "повідомлень": 55,
-  "пар залежностей": 23,
-  "макс. вихідних залежностей": 7,
-  "обов’язків": 50,
-  "частка обов’язків контролерів, %": 2.0,
-  "макс. обов’язків на клас": 26,
-  "контролерів": 5,
-  "макс. системних операцій на контролер": 4
+  "classes in interactions": 16,
+  "messages": 55,
+  "dependency pairs": 23,
+  "max. outgoing dependencies": 7,
+  "responsibilities": 50,
+  "share of controller responsibilities, %": 2.0,
+  "max. responsibilities per class": 26,
+  "controllers": 5,
+  "max. system operations per controller": 4
  },
  "by_rule": {
-  "Е1": 3,
-  "Т1": 1,
-  "К1": 1,
-  "З1": 2,
-  "П1": 1
+  "E1": 3,
+  "C1": 1,
+  "K1": 1,
+  "V1": 2,
+  "R1": 1
  },
  "owner": {
-  "Клієнт": 2,
-  "Замовлення": 26,
-  "Продавець": 1,
-  "ПозиціяЗамовлення": 4,
-  "Доставка": 4,
-  "Платіж": 12,
-  "КонтролерКухні": 1
+  "Customer": 2,
+  "Order": 26,
+  "Merchant": 1,
+  "OrderItem": 4,
+  "Delivery": 4,
+  "Payment": 12,
+  "KitchenController": 1
  }
 }

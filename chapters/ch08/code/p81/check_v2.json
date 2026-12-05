@@ -1,22 +1,22 @@
 {
  "findings": [],
  "metrics": {
-  "класів у взаємодіях": 15,
-  "повідомлень": 56,
-  "пар залежностей": 18,
-  "макс. вихідних залежностей": 6,
-  "обов’язків": 51,
-  "частка обов’язків контролерів, %": 0.0,
-  "макс. обов’язків на клас": 30,
-  "контролерів": 5,
-  "макс. системних операцій на контролер": 4
+  "classes in interactions": 15,
+  "messages": 56,
+  "dependency pairs": 18,
+  "max. outgoing dependencies": 6,
+  "responsibilities": 51,
+  "share of controller responsibilities, %": 0.0,
+  "max. responsibilities per class": 30,
+  "controllers": 5,
+  "max. system operations per controller": 4
  },
  "by_rule": {},
  "owner": {
-  "Клієнт": 1,
-  "Замовлення": 30,
-  "ПозиціяЗамовлення": 3,
-  "Доставка": 5,
-  "Платіж": 12
+  "Customer": 1,
+  "Order": 30,
+  "OrderItem": 3,
+  "Delivery": 5,
+  "Payment": 12
  }
 }

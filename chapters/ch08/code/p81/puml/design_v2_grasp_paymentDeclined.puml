@@ -1,0 +1,13 @@
+@startuml design_v2_grasp_paymentDeclined
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+actor "Actor" as System
+participant "PaymentController" as PaymentController <<control>>
+participant "Order" as Order
+System -> PaymentController : paymentDeclined(order, reason)
+PaymentController -> Order : checkAwaitingPayment()
+@enduml
