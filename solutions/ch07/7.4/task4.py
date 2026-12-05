@@ -1,14 +1,11 @@
-"""FOR UKRAINIAN TEXT: recorded LLM experiment on the Ukrainian model and specifications.
+"""Exercise 7.4-4. Extending rule GE10 with other non-standard constructs.
 
-Завдання 7.4-4. Розширення правила Г10 іншими нестандартними конструкціями.
-
-Кандидатні правила (кожне — регулярний вираз над текстом відповіді, рушій Eclipse OCL їх не відхиляє):
-  Г10а  `=>` замість `implies` (у будь-якому місці, зокрема в тілі ітератора);
-  Г10б  `matches` з подвійним екрануванням (`\\\\d`): у рядку OCL це літерал `\\d`, а не клас цифр;
-  Г10в  ланцюжок `a = b = c` без дужок на одному рівні.
-Скрипт нічого не викликає в моделі: береться вже збережений вміст `runs/` книги. Для кожної відповіді
-з дійсних (за рушієм і наявним Г10) показано, чи спрацювало нове правило, і яким був вердикт оракула
-знімків: «еквівалентне» (правило було б хибним спрацюванням) чи ні.
+Candidate rules (each a regular expression over the answer text; the Eclipse OCL engine does not reject them):
+  GE10a  `=>` instead of `implies` (anywhere, including the body of an iterator);
+  GE10b  `matches` with double escaping (`\\\\d`): in an OCL string this is the literal `\\d`, not a digit class;
+  GE10c  the chain `a = b = c` without brackets on one level.
+The script calls no model: it takes the saved contents of `runs/` of section 7.4. For every answer it shows
+whether a new rule fired and what the verdict of the snapshot oracle was: "equivalent" would mean a false alarm.
 """
 import collections
 import re
@@ -38,10 +35,10 @@ def g10b(t):
 
 
 def g10c(t):
-    """Дві операції `=` на одному рівні дужок без логічного сполучника між ними."""
+    """Two `=` operations on one bracket level without a logical connective between them."""
     s = strip_strings(t)
     s = re.sub(r"<>|>=|<=", " ", s)
-    stack, cur = [0], [0]          # лічильник «=» на поточному рівні від останнього сполучника
+    stack, cur = [0], [0]          # counter of "=" on the current level since the last connective
     toks = re.finditer(r"\(|\)|\band\b|\bor\b|\bimplies\b|\bxor\b|\bif\b|\bthen\b|\belse\b|\bendif\b|\bin\b|,|\||=", s)
     cnt = [0]
     for m in toks:
@@ -61,7 +58,7 @@ def g10c(t):
     return False
 
 
-RULES = {"Г10а `=>`": g10a, "Г10б matches \\\\": g10b, "Г10в a = b = c": g10c}
+RULES = {"GE10a `=>`": g10a, "GE10b matches \\\\": g10b, "GE10c a = b = c": g10c}
 
 
 def main():
@@ -71,25 +68,25 @@ def main():
     for conf in confs:
         rows = L.evaluate(conf)
         for r in rows:
-            total["відповідей"] += 1
+            total["answers"] += 1
             if r["valid"]:
-                total["дійсних за рушієм і Г10"] += 1
+                total["valid"] += 1
             for name, f in RULES.items():
                 if f(r["ocl"]):
                     hits[name].append((conf, r["id"], r["valid"], r["verdict"], r["ocl"]))
-    print(f"Конфігурацій: {len(confs)}; відповідей {total['відповідей']}; дійсних {total['дійсних за рушієм і Г10']}\n")
+    print(f"Configurations: {len(confs)}; answers {total['answers']}; valid {total['valid']}\n")
     for name in RULES:
         h = hits[name]
         valid = [x for x in h if x[2]]
-        print(f"=== {name}: збігів у всіх відповідях {len(h)}; серед них дійсних {len(valid)}")
-        print("    вердикти дійсних:", dict(collections.Counter(x[3] for x in valid)))
+        print(f"=== {name}: matches in all answers {len(h)}; valid among them {len(valid)}")
+        print("    verdicts of the valid ones:", dict(collections.Counter(x[3] for x in valid)))
         for conf, tid, ok, v, text in h[:8]:
-            print(f"    {conf:8} {tid:4} дійсне={ok!s:5} {v:14} {text[:200]!r}")
+            print(f"    {conf:8} {tid:4} valid={ok!s:5} {v:14} {text[:200]!r}")
         print()
     changed = {(c, t) for n in RULES for c, t, ok, v, _ in hits[n] if ok}
-    print(f"Усього відповідей, чий вердикт змінить хоча б одне нове правило (дійсні → недійсні): {len(changed)}")
-    good = {(c, t) for n in RULES for c, t, ok, v, _ in hits[n] if ok and v == 'еквівалентне'}
-    print(f"Серед них еквівалентних еталону (хибні спрацювання): {len(good)}")
+    print(f"Answers whose verdict at least one new rule would change (valid -> invalid): {len(changed)}")
+    good = {(c, t) for n in RULES for c, t, ok, v, _ in hits[n] if ok and v == 'equivalent'}
+    print(f"Equivalent to the reference among them (false alarms): {len(good)}")
 
 
 main()

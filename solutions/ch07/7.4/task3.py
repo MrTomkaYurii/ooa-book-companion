@@ -1,12 +1,10 @@
-"""FOR UKRAINIAN TEXT: recorded LLM experiment on the Ukrainian model and specifications.
+"""Exercise 7.4-3. Context selection with the path extended by neighbouring classes, one association step.
 
-Завдання 7.4-3. Відбір контексту з розширенням шляху сусідніми класами на один крок асоціації.
-
-Стратегії Ш+1 і Шп+1: беремо шлях, вибраний `select_path` книги (Jaccard або покриття), і додаємо всі класи,
-повʼязані з класами шляху однією асоціацією. Типи даних і переліки додає `model_text`, як і раніше.
-Метрики — ті самі, що в табл. 7.35: повнота відбору класів, розмір контексту, а також кількість еквівалентних
-еталону відповідей `qwen3:14b` (температура 0, зерно 1, стратегія без прикладів — як Ш і Шп у книзі).
-Відповіді кешуються в runs/, тож повторний запуск модель не викликає.
+Strategies S+1 and Sm+1: take the path chosen by `select_path` of section 7.4 (Jaccard or coverage) and add every
+class linked to a class of the path by one association. Data types and enumerations are added by `model_text`.
+The metrics are those of the 7.4 table: class selection recall, context size, and the number of `qwen3:14b`
+answers equivalent to the reference (temperature 0, seed 1, strategy without examples, as S and Sm).
+Answers are cached in runs/, so a repeated run does not call the model.
 """
 import json
 import sys
@@ -41,11 +39,11 @@ def select(spec, metric):
     return expand(ORIG(spec, metric)[1])
 
 
-def stats(metric, label, lang="uk"):
+def stats(metric, label):
     rec, size, one = [], [], 0
     for t in L.DATA:
-        p = select(t[lang], metric) if label.endswith("+1") else ORIG(t[lang], metric)[1]
-        need = set(t["класи"])
+        p = select(t["en"], metric) if label.endswith("+1") else ORIG(t["en"], metric)[1]
+        need = set(t["classes"])
         rec.append(len(need & set(p)) / len(need) if need else 1.0)
         size.append(len(L.model_text(p)))
         one += len(p) == 1
@@ -54,7 +52,7 @@ def stats(metric, label, lang="uk"):
 
 
 def run_llm(tag, metric):
-    f = RUNS / f"uk-{tag}.jsonl"
+    f = RUNS / f"en-{tag}.jsonl"
     done = {r["id"]: r for r in map(json.loads, f.read_text(encoding="utf-8").splitlines())} if f.exists() else {}
     L.select_path = lambda spec, m="jaccard": (0, select(spec, metric))
     try:
@@ -62,7 +60,7 @@ def run_llm(tag, metric):
             for t in L.DATA:
                 if t["id"] in done:
                     continue
-                sys_p, user = L.build_prompt(t, "uk", "Ш")
+                sys_p, user = L.build_prompt(t, "S")
                 msgs = [{"role": "system", "content": sys_p}, {"role": "user", "content": user}]
                 r = L.ollama(msgs, 0, 1)
                 rec = {"id": t["id"], "ocl": L.extract(r["text"]), "raw": r["text"], "prompt_tokens": r["prompt_tokens"],
@@ -81,7 +79,7 @@ def score(done):
     for t in L.DATA:
         ok = tc[t["id"]][0]
         valid += ok
-        if ok and L.verdict(L.vector(done[t["id"]]["ocl"]), L.reference()[t["id"]]["vec"]) == "еквівалентне":
+        if ok and L.verdict(L.vector(done[t["id"]]["ocl"]), L.reference()[t["id"]]["vec"]) == "equivalent":
             correct += 1
             hit.append(t["id"])
     return valid, correct, hit
@@ -96,30 +94,30 @@ def mcnemar(a, b):
 
 
 def main():
-    print("Повнота відбору класів і розмір контексту (українські специфікації)")
-    print(f"{'стратегія':10} {'повнота':>8} {'повних':>7} {'один клас':>10} {'розмір, символів':>17} {'% від М':>8}")
-    for label, metric in (("Ш", "jaccard"), ("Ш+1", "jaccard"), ("Шп", "cover"), ("Шп+1", "cover")):
+    print("Class selection recall and context size")
+    print(f"{'strategy':10} {'recall':>8} {'full':>7} {'one class':>10} {'size, characters':>17} {'% of M':>8}")
+    for label, metric in (("S", "jaccard"), ("S+1", "jaccard"), ("Sm", "cover"), ("Sm+1", "cover")):
         rec, size, one, full = stats(metric, label)
         print(f"{label:10} {sum(rec) / 25:8.2f} {sum(r == 1 for r in rec):7} {one:10} "
               f"{sum(size) / 25:17.0f} {100 * sum(size) / 25 / full:7.0f} %")
-    print(f"{'М (повна)':10} {1.0:8.2f} {25:7} {0:10} {len(L.model_text()):17} {100:7.0f} %")
-    print("\nЯкість відповідей qwen3:14b (температура 0, зерно 1, без прикладів)")
+    print(f"{'M (full)':10} {1.0:8.2f} {25:7} {0:10} {len(L.model_text()):17} {100:7.0f} %")
+    print("\nQuality of the qwen3:14b answers (temperature 0, seed 1, no examples)")
     ref = json.loads((ROOT / "chapters/ch07/code/p74/eval_summary.json").read_text(encoding="utf-8"))
-    for k in ("uk-Ш", "uk-Шп", "uk-М"):
-        print(f"  {k:8} (з книги)  дійсних {ref[k]['valid']:2}/25, еквівалентних {ref[k]['correct']:2}/25")
+    for k in ("en-S", "en-Sm", "en-M"):
+        print(f"  {k:8} (section 7.4)  valid {ref[k]['valid']:2}/25, equivalent {ref[k]['correct']:2}/25")
     hits = {}
-    for tag, metric in (("Ш+1", "jaccard"), ("Шп+1", "cover")):
+    for tag, metric in (("S+1", "jaccard"), ("Sm+1", "cover")):
         done = run_llm(tag, metric)
         v, c, hit = score(done)
         toks = sum(d["prompt_tokens"] or 0 for d in done.values()) / 25
         hits[tag] = set(hit)
-        print(f"  uk-{tag:6} (нове)      дійсних {v:2}/25, еквівалентних {c:2}/25; середній запит {toks:.0f} лексем; "
-              f"правильні: {', '.join(hit)}")
-    m_ok = {r["id"] for r in ref["uk-М"]["rows"] if r["verdict"] == "еквівалентне"}
-    print(f"\nПравильні М: {', '.join(sorted(m_ok))}")
+        print(f"  en-{tag:6} (new)            valid {v:2}/25, equivalent {c:2}/25; mean prompt {toks:.0f} tokens; "
+              f"correct: {', '.join(hit)}")
+    m_ok = {r["id"] for r in ref["en-M"]["rows"] if r["verdict"] == "equivalent"}
+    print(f"\nCorrect with M: {', '.join(sorted(m_ok))}")
     for tag in hits:
         x, y, p = mcnemar(hits[tag], m_ok)
-        print(f"  {tag} проти М: лише {tag} правильні {x}, лише М правильні {y}, точний двобічний p = {p:.2f}")
+        print(f"  {tag} against M: correct only with {tag} {x}, only with M {y}, exact two-sided p = {p:.2f}")
 
 
 main()
