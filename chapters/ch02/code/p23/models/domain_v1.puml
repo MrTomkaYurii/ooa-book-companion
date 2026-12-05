@@ -37,7 +37,7 @@ class Merchant {
   address : Address
 }
 class Payment {
-  total : Money
+  amount : Money
   time : DateTime
   method : PaymentMethod
 }

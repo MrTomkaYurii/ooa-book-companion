@@ -29,7 +29,7 @@ class Merchant {
 }
 class Payment {
   kind : PaymentKind
-  total : Money
+  amount : Money
 }
 class Money <<dataType>> {
   amount : Real

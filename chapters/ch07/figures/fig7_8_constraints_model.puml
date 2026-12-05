@@ -26,7 +26,7 @@ class Delivery {
 }
 class Payment {
   kind : PaymentKind
-  total : Money
+  amount : Money
   time : DateTime
 }
 class Courier {
