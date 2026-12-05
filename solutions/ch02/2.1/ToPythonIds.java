@@ -1,9 +1,9 @@
-// Завдання 2.1-4. Перетворення «модель → текст», що враховує навігованість і позначку «id»:
-//   • навігований кінець-композиція                  → вкладений список об’єктів (частини агрегата);
-//   • навігований кінець до класу з атрибутом «id»   → поле <роль>_<ід> : str (посилання на інший агрегат за ідентифікатором);
-//   • навігований кінець до класу без «id»           → пряме посилання (як у вихідному toPython);
-//   • ненавігований кінець                           → нічого (у вихідному toPython такі кінці ставали атрибутами).
-// Модель — проєктна модель UC1 (рис. 1.19, версія v2 з мінімальною сумою). Вихід: generated_uc1.py поруч із цим файлом.
+// Exercise 2.1-4. A model-to-text transformation that respects navigability and the "id" mark:
+//   • navigable composition end                        → nested list of objects (parts of the aggregate);
+//   • navigable end to a class with an "id" attribute  → field <role>_<id> : str (reference to another aggregate by identifier);
+//   • navigable end to a class without "id"            → direct reference (as in the original toPython);
+//   • non-navigable end                                → nothing (the original toPython turned such ends into attributes).
+// The model is the design model of UC1 (Fig. 1.19, version v2 with the minimum order). Output: generated_uc1.py next to this file.
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -31,16 +31,16 @@ public class ToPythonIds {
 
     static Property id(Classifier c, String name) {
         Property p = attr(c, name, STRING, 1, 1);
-        p.addKeyword("id");                       // позначка (keyword) «id»; зі стереотипом профілю логіка та сама
+        p.addKeyword("id");                       // the keyword "id"; with a profile stereotype the logic is the same
         p.setIsReadOnly(true);
         return p;
     }
 
-    /** Односпрямована асоціація: кінець roleB навігований з a (належить класу a), кінець roleA — асоціації. */
+    /** Unidirectional association: end roleB is navigable from a (owned by class a), end roleA is owned by the association. */
     static void nav(String name, org.eclipse.uml2.uml.Class a, boolean composite, Type b, String roleB, int lb, int ub, String roleA) {
         Association as = a.createAssociation(true, composite ? AggregationKind.COMPOSITE_LITERAL : AggregationKind.NONE_LITERAL,
                 roleB, lb, ub, b, false, AggregationKind.NONE_LITERAL, roleA,
-                composite ? 1 : 0, composite ? 1 : LiteralUnlimitedNatural.UNLIMITED);   // ціле композиції — [1..1]
+                composite ? 1 : 0, composite ? 1 : LiteralUnlimitedNatural.UNLIMITED);   // the whole of a composition is [1..1]
         as.setName(name);
     }
 
@@ -59,55 +59,55 @@ public class ToPythonIds {
         model.createPackageImport(lib);
         STRING = (PrimitiveType) lib.getOwnedType("String");
         INTEGER = (PrimitiveType) lib.getOwnedType("Integer");
-        Package dm = model.createNestedPackage("ПроєктнаМодель");
+        Package dm = model.createNestedPackage("DesignModel");
 
-        DataType гроші = (DataType) dm.createOwnedType("Гроші", UMLPackage.Literals.DATA_TYPE);
-        attr(гроші, "копійки", INTEGER, 1, 1);
-        attr(гроші, "валюта", STRING, 1, 1);
-        Enumeration статус = dm.createOwnedEnumeration("СтатусЗамовлення");
-        for (String l : List.of("СТВОРЕНО", "ОПЛАЧЕНО", "СКАСОВАНО")) статус.createOwnedLiteral(l);
+        DataType money = (DataType) dm.createOwnedType("Money", UMLPackage.Literals.DATA_TYPE);
+        attr(money, "kopiykas", INTEGER, 1, 1);
+        attr(money, "currency", STRING, 1, 1);
+        Enumeration status = dm.createOwnedEnumeration("OrderStatus");
+        for (String l : List.of("CREATED", "PAID", "CANCELLED")) status.createOwnedLiteral(l);
 
-        org.eclipse.uml2.uml.Class клієнт = dm.createOwnedClass("Клієнт", false);
-        id(клієнт, "ід");
-        attr(клієнт, "імʼя", STRING, 1, 1);
-        org.eclipse.uml2.uml.Class продавець = dm.createOwnedClass("Продавець", false);
-        id(продавець, "ід");
-        attr(продавець, "назва", STRING, 1, 1);
-        attr(продавець, "мінімальна_сума", гроші, 1, 1);
-        org.eclipse.uml2.uml.Class товар = dm.createOwnedClass("Товар", false);
-        id(товар, "ід");
-        attr(товар, "назва", STRING, 1, 1);
-        attr(товар, "ціна", гроші, 1, 1);
-        DataType позиція = (DataType) dm.createOwnedType("ПозиціяЗамовлення", UMLPackage.Literals.DATA_TYPE);
-        attr(позиція, "кількість", INTEGER, 1, 1);
-        attr(позиція, "ціна", гроші, 1, 1);
-        org.eclipse.uml2.uml.Class замовлення = dm.createOwnedClass("Замовлення", false);
-        id(замовлення, "номер");
-        attr(замовлення, "статус", статус, 0, 1);
+        org.eclipse.uml2.uml.Class customer = dm.createOwnedClass("Customer", false);
+        id(customer, "id");
+        attr(customer, "name", STRING, 1, 1);
+        org.eclipse.uml2.uml.Class merchant = dm.createOwnedClass("Merchant", false);
+        id(merchant, "id");
+        attr(merchant, "name", STRING, 1, 1);
+        attr(merchant, "min_order", money, 1, 1);
+        org.eclipse.uml2.uml.Class product = dm.createOwnedClass("Product", false);
+        id(product, "id");
+        attr(product, "name", STRING, 1, 1);
+        attr(product, "price", money, 1, 1);
+        DataType item = (DataType) dm.createOwnedType("OrderItem", UMLPackage.Literals.DATA_TYPE);
+        attr(item, "qty", INTEGER, 1, 1);
+        attr(item, "price", money, 1, 1);
+        org.eclipse.uml2.uml.Class order = dm.createOwnedClass("Order", false);
+        id(order, "number");
+        attr(order, "status", status, 0, 1);
 
-        // Навігованість — проєктні рішення рис. 1.19: замовлення знає позиції (композиція), клієнта й продавця;
-        // позиція знає товар; товар знає продавця. Позиція — тип даних, тож її кінець «товар» стає атрибутом позиції.
-        nav("містить", замовлення, true, позиція, "позиції", 1, LiteralUnlimitedNatural.UNLIMITED, "замовлення");
-        nav("оформлює", замовлення, false, клієнт, "клієнт", 1, 1, "замовлення");
-        nav("розміщене в", замовлення, false, продавець, "продавець", 1, 1, "замовлення");
-        nav("пропонує", товар, false, продавець, "продавець", 1, 1, "товари");
-        Property товарПозиції = attr(позиція, "товар", товар, 1, 1);         // DataType не може володіти кінцем асоціації як Class
-        товарПозиції.setAggregation(AggregationKind.NONE_LITERAL);
+        // Navigability follows the design decisions of Fig. 1.19: an order knows its items (composition), customer and merchant;
+        // an item knows its product; a product knows its merchant. OrderItem is a data type, so its "product" end becomes an attribute.
+        nav("contains", order, true, item, "items", 1, LiteralUnlimitedNatural.UNLIMITED, "order");
+        nav("places", order, false, customer, "customer", 1, 1, "order");
+        nav("placed at", order, false, merchant, "merchant", 1, 1, "order");
+        nav("offers", product, false, merchant, "merchant", 1, 1, "products");
+        Property itemProduct = attr(item, "product", product, 1, 1);         // a DataType cannot own an association end the way a Class does
+        itemProduct.setAggregation(AggregationKind.NONE_LITERAL);
 
         List<String> msgs = BuildModel.validate(model);
-        System.out.println("Валідація проєктної моделі UC1: зауважень " + msgs.size());
+        System.out.println("Validation of the UC1 design model: issues " + msgs.size());
         msgs.forEach(m -> System.out.println("   " + m));
         String py = toPython(dm);
         try (FileWriter w = new FileWriter(args[0] + "/generated_uc1.py", StandardCharsets.UTF_8)) { w.write(py); }
-        System.out.println("Згенеровано generated_uc1.py: рядків " + py.split("\n").length);
+        System.out.println("Generated generated_uc1.py: lines " + py.split("\n").length);
     }
 
     static String field(String role, Type t, int lower, int upper, boolean composite, String note) {
         Property id = composite ? null : idOf(t);
         if (id != null && !(t instanceof DataType)) {
             String n = role + "_" + id.getName();
-            return upper == 1 ? "    " + n + ": str" + (lower == 0 ? " | None = None" : "") + "  # → " + t.getName() + " за «id» (" + note + ")\n"
-                    : "    " + n + ": list[str] = field(default_factory=list)  # → " + t.getName() + " за «id» (" + note + ")\n";
+            return upper == 1 ? "    " + n + ": str" + (lower == 0 ? " | None = None" : "") + "  # → " + t.getName() + " by \"id\" (" + note + ")\n"
+                    : "    " + n + ": list[str] = field(default_factory=list)  # → " + t.getName() + " by \"id\" (" + note + ")\n";
         }
         String ty = Map.of("String", "str", "Integer", "int").getOrDefault(t.getName(), t.getName());
         return upper == 1 ? "    " + role + ": " + ty + (lower == 0 ? " | None = None" : "") + "  # " + note + "\n"
@@ -115,7 +115,7 @@ public class ToPythonIds {
     }
 
     static String toPython(Package p) {
-        StringBuilder sb = new StringBuilder("\"\"\"Згенеровано ToPythonIds (завдання 2.1-4) з проєктної моделі UC1: навігованість і «id».\"\"\"\n"
+        StringBuilder sb = new StringBuilder("\"\"\"Generated by ToPythonIds (exercise 2.1-4) from the UC1 design model: navigability and \"id\".\"\"\"\n"
                 + "from __future__ import annotations\nfrom dataclasses import dataclass, field\nfrom enum import Enum\n");
         for (Type t : p.getOwnedTypes())
             if (t instanceof Enumeration en) {
@@ -128,11 +128,11 @@ public class ToPythonIds {
             boolean value = t instanceof DataType;
             sb.append("\n\n@dataclass").append(value ? "(frozen=True)" : "").append("\nclass ").append(t.getName()).append(":\n");
             List<String> req = new ArrayList<>(), opt = new ArrayList<>();
-            for (Property a : c.getAttributes()) {                 // власні атрибути + навіговані кінці, якими володіє клас
+            for (Property a : c.getAttributes()) {                 // own attributes + navigable ends owned by the class
                 boolean end = a.getAssociation() != null;
-                String note = end ? (a.isComposite() ? "композиція «" : "асоціація «") + a.getAssociation().getName() + "»"
-                        : (a.hasKeyword("id") ? "«id»" : "атрибут");
-                if (!end && a.getType() instanceof org.eclipse.uml2.uml.Class) note = "посилання-атрибут";
+                String note = end ? (a.isComposite() ? "composition \"" : "association \"") + a.getAssociation().getName() + "\""
+                        : (a.hasKeyword("id") ? "\"id\"" : "attribute");
+                if (!end && a.getType() instanceof org.eclipse.uml2.uml.Class) note = "reference attribute";
                 String s = field(a.getName(), a.getType(), a.getLower(), a.getUpper(), a.isComposite(), note);
                 (a.getLower() >= 1 && a.getUpper() == 1 ? req : opt).add(s);
             }

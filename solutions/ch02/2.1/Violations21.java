@@ -1,6 +1,6 @@
-// Завдання 2.1-3. Додаткові навмисні порушення обмежень метамоделі UML для моделі BuildModel.java.
-// Компілюється разом з chapters/ch02/code/BuildModel.java (використовує його validate() для читабельних повідомлень).
-// Запуск: python solutions/ch02/2.1/run_violations.py
+// Exercise 2.1-3. Additional deliberate violations of UML metamodel constraints for the model of BuildModel.java.
+// Compiled together with chapters/ch02/code/BuildModel.java (uses its validate() for readable messages).
+// Run: python solutions/ch02/2.1/run_violations.py
 import java.lang.reflect.Method;
 import java.util.List;
 
@@ -16,7 +16,7 @@ public class Violations21 {
     static void check(String what, Runnable violate, Runnable undo) {
         violate.run();
         List<String> msgs = BuildModel.validate(dm.getModel());
-        System.out.println("• " + what + ": зауважень " + msgs.size());
+        System.out.println("• " + what + ": issues " + msgs.size());
         msgs.forEach(m -> System.out.println("    " + m));
         undo.run();
     }
@@ -24,9 +24,9 @@ public class Violations21 {
     static void api(String what, java.lang.Class<?> type, String method, java.lang.Class<?>... args) {
         try {
             Method m = type.getMethod(method, args);
-            System.out.println("• " + what + ": метод " + type.getSimpleName() + "." + m.getName() + " існує");
+            System.out.println("• " + what + ": method " + type.getSimpleName() + "." + m.getName() + " exists");
         } catch (NoSuchMethodException e) {
-            System.out.println("• " + what + ": неможливо створити — у " + type.getSimpleName() + " немає методу " + method);
+            System.out.println("• " + what + ": cannot be created — " + type.getSimpleName() + " has no method " + method);
         }
     }
 
@@ -34,44 +34,44 @@ public class Violations21 {
         ResourceSet rs = new ResourceSetImpl();
         UMLResourcesUtil.init(rs);
         Model model = UMLFactory.eINSTANCE.createModel();
-        model.setName("ПлатформаДоставки");
-        dm = model.createNestedPackage("МодельПредметноїОбласті");
-        org.eclipse.uml2.uml.Class курʼєр = dm.createOwnedClass("Курʼєр", false);
-        org.eclipse.uml2.uml.Class замовлення = dm.createOwnedClass("Замовлення", false);
-        Enumeration статус = dm.createOwnedEnumeration("СтатусЗамовлення");
-        статус.createOwnedLiteral("створено");
-        System.out.println("0. Вихідна модель: зауважень " + BuildModel.validate(model).size());
+        model.setName("DeliveryPlatform");
+        dm = model.createNestedPackage("DomainModel");
+        org.eclipse.uml2.uml.Class courier = dm.createOwnedClass("Courier", false);
+        org.eclipse.uml2.uml.Class order = dm.createOwnedClass("Order", false);
+        Enumeration status = dm.createOwnedEnumeration("OrderStatus");
+        status.createOwnedLiteral("created");
+        System.out.println("0. Initial model: issues " + BuildModel.validate(model).size());
 
-        System.out.println("1. Порушення, які API дозволяє створити:");
-        Enumeration[] порожнє = new Enumeration[1];
-        check("перелічення без жодного літерала «ТипТранспорту»",
-                () -> порожнє[0] = dm.createOwnedEnumeration("ТипТранспорту"),
-                () -> порожнє[0].destroy());
+        System.out.println("1. Violations the API lets you create:");
+        Enumeration[] empty = new Enumeration[1];
+        check("enumeration «TransportType» without any literal",
+                () -> empty[0] = dm.createOwnedEnumeration("TransportType"),
+                () -> empty[0].destroy());
 
         Generalization[] g = new Generalization[1];
-        check("узагальнення: клас Курʼєр — підтип перелічення СтатусЗамовлення",
-                () -> g[0] = курʼєр.createGeneralization(статус),
+        check("generalization: class Courier is a subtype of the enumeration OrderStatus",
+                () -> g[0] = courier.createGeneralization(status),
                 () -> g[0].destroy());
 
         Association[] a = new Association[1];
-        check("асоціація «доставляє» лише з одним кінцем",
+        check("association «delivers» with only one end",
                 () -> {
-                    a[0] = (Association) dm.createOwnedType("доставляє", UMLPackage.Literals.ASSOCIATION);
-                    a[0].createOwnedEnd("замовлення", замовлення);
+                    a[0] = (Association) dm.createOwnedType("delivers", UMLPackage.Literals.ASSOCIATION);
+                    a[0].createOwnedEnd("order", order);
                 },
                 () -> a[0].destroy());
 
         Property[] p = new Property[1];
-        check("атрибут без типу Курʼєр.рейтинг (для порівняння)",
-                () -> p[0] = курʼєр.createOwnedAttribute("рейтинг", null),
+        check("untyped attribute Courier.rating (for comparison)",
+                () -> p[0] = courier.createOwnedAttribute("rating", null),
                 () -> p[0].destroy());
 
-        System.out.println("2. Порушення, які API не дозволяє навіть записати (система типів Java = метамодель):");
-        api("кратність літерала перелічення", EnumerationLiteral.class, "setLower", int.class);
-        api("літерал перелічення всередині класу", org.eclipse.uml2.uml.Class.class, "createOwnedLiteral", String.class);
-        api("атрибут у перелічення-літерала", EnumerationLiteral.class, "createOwnedAttribute", String.class, Type.class);
-        System.out.println("   EnumerationLiteral є MultiplicityElement? " + MultiplicityElement.class.isAssignableFrom(EnumerationLiteral.class));
-        System.out.println("   Enumeration є Classifier (тож узагальнення технічно можливе)? " + Classifier.class.isAssignableFrom(Enumeration.class));
-        System.out.println("3. Після відкату порушень: зауважень " + BuildModel.validate(model).size());
+        System.out.println("2. Violations the API does not even let you write (the Java type system = the metamodel):");
+        api("multiplicity of an enumeration literal", EnumerationLiteral.class, "setLower", int.class);
+        api("an enumeration literal inside a class", org.eclipse.uml2.uml.Class.class, "createOwnedLiteral", String.class);
+        api("an attribute of an enumeration literal", EnumerationLiteral.class, "createOwnedAttribute", String.class, Type.class);
+        System.out.println("   Is EnumerationLiteral a MultiplicityElement? " + MultiplicityElement.class.isAssignableFrom(EnumerationLiteral.class));
+        System.out.println("   Is Enumeration a Classifier (so generalization is technically possible)? " + Classifier.class.isAssignableFrom(Enumeration.class));
+        System.out.println("3. After rolling back the violations: issues " + BuildModel.validate(model).size());
     }
 }
