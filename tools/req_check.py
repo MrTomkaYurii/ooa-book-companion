@@ -36,7 +36,7 @@ EARS = [("event-driven (When…)", r"^when .+?, (?=" + SUBJ + ")"), ("state-driv
         ("unwanted behaviour (If…, then…)", r"^if .+?, then (?=" + SUBJ + ")"),
         ("optional (Where…)", r"^where .+?, (?=" + SUBJ + ")")]
 VERB = (r"(?:allow|reject|show|cancel|assign|notify|refund|move|record|credit|process|build|measure|send|pass|"
-        r"defer|provide|ensure|store|calculate)\b")
+        r"defer|provide|ensure|store|calculate|place|pay)\b")
 NONSINGULAR = re.compile(r"\b" + VERB + r"(?:\s+[\w'\"]+){0,5}?\s+(?:and|or)\s+(?:[\w'\"]+\s+){0,2}?" + VERB)
 TYPES = {"functional", "quality", "constraint", "interface"}
 PRIOR = {"must", "should", "could", "won't"}

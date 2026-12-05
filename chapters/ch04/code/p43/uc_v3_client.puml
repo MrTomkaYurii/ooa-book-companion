@@ -1,6 +1,6 @@
 @startuml uc_v3_client
-' Модель прецедентів платформи доставки, версія 3 (без змін щодо версії 2), діаграма 1 з 2: клієнт і оператор підтримки (підрозділ 4.2).
-' Предмет (subject) — «Платформа доставки». Друга діаграма — uc_v3_seller_courier.puml.
+' Use case model, version 3 (unchanged from version 2), diagram 1 of 2: customer and support operator (section 4.2).
+' Subject: "Delivery platform". The second diagram is uc_v3_seller_courier.puml.
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -8,26 +8,26 @@ skinparam defaultFontSize 12
 skinparam nodesep 25
 skinparam ranksep 45
 
-actor "Клієнт" as Клієнт
-actor "Оператор\nпідтримки" as Оператор
-actor "Платіжний\nпровайдер" as ПП <<система>>
+actor "Customer" as Customer
+actor "Support\noperator" as Operator
+actor "Payment\nprovider" as PP <<system>>
 
-rectangle "Платформа доставки" {
-  usecase "UC1 Оформити\nзамовлення" as UC1
-  usecase "UC9 Відстежити\nзамовлення" as UC9
-  usecase "UC2 Оплатити\nзамовлення" as UC2
-  usecase "UC5 Скасувати замовлення\n--\nточки розширення:\nпісля скасування" as UC5
-  usecase "UC13 Повернути\nкошти" as UC13
-  usecase "UC12 Нарахувати\nкомпенсацію продавцю" as UC12
+rectangle "Delivery platform" {
+  usecase "UC1 Place\norder" as UC1
+  usecase "UC9 Track\norder" as UC9
+  usecase "UC2 Pay for\norder" as UC2
+  usecase "UC5 Cancel order\n--\nextension points:\nafter cancellation" as UC5
+  usecase "UC13 Refund\nmoney" as UC13
+  usecase "UC12 Accrue\nmerchant compensation" as UC12
 }
 
-Клієнт -- UC1
-Клієнт -- UC9
-Клієнт -- UC2
-Клієнт -- UC5
-Оператор -- UC5
-UC2 -- ПП
-UC13 -- ПП
-UC13 ..> UC5 : <<extend>>\n[замовлення оплачено]
-UC12 ..> UC5 : <<extend>>\n[замовлення в стані\n«готується» або «готово»]
+Customer -- UC1
+Customer -- UC9
+Customer -- UC2
+Customer -- UC5
+Operator -- UC5
+UC2 -- PP
+UC13 -- PP
+UC13 ..> UC5 : <<extend>>\n[order paid]
+UC12 ..> UC5 : <<extend>>\n[order in state\n"preparing" or "ready"]
 @enduml

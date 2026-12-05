@@ -21,7 +21,7 @@ NEW = {  # основа: (регулярний вираз, приклад деф
 }
 REJECTED = {"мінімальн": r"мінімальн\w*", "доступн": r"доступн\w*"}
 SUITES = ["chapters/ch04/code/frozen-uk/requirements_v2.json", "chapters/ch04/code/p42-uk/requirements_v3.json",
-          "chapters/ch04/code/p43/requirements_v4.json", "solutions/ch04/4.1/library/requirements_v2.json"]
+          "chapters/ch04/code/p43-uk/requirements_v4.json", "solutions/ch04/4.1/library/requirements_v2.json"]
 
 
 def hits(rx, suite):

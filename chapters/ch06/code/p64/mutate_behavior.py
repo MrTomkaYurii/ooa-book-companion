@@ -82,8 +82,8 @@ SCEN = ["с1_картка.json", "с2_готівка.json", "с3_мінсума.
 
 def ssd_oracle(d):
     out = run([T / "ssd_check.py", "--model", d / "domain_v5.puml", "--sm", P54 / "order_states_v5.puml",
-               "--ocl", d / "delivery_v3.ocl", "--uc", ROOT / "chapters/ch04/code/p43/uc_v3_client.puml",
-               ROOT / "chapters/ch04/code/p43/uc_v3_seller_courier.puml", "--specs", P54 / "uc_specs_v3.md",
+               "--ocl", d / "delivery_v3.ocl", "--uc", ROOT / "chapters/ch04/code/p43-uk/uc_v3_client.puml",
+               ROOT / "chapters/ch04/code/p43-uk/uc_v3_seller_courier.puml", "--specs", P54 / "uc_specs_v3.md",
                "--contracts", d / "contracts_v2.ct", "--ssd"] + [d / s for s in SSD] + ["--scenario"] +
               [d / s for s in SCEN])
     c = rules(out.split("Зауваження:")[-1])
