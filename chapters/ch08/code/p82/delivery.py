@@ -293,7 +293,7 @@ class Order:
 @dataclass(eq=False)
 class Customer:
     name: str
-    orders: list = field(default_factory=list)
+    order: list = field(default_factory=list)
 
     def place(self, merchant, items, address, method, clock, generator):
         """Creator of the order (table 8.6); the minimum amount is checked by Merchant (Expert)."""
@@ -305,7 +305,7 @@ class Customer:
         for t, q in items:
             o.add_item(t, q)
         o.assign_delivery(address)
-        self.orders.append(o)
+        self.order.append(o)
         return o
 
 

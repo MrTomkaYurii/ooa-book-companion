@@ -14,7 +14,7 @@ Detected only by contracts (not by tests A):
   [RS] Order.__init__ (line 194): removed: self.customer = customer — postcondition
   [RS] Order.__init__ (line 201): removed: self.created_at = clock.now() — invariant
   [RS] Order.currency (line 211): removed: return self.merchant.min_order.currency — invariant
-  [RS] Customer.place (line 308): removed: self.orders.append(o) — postcondition
+  [RS] Customer.place (line 308): removed: self.order.append(o) — postcondition
   [RS] System.execute (line 333): removed: self.clock.operation_step() — invariant
 
 Survived oracle C (in brackets the complementary checks that detected them; “—” survived oracle D too):
