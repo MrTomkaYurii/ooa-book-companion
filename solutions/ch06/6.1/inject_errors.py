@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.stdout.reconfigure(encoding="utf-8")
-BASE = (ROOT / "chapters/ch06/code/p61/order_process_v2.act").read_text(encoding="utf-8")
+BASE = (ROOT / "chapters/ch06/code/p61-uk/order_process_v2.act").read_text(encoding="utf-8")
 
 
 def sub(text, old, new, count=1):
@@ -41,7 +41,7 @@ MUT = {"Е1 неявне зʼєднання (прибрано злиття)": no
 def run(text):
     f = HERE / "_tmp.act"
     f.write_text(text, encoding="utf-8")
-    out = subprocess.run([sys.executable, str(ROOT / "tools/activity_check.py"), str(f), "--domain",
+    out = subprocess.run([sys.executable, str(ROOT / "tools/activity_check_uk.py"), str(f), "--domain",
                           str(ROOT / "chapters/ch05/code/p54-uk/domain_v4.puml"), "--sm",
                           str(ROOT / "chapters/ch05/code/p54-uk/order_states_v5.puml")], capture_output=True,
                          encoding="utf-8").stdout

@@ -57,7 +57,7 @@ for seed in (1, 2, 3):
     rec = ask(HERE, f"act_s{seed}", PROMPT, seed=seed, num_predict=4000)
     f = HERE / "runs" / f"act_s{seed}.act"
     f.write_text(code_block(rec["content"]), encoding="utf-8", newline="\n")
-    r = subprocess.run([sys.executable, str(ROOT / "tools/activity_check.py"), str(f), "--domain",
+    r = subprocess.run([sys.executable, str(ROOT / "tools/activity_check_uk.py"), str(f), "--domain",
                         str(P54 / "domain_v4.puml"), "--sm", str(P54 / "order_states_v5.puml")],
                        capture_output=True, encoding="utf-8")
     print(f"== прогін {seed} ({rec['eval_count']} токенів, {rec['done_reason']})")

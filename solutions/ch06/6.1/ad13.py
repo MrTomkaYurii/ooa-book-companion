@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
-from activity_check import parse  # noqa: E402
+from activity_check_uk import parse  # noqa: E402
 from glossary_check_uk import parts  # noqa: E402
 
 terms = [r["термін"] for r in csv.DictReader((ROOT / "chapters/ch05/code/p54-uk/glossary_v3.csv").open(encoding="utf-8"),
@@ -32,7 +32,7 @@ def ad13(model, n):
     return result
 
 
-for path in map(Path, sys.argv[1:] or [ROOT / "chapters/ch06/code/p61/order_process_v2.act"]):
+for path in map(Path, sys.argv[1:] or [ROOT / "chapters/ch06/code/p61-uk/order_process_v2.act"]):
     model = parse(path)
     print(path.name)
     for label, hit in ad13(model, 5):

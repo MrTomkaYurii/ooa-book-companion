@@ -1,24 +1,24 @@
-Діяльність: ВиконанняЗамовлення (контекст Замовлення); вузлів 29, потоків 30, доріжок 5, областей переривання 2
-Гра токенів: досяжних станів 124
-[так] АД1: зауважень 0
-[НІ ] АД2: зауважень 1
-      «Скасувати замовлення»: вхідних потоків 2 — неявне зʼєднання, дія чекатиме на всі
-[так] АД3: зауважень 0
-[НІ ] АД4: зауважень 2
-      мертве блокування; токени: «15 хв»→«Скасувати замовлення»
-      мертве блокування; токени: «скасувати»→«Скасувати замовлення»
-[НІ ] АД5: зауважень 3
-      «Скасувати замовлення»: вузол ніколи не спрацьовує
-      «Замовлення [скасовано]»: вузол ніколи не спрацьовує
-      кін2: вузол ніколи не спрацьовує
-[НІ ] АД6: зауважень 1
-      кін завершує діяльність, знищуючи 1 токен(и) незавершених гілок (станів з такою ситуацією: 15); приклад: ф1→«Призначити курʼєра», «Замовлення [доставлено]»→кін
-[НІ ] АД7: зауважень 1
-      кілька токенів на потоці (відсутня синхронізація): зʼ1→«Забрати замовлення (звірка коду)» ×2
-[так] АД8: зауважень 0
-[НІ ] АД9: зауважень 1
-      рішення р2: умови не покривають спосібОплати = гаманець; немає else — токен застрягне
-[НІ ] АД10: зауважень 1
-      Замовлення [готується] → [переданоКурʼєру]: переходу немає в автоматі («Замовлення [готується]» → «Замовлення [переданоКурʼєру]»)
-[інфо] переходів автомата, покритих діяльністю: 6 з 10; не покрито: готово→переданоКурʼєру, готово→скасовано, готується→готово, готується→скасовано
-Підсумок: зауважень 10
+Activity: OrderFulfilment (context Order); nodes 29, flows 30, lanes 5, interruptible regions 2
+Token game: reachable states 124
+[yes] AD1: findings 0
+[NO ] AD2: findings 1
+      "Cancel order": incoming flows 2 — implicit join, the action will wait for all of them
+[yes] AD3: findings 0
+[NO ] AD4: findings 2
+      deadlock; tokens: "15 min"→"Cancel order"
+      deadlock; tokens: "cancel"→"Cancel order"
+[NO ] AD5: findings 3
+      "Cancel order": the node never fires
+      "Order [cancelled]": the node never fires
+      fin2: the node never fires
+[NO ] AD6: findings 1
+      fin terminates the activity, destroying 1 token(s) of unfinished branches (states with such a situation: 15); example: f1→"Assign courier", "Order [delivered]"→fin
+[NO ] AD7: findings 1
+      several tokens on a flow (missing synchronisation): jm1→"Pick up order (code check)" ×2
+[yes] AD8: findings 0
+[NO ] AD9: findings 1
+      decision d2: the guards do not cover paymentMethod = wallet; no else — the token will get stuck
+[NO ] AD10: findings 1
+      Order [preparing] → [handedToCourier]: no such transition in the state machine ("Order [preparing]" → "Order [handedToCourier]")
+[info] state machine transitions covered by the activity: 6 of 10; not covered: preparing→cancelled, preparing→ready, ready→cancelled, ready→handedToCourier
+Summary: findings 10
