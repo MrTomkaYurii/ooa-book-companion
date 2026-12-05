@@ -1,43 +1,43 @@
-операція оформитиЗамовлення(клієнт : Клієнт, продавець : Продавець, позиції : Sequence(Tuple(товар : Товар, кількість : Integer)), адреса : Адреса, спосібОплати : СпосібОплати, балиСписано : Integer) : Замовлення
-  прецедент: UC1, кроки 3–5
-  вимоги: СВ-01, СВ-02
-  актор: Клієнт
-  зміни: Замовлення, ПозиціяЗамовлення, Доставка
-  подія: оформити
-  pre П1_непорожнє: позиції->notEmpty()
-  pre П2_одинПродавець: позиції->forAll(е | е.товар.продавець = продавець)
-  pre П3_кількістьДодатна: позиції->forAll(е | е.кількість > 0)
-  pre П4_мінімальнаСума: позиції->collect(е | е.товар.ціна.сума * е.кількість)->sum() >= продавець.мінімальнаСума.сума
-  pre П5_балівНедодатні: балиСписано >= 0
-  pre П6_максимальнаСума: балиСписано <= (позиції->collect(е | е.товар.ціна.сума * е.кількість)->sum()) * 0.3
-  pre П7_максимальніБали: балиСписано <= клієнт.балансБалів
-  ефект:
-    створити з : Замовлення
-    встановити з.номер := новийНомер()
-    встановити з.код := новийКод()
-    встановити з.часСтворення := тепер()
-    встановити з.спосібОплати := спосібОплати
-    встановити з.статус := СтатусЗамовлення::створено
-    звʼязати з.клієнт := клієнт
-    звʼязати з.продавець := продавець
-    для е in позиції:
-      створити п : ПозиціяЗамовлення
-      встановити п.кількість := е.кількість
-      встановити п.ціна := е.товар.ціна
-      звʼязати п.товар := е.товар
-      звʼязати з.позиції += п
-    створити д : Доставка
-    встановити д.адреса := адреса
-    встановити д.плановийЧас := черезХв(45)
-    звʼязати з.доставка := д
-    встановити з.балиСписано := балиСписано
-    встановити клієнт.балансБалів := клієнт.балансБалів - балиСписано
-    результат := з
-  post Q1_новеЗамовлення: result.oclIsNew() and result.статус = СтатусЗамовлення::створено
-  post Q2_позиціїЗкошика: result.позиції->size() = позиції->size()
-  post Q3_історичніЦіни: result.позиції->forAll(п | п.ціна.сума = п.товар.ціна.сума and п.ціна.валюта = п.товар.ціна.валюта)
-  post Q4_доставкаБезКурʼєра: result.доставка.адреса.місто = адреса.місто and result.доставка.адреса.вулиця = адреса.вулиця and result.доставка.адреса.будинок = адреса.будинок and result.доставка.курʼєр = null
-  post Q5_звʼязки: result.клієнт = клієнт and result.продавець = продавець and клієнт.замовлення->includes(result)
-  post Q6_балансБалів: клієнт.балансБалів = клієнт.балансБалів@pre - result.балиСписано
-  post Q7_балиСписано: result.балиСписано = балиСписано
-кінець
+operation placeOrder(customer : Customer, merchant : Merchant, items : Sequence(Tuple(product : Product, qty : Integer)), address : Address, paymentMethod : PaymentMethod, pointsRedeemed : Integer) : Order
+  use case: UC1, steps 3–5
+  requirements: SR-01, SR-02
+  actor: Customer
+  changes: Order, OrderItem, Delivery
+  event: place
+  pre R1_notEmpty: items->notEmpty()
+  pre R2_oneMerchant: items->forAll(e | e.product.merchant = merchant)
+  pre R3_positiveQty: items->forAll(e | e.qty > 0)
+  pre R4_minOrder: items->collect(e | e.product.price.total * e.qty)->sum() >= merchant.minOrder.total
+  pre R5_pointsNonNegative: pointsRedeemed >= 0
+  pre R6_limitOfTotal: pointsRedeemed <= (items->collect(e | e.product.price.total * e.qty)->sum()) * 0.3
+  pre R7_limitOfBalance: pointsRedeemed <= customer.pointsBalance
+  effect:
+    create o : Order
+    set o.number := newNumber()
+    set o.code := newCode()
+    set o.createdAt := now()
+    set o.paymentMethod := paymentMethod
+    set o.status := OrderStatus::created
+    link o.customer := customer
+    link o.merchant := merchant
+    for e in items:
+      create i : OrderItem
+      set i.qty := e.qty
+      set i.price := e.product.price
+      link i.product := e.product
+      link o.items += i
+    create d : Delivery
+    set d.address := address
+    set d.plannedTime := inMinutes(45)
+    link o.delivery := d
+    set o.pointsRedeemed := pointsRedeemed
+    set customer.pointsBalance := customer.pointsBalance - pointsRedeemed
+    result := o
+  post Q1_newOrder: result.oclIsNew() and result.status = OrderStatus::created
+  post Q2_itemsFromCart: result.items->size() = items->size()
+  post Q3_historicalPrices: result.items->forAll(i | i.price.total = i.product.price.total and i.price.currency = i.product.price.currency)
+  post Q4_deliveryWithoutCourier: result.delivery.address.city = address.city and result.delivery.address.street = address.street and result.delivery.address.building = address.building and result.delivery.courier = null
+  post Q5_links: result.customer = customer and result.merchant = merchant and customer.order->includes(result)
+  post Q6_pointsBalance: customer.pointsBalance = customer.pointsBalance@pre - result.pointsRedeemed
+  post Q7_pointsRedeemed: result.pointsRedeemed = pointsRedeemed
+end

@@ -1,21 +1,19 @@
-"""FOR UKRAINIAN TEXT: recorded experiment on the Ukrainian model, prompts and answers.
+"""Exercise 9.1-1. The pipeline of figure 9.1 for requirement SR-L1 ("bonus points"), one run per stage (t=0, seed 1).
 
-Завдання 9.1-1. Конвеєр рис. 9.1 для вимоги СВ-Л1 («бонусні бали»), по одному прогону на етап (t=0, зерно 1).
-
-Кожен наступний етап отримує артефакт, ПРИЙНЯТИЙ аналітиком (файли task1/accepted_*), а не сиру відповідь.
-  python task1.py <етап>      етап: glossary | model | ocl | contract | duties | code
+Every next stage receives the artifact ACCEPTED by the analyst (files task1/accepted_*), not the raw answer.
+  python task1.py <stage>      stage: glossary | model | ocl | contract | duties | code
 """
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "solutions/common"))
-sys.path.insert(0, str(ROOT / "chapters/ch09/code/p91-uk"))
+sys.path.insert(0, str(ROOT / "chapters/ch09/code/p91"))
 import llm  # noqa: E402
 import pipeline_demo as P  # noqa: E402
 
 HERE = Path(__file__).resolve().parent / "task1"
-REQ = (HERE / "reference.md").read_text(encoding="utf-8").split("**Вимога СВ-Л1.** ")[1].split("\n\n")[0]
+REQ = (HERE / "reference.md").read_text(encoding="utf-8").split("**Requirement SR-L1.** ")[1].split("\n\n")[0]
 
 
 def acc(name):
@@ -23,37 +21,37 @@ def acc(name):
 
 
 def prompt(stage):
-    model = f"Модель предметної області (PlantUML):\n```plantuml\n{P.MODEL_CORE}```\n"
+    model = f"Domain model (PlantUML):\n```plantuml\n{P.MODEL_CORE}```\n"
     if stage == "glossary":
-        return (f"{model}Нова вимога:\n{REQ}\n\nЗавдання: склади глосарій НОВИХ понять вимоги: таблиця "
-                "«термін | визначення | синоніми». Не додавай понять, яких немає у вимозі.")
+        return (f"{model}New requirement:\n{REQ}\n\nTask: compile a glossary of the NEW concepts of the requirement: a table "
+                "\"term | definition | synonyms\". Do not add concepts that are not in the requirement.")
     if stage == "model":
-        return (f"{model}Нова вимога:\n{REQ}\nПрийнятий глосарій:\n{acc('glossary.md')}\n\nЗавдання: запиши ЛИШЕ ЗМІНИ "
-                "моделі (нові атрибути, класи, асоціації) у тій самій нотації одним блоком ```plantuml```.")
-    full = (f"Модель предметної області (PlantUML):\n```plantuml\n{P.MODEL_CORE}```\n"
-            f"Прийняті зміни моделі:\n```plantuml\n{acc('model.puml') if stage != 'glossary' else ''}```\n"
-            "Сума замовлення — self.сумаЗначення (Integer, грн).\n")
+        return (f"{model}New requirement:\n{REQ}\nAccepted glossary:\n{acc('glossary.md')}\n\nTask: write ONLY THE CHANGES of "
+                "the model (new attributes, classes, associations) in the same notation as one ```plantuml``` block.")
+    full = (f"Domain model (PlantUML):\n```plantuml\n{P.MODEL_CORE}```\n"
+            f"Accepted model changes:\n```plantuml\n{acc('model.puml')}```\n"
+            "The order total is self.totalValue (UAH).\n")
     if stage == "ocl":
-        return (f"{full}Нова вимога:\n{REQ}\n\nЗавдання: запиши інваріанти OCL, що випливають з вимоги, одним блоком "
-                "```ocl``` у форматі\ncontext <Клас>\ninv <Імʼя>: <вираз>")
+        return (f"{full}New requirement:\n{REQ}\n\nTask: write the OCL invariants that follow from the requirement as one "
+                "```ocl``` block in the format\ncontext <Class>\ninv <Name>: <expression>")
     if stage == "contract":
-        return (f"{full}Прийняті інваріанти:\n```ocl\n{acc('inv.ocl')}```\nЧинний контракт (мова контрактів):\n```\n{P.OP}```\n"
-                f"Нова вимога:\n{REQ}\n\nЗавдання: перепиши контракт оформитиЗамовлення з урахуванням вимоги (новий "
-                "параметр, передумови, ефект). Повний контракт одним блоком ```.")
+        return (f"{full}Accepted invariants:\n```ocl\n{acc('inv.ocl')}```\nCurrent contract (contract language):\n```\n{P.OP}```\n"
+                f"New requirement:\n{REQ}\n\nTask: rewrite the contract of placeOrder taking the requirement into account (new "
+                "parameter, preconditions, effect). The full contract as one ``` block.")
     if stage == "duties":
-        return (f"{full}Прийнятий контракт:\n```\n{acc('contract.ct')}```\nНова вимога:\n{REQ}\n\n"
-                "Розподіли за GRASP нові обовʼязки: (1) перевірка ліміту списання; (2) зменшення балансу під час "
-                "оформлення; (3) нарахування балів після доставки; (4) повернення балів при скасуванні. Формат: "
-                "для кожного — рядок «Відправник -> Отримувач : повідомлення(аргументи)». Контролери прецедентів: "
-                "КонтролерОформлення, КонтролерДоставки, КонтролерСкасування.")
+        return (f"{full}Accepted contract:\n```\n{acc('contract.ct')}```\nNew requirement:\n{REQ}\n\n"
+                "Assign the new responsibilities by GRASP: (1) check of the redemption limit; (2) decrease of the balance "
+                "during checkout; (3) accrual of points after delivery; (4) return of points on cancellation. Format: "
+                "for each a line \"Sender -> Receiver : message(arguments)\". Use case controllers: "
+                "CheckoutController, DeliveryController, CancellationController.")
     if stage == "code":
-        return (f"Прийняті правила (інваріанти й контракт):\n```ocl\n{acc('inv.ocl')}```\n```\n{acc('contract.ct')}```\n"
-                f"Вимога:\n{REQ}\n\nНапиши на Python (лише стандартна бібліотека, суми — цілі гривні) функції:\n"
-                "accrued(сума) -> бали за доставлене замовлення\n"
-                "max_redeem(баланс, сума) -> найбільша кількість балів, яку можна списати\n"
-                "redeem(баланс, сума, бали) -> (новий_баланс, до_сплати); порушення правил — ValueError\n"
-                "cancel(баланс, списані) -> новий баланс після скасування\nОдин блок ```python```.")
-    raise SystemExit("невідомий етап")
+        return (f"Accepted rules (invariants and contract):\n```ocl\n{acc('inv.ocl')}```\n```\n{acc('contract.ct')}```\n"
+                f"Requirement:\n{REQ}\n\nWrite in Python (standard library only, amounts are whole UAH) the functions:\n"
+                "accrued(total) -> points for a delivered order\n"
+                "max_redeem(balance, total) -> the largest number of points that may be redeemed\n"
+                "redeem(balance, total, points) -> (new_balance, amount_to_pay); violation of the rules raises ValueError\n"
+                "cancel(balance, redeemed) -> the new balance after cancellation\nOne ```python``` block.")
+    raise SystemExit("unknown stage")
 
 
 sys.stdout.reconfigure(encoding="utf-8")

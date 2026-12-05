@@ -1,9 +1,9 @@
-Клієнт.Л1_баланс
-    допустимий: True
-    порушний (баланс -1, списано 61 з 200): False
-Замовлення.Л2_невідʼємні
-    допустимий: True
-    порушний (баланс -1, списано 61 з 200): True
-Замовлення.Л3_ліміт
-    допустимий: True
-    порушний (баланс -1, списано 61 з 200): False
+Customer.L1_balance
+    admissible: True
+    violating (balance -1, 61 redeemed of 200): False
+Order.L2_nonNegative
+    admissible: True
+    violating (balance -1, 61 redeemed of 200): True
+Order.L3_limit
+    admissible: True
+    violating (balance -1, 61 redeemed of 200): False

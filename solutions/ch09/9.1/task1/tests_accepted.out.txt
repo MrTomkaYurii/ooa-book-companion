@@ -1,13 +1,13 @@
-OK  нарахування 225 грн = 11
-OK  нарахування 19 грн = 0
-OK  нарахування 20 грн = 1
-OK  ліміт 30 % від 225 = 67 (вниз)
-OK  ліміт обмежений балансом
-OK  списання зменшує баланс
-OK  рівно 30 % дозволено
-OK  понад 30 % заборонено
-OK  понад баланс заборонено
-OK  відʼємні заборонено
-OK  0 балів дозволено
-OK  скасування повертає списані
+OK  accrual 225 UAH = 11
+OK  accrual 19 UAH = 0
+OK  accrual 20 UAH = 1
+OK  limit 30 % of 225 = 67 (rounded down)
+OK  limit bounded by the balance
+OK  redemption decreases the balance
+OK  exactly 30 % allowed
+OK  above 30 % forbidden
+OK  above the balance forbidden
+OK  negative forbidden
+OK  0 points allowed
+OK  cancellation returns the redeemed points
 12/12

@@ -1,5 +1,5 @@
-context Клієнт
-inv Л1_баланс: self.балансБалів >= 0
-context Замовлення
-inv Л2_невідʼємні: self.балиСписано >= 0
-inv Л3_ліміт: self.балиСписано * 10 <= self.сумаЗначення * 3
+context Customer
+inv L1_balance: self.pointsBalance >= 0
+context Order
+inv L2_nonNegative: self.pointsRedeemed >= 0
+inv L3_limit: self.pointsRedeemed * 10 <= self.totalValue * 3

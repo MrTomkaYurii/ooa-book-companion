@@ -1,6 +1,6 @@
-class Клієнт {
-  балансБалів : Integer
+class Customer {
+  pointsBalance : Integer
 }
-class Замовлення {
-  балиСписано : Integer
+class Order {
+  pointsRedeemed : Integer
 }

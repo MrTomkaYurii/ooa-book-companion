@@ -1,4 +1,4 @@
-"""Оракул етапу інваріантів: розбір, імена атрибутів і значення на двох знімках (допустимому і порушному)."""
+"""Oracle of the invariant stage: parsing, attribute names and values on two snapshots (admissible and violating)."""
 import copy
 import re
 import sys
@@ -7,33 +7,33 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "tools"))
-from model_evolution_uk import parse_domain  # noqa: E402
-from ssd_check_uk import Model, World, Evaluator, ocl_parse  # noqa: E402
+from model_evolution import parse_domain  # noqa: E402
+from ssd_check import Model, World, Evaluator, ocl_parse  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
-PUML = """class Клієнт {
-  балансБалів : Integer
+PUML = """class Customer {
+  pointsBalance : Integer
 }
-class Замовлення {
-  балиСписано : Integer
-  сумаЗначення : Integer
+class Order {
+  pointsRedeemed : Integer
+  totalValue : Integer
 }
-Клієнт "1" -- "0..*" Замовлення : оформлює >
+Customer "1" -- "0..*" Order : places >
 """
 tmp = Path(tempfile.mkdtemp()) / "m.puml"
 tmp.write_text(PUML, encoding="utf-8")
-model = Model(parse_domain(str(tmp)), ["Клієнт -- Замовлення : клієнт / замовлення"])
+model = Model(parse_domain(str(tmp)), ["Customer -- Order : customer / order"])
 
 
 def snap(balance, spent, total):
-    return {"обʼєкти": {"к1": {"клас": "Клієнт", "балансБалів": balance},
-                       "з1": {"клас": "Замовлення", "балиСписано": spent, "сумаЗначення": total}},
-            "звʼязки": [["з1", "клієнт", "к1"]]}
+    return {"objects": {"c1": {"class": "Customer", "pointsBalance": balance},
+                        "o1": {"class": "Order", "pointsRedeemed": spent, "totalValue": total}},
+            "links": [["o1", "customer", "c1"]]}
 
 
-# допустимий: було 80 балів, списано 60 з 200 грн, лишилося 20
-SNAPS = {"допустимий": snap(20, 60, 200), "порушний (баланс -1, списано 61 з 200)": snap(-1, 61, 200)}
+# admissible: the balance was 80 points, 60 redeemed of 200 UAH, 20 left
+SNAPS = {"admissible": snap(20, 60, 200), "violating (balance -1, 61 redeemed of 200)": snap(-1, 61, 200)}
 text = Path(sys.argv[1]).read_text(encoding="utf-8")
 ctx = None
 for line in text.splitlines():
@@ -49,5 +49,5 @@ for line in text.splitlines():
             ast = ocl_parse(m.group(2))
             res.append(f"{label}: {[bool(Evaluator(w).ev(ast, {'self': r})) for r in w.all_instances(ctx)][0]}")
         except Exception as e:  # noqa: BLE001
-            res.append(f"{label}: помилка {type(e).__name__}: {str(e)[:60]}")
+            res.append(f"{label}: error {type(e).__name__}: {str(e)[:60]}")
     print(f"{ctx}.{m.group(1)}\n    " + "\n    ".join(res))
