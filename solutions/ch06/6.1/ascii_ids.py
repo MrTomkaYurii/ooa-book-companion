@@ -1,14 +1,10 @@
-"""Exercise 6.1-4. A copy of the BPMN with Latin identifiers.
+"""Exercise 6.1-4. A copy of a BPMN file with Latin identifiers (element names are not changed).
 
-FOR UKRAINIAN TEXT: the exercise was run on the Ukrainian artefacts, so inputs and output stay Ukrainian.
+  python solutions/ch06/6.1/ascii_ids.py <input.bpmn> <output.bpmn>
 
-Завдання 6.1-4. Копія BPMN з латинськими ідентифікаторами (назви елементів не змінюються).
-
-  python solutions/ch06/6.1/ascii_ids.py <вхід.bpmn> <вихід.bpmn>
-
-Змінюються лише значення id, посилання на них (…Ref) та вміст flowNodeRef. Посилання, для яких немає
-елемента з таким id (messageRef на назву сигналу, dataObjectRef на неоголошений обʼєкт), лишаються
-посиланнями «в нікуди» — їх покаже перевірка.
+Only the values of id, references to them (…Ref) and the content of flowNodeRef are changed. References for which there
+is no element with such an id stay dangling — the check shows them. The transliteration table is for Cyrillic
+identifiers, which the Ukrainian export contains; the English export needs only the replacement of other characters.
 """
 import re
 import sys
@@ -34,4 +30,4 @@ for value in re.findall(r'\sid="([^"]+)"', text):
 text = re.sub(r'(\s(?:id|\w+Ref)=")([^"]+)(")', lambda m: m.group(1) + ids.get(m.group(2), ascii_id(m.group(2))) + m.group(3), text)
 text = re.sub(r"(<flowNodeRef>)([^<]+)(</flowNodeRef>)", lambda m: m.group(1) + ids.get(m.group(2), ascii_id(m.group(2))) + m.group(3), text)
 Path(sys.argv[2]).write_text(text, encoding="utf-8", newline="\n")
-print(f"ідентифікаторів перетворено: {sum(k != v for k, v in ids.items())} з {len(ids)}")
+print(f"identifiers converted: {sum(k != v for k, v in ids.items())} of {len(ids)}")

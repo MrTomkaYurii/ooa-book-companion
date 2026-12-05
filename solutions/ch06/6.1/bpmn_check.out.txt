@@ -1,13 +1,18 @@
-== оригінал, експортований activity_check.py
-order_process_v2.bpmn: прочитано; попереджень читання: 1
-   1 × unparsable content  detected line: 2 column: 2 nested error: illegal ID 
-   процес не прочитано — файл непридатний для bpmn-js
-== копія з латинськими ідентифікаторами
-ідентифікаторів перетворено: 34 з 68
-order_process_v2_ascii.bpmn: прочитано; попереджень читання: 8
+== original exported by activity_check.py
+order_process_v2.bpmn: read; reading warnings: 9
+   1 × unparsable content  detected line: 47 column: 4 nested error: duplicate ID 
    8 × unresolved reference 
-   елементи: BoundaryEvent 2, DataObjectReference 7, EndEvent 2, ExclusiveGateway 5, ParallelGateway 2, SequenceFlow 26, StartEvent 1, SubProcess 2, Task 13
-   потоків послідовності без джерела чи цілі: 0
-   потоків, що перетинають межу підпроцесу (заборонено BPMN): 4 [r1→a2] [a3→z1] [z1→a4] [a4→f1]
-   задач із кількома вхідними потоками (неявне злиття BPMN): 0
-   bpmn-auto-layout: фігур 34, ребер 0; доріжок у моделі 5, доріжок у розкладці 0
+   elements: BoundaryEvent 2, DataObjectReference 7, EndEvent 2, ExclusiveGateway 5, ParallelGateway 2, SequenceFlow 25, StartEvent 1, SubProcess 2, Task 13
+   sequence flows without a source or target: 0
+   flows crossing a subprocess boundary (forbidden by BPMN): 4 [d1→a2] [a3→j1] [j1→a4] [a4→f1]
+   tasks with several incoming flows (implicit BPMN merge): 0
+== copy with Latin identifiers
+identifiers converted: 1 of 67
+order_process_v2_ascii.bpmn: read; reading warnings: 9
+   1 × unparsable content  detected line: 47 column: 4 nested error: duplicate ID 
+   8 × unresolved reference 
+   elements: BoundaryEvent 2, DataObjectReference 7, EndEvent 2, ExclusiveGateway 5, ParallelGateway 2, SequenceFlow 25, StartEvent 1, SubProcess 2, Task 13
+   sequence flows without a source or target: 0
+   flows crossing a subprocess boundary (forbidden by BPMN): 4 [d1→a2] [a3→j1] [j1→a4] [a4→f1_]
+   tasks with several incoming flows (implicit BPMN merge): 0
+   bpmn-auto-layout: shapes 34, edges 0; lanes in the model 5, lanes in the layout 0

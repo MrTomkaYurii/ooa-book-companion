@@ -1,17 +1,17 @@
 order_process_v2.act
-   [так] Оформити замовлення                  Оформлення замовлення
-   [так] Оплатити онлайн                      Оплата готівкою
-   [так] Підтвердити платіж                   Платіжний провайдер, Підтвердження платежу
-   [так] Прийняти замовлення                  Оформлення замовлення, Прийняття продавцем
-   [НІ ] Приготувати і спакувати              
-   [так] Позначити готовим                    Позначення готовності
-   [так] Призначити курʼєра                   Звільнення курʼєра
-   [НІ ] Прибути до закладу                   
-   [так] Забрати замовлення (звірка коду)     Оформлення замовлення
-   [так] Доставити й звірити код              Доставка, Код замовлення
-   [так] Отримати готівку                     Оплата готівкою
-   [так] Підтвердити вручення                 Вручення, Підтвердження платежу
-   [так] Скасувати замовлення                 Оформлення замовлення, Скасування
-   N=4: проходять 11 з 13 дій
-   N=5: проходять 11 з 13 дій
-   N=6: проходять 11 з 13 дій
+   [yes] Place order                          Order placement
+   [NO ] Pay online                           
+   [yes] Confirm payment                      Cash payment, Payment confirmation
+   [yes] Accept order                         Acceptance by the merchant, Order placement
+   [NO ] Cook and pack                        
+   [yes] Mark ready                           Marking ready
+   [yes] Assign courier                       Courier release
+   [yes] Arrive at the venue                  Handover to the courier
+   [yes] Pick up order (code check)           Order code, Order placement
+   [yes] Deliver and check code               Delivery, Order code
+   [yes] Receive cash                         Cash payment
+   [yes] Confirm handover                     Handover, Payment confirmation
+   [yes] Cancel order                         Cancellation, Order placement
+   N=4: actions passing 11 of 13
+   N=5: actions passing 11 of 13
+   N=6: actions passing 11 of 13

@@ -1,24 +1,24 @@
-Еталон: А1–А5 — 0; Г1/Г2/Г3 — (0, 3, 4); спрацювань нових правил на еталоні: {'Р1': 0, 'Р2': 0, 'Р3': 0, 'Г4': 2, 'Г4у': 0}
-М11 хибне узагальнення Курʼєр --|> Клієнт
-   оракули книги: НЕ ВИЯВИЛИ (А=0, Г=(0, 3, 4))
-   Г4 клас «Клієнт» — синонім терміна Одержувач (Доставка)
-   Г4 клас «Доставка» — синонім терміна Відправлення (Доставка)
-М12 композиція замість асоціації Клієнт *-- Замовлення
-   оракули книги: НЕ ВИЯВИЛИ (А=0, Г=(0, 3, 4))
-   Р2 нова композиція Клієнт *-- Замовлення: підтвердьте, що Замовлення не існує без Клієнт
-   Г4 клас «Клієнт» — синонім терміна Одержувач (Доставка)
-   Г4 клас «Доставка» — синонім терміна Відправлення (Доставка)
-М13 подвійна асоціація Замовлення — Продавець
-   оракули книги: НЕ ВИЯВИЛИ (А=0, Г=(0, 3, 4))
-   Р3 між Замовлення і Продавець асоціацій: 2
-   Г4 клас «Клієнт» — синонім терміна Одержувач (Доставка)
-   Г4 клас «Доставка» — синонім терміна Відправлення (Доставка)
-М10 синонім замість терміна: Водій замість Курʼєр
-   оракули книги: НЕ ВИЯВИЛИ (А=0, Г=(0, 3, 2))
-   Г4 клас «Клієнт» — синонім терміна Одержувач (Доставка)
-   Г4 клас «Доставка» — синонім терміна Відправлення (Доставка)
-   Г4 клас «Водій» — синонім терміна Курʼєр (Доставка)
-   Г4у клас «Водій» — синонім терміна Курʼєр (Доставка)
-Г4 на інших моделях кейсу:
-   domain_v3.puml: Г4 — 2, Г4у — 0
-   domain_v4.puml: Г4 — 2, Г4у — 0
+Reference: A1–A5 — 0; G1/G2/G3 — (0, 3, 4); hits of the new rules on the reference: {'R1': 0, 'R2': 0, 'R3': 0, 'G4': 2, 'G4u': 0}
+M11 false generalisation Courier --|> Customer
+   oracles of the book: NOT DETECTED (A=0, G=(0, 3, 4))
+   G4 class «Customer» is a synonym of the term Recipient (Delivery)
+   G4 class «Delivery» is a synonym of the term Shipment (Delivery)
+M12 composition instead of the association Customer *-- Order
+   oracles of the book: NOT DETECTED (A=0, G=(0, 3, 4))
+   R2 new composition Customer *-- Order: confirm that Order does not exist without Customer
+   G4 class «Customer» is a synonym of the term Recipient (Delivery)
+   G4 class «Delivery» is a synonym of the term Shipment (Delivery)
+M13 double association Order — Merchant
+   oracles of the book: NOT DETECTED (A=0, G=(0, 3, 4))
+   R3 associations between Merchant and Order: 2
+   G4 class «Customer» is a synonym of the term Recipient (Delivery)
+   G4 class «Delivery» is a synonym of the term Shipment (Delivery)
+M10 synonym instead of the term: Driver instead of Courier
+   oracles of the book: NOT DETECTED (A=0, G=(0, 3, 2))
+   G4 class «Customer» is a synonym of the term Recipient (Delivery)
+   G4 class «Delivery» is a synonym of the term Shipment (Delivery)
+   G4 class «Driver» is a synonym of the term Courier (Delivery)
+   G4u class «Driver» is a synonym of the term Courier (Delivery)
+G4 on other models of the case:
+   domain_v3.puml: G4 — 2, G4u — 0
+   domain_v4.puml: G4 — 2, G4u — 0
