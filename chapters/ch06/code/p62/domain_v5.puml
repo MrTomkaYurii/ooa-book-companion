@@ -89,7 +89,7 @@ class Address <<dataType>> {
   building : String
 }
 class Money <<dataType>> {
-  amount : Real
+  total : Real
   currency : String
 }
 class DateTime <<dataType>> {

@@ -5,7 +5,7 @@
   </elementImport>
   <packagedElement xmi:type="uml:Package" xmi:id="_Em0aAvA8EfGRLID5apg_0w" name="DomainModel">
     <packagedElement xmi:type="uml:DataType" xmi:id="_Em0aA_A8EfGRLID5apg_0w" name="Money">
-      <ownedAttribute xmi:id="_Em0aBPA8EfGRLID5apg_0w" name="amount">
+      <ownedAttribute xmi:id="_Em0aBPA8EfGRLID5apg_0w" name="total">
         <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
         <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Em0aBfA8EfGRLID5apg_0w" value="1"/>
         <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Em0aBvA8EfGRLID5apg_0w" value="1"/>

@@ -40,7 +40,7 @@ enum OrderStatus <<enumeration>> {
   cancelled
 }
 class Money <<dataType>> {
-  amount : Real
+  total : Real
   currency : String
 }
 
