@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
 from glossary_check_uk import stems_of  # noqa: E402
 
-P43, P51 = ROOT / "chapters/ch04/code/p43-uk", ROOT / "chapters/ch05/code/p51"
+P43, P51 = ROOT / "chapters/ch04/code/p43-uk", ROOT / "chapters/ch05/code/p51-uk"
 BOILERPLATE = [
     r"^(Рівень|Основний актор|Зацікавлені сторони та інтереси|Передумови|Мінімальні гарантії|Гарантії успіху|"
     r"Тригер|Основний сценарій|Розширення|Вимоги):",

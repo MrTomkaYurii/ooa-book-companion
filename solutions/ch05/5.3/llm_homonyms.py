@@ -1,14 +1,10 @@
-"""Exercise 5.3-6. An LLM looks for homonyms in the requirement texts of two services.
+"""Exercise 5.3-6. An LLM looks for homonyms in the requirement texts of two services; comparison with table 5.23.
 
-FOR UKRAINIAN TEXT: the experiment was run on Ukrainian requirement texts, so the inputs, prompt and output stay Ukrainian.
+  python solutions/ch05/5.3/llm_homonyms.py     - 3 runs (cache in runs/)
 
-Завдання 5.3-6. LLM шукає омоніми в текстах вимог двох служб; порівняння з табл. 5.23.
-
-  python solutions/ch05/5.3/llm_homonyms.py     — 3 прогони (кеш у runs/)
-
-Тексти двох служб складено для досліду (файли requirements_logistics.txt і requirements_finance.txt):
-вони природною мовою вживають слова табл. 5.23 у значеннях відповідних контекстів «Доставка» і «Платежі»,
-не пояснюючи значень. Тому дослід перевіряє виявлення омонімії за вживанням, а не за визначеннями.
+The texts of the two services were written for the experiment (requirements_logistics.txt and requirements_finance.txt):
+they use the words of table 5.23 naturally, in the senses of the contexts Delivery and Payments, without explaining
+them. So the experiment checks detection of homonymy by usage, not by definitions.
 """
 import json
 import sys
@@ -21,47 +17,47 @@ from llm import ask, code_block  # noqa: E402
 
 logistics = (HERE / "requirements_logistics.txt").read_text(encoding="utf-8")
 finance = (HERE / "requirements_finance.txt").read_text(encoding="utf-8")
-PROMPT = f"""Нижче вимоги двох служб однієї платформи замовлення та доставки їжі. Знайди терміни, які обидві
-служби вживають у РІЗНИХ значеннях. Для кожного вкажи значення в кожній службі й по одній цитаті з кожного
-тексту (дослівно). Не включай термінів, значення яких збігається.
-Відповідь — лише JSON-масив [{{"термін": "...", "логістика": "...", "фінанси": "...",
-"цитата_логістики": "...", "цитата_фінансів": "..."}}] в блоці ```.
+PROMPT = f"""Below are the requirements of two services of one food ordering and delivery platform. Find the terms that
+both services use in DIFFERENT meanings. For each give the meaning in each service and one quotation from each text
+(verbatim). Do not include terms whose meanings coincide.
+Answer only with a JSON array [{{"term": "...", "logistics": "...", "finance": "...",
+"logistics_quote": "...", "finance_quote": "..."}}] in a ``` block.
 
-== Служба логістики
+== Logistics service
 {logistics}
-== Фінансова служба
+== Finance service
 {finance}"""
 
-# табл. 5.23: терміни, що мають значення і в «Доставці», і в «Платежах», або наведені як конфлікт
-TABLE = {"замовлення": "Доставка: доручення доставити; Платежі: призначення платежу, сума",
-         "клієнт": "Доставка: одержувач; Платежі: платник",
-         "статус": "Доставка: етап доставки; Платежі: ініційовано/підтверджено/повернено"}
-OTHER = {"товар": "лише Доставка (у Платежів «—»)", "адреса": "лише Доставка", "ціна": "лише Платежі", "сума": "лише Платежі"}
+# table 5.23: terms that have a meaning both in Delivery and in Payments, or are given as a conflict
+TABLE = {"order": "Delivery: an instruction to deliver; Payments: purpose of a payment, amount",
+         "customer": "Delivery: recipient; Payments: payer",
+         "status": "Delivery: stage of delivery; Payments: initiated/confirmed/declined/refunded"}
+OTHER = {"product": "Delivery only", "address": "Delivery only", "price": "Payments only", "amount": "Payments only"}
 
 
 def key(term):
-    t = term.lower().replace("'", "ʼ")
+    t = term.lower()
     return next((k for k in [*TABLE, *OTHER] if t.startswith(k[:5])), t)
 
 
-norm = lambda s: " ".join(s.lower().replace("«", "").replace("»", "").split()).strip(" .")
+norm = lambda s: " ".join(s.lower().replace('"', "").split()).strip(" .")
 for seed in (1, 2, 3):
     rec = ask(HERE, f"homonyms_s{seed}", PROMPT, seed=seed)
     items = json.loads(code_block(rec["content"]))
-    found = [key(i["термін"]) for i in items]
-    print(f"== прогін {seed}: термінів {len(items)}")
-    print(f"   з конфліктів табл. 5.23 для цих двох служб: {len(set(found) & set(TABLE))} з {len(TABLE)}; "
-          f"пропущено: {', '.join(sorted(set(TABLE) - set(found))) or 'немає'}")
+    found = [key(i["term"]) for i in items]
+    print(f"== run {seed}: terms {len(items)}")
+    print(f"   of the conflicts of table 5.23 for these two services: {len(set(found) & set(TABLE))} of {len(TABLE)}; "
+          f"missed: {', '.join(sorted(set(TABLE) - set(found))) or 'none'}")
     fake = 0
     for i in items:
-        a = norm(i.get("цитата_логістики", ""))
-        b = norm(i.get("цитата_фінансів", ""))
+        a = norm(i.get("logistics_quote", ""))
+        b = norm(i.get("finance_quote", ""))
         ok_a, ok_b = bool(a) and a in norm(logistics), bool(b) and b in norm(finance)
         fake += not (ok_a and ok_b)
-        k = key(i["термін"])
-        tag = "табл. 5.23" if k in TABLE else "інший рядок табл. 5.23" if k in OTHER else "поза таблицею"
-        print(f"   [{tag}] {i['термін']}: цитати дослівні — логістика {'так' if ok_a else 'НІ'}, фінанси "
-              f"{'так' if ok_b else 'НІ'}")
-        print(f"        логістика: {i.get('логістика', '')[:110]}")
-        print(f"        фінанси:   {i.get('фінанси', '')[:110]}")
-    print(f"   записів з недослівною цитатою: {fake}")
+        k = key(i["term"])
+        tag = "table 5.23" if k in TABLE else "another row of table 5.23" if k in OTHER else "outside the table"
+        print(f"   [{tag}] {i['term']}: quotations verbatim: logistics {'yes' if ok_a else 'NO'}, finance "
+              f"{'yes' if ok_b else 'NO'}")
+        print(f"        logistics: {i.get('logistics', '')[:110]}")
+        print(f"        finance:   {i.get('finance', '')[:110]}")
+    print(f"   records with a non-verbatim quotation: {fake}")

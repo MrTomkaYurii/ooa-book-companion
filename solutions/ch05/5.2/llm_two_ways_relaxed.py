@@ -1,14 +1,10 @@
-"""Exercise 5.2-4. A second, lenient evaluation of the same answers.
-
-FOR UKRAINIAN TEXT: the experiment was run for a Ukrainian description, so the inputs, matching rules and output stay Ukrainian.
-
-Завдання 5.2-4, друга оцінка тих самих відповідей: синтаксис і поблажливе зіставлення.
+"""Exercise 5.2-4, a second evaluation of the same answers: syntax and lenient matching.
 
   python solutions/ch05/5.2/llm_two_ways_relaxed.py
 
-Поблажливо: назви з пробілами чи дефісом зливаються в одне слово («Позиція замовлення» → ПозиціяЗамовлення),
-а слова опису зводяться до термінів еталона: Ресторан(-партнер) → Продавець, Страва → Товар,
-Позиція → ПозиціяЗамовлення. Атрибути порівнюються без пробілів і регістру.
+Lenient: names with spaces or hyphens are merged into one word ("Order item" -> OrderItem), and words of the
+description are reduced to the terms of the reference: (Partner) Restaurant -> Merchant, Dish -> Product,
+Item/OrderLine -> OrderItem, Seller -> Merchant. Attributes are compared ignoring spaces and case.
 """
 import os
 import re
@@ -24,7 +20,8 @@ sys.stdout.reconfigure(encoding="utf-8")
 from llm_two_ways import GOLD, elements, prf  # noqa: E402
 
 JAR = Path(os.environ.get("OOA_TOOLCHAINS", ROOT.parent / "tools" / "vendor")) / "plantuml.jar"
-RENAME = {"ресторанпартнер": "продавець", "ресторан": "продавець", "страва": "товар", "позиція": "позиціязамовлення"}
+RENAME = {"partnerrestaurant": "merchant", "restaurant": "merchant", "seller": "merchant", "dish": "product",
+          "item": "orderitem", "orderline": "orderitem"}
 
 
 def canon(name):
@@ -61,13 +58,13 @@ def fold(parts):
 
 
 gold = fold(elements(GOLD))
-print(f"{'прогін':<13}{'PlantUML':<10}" + "".join(f"{k + ' P/R/F1':<22}" for k in ("класи", "атрибути", "асоціації")))
-for title, prefix in (("одним", "single"), ("поетапно", "staged")):
+print(f"{'run':<13}{'PlantUML':<10}" + "".join(f"{k + ' P/R/F1':<22}" for k in ("classes", "attributes", "associations")))
+for title, prefix in (("single", "single"), ("staged", "staged")):
     sums = [0, 0, 0]
     for seed in (1, 2, 3):
         path = HERE / "runs" / f"{prefix}_s{seed}.puml"
         cells = [prf(f, g) for f, g in zip(fold(elements(normalised(path))), gold)]
         sums = [s + c[2] for s, c in zip(sums, cells)]
-        print(f"{title + ' ' + str(seed):<13}{'так' if renders(path) else 'НІ':<10}"
+        print(f"{title + ' ' + str(seed):<13}{'yes' if renders(path) else 'NO':<10}"
               + "".join(f"{f'{p:.2f}/{r:.2f}/{f:.2f}':<22}" for p, r, f in cells))
-    print(f"{title} середнє F1: " + "; ".join(f"{s / 3:.2f}" for s in sums))
+    print(f"{title} mean F1: " + "; ".join(f"{s / 3:.2f}" for s in sums))

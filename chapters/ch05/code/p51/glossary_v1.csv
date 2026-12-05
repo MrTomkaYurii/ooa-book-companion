@@ -1,20 +1,20 @@
-термін;вид;визначення;синоніми;контекст;джерело;статус;елемент_моделі
-Замовлення;клас;Це коли клієнт замовляє їжу в продавця;кошик;Замовлення;документ: опис продукту;погоджено;клас:Замовлення
-ПозиціяЗамовлення;клас;Рядок замовлення з товаром, кількістю і ціною на момент оформлення;;Замовлення;документ: опис продукту;погоджено;клас:ПозиціяЗамовлення
-Товар;клас;Страва або напій, який продавець пропонує в каталозі за поточною ціною;страва;Каталог;документ: опис продукту;погоджено;клас:Товар
-Продавець;клас;Заклад, що продає товари через платформу;ресторан;Каталог;документ: опис продукту;погоджено;клас:Продавець
-Клієнт;клас;Користувач, який замовляє;покупець;Клієнти;документ: опис продукту;погоджено;клас:Клієнт
-Курʼєр;клас;Виконавець доставок, що працює змінами;водій;Доставка;інтервʼю: експлуатація;погоджено;клас:Курʼєр
-Доставка;клас;Доставка замовлення клієнту;;Доставка;документ: опис продукту;погоджено;клас:Доставка
-Платіж;клас;Оплата замовлення;оплата;Платежі;документ: опис продукту;погоджено;клас:Платіж
-Мінімальна сума;атрибут;Найменша сума замовлення, яку продавець погоджується прийняти;;Каталог;вимога: СВ-16;погоджено;атрибут:Продавець.мінімальнаСума
-Статус замовлення;атрибут;Поточний стан замовлення;;Замовлення;вимога: СВ-10;погоджено;атрибут:Замовлення.статус
-Сума замовлення;атрибут;Сума всіх позицій;;Замовлення;модель: domain_v2;погоджено;атрибут:Замовлення.сума
-Фактичний час доставки;атрибут;Момент вручення замовлення клієнту, зафіксований підтвердженням курʼєра;;Доставка;вимога: СВ-11;погоджено;атрибут:Доставка.фактичнийЧас
-Готується;стан;Стан замовлення, у якому воно готується;;Замовлення;модель: автомат;погоджено;стан:готується
-Готово;стан;Замовлення приготовлене;;Замовлення;вимога: СВ-24;запропоновано;стан:готово
-Скасування;процес;Скасування замовлення;;Замовлення;вимога: СВ-05;погоджено;перехід:оплачено->скасовано
-Компенсація;процес;Достатня виплата продавцю тощо;;Платежі;вимога: СВ-07;запропоновано;
-Рейтинг курʼєра;атрибут;Середня оцінка курʼєра клієнтами за останні 30 днів;;Доставка;LLM;запропоновано;
-Швидка доставка;процес;Доставка, що виконується якнайшвидше;експрес;Доставка;LLM;запропоновано;
-Програма лояльності;клас;Система нарахування балів постійним клієнтам;бонуси;Клієнти;LLM;запропоновано;
+term;kind;definition;synonyms;context;source;status;model_element
+Order;class;This is when a customer orders food from a merchant;cart;Orders;document: product description;agreed;class:Order
+OrderItem;class;A line of an order with a product, quantity and the price at the moment of placing;;Orders;document: product description;agreed;class:OrderItem
+Product;class;A dish or drink that a merchant offers in the catalog at the current price;dish;Catalog;document: product description;agreed;class:Product
+Merchant;class;A merchant that sells products through the platform;restaurant;Catalog;document: product description;agreed;class:Merchant
+Customer;class;A user who places an order;buyer;Customers;document: product description;agreed;class:Customer
+Courier;class;A performer of deliveries who works in shifts;driver;Delivery;interview: operations;agreed;class:Courier
+Delivery;class;Delivery of an order to a customer;;Delivery;document: product description;agreed;class:Delivery
+Payment;class;Payment for an order;settlement;Payments;document: product description;agreed;class:Payment
+Minimum amount;attribute;The smallest order amount that a merchant agrees to accept;;Catalog;requirement: SR-16;agreed;attribute:Merchant.minOrder
+Order status;attribute;The current state of an order;;Orders;requirement: SR-10;agreed;attribute:Order.status
+Order total;attribute;The sum of all items;;Orders;model: domain_v2;agreed;attribute:Order.total
+Actual delivery time;attribute;The moment the order is handed to the customer, recorded by the courier's confirmation;;Delivery;requirement: SR-11;agreed;attribute:Delivery.actualTime
+Preparing;state;The state of an order in which it is being prepared;;Orders;model: state machine;agreed;state:preparing
+Ready;state;A cooked order;;Orders;requirement: SR-24;proposed;state:ready
+Cancellation;process;Cancellation of an order;;Orders;requirement: SR-05;agreed;transition:paid->cancelled
+Compensation;process;A sufficient payment to the merchant and so on;;Payments;requirement: SR-07;proposed;
+Courier rating;attribute;The average mark given to a courier by customers over the last 30 days;;Delivery;LLM;proposed;
+Express shipping;process;Shipping carried out as quickly as possible;express;Delivery;LLM;proposed;
+Loyalty program;class;A system of awarding points to regular customers;bonuses;Customers;LLM;proposed;

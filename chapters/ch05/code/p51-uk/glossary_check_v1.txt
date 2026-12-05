@@ -1,0 +1,63 @@
+Glossary: glossary_v1.csv; terms 19; sentences in the texts 364
+[yes] GR1: findings 0
+[NO ] GR2: findings 3
+      Замовлення: the definition is not genus-differentia: "Це коли клієнт замовляє їжу в продавця"
+      Доставка: the definition is not genus-differentia: "Доставка замовлення клієнту"
+      Скасування: the definition is not genus-differentia: "Скасування замовлення"
+[NO ] GR3: findings 7
+      Замовлення: the term is defined through itself
+      Продавець: the term is defined through itself
+      Доставка: the term is defined through itself
+      Готується: the term is defined through itself
+      Скасування: the term is defined through itself
+      Замовлення ↔ Клієнт: terms are defined through each other
+      Продавець ↔ Товар: terms are defined through each other
+[NO ] GR4: findings 3
+      Замовлення: pronoun without an antecedent: "це"
+      Компенсація: vague adverbs and adjectives: "достатня"
+      Компенсація: open-ended list: "тощо"
+[NO ] GR5: findings 3
+      Замовлення: synonym "кошик" occurs in the texts (4 times) — replace with the term or check whether it really is a synonym
+      Товар: synonym "страва" occurs in the texts (1 times) — replace with the term or check whether it really is a synonym
+      Платіж: synonym "оплата" occurs in the texts (13 times) — replace with the term or check whether it really is a synonym
+[NO ] GR6: findings 29
+      Клієнт.імʼя: model attribute without a glossary term
+      Клієнт.телефон: model attribute without a glossary term
+      Замовлення.номер: model attribute without a glossary term
+      Замовлення.створено: model attribute without a glossary term
+      ПозиціяЗамовлення.кількість: model attribute without a glossary term
+      ПозиціяЗамовлення.ціна: model attribute without a glossary term
+      Товар.назва: model attribute without a glossary term
+      Товар.ціна: model attribute without a glossary term
+      Продавець.назва: model attribute without a glossary term
+      Продавець.адреса: model attribute without a glossary term
+      Платіж.сума: model attribute without a glossary term
+      Платіж.час: model attribute without a glossary term
+      Платіж.спосіб: model attribute without a glossary term
+      Доставка.адреса: model attribute without a glossary term
+      Доставка.плановийЧас: model attribute without a glossary term
+      Курʼєр.імʼя: model attribute without a glossary term
+      Курʼєр.транспорт: model attribute without a glossary term
+      створено: model state without a glossary term
+      оформити: model event without a glossary term
+      оплачено: model state without a glossary term
+      платіжПідтверджено: model event without a glossary term
+      скасовано: model state without a glossary term
+      скасувати: model event without a glossary term
+      продавецьПрийняв: model event without a glossary term
+      продавецьПозначивГотовим: model event without a glossary term
+      переданоКурʼєру: model state without a glossary term
+      курʼєрЗабрав: model event without a glossary term
+      доставлено: model state without a glossary term
+      підтвердитиДоставку: model event without a glossary term
+[NO ] GR7: findings 2
+      Рейтинг курʼєра: absent from the project texts and not linked to the model
+      Програма лояльності: absent from the project texts and not linked to the model
+[NO ] GR8: findings 5
+      Готово: source "вимога: СВ-24", status "запропоновано" — expert confirmation needed
+      Компенсація: source "вимога: СВ-07", status "запропоновано" — expert confirmation needed
+      Рейтинг курʼєра: source "LLM", status "запропоновано" — expert confirmation needed
+      Швидка доставка: source "LLM", status "запропоновано" — expert confirmation needed
+      Програма лояльності: source "LLM", status "запропоновано" — expert confirmation needed
+[info] GR9 frequent stems of the texts outside the glossary (candidates, ≥ 6 uses): суму… (16), оформ… (11), перед… (9), підтв… (9), опера… (8), підтр… (7), подія… (7), приго… (6), прова… (6), сторо… (6), успіх… (6)
+Summary: findings 52

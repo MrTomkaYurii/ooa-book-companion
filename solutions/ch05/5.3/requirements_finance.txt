@@ -1,7 +1,7 @@
-Замовлення в платіжному запиті задає призначення платежу і суму до списання.
-Одне замовлення може мати кілька спроб списання, але не більше однієї успішної.
-Клієнт проходить перевірку власника картки; чек надсилається клієнту на пошту.
-Якщо клієнт оскаржує списання, відкривається спір із провайдером.
-Статус стає підтвердженим лише після повідомлення провайдера, а після повернення коштів змінюється знову.
-Сума до списання враховує валюту, комісію провайдера і повернення.
-Звіт про розрахунки формується щодня о 23:00.
+The order in a payment request defines the purpose of the payment and the amount to charge.
+One order may have several charge attempts, but no more than one successful one.
+The customer passes the cardholder check; the receipt is sent to the customer by e-mail.
+If the customer disputes a charge, a dispute with the provider is opened.
+The status becomes confirmed only after the provider's message, and after a refund it changes again.
+The amount to charge takes into account the currency, the provider's commission and refunds.
+The settlement report is generated daily at 23:00.

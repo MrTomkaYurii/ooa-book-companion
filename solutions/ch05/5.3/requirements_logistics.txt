@@ -1,7 +1,7 @@
-Замовлення створюється диспетчерською, щойно надійшло повідомлення про оплату, і закривається після вручення.
-Кожному замовленню призначають одного курʼєра і вікно доставки.
-Клієнт приймає пакунок біля дверей і називає код; клієнтом може бути родич або колега того, хто купував.
-Якщо клієнт не відповідає 10 хвилин, курʼєр фіксує невдалу спробу.
-Статус змінюється, коли курʼєр отримує пакунок, виїжджає і вручає його.
-Товар перевозять у термосумці; для товару, що тане, потрібен термобокс.
-Адреса містить підʼїзд, поверх і коментар для курʼєра.
+An order is created by dispatch as soon as a payment notice arrives, and is closed after handing over.
+Each order is assigned one courier and a delivery window.
+The customer receives the parcel at the door and gives the code; the customer may be a relative or colleague of the person who bought.
+If the customer does not respond for 10 minutes, the courier records a failed attempt.
+The status changes when the courier receives the parcel, leaves and hands it over.
+The product is carried in a thermal bag; a product that melts needs a thermal box.
+The address contains the entrance, floor and a comment for the courier.
