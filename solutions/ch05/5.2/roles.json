@@ -1,8 +1,8 @@
 {
- "roles": {"Замовлення.ПозиціяЗамовлення": "позиції", "ПозиціяЗамовлення.Замовлення": "замовлення",
-  "Замовлення.Платіж": "платежі", "Клієнт.Замовлення": "замовлення", "Клієнт.Відгук": "відгуки",
-  "Продавець.Товар": "товари", "Продавець.Замовлення": "замовлення", "Курʼєр.Доставка": "доставки",
-  "Замовлення.ЗастосуванняПромокоду": "застосування", "Промокод.ЗастосуванняПромокоду": "застосування"},
- "types": {"Гроші": "Real"},
+ "roles": {"Order.OrderItem": "items", "OrderItem.Order": "order",
+  "Order.Payment": "payments", "Customer.Order": "orders", "Customer.Review": "reviews",
+  "Merchant.Product": "products", "Merchant.Order": "orders", "Courier.Delivery": "deliveries",
+  "Order.PromoApplication": "applications", "PromoCode.PromoApplication": "applications"},
+ "types": {"Money": "Real"},
  "extra_attributes": []
 }

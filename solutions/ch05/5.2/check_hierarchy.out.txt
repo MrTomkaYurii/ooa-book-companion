@@ -1,21 +1,21 @@
-fig5_4_llm_errors.puml: А1–А5 — 18; узагальнень 2; Н100 — 1
-   [Н100] порожня ієрархія «Платіж» ← ОплатаКарткою, ОплатаГотівкою: ймовірно, перелічення
-legit_empty.puml: А1–А5 — 0; узагальнень 2; Н100 — 1
-   [Н100] підклас «АлкогольнийНапій» надкласу «Товар» без власних атрибутів і асоціацій
-abstract_roles.puml: А1–А5 — 0; узагальнень 3; Н100 — 1
-   [Н100] порожня ієрархія «Спосіб» ← Картка, Гаманець, Готівка: ймовірно, перелічення
-fig5_1_domain_model.puml: А1–А5 — 0; узагальнень 0; Н100 — 0
-domain_reviews.puml: А1–А5 — 0; узагальнень 0; Н100 — 0
-fig1_7_lsp_payments.puml: А1–А5 — 12; узагальнень 5; Н100 — 1
-   [Н100] підклас «ОплатаГотівкою» надкласу «Оплата» без власних атрибутів і асоціацій
-fig1_8_couriers.puml: А1–А5 — 3; узагальнень 9; Н100 — 3
-   [Н100] порожня ієрархія «ПішийКурʼєр» ← ШтатнийПішийКурʼєр, ПозаштатнийПішийКурʼєр: ймовірно, перелічення
-   [Н100] порожня ієрархія «ВелоКурʼєр» ← ШтатнийВелоКурʼєр, ПозаштатнийВелоКурʼєр: ймовірно, перелічення
-   [Н100] порожня ієрархія «АвтоКурʼєр» ← ШтатнийАвтоКурʼєр, ПозаштатнийАвтоКурʼєр: ймовірно, перелічення
-fig1_8a_couriers.puml: А1–А5 — 3; узагальнень 9; Н100 — 3
-   [Н100] порожня ієрархія «ПішийКурʼєр» ← ШтатнийПішийКурʼєр, ПозаштатнийПішийКурʼєр: ймовірно, перелічення
-   [Н100] порожня ієрархія «ВелоКурʼєр» ← ШтатнийВелоКурʼєр, ПозаштатнийВелоКурʼєр: ймовірно, перелічення
-   [Н100] порожня ієрархія «АвтоКурʼєр» ← ШтатнийАвтоКурʼєр, ПозаштатнийАвтоКурʼєр: ймовірно, перелічення
-fig1_8b_couriers.puml: А1–А5 — 9; узагальнень 2; Н100 — 1
-   [Н100] порожня ієрархія «УмовиСпівпраці» ← Штатна, Позаштатна: ймовірно, перелічення
-fig1_3_oop_classes.puml: А1–А5 — 25; узагальнень 2; Н100 — 0
+fig5_4_llm_errors.puml: A1–A5 — 18; generalisations 2; W100 — 1
+   [W100] empty hierarchy «Payment» ← CardPayment, CashPayment: probably an enumeration
+legit_empty.puml: A1–A5 — 0; generalisations 2; W100 — 1
+   [W100] subclass «AlcoholicDrink» of «Product» has no attributes or associations of its own
+abstract_roles.puml: A1–A5 — 0; generalisations 3; W100 — 1
+   [W100] empty hierarchy «Method» ← Card, Wallet, Cash: probably an enumeration
+fig5_1_domain_model.puml: A1–A5 — 0; generalisations 0; W100 — 0
+domain_reviews.puml: A1–A5 — 0; generalisations 0; W100 — 0
+fig1_7_lsp_payments.puml: A1–A5 — 9; generalisations 5; W100 — 1
+   [W100] subclass «CashPayment» of «Payment» has no attributes or associations of its own
+fig1_8_couriers.puml: A1–A5 — 3; generalisations 9; W100 — 3
+   [W100] empty hierarchy «FootCourier» ← FullTimeFootCourier, FreelanceFootCourier: probably an enumeration
+   [W100] empty hierarchy «BikeCourier» ← FullTimeBikeCourier, FreelanceBikeCourier: probably an enumeration
+   [W100] empty hierarchy «CarCourier» ← FullTimeCarCourier, FreelanceCarCourier: probably an enumeration
+fig1_8a_couriers.puml: A1–A5 — 3; generalisations 9; W100 — 3
+   [W100] empty hierarchy «FootCourier» ← FullTimeFootCourier, FreelanceFootCourier: probably an enumeration
+   [W100] empty hierarchy «BikeCourier» ← FullTimeBikeCourier, FreelanceBikeCourier: probably an enumeration
+   [W100] empty hierarchy «CarCourier» ← FullTimeCarCourier, FreelanceCarCourier: probably an enumeration
+fig1_8b_couriers.puml: A1–A5 — 9; generalisations 2; W100 — 1
+   [W100] empty hierarchy «ContractTerms» ← FullTime, Freelance: probably an enumeration
+fig1_3_oop_classes.puml: A1–A5 — 25; generalisations 2; W100 — 0

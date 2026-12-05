@@ -1,4 +1,8 @@
-"""Завдання 5.2-4. Модель за описом п. 5.2.4: одним запитом і за поетапним шаблоном лістингу 5.7.
+"""Exercise 5.2-4. A model from a description: a single prompt versus a staged template.
+
+FOR UKRAINIAN TEXT: the experiment was run for a Ukrainian description, so the inputs, matching rules and output stay Ukrainian.
+
+Завдання 5.2-4. Модель за описом п. 5.2.4: одним запитом і за поетапним шаблоном лістингу 5.7.
 
   python solutions/ch05/5.2/llm_two_ways.py     — по 3 прогони на спосіб (кеш у runs/)
 
@@ -22,7 +26,7 @@ from check_domain_model import check, parse  # noqa: E402
 from llm import ask, code_block  # noqa: E402
 from model_diff import ATTR_RE  # noqa: E402
 
-GOLD = ROOT / "chapters/ch05/figures/fig5_1_domain_model.puml"
+GOLD = HERE / "frozen-uk/fig5_1_domain_model.puml"
 text = "".join(p.read_text(encoding="utf-8") for p in sorted((ROOT.parent / "manuscript/lambert_v2/ch05").glob("part*.md"))) \
     if (ROOT.parent / "manuscript").exists() else ""
 DESCRIPTION_FILE = HERE / "description.txt"
