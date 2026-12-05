@@ -1,16 +1,16 @@
-"""Завдання 8.3-5. Будує delivery_state.py: проєкт v2 із шаблоном «Стан», перенесеним вручну.
+"""Exercise 8.3-5. Builds delivery_state.py: design v2 with the State pattern moved in by hand.
 
   python solutions/ch08/8.3/make_state.py
 
-Код станів написано вручну (нижче); скрипт лише вставляє його в копію книжкового delivery.py замість
-блоку переходів класу Замовлення, щоб решта реалізації гарантовано лишилася тією самою.
-Атрибут «статус» стає властивістю над обʼєктом стану: перевірки й тести читають його, як і раніше.
+The code of the states is written by hand (below); the script only inserts it into a copy of the book's delivery.py in
+place of the transition block of class Order, so that the rest of the implementation is guaranteed to stay the same.
+The attribute "status" becomes a property over the state object: checks and tests read it as before.
 """
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-BOOK = (ROOT / "chapters/ch08/code/p82-uk/delivery.py").read_text(encoding="utf-8")
+BOOK = (ROOT / "chapters/ch08/code/p82/delivery.py").read_text(encoding="utf-8")
 
 
 def sub(text, old, new):
@@ -18,173 +18,173 @@ def sub(text, old, new):
     return text.replace(old, new)
 
 
-STATES = '''# ------------------------------------------------------------------------------- стани (шаблон «Стан»)
-class СтанЗамовлення:
-    """Типова поведінка — відмова за передумовою стану; решта передумов перевіряється теж,
-    щоб виняток називав УСІ хибні передумови. Конкретний стан перевизначає лише дозволені події."""
+STATES = '''# ------------------------------------------------------------------------------- states (the State pattern)
+class OrderState:
+    """The default behaviour is a refusal by the state precondition; the other preconditions are checked too,
+    so that the exception names ALL false preconditions. A concrete state overrides only the allowed events."""
 
-    статус = None
+    status = None
 
-    def перевірити_можливість_оплати(self, з):
-        відмова_якщо([("П1_створено", False), ("П2_онлайн", з.онлайн())])
+    def check_payable(self, o):
+        refuse_if([("R1_created", False), ("R2_online", o.online())])
 
-    def зарахувати_оплату(self, з, сума):
-        відмова_якщо([("П1_створено", False), ("П2_онлайн", з.онлайн()), ("П3_повнаСума", сума == з.сума_значення())])
+    def register_payment(self, o, amount):
+        refuse_if([("R1_created", False), ("R2_online", o.online()), ("R3_fullAmount", amount == o.total_value())])
 
-    def перевірити_очікування_оплати(self, з, причина):
-        відмова_якщо([("П1_створено", False), ("П2_причина", len(причина) > 0)])
+    def check_awaiting_payment(self, o, reason):
+        refuse_if([("R1_created", False), ("R2_reason", len(reason) > 0)])
 
-    def скасувати_за_таймаутом(self, з):
-        відмова_якщо([("П1_створено", False), ("П2_онлайн", з.онлайн())])
+    def cancel_on_timeout(self, o):
+        refuse_if([("R1_created", False), ("R2_online", o.online())])
 
-    def прийняти(self, з):
-        відмова_якщо([("П1_можнаГотувати", False)])
+    def accept(self, o):
+        refuse_if([("R1_canCook", False)])
 
-    def призначити_курʼєра(self, з, курʼєр):
-        відмова_якщо([("П1_готується", False), ("П2_неПризначено", з.доставка.курʼєр is None),
-                      ("П3_вільний", курʼєр.вільний())])
+    def assign_courier(self, o, courier):
+        refuse_if([("R1_preparing", False), ("R2_notAssigned", o.delivery.courier is None),
+                      ("R3_free", courier.free())])
 
-    def перевірити_призначення(self, з, курʼєр, відомі):
-        відмова_якщо([("П0_готується", False), ("П1_неПризначено", з.доставка.курʼєр is None),
-                      ("П2_відомийКурʼєр", курʼєр in відомі)])
+    def check_assignment(self, o, courier, known):
+        refuse_if([("P0_preparing", False), ("R1_notAssigned", o.delivery.courier is None),
+                      ("R2_knownCourier", courier in known)])
 
-    def позначити_готовим(self, з):
-        відмова_якщо([("П1_готується", False), ("П2_курʼєрПризначений", з.доставка.курʼєр is not None)])
+    def mark_ready(self, o):
+        refuse_if([("R1_preparing", False), ("R2_courierAssigned", o.delivery.courier is not None)])
 
-    def передати_курʼєру(self, з, курʼєр, код):
-        відмова_якщо([("П1_готово", False), ("П2_свійКурʼєр", з.доставка.курʼєр is курʼєр), ("П3_код", з.код == код)])
+    def hand_over(self, o, courier, code):
+        refuse_if([("R1_ready", False), ("R2_ownCourier", o.delivery.courier is courier), ("R3_code", o.code == code)])
 
-    def підтвердити_доставку(self, з, код):
-        відмова_якщо([("П1_передано", False), ("П2_код", з.код == код)])
+    def confirm_delivery(self, o, code):
+        refuse_if([("R1_handedOver", False), ("R2_code", o.code == code)])
 
-    def скасувати(self, з):
-        відмова_якщо([("П1_клієнтМожеСкасувати", False)])
+    def cancel(self, o):
+        refuse_if([("R1_customerMayCancel", False)])
 
-    def скасувати_оператором(self, з, причина):
-        відмова_якщо([("П1_готуєтьсяАбоГотово", False), ("П2_причина", len(причина) > 0)])
-
-
-class СтанДоПриготування(СтанЗамовлення):
-    def скасувати(self, з):
-        з.статус = Статус.скасовано
+    def cancel_by_operator(self, o, reason):
+        refuse_if([("R1_preparingOrReady", False), ("R2_reason", len(reason) > 0)])
 
 
-class СтанСтворено(СтанДоПриготування):
-    def перевірити_можливість_оплати(self, з):
-        відмова_якщо([("П2_онлайн", з.онлайн())])
-
-    def зарахувати_оплату(self, з, сума):
-        відмова_якщо([("П2_онлайн", з.онлайн()), ("П3_повнаСума", сума == з.сума_значення())])
-        з._додати_платіж(Вид.оплата)
-        з.статус = Статус.оплачено
-
-    def перевірити_очікування_оплати(self, з, причина):
-        відмова_якщо([("П2_причина", len(причина) > 0)])
-
-    def скасувати_за_таймаутом(self, з):
-        відмова_якщо([("П2_онлайн", з.онлайн())])
-        з.статус = Статус.скасовано
-
-    def прийняти(self, з):
-        відмова_якщо([("П1_можнаГотувати", з.спосіб_оплати == Спосіб.готівка)])
-        з.статус = Статус.готується
+class BeforeCookingState(OrderState):
+    def cancel(self, o):
+        o.status = Status.cancelled
 
 
-class СтанОплачено(СтанДоПриготування):
-    def прийняти(self, з):
-        з.статус = Статус.готується
+class CreatedState(BeforeCookingState):
+    def check_payable(self, o):
+        refuse_if([("R2_online", o.online())])
 
-    def скасувати(self, з):
-        з._додати_платіж(Вид.повернення)
-        з.статус = Статус.скасовано
+    def register_payment(self, o, amount):
+        refuse_if([("R2_online", o.online()), ("R3_fullAmount", amount == o.total_value())])
+        o._add_payment(Kind.payment)
+        o.status = Status.paid
 
+    def check_awaiting_payment(self, o, reason):
+        refuse_if([("R2_reason", len(reason) > 0)])
 
-class СтанВиконання(СтанЗамовлення):
-    def скасувати_оператором(self, з, причина):
-        відмова_якщо([("П2_причина", len(причина) > 0)])
-        if з.платежі:
-            з._додати_платіж(Вид.повернення)
-        з.доставка.звільнити_курʼєра()
-        з.статус = Статус.скасовано
+    def cancel_on_timeout(self, o):
+        refuse_if([("R2_online", o.online())])
+        o.status = Status.cancelled
 
-
-class СтанГотується(СтанВиконання):
-    def призначити_курʼєра(self, з, курʼєр):
-        відмова_якщо([("П2_неПризначено", з.доставка.курʼєр is None), ("П3_вільний", курʼєр.вільний())])
-        з.доставка.призначити(курʼєр)
-
-    def перевірити_призначення(self, з, курʼєр, відомі):
-        відмова_якщо([("П1_неПризначено", з.доставка.курʼєр is None), ("П2_відомийКурʼєр", курʼєр in відомі)])
-
-    def позначити_готовим(self, з):
-        відмова_якщо([("П2_курʼєрПризначений", з.доставка.курʼєр is not None)])
-        з.статус = Статус.готово
+    def accept(self, o):
+        refuse_if([("R1_canCook", o.payment_method == PaymentMethod.cash)])
+        o.status = Status.preparing
 
 
-class СтанГотово(СтанВиконання):
-    def передати_курʼєру(self, з, курʼєр, код):
-        відмова_якщо([("П2_свійКурʼєр", з.доставка.курʼєр is курʼєр), ("П3_код", з.код == код)])
-        з.статус = Статус.переданоКурʼєру
+class PaidState(BeforeCookingState):
+    def accept(self, o):
+        o.status = Status.preparing
+
+    def cancel(self, o):
+        o._add_payment(Kind.refund)
+        o.status = Status.cancelled
 
 
-class СтанПереданоКурʼєру(СтанЗамовлення):
-    def підтвердити_доставку(self, з, код):
-        відмова_якщо([("П2_код", з.код == код)])
-        з.доставка.завершити(з.годинник.тепер())
-        if з.спосіб_оплати == Спосіб.готівка:
-            з._додати_платіж(Вид.оплата)
-        з.статус = Статус.доставлено
+class ExecutionState(OrderState):
+    def cancel_by_operator(self, o, reason):
+        refuse_if([("R2_reason", len(reason) > 0)])
+        if o.payments:
+            o._add_payment(Kind.refund)
+        o.delivery.release_courier()
+        o.status = Status.cancelled
 
 
-class СтанДоставлено(СтанЗамовлення):
+class PreparingState(ExecutionState):
+    def assign_courier(self, o, courier):
+        refuse_if([("R2_notAssigned", o.delivery.courier is None), ("R3_free", courier.free())])
+        o.delivery.assign(courier)
+
+    def check_assignment(self, o, courier, known):
+        refuse_if([("R1_notAssigned", o.delivery.courier is None), ("R2_knownCourier", courier in known)])
+
+    def mark_ready(self, o):
+        refuse_if([("R2_courierAssigned", o.delivery.courier is not None)])
+        o.status = Status.ready
+
+
+class ReadyState(ExecutionState):
+    def hand_over(self, o, courier, code):
+        refuse_if([("R2_ownCourier", o.delivery.courier is courier), ("R3_code", o.code == code)])
+        o.status = Status.handedToCourier
+
+
+class HandedToCourierState(OrderState):
+    def confirm_delivery(self, o, code):
+        refuse_if([("R2_code", o.code == code)])
+        o.delivery.complete(o.clock.now())
+        if o.payment_method == PaymentMethod.cash:
+            o._add_payment(Kind.payment)
+        o.status = Status.delivered
+
+
+class DeliveredState(OrderState):
     pass
 
 
-class СтанСкасовано(СтанЗамовлення):
+class CancelledState(OrderState):
     pass
 
 
-СТАНИ = {Статус.створено: СтанСтворено(), Статус.оплачено: СтанОплачено(), Статус.готується: СтанГотується(),
-         Статус.готово: СтанГотово(), Статус.переданоКурʼєру: СтанПереданоКурʼєру(),
-         Статус.доставлено: СтанДоставлено(), Статус.скасовано: СтанСкасовано()}
+STATES_BY_STATUS = {Status.created: CreatedState(), Status.paid: PaidState(), Status.preparing: PreparingState(),
+         Status.ready: ReadyState(), Status.handedToCourier: HandedToCourierState(),
+         Status.delivered: DeliveredState(), Status.cancelled: CancelledState()}
 
 
-class Замовлення:'''
+class Order:'''
 
-DELEGATES = '''    # --- переходи делегуються обʼєкту стану (шаблон «Стан»)
+DELEGATES = '''    # --- transitions are delegated to the state object (the State pattern)
     @property
-    def статус(self):
-        return self._стан.статус
+    def status(self):
+        return self._state.status
 
-    @статус.setter
-    def статус(self, значення):
-        self._стан = СТАНИ[значення]
+    @status.setter
+    def status(self, value):
+        self._state = STATES_BY_STATUS[value]
 
 ''' + "".join(f"""    def {name}(self{args}):
-        self._стан.{name}(self{args})
+        self._state.{name}(self{args})
 
-""" for name, args in (("перевірити_можливість_оплати", ""), ("зарахувати_оплату", ", сума"),
-                       ("перевірити_очікування_оплати", ", причина"), ("скасувати_за_таймаутом", ""),
-                       ("прийняти", ""), ("призначити_курʼєра", ", курʼєр"),
-                       ("перевірити_призначення", ", курʼєр, відомі"), ("позначити_готовим", ""),
-                       ("передати_курʼєру", ", курʼєр, код"), ("підтвердити_доставку", ", код"),
-                       ("скасувати", ""), ("скасувати_оператором", ", причина")))
+""" for name, args in (("check_payable", ""), ("register_payment", ", amount"),
+                       ("check_awaiting_payment", ", reason"), ("cancel_on_timeout", ""),
+                       ("accept", ""), ("assign_courier", ", courier"),
+                       ("check_assignment", ", courier, known"), ("mark_ready", ""),
+                       ("hand_over", ", courier, code"), ("confirm_delivery", ", code"),
+                       ("cancel", ""), ("cancel_by_operator", ", reason")))
 
-NAMES = ["СтанЗамовлення", "СтанДоПриготування", "СтанСтворено", "СтанОплачено", "СтанВиконання", "СтанГотується",
-         "СтанГотово", "СтанПереданоКурʼєру", "СтанДоставлено", "СтанСкасовано"]
+NAMES = ["OrderState", "BeforeCookingState", "CreatedState", "PaidState", "ExecutionState", "PreparingState",
+         "ReadyState", "HandedToCourierState", "DeliveredState", "CancelledState"]
 
-text = sub(BOOK, "class Замовлення:", STATES)
-start = text.index("    # --- переходи автомата (підрозділ 6.3)")
-end = text.index("@dataclass(eq=False)\nclass Клієнт:")
+text = sub(BOOK, "class Order:", STATES)
+start = text.index("    # --- transitions of the state machine (section 6.3)")
+end = text.index("@dataclass(eq=False)\nclass Customer:")
 text = text[:start] + DELEGATES.rstrip() + "\n\n\n" + text[end:]
-# кожен стан знає свій статус
-setup = "".join(f"{cls}.статус = Статус.{value}\n" for cls, value in (
-    ("СтанСтворено", "створено"), ("СтанОплачено", "оплачено"), ("СтанГотується", "готується"),
-    ("СтанГотово", "готово"), ("СтанПереданоКурʼєру", "переданоКурʼєру"), ("СтанДоставлено", "доставлено"),
-    ("СтанСкасовано", "скасовано")))
-text = sub(text, "СТАНИ = {", setup + "\n\nСТАНИ = {")
-text = sub(text, '"""Підрозділ 8.2. Реалізація проєкту v2',
-           '"""Розвʼязок 8.3-5 (згенеровано make_state.py): шаблон «Стан» поверх реалізації 8.2.\n\n'
-           'Підрозділ 8.2. Реалізація проєкту v2')
+# every state knows its status
+setup = "".join(f"{cls}.status = Status.{value}\n" for cls, value in (
+    ("CreatedState", "created"), ("PaidState", "paid"), ("PreparingState", "preparing"),
+    ("ReadyState", "ready"), ("HandedToCourierState", "handedToCourier"), ("DeliveredState", "delivered"),
+    ("CancelledState", "cancelled")))
+text = sub(text, "STATES_BY_STATUS = {", setup + "\n\nSTATES_BY_STATUS = {")
+text = sub(text, '"""Section 8.2. A Python implementation',
+           '"""Solution 8.3-5 (generated by make_state.py): the State pattern over the implementation of 8.2.\n\n'
+           'Section 8.2. A Python implementation')
 (HERE / "delivery_state.py").write_text(text, encoding="utf-8", newline="\n")
-print(f"delivery_state.py: {len(text.splitlines())} рядків проти {len(BOOK.splitlines())}; класів станів {len(NAMES)}")
+print(f"delivery_state.py: {len(text.splitlines())} lines against {len(BOOK.splitlines())}; state classes {len(NAMES)}")
