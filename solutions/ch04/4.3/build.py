@@ -87,7 +87,7 @@ save(HERE / "uc4.out.txt", [
 v4b = [B / "requirements_v4b.json", B / "order_states_v4b.puml"]
 save(B / "all.out.txt", [
     "== req_check", tool("req_check_uk.py", v4b[0]),
-    "== uc_check", tool("uc_check.py", v4b[0], *UC),
+    "== uc_check", tool("uc_check_uk.py", v4b[0], *UC),
     "== spec_check uc", tool("spec_check.py", "uc", B / "uc_specs_v3.md", *v4b, *UC),
     "== spec_check stories", tool("spec_check.py", "stories", B / "stories_v3.feature", *v4b, *UC),
     "== негативна перевірка: нові історії на старому автоматі версії 4",

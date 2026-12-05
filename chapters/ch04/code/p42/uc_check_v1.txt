@@ -1,34 +1,34 @@
-Модель прецедентів: предмет «Платформа доставки»; акторів 6, прецедентів 15, асоціацій 11, include 5, extend 1
-[НІ ] ДП1: зауважень 1
-      «Компенсація продавцю»: назва не має форми «дієслово + об'єкт»
-[НІ ] ДП2: зауважень 2
-      «Керувати користувачами»: узагальнена назва «Керувати …» приховує окремі цілі
-      CRUD-прецеденти над одним об'єктом: «Створити товар», «Редагувати товар», «Видалити товар»
-[НІ ] ДП3: зауважень 2
-      «Увійти в систему»: крок інтерфейсу або технічна дія, а не мета актора
-      «Натиснути «Оплатити»»: крок інтерфейсу або технічна дія, а не мета актора
-[НІ ] ДП4: зауважень 1
-      «Відстежити замовлення»: прецедент без актора, не включений і не розширювальний
-[НІ ] ДП5: зауважень 1
-      асоціація між акторами «Клієнт» і «Продавець»
-[НІ ] ДП6: зауважень 1
-      актор «Система» — це сама система (предмет), а не зовнішня роль
-[НІ ] ДП7: зауважень 1
-      ланцюжок include «UC1 Оформити замовлення» → «Перевірити мінімальну суму» → «Розрахувати суму»: функціональна декомпозиція
-[НІ ] ДП8: зауважень 2
-      extend «Компенсація продавцю» → «UC5 Скасувати замовлення» без умови
-      базовий прецедент «UC5 Скасувати замовлення» не має точок розширення
-[НІ ] ДП9: зауважень 10
-      «Відстежити замовлення»: прецедент без ідентифікатора, на нього не можуть посилатися вимоги
-      «Увійти в систему»: прецедент без ідентифікатора, на нього не можуть посилатися вимоги
-      «Перевірити мінімальну суму»: прецедент без ідентифікатора, на нього не можуть посилатися вимоги
-      «Розрахувати суму»: прецедент без ідентифікатора, на нього не можуть посилатися вимоги
-      «Натиснути «Оплатити»»: прецедент без ідентифікатора, на нього не можуть посилатися вимоги
-      «Компенсація продавцю»: прецедент без ідентифікатора, на нього не можуть посилатися вимоги
-      «Створити товар»: прецедент без ідентифікатора, на нього не можуть посилатися вимоги
-      «Редагувати товар»: прецедент без ідентифікатора, на нього не можуть посилатися вимоги
-      «Видалити товар»: прецедент без ідентифікатора, на нього не можуть посилатися вимоги
-      «Керувати користувачами»: прецедент без ідентифікатора, на нього не можуть посилатися вимоги
-[НІ ] ДП10: зауважень 1
-      актор «Адміністратор» не є ні зацікавленою стороною, ні зовнішньою системою опису архітектури
-Підсумок: зауважень 22; прецедентів з вимогами 5 з 15
+Use case model: subject "Delivery platform"; actors 6, use cases 15, associations 11, include 5, extend 1
+[NO ] UR1: findings 1
+      "Merchant compensation": the name is not of the form "verb + object"
+[NO ] UR2: findings 2
+      "Manage users": the generic name "Manage …" hides separate goals
+      CRUD use cases over one object: "Create product", "Edit product", "Delete product"
+[NO ] UR3: findings 2
+      "Log in to the system": an interface step or technical action, not an actor's goal
+      "Click “Pay”": an interface step or technical action, not an actor's goal
+[NO ] UR4: findings 1
+      "Track order": a use case with no actor, neither included nor extending
+[NO ] UR5: findings 1
+      association between actors "Customer" and "Merchant"
+[NO ] UR6: findings 1
+      actor "System" is the system itself (the subject), not an external role
+[NO ] UR7: findings 1
+      include chain "UC1 Place order" → "Check minimum amount" → "Compute total": functional decomposition
+[NO ] UR8: findings 2
+      extend "Merchant compensation" → "UC5 Cancel order" without a condition
+      the base use case "UC5 Cancel order" has no extension points
+[NO ] UR9: findings 10
+      "Track order": use case without an identifier; requirements cannot refer to it
+      "Log in to the system": use case without an identifier; requirements cannot refer to it
+      "Check minimum amount": use case without an identifier; requirements cannot refer to it
+      "Compute total": use case without an identifier; requirements cannot refer to it
+      "Click “Pay”": use case without an identifier; requirements cannot refer to it
+      "Merchant compensation": use case without an identifier; requirements cannot refer to it
+      "Create product": use case without an identifier; requirements cannot refer to it
+      "Edit product": use case without an identifier; requirements cannot refer to it
+      "Delete product": use case without an identifier; requirements cannot refer to it
+      "Manage users": use case without an identifier; requirements cannot refer to it
+[NO ] UR10: findings 1
+      actor "Administrator" is neither a stakeholder nor an external system of the architecture description
+Summary: findings 22; use cases with requirements 5 of 15

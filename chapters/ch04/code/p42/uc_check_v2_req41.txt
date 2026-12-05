@@ -1,20 +1,21 @@
-Модель прецедентів: предмет «Платформа доставки»; акторів 6, прецедентів 13, асоціацій 14, include 3, extend 2
-[так] ДП1: зауважень 0
-[так] ДП2: зауважень 0
-[так] ДП3: зауважень 0
-[так] ДП4: зауважень 0
-[так] ДП5: зауважень 0
-[так] ДП6: зауважень 0
-[так] ДП7: зауважень 0
-[так] ДП8: зауважень 0
-[НІ ] ДП9: зауважень 8
-      UC9 «Відстежити замовлення»: жодна системна вимога не посилається на прецедент
-      UC13 «Повернути кошти»: жодна системна вимога не посилається на прецедент
-      UC12 «Нарахувати компенсацію продавцю»: жодна системна вимога не посилається на прецедент
-      UC10 «Встановити мінімальну суму»: жодна системна вимога не посилається на прецедент
-      UC6 «Прийняти замовлення»: жодна системна вимога не посилається на прецедент
-      UC7 «Позначити замовлення готовим»: жодна системна вимога не посилається на прецедент
-      UC8 «Забрати замовлення»: жодна системна вимога не посилається на прецедент
-      UC11 «Ідентифікувати замовлення»: жодна системна вимога не посилається на прецедент
-[так] ДП10: зауважень 0
-Підсумок: зауважень 8; прецедентів з вимогами 5 з 13
+Use case model: subject "Delivery platform"; actors 6, use cases 13, associations 14, include 3, extend 2
+[yes] UR1: findings 0
+[yes] UR2: findings 0
+[yes] UR3: findings 0
+[yes] UR4: findings 0
+[yes] UR5: findings 0
+[yes] UR6: findings 0
+[yes] UR7: findings 0
+[yes] UR8: findings 0
+[NO ] UR9: findings 8
+      UC9 "Track order": no system requirement refers to the use case
+      UC13 "Refund money": no system requirement refers to the use case
+      UC12 "Accrue merchant compensation": no system requirement refers to the use case
+      UC10 "Set minimum amount": no system requirement refers to the use case
+      UC6 "Accept order": no system requirement refers to the use case
+      UC7 "Mark order ready": no system requirement refers to the use case
+      UC8 "Pick up order": no system requirement refers to the use case
+      UC11 "Identify order": no system requirement refers to the use case
+[NO ] UR10: findings 1
+      actor "Mapping service" is neither a stakeholder nor an external system of the architecture description
+Summary: findings 9; use cases with requirements 5 of 13

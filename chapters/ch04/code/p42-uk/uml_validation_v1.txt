@@ -1,0 +1,7 @@
+Модель: ПрецедентиПлатформиДоставки; предмет «Платформа доставки»
+Акторів 6, прецедентів 15, точок розширення 0, асоціацій 11, include 5, extend 1
+Валідатор метамоделі UML: порушень 3
+   Actor «Клієнт» can only have binary associations to use cases, components, and classes.
+   Actor «Продавець» can only have binary associations to use cases, components, and classes.
+   The feature 'extensionLocation' of «Компенсація продавцю/@extend.0» with 0 values must have at least 1 values
+XMI збережено: usecases_v1.uml

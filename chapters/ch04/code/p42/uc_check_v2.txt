@@ -1,12 +1,13 @@
-Модель прецедентів: предмет «Платформа доставки»; акторів 6, прецедентів 13, асоціацій 14, include 3, extend 2
-[так] ДП1: зауважень 0
-[так] ДП2: зауважень 0
-[так] ДП3: зауважень 0
-[так] ДП4: зауважень 0
-[так] ДП5: зауважень 0
-[так] ДП6: зауважень 0
-[так] ДП7: зауважень 0
-[так] ДП8: зауважень 0
-[так] ДП9: зауважень 0
-[так] ДП10: зауважень 0
-Підсумок: зауважень 0; прецедентів з вимогами 13 з 13
+Use case model: subject "Delivery platform"; actors 6, use cases 13, associations 14, include 3, extend 2
+[yes] UR1: findings 0
+[yes] UR2: findings 0
+[yes] UR3: findings 0
+[yes] UR4: findings 0
+[yes] UR5: findings 0
+[yes] UR6: findings 0
+[yes] UR7: findings 0
+[yes] UR8: findings 0
+[yes] UR9: findings 0
+[NO ] UR10: findings 1
+      actor "Mapping service" is neither a stakeholder nor an external system of the architecture description
+Summary: findings 1; use cases with requirements 13 of 13

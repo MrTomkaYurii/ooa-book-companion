@@ -16,9 +16,9 @@ sys.path.insert(0, str(HERE.parents[1] / "common"))
 sys.stdout.reconfigure(encoding="utf-8")
 from javarun import run  # noqa: E402
 from llm import ask, code_block  # noqa: E402
-from uc_check import parse  # noqa: E402
+from uc_check_uk import parse  # noqa: E402
 
-REQ = ROOT / "chapters/ch04/code/p42/requirements_v3.json"
+REQ = ROOT / "chapters/ch04/code/p42-uk/requirements_v3.json"
 spec = json.loads(REQ.read_text(encoding="utf-8"))
 needs = "\n".join(f"{r['id']}: {r['текст']}" for r in spec["вимоги_зацікавлених_сторін"])
 system = "\n".join(f"{r['id']}: {r['текст']}" for r in spec["системні_вимоги"])
@@ -40,7 +40,7 @@ UC13 ..> UC5 : <<extend>>\\n[умова]
 Системні вимоги:
 {system}"""
 
-gold = parse([ROOT / "chapters/ch04/code/p42" / f for f in ("uc_v2_client.puml", "uc_v2_seller_courier.puml")])
+gold = parse([ROOT / "chapters/ch04/code/p42-uk" / f for f in ("uc_v2_client.puml", "uc_v2_seller_courier.puml")])
 GOLD_ACTORS = sorted(set(gold["actors"].values()))
 
 
@@ -62,10 +62,10 @@ for seed in (1, 2, 3):
     print(f"   актори: {'; '.join(actors)}")
     print(f"   з книжкових знайдено {len(found)} з {len(GOLD_ACTORS)}; пропущено: "
           + ("; ".join(g for g in GOLD_ACTORS if g not in found) or "немає") + "; інші: " + ("; ".join(extra) or "немає"))
-    code, out, err = run([ROOT / "chapters/ch04/code/p42/UseCaseModel.java"], [f.with_suffix(".uml"), f])
+    code, out, err = run([ROOT / "chapters/ch04/code/p42-uk/UseCaseModel.java"], [f.with_suffix(".uml"), f])
     lines = out.splitlines() if not code else (err.splitlines()[:3] or ["помилка запуску"])
     print("   " + "\n   ".join(x for x in lines if not x.startswith(("XMI", "Модель", "Акторів"))))
-    r = subprocess.run([sys.executable, str(ROOT / "tools/uc_check.py"), str(REQ), str(f)], capture_output=True,
+    r = subprocess.run([sys.executable, str(ROOT / "tools/uc_check_uk.py"), str(REQ), str(f)], capture_output=True,
                        encoding="utf-8")
     summary = [x for x in r.stdout.splitlines() if x.startswith(("[НІ", "Підсумок"))]
     print("   uc_check: " + ("; ".join(summary) if summary else r.stderr.strip().splitlines()[-1]))

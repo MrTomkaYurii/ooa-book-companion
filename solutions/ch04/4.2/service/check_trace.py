@@ -7,9 +7,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
-from uc_check import parse  # noqa: E402
+from uc_check_uk import parse  # noqa: E402
 
-platform = parse([ROOT / "chapters/ch04/code/p42" / f for f in ("uc_v2_client.puml", "uc_v2_seller_courier.puml")])
+platform = parse([ROOT / "chapters/ch04/code/p42-uk" / f for f in ("uc_v2_client.puml", "uc_v2_seller_courier.puml")])
 service = parse([HERE / "uc_service.puml"])
 trace = json.loads((HERE / "trace.json").read_text(encoding="utf-8"))
 names = {n.split()[0]: n for n in platform["cases"].values()}

@@ -1,47 +1,47 @@
 @startuml uc_v1
-' Чернетка діаграми прецедентів платформи доставки (версія 1) — до перевірки (підрозділ 4.2).
+' Draft use case diagram of the delivery platform (version 1) — before checking (section 4.2).
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 12
 left to right direction
 
-actor "Клієнт" as Клієнт
-actor "Продавець" as Продавець
-actor "Курʼєр" as Курʼєр
-actor "Адміністратор" as Адміністратор
-actor "Система" as Система
-actor "Платіжний провайдер" as ПП
+actor "Customer" as Customer
+actor "Merchant" as Merchant
+actor "Courier" as Courier
+actor "Administrator" as Administrator
+actor "System" as System
+actor "Payment provider" as PP
 
-rectangle "Платформа доставки" {
-  usecase "UC1 Оформити замовлення" as UC1
-  usecase "UC2 Оплатити замовлення" as UC2
-  usecase "UC3 Призначити курʼєра" as UC3
-  usecase "UC4 Підтвердити доставку" as UC4
-  usecase "UC5 Скасувати замовлення" as UC5
-  usecase "Відстежити замовлення" as UCa
-  usecase "Увійти в систему" as UCb
-  usecase "Перевірити мінімальну суму" as UCc
-  usecase "Розрахувати суму" as UCd
-  usecase "Натиснути «Оплатити»" as UCe
-  usecase "Компенсація продавцю" as UCf
-  usecase "Створити товар" as UCg
-  usecase "Редагувати товар" as UCh
-  usecase "Видалити товар" as UCi
-  usecase "Керувати користувачами" as UCj
+rectangle "Delivery platform" {
+  usecase "UC1 Place order" as UC1
+  usecase "UC2 Pay for order" as UC2
+  usecase "UC3 Assign courier" as UC3
+  usecase "UC4 Confirm delivery" as UC4
+  usecase "UC5 Cancel order" as UC5
+  usecase "Track order" as UCa
+  usecase "Log in to the system" as UCb
+  usecase "Check minimum amount" as UCc
+  usecase "Compute total" as UCd
+  usecase "Click “Pay”" as UCe
+  usecase "Merchant compensation" as UCf
+  usecase "Create product" as UCg
+  usecase "Edit product" as UCh
+  usecase "Delete product" as UCi
+  usecase "Manage users" as UCj
 }
 
-Клієнт -- UC1
-Клієнт -- UC2
-Клієнт -- UC5
-UC2 -- ПП
-Система -- UC3
-Курʼєр -- UC4
-Продавець -- UCg
-Продавець -- UCh
-Продавець -- UCi
-Адміністратор -- UCj
-Клієнт -- Продавець
+Customer -- UC1
+Customer -- UC2
+Customer -- UC5
+UC2 -- PP
+System -- UC3
+Courier -- UC4
+Merchant -- UCg
+Merchant -- UCh
+Merchant -- UCi
+Administrator -- UCj
+Customer -- Merchant
 UC1 ..> UCb : <<include>>
 UC2 ..> UCb : <<include>>
 UC1 ..> UCc : <<include>>

@@ -1,146 +1,146 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<uml:Model xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="_QJlowOqNEfGQ4YB0Y4xTBQ" name="ПрецедентиПлатформиДоставки">
-  <packagedElement xmi:type="uml:Actor" xmi:id="_QJmP0OqNEfGQ4YB0Y4xTBQ" name="Клієнт"/>
-  <packagedElement xmi:type="uml:Actor" xmi:id="_QJmP0eqNEfGQ4YB0Y4xTBQ" name="Продавець"/>
-  <packagedElement xmi:type="uml:Actor" xmi:id="_QJmP0uqNEfGQ4YB0Y4xTBQ" name="Курʼєр"/>
-  <packagedElement xmi:type="uml:Actor" xmi:id="_QJmP0-qNEfGQ4YB0Y4xTBQ" name="Адміністратор"/>
-  <packagedElement xmi:type="uml:Actor" xmi:id="_QJmP1OqNEfGQ4YB0Y4xTBQ" name="Система"/>
-  <packagedElement xmi:type="uml:Actor" xmi:id="_QJmP1eqNEfGQ4YB0Y4xTBQ" name="Платіжний провайдер"/>
-  <packagedElement xmi:type="uml:Component" xmi:id="_QJmP1uqNEfGQ4YB0Y4xTBQ" name="Платформа доставки" useCase="_QJmP1-qNEfGQ4YB0Y4xTBQ _QJmP2uqNEfGQ4YB0Y4xTBQ _QJmP3eqNEfGQ4YB0Y4xTBQ _QJmP3uqNEfGQ4YB0Y4xTBQ _QJmP3-qNEfGQ4YB0Y4xTBQ _QJmP4OqNEfGQ4YB0Y4xTBQ _QJmP4eqNEfGQ4YB0Y4xTBQ _QJmP4uqNEfGQ4YB0Y4xTBQ _QJmP5OqNEfGQ4YB0Y4xTBQ _QJmP5eqNEfGQ4YB0Y4xTBQ _QJmP5uqNEfGQ4YB0Y4xTBQ _QJmP6OqNEfGQ4YB0Y4xTBQ _QJmP6eqNEfGQ4YB0Y4xTBQ _QJmP6uqNEfGQ4YB0Y4xTBQ _QJmP6-qNEfGQ4YB0Y4xTBQ">
-    <ownedUseCase xmi:id="_QJmP1-qNEfGQ4YB0Y4xTBQ" name="UC1 Оформити замовлення" subject="_QJmP1uqNEfGQ4YB0Y4xTBQ">
-      <include xmi:id="_QJmP2OqNEfGQ4YB0Y4xTBQ" addition="_QJmP4eqNEfGQ4YB0Y4xTBQ"/>
-      <include xmi:id="_QJmP2eqNEfGQ4YB0Y4xTBQ" addition="_QJmP4uqNEfGQ4YB0Y4xTBQ"/>
+<uml:Model xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="_-nMTEPCtEfGKD5P0CNP0KQ" name="DeliveryPlatformUseCases">
+  <packagedElement xmi:type="uml:Actor" xmi:id="_-nSZsPCtEfGKD5P0CNP0KQ" name="Customer"/>
+  <packagedElement xmi:type="uml:Actor" xmi:id="_-nSZsfCtEfGKD5P0CNP0KQ" name="Merchant"/>
+  <packagedElement xmi:type="uml:Actor" xmi:id="_-nSZsvCtEfGKD5P0CNP0KQ" name="Courier"/>
+  <packagedElement xmi:type="uml:Actor" xmi:id="_-nSZs_CtEfGKD5P0CNP0KQ" name="Administrator"/>
+  <packagedElement xmi:type="uml:Actor" xmi:id="_-nSZtPCtEfGKD5P0CNP0KQ" name="System"/>
+  <packagedElement xmi:type="uml:Actor" xmi:id="_-nSZtfCtEfGKD5P0CNP0KQ" name="Payment provider"/>
+  <packagedElement xmi:type="uml:Component" xmi:id="_-nSZtvCtEfGKD5P0CNP0KQ" name="Delivery platform" useCase="_-nSZt_CtEfGKD5P0CNP0KQ _-nSZuvCtEfGKD5P0CNP0KQ _-nSZvfCtEfGKD5P0CNP0KQ _-nSZvvCtEfGKD5P0CNP0KQ _-nSZv_CtEfGKD5P0CNP0KQ _-nSZwPCtEfGKD5P0CNP0KQ _-nSZwfCtEfGKD5P0CNP0KQ _-nSZwvCtEfGKD5P0CNP0KQ _-nSZxPCtEfGKD5P0CNP0KQ _-nSZxfCtEfGKD5P0CNP0KQ _-nSZxvCtEfGKD5P0CNP0KQ _-nSZyPCtEfGKD5P0CNP0KQ _-nSZyfCtEfGKD5P0CNP0KQ _-nSZyvCtEfGKD5P0CNP0KQ _-nSZy_CtEfGKD5P0CNP0KQ">
+    <ownedUseCase xmi:id="_-nSZt_CtEfGKD5P0CNP0KQ" name="UC1 Place order" subject="_-nSZtvCtEfGKD5P0CNP0KQ">
+      <include xmi:id="_-nSZuPCtEfGKD5P0CNP0KQ" addition="_-nSZwfCtEfGKD5P0CNP0KQ"/>
+      <include xmi:id="_-nSZufCtEfGKD5P0CNP0KQ" addition="_-nSZwvCtEfGKD5P0CNP0KQ"/>
     </ownedUseCase>
-    <ownedUseCase xmi:id="_QJmP2uqNEfGQ4YB0Y4xTBQ" name="UC2 Оплатити замовлення" subject="_QJmP1uqNEfGQ4YB0Y4xTBQ">
-      <include xmi:id="_QJmP2-qNEfGQ4YB0Y4xTBQ" addition="_QJmP4eqNEfGQ4YB0Y4xTBQ"/>
-      <include xmi:id="_QJmP3OqNEfGQ4YB0Y4xTBQ" addition="_QJmP5eqNEfGQ4YB0Y4xTBQ"/>
+    <ownedUseCase xmi:id="_-nSZuvCtEfGKD5P0CNP0KQ" name="UC2 Pay for order" subject="_-nSZtvCtEfGKD5P0CNP0KQ">
+      <include xmi:id="_-nSZu_CtEfGKD5P0CNP0KQ" addition="_-nSZwfCtEfGKD5P0CNP0KQ"/>
+      <include xmi:id="_-nSZvPCtEfGKD5P0CNP0KQ" addition="_-nSZxfCtEfGKD5P0CNP0KQ"/>
     </ownedUseCase>
-    <ownedUseCase xmi:id="_QJmP3eqNEfGQ4YB0Y4xTBQ" name="UC3 Призначити курʼєра" subject="_QJmP1uqNEfGQ4YB0Y4xTBQ"/>
-    <ownedUseCase xmi:id="_QJmP3uqNEfGQ4YB0Y4xTBQ" name="UC4 Підтвердити доставку" subject="_QJmP1uqNEfGQ4YB0Y4xTBQ"/>
-    <ownedUseCase xmi:id="_QJmP3-qNEfGQ4YB0Y4xTBQ" name="UC5 Скасувати замовлення" subject="_QJmP1uqNEfGQ4YB0Y4xTBQ"/>
-    <ownedUseCase xmi:id="_QJmP4OqNEfGQ4YB0Y4xTBQ" name="Відстежити замовлення" subject="_QJmP1uqNEfGQ4YB0Y4xTBQ"/>
-    <ownedUseCase xmi:id="_QJmP4eqNEfGQ4YB0Y4xTBQ" name="Увійти в систему" subject="_QJmP1uqNEfGQ4YB0Y4xTBQ"/>
-    <ownedUseCase xmi:id="_QJmP4uqNEfGQ4YB0Y4xTBQ" name="Перевірити мінімальну суму" subject="_QJmP1uqNEfGQ4YB0Y4xTBQ">
-      <include xmi:id="_QJmP4-qNEfGQ4YB0Y4xTBQ" addition="_QJmP5OqNEfGQ4YB0Y4xTBQ"/>
+    <ownedUseCase xmi:id="_-nSZvfCtEfGKD5P0CNP0KQ" name="UC3 Assign courier" subject="_-nSZtvCtEfGKD5P0CNP0KQ"/>
+    <ownedUseCase xmi:id="_-nSZvvCtEfGKD5P0CNP0KQ" name="UC4 Confirm delivery" subject="_-nSZtvCtEfGKD5P0CNP0KQ"/>
+    <ownedUseCase xmi:id="_-nSZv_CtEfGKD5P0CNP0KQ" name="UC5 Cancel order" subject="_-nSZtvCtEfGKD5P0CNP0KQ"/>
+    <ownedUseCase xmi:id="_-nSZwPCtEfGKD5P0CNP0KQ" name="Track order" subject="_-nSZtvCtEfGKD5P0CNP0KQ"/>
+    <ownedUseCase xmi:id="_-nSZwfCtEfGKD5P0CNP0KQ" name="Log in to the system" subject="_-nSZtvCtEfGKD5P0CNP0KQ"/>
+    <ownedUseCase xmi:id="_-nSZwvCtEfGKD5P0CNP0KQ" name="Check minimum amount" subject="_-nSZtvCtEfGKD5P0CNP0KQ">
+      <include xmi:id="_-nSZw_CtEfGKD5P0CNP0KQ" addition="_-nSZxPCtEfGKD5P0CNP0KQ"/>
     </ownedUseCase>
-    <ownedUseCase xmi:id="_QJmP5OqNEfGQ4YB0Y4xTBQ" name="Розрахувати суму" subject="_QJmP1uqNEfGQ4YB0Y4xTBQ"/>
-    <ownedUseCase xmi:id="_QJmP5eqNEfGQ4YB0Y4xTBQ" name="Натиснути «Оплатити»" subject="_QJmP1uqNEfGQ4YB0Y4xTBQ"/>
-    <ownedUseCase xmi:id="_QJmP5uqNEfGQ4YB0Y4xTBQ" name="Компенсація продавцю" subject="_QJmP1uqNEfGQ4YB0Y4xTBQ">
-      <extend xmi:id="_QJmP5-qNEfGQ4YB0Y4xTBQ" extendedCase="_QJmP3-qNEfGQ4YB0Y4xTBQ"/>
+    <ownedUseCase xmi:id="_-nSZxPCtEfGKD5P0CNP0KQ" name="Compute total" subject="_-nSZtvCtEfGKD5P0CNP0KQ"/>
+    <ownedUseCase xmi:id="_-nSZxfCtEfGKD5P0CNP0KQ" name="Click “Pay”" subject="_-nSZtvCtEfGKD5P0CNP0KQ"/>
+    <ownedUseCase xmi:id="_-nSZxvCtEfGKD5P0CNP0KQ" name="Merchant compensation" subject="_-nSZtvCtEfGKD5P0CNP0KQ">
+      <extend xmi:id="_-nSZx_CtEfGKD5P0CNP0KQ" extendedCase="_-nSZv_CtEfGKD5P0CNP0KQ"/>
     </ownedUseCase>
-    <ownedUseCase xmi:id="_QJmP6OqNEfGQ4YB0Y4xTBQ" name="Створити товар" subject="_QJmP1uqNEfGQ4YB0Y4xTBQ"/>
-    <ownedUseCase xmi:id="_QJmP6eqNEfGQ4YB0Y4xTBQ" name="Редагувати товар" subject="_QJmP1uqNEfGQ4YB0Y4xTBQ"/>
-    <ownedUseCase xmi:id="_QJmP6uqNEfGQ4YB0Y4xTBQ" name="Видалити товар" subject="_QJmP1uqNEfGQ4YB0Y4xTBQ"/>
-    <ownedUseCase xmi:id="_QJmP6-qNEfGQ4YB0Y4xTBQ" name="Керувати користувачами" subject="_QJmP1uqNEfGQ4YB0Y4xTBQ"/>
+    <ownedUseCase xmi:id="_-nSZyPCtEfGKD5P0CNP0KQ" name="Create product" subject="_-nSZtvCtEfGKD5P0CNP0KQ"/>
+    <ownedUseCase xmi:id="_-nSZyfCtEfGKD5P0CNP0KQ" name="Edit product" subject="_-nSZtvCtEfGKD5P0CNP0KQ"/>
+    <ownedUseCase xmi:id="_-nSZyvCtEfGKD5P0CNP0KQ" name="Delete product" subject="_-nSZtvCtEfGKD5P0CNP0KQ"/>
+    <ownedUseCase xmi:id="_-nSZy_CtEfGKD5P0CNP0KQ" name="Manage users" subject="_-nSZtvCtEfGKD5P0CNP0KQ"/>
   </packagedElement>
-  <packagedElement xmi:type="uml:Association" xmi:id="_QJmP7OqNEfGQ4YB0Y4xTBQ" memberEnd="_QJmP7eqNEfGQ4YB0Y4xTBQ _QJmP8OqNEfGQ4YB0Y4xTBQ" navigableOwnedEnd="_QJmP7eqNEfGQ4YB0Y4xTBQ _QJmP8OqNEfGQ4YB0Y4xTBQ">
-    <ownedEnd xmi:id="_QJmP7eqNEfGQ4YB0Y4xTBQ" type="_QJmP1-qNEfGQ4YB0Y4xTBQ" association="_QJmP7OqNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmP7uqNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmP7-qNEfGQ4YB0Y4xTBQ" value="1"/>
+  <packagedElement xmi:type="uml:Association" xmi:id="_-nSZzPCtEfGKD5P0CNP0KQ" memberEnd="_-nSZzfCtEfGKD5P0CNP0KQ _-nSZ0PCtEfGKD5P0CNP0KQ" navigableOwnedEnd="_-nSZzfCtEfGKD5P0CNP0KQ _-nSZ0PCtEfGKD5P0CNP0KQ">
+    <ownedEnd xmi:id="_-nSZzfCtEfGKD5P0CNP0KQ" type="_-nSZt_CtEfGKD5P0CNP0KQ" association="_-nSZzPCtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSZzvCtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSZz_CtEfGKD5P0CNP0KQ" value="1"/>
     </ownedEnd>
-    <ownedEnd xmi:id="_QJmP8OqNEfGQ4YB0Y4xTBQ" type="_QJmP0OqNEfGQ4YB0Y4xTBQ" association="_QJmP7OqNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmP8eqNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmP8uqNEfGQ4YB0Y4xTBQ" value="1"/>
-    </ownedEnd>
-  </packagedElement>
-  <packagedElement xmi:type="uml:Association" xmi:id="_QJmP8-qNEfGQ4YB0Y4xTBQ" memberEnd="_QJmP9OqNEfGQ4YB0Y4xTBQ _QJmP9-qNEfGQ4YB0Y4xTBQ" navigableOwnedEnd="_QJmP9OqNEfGQ4YB0Y4xTBQ _QJmP9-qNEfGQ4YB0Y4xTBQ">
-    <ownedEnd xmi:id="_QJmP9OqNEfGQ4YB0Y4xTBQ" type="_QJmP2uqNEfGQ4YB0Y4xTBQ" association="_QJmP8-qNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmP9eqNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmP9uqNEfGQ4YB0Y4xTBQ" value="1"/>
-    </ownedEnd>
-    <ownedEnd xmi:id="_QJmP9-qNEfGQ4YB0Y4xTBQ" type="_QJmP0OqNEfGQ4YB0Y4xTBQ" association="_QJmP8-qNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmP-OqNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmP-eqNEfGQ4YB0Y4xTBQ" value="1"/>
+    <ownedEnd xmi:id="_-nSZ0PCtEfGKD5P0CNP0KQ" type="_-nSZsPCtEfGKD5P0CNP0KQ" association="_-nSZzPCtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSZ0fCtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSZ0vCtEfGKD5P0CNP0KQ" value="1"/>
     </ownedEnd>
   </packagedElement>
-  <packagedElement xmi:type="uml:Association" xmi:id="_QJmP-uqNEfGQ4YB0Y4xTBQ" memberEnd="_QJmP--qNEfGQ4YB0Y4xTBQ _QJmP_uqNEfGQ4YB0Y4xTBQ" navigableOwnedEnd="_QJmP--qNEfGQ4YB0Y4xTBQ _QJmP_uqNEfGQ4YB0Y4xTBQ">
-    <ownedEnd xmi:id="_QJmP--qNEfGQ4YB0Y4xTBQ" type="_QJmP3-qNEfGQ4YB0Y4xTBQ" association="_QJmP-uqNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmP_OqNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmP_eqNEfGQ4YB0Y4xTBQ" value="1"/>
+  <packagedElement xmi:type="uml:Association" xmi:id="_-nSZ0_CtEfGKD5P0CNP0KQ" memberEnd="_-nSZ1PCtEfGKD5P0CNP0KQ _-nSZ1_CtEfGKD5P0CNP0KQ" navigableOwnedEnd="_-nSZ1PCtEfGKD5P0CNP0KQ _-nSZ1_CtEfGKD5P0CNP0KQ">
+    <ownedEnd xmi:id="_-nSZ1PCtEfGKD5P0CNP0KQ" type="_-nSZuvCtEfGKD5P0CNP0KQ" association="_-nSZ0_CtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSZ1fCtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSZ1vCtEfGKD5P0CNP0KQ" value="1"/>
     </ownedEnd>
-    <ownedEnd xmi:id="_QJmP_uqNEfGQ4YB0Y4xTBQ" type="_QJmP0OqNEfGQ4YB0Y4xTBQ" association="_QJmP-uqNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmP_-qNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmQAOqNEfGQ4YB0Y4xTBQ" value="1"/>
-    </ownedEnd>
-  </packagedElement>
-  <packagedElement xmi:type="uml:Association" xmi:id="_QJmQAeqNEfGQ4YB0Y4xTBQ" memberEnd="_QJmQAuqNEfGQ4YB0Y4xTBQ _QJmQBeqNEfGQ4YB0Y4xTBQ" navigableOwnedEnd="_QJmQAuqNEfGQ4YB0Y4xTBQ _QJmQBeqNEfGQ4YB0Y4xTBQ">
-    <ownedEnd xmi:id="_QJmQAuqNEfGQ4YB0Y4xTBQ" type="_QJmP1eqNEfGQ4YB0Y4xTBQ" association="_QJmQAeqNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmQA-qNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmQBOqNEfGQ4YB0Y4xTBQ" value="1"/>
-    </ownedEnd>
-    <ownedEnd xmi:id="_QJmQBeqNEfGQ4YB0Y4xTBQ" type="_QJmP2uqNEfGQ4YB0Y4xTBQ" association="_QJmQAeqNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmQBuqNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmQB-qNEfGQ4YB0Y4xTBQ" value="1"/>
+    <ownedEnd xmi:id="_-nSZ1_CtEfGKD5P0CNP0KQ" type="_-nSZsPCtEfGKD5P0CNP0KQ" association="_-nSZ0_CtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSZ2PCtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSZ2fCtEfGKD5P0CNP0KQ" value="1"/>
     </ownedEnd>
   </packagedElement>
-  <packagedElement xmi:type="uml:Association" xmi:id="_QJmQCOqNEfGQ4YB0Y4xTBQ" memberEnd="_QJmQCeqNEfGQ4YB0Y4xTBQ _QJmQDOqNEfGQ4YB0Y4xTBQ" navigableOwnedEnd="_QJmQCeqNEfGQ4YB0Y4xTBQ _QJmQDOqNEfGQ4YB0Y4xTBQ">
-    <ownedEnd xmi:id="_QJmQCeqNEfGQ4YB0Y4xTBQ" type="_QJmP3eqNEfGQ4YB0Y4xTBQ" association="_QJmQCOqNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmQCuqNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmQC-qNEfGQ4YB0Y4xTBQ" value="1"/>
+  <packagedElement xmi:type="uml:Association" xmi:id="_-nSZ2vCtEfGKD5P0CNP0KQ" memberEnd="_-nSZ2_CtEfGKD5P0CNP0KQ _-nSZ3vCtEfGKD5P0CNP0KQ" navigableOwnedEnd="_-nSZ2_CtEfGKD5P0CNP0KQ _-nSZ3vCtEfGKD5P0CNP0KQ">
+    <ownedEnd xmi:id="_-nSZ2_CtEfGKD5P0CNP0KQ" type="_-nSZv_CtEfGKD5P0CNP0KQ" association="_-nSZ2vCtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSZ3PCtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSZ3fCtEfGKD5P0CNP0KQ" value="1"/>
     </ownedEnd>
-    <ownedEnd xmi:id="_QJmQDOqNEfGQ4YB0Y4xTBQ" type="_QJmP1OqNEfGQ4YB0Y4xTBQ" association="_QJmQCOqNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmQDeqNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmQDuqNEfGQ4YB0Y4xTBQ" value="1"/>
-    </ownedEnd>
-  </packagedElement>
-  <packagedElement xmi:type="uml:Association" xmi:id="_QJmQD-qNEfGQ4YB0Y4xTBQ" memberEnd="_QJmQEOqNEfGQ4YB0Y4xTBQ _QJmQE-qNEfGQ4YB0Y4xTBQ" navigableOwnedEnd="_QJmQEOqNEfGQ4YB0Y4xTBQ _QJmQE-qNEfGQ4YB0Y4xTBQ">
-    <ownedEnd xmi:id="_QJmQEOqNEfGQ4YB0Y4xTBQ" type="_QJmP3uqNEfGQ4YB0Y4xTBQ" association="_QJmQD-qNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmQEeqNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmQEuqNEfGQ4YB0Y4xTBQ" value="1"/>
-    </ownedEnd>
-    <ownedEnd xmi:id="_QJmQE-qNEfGQ4YB0Y4xTBQ" type="_QJmP0uqNEfGQ4YB0Y4xTBQ" association="_QJmQD-qNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmQFOqNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmQFeqNEfGQ4YB0Y4xTBQ" value="1"/>
+    <ownedEnd xmi:id="_-nSZ3vCtEfGKD5P0CNP0KQ" type="_-nSZsPCtEfGKD5P0CNP0KQ" association="_-nSZ2vCtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSZ3_CtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSZ4PCtEfGKD5P0CNP0KQ" value="1"/>
     </ownedEnd>
   </packagedElement>
-  <packagedElement xmi:type="uml:Association" xmi:id="_QJmQFuqNEfGQ4YB0Y4xTBQ" memberEnd="_QJmQF-qNEfGQ4YB0Y4xTBQ _QJmQGuqNEfGQ4YB0Y4xTBQ" navigableOwnedEnd="_QJmQF-qNEfGQ4YB0Y4xTBQ _QJmQGuqNEfGQ4YB0Y4xTBQ">
-    <ownedEnd xmi:id="_QJmQF-qNEfGQ4YB0Y4xTBQ" type="_QJmP6OqNEfGQ4YB0Y4xTBQ" association="_QJmQFuqNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmQGOqNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmQGeqNEfGQ4YB0Y4xTBQ" value="1"/>
+  <packagedElement xmi:type="uml:Association" xmi:id="_-nSZ4fCtEfGKD5P0CNP0KQ" memberEnd="_-nSZ4vCtEfGKD5P0CNP0KQ _-nSZ5fCtEfGKD5P0CNP0KQ" navigableOwnedEnd="_-nSZ4vCtEfGKD5P0CNP0KQ _-nSZ5fCtEfGKD5P0CNP0KQ">
+    <ownedEnd xmi:id="_-nSZ4vCtEfGKD5P0CNP0KQ" type="_-nSZtfCtEfGKD5P0CNP0KQ" association="_-nSZ4fCtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSZ4_CtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSZ5PCtEfGKD5P0CNP0KQ" value="1"/>
     </ownedEnd>
-    <ownedEnd xmi:id="_QJmQGuqNEfGQ4YB0Y4xTBQ" type="_QJmP0eqNEfGQ4YB0Y4xTBQ" association="_QJmQFuqNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmQG-qNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmQHOqNEfGQ4YB0Y4xTBQ" value="1"/>
-    </ownedEnd>
-  </packagedElement>
-  <packagedElement xmi:type="uml:Association" xmi:id="_QJmQHeqNEfGQ4YB0Y4xTBQ" memberEnd="_QJmQHuqNEfGQ4YB0Y4xTBQ _QJmQIeqNEfGQ4YB0Y4xTBQ" navigableOwnedEnd="_QJmQHuqNEfGQ4YB0Y4xTBQ _QJmQIeqNEfGQ4YB0Y4xTBQ">
-    <ownedEnd xmi:id="_QJmQHuqNEfGQ4YB0Y4xTBQ" type="_QJmP6eqNEfGQ4YB0Y4xTBQ" association="_QJmQHeqNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmQH-qNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmQIOqNEfGQ4YB0Y4xTBQ" value="1"/>
-    </ownedEnd>
-    <ownedEnd xmi:id="_QJmQIeqNEfGQ4YB0Y4xTBQ" type="_QJmP0eqNEfGQ4YB0Y4xTBQ" association="_QJmQHeqNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmQIuqNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmQI-qNEfGQ4YB0Y4xTBQ" value="1"/>
+    <ownedEnd xmi:id="_-nSZ5fCtEfGKD5P0CNP0KQ" type="_-nSZuvCtEfGKD5P0CNP0KQ" association="_-nSZ4fCtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSZ5vCtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSZ5_CtEfGKD5P0CNP0KQ" value="1"/>
     </ownedEnd>
   </packagedElement>
-  <packagedElement xmi:type="uml:Association" xmi:id="_QJmQJOqNEfGQ4YB0Y4xTBQ" memberEnd="_QJmQJeqNEfGQ4YB0Y4xTBQ _QJmQKOqNEfGQ4YB0Y4xTBQ" navigableOwnedEnd="_QJmQJeqNEfGQ4YB0Y4xTBQ _QJmQKOqNEfGQ4YB0Y4xTBQ">
-    <ownedEnd xmi:id="_QJmQJeqNEfGQ4YB0Y4xTBQ" type="_QJmP6uqNEfGQ4YB0Y4xTBQ" association="_QJmQJOqNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmQJuqNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmQJ-qNEfGQ4YB0Y4xTBQ" value="1"/>
+  <packagedElement xmi:type="uml:Association" xmi:id="_-nSZ6PCtEfGKD5P0CNP0KQ" memberEnd="_-nSZ6fCtEfGKD5P0CNP0KQ _-nSZ7PCtEfGKD5P0CNP0KQ" navigableOwnedEnd="_-nSZ6fCtEfGKD5P0CNP0KQ _-nSZ7PCtEfGKD5P0CNP0KQ">
+    <ownedEnd xmi:id="_-nSZ6fCtEfGKD5P0CNP0KQ" type="_-nSZvfCtEfGKD5P0CNP0KQ" association="_-nSZ6PCtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSZ6vCtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSZ6_CtEfGKD5P0CNP0KQ" value="1"/>
     </ownedEnd>
-    <ownedEnd xmi:id="_QJmQKOqNEfGQ4YB0Y4xTBQ" type="_QJmP0eqNEfGQ4YB0Y4xTBQ" association="_QJmQJOqNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmQKeqNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmQKuqNEfGQ4YB0Y4xTBQ" value="1"/>
-    </ownedEnd>
-  </packagedElement>
-  <packagedElement xmi:type="uml:Association" xmi:id="_QJmQK-qNEfGQ4YB0Y4xTBQ" memberEnd="_QJmQLOqNEfGQ4YB0Y4xTBQ _QJmQL-qNEfGQ4YB0Y4xTBQ" navigableOwnedEnd="_QJmQLOqNEfGQ4YB0Y4xTBQ _QJmQL-qNEfGQ4YB0Y4xTBQ">
-    <ownedEnd xmi:id="_QJmQLOqNEfGQ4YB0Y4xTBQ" type="_QJmP6-qNEfGQ4YB0Y4xTBQ" association="_QJmQK-qNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmQLeqNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmQLuqNEfGQ4YB0Y4xTBQ" value="1"/>
-    </ownedEnd>
-    <ownedEnd xmi:id="_QJmQL-qNEfGQ4YB0Y4xTBQ" type="_QJmP0-qNEfGQ4YB0Y4xTBQ" association="_QJmQK-qNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmQMOqNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmQMeqNEfGQ4YB0Y4xTBQ" value="1"/>
+    <ownedEnd xmi:id="_-nSZ7PCtEfGKD5P0CNP0KQ" type="_-nSZtPCtEfGKD5P0CNP0KQ" association="_-nSZ6PCtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSZ7fCtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSZ7vCtEfGKD5P0CNP0KQ" value="1"/>
     </ownedEnd>
   </packagedElement>
-  <packagedElement xmi:type="uml:Association" xmi:id="_QJmQMuqNEfGQ4YB0Y4xTBQ" memberEnd="_QJmQM-qNEfGQ4YB0Y4xTBQ _QJmQNuqNEfGQ4YB0Y4xTBQ" navigableOwnedEnd="_QJmQM-qNEfGQ4YB0Y4xTBQ _QJmQNuqNEfGQ4YB0Y4xTBQ">
-    <ownedEnd xmi:id="_QJmQM-qNEfGQ4YB0Y4xTBQ" type="_QJmP0eqNEfGQ4YB0Y4xTBQ" association="_QJmQMuqNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmQNOqNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmQNeqNEfGQ4YB0Y4xTBQ" value="1"/>
+  <packagedElement xmi:type="uml:Association" xmi:id="_-nSZ7_CtEfGKD5P0CNP0KQ" memberEnd="_-nSZ8PCtEfGKD5P0CNP0KQ _-nSZ8_CtEfGKD5P0CNP0KQ" navigableOwnedEnd="_-nSZ8PCtEfGKD5P0CNP0KQ _-nSZ8_CtEfGKD5P0CNP0KQ">
+    <ownedEnd xmi:id="_-nSZ8PCtEfGKD5P0CNP0KQ" type="_-nSZvvCtEfGKD5P0CNP0KQ" association="_-nSZ7_CtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSZ8fCtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSZ8vCtEfGKD5P0CNP0KQ" value="1"/>
     </ownedEnd>
-    <ownedEnd xmi:id="_QJmQNuqNEfGQ4YB0Y4xTBQ" type="_QJmP0OqNEfGQ4YB0Y4xTBQ" association="_QJmQMuqNEfGQ4YB0Y4xTBQ">
-      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_QJmQN-qNEfGQ4YB0Y4xTBQ"/>
-      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_QJmQOOqNEfGQ4YB0Y4xTBQ" value="1"/>
+    <ownedEnd xmi:id="_-nSZ8_CtEfGKD5P0CNP0KQ" type="_-nSZsvCtEfGKD5P0CNP0KQ" association="_-nSZ7_CtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSZ9PCtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSZ9fCtEfGKD5P0CNP0KQ" value="1"/>
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="_-nSZ9vCtEfGKD5P0CNP0KQ" memberEnd="_-nSZ9_CtEfGKD5P0CNP0KQ _-nSZ-vCtEfGKD5P0CNP0KQ" navigableOwnedEnd="_-nSZ9_CtEfGKD5P0CNP0KQ _-nSZ-vCtEfGKD5P0CNP0KQ">
+    <ownedEnd xmi:id="_-nSZ9_CtEfGKD5P0CNP0KQ" type="_-nSZyPCtEfGKD5P0CNP0KQ" association="_-nSZ9vCtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSZ-PCtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSZ-fCtEfGKD5P0CNP0KQ" value="1"/>
+    </ownedEnd>
+    <ownedEnd xmi:id="_-nSZ-vCtEfGKD5P0CNP0KQ" type="_-nSZsfCtEfGKD5P0CNP0KQ" association="_-nSZ9vCtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSZ-_CtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSZ_PCtEfGKD5P0CNP0KQ" value="1"/>
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="_-nSZ_fCtEfGKD5P0CNP0KQ" memberEnd="_-nSZ_vCtEfGKD5P0CNP0KQ _-nSaAfCtEfGKD5P0CNP0KQ" navigableOwnedEnd="_-nSZ_vCtEfGKD5P0CNP0KQ _-nSaAfCtEfGKD5P0CNP0KQ">
+    <ownedEnd xmi:id="_-nSZ_vCtEfGKD5P0CNP0KQ" type="_-nSZyfCtEfGKD5P0CNP0KQ" association="_-nSZ_fCtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSZ__CtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSaAPCtEfGKD5P0CNP0KQ" value="1"/>
+    </ownedEnd>
+    <ownedEnd xmi:id="_-nSaAfCtEfGKD5P0CNP0KQ" type="_-nSZsfCtEfGKD5P0CNP0KQ" association="_-nSZ_fCtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSaAvCtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSaA_CtEfGKD5P0CNP0KQ" value="1"/>
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="_-nSaBPCtEfGKD5P0CNP0KQ" memberEnd="_-nSaBfCtEfGKD5P0CNP0KQ _-nSaCPCtEfGKD5P0CNP0KQ" navigableOwnedEnd="_-nSaBfCtEfGKD5P0CNP0KQ _-nSaCPCtEfGKD5P0CNP0KQ">
+    <ownedEnd xmi:id="_-nSaBfCtEfGKD5P0CNP0KQ" type="_-nSZyvCtEfGKD5P0CNP0KQ" association="_-nSaBPCtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSaBvCtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSaB_CtEfGKD5P0CNP0KQ" value="1"/>
+    </ownedEnd>
+    <ownedEnd xmi:id="_-nSaCPCtEfGKD5P0CNP0KQ" type="_-nSZsfCtEfGKD5P0CNP0KQ" association="_-nSaBPCtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSaCfCtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSaCvCtEfGKD5P0CNP0KQ" value="1"/>
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="_-nSaC_CtEfGKD5P0CNP0KQ" memberEnd="_-nSaDPCtEfGKD5P0CNP0KQ _-nSaD_CtEfGKD5P0CNP0KQ" navigableOwnedEnd="_-nSaDPCtEfGKD5P0CNP0KQ _-nSaD_CtEfGKD5P0CNP0KQ">
+    <ownedEnd xmi:id="_-nSaDPCtEfGKD5P0CNP0KQ" type="_-nSZy_CtEfGKD5P0CNP0KQ" association="_-nSaC_CtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSaDfCtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSaDvCtEfGKD5P0CNP0KQ" value="1"/>
+    </ownedEnd>
+    <ownedEnd xmi:id="_-nSaD_CtEfGKD5P0CNP0KQ" type="_-nSZs_CtEfGKD5P0CNP0KQ" association="_-nSaC_CtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSaEPCtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSaEfCtEfGKD5P0CNP0KQ" value="1"/>
+    </ownedEnd>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Association" xmi:id="_-nSaEvCtEfGKD5P0CNP0KQ" memberEnd="_-nSaE_CtEfGKD5P0CNP0KQ _-nSaFvCtEfGKD5P0CNP0KQ" navigableOwnedEnd="_-nSaE_CtEfGKD5P0CNP0KQ _-nSaFvCtEfGKD5P0CNP0KQ">
+    <ownedEnd xmi:id="_-nSaE_CtEfGKD5P0CNP0KQ" type="_-nSZsfCtEfGKD5P0CNP0KQ" association="_-nSaEvCtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSaFPCtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSaFfCtEfGKD5P0CNP0KQ" value="1"/>
+    </ownedEnd>
+    <ownedEnd xmi:id="_-nSaFvCtEfGKD5P0CNP0KQ" type="_-nSZsPCtEfGKD5P0CNP0KQ" association="_-nSaEvCtEfGKD5P0CNP0KQ">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_-nSaF_CtEfGKD5P0CNP0KQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_-nSaGPCtEfGKD5P0CNP0KQ" value="1"/>
     </ownedEnd>
   </packagedElement>
 </uml:Model>

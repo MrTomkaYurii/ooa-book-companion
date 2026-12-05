@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
-from uc_check import parse  # noqa: E402
+from uc_check_uk import parse  # noqa: E402
 
 EXT_FULL = re.compile(r"^\s*(\S+)\s+\.\.>\s+(\S+)\s*:\s*<<extend>>(.*)$")
 
@@ -43,7 +43,7 @@ def check_points(files):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    base = subprocess.run([sys.executable, str(ROOT / "tools/uc_check.py"), *sys.argv[1:]], capture_output=True,
+    base = subprocess.run([sys.executable, str(ROOT / "tools/uc_check_uk.py"), *sys.argv[1:]], capture_output=True,
                           encoding="utf-8").stdout.rstrip().splitlines()
     print("\n".join(base[:-1]))
     total, problems = check_points(sys.argv[2:])
