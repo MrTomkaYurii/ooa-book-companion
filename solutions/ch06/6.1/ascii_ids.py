@@ -1,4 +1,8 @@
-"""Завдання 6.1-4. Копія BPMN з латинськими ідентифікаторами (назви елементів не змінюються).
+"""Exercise 6.1-4. A copy of the BPMN with Latin identifiers.
+
+FOR UKRAINIAN TEXT: the exercise was run on the Ukrainian artefacts, so inputs and output stay Ukrainian.
+
+Завдання 6.1-4. Копія BPMN з латинськими ідентифікаторами (назви елементів не змінюються).
 
   python solutions/ch06/6.1/ascii_ids.py <вхід.bpmn> <вихід.bpmn>
 

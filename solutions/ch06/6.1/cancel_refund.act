@@ -1,40 +1,40 @@
-# Завдання 6.1-1. Скасування оплаченого замовлення клієнтом з поверненням коштів (UC5, UC13).
-діяльність СкасуванняКлієнтом; контекст Замовлення
+# Exercise 6.1-1. Cancellation of a paid order by the customer with a refund (UC5, UC13).
+activity CustomerCancellation; context Order
 
-вузол поч  початковий
-вузол о1   обʼєкт       "Замовлення [оплачено]"
-вузол а1   дія          "Обрати скасування замовлення"
-вузол а2   дія          "Перевірити стан замовлення"
-вузол р1   рішення
-вузол а3   дія          "Відмовити в скасуванні"
-вузол кін3 фінальний
-вузол а4   дія          "Скасувати замовлення"
-вузол о2   обʼєкт       "Замовлення [скасовано]"
-вузол ф1   розгалуження
-вузол а5   дія          "Зняти резерв товарів"
-вузол а6   дія          "Ініціювати повернення коштів"
-вузол а7   дія          "Провести повернення платежу"
-вузол а8   дія          "Повідомити клієнта про повернення"
-вузол зʼ1  зʼєднання
-вузол кін  фінальний
+node start  initial
+node o1     object       "Order [paid]"
+node a1     action       "Choose to cancel the order"
+node a2     action       "Check the order state"
+node d1     decision
+node a3     action       "Refuse the cancellation"
+node fin3   final
+node a4     action       "Cancel order"
+node o2     object       "Order [cancelled]"
+node f1     fork
+node a5     action       "Release the product reservation"
+node a6     action       "Initiate the refund"
+node a7     action       "Execute the payment refund"
+node a8     action       "Notify the customer of the refund"
+node jm1    join
+node fin    final
 
-доріжка Клієнт: а1
-доріжка Платформа: поч, о1, а2, р1, а3, кін3, а4, о2, ф1, а5, а6, а8, зʼ1, кін
-доріжка Платіжний провайдер: а7
+lane Customer: a1
+lane Platform: start, o1, a2, d1, a3, fin3, a4, o2, f1, a5, a6, a8, jm1, fin
+lane Payment provider: a7
 
-потік поч -> о1
-потік о1 -> а1
-потік а1 -> а2
-потік а2 -> р1
-потік р1 -> а4 [статус = оплачено]
-потік р1 -> а3 [else]
-потік а3 -> кін3
-потік а4 -> о2
-потік о2 -> ф1
-потік ф1 -> а5
-потік ф1 -> а6
-потік а6 -> а7
-потік а7 -> а8
-потік а5 -> зʼ1
-потік а8 -> зʼ1
-потік зʼ1 -> кін
+flow start -> o1
+flow o1 -> a1
+flow a1 -> a2
+flow a2 -> d1
+flow d1 -> a4 [status = paid]
+flow d1 -> a3 [else]
+flow a3 -> fin3
+flow a4 -> o2
+flow o2 -> f1
+flow f1 -> a5
+flow f1 -> a6
+flow a6 -> a7
+flow a7 -> a8
+flow a5 -> jm1
+flow a8 -> jm1
+flow jm1 -> fin

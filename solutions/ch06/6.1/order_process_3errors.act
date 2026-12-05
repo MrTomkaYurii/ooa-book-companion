@@ -1,76 +1,76 @@
-# Процес виконання замовлення, версія 2 (підрозділ 6.1): діаграма діяльності UML 2.5.1 у текстовому поданні.
-# Узгоджено з автоматом станів v5 і моделлю предметної області v4 (підрозділ 5.4).
-діяльність ВиконанняЗамовлення; контекст Замовлення
+# Order fulfilment process, version 2 (section 6.1): a UML 2.5.1 activity diagram in textual form.
+# Consistent with state machine v5 and domain model v4 (section 5.4).
+activity OrderFulfilment; context Order
 
-вузол поч  початковий
-вузол а1   дія          "Оформити замовлення"
-вузол о1   обʼєкт       "Замовлення [створено]"
-вузол р1   рішення
-вузол а2   дія          "Оплатити онлайн"
-вузол а3   дія          "Підтвердити платіж"
-вузол о2   обʼєкт       "Замовлення [оплачено]"
-вузол а4   дія          "Прийняти замовлення"
-вузол о3   обʼєкт       "Замовлення [готується]"
-вузол ф1   розгалуження
-вузол а5   дія          "Приготувати і спакувати"
-вузол а6   дія          "Позначити готовим"
-вузол о4   обʼєкт       "Замовлення [готово]"
-вузол а7   дія          "Призначити курʼєра"
-вузол а8   дія          "Прибути до закладу"
-вузол зʼ1  злиття
-вузол а9   дія          "Забрати замовлення (звірка коду)"
-вузол о5   обʼєкт       "Замовлення [переданоКурʼєру]"
-вузол а10  дія          "Доставити й звірити код"
-вузол р2   рішення
-вузол а11  дія          "Отримати готівку"
-вузол з2   злиття
-вузол а12  дія          "Підтвердити вручення"
-вузол о6   обʼєкт       "Замовлення [доставлено]"
-вузол кін  фінальний
-вузол т1   подіяЧасу    "15 хв"
-вузол с1   подіяСигналу "скасувати"
-вузол з3   злиття
-вузол а13  дія          "Скасувати замовлення"
-вузол о7   обʼєкт       "Замовлення [скасовано]"
-вузол кін2 фінальний
+node start  initial
+node a1     action       "Place order"
+node o1     object       "Order [created]"
+node d1     decision
+node a2     action       "Pay online"
+node a3     action       "Confirm payment"
+node o2     object       "Order [paid]"
+node a4     action       "Accept order"
+node o3     object       "Order [preparing]"
+node f1     fork
+node a5     action       "Cook and pack"
+node a6     action       "Mark ready"
+node o4     object       "Order [ready]"
+node a7     action       "Assign courier"
+node a8     action       "Arrive at the venue"
+node jm1    merge
+node a9     action       "Pick up order (code check)"
+node o5     object       "Order [handedToCourier]"
+node a10    action       "Deliver and check code"
+node d2     decision
+node a11    action       "Receive cash"
+node j2     merge
+node a12    action       "Confirm handover"
+node o6     object       "Order [delivered]"
+node fin    final
+node t1     timeEvent    "15 min"
+node s1     signalEvent  "cancel"
+node j3     merge
+node a13    action       "Cancel order"
+node o7     object       "Order [cancelled]"
+node fin2   final
 
-доріжка Клієнт: а1, а2, с1
-доріжка Платформа: поч, о1, р1, з3, а13, о7, кін2, а7, т1
-доріжка Платіжний провайдер: а3, о2
-доріжка Продавець: а4, о3, ф1, а5, а6, о4
-доріжка Курʼєр: а8, зʼ1, а9, о5, а10, р2, а11, з2, а12, о6, кін
+lane Customer: a1, a2, s1
+lane Platform: start, o1, d1, j3, a13, o7, fin2, a7, t1
+lane Payment provider: a3, o2
+lane Merchant: a4, o3, f1, a5, a6, o4
+lane Courier: a8, jm1, a9, o5, a10, d2, a11, j2, a12, o6, fin
 
-потік поч -> а1
-потік а1 -> о1
-потік о1 -> р1
-потік р1 -> а4 [спосібОплати = готівка]
-потік р1 -> а2 [else]
-потік а2 -> а3
-потік а3 -> о2
-потік о2 -> а4
-потік а4 -> о3
-потік о3 -> ф1
-потік ф1 -> а5
-потік а5 -> а6
-потік а6 -> о4
-потік о4 -> зʼ1
-потік ф1 -> а7
-потік а7 -> а8
-потік а8 -> зʼ1
-потік зʼ1 -> а9
-потік а9 -> о5
-потік о5 -> а10
-потік а10 -> р2
-потік р2 -> а11 [спосібОплати = готівка]
-потік р2 -> з2 [спосібОплати = картка]
-потік а11 -> з2
-потік з2 -> а12
-потік а12 -> о6
-потік о6 -> кін
-потік з3 -> а13
-потік а13 -> о7
-потік о7 -> кін2
+flow start -> a1
+flow a1 -> o1
+flow o1 -> d1
+flow d1 -> a4 [paymentMethod = cash]
+flow d1 -> a2 [else]
+flow a2 -> a3
+flow a3 -> o2
+flow o2 -> a4
+flow a4 -> o3
+flow o3 -> f1
+flow f1 -> a5
+flow a5 -> a6
+flow a6 -> o4
+flow o4 -> jm1
+flow f1 -> a7
+flow a7 -> a8
+flow a8 -> jm1
+flow jm1 -> a9
+flow a9 -> o5
+flow o5 -> a10
+flow a10 -> d2
+flow d2 -> a11 [paymentMethod = cash]
+flow d2 -> j2 [paymentMethod = card]
+flow a11 -> j2
+flow j2 -> a12
+flow a12 -> o6
+flow o6 -> fin
+flow j3 -> a13
+flow a13 -> o7
+flow o7 -> fin2
 
-# Переривання: тайм-аут онлайн-оплати (СВ-04) і скасування клієнтом до прийняття продавцем (СВ-05)
-область R1: а2, а3; перериває т1 -> з3
-область R2: а4; перериває с1 -> з3
+# Interruptions: time-out of the online payment (SR-04) and cancellation by the customer before the merchant accepts (SR-05)
+region R1: a2, a3; interrupted by t1 -> j3
+region R2: a4; interrupted by s1 -> j3

@@ -1,3 +1,3 @@
-order_process_v2.act         покриває  8 з 10; нових: 8
-operator_cancel.act          покриває  2 з 10; нових: 2
-разом покрито 10 з 10; не покрито: немає
+order_process_v2.act         covers  8 of 10; new: 8
+operator_cancel.act          covers  2 of 10; new: 2
+covered in total 10 of 10; not covered: none

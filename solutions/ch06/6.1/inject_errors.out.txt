@@ -1,28 +1,28 @@
-Е1 неявне зʼєднання (прибрано злиття)    зауважень 19: {'АД2': 1, 'АД5': 18}
-   «Прийняти замовлення»: вхідних потоків 2 — неявне зʼєднання, дія чекатиме на всі
-   «Прийняти замовлення»: вузол ніколи не спрацьовує
-   «Замовлення [готується]»: вузол ніколи не спрацьовує
-   ф1: вузол ніколи не спрацьовує
-   «Приготувати і спакувати»: вузол ніколи не спрацьовує
-   «Позначити готовим»: вузол ніколи не спрацьовує
-   «Замовлення [готово]»: вузол ніколи не спрацьовує
-   «Призначити курʼєра»: вузол ніколи не спрацьовує
-   «Прибути до закладу»: вузол ніколи не спрацьовує
-   зʼ1: вузол ніколи не спрацьовує
-   «Забрати замовлення (звірка коду)»: вузол ніколи не спрацьовує
-   «Замовлення [переданоКурʼєру]»: вузол ніколи не спрацьовує
-   «Доставити й звірити код»: вузол ніколи не спрацьовує
-   р2: вузол ніколи не спрацьовує
-   «Отримати готівку»: вузол ніколи не спрацьовує
-   з2: вузол ніколи не спрацьовує
-   «Підтвердити вручення»: вузол ніколи не спрацьовує
-   «Замовлення [доставлено]»: вузол ніколи не спрацьовує
-   кін: вузол ніколи не спрацьовує
-Е2 злиття замість зʼєднання              зауважень  3: {'АД6': 1, 'АД7': 1, 'АД10': 1}
-   кін завершує діяльність, знищуючи 1 токен(и) незавершених гілок (станів з такою ситуацією: 17); приклад: ф1→«Приготувати і спакувати», «Замовлення [доставлено]»→кін
-   кілька токенів на потоці (відсутня синхронізація): зʼ1→«Забрати замовлення (звірка коду)» ×2
-   Замовлення [готується] → [переданоКурʼєру]: переходу немає в автоматі («Замовлення [готується]» → «Замовлення [переданоКурʼєру]»)
-Е3 неповні умови рішення                 зауважень  1: {'АД9': 1}
-   рішення р2: умови не покривають спосібОплати = гаманець; немає else — токен застрягне
-усі три разом                            зауважень 21: {'АД2': 1, 'АД5': 18, 'АД9': 1, 'АД10': 1}
-первинні причини: 3; зауважень понад три (вторинні або повторні): 18
+E1 implicit join (merge removed)         findings 19: {'AD2': 1, 'AD5': 18}
+   "Accept order": incoming flows 2 — implicit join, the action will wait for all of them
+   "Accept order": the node never fires
+   "Order [preparing]": the node never fires
+   f1: the node never fires
+   "Cook and pack": the node never fires
+   "Mark ready": the node never fires
+   "Order [ready]": the node never fires
+   "Assign courier": the node never fires
+   "Arrive at the venue": the node never fires
+   jm1: the node never fires
+   "Pick up order (code check)": the node never fires
+   "Order [handedToCourier]": the node never fires
+   "Deliver and check code": the node never fires
+   d2: the node never fires
+   "Receive cash": the node never fires
+   j2: the node never fires
+   "Confirm handover": the node never fires
+   "Order [delivered]": the node never fires
+   fin: the node never fires
+E2 merge instead of join                 findings  3: {'AD6': 1, 'AD7': 1, 'AD10': 1}
+   fin terminates the activity, destroying 1 token(s) of unfinished branches (states with such a situation: 17); example: f1→"Cook and pack", "Order [delivered]"→fin
+   several tokens on a flow (missing synchronisation): jm1→"Pick up order (code check)" ×2
+   Order [preparing] → [handedToCourier]: no such transition in the state machine ("Order [preparing]" → "Order [handedToCourier]")
+E3 incomplete decision guards            findings  1: {'AD9': 1}
+   decision d2: the guards do not cover paymentMethod = wallet; no else — the token will get stuck
+all three together                       findings 21: {'AD2': 1, 'AD5': 18, 'AD9': 1, 'AD10': 1}
+primary causes: 3; findings beyond three (secondary or repeated): 18
