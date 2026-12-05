@@ -1,55 +1,55 @@
-# В7_валютаПозицій
-context Замовлення def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-context Замовлення def: валютаЗамовлення : String = self.продавець.мінімальнаСума.валюта
-context Платіж def: уВалютіЗамовлення : Real = if self.курс.oclIsUndefined() then self.сума.сума else (self.сума.сума * self.курс.значення * 100).round() / 100 endif
-context Платіж def: допуск : Real = if self.курс.oclIsUndefined() then 0.001 else (0.005 * self.курс.значення).max(0.01) endif
-context Замовлення
-inv В7_валютаПозицій: self.позиції->forAll(п | п.ціна.валюта = self.валютаЗамовлення)
+# B7_itemCurrency
+context Order def: totalValue : Real = self.items->collect(i | i.price.total * i.qty)->sum()
+context Order def: orderCurrency : String = self.merchant.minOrder.currency
+context Payment def: inOrderCurrency : Real = if self.rate.oclIsUndefined() then self.amount.total else (self.amount.total * self.rate.value * 100).round() / 100 endif
+context Payment def: tolerance : Real = if self.rate.oclIsUndefined() then 0.001 else (0.005 * self.rate.value).max(0.01) endif
+context Order
+inv B7_itemCurrency: self.items->forAll(i | i.price.currency = self.orderCurrency)
 ====
-# В7_курсПлатежу
-context Замовлення def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-context Замовлення def: валютаЗамовлення : String = self.продавець.мінімальнаСума.валюта
-context Платіж def: уВалютіЗамовлення : Real = if self.курс.oclIsUndefined() then self.сума.сума else (self.сума.сума * self.курс.значення * 100).round() / 100 endif
-context Платіж def: допуск : Real = if self.курс.oclIsUndefined() then 0.001 else (0.005 * self.курс.значення).max(0.01) endif
-context Платіж
-inv В7_курсПлатежу: if self.сума.валюта = self.замовлення.валютаЗамовлення then self.курс.oclIsUndefined() else not self.курс.oclIsUndefined() and self.курс.зВалюти = self.сума.валюта and self.курс.уВалюту = self.замовлення.валютаЗамовлення and self.курс.значення > 0 endif
+# B7_paymentRate
+context Order def: totalValue : Real = self.items->collect(i | i.price.total * i.qty)->sum()
+context Order def: orderCurrency : String = self.merchant.minOrder.currency
+context Payment def: inOrderCurrency : Real = if self.rate.oclIsUndefined() then self.amount.total else (self.amount.total * self.rate.value * 100).round() / 100 endif
+context Payment def: tolerance : Real = if self.rate.oclIsUndefined() then 0.001 else (0.005 * self.rate.value).max(0.01) endif
+context Payment
+inv B7_paymentRate: if self.amount.currency = self.order.orderCurrency then self.rate.oclIsUndefined() else not self.rate.oclIsUndefined() and self.rate.fromCurrency = self.amount.currency and self.rate.toCurrency = self.order.orderCurrency and self.rate.value > 0 endif
 ====
-# П1_поверненняНеБільшеОплати
-context Замовлення def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-context Замовлення def: валютаЗамовлення : String = self.продавець.мінімальнаСума.валюта
-context Платіж def: уВалютіЗамовлення : Real = if self.курс.oclIsUndefined() then self.сума.сума else (self.сума.сума * self.курс.значення * 100).round() / 100 endif
-context Платіж def: допуск : Real = if self.курс.oclIsUndefined() then 0.001 else (0.005 * self.курс.значення).max(0.01) endif
-context Замовлення
-inv П1_поверненняНеБільшеОплати: self.платежі->collect(п | п.сума.валюта)->asSet()->forAll(в | self.платежі->select(п | п.вид = ВидПлатежу::повернення)->select(п | п.сума.валюта = в)->collect(п | п.сума.сума)->sum() <= self.платежі->select(п | п.вид = ВидПлатежу::оплата)->select(п | п.сума.валюта = в)->collect(п | п.сума.сума)->sum())
+# P1_refundNotAbovePayment
+context Order def: totalValue : Real = self.items->collect(i | i.price.total * i.qty)->sum()
+context Order def: orderCurrency : String = self.merchant.minOrder.currency
+context Payment def: inOrderCurrency : Real = if self.rate.oclIsUndefined() then self.amount.total else (self.amount.total * self.rate.value * 100).round() / 100 endif
+context Payment def: tolerance : Real = if self.rate.oclIsUndefined() then 0.001 else (0.005 * self.rate.value).max(0.01) endif
+context Order
+inv P1_refundNotAbovePayment: self.payments->collect(p | p.amount.currency)->asSet()->forAll(c | self.payments->select(p | p.kind = PaymentKind::refund)->select(p | p.amount.currency = c)->collect(p | p.amount.total)->sum() <= self.payments->select(p | p.kind = PaymentKind::payment)->select(p | p.amount.currency = c)->collect(p | p.amount.total)->sum())
 ====
-# П2_скасованеБезСписання
-context Замовлення def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-context Замовлення def: валютаЗамовлення : String = self.продавець.мінімальнаСума.валюта
-context Платіж def: уВалютіЗамовлення : Real = if self.курс.oclIsUndefined() then self.сума.сума else (self.сума.сума * self.курс.значення * 100).round() / 100 endif
-context Платіж def: допуск : Real = if self.курс.oclIsUndefined() then 0.001 else (0.005 * self.курс.значення).max(0.01) endif
-context Замовлення
-inv П2_скасованеБезСписання: self.статус = СтатусЗамовлення::скасовано implies self.платежі->collect(п | п.сума.валюта)->asSet()->forAll(в | self.платежі->select(п | п.вид = ВидПлатежу::повернення)->select(п | п.сума.валюта = в)->collect(п | п.сума.сума)->sum() = self.платежі->select(п | п.вид = ВидПлатежу::оплата)->select(п | п.сума.валюта = в)->collect(п | п.сума.сума)->sum())
+# P2_cancelledWithoutCharge
+context Order def: totalValue : Real = self.items->collect(i | i.price.total * i.qty)->sum()
+context Order def: orderCurrency : String = self.merchant.minOrder.currency
+context Payment def: inOrderCurrency : Real = if self.rate.oclIsUndefined() then self.amount.total else (self.amount.total * self.rate.value * 100).round() / 100 endif
+context Payment def: tolerance : Real = if self.rate.oclIsUndefined() then 0.001 else (0.005 * self.rate.value).max(0.01) endif
+context Order
+inv P2_cancelledWithoutCharge: self.status = OrderStatus::cancelled implies self.payments->collect(p | p.amount.currency)->asSet()->forAll(c | self.payments->select(p | p.kind = PaymentKind::refund)->select(p | p.amount.currency = c)->collect(p | p.amount.total)->sum() = self.payments->select(p | p.kind = PaymentKind::payment)->select(p | p.amount.currency = c)->collect(p | p.amount.total)->sum())
 ====
-# П3_повнаСума
-context Замовлення def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-context Замовлення def: валютаЗамовлення : String = self.продавець.мінімальнаСума.валюта
-context Платіж def: уВалютіЗамовлення : Real = if self.курс.oclIsUndefined() then self.сума.сума else (self.сума.сума * self.курс.значення * 100).round() / 100 endif
-context Платіж def: допуск : Real = if self.курс.oclIsUndefined() then 0.001 else (0.005 * self.курс.значення).max(0.01) endif
-context Система::платіжПідтверджено(замовлення : Замовлення, сума : Гроші, курс : КурсОбміну) : OclVoid
-pre П3_повнаСума: if сума.валюта = замовлення.валютаЗамовлення then сума.сума = замовлення.сумаЗначення else ((сума.сума * курс.значення * 100).round() / 100 - замовлення.сумаЗначення).abs() <= (0.005 * курс.значення).max(0.01) endif
+# R3_fullAmount
+context Order def: totalValue : Real = self.items->collect(i | i.price.total * i.qty)->sum()
+context Order def: orderCurrency : String = self.merchant.minOrder.currency
+context Payment def: inOrderCurrency : Real = if self.rate.oclIsUndefined() then self.amount.total else (self.amount.total * self.rate.value * 100).round() / 100 endif
+context Payment def: tolerance : Real = if self.rate.oclIsUndefined() then 0.001 else (0.005 * self.rate.value).max(0.01) endif
+context System::paymentConfirmed(order : Order, amount : Money, rate : ExchangeRate) : OclVoid
+pre R3_fullAmount: if amount.currency = order.orderCurrency then amount.total = order.totalValue else ((amount.total * rate.value * 100).round() / 100 - order.totalValue).abs() <= (0.005 * rate.value).max(0.01) endif
 ====
-# Q3_сума / Q2_оплаченоПовністю
-context Замовлення def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-context Замовлення def: валютаЗамовлення : String = self.продавець.мінімальнаСума.валюта
-context Платіж def: уВалютіЗамовлення : Real = if self.курс.oclIsUndefined() then self.сума.сума else (self.сума.сума * self.курс.значення * 100).round() / 100 endif
-context Платіж def: допуск : Real = if self.курс.oclIsUndefined() then 0.001 else (0.005 * self.курс.значення).max(0.01) endif
-context Замовлення
-inv Q3_сума: (self.платежі->select(п | п.вид = ВидПлатежу::оплата)->collect(п | п.уВалютіЗамовлення)->sum() - self.сумаЗначення).abs() <= self.платежі->select(п | п.вид = ВидПлатежу::оплата)->collect(п | п.допуск)->sum()
+# Q3_amount / Q2_paidInFull
+context Order def: totalValue : Real = self.items->collect(i | i.price.total * i.qty)->sum()
+context Order def: orderCurrency : String = self.merchant.minOrder.currency
+context Payment def: inOrderCurrency : Real = if self.rate.oclIsUndefined() then self.amount.total else (self.amount.total * self.rate.value * 100).round() / 100 endif
+context Payment def: tolerance : Real = if self.rate.oclIsUndefined() then 0.001 else (0.005 * self.rate.value).max(0.01) endif
+context Order
+inv Q3_amount: (self.payments->select(p | p.kind = PaymentKind::payment)->collect(p | p.inOrderCurrency)->sum() - self.totalValue).abs() <= self.payments->select(p | p.kind = PaymentKind::payment)->collect(p | p.tolerance)->sum()
 ====
-# Q2_повернення
-context Замовлення def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-context Замовлення def: валютаЗамовлення : String = self.продавець.мінімальнаСума.валюта
-context Платіж def: уВалютіЗамовлення : Real = if self.курс.oclIsUndefined() then self.сума.сума else (self.сума.сума * self.курс.значення * 100).round() / 100 endif
-context Платіж def: допуск : Real = if self.курс.oclIsUndefined() then 0.001 else (0.005 * self.курс.значення).max(0.01) endif
-context Замовлення
-inv Q2_повернення: self.платежі->select(п | п.вид = ВидПлатежу::оплата)->forAll(о | self.платежі->select(п | п.вид = ВидПлатежу::повернення)->exists(п | п.сума.валюта = о.сума.валюта and п.сума.сума = о.сума.сума))
+# Q2_refund
+context Order def: totalValue : Real = self.items->collect(i | i.price.total * i.qty)->sum()
+context Order def: orderCurrency : String = self.merchant.minOrder.currency
+context Payment def: inOrderCurrency : Real = if self.rate.oclIsUndefined() then self.amount.total else (self.amount.total * self.rate.value * 100).round() / 100 endif
+context Payment def: tolerance : Real = if self.rate.oclIsUndefined() then 0.001 else (0.005 * self.rate.value).max(0.01) endif
+context Order
+inv Q2_refund: self.payments->select(p | p.kind = PaymentKind::payment)->forAll(o | self.payments->select(p | p.kind = PaymentKind::refund)->exists(p | p.amount.currency = o.amount.currency and p.amount.total = o.amount.total))

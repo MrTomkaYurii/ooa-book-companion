@@ -1,22 +1,22 @@
-!create pr1 : Prodavets
-!create t2 : Tovar
-!set t2.tsina := Hroshi(45, 'UAH')
-!insert (pr1, t2) into Proponuie
-!create z1 : Zamovlennia
-!create p1 : PozytsiiaZamovlennia
-!set p1.kilkist := 2
-!set p1.tsina := Hroshi(45, 'UAH')
-!insert (z1, p1) into Sklad
-!insert (p1, t2) into Stosuietsia
-!insert (z1, pr1) into Rozmishchene
-!create z2 : Zamovlennia
-? Hroshi(45, 'UAH') = Hroshi(45, 'UAH')
-? p1.tsina = t2.tsina
-? Hroshi(45, 'UAH') = Hroshi(45, 'EUR')
-? z1.dostavka.kurier = null
-? z1.dostavka.kurier <> null
-? z1.dostavka
-? z1.pozytsiyi.kilkist->asSet()->sum()
-? z1.suma = 1
+!create m1 : Merchant
+!create prod2 : Product
+!set prod2.price := Money(45, 'UAH')
+!insert (m1, prod2) into Offers
+!create o1 : Order
+!create i1 : OrderItem
+!set i1.qty := 2
+!set i1.price := Money(45, 'UAH')
+!insert (o1, i1) into Contains
+!insert (i1, prod2) into RefersTo
+!insert (o1, m1) into PlacedWith
+!create o2 : Order
+? Money(45, 'UAH') = Money(45, 'UAH')
+? i1.price = prod2.price
+? Money(45, 'UAH') = Money(45, 'EUR')
+? o1.delivery.courier = null
+? o1.delivery.courier <> null
+? o1.delivery
+? o1.items.qty->asSet()->sum()
+? o1.total = 1
 
 quit

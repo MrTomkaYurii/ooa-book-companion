@@ -1,161 +1,161 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="доставка" nsURI="http://lambert.book/delivery" nsPrefix="d">
-  <eClassifiers xsi:type="ecore:EEnum" name="СтатусЗамовлення">
-    <eLiterals name="створено" value="0"/>
-    <eLiterals name="оплачено" value="1"/>
-    <eLiterals name="готується" value="2"/>
-    <eLiterals name="готово" value="3"/>
-    <eLiterals name="переданоКурʼєру" value="4"/>
-    <eLiterals name="доставлено" value="5"/>
-    <eLiterals name="скасовано" value="6"/>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="delivery" nsURI="http://lambert.book/delivery" nsPrefix="d">
+  <eClassifiers xsi:type="ecore:EEnum" name="OrderStatus">
+    <eLiterals name="created" value="0"/>
+    <eLiterals name="paid" value="1"/>
+    <eLiterals name="preparing" value="2"/>
+    <eLiterals name="ready" value="3"/>
+    <eLiterals name="handedToCourier" value="4"/>
+    <eLiterals name="delivered" value="5"/>
+    <eLiterals name="cancelled" value="6"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EEnum" name="ВидПлатежу">
-    <eLiterals name="оплата" value="0"/>
-    <eLiterals name="повернення" value="1"/>
+  <eClassifiers xsi:type="ecore:EEnum" name="PaymentKind">
+    <eLiterals name="payment" value="0"/>
+    <eLiterals name="refund" value="1"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EEnum" name="Транспорт">
-    <eLiterals name="пішки" value="0"/>
-    <eLiterals name="велосипед" value="1"/>
-    <eLiterals name="автомобіль" value="2"/>
+  <eClassifiers xsi:type="ecore:EEnum" name="VehicleType">
+    <eLiterals name="foot" value="0"/>
+    <eLiterals name="bicycle" value="1"/>
+    <eLiterals name="car" value="2"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EEnum" name="СпосібОплати">
-    <eLiterals name="картка" value="0"/>
-    <eLiterals name="готівка" value="1"/>
-    <eLiterals name="гаманець" value="2"/>
+  <eClassifiers xsi:type="ecore:EEnum" name="PaymentMethod">
+    <eLiterals name="card" value="0"/>
+    <eLiterals name="cash" value="1"/>
+    <eLiterals name="wallet" value="2"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Клієнт">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="імʼя" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="телефон" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="замовлення" lowerBound="0" upperBound="-1" eType="#//Замовлення" eOpposite="#//Замовлення/клієнт"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Customer">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="phone" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="order" lowerBound="0" upperBound="-1" eType="#//Order" eOpposite="#//Order/customer"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Замовлення">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="код" lowerBound="1" upperBound="1" eType="#//КодЗамовлення" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="номер" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="часСтворення" lowerBound="1" upperBound="1" eType="#//ДатаЧас" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="спосібОплати" lowerBound="1" upperBound="1" eType="#//СпосібОплати"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="статус" lowerBound="1" upperBound="1" eType="#//СтатусЗамовлення"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="сума" lowerBound="0" upperBound="1" eType="#//Гроші" containment="true" volatile="true" transient="true" derived="true" changeable="false"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="клієнт" lowerBound="1" upperBound="1" eType="#//Клієнт" eOpposite="#//Клієнт/замовлення"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="продавець" lowerBound="1" upperBound="1" eType="#//Продавець" eOpposite="#//Продавець/замовлення"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="позиції" lowerBound="1" upperBound="-1" eType="#//ПозиціяЗамовлення" containment="true" eOpposite="#//ПозиціяЗамовлення/замовлення"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="платежі" lowerBound="0" upperBound="-1" eType="#//Платіж" eOpposite="#//Платіж/замовлення"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="доставка" lowerBound="0" upperBound="1" eType="#//Доставка" eOpposite="#//Доставка/замовлення"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Order">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="code" lowerBound="1" upperBound="1" eType="#//OrderCode" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="number" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="createdAt" lowerBound="1" upperBound="1" eType="#//DateTime" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="paymentMethod" lowerBound="1" upperBound="1" eType="#//PaymentMethod"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="status" lowerBound="1" upperBound="1" eType="#//OrderStatus"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="total" lowerBound="0" upperBound="1" eType="#//Money" containment="true" volatile="true" transient="true" derived="true" changeable="false"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="customer" lowerBound="1" upperBound="1" eType="#//Customer" eOpposite="#//Customer/order"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="merchant" lowerBound="1" upperBound="1" eType="#//Merchant" eOpposite="#//Merchant/order"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="items" lowerBound="1" upperBound="-1" eType="#//OrderItem" containment="true" eOpposite="#//OrderItem/order"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="payments" lowerBound="0" upperBound="-1" eType="#//Payment" eOpposite="#//Payment/order"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="delivery" lowerBound="0" upperBound="1" eType="#//Delivery" eOpposite="#//Delivery/order"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="ПозиціяЗамовлення">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="кількість" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="ціна" lowerBound="1" upperBound="1" eType="#//Гроші" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="замовлення" lowerBound="1" upperBound="1" eType="#//Замовлення" eOpposite="#//Замовлення/позиції"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="товар" lowerBound="1" upperBound="1" eType="#//Товар" eOpposite="#//Товар/позиції"/>
+  <eClassifiers xsi:type="ecore:EClass" name="OrderItem">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="qty" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="price" lowerBound="1" upperBound="1" eType="#//Money" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="order" lowerBound="1" upperBound="1" eType="#//Order" eOpposite="#//Order/items"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="product" lowerBound="1" upperBound="1" eType="#//Product" eOpposite="#//Product/items"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Товар">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="назва" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="ціна" lowerBound="1" upperBound="1" eType="#//Гроші" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="позиції" lowerBound="0" upperBound="-1" eType="#//ПозиціяЗамовлення" eOpposite="#//ПозиціяЗамовлення/товар"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="продавець" lowerBound="1" upperBound="1" eType="#//Продавець" eOpposite="#//Продавець/товари"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Product">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="price" lowerBound="1" upperBound="1" eType="#//Money" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="items" lowerBound="0" upperBound="-1" eType="#//OrderItem" eOpposite="#//OrderItem/product"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="merchant" lowerBound="1" upperBound="1" eType="#//Merchant" eOpposite="#//Merchant/products"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Продавець">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="назва" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="адреса" lowerBound="1" upperBound="1" eType="#//Адреса" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="мінімальнаСума" lowerBound="1" upperBound="1" eType="#//Гроші" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="замовлення" lowerBound="0" upperBound="-1" eType="#//Замовлення" eOpposite="#//Замовлення/продавець"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="товари" lowerBound="0" upperBound="-1" eType="#//Товар" containment="true" eOpposite="#//Товар/продавець"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Merchant">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="address" lowerBound="1" upperBound="1" eType="#//Address" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="minOrder" lowerBound="1" upperBound="1" eType="#//Money" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="order" lowerBound="0" upperBound="-1" eType="#//Order" eOpposite="#//Order/merchant"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="products" lowerBound="0" upperBound="-1" eType="#//Product" containment="true" eOpposite="#//Product/merchant"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Платіж">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="вид" lowerBound="1" upperBound="1" eType="#//ВидПлатежу"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="сума" lowerBound="1" upperBound="1" eType="#//Гроші" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="курс" lowerBound="0" upperBound="1" eType="#//КурсОбміну" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="час" lowerBound="1" upperBound="1" eType="#//ДатаЧас" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="замовлення" lowerBound="1" upperBound="1" eType="#//Замовлення" eOpposite="#//Замовлення/платежі"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Payment">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="kind" lowerBound="1" upperBound="1" eType="#//PaymentKind"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="amount" lowerBound="1" upperBound="1" eType="#//Money" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="rate" lowerBound="0" upperBound="1" eType="#//ExchangeRate" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="time" lowerBound="1" upperBound="1" eType="#//DateTime" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="order" lowerBound="1" upperBound="1" eType="#//Order" eOpposite="#//Order/payments"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Доставка">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="адреса" lowerBound="1" upperBound="1" eType="#//Адреса" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="плановийЧас" lowerBound="1" upperBound="1" eType="#//ДатаЧас" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="фактичнийЧас" lowerBound="0" upperBound="1" eType="#//ДатаЧас" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="замовлення" lowerBound="1" upperBound="1" eType="#//Замовлення" eOpposite="#//Замовлення/доставка"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="курʼєр" lowerBound="0" upperBound="1" eType="#//Курʼєр" eOpposite="#//Курʼєр/доставки"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Delivery">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="address" lowerBound="1" upperBound="1" eType="#//Address" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="plannedTime" lowerBound="1" upperBound="1" eType="#//DateTime" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="actualTime" lowerBound="0" upperBound="1" eType="#//DateTime" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="order" lowerBound="1" upperBound="1" eType="#//Order" eOpposite="#//Order/delivery"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="courier" lowerBound="0" upperBound="1" eType="#//Courier" eOpposite="#//Courier/deliveries"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Курʼєр">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="імʼя" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="транспорт" lowerBound="1" upperBound="1" eType="#//Транспорт"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="доставки" lowerBound="0" upperBound="-1" eType="#//Доставка" eOpposite="#//Доставка/курʼєр"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Courier">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="transport" lowerBound="1" upperBound="1" eType="#//VehicleType"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="deliveries" lowerBound="0" upperBound="-1" eType="#//Delivery" eOpposite="#//Delivery/courier"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Адреса">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="місто" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="вулиця" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="будинок" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Address">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="city" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="street" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="building" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Гроші">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="сума" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="валюта" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Money">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="total" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="currency" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="КурсОбміну">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="зВалюти" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="уВалюту" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="значення" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="станомНа" lowerBound="1" upperBound="1" eType="#//ДатаЧас" containment="true"/>
+  <eClassifiers xsi:type="ecore:EClass" name="ExchangeRate">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="fromCurrency" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="toCurrency" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="value" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="asOf" lowerBound="1" upperBound="1" eType="#//DateTime" containment="true"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="ДатаЧас">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="значення" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  <eClassifiers xsi:type="ecore:EClass" name="DateTime">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="value" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="КодЗамовлення">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="значення" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  <eClassifiers xsi:type="ecore:EClass" name="OrderCode">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="value" lowerBound="1" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="ПозиціяКошика">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="товар" lowerBound="1" eType="#//Товар"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="кількість" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  <eClassifiers xsi:type="ecore:EClass" name="CartItem">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="product" lowerBound="1" eType="#//Product"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="qty" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Система">
-    <eOperations name="оформитиЗамовлення" eType="#//Замовлення">
-      <eParameters name="клієнт" upperBound="1" eType="#//Клієнт"/>
-      <eParameters name="продавець" upperBound="1" eType="#//Продавець"/>
-      <eParameters name="позиції" upperBound="-1" unique="false" eType="#//ПозиціяКошика"/>
-      <eParameters name="адреса" upperBound="1" eType="#//Адреса"/>
-      <eParameters name="спосібОплати" upperBound="1" eType="#//СпосібОплати"/>
+  <eClassifiers xsi:type="ecore:EClass" name="System">
+    <eOperations name="placeOrder" eType="#//Order">
+      <eParameters name="customer" upperBound="1" eType="#//Customer"/>
+      <eParameters name="merchant" upperBound="1" eType="#//Merchant"/>
+      <eParameters name="items" upperBound="-1" unique="false" eType="#//CartItem"/>
+      <eParameters name="address" upperBound="1" eType="#//Address"/>
+      <eParameters name="paymentMethod" upperBound="1" eType="#//PaymentMethod"/>
     </eOperations>
-    <eOperations name="оплатитиЗамовлення">
-      <eParameters name="замовлення" upperBound="1" eType="#//Замовлення"/>
+    <eOperations name="payOrder">
+      <eParameters name="order" upperBound="1" eType="#//Order"/>
     </eOperations>
-    <eOperations name="платіжПідтверджено">
-      <eParameters name="замовлення" upperBound="1" eType="#//Замовлення"/>
-      <eParameters name="сума" upperBound="1" eType="#//Гроші"/>
-      <eParameters name="курс" upperBound="1" eType="#//КурсОбміну"/>
+    <eOperations name="paymentConfirmed">
+      <eParameters name="order" upperBound="1" eType="#//Order"/>
+      <eParameters name="amount" upperBound="1" eType="#//Money"/>
+      <eParameters name="rate" upperBound="1" eType="#//ExchangeRate"/>
     </eOperations>
-    <eOperations name="платіжВідхилено">
-      <eParameters name="замовлення" upperBound="1" eType="#//Замовлення"/>
-      <eParameters name="причина" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eOperations name="paymentDeclined">
+      <eParameters name="order" upperBound="1" eType="#//Order"/>
+      <eParameters name="reason" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     </eOperations>
-    <eOperations name="скасуватиНеоплачене">
-      <eParameters name="замовлення" upperBound="1" eType="#//Замовлення"/>
+    <eOperations name="cancelUnpaid">
+      <eParameters name="order" upperBound="1" eType="#//Order"/>
     </eOperations>
-    <eOperations name="прийнятиЗамовлення">
-      <eParameters name="замовлення" upperBound="1" eType="#//Замовлення"/>
+    <eOperations name="acceptOrder">
+      <eParameters name="order" upperBound="1" eType="#//Order"/>
     </eOperations>
-    <eOperations name="прийнятиПризначення">
-      <eParameters name="замовлення" upperBound="1" eType="#//Замовлення"/>
-      <eParameters name="курʼєр" upperBound="1" eType="#//Курʼєр"/>
+    <eOperations name="acceptAssignment">
+      <eParameters name="order" upperBound="1" eType="#//Order"/>
+      <eParameters name="courier" upperBound="1" eType="#//Courier"/>
     </eOperations>
-    <eOperations name="відхилитиПризначення">
-      <eParameters name="замовлення" upperBound="1" eType="#//Замовлення"/>
-      <eParameters name="курʼєр" upperBound="1" eType="#//Курʼєр"/>
+    <eOperations name="rejectAssignment">
+      <eParameters name="order" upperBound="1" eType="#//Order"/>
+      <eParameters name="courier" upperBound="1" eType="#//Courier"/>
     </eOperations>
-    <eOperations name="позначитиГотовим">
-      <eParameters name="замовлення" upperBound="1" eType="#//Замовлення"/>
+    <eOperations name="markReady">
+      <eParameters name="order" upperBound="1" eType="#//Order"/>
     </eOperations>
-    <eOperations name="забратиЗамовлення">
-      <eParameters name="замовлення" upperBound="1" eType="#//Замовлення"/>
-      <eParameters name="курʼєр" upperBound="1" eType="#//Курʼєр"/>
-      <eParameters name="код" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eOperations name="pickUpOrder">
+      <eParameters name="order" upperBound="1" eType="#//Order"/>
+      <eParameters name="courier" upperBound="1" eType="#//Courier"/>
+      <eParameters name="code" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     </eOperations>
-    <eOperations name="підтвердитиДоставку">
-      <eParameters name="замовлення" upperBound="1" eType="#//Замовлення"/>
-      <eParameters name="код" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eOperations name="confirmDelivery">
+      <eParameters name="order" upperBound="1" eType="#//Order"/>
+      <eParameters name="code" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     </eOperations>
-    <eOperations name="скасуватиЗамовлення">
-      <eParameters name="замовлення" upperBound="1" eType="#//Замовлення"/>
+    <eOperations name="cancelOrder">
+      <eParameters name="order" upperBound="1" eType="#//Order"/>
     </eOperations>
-    <eOperations name="скасуватиОператором">
-      <eParameters name="замовлення" upperBound="1" eType="#//Замовлення"/>
-      <eParameters name="причина" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eOperations name="cancelByOperator">
+      <eParameters name="order" upperBound="1" eType="#//Order"/>
+      <eParameters name="reason" upperBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     </eOperations>
   </eClassifiers>
 </ecore:EPackage>

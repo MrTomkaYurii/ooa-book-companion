@@ -1,9 +1,9 @@
-ТАК   В7_валютаПозицій  : Boolean
-ТАК   В7_курсПлатежу  : Boolean
-ТАК   П1_поверненняНеБільшеОплати  : Boolean
-ТАК   П2_скасованеБезСписання  : Boolean
-ТАК   П3_повнаСума  : Boolean
-ТАК   Q3_сума / Q2_оплаченоПовністю  : Boolean
-ТАК   Q2_повернення  : Boolean
+YES   B7_itemCurrency  : Boolean
+YES   B7_paymentRate  : Boolean
+YES   P1_refundNotAbovePayment  : Boolean
+YES   P2_cancelledWithoutCharge  : Boolean
+YES   R3_fullAmount  : Boolean
+YES   Q3_amount / Q2_paidInFull  : Boolean
+YES   Q2_refund  : Boolean
 
-Підсумок: розібрано без помилок 7, з помилками 0 з 7
+Summary: parsed without errors 7, with errors 0 of 7

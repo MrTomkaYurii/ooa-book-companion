@@ -1,24 +1,24 @@
-===== delivery_v3.ocl + contracts_v2.ocl (вирази без перетворень)
-Розібрано обмежень: 55, порівнянь = і <>: 58, не розібрано (перевірити неможливо): 8
-[РТ] contracts_v2.ocl: Система::оформитиЗамовлення(клієнт : Клієнт, продавець : Продавець, позиції : Sequence(ПозиціяКошика), адреса : Адреса, спосібОплати : СпосібОплати) : Замовлення post Q3_історичніЦіни
-      тип даних за ідентичністю: п.ціна = п.товар.ціна   [Гроші = Гроші]
-[РТ] contracts_v2.ocl: Система::оформитиЗамовлення(клієнт : Клієнт, продавець : Продавець, позиції : Sequence(ПозиціяКошика), адреса : Адреса, спосібОплати : СпосібОплати) : Замовлення post Q4_доставкаБезКурʼєра
-      тип даних за ідентичністю: result.доставка.адреса = адреса   [Адреса = Адреса]
-[РТ] contracts_v2.ocl: Система::платіжПідтверджено(замовлення : Замовлення, сума : Real) : OclVoid pre П3_повнаСума
-      несумісні типи: сума = замовлення.сума   [Real = Гроші]
-[РТ] contracts_v2.ocl: Система::скасуватиЗамовлення(замовлення : Замовлення) : OclVoid post Q2_повернення
-      тип даних за ідентичністю: п.сума = замовлення.сума   [Гроші = Гроші]
-Зауважень РТ: 4
-  не розібрано: delivery_v3.ocl: Замовлення inv І3_ціниНевідʼємні
-  не розібрано: delivery_v3.ocl: Замовлення inv В6_мінімальнаСума
-  не розібрано: delivery_v3.ocl: Замовлення::сума : Real derive
-  не розібрано: delivery_v3.ocl: Замовлення inv П1_поверненняНеБільшеОплати
-  не розібрано: delivery_v3.ocl: Замовлення inv П2_скасованеБезСписання
-  не розібрано: contracts_v2.ocl: Система::оформитиЗамовлення(клієнт : Клієнт, продавець : Продавець, позиції : Sequence(ПозиціяКошика), адреса : Адреса, спосібОплати : СпосібОплати) : Замовлення pre П4_мінімальнаСума
-  не розібрано: contracts_v2.ocl: Система::платіжПідтверджено(замовлення : Замовлення, сума : Real) : OclVoid post Q3_сума
-  не розібрано: contracts_v2.ocl: Система::підтвердитиДоставку(замовлення : Замовлення, код : String) : OclVoid post Q2_оплаченоПовністю
-===== delivery_v4.ocl + contracts_v3.ocl (після виправлень книги)
-Розібрано обмежень: 65, порівнянь = і <>: 73, не розібрано (перевірити неможливо): 0
-[РТ] contracts_v3.ocl: Система::оформитиЗамовлення(клієнт : Клієнт, продавець : Продавець, позиції : Sequence(ПозиціяКошика), адреса : Адреса, спосібОплати : СпосібОплати) : Замовлення post Q4_доставкаБезКурʼєра
-      тип даних за ідентичністю: result.доставка.адреса = адреса   [Адреса = Адреса]
-Зауважень РТ: 1
+===== delivery_v3.ocl + contracts_v2.ocl (expressions without conversions)
+Constraints parsed: 55, = and <> comparisons: 58, not parsed (cannot be checked): 8
+[TC] contracts_v2.ocl: System::placeOrder(customer : Customer, merchant : Merchant, items : Sequence(CartItem), address : Address, paymentMethod : PaymentMethod) : Order post Q3_historicalPrices
+      data type compared by identity: i.price = i.product.price   [Money = Money]
+[TC] contracts_v2.ocl: System::placeOrder(customer : Customer, merchant : Merchant, items : Sequence(CartItem), address : Address, paymentMethod : PaymentMethod) : Order post Q4_deliveryWithoutCourier
+      data type compared by identity: result.delivery.address = address   [Address = Address]
+[TC] contracts_v2.ocl: System::paymentConfirmed(order : Order, amount : Real) : OclVoid pre R3_fullAmount
+      incompatible types: amount = order.total   [Real = Money]
+[TC] contracts_v2.ocl: System::cancelOrder(order : Order) : OclVoid post Q2_refund
+      data type compared by identity: p.amount = order.total   [Money = Money]
+TC findings: 4
+  not parsed: delivery_v3.ocl: Order inv I3_nonNegativePrices
+  not parsed: delivery_v3.ocl: Order inv B6_minOrder
+  not parsed: delivery_v3.ocl: Order::total : Real derive
+  not parsed: delivery_v3.ocl: Order inv P1_refundNotAbovePayment
+  not parsed: delivery_v3.ocl: Order inv P2_cancelledWithoutCharge
+  not parsed: contracts_v2.ocl: System::placeOrder(customer : Customer, merchant : Merchant, items : Sequence(CartItem), address : Address, paymentMethod : PaymentMethod) : Order pre R4_minOrder
+  not parsed: contracts_v2.ocl: System::paymentConfirmed(order : Order, amount : Real) : OclVoid post Q3_amount
+  not parsed: contracts_v2.ocl: System::confirmDelivery(order : Order, code : String) : OclVoid post Q2_paidInFull
+===== delivery_v4.ocl + contracts_v3.ocl (after the corrections of the book)
+Constraints parsed: 65, = and <> comparisons: 73, not parsed (cannot be checked): 0
+[TC] contracts_v3.ocl: System::placeOrder(customer : Customer, merchant : Merchant, items : Sequence(CartItem), address : Address, paymentMethod : PaymentMethod) : Order post Q4_deliveryWithoutCourier
+      data type compared by identity: result.delivery.address = address   [Address = Address]
+TC findings: 1

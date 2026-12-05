@@ -1,86 +1,86 @@
-model Dostavka
+model Delivery
 
-enum StatusZamovlennia { stvoreno, oplacheno, skasovano }
-enum VydPlatezhu { oplata, povernennia }
+enum OrderStatus { created, paid, cancelled }
+enum PaymentKind { payment, refund }
 
-dataType Hroshi
+dataType Money
   operations
-    Hroshi(suma : Real, valiuta : String)
+    Money(total : Real, currency : String)
 end
 
-class Kliient
+class Customer
 end
 
-class Zamovlennia
+class Order
   attributes
-    nomer : String
-    status : StatusZamovlennia
-    suma : Hroshi
+    number : String
+    status : OrderStatus
+    total : Money
 end
 
-class PozytsiiaZamovlennia
+class OrderItem
   attributes
-    kilkist : Integer
-    tsina : Hroshi
+    qty : Integer
+    price : Money
 end
 
-class Tovar
+class Product
   attributes
-    nazva : String
-    tsina : Hroshi
+    name : String
+    price : Money
 end
 
-class Prodavets
+class Merchant
   attributes
-    nazva : String
-    minimalnaSuma : Hroshi
+    name : String
+    minOrder : Money
 end
 
-class Platizh
+class Payment
   attributes
-    vyd : VydPlatezhu
-    suma : Hroshi
+    kind : PaymentKind
+    amount : Money
 end
 
-class Kurier
+class Courier
   attributes
-    imia : String
+    name : String
 end
 
-class Dostavka
+class Delivery
 end
 
-composition Sklad between
-  Zamovlennia [1] role zamovlennia
-  PozytsiiaZamovlennia [1..*] role pozytsiyi
+composition Contains between
+  Order [1] role order
+  OrderItem [1..*] role items
 end
 
-association Stosuietsia between
-  PozytsiiaZamovlennia [0..*] role pozytsiyi
-  Tovar [1] role tovar
+association RefersTo between
+  OrderItem [0..*] role items
+  Product [1] role product
 end
 
-association Proponuie between
-  Prodavets [1] role prodavets
-  Tovar [0..*] role tovary
+association Offers between
+  Merchant [1] role merchant
+  Product [0..*] role products
 end
 
-association Rozmishchene between
-  Zamovlennia [0..*] role zamovlennia
-  Prodavets [1] role prodavets
+association PlacedWith between
+  Order [0..*] role order
+  Merchant [1] role merchant
 end
 
-association Oplachuietsia between
-  Zamovlennia [1] role zamovlennia
-  Platizh [0..*] role platezhi
+association PaidBy between
+  Order [1] role order
+  Payment [0..*] role payments
 end
 
-association Dostavliaietsia between
-  Zamovlennia [1] role zamovlennia
-  Dostavka [0..1] role dostavka
+association DeliveredBy between
+  Order [1] role order
+  Delivery [0..1] role delivery
 end
 
-association Vykonuietsia between
-  Dostavka [0..*] role dostavky
-  Kurier [0..1] role kurier
+association CarriedOutBy between
+  Delivery [0..*] role deliveries
+  Courier [0..1] role courier
 end

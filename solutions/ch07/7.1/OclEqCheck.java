@@ -1,9 +1,9 @@
-// Завдання 7.1-1. Правило РТ: порівняння = і <> між значеннями типів даних та між несумісними типами.
+// Exercise 7.1-1. Rule TC: comparisons = and <> between data type values and between incompatible types.
 //
-//   java OclEqCheck <модель.ecore> <завдання.txt> <ТипДаних,ТипДаних,…>
+//   java OclEqCheck <model.ecore> <jobs.txt> <DataType,DataType,…>
 //
-// Формат файла завдань той самий, що в OclTypeCheck.java. Обмеження, які не проходять перевірку типів,
-// обійти неможливо (дерева виразу немає) — вони друкуються окремо.
+// The jobs file has the same format as for OclTypeCheck.java. Constraints that fail the type check
+// cannot be traversed (there is no expression tree) — they are printed separately.
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -72,19 +72,19 @@ public class OclEqCheck {
                 EClassifier a = (EClassifier) call.getSource().getType();
                 EClassifier b = (EClassifier) ((OCLExpression) call.getArgument().get(0)).getType();
                 String x = a.getName(), y = b.getName();
-                if (x.startsWith("OclVoid") || y.startsWith("OclVoid")) continue;   // порівняння з null
+                if (x.startsWith("OclVoid") || y.startsWith("OclVoid")) continue;   // comparison with null
                 String kind = null;
-                if (dataTypes.contains(x) && dataTypes.contains(y) && x.equals(y)) kind = "тип даних за ідентичністю";
-                else if (!conforms(a, b)) kind = "несумісні типи";
+                if (dataTypes.contains(x) && dataTypes.contains(y) && x.equals(y)) kind = "data type compared by identity";
+                else if (!conforms(a, b)) kind = "incompatible types";
                 if (kind != null)
                     found.add(name + "\n      " + kind + ": " + call.getSource() + " " + op + " "
                               + call.getArgument().get(0) + "   [" + x + " " + op + " " + y + "]");
             }
         }
-        System.out.println("Розібрано обмежень: " + parsed + ", порівнянь = і <>: " + comparisons
-                           + ", не розібрано (перевірити неможливо): " + skipped.size());
-        for (String f : found) System.out.println("[РТ] " + f);
-        System.out.println("Зауважень РТ: " + found.size());
-        for (String s : skipped) System.out.println("  не розібрано: " + s);
+        System.out.println("Constraints parsed: " + parsed + ", = and <> comparisons: " + comparisons
+                           + ", not parsed (cannot be checked): " + skipped.size());
+        for (String f : found) System.out.println("[TC] " + f);
+        System.out.println("TC findings: " + found.size());
+        for (String s : skipped) System.out.println("  not parsed: " + s);
     }
 }
