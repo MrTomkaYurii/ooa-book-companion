@@ -1,11 +1,11 @@
-"""Перетворення моделі предметної області з PlantUML в інші формати (підрозділ 2.4).
+"""Conversion of a PlantUML domain model into other formats (section 2.4).
 
-  python tools/puml_convert.py tsv  <model.puml>   — проміжний табличний формат для PumlToXmi.java
-  python tools/puml_convert.py mmd  <model.puml>   — діаграма класів Mermaid (classDiagram)
+  python tools/puml_convert.py tsv  <model.puml>   — intermediate tabular format for PumlToXmi.java
+  python tools/puml_convert.py mmd  <model.puml>   — Mermaid class diagram (classDiagram)
 
-Розбір — той самий, що в check_domain_model.py і model_diff.py, тобто враховуються лише елементи моделі:
-класифікатори, атрибути (тип, кратність, похідність), літерали переліків, асоціації (кратності,
-композиція, назва). Пакети, приховані зв'язки та параметри оформлення — це подання, не модель.
+Parsing is the same as in check_domain_model.py and model_diff.py, so only model elements are taken into
+account: classifiers, attributes (type, multiplicity, derivation), enumeration literals, associations
+(multiplicities, composition, name). Packages, hidden links and styling are presentation, not model.
 """
 import sys
 from pathlib import Path
