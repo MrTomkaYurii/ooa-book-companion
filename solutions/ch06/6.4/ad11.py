@@ -58,7 +58,7 @@ def check(path):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    sys.path.insert(0, str(ROOT / "chapters/ch06/code/p64"))
+    sys.path.insert(0, str(ROOT / "chapters/ch06/code/p64-uk"))
     import mutate_behavior as mb
 
     source = ROOT / "chapters/ch06/code/p61-uk/order_process_v2.act"

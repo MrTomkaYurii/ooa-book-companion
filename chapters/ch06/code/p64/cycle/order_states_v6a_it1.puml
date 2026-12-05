@@ -1,38 +1,38 @@
 @startuml order_states_v6a_it1
-' Чернетка ієрархічного автомата (версія 6а, підрозділ 6.3) — типові помилки перебудови плоского автомата.
+' A draft of the hierarchical state machine (version 6a, section 6.3) — typical errors of restructuring a flat machine.
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
 
-[*] --> створено : оформити
-state ДоПриготування {
-  state створено : entry / зарезервуватиТовари
-  state оплачено : entry / повідомитиПродавця
-  [*] --> створено
-  створено --> оплачено : платіжПідтверджено
+[*] --> created : place
+state BeforeCooking {
+  state created : entry / reserveProducts
+  state paid : entry / notifyMerchant
+  [*] --> created
+  created --> paid : paymentConfirmed
 }
-ДоПриготування --> скасовано : скасувати
-оплачено --> скасовано : скасувати / повернутиКошти
-створено --> скасовано : after(15 хв) [спосібОплати <> готівка]
-створено --> Виконання : продавецьПрийняв
-оплачено --> Виконання : продавецьПрийняв
+BeforeCooking --> cancelled : cancel
+paid --> cancelled : cancel / refundMoney
+created --> cancelled : after(15 min) [paymentMethod <> cash]
+created --> Execution : merchantAccepted
+paid --> Execution : merchantAccepted
 
-state Виконання {
-  [*] --> готується
-  state готується : do / приготування
-  state готується : defer / курʼєрЗабрав
-  готується --> готово
-  готується --> переданоКурʼєру : курʼєрЗабрав
+state Execution {
+  [*] --> preparing
+  state preparing : do / cooking
+  state preparing : defer / courierPickedUp
+  preparing --> ready
+  preparing --> handedToCourier : courierPickedUp
   --
-  [*] --> пошукКурʼєра
-  state пошукКурʼєра : entry / запропонуватиНайближчому
-  пошукКурʼєра --> курʼєрПризначений : прийнятиПризначення / закріпитиКурʼєра
+  [*] --> courierSearch
+  state courierSearch : entry / offerToNearest
+  courierSearch --> courierAssigned : acceptAssignment / bindCourier
 }
-Виконання --> переданоКурʼєру : курʼєрЗабрав
-Виконання --> скасовано : скасувати / компенсуватиПродавцю; звільнитиКурʼєра; повернутиКошти
-переданоКурʼєру --> доставлено : підтвердитиДоставку [спосібОплати = готівка] / зафіксуватиОплатуГотівкою
-переданоКурʼєру --> доставлено : підтвердитиДоставку [спосібОплати <> готівка]
-доставлено --> [*]
-скасовано --> [*]
+Execution --> handedToCourier : courierPickedUp
+Execution --> cancelled : cancel / compensateMerchant; releaseCourier; refundMoney
+handedToCourier --> delivered : confirmDelivery [paymentMethod = cash] / recordCashPayment
+handedToCourier --> delivered : confirmDelivery [paymentMethod <> cash]
+delivered --> [*]
+cancelled --> [*]
 @enduml

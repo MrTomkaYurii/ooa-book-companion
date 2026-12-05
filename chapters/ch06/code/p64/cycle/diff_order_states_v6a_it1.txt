@@ -1,42 +1,42 @@
-Диференційне виконання: A = order_states_v5.puml, B = order_states_v6a_it1.puml
+Differential execution: A = order_states_v5.puml, B = order_states_v6a_it1.puml
 
-  ш1_картка.json: Основний потік, оплата карткою — збігаються
-    A: створено → оплачено → готується → готово → переданоКурʼєру → доставлено
-    B: створено → оплачено → готується → готово → переданоКурʼєру → доставлено
+  w1_card.json: Main flow, card payment — identical
+    A: created → paid → preparing → ready → handedToCourier → delivered
+    B: created → paid → preparing → ready → handedToCourier → delivered
 
-  ш2_готівка.json: Оплата готівкою — збігаються
-    A: створено → готується → готово → переданоКурʼєру → доставлено
-    B: створено → готується → готово → переданоКурʼєру → доставлено
+  w2_cash.json: Cash payment — identical
+    A: created → preparing → ready → handedToCourier → delivered
+    B: created → preparing → ready → handedToCourier → delivered
 
-  ш3_таймаут.json: Тайм-аут онлайн-оплати (UC2 *а) — збігаються
-    A: створено → скасовано
-    B: створено → скасовано
+  w3_timeout.json: Time-out of the online payment (UC2 *a) — identical
+    A: created → cancelled
+    B: created → cancelled
 
-  ш4_скасКлієнт.json: Скасування клієнтом після оплати (UC5) — збігаються
-    A: створено → оплачено → скасовано
-    B: створено → оплачено → скасовано
+  w4_customerCancel.json: Cancellation by the customer after payment (UC5) — identical
+    A: created → paid → cancelled
+    B: created → paid → cancelled
 
-  ш5_скасОператор.json: Скасування під час приготування (UC5 2б) — збігаються
-    A: створено → оплачено → готується → скасовано
-    B: створено → оплачено → готується → скасовано
+  w5_operatorCancel.json: Cancellation while cooking (UC5 2b) — identical
+    A: created → paid → preparing → cancelled
+    B: created → paid → preparing → cancelled
 
-  ш6_відкладення.json: Курʼєр прибув раніше, ніж замовлення готове (UC7 1а) — РОЗБІЖНІСТЬ
-    A: створено → оплачено → готується → переданоКурʼєру → доставлено
-    B: створено → оплачено → готується → переданоКурʼєру → доставлено
-    перша розбіжність: подія «курʼєрЗабрав»/«курʼєрЗабрав»: A → готується, B → переданоКурʼєру
+  w6_deferral.json: The courier arrived before the order was ready (UC7 1a) — DIVERGENCE
+    A: created → paid → preparing → handedToCourier → delivered
+    B: created → paid → preparing → handedToCourier → delivered
+    first divergence: event "courierPickedUp"/"courierPickedUp": A → preparing, B → handedToCourier
 
-  ш7_безКурʼєра.json: Замовлення готове, курʼєра не призначено, «курʼєр» намагається забрати — РОЗБІЖНІСТЬ
-    A: створено → оплачено → готується → готово → переданоКурʼєру
-    B: створено → оплачено → готується → переданоКурʼєру
-    перша розбіжність: подія «продавецьПозначивГотовим»/«продавецьПозначивГотовим»: A → готово, B → готується
+  w7_noCourier.json: The order is ready, no courier assigned, a "courier" tries to pick it up — DIVERGENCE
+    A: created → paid → preparing → ready → handedToCourier
+    B: created → paid → preparing → handedToCourier
+    first divergence: event "merchantMarkedReady"/"merchantMarkedReady": A → ready, B → preparing
 
-  ш8_неоплаченеПрийняте.json: Продавець приймає неоплачене онлайн-замовлення — РОЗБІЖНІСТЬ
-    A: створено → скасовано
-    B: створено → готується
-    перша розбіжність: подія «продавецьПрийняв»/«продавецьПрийняв»: A → створено, B → готується
+  w8_unpaidAccepted.json: The merchant accepts an unpaid online order — DIVERGENCE
+    A: created → cancelled
+    B: created → preparing
+    first divergence: event "merchantAccepted"/"merchantAccepted": A → created, B → preparing
 
-  ш9_відмоваКурʼєра.json: Курʼєр відхиляє призначення, повторний пошук (UC3 4а, 2а) — збігаються
-    A: створено → оплачено → готується → готово → переданоКурʼєру
-    B: створено → оплачено → готується → готово → переданоКурʼєру
+  w9_courierDecline.json: The courier declines the assignment, a repeated search (UC3 4a, 2a) — identical
+    A: created → paid → preparing → ready → handedToCourier
+    B: created → paid → preparing → ready → handedToCourier
 
-Підсумок: сценаріїв 9, розбіжностей 3
+Summary: scenarios 9, divergences 3
