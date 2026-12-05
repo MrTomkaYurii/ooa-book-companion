@@ -1,4 +1,4 @@
-ADR-0008 (0008-minimalna-suma-za-zamovchuvanniam.md)
-  [НЕМАЄ] атрибут/літерал: Продавець.мінімальнаСума
-[ПОРУШЕННЯ] models/order_states.puml посилається на ADR-0009, якого немає в adr/
-Порушень: 2
+ADR-0008 (0008-default-minimum-order.md)
+  [MISSING] attribute/literal: Merchant.minOrder
+[VIOLATION] models/order_states.puml refers to ADR-0009, which is not in adr/
+Violations: 2

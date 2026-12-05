@@ -1,37 +1,37 @@
-"""Тести життєвого циклу замовлення: перевіряють, що код поводиться як автомат order_states.puml."""
+"""Order life cycle tests: check that the code behaves like the state machine order_states.puml."""
 import unittest
 
-from order import НедопустимийПерехід, Замовлення, СтатусЗамовлення as S
+from order import InvalidTransition, Order, OrderStatus as S
 
 
-class ТестЖиттєвогоЦиклу(unittest.TestCase):
-    def пройти(self, *події):
-        з = Замовлення("З-1")
-        for п in події:
-            з.обробити(п)
-        return з.статус
+class OrderLifecycleTest(unittest.TestCase):
+    def walk(self, *events):
+        order = Order("O-1")
+        for event in events:
+            order.handle(event)
+        return order.status
 
-    def test_успішна_доставка(self):
-        self.assertEqual(self.пройти("платіжПідтверджено", "продавецьПрийняв", "курʼєрЗабрав",
-                                     "підтвердитиДоставку"), S.ДОСТАВЛЕНО)
+    def test_successful_delivery(self):
+        self.assertEqual(self.walk("paymentConfirmed", "merchantAccepted", "courierPickedUp",
+                                     "confirmDelivery"), S.DELIVERED)
 
-    def test_скасування_до_оплати(self):
-        self.assertEqual(self.пройти("скасувати"), S.СКАСОВАНО)
+    def test_cancel_before_payment(self):
+        self.assertEqual(self.walk("cancel"), S.CANCELLED)
 
-    def test_тайм_аут_оплати(self):
-        self.assertEqual(self.пройти("after(15 хв)"), S.СКАСОВАНО)
+    def test_payment_timeout(self):
+        self.assertEqual(self.walk("after(15 min)"), S.CANCELLED)
 
-    def test_скасування_під_час_приготування(self):
-        self.assertEqual(self.пройти("платіжПідтверджено", "продавецьПрийняв", "скасувати"), S.СКАСОВАНО)
+    def test_cancel_while_preparing(self):
+        self.assertEqual(self.walk("paymentConfirmed", "merchantAccepted", "cancel"), S.CANCELLED)
 
-    def test_не_можна_скасувати_передане_курʼєру(self):
-        with self.assertRaises(НедопустимийПерехід):
-            self.пройти("платіжПідтверджено", "продавецьПрийняв", "курʼєрЗабрав", "скасувати")
+    def test_cannot_cancel_after_courier_pickup(self):
+        with self.assertRaises(InvalidTransition):
+            self.walk("paymentConfirmed", "merchantAccepted", "courierPickedUp", "cancel")
 
-    def test_доставлене_є_кінцевим(self):
-        with self.assertRaises(НедопустимийПерехід):
-            self.пройти("платіжПідтверджено", "продавецьПрийняв", "курʼєрЗабрав", "підтвердитиДоставку",
-                        "скасувати")
+    def test_delivered_is_final(self):
+        with self.assertRaises(InvalidTransition):
+            self.walk("paymentConfirmed", "merchantAccepted", "courierPickedUp", "confirmDelivery",
+                        "cancel")
 
 
 if __name__ == "__main__":

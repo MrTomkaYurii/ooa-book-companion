@@ -1,15 +1,16 @@
-Порівняння діаграм компонентів: contexts.puml → contexts_v2.puml
-  [СУМІСНА  ] Платежі надає новий інтерфейс Повернення
-  [МІГРАЦІЯ ] Замовлення тепер потребує Повернення (надає Платежі): порядок розгортання, контрактні тести
-Підсумок: сумісна — 1; міграція — 1; несумісна — 0
-код повернення 0
+Component diagram comparison: contexts.puml → contexts_v2.puml
+  [COMPATIBLE] Payments provides a new interface Refunds
+  [MIGRATION] Order now requires Refunds (provided by Payments): deployment order, contract tests
+Summary: compatible — 1; migration — 1; breaking — 0
+exit code 0
 
-Порівняння діаграм компонентів: contexts_v2.puml → contexts_v3.puml
-  [НЕСУМІСНА] інтерфейс Повернення перенесено: Платежі → Доставка (клієнти мають змінити адресу/залежність)
-  [НЕСУМІСНА] Платежі більше не надає Оплата; його потребують: Замовлення
-Підсумок: сумісна — 0; міграція — 0; несумісна — 2
-код повернення 1
+Component diagram comparison: contexts_v2.puml → contexts_v3.puml
+  [BREAKING ] interface Refunds moved: Payments → Delivery (clients must change address/dependency)
+  [BREAKING ] Payments no longer provides Payments; required by: Order
+Summary: compatible — 0; migration — 0; breaking — 2
+exit code 1
 
-Порівняння діаграм компонентів: contexts.puml → contexts.puml
-Підсумок: сумісна — 0; міграція — 0; несумісна — 0
-код повернення 0
+Component diagram comparison: contexts.puml → contexts.puml
+Summary: compatible — 0; migration — 0; breaking — 0
+exit code 0
+

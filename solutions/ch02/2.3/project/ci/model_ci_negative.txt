@@ -1,5 +1,13 @@
-[ПОМИЛКА] 4. Автомат models/delivery_states.puml ↔ delivery.py:ПЕРЕХОДИ_ДОСТАВКИ
-      переходів у моделі: 12; у коді: 11
-      лише в моделі: невдалаСпроба --after(30 хв)--> поверненоПродавцю
-[OK ] 5. Рендеринг SVG у ci/svg, файлів: 5
-Підсумок: кроків 6, з помилками 1 → злиття заблоковано
+[OK ] 1. Diagram syntax, files: 5
+[OK ] 2. Rules A1–A5 for models/domain_v2.puml: classifiers 14, associations 8
+[OK ] 3. Model changes relative to models/domain_v1.puml: 3
+      [COMPATIBLE] added classifier VehicleType (enum)
+      [MIGRATION] Merchant: added attribute minOrder : Money (required)
+      [MIGRATION] Courier.transport: type String → VehicleType
+[OK ] 4. State machine models/order_states.puml ↔ order.py:TRANSITIONS
+      transitions in the model: 8; in code: 8
+[FAIL] 4. State machine models/delivery_states.puml ↔ delivery.py:DELIVERY_TRANSITIONS
+      transitions in the model: 12; in code: 11
+      only in model: failedAttempt --after(30 min)--> returnedToMerchant
+[OK ] 5. SVG rendering to ci/svg, files: 5
+Summary: steps 6, failed 1 → merge blocked

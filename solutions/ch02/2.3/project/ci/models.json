@@ -3,8 +3,8 @@
   "domain": "models/domain_v2.puml",
   "baseline": "models/domain_v1.puml",
   "state_machines": [
-    {"model": "models/order_states.puml", "code": "order.py", "table": "ПЕРЕХОДИ"},
-    {"model": "models/delivery_states.puml", "code": "delivery.py", "table": "ПЕРЕХОДИ_ДОСТАВКИ"}
+    {"model": "models/order_states.puml", "code": "order.py", "table": "TRANSITIONS"},
+    {"model": "models/delivery_states.puml", "code": "delivery.py", "table": "DELIVERY_TRANSITIONS"}
   ],
   "render_dir": "ci/svg"
 }
