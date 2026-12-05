@@ -1,5 +1,5 @@
 @startuml fig6_14_sm_metamodel
-' Рис. 6.14 — Фрагмент метамоделі автоматів станів UML 2.5.1 (спрощено)
+' Fig. 6.14 — Fragment of the UML 2.5.1 state machine metamodel (simplified)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"

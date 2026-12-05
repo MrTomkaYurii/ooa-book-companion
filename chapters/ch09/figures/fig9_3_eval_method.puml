@@ -1,35 +1,35 @@
 @startuml fig9_3_eval_method
-' Рис. 9.3 — Методика оцінювання LLM-асистента на артефактах проєкту (підрозділ 9.2)
+' Fig. 9.3 — Method for evaluating an LLM assistant on project artifacts (section 9.2)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
 skinparam ActivityBorderThickness 1
-|Аналітик|
+|Analyst|
 start
-:1. Відібрати 20–50 завдань
-з прийнятих артефактів
-(різні рівні складності);
-:2. Записати еталон до прогонів:
-вираз для оракула / факти / правила;
-|Оракул|
-:3. Перевірити оракул на мутантах еталона;
-if (усі мутанти виявлено?) then (так)
-else (ні)
-  :виправити оракул,
-повторити крок 3;
+:1. Select 20–50 tasks
+from accepted artifacts
+(different difficulty levels);
+:2. Record the reference before the runs:
+oracle expression / facts / rules;
+|Oracle|
+:3. Check the oracle on mutants of the reference;
+if (all mutants detected?) then (yes)
+else (no)
+  :fix the oracle,
+repeat step 3;
   kill
 endif
-|Асистент (LLM)|
-:4. Прогони: кожна конфігурація
-× усі завдання × ≥ 2 зерна;
-note right: журнал: запит, відповідь,\nверсія моделі, параметри
-|Оракул|
-:вердикт для кожного результату;
-|Аналітик|
-:5. Частки правильних + 95 % ДІ (бутстреп),
-парне порівняння конфігурацій (знаковий тест);
-:6. Розбір помилок за видами
-→ зона людини для цього асистента;
+|Assistant (LLM)|
+:4. Runs: each configuration
+× all tasks × ≥ 2 seeds;
+note right: log: prompt, response,\nmodel version, parameters
+|Oracle|
+:verdict for each result;
+|Analyst|
+:5. Shares of correct + 95 % CI (bootstrap),
+paired comparison of configurations (sign test);
+:6. Error analysis by kind
+→ the human zone for this assistant;
 stop
 @enduml

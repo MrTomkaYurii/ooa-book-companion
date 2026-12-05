@@ -1,5 +1,5 @@
 @startuml fig6_7_interaction_metamodel
-' Рис. 6.7 — Фрагмент метамоделі взаємодій і операцій UML 2.5.1 (спрощено; метакласи, використані в підрозділі 6.2)
+' Fig. 6.7 — Fragment of the UML 2.5.1 interaction and operation metamodel (simplified; metaclasses used in section 6.2)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -29,7 +29,7 @@ class Message {
 }
 class Operation
 class Constraint
-class "ValueSpecification\n(OCL-вираз)" as VS
+class "ValueSpecification\n(OCL expression)" as VS
 enum InteractionOperatorKind <<enumeration>> {
   alt
   opt

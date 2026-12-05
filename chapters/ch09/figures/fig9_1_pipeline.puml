@@ -1,17 +1,17 @@
 @startuml fig9_1_pipeline
-' Рис. 9.1 — Наскрізний конвеєр аналізу з LLM-асистентом і оракулами (підрозділ 9.1)
+' Fig. 9.1 — End-to-end analysis pipeline with an LLM assistant and oracles (section 9.1)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 12
 left to right direction
-rectangle "Вимоги,\nпрецеденти\n(розділ 4)" as R
-rectangle "Глосарій\n(5.1)" as G
-rectangle "Модель\nпредметної\nобласті (5.2–5.4)" as D
-rectangle "Поведінка:\nдіяльність, SSD,\nконтракти, автомат\n(розділ 6)" as B
-rectangle "Обмеження OCL\n(розділ 7)" as O
-rectangle "Проєкт:\nрозподіл\nобовʼязків (8.1)" as P
-rectangle "Код і перевірки\n(8.2)" as C
+rectangle "Requirements,\nuse cases\n(chapter 4)" as R
+rectangle "Glossary\n(5.1)" as G
+rectangle "Domain\nmodel\n(5.2–5.4)" as D
+rectangle "Behavior:\nactivity, SSD,\ncontracts, state machine\n(chapter 6)" as B
+rectangle "OCL constraints\n(chapter 7)" as O
+rectangle "Design:\nresponsibility\nassignment (8.1)" as P
+rectangle "Code and checks\n(8.2)" as C
 R --> G
 G --> D
 D --> B
@@ -19,29 +19,29 @@ B --> O
 O --> P
 P --> C
 note bottom of D
-  оракули: метамодель,
-  обґрунтованість текстом,
-  глосарій (4.4, 5.1)
-  людина: кратності, звʼязки
+  oracles: metamodel,
+  grounding in text,
+  glossary (4.4, 5.1)
+  human: multiplicities, associations
 end note
 note bottom of B
-  оракули: статичні правила,
-  виконання сценаріїв (6.4)
-  людина: числа, час, дії
+  oracles: static rules,
+  scenario execution (6.4)
+  human: numbers, time, actions
 end note
 note bottom of O
-  оракули: Eclipse OCL,
-  простір знімків (7.4)
-  людина: межі, терміни
+  oracles: Eclipse OCL,
+  snapshot space (7.4)
+  human: boundaries, deadlines
 end note
 note bottom of P
-  оракул: grasp_check (8.1)
-  + зайві обовʼязки, сеттери
-  людина: структура контролерів
+  oracle: grasp_check (8.1)
+  + extra responsibilities, setters
+  human: controller structure
 end note
 note bottom of C
-  оракули: тести з моделі,
-  мутації, узгодженість (8.2–8.3)
-  людина: складені зміни
+  oracles: model-based tests,
+  mutations, consistency (8.2–8.3)
+  human: compound changes
 end note
 @enduml

@@ -1,63 +1,63 @@
 @startuml fig6_4_activity_v2
-' Рис. 6.4 — Діаграма діяльності «Виконання замовлення», версія 2 (модель order_process_v2.act);
-' обʼєктні вузли показано сірою заливкою (обмеження PlantUML для форми «]» поруч із fork у доріжках)
+' Fig. 6.4 — Activity diagram "Order fulfilment", version 2 (model order_process_v2.act);
+' object nodes are shown with grey fill (PlantUML limitation for the "]" shape next to fork in swimlanes)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 12
 skinparam ActivityBorderThickness 1
 skinparam swimlaneWidth 150
-|Клієнт|
-|Платформа|
-|Платіжний провайдер|
-|Курʼєр|
-|Продавець|
-|Клієнт|
+|Customer|
+|Platform|
+|Payment provider|
+|Courier|
+|Merchant|
+|Customer|
 start
-:Оформити замовлення;
-|Платформа|
-:Замовлення [створено]; <<#DDDDDD>>
-if () then ([спосібОплати = готівка])
+:Place the order;
+|Platform|
+:Order [created]; <<#DDDDDD>>
+if () then ([paymentMethod = cash])
 else ([else])
-  |Клієнт|
-  :Оплатити онлайн;
-  note left: область R1:\nподія «через 15 хв»\nперериває → скасування
-  |Платіжний провайдер|
-  :Підтвердити платіж;
-  :Замовлення [оплачено]; <<#DDDDDD>>
+  |Customer|
+  :Pay online;
+  note left: region R1:\nevent "after 15 min"\ninterrupts → cancellation
+  |Payment provider|
+  :Confirm the payment;
+  :Order [paid]; <<#DDDDDD>>
 endif
-|Продавець|
-:Прийняти замовлення;
-note right: область R2:\nсигнал «скасувати»\nперериває → скасування
-:Замовлення [готується]; <<#DDDDDD>>
+|Merchant|
+:Accept the order;
+note right: region R2:\nsignal "cancel"\ninterrupts → cancellation
+:Order [preparing]; <<#DDDDDD>>
 fork
-  :Приготувати і спакувати;
-  :Позначити готовим;
-  :Замовлення [готово]; <<#DDDDDD>>
+  :Cook and pack;
+  :Mark as ready;
+  :Order [ready]; <<#DDDDDD>>
 fork again
-  |Платформа|
-  :Призначити курʼєра;
-  |Курʼєр|
-  :Прибути до закладу;
+  |Platform|
+  :Assign a courier;
+  |Courier|
+  :Arrive at the merchant;
 end fork
-|Курʼєр|
-:Забрати замовлення
-(звірка коду);
-:Замовлення [переданоКурʼєру]; <<#DDDDDD>>
-:Доставити й звірити код;
-if () then ([спосібОплати = готівка])
-  :Отримати готівку;
+|Courier|
+:Pick up the order
+(code check);
+:Order [handedToCourier]; <<#DDDDDD>>
+:Deliver and check the code;
+if () then ([paymentMethod = cash])
+  :Receive the cash;
 else ([else])
 endif
-:Підтвердити вручення;
-:Замовлення [доставлено]; <<#DDDDDD>>
+:Confirm the handover;
+:Order [delivered]; <<#DDDDDD>>
 stop
-|Платформа|
+|Platform|
 start
-:подія «через 15 хв» (R1)
-або сигнал «скасувати» (R2); <<#FFFFFF>>
-note right: переривання областей R1, R2
-:Скасувати замовлення;
-:Замовлення [скасовано]; <<#DDDDDD>>
+:event "after 15 min" (R1)
+or signal "cancel" (R2); <<#FFFFFF>>
+note right: interruption of regions R1, R2
+:Cancel the order;
+:Order [cancelled]; <<#DDDDDD>>
 stop
 @enduml
