@@ -1,23 +1,23 @@
-Глосарій: glossary_v1.csv; термінів 17; речень у текстах 55
-[так] ДГ1: зауважень 0
-[НІ ] ДГ2: зауважень 2
-      Видача: визначення не родо-видове: «Це коли читач бере книгу»
-      Заблокований: визначення не родо-видове: «Заблокований читач»
-[НІ ] ДГ3: зауважень 2
-      Заблокований: термін визначено через самого себе
-      Інвентарний номер ↔ Примірник: терміни визначено один через одного
-[НІ ] ДГ4: зауважень 2
-      Видача: займенник без антецедента: «це»
-      Продовження: відкритий перелік: «тощо»
-[НІ ] ДГ5: зауважень 1
-      Прострочено: синонім «боржник» вживається в текстах (2 разів) — привести до терміна або переглянути, чи це справді синонім
-[НІ ] ДГ6: зауважень 2
-      видати: подія моделі без терміна глосарію
-      продовжити: подія моделі без терміна глосарію
-[НІ ] ДГ7: зауважень 1
-      Бронювання: не трапляється в текстах проєкту і не повʼязаний з моделлю
-[НІ ] ДГ8: зауважень 2
-      Нагадування: джерело «LLM», статус «запропоновано» — потрібне підтвердження експерта
-      Бронювання: джерело «інтервʼю: читач», статус «запропоновано» — потрібне підтвердження експерта
-[інфо] ДГ9 часті основи текстів поза глосарієм (кандидати, ≥ 6 вживань): біблі… (10)
-Підсумок: зауважень 12
+Glossary: glossary_v1.csv; terms 17; sentences in the texts 55
+[yes] GR1: findings 0
+[NO ] GR2: findings 2
+      Loan: the definition is not genus-differentia: "This is when a reader takes a book"
+      Blocked: the definition is not genus-differentia: "Blocked reader"
+[NO ] GR3: findings 2
+      Blocked: the term is defined through itself
+      Copy ↔ Inventory number: terms are defined through each other
+[NO ] GR4: findings 2
+      Loan: pronoun without an antecedent: "this"
+      Renewals: open-ended list: "and so on"
+[NO ] GR5: findings 1
+      Overdue: synonym "debtor" occurs in the texts (2 times) — replace with the term or check whether it really is a synonym
+[NO ] GR6: findings 2
+      issue: model event without a glossary term
+      renew: model event without a glossary term
+[NO ] GR7: findings 1
+      Reservation: absent from the project texts and not linked to the model
+[NO ] GR8: findings 2
+      Reminder: source "LLM", status "proposed" — expert confirmation needed
+      Reservation: source "interview: reader", status "proposed" — expert confirmation needed
+[info] GR9 frequent stems of the texts outside the glossary (candidates, ≥ 6 uses): libra… (13)
+Summary: findings 12

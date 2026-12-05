@@ -1,15 +1,15 @@
-Глосарій: glossary_v2.csv; термінів 18; речень у текстах 55
-[так] ДГ1: зауважень 0
-[так] ДГ2: зауважень 0
-[НІ ] ДГ3: зауважень 3
-      Видача ↔ Повернено: терміни визначено один через одного
-      Видача ↔ Повернення: терміни визначено один через одного
-      Інвентарний номер ↔ Примірник: терміни визначено один через одного
-[так] ДГ4: зауважень 0
-[НІ ] ДГ5: зауважень 1
-      Прострочено: синонім «боржник» вживається в текстах (2 разів) — привести до терміна або переглянути, чи це справді синонім
-[так] ДГ6: зауважень 0
-[так] ДГ7: зауважень 0
-[так] ДГ8: зауважень 0
-[інфо] ДГ9 часті основи текстів поза глосарієм (кандидати, ≥ 6 вживань): біблі… (10)
-Підсумок: зауважень 4
+Glossary: glossary_v2.csv; terms 18; sentences in the texts 55
+[yes] GR1: findings 0
+[yes] GR2: findings 0
+[NO ] GR3: findings 3
+      Loan ↔ Returned: terms are defined through each other
+      Loan ↔ Return: terms are defined through each other
+      Copy ↔ Inventory number: terms are defined through each other
+[yes] GR4: findings 0
+[NO ] GR5: findings 1
+      Overdue: synonym "debtor" occurs in the texts (2 times) — replace with the term or check whether it really is a synonym
+[yes] GR6: findings 0
+[yes] GR7: findings 0
+[yes] GR8: findings 0
+[info] GR9 frequent stems of the texts outside the glossary (candidates, ≥ 6 uses): libra… (13)
+Summary: findings 4

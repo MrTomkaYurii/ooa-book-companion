@@ -1,1 +1,10 @@
-Підсумок: зауважень 0; прийнятих неузгодженостей 0
+Model: domain_status_fixed.puml; state machine: loan_states.puml; classes 4, states 3, transitions 6
+[yes] C1: findings 0
+[yes] C2: findings 0
+[yes] C3: findings 0
+[yes] C4: findings 0
+[yes] C5: findings 0
+[yes] C6: findings 0
+[yes] C7: findings 0
+Summary: findings 0; accepted inconsistencies 0
+loan_states.puml: pairs of transitions on the same event 0; [yes] C8: findings 0; not analysed 0

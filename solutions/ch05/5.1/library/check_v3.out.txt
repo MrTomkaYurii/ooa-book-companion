@@ -1,11 +1,11 @@
-Глосарій: glossary_v3.csv; термінів 18; речень у текстах 55
-[так] ДГ1: зауважень 0
-[так] ДГ2: зауважень 0
-[так] ДГ3: зауважень 0
-[так] ДГ4: зауважень 0
-[так] ДГ5: зауважень 0
-[так] ДГ6: зауважень 0
-[так] ДГ7: зауважень 0
-[так] ДГ8: зауважень 0
-[інфо] ДГ9 часті основи текстів поза глосарієм (кандидати, ≥ 6 вживань): біблі… (10)
-Підсумок: зауважень 0
+Glossary: glossary_v3.csv; terms 18; sentences in the texts 55
+[yes] GR1: findings 0
+[yes] GR2: findings 0
+[yes] GR3: findings 0
+[yes] GR4: findings 0
+[yes] GR5: findings 0
+[yes] GR6: findings 0
+[yes] GR7: findings 0
+[yes] GR8: findings 0
+[info] GR9 frequent stems of the texts outside the glossary (candidates, ≥ 6 uses): libra… (13)
+Summary: findings 0
