@@ -17,7 +17,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 from llm import ask, code_block  # noqa: E402
 
 V5 = ROOT / "chapters/ch05/code/p54-uk/order_states_v5.puml"
-P62, P63 = ROOT / "chapters/ch06/code/p62", ROOT / "chapters/ch06/code/p63"
+P62, P63 = ROOT / "chapters/ch06/code/p62-uk", ROOT / "chapters/ch06/code/p63"
 FLAT = V5.read_text(encoding="utf-8")
 CONTRACTS_FILE = P62 / "contracts_v2.ct"
 SCENARIOS = sorted(P63.glob("ш*.json"))

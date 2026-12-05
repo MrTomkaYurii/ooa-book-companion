@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-P62 = ROOT / "chapters/ch06/code/p62"
+P62 = ROOT / "chapters/ch06/code/p62-uk"
 OUT = HERE / "boundary"
 OUT.mkdir(exist_ok=True)
 sys.stdout.reconfigure(encoding="utf-8")
@@ -108,7 +108,7 @@ d, c = write("domain_boundary.puml", domain), write("contracts_boundary.ct", con
 def check(label, ocl_text, tag):
     o = write(f"{tag}.ocl", ocl_text)
     SSD = [P62 / f"ssd_uc{x}.puml" for x in ("1", "2", "4", "5")] + [HERE / "ssd_uc3_6.puml", HERE / "ssd_uc7_8.puml", ssd13]
-    args = [sys.executable, "-I", ROOT / "tools/ssd_check.py", "--model", d, "--sm",
+    args = [sys.executable, "-I", ROOT / "tools/ssd_check_uk.py", "--model", d, "--sm",
             ROOT / "chapters/ch05/code/p54-uk/order_states_v5.puml", "--ocl", o, "--uc",
             ROOT / "chapters/ch04/code/p43-uk/uc_v3_client.puml", ROOT / "chapters/ch04/code/p43-uk/uc_v3_seller_courier.puml",
             "--specs", HERE / "uc_specs_v4.md", "--contracts", c, "--ssd", *SSD, "--scenario", scenario]

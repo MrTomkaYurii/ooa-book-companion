@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "tools"))
-from ssd_check import parse_contracts  # noqa: E402
+from ssd_check_uk import parse_contracts  # noqa: E402
 
 TYPED = [
     (r"е\.товар\.ціна \* е\.кількість", "е.товар.ціна.сума * е.кількість"),

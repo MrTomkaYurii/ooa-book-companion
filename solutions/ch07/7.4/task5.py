@@ -16,7 +16,7 @@ for p in ("chapters/ch07/code/p73", "chapters/ch07/code/p74", "tools", "solution
 import llm  # noqa: E402
 import model_validate as mv  # noqa: E402
 import ocl_llm as L  # noqa: E402
-from ssd_check import ocl_parse  # noqa: E402
+from ssd_check_uk import ocl_parse  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.stdout.reconfigure(encoding="utf-8")

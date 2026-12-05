@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-P62 = ROOT / "chapters/ch06/code/p62"
+P62 = ROOT / "chapters/ch06/code/p62-uk"
 OUT = HERE / "price"
 OUT.mkdir(exist_ok=True)
 sys.stdout.reconfigure(encoding="utf-8")
@@ -85,7 +85,7 @@ for label, broken_effect, navigation in (("0. правильна", False, False)
         tag = f"{label[0]}_{'with' if with_checks else 'without'}"
         o = write(f"{tag}.ocl", ocl)
         c = write(f"{tag}.ct", base_contracts + contract(broken_effect, with_checks))
-        args = [sys.executable, "-I", ROOT / "tools/ssd_check.py", "--model", P62 / "domain_v5.puml", "--sm",
+        args = [sys.executable, "-I", ROOT / "tools/ssd_check_uk.py", "--model", P62 / "domain_v5.puml", "--sm",
                 ROOT / "chapters/ch05/code/p54-uk/order_states_v5.puml", "--ocl", o, "--uc",
                 ROOT / "chapters/ch04/code/p43-uk/uc_v3_client.puml", ROOT / "chapters/ch04/code/p43-uk/uc_v3_seller_courier.puml",
                 "--specs", HERE / "uc_specs_v4.md", "--contracts", c, "--ssd", *SSD, "--scenario", scenario]

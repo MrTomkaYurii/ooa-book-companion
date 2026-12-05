@@ -1,14 +1,15 @@
-"""Мінімальний інтерпретатор підмножини OCL для виконання контрактів операцій (підрозділ 6.2).
+"""A minimal interpreter of a subset of OCL for executing contracts of operations (section 6.2).
 
-Підтримується: навігація атрибутами й ролями асоціацій (з неявним collect для колекцій),
-@pre, літерали переліч (Перелік::літерал), числа, рядки, null, true/false;
-оператори and, or, not, implies, =, <>, <, <=, >, >=, +, -, *, /;
-операції колекцій ->notEmpty, isEmpty, size, sum, forAll, exists, select, reject, collect,
-any, one, includes, excludes, includesAll, count, first, last, asSet;
-операції обʼєктів .oclIsNew(), .oclIsUndefined(), Клас.allInstances();
-рядкові .size(), .characters(), .indexOf(s), .concat(s).
+Supported: navigation by attributes and association roles (with implicit collect for collections),
+@pre, enumeration literals (Enumeration::literal), numbers, strings, null, true/false;
+operators and, or, not, implies, =, <>, <, <=, >, >=, +, -, *, /;
+collection operations ->notEmpty, isEmpty, size, sum, forAll, exists, select, reject, collect,
+includes, excludes, includesAll, count, any, one, isUnique, max, min, first, last, asSet;
+object operations .oclIsNew(), .oclIsUndefined(), Class.allInstances();
+string operations .size(), .characters(), .indexOf(s), .concat(s).
 
-Модуль навмисно невеликий: це не повна реалізація OCL 2.4, а засіб анімації моделі аналізу.
+The module is deliberately small: it is not a full implementation of OCL 2.4 but a means of animating the
+analysis model.
 """
 import itertools
 import re
@@ -37,14 +38,14 @@ def tokenize(src):
             break
         m = TOKEN.match(src, pos)
         if not m or m.end() == pos:
-            raise OclError(f"нерозпізнаний символ у «{src[pos:pos + 15]}»")
+            raise OclError(f"unrecognised character in \"{src[pos:pos + 15]}\"")
         pos = m.end()
         if m.group(1):
             continue
         if m.group(2):
             out.append(("num", m.group(2)))
         elif m.group(3):
-            out.append(("str", unescape(m.group(3)[1:-1])))   # екранування рядків OCL 2.4, п. 7.4
+            out.append(("str", unescape(m.group(3)[1:-1])))   # string escaping, OCL 2.4, clause 7.4
         elif m.group(4):
             out.append(("op", m.group(4)))
         else:
@@ -65,7 +66,7 @@ class Parser:
     def eat(self, kind=None, val=None):
         tk = self.t[self.i]
         if (kind and tk[0] != kind) or (val is not None and tk[1] != val):
-            raise OclError(f"очікувалося «{val or kind}», отримано «{tk[1]}»")
+            raise OclError(f"\"{val or kind}\" expected, got \"{tk[1]}\"")
         self.i += 1
         return tk
 
@@ -78,7 +79,7 @@ class Parser:
     def parse(self):
         e = self.implies()
         if self.peek()[0] != "eof":
-            raise OclError(f"зайвий текст після виразу: «{self.peek()[1]}»")
+            raise OclError(f"extra text after the expression: \"{self.peek()[1]}\"")
         return e
 
     def implies(self):
@@ -169,8 +170,8 @@ class Parser:
                 return e
 
     def iter_vars(self):
-        """Змінні ітератора: «x |», «x : Тип |», «a, b |», «a : Т, b : Т |» (підрозділ 7.4).
-        Повертає None, імʼя або кортеж імен (для forAll/exists з кількома змінними)."""
+        """Iterator variables: "x |", "x : Type |", "a, b |", "a : T, b : T |" (section 7.4).
+        Returns None, a name or a tuple of names (for forAll/exists with several variables)."""
         j, names = self.i, []
         while True:
             if self.t[j][0] != "id":
@@ -193,14 +194,14 @@ class Parser:
             j += 1
 
     def iter_vars_ahead(self):
-        """Чи починається список аргументів зі змінних ітератора (Eclipse OCL допускає sum(п | вираз))."""
+        """Does the argument list start with iterator variables (Eclipse OCL allows sum(p | expression))?"""
         save = self.i
         v = self.iter_vars()
         self.i = save
         return v is not None
 
     def skip_type(self):
-        """Пропускає анотацію типу «: Тип» або «: Set(Тип)» (для let та def)."""
+        """Skips a type annotation ": Type" or ": Set(Type)" (for let and def)."""
         depth = 0
         while True:
             tk = self.peek()
@@ -219,7 +220,7 @@ class Parser:
             self.eat("op", "=")
             val = self.implies()
             if self.peek()[1] != "in":
-                raise OclError("очікувалося «in» у виразі let")
+                raise OclError("\"in\" expected in a let expression")
             self.i += 1
             return ("let", name, val, self.implies())
         if tk[0] == "id" and tk[1] in ("Set", "Sequence", "Bag", "OrderedSet") and self.peek(1)[1] == "{":
@@ -271,7 +272,7 @@ class Parser:
             e = self.implies()
             self.eat("op", ")")
             return e
-        raise OclError(f"неочікуваний елемент «{tk[1]}»")
+        raise OclError(f"unexpected element \"{tk[1]}\"")
 
 
 def parse(src):
@@ -279,7 +280,7 @@ def parse(src):
 
 
 class Ref:
-    """Посилання на обʼєкт знімка."""
+    """A reference to an object of the snapshot."""
     __slots__ = ("oid",)
 
     def __init__(self, oid):
@@ -306,7 +307,7 @@ def _flat(v):
 
 
 class Evaluator:
-    """world — обʼєкт із методами nav(ref, name, pre), all_instances(cls, pre), cls_of(ref),
+    """world — an object with the methods nav(ref, name, pre), all_instances(cls, pre), cls_of(ref),
     is_new(ref), enum_ok(enum, lit), fn(name, args)."""
 
     def __init__(self, world):
@@ -318,7 +319,7 @@ class Evaluator:
             return n[1]
         if k == "enum":
             if not self.w.enum_ok(n[1], n[2]):
-                raise OclError(f"літерал {n[1]}::{n[2]} відсутній у моделі")
+                raise OclError(f"literal {n[1]}::{n[2]} is absent from the model")
             return n[2]
         if k == "var":
             name = n[1]
@@ -327,25 +328,25 @@ class Evaluator:
                 return env[name + "@pre"]
             if name in env:
                 return env[name]
-            for implicit in ("_it", "self"):   # неявна змінна ітератора, потім неявне self (OCL 2.4; п. 7.4)
+            for implicit in ("_it", "self"):   # the implicit iterator variable, then the implicit self (OCL 2.4, clause 7.4)
                 if implicit in env and isinstance(env[implicit], (Ref, dict)):
                     try:
                         return self.nav(env[implicit], name, p)
                     except OclError:
                         pass
-            raise OclError(f"невідоме імʼя «{name}»")
+            raise OclError(f"unknown name \"{name}\"")
         if k == "nav":
             base = self.ev(n[1], env, pre)
             return self.nav(base, n[2], pre or n[3])
         if k == "call":
             if n[2] == "allInstances":
                 if n[1][0] != "var":
-                    raise OclError("allInstances() застосовується до імені класу")
+                    raise OclError("allInstances() applies to a class name")
                 return self.w.all_instances(n[1][1], pre)
-            if n[2] in ("oclIsKindOf", "oclIsTypeOf", "oclAsType"):   # аргумент — імʼя класу, не вираз
+            if n[2] in ("oclIsKindOf", "oclIsTypeOf", "oclAsType"):   # the argument is a class name, not an expression
                 base = self.ev(n[1], env, pre)
                 if len(n[3]) != 1 or n[3][0][0] != "var":
-                    raise OclError(f"{n[2]} очікує імʼя класу")
+                    raise OclError(f"{n[2]} expects a class name")
                 if n[2] == "oclAsType":
                     return base
                 return isinstance(base, Ref) and self.w.cls_of(base) == n[3][0][1]
@@ -374,10 +375,10 @@ class Evaluator:
             return self.ev(n[3], e2, pre)
         if k == "colllit":
             return [self.ev(x, env, pre) for x in n[2]]
-        if k == "iter" and isinstance(n[3], tuple):      # forAll(a, b | …), exists(a, b | …) — декартовий добуток
+        if k == "iter" and isinstance(n[3], tuple):      # forAll(a, b | …), exists(a, b | …) — Cartesian product
             c = self.as_coll(self.ev(n[1], env, pre))
             if n[2] not in ("forAll", "exists"):
-                raise OclError(f"кілька змінних ітератора не допускаються для {n[2]}")
+                raise OclError(f"several iterator variables are not allowed for {n[2]}")
             vals = []
             for combo in itertools.product(c, repeat=len(n[3])):
                 e2 = dict(env)
@@ -413,12 +414,12 @@ class Evaluator:
             if op == "isUnique":
                 vals = [r for _, r in res]
                 return len(vals) == len(set(map(repr, vals)))
-            if op in ("sum", "max", "min"):        # sum(п | вираз) = collect(п | вираз)->sum()
+            if op in ("sum", "max", "min"):        # sum(p | expression) = collect(p | expression)->sum()
                 vals = [r for _, r in res if r is not None]
                 return sum(vals) if op == "sum" else ((max if op == "max" else min)(vals) if vals else None)
             if op == "sortedBy":
                 return [x for x, _ in sorted(res, key=lambda p: p[1])]
-        raise OclError(f"непідтримуваний вузол {k}")
+        raise OclError(f"unsupported node {k}")
 
     def as_coll(self, v):
         if isinstance(v, list):
@@ -432,16 +433,16 @@ class Evaluator:
             return None
         if isinstance(base, dict):
             if name not in base:
-                raise OclError(f"кортеж не має поля «{name}»")
+                raise OclError(f"the tuple has no field \"{name}\"")
             return base[name]
         if isinstance(base, Ref):
             return self.w.nav(base, name, pre)
-        raise OclError(f"навігація «.{name}» від значення {base!r}")
+        raise OclError(f"navigation \".{name}\" from the value {base!r}")
 
     def call(self, base, name, args, node):
         if name == "allInstances":
             if node[0] != "var":
-                raise OclError("allInstances() застосовується до імені класу")
+                raise OclError("allInstances() applies to a class name")
             return self.w.all_instances(node[1])
         if name == "oclIsNew":
             return self.w.is_new(base)
@@ -458,7 +459,7 @@ class Evaluator:
                 return base.find(args[0]) + 1
             if name == "concat":
                 return base + str(args[0])
-            if name == "matches":                # розширення Eclipse OCL (регулярний вираз Java), п. 7.4
+            if name == "matches":                # Eclipse OCL extension (a Java regular expression), section 7.4
                 return re.fullmatch(args[0], base) is not None
             if name in ("toUpper", "toLower", "toUpperCase", "toLowerCase"):
                 return base.upper() if "Upper" in name else base.lower()
@@ -470,7 +471,7 @@ class Evaluator:
             return max(base, args[0]) if name == "max" else min(base, args[0])
         if name in ("floor", "round"):
             return int(base // 1) if name == "floor" else round(base)
-        raise OclError(f"непідтримувана операція .{name}()")
+        raise OclError(f"unsupported operation .{name}()")
 
     def binop(self, n, env, pre):
         op = n[1]
@@ -489,12 +490,12 @@ class Evaluator:
         if op == "<>":
             return a != b
         if a is None or b is None:
-            raise OclError(f"операція {op} над невизначеним значенням (null)")
+            raise OclError(f"operation {op} on an undefined value (null)")
         try:
             return {"<": lambda: a < b, "<=": lambda: a <= b, ">": lambda: a > b, ">=": lambda: a >= b,
                     "+": lambda: a + b, "-": lambda: a - b, "*": lambda: a * b, "/": lambda: a / b}[op]()
         except TypeError:
-            raise OclError(f"несумісні типи для {op}: {a!r}, {b!r}")
+            raise OclError(f"incompatible types for {op}: {a!r}, {b!r}")
 
     def collop(self, c, name, args):
         if name == "notEmpty":
@@ -537,11 +538,11 @@ class Evaluator:
             return max(c)
         if name == "min" and c:
             return min(c)
-        raise OclError(f"непідтримувана операція колекції ->{name}()")
+        raise OclError(f"unsupported collection operation ->{name}()")
 
 
 def names_in(node, acc=None):
-    """Збирає (вид, імʼя) з AST для статичної перевірки імен."""
+    """Collects (kind, name) pairs from the AST for the static check of names."""
     if acc is None:
         acc = []
     if not isinstance(node, tuple):

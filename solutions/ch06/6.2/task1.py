@@ -9,7 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-P62 = ROOT / "chapters/ch06/code/p62"
+P62 = ROOT / "chapters/ch06/code/p62-uk"
 sys.stdout.reconfigure(encoding="utf-8")
 
 
@@ -72,7 +72,7 @@ SCEN += [HERE / "с7_скасування_неоплаченого.json", HERE /
 
 
 def run(label, spec_file, changed):
-    args = [sys.executable, "-I", ROOT / "tools/ssd_check.py", "--model", P62 / "domain_v5.puml", "--sm",
+    args = [sys.executable, "-I", ROOT / "tools/ssd_check_uk.py", "--model", P62 / "domain_v5.puml", "--sm",
             ROOT / "chapters/ch05/code/p54-uk/order_states_v5.puml", "--ocl", P62 / "delivery_v3.ocl", "--uc",
             ROOT / "chapters/ch04/code/p43-uk/uc_v3_client.puml", ROOT / "chapters/ch04/code/p43-uk/uc_v3_seller_courier.puml",
             "--specs", spec_file, "--contracts", P62 / "contracts_v2.ct", "--ssd", *OTHER, *changed, "--scenario", *SCEN]

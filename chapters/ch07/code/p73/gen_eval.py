@@ -22,7 +22,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "p72"))
 import model_validate as mv  # noqa: E402
 from contract_strength import mutants  # noqa: E402
-from ssd_check import World, parse_contracts  # noqa: E402
+from ssd_check_uk import World, parse_contracts  # noqa: E402
 
 mv.OCL, mv.CT = mv.VERSIONS["v7"]
 

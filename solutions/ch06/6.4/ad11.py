@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from activity_check_uk import parse  # noqa: E402
 
 TRACE = json.loads((HERE / "trace.json").read_text(encoding="utf-8"))
-CONTRACTS = ROOT / "chapters/ch06/code/p62/contracts_v2.ct"
+CONTRACTS = ROOT / "chapters/ch06/code/p62-uk/contracts_v2.ct"
 SYSTEM_LANE = "Платформа"
 
 

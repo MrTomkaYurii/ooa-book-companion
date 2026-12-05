@@ -1,27 +1,27 @@
 @startuml ssd_uc3_6
-' прецедент: UC6, UC3
-' Системна діаграма послідовності UC6 «Прийняти замовлення» з включеним UC3 «Призначити курʼєра» (версія 2).
-' поза SSD: UC3.2а — повторний пошук через 2 хв є внутрішньою поведінкою системи за подією часу без зміни стану
+' use case: UC6, UC3
+' System sequence diagram of UC6 "Accept order" with the included UC3 "Assign courier" (version 2).
+' outside the SSD: UC3.2a — the repeated search after 2 min is internal behaviour on a time event without a change of state
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
 skinparam sequenceMessageAlign center
 hide footbox
-actor "Продавець" as Пр
-participant ":Платформа доставки" as С <<система>>
-actor "Картографічний сервіс" as Км
-actor "Курʼєр" as Кр
-Пр -> С : прийнятиЗамовлення(замовлення)
-activate С
-С -> Км : відстаніДоВільнихКурʼєрів(адресаПродавця)
-Км --> С : відстані
-С ->> Кр : пропозиціяЗамовлення(номер, адресаПродавця)
-deactivate С
-loop UC3.4а: курʼєр відхиляє — пропозиція наступному
-  Кр -> С : відхилитиПризначення(замовлення, курʼєр)
-  С ->> Кр : пропозиціяЗамовлення(номер, адресаПродавця)
+actor "Merchant" as M
+participant ":Delivery platform" as S <<system>>
+actor "Map service" as Map
+actor "Courier" as Cr
+M -> S : acceptOrder(order)
+activate S
+S -> Map : distancesToFreeCouriers(merchantAddress)
+Map --> S : distances
+S ->> Cr : orderOffer(number, merchantAddress)
+deactivate S
+loop UC3.4a: the courier declines — offer to the next one
+  Cr -> S : rejectAssignment(order, courier)
+  S ->> Cr : orderOffer(number, merchantAddress)
 end
-Кр -> С : прийнятиПризначення(замовлення, курʼєр)
-С --> Кр : підтвердженняПризначення
+Cr -> S : acceptAssignment(order, courier)
+S --> Cr : assignmentConfirmation
 @enduml

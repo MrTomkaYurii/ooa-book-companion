@@ -16,7 +16,7 @@ ROOT = HERE.parents[2]
 P81 = ROOT / "chapters/ch08/code/p81"
 sys.path.insert(0, str(P81))
 import grasp_check as gc  # noqa: E402
-from ssd_check import parse_contracts  # noqa: E402
+from ssd_check_uk import parse_contracts  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 V2 = (P81 / "design_v2_grasp.grasp").read_text(encoding="utf-8")

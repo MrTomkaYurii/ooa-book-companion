@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "chapters/ch07/code/p73"))
 import model_validate as mv  # noqa: E402
-from ocl_mini import Ref  # noqa: E402
+from ocl_mini_uk import Ref  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 mv.OCL, mv.CT = mv.VERSIONS["v7"]

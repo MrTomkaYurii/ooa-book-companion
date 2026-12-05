@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-P62 = ROOT / "chapters/ch06/code/p62"
+P62 = ROOT / "chapters/ch06/code/p62-uk"
 sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
 from model_evolution_uk import parse_sm  # noqa: E402
@@ -51,7 +51,7 @@ sm_path = ROOT / "chapters/ch05/code/p54-uk/order_states_v5.puml"
 
 
 def run(scenarios, out):
-    args = [sys.executable, "-I", str(ROOT / "tools/ssd_check.py"), "--model", P62 / "domain_v5.puml", "--sm", sm_path,
+    args = [sys.executable, "-I", str(ROOT / "tools/ssd_check_uk.py"), "--model", P62 / "domain_v5.puml", "--sm", sm_path,
             "--ocl", P62 / "delivery_v3.ocl", "--uc", ROOT / "chapters/ch04/code/p43-uk/uc_v3_client.puml",
             ROOT / "chapters/ch04/code/p43-uk/uc_v3_seller_courier.puml", "--specs",
             ROOT / "chapters/ch05/code/p54-uk/uc_specs_v3.md", "--contracts", P62 / "contracts_v2.ct", "--ssd",

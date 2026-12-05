@@ -22,7 +22,7 @@ sys.path.insert(0, str(HERE.parents[1] / "common"))
 sys.stdout.reconfigure(encoding="utf-8")
 from llm import ask  # noqa: E402
 
-P54, P62 = ROOT / "chapters/ch05/code/p54-uk", ROOT / "chapters/ch06/code/p62"
+P54, P62 = ROOT / "chapters/ch05/code/p54-uk", ROOT / "chapters/ch06/code/p62-uk"
 SPECS = (P54 / "uc_specs_v3.md").read_text(encoding="utf-8")
 UC5 = re.search(r"(?ms)^# UC5 .*?(?=^# UC\d|\Z)", SPECS).group(0).strip()
 DOMAIN = (P62 / "domain_v5.puml").read_text(encoding="utf-8")
@@ -71,7 +71,7 @@ def blocks(text):
 
 
 def check(folder, ssd, contracts, scenarios):
-    args = [sys.executable, "-I", ROOT / "tools/ssd_check.py", "--model", folder / "domain_v5.puml",
+    args = [sys.executable, "-I", ROOT / "tools/ssd_check_uk.py", "--model", folder / "domain_v5.puml",
             "--sm", P54 / "order_states_v5.puml", "--ocl", folder / "delivery_v3.ocl",
             "--uc", ROOT / "chapters/ch04/code/p43-uk/uc_v3_client.puml",
             ROOT / "chapters/ch04/code/p43-uk/uc_v3_seller_courier.puml", "--specs", P54 / "uc_specs_v3.md",

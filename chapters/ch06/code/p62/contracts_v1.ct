@@ -1,58 +1,58 @@
--- Контракти системних операцій UC1, UC2, UC5 — чернетка (версія 1, підрозділ 6.2).
--- Складено за моделлю domain_v4.puml і автоматом order_states_v5.puml.
+-- Contracts of the system operations of UC1, UC2, UC5 — a draft (version 1, section 6.2).
+-- Written against the model domain_v4.puml and the state machine order_states_v5.puml.
 
-ролі:
-  Клієнт -- Замовлення : клієнт / замовлення
-  Замовлення -- Продавець : замовлення / продавець
-  Замовлення -- ПозиціяЗамовлення : замовлення / позиції
-  ПозиціяЗамовлення -- Товар : позиції / товар
-  Продавець -- Товар : продавець / товари
-  Замовлення -- Платіж : замовлення / платежі
-  Замовлення -- Доставка : замовлення / доставка
-  Доставка -- Курʼєр : доставки / курʼєр
-кінець
+roles:
+  Customer -- Order : customer / order
+  Order -- Merchant : order / merchant
+  Order -- OrderItem : order / items
+  OrderItem -- Product : items / product
+  Merchant -- Product : merchant / products
+  Order -- Payment : order / payments
+  Order -- Delivery : order / delivery
+  Delivery -- Courier : deliveries / courier
+end
 
-операція оформитиЗамовлення(клієнт : Клієнт, продавець : Продавець, позиції : Sequence(Tuple(товар : Товар, кількість : Integer)), адреса : Адреса) : Замовлення
-  прецедент: UC1
-  актор: Клієнт
-  подія: оформити
-  pre П1: позиції->notEmpty()
-  pre П2: позиції->collect(е | е.товар.ціна * е.кількість)->sum() >= продавець.мінімальнаСума
-  ефект:
-    створити з : Замовлення
-    встановити з.номер := новийНомер()
-    встановити з.часСтворення := тепер()
-    встановити з.статус := СтатусЗамовлення::створено
-    звʼязати з.клієнт := клієнт
-    для е in позиції:
-      створити п : ПозиціяЗамовлення
-      встановити п.кількість := е.кількість
-      встановити п.ціна := е.товар.ціна
-      звʼязати п.товар := е.товар
-      звʼязати з.позиції += п
-    показати клієнту номер замовлення
-    результат := з
-  post Q1: result.статус = СтатусЗамовлення::створено
-кінець
+operation placeOrder(customer : Customer, merchant : Merchant, items : Sequence(Tuple(product : Product, qty : Integer)), address : Address) : Order
+  use case: UC1
+  actor: Customer
+  event: place
+  pre R1: items->notEmpty()
+  pre R2: items->collect(e | e.product.price * e.qty)->sum() >= merchant.minOrder
+  effect:
+    create o : Order
+    set o.number := newNumber()
+    set o.createdAt := now()
+    set o.status := OrderStatus::created
+    link o.customer := customer
+    for e in items:
+      create i : OrderItem
+      set i.qty := e.qty
+      set i.price := e.product.price
+      link i.product := e.product
+      link o.items += i
+    show the customer the order number
+    result := o
+  post Q1: result.status = OrderStatus::created
+end
 
-операція оплатити(замовлення : Замовлення, спосібОплати : СпосібОплати)
-  прецедент: UC2
-  актор: Клієнт
-  подія: оплатити
-  pre П1: замовлення.статус = СтатусЗамовлення::створено
-  ефект:
-    створити п : Платіж
-    встановити п.спосіб := спосібОплати
-    встановити п.сума := замовлення.сума
-    звʼязати замовлення.платежі += п
-    встановити замовлення.статус := СтатусЗамовлення::оплачено
-  post Q1: замовлення.статус = СтатусЗамовлення::оплачено
-кінець
+operation pay(order : Order, paymentMethod : PaymentMethod)
+  use case: UC2
+  actor: Customer
+  event: pay
+  pre R1: order.status = OrderStatus::created
+  effect:
+    create p : Payment
+    set p.method := paymentMethod
+    set p.amount := order.total
+    link order.payments += p
+    set order.status := OrderStatus::paid
+  post Q1: order.status = OrderStatus::paid
+end
 
-операція скасувати(замовлення : Замовлення)
-  прецедент: UC5
-  актор: Клієнт
-  подія: скасувати
-  ефект:
-    встановити замовлення.статус := СтатусЗамовлення::скасовано
-кінець
+operation cancel(order : Order)
+  use case: UC5
+  actor: Customer
+  event: cancel
+  effect:
+    set order.status := OrderStatus::cancelled
+end

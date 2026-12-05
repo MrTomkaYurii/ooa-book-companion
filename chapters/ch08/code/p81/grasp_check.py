@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
 from model_evolution_uk import parse_domain  # noqa: E402
-from ssd_check import Model, parse_contracts  # noqa: E402
+from ssd_check_uk import Model, parse_contracts  # noqa: E402
 
 DOMAIN = ROOT / "chapters/ch07/code/p72/domain_v6.puml"
 CT = ROOT / "chapters/ch07/code/p73/contracts_v6.ct"

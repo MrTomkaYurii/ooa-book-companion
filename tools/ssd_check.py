@@ -1,14 +1,14 @@
-"""Перевірка системних діаграм послідовності (SSD) і контрактів системних операцій (підрозділ 6.2).
+"""Checking system sequence diagrams (SSD) and contracts of system operations (section 6.2).
 
-Статичні правила SSD (СП1–СП10) — щодо моделі прецедентів і специфікацій прецедентів;
-статичні правила контрактів (КО1–КО4) — щодо моделі предметної області й автомата станів;
-динамічні правила (КО5–КО8) — виконання сценаріїв: кожен крок сценарію викликає системну
-операцію, перевіряються передумови, застосовується ефект (створення/знищення екземплярів,
-утворення/розрив звʼязків, зміна атрибутів), потім перевіряються постумови (з @pre),
-кратності моделі, інваріанти OCL, відповідність зміни стану переходу автомата
-і (підрозділ 7.2) рамку операції — розділ «зміни:» контракту (правило КО10).
+Static rules of SSDs (SQ1–SQ10) — against the use case model and the use case specifications;
+static rules of contracts (CO1–CO4) — against the domain model and the state machine;
+dynamic rules (CO5–CO8) — execution of scenarios: every step calls a system operation, the preconditions are
+checked, the effect is applied (creation/destruction of instances, forming/breaking of links, changes of
+attributes), then the postconditions (with @pre), the multiplicities of the model, the OCL invariants, the match
+of the state change with a transition of the state machine and (section 7.2) the frame of the operation — the
+"changes:" section of the contract (rule CO10).
 
-Запуск (приклад):
+Run (example):
   python -I tools/ssd_check.py --model D.puml --sm SM.puml --ocl X.ocl --uc UC.puml \
       --specs specs.md --contracts c.ct --ssd s1.puml s2.puml --scenario sc1.json --json out.json
 """
@@ -21,13 +21,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from model_evolution_uk import parse_domain, parse_sm  # noqa: E402
+from model_evolution import parse_domain, parse_sm  # noqa: E402
 from ocl_mini import Evaluator, OclError, Ref, names_in, parse as ocl_parse  # noqa: E402
 
 W = r"[^\W\d][\wʼ]*"
-UI_WORDS = ["натисн", "клік", "кнопк", "екран", "форм", "сторінк", "меню", "ввест", "ввів", "поле",
-            "click", "button", "screen", "page", "submit"]
-OUTPUT_WORDS = ["показ", "повідом", "надісл", "відобраз", "вивест", "сповіст"]
+UI_WORDS = ["click", "press", "button", "screen", "form", "page", "menu", "enter", "field", "submit"]
+OUTPUT_WORDS = ["show", "notif", "send", "display", "print", "inform"]
+ID_PREFIX = {"OrderItem": "item", "Delivery": "dlv"}   # prefixes of generated object ids
 PRIM = {"Integer", "Real", "String", "Boolean"}
 
 
@@ -41,22 +41,22 @@ def lower(m):
     return 0 if m == "*" else int(m)
 
 
-# ----------------------------------------------------------------------------- модель
+# ----------------------------------------------------------------------------- model
 class Model:
     def __init__(self, dom, roles):
         self.d = dom
-        self.roles = {}      # (клас, роль) -> (індекс асоціації, напрям 'ab'|'ba', кратність цільового кінця, цільовий клас)
-        self.assoc_of = []   # список асоціацій з іменами ролей
+        self.roles = {}      # (class, role) -> (association index, direction 'ab'|'ba', multiplicity of the target end, target class)
+        self.assoc_of = []   # list of associations with role names
         for line in roles:
             m = re.match(r"(" + W + r")\s*--\s*(" + W + r")\s*:\s*(" + W + r")\s*/\s*(" + W + r")", line)
             if not m:
-                raise SystemExit(f"Невірний рядок ролей: {line}")
+                raise SystemExit(f"Invalid line of roles: {line}")
             a, b, ra, rb = m.groups()
             idx = next((i for i, x in enumerate(dom["assocs"]) if {x["a"], x["b"]} == {a, b}), None)
             if idx is None:
-                raise SystemExit(f"У моделі немає асоціації {a} -- {b}")
+                raise SystemExit(f"The model has no association {a} -- {b}")
             x = dom["assocs"][idx]
-            if x["a"] != a:      # нормалізуємо порядок за моделлю
+            if x["a"] != a:      # normalise the order to that of the model
                 a, b, ra, rb = b, a, rb, ra
             self.roles[(b, ra)] = (idx, "ba", x["ma"], a)
             self.roles[(a, rb)] = (idx, "ab", x["mb"], b)
@@ -94,13 +94,13 @@ def load_ocl(path, model):
                 model.invs.append((cls, kw[3:].strip(" :"), ocl_parse(body), body))
             elif kw.startswith("derive") and feat:
                 model.derive[(cls, feat)] = ocl_parse(body)
-            elif kw.startswith("def"):          # означення OCL: «імʼя : Тип = вираз» (підрозділ 7.2)
+            elif kw.startswith("def"):          # OCL definition: "name : Type = expression" (section 7.2)
                 dm = re.match(r"(" + W + r")\s*:\s*[^=]+=\s*(.*)$", body, re.S)
                 model.derive[(cls, dm.group(1))] = ocl_parse(dm.group(2))
                 model.defs.add((cls, dm.group(1)))
 
 
-# ----------------------------------------------------------------------------- знімок обʼєктів
+# ----------------------------------------------------------------------------- object snapshot
 class World:
     def __init__(self, model, snap, clock, step_min):
         self.m = model
@@ -110,14 +110,14 @@ class World:
         self.pre = None
         self.clock = dt.datetime.fromisoformat(clock)
         self.step = step_min
-        self.counter = {"номер": 0, "код": 0, "обʼєкт": 0}
-        for oid, o in snap.get("обʼєкти", {}).items():
+        self.counter = {"number": 0, "code": 0, "object": 0}
+        for oid, o in snap.get("objects", {}).items():
             o = dict(o)
-            self.objs[oid] = {"cls": o.pop("клас"), "attrs": o}
-        for a, role, b in snap.get("звʼязки", []):
+            self.objs[oid] = {"cls": o.pop("class"), "attrs": o}
+        for a, role, b in snap.get("links", []):
             self.link(Ref(a), role, Ref(b))
 
-    # --- службові
+    # --- helpers
     def cls_of(self, r):
         return self.objs[r.oid]["cls"]
 
@@ -132,7 +132,7 @@ class World:
         cls = self.cls_of(r)
         key = (cls, role)
         if key not in self.m.roles:
-            raise OclError(f"клас {cls} не має ролі «{role}»")
+            raise OclError(f"class {cls} has no role \"{role}\"")
         return self.m.roles[key]
 
     def targets(self, r, role):
@@ -144,7 +144,7 @@ class World:
     def link(self, r, role, t):
         idx, d, mult, tcls = self._role(r, role)
         if self.cls_of(t) != tcls:
-            raise OclError(f"роль «{role}» очікує {tcls}, отримано {self.cls_of(t)}")
+            raise OclError(f"role \"{role}\" expects {tcls}, got {self.cls_of(t)}")
         self.links.add((idx, r.oid, t.oid) if d == "ab" else (idx, t.oid, r.oid))
 
     def unlink(self, r, role, t=None):
@@ -156,7 +156,7 @@ class World:
             if mine == r.oid and (t is None or other == t.oid):
                 self.links.discard((i, a, b))
 
-    # --- інтерфейс для Evaluator
+    # --- interface for Evaluator
     def nav(self, r, name, pre):
         w = self.pre if (pre and self.pre is not None) else self
         if r.oid not in w.objs:
@@ -171,12 +171,12 @@ class World:
         if (cls, name) in w.m.roles:
             ts = w.targets(r, name)
             return ts if upper(w.m.roles[(cls, name)][2]) > 1 else (ts[0] if ts else None)
-        raise OclError(f"клас {cls} не має атрибута або ролі «{name}»")
+        raise OclError(f"class {cls} has no attribute or role \"{name}\"")
 
     def all_instances(self, cls, pre=False):
         w = self.pre if (pre and self.pre is not None) else self
         if cls not in w.m.d["classes"]:
-            raise OclError(f"клас «{cls}» відсутній у моделі")
+            raise OclError(f"class \"{cls}\" is absent from the model")
         return [Ref(o) for o in sorted(w.objs) if w.objs[o]["cls"] == cls]
 
     def is_new(self, r):
@@ -186,24 +186,24 @@ class World:
         return lit in self.m.d["enums"].get(e, [])
 
     def fn(self, name, args):
-        if name == "тепер":
-            return {"значення": self.clock.strftime("%Y-%m-%dT%H:%M")}
-        if name == "черезХв":
-            return {"значення": (self.clock + dt.timedelta(minutes=args[0])).strftime("%Y-%m-%dT%H:%M")}
-        if name == "гроші":                      # значення типу даних Гроші в мові ефектів (підрозділ 7.2)
-            return {"сума": args[0], "валюта": args[1]}
-        if name == "новийНомер":
-            self.counter["номер"] += 1
-            return f"З-{self.counter['номер']:04d}"
-        if name == "новийКод":
-            self.counter["код"] += 1
-            return {"значення": f"{(4821 + 1379 * self.counter['код']) % 10000:04d}"}
-        raise OclError(f"невідома функція {name}()")
+        if name == "now":
+            return {"value": self.clock.strftime("%Y-%m-%dT%H:%M")}
+        if name == "inMinutes":
+            return {"value": (self.clock + dt.timedelta(minutes=args[0])).strftime("%Y-%m-%dT%H:%M")}
+        if name == "money":                      # a value of the data type Money in the effect language (section 7.2)
+            return {"amount": args[0], "currency": args[1]}
+        if name == "newNumber":
+            self.counter["number"] += 1
+            return f"O-{self.counter['number']:04d}"
+        if name == "newCode":
+            self.counter["code"] += 1
+            return {"value": f"{(4821 + 1379 * self.counter['code']) % 10000:04d}"}
+        raise OclError(f"unknown function {name}()")
 
     def create(self, cls):
         if cls not in self.m.d["classes"] or cls in self.m.d["datatypes"]:
-            raise OclError(f"клас «{cls}» відсутній у моделі (або є типом даних)")
-        pref = cls[:3].lower()
+            raise OclError(f"class \"{cls}\" is absent from the model (or is a data type)")
+        pref = ID_PREFIX.get(cls, cls[:3].lower())
         self.counter[pref] = self.counter.get(pref, 0) + 1
         oid = f"{pref}{self.counter[pref]}"
         self.objs[oid] = {"cls": cls, "attrs": {}}
@@ -215,13 +215,13 @@ class World:
         del self.objs[r.oid]
 
 
-# ----------------------------------------------------------------------------- контракти
+# ----------------------------------------------------------------------------- contracts
 class Contract:
     def __init__(self, name, params, rtype, line):
         self.name, self.params, self.rtype, self.line = name, params, rtype, line
         self.uc, self.reqs, self.event, self.actor, self.changes = "", "", "", "", ""
-        self.pre, self.post = [], []   # (імʼя, AST, текст, рядок)
-        self.effect = []               # дерево дій: (рядок, текст, діти)
+        self.pre, self.post = [], []   # (name, AST, text, line)
+        self.effect = []               # tree of actions: (line, text, children)
 
 
 def split_top(s, sep=","):
@@ -248,17 +248,17 @@ def parse_contracts(path):
     while i < len(lines):
         raw = re.sub(r"\s--\s.*$|^--.*$", "", lines[i]).rstrip()
         s = raw.strip()
-        if s == "ролі:":
+        if s == "roles:":
             i += 1
-            while lines[i].strip() != "кінець":
+            while lines[i].strip() != "end":
                 t = lines[i].strip()
                 if t and not t.startswith("--"):
                     roles.append(t)
                 i += 1
-        elif s.startswith("операція "):
-            m = re.match(r"операція\s+(" + W + r")\s*\((.*)\)\s*(?::\s*(" + W + r"))?\s*$", s)
+        elif s.startswith("operation "):
+            m = re.match(r"operation\s+(" + W + r")\s*\((.*)\)\s*(?::\s*(" + W + r"))?\s*$", s)
             if not m:
-                errors.append((i + 1, "не вдалося розібрати заголовок операції"))
+                errors.append((i + 1, "cannot parse the header of the operation"))
                 i += 1
                 continue
             params = []
@@ -268,59 +268,59 @@ def parse_contracts(path):
             c = Contract(m.group(1), params, m.group(3), i + 1)
             i += 1
             stack = []
-            while i < len(lines) and lines[i].strip() != "кінець":
+            while i < len(lines) and lines[i].strip() != "end":
                 raw = re.sub(r"\s--\s.*$|^\s*--.*$", "", lines[i]).rstrip()
                 t = raw.strip()
                 ind = len(raw) - len(raw.lstrip())
                 if not t:
                     i += 1
                     continue
-                kv = re.match(r"(прецедент|вимоги|подія|актор|зміни)\s*:\s*(.*)", t)
+                kv = re.match(r"(use case|requirements|event|actor|changes)\s*:\s*(.*)", t)
                 pp = re.match(r"(pre|post)\s+(" + W + r")\s*:\s*(.*)", t)
                 if kv and ind <= 2:
-                    setattr(c, {"прецедент": "uc", "вимоги": "reqs", "подія": "event", "актор": "actor", "зміни": "changes"}[kv.group(1)],
+                    setattr(c, {"use case": "uc", "requirements": "reqs", "event": "event", "actor": "actor", "changes": "changes"}[kv.group(1)],
                             kv.group(2).strip())
                     stack = []
                 elif pp and ind <= 2:
                     try:
                         ast = ocl_parse(pp.group(3))
                     except OclError as e:
-                        errors.append((i + 1, f"синтаксис OCL: {e}"))
+                        errors.append((i + 1, f"OCL syntax: {e}"))
                         ast = None
                     (c.pre if pp.group(1) == "pre" else c.post).append((pp.group(2), ast, pp.group(3), i + 1))
                     stack = []
-                elif t == "ефект:":
+                elif t == "effect:":
                     stack = [(ind, c.effect)]
                 elif stack:
                     while stack and ind <= stack[-1][0]:
                         stack.pop()
                     if not stack:
-                        errors.append((i + 1, f"рядок поза блоком ефекту: «{t}»"))
+                        errors.append((i + 1, f"a line outside the effect block: \"{t}\""))
                     else:
                         node = (i + 1, t, [])
                         stack[-1][1].append(node)
                         if t.endswith(":"):
                             stack.append((ind, node[2]))
                 else:
-                    errors.append((i + 1, f"нерозпізнаний рядок контракту: «{t}»"))
+                    errors.append((i + 1, f"unrecognised line of a contract: \"{t}\""))
                 i += 1
             contracts.append(c)
         elif s:
-            errors.append((i + 1, f"нерозпізнаний рядок: «{s}»"))
+            errors.append((i + 1, f"unrecognised line: \"{s}\""))
         i += 1
     return roles, contracts, errors
 
 
 ACT = [
-    ("create", re.compile(r"створити\s+(" + W + r")\s*:\s*(" + W + r")$")),
-    ("delete", re.compile(r"знищити\s+(.+)$")),
-    ("set", re.compile(r"встановити\s+(" + W + r")\.(" + W + r")\s*:=\s*(.+)$")),
-    ("link", re.compile(r"звʼязати\s+(" + W + r")\.(" + W + r")\s*(:=|\+=)\s*(.+)$")),
-    ("unlink", re.compile(r"розірвати\s+(" + W + r")\.(" + W + r")(?:\s*-=\s*(.+))?$")),
-    ("let", re.compile(r"нехай\s+(" + W + r")\s*:=\s*(.+)$")),
-    ("for", re.compile(r"для\s+(" + W + r")\s+in\s+(.+):$")),
-    ("if", re.compile(r"якщо\s+(.+):$")),
-    ("result", re.compile(r"результат\s*:=\s*(.+)$")),
+    ("create", re.compile(r"create\s+(" + W + r")\s*:\s*(" + W + r")$")),
+    ("delete", re.compile(r"destroy\s+(.+)$")),
+    ("set", re.compile(r"set\s+(" + W + r")\.(" + W + r")\s*:=\s*(.+)$")),
+    ("link", re.compile(r"link\s+(" + W + r")\.(" + W + r")\s*(:=|\+=)\s*(.+)$")),
+    ("unlink", re.compile(r"unlink\s+(" + W + r")\.(" + W + r")(?:\s*-=\s*(.+))?$")),
+    ("let", re.compile(r"let\s+(" + W + r")\s*:=\s*(.+)$")),
+    ("for", re.compile(r"for\s+(" + W + r")\s+in\s+(.+):$")),
+    ("if", re.compile(r"if\s+(.+):$")),
+    ("result", re.compile(r"result\s*:=\s*(.+)$")),
 ]
 
 
@@ -332,10 +332,10 @@ def classify(text):
     return None, None
 
 
-# ----------------------------------------------------------------------------- статичні перевірки контрактів
+# ----------------------------------------------------------------------------- static checks of contracts
 def static_contracts(model, sm, contracts, findings, fname):
-    def add(rule, line, msg, sev="помилка"):
-        findings.append({"правило": rule, "файл": fname, "рядок": line, "серйозність": sev, "опис": msg})
+    def add(rule, line, msg, sev="error"):
+        findings.append({"rule": rule, "file": fname, "line": line, "severity": sev, "message": msg})
 
     dom = model.d
     for c in contracts:
@@ -344,12 +344,12 @@ def static_contracts(model, sm, contracts, findings, fname):
             types[pn] = pt
             base = re.sub(r"^(Sequence|Set|Bag)\((.*)\)$", r"\2", pt)
             if not base.startswith("Tuple") and base not in dom["classes"] and base not in dom["enums"] and base not in PRIM:
-                add("КО1", c.line, f"{c.name}: тип параметра «{pn} : {pt}» відсутній у моделі")
-        if c.changes == "немає":
+                add("CO1", c.line, f"{c.name}: the parameter type \"{pn} : {pt}\" is absent from the model")
+        if c.changes == "none":
             if c.effect:
-                add("КО2", c.line, f"{c.name}: оголошено «зміни: немає», але задано ефект")
+                add("CO2", c.line, f"{c.name}: \"changes: none\" is declared, but there is an effect")
         elif not c.post:
-            add("КО2", c.line, f"{c.name}: контракт без постумов — зміну стану системи не визначено")
+            add("CO2", c.line, f"{c.name}: a contract without postconditions — the change of the system state is not defined")
         exprs = [(n, a, ln) for (n, a, _, ln) in c.pre + c.post if a is not None]
 
         set_status, created, sets, links, link_pairs, conds = [], {}, {}, {}, [], []
@@ -359,119 +359,119 @@ def static_contracts(model, sm, contracts, findings, fname):
                 k, g = classify(t)
                 if k is None:
                     if any(w in t.lower() for w in OUTPUT_WORDS):
-                        add("КО2", ln, f"{c.name}: «{t}» — вивід інформації актору не є зміною стану; "
-                                       f"його місце — у повідомленні-відповіді SSD")
+                        add("CO2", ln, f"{c.name}: \"{t}\" — output of information to an actor is not a change of state; "
+                                       f"it belongs to the reply message of the SSD")
                     else:
-                        add("КО1", ln, f"{c.name}: нерозпізнана дія ефекту «{t}»")
+                        add("CO1", ln, f"{c.name}: unrecognised action of the effect \"{t}\"")
                     continue
                 try:
                     if k == "create":
                         types[g[0]] = g[1]
                         created[g[0]] = (g[1], ln)
                         if g[1] not in dom["classes"]:
-                            add("КО1", ln, f"{c.name}: клас «{g[1]}» відсутній у моделі")
+                            add("CO1", ln, f"{c.name}: class \"{g[1]}\" is absent from the model")
                     elif k == "set":
-                        exprs.append(("ефект", ocl_parse(g[2]), ln))
+                        exprs.append(("effect", ocl_parse(g[2]), ln))
                         cls = types.get(g[0])
                         sets.setdefault(g[0], set()).add(g[1])
                         if cls in dom["classes"] and g[1] not in model.attrs(cls):
-                            add("КО1", ln, f"{c.name}: клас {cls} не має атрибута «{g[1]}»")
+                            add("CO1", ln, f"{c.name}: class {cls} has no attribute \"{g[1]}\"")
                         elif cls in dom["classes"] and model.attrs(cls)[g[1]]["derived"]:
-                            add("КО2", ln, f"{c.name}: «{t}» — похідний атрибут /{g[1]} обчислюється, "
-                                           f"а не встановлюється ефектом (підрозділ 7.2)")
-                        if g[1] == "статус":
+                            add("CO2", ln, f"{c.name}: \"{t}\" — the derived attribute /{g[1]} is computed, "
+                                           f"not set by an effect (section 7.2)")
+                        if g[1] == "status":
                             lit = re.match(r"(" + W + r")::(" + W + r")", g[2])
                             set_status.append((g[0], lit.group(2) if lit else None, ln))
                     elif k == "link":
-                        exprs.append(("ефект", ocl_parse(g[3]), ln))
+                        exprs.append(("effect", ocl_parse(g[3]), ln))
                         cls = types.get(g[0])
                         links.setdefault(g[0], set()).add(g[1])
                         link_pairs.append((g[0], g[1], g[3].strip()))
                         if cls in dom["classes"] and (cls, g[1]) not in model.roles:
-                            add("КО1", ln, f"{c.name}: клас {cls} не має ролі «{g[1]}»")
+                            add("CO1", ln, f"{c.name}: class {cls} has no role \"{g[1]}\"")
                     elif k == "unlink":
                         cls = types.get(g[0])
                         if cls in dom["classes"] and (cls, g[1]) not in model.roles:
-                            add("КО1", ln, f"{c.name}: клас {cls} не має ролі «{g[1]}»")
+                            add("CO1", ln, f"{c.name}: class {cls} has no role \"{g[1]}\"")
                     elif k in ("let", "result", "if", "delete"):
-                        exprs.append(("ефект", ocl_parse(g[-1]), ln))
+                        exprs.append(("effect", ocl_parse(g[-1]), ln))
                         if k == "if":
                             conds.append((ln, g[0]))
                     elif k == "for":
-                        exprs.append(("ефект", ocl_parse(g[1]), ln))
+                        exprs.append(("effect", ocl_parse(g[1]), ln))
                         types[g[0]] = None
                 except OclError as e:
-                    add("КО1", ln, f"{c.name}: синтаксис виразу: {e}")
+                    add("CO1", ln, f"{c.name}: syntax of an expression: {e}")
                 walk(kids)
 
         walk(c.effect)
-        # КО9 — параметр, не використаний ні в умовах, ні в ефекті
+        # CO9 — a parameter used neither in the conditions nor in the effect
         used_txt = " ".join(t for (_, _, t, _) in c.pre + c.post)
         def texts(nodes):
             return " ".join(t + " " + texts(k) for (_, t, k) in nodes)
         used_txt += " " + texts(c.effect)
         for pn, pt in c.params:
             if not re.search(r"(?<![\wʼ])" + re.escape(pn) + r"(?![\wʼ])", used_txt):
-                add("КО9", c.line, f"{c.name}: параметр «{pn}» не використано ні в умовах, ні в ефекті — "
-                                   f"інформацію, передану актором, втрачено", "попередження")
-        # КО1 — імена у виразах
+                add("CO9", c.line, f"{c.name}: parameter \"{pn}\" is used neither in the conditions nor in the effect — "
+                                   f"the information passed by the actor is lost", "warning")
+        # CO1 — names in expressions
         for (n, a, ln) in exprs:
             for kind, nm in names_in(a):
                 if kind == "nav" and not model.has_feature(nm):
-                    add("КО1", ln, f"{c.name}: «{nm}» не є атрибутом чи роллю жодного класу моделі")
+                    add("CO1", ln, f"{c.name}: \"{nm}\" is not an attribute or a role of any class of the model")
                 elif kind == "enum":
                     e, lit = nm.split("::")
                     if lit not in dom["enums"].get(e, []):
-                        add("КО1", ln, f"{c.name}: літерал {nm} відсутній у моделі")
+                        add("CO1", ln, f"{c.name}: literal {nm} is absent from the model")
                 elif kind == "class" and nm not in dom["classes"]:
-                    add("КО1", ln, f"{c.name}: клас «{nm}» відсутній у моделі")
-        # КО3 — повнота створення: обовʼязкові атрибути й кінці асоціацій
+                    add("CO1", ln, f"{c.name}: class \"{nm}\" is absent from the model")
+        # CO3 — completeness of creation: mandatory attributes and association ends
         for var, (cls, ln) in created.items():
             for an, a in model.attrs(cls).items():
                 if not a["derived"] and lower(a["mult"]) >= 1 and an not in sets.get(var, set()):
-                    add("КО3", ln, f"{c.name}: новий екземпляр {var} : {cls} — не встановлено обовʼязковий "
-                                   f"атрибут «{an}» [{a['mult']}]")
+                    add("CO3", ln, f"{c.name}: new instance {var} : {cls} — mandatory "
+                                   f"attribute \"{an}\" [{a['mult']}] not set")
             for (k_cls, role), (idx, d, mult, tcls) in model.roles.items():
                 if k_cls == cls and lower(mult) >= 1 and role not in links.get(var, set()):
-                    # звʼязок може бути утворено з протилежного кінця: «звʼязати y.r += var»
+                    # the link may be formed from the opposite end: "link y.r += var"
                     back = any(t == var and (types.get(y), r) in model.roles and model.roles[(types.get(y), r)][0] == idx
                                for (y, r, t) in link_pairs)
                     if not back:
-                        add("КО3", ln, f"{c.name}: новий екземпляр {var} : {cls} — не утворено обовʼязковий "
-                                       f"звʼязок «{role}» з {tcls} [{mult}]")
-        # КО4 — зміна стану і автомат
+                        add("CO3", ln, f"{c.name}: new instance {var} : {cls} — mandatory link "
+                                       f"\"{role}\" to {tcls} [{mult}] not created")
+        # CO4 — change of state and the state machine
         pre_txt = " ".join(t for (_, _, t, _) in c.pre)
         cond_txt = pre_txt + " " + " ".join(t for (_, t) in conds)
         for var, lit, ln in set_status:
             if not c.event:
-                add("КО4", ln, f"{c.name}: змінює статус на «{lit}», але не вказано подію автомата")
+                add("CO4", ln, f"{c.name}: changes the status to \"{lit}\" but gives no event of the state machine")
                 continue
             trs = [t for t in sm["transitions"] if t["event"] == c.event]
             if not trs:
-                add("КО4", ln, f"{c.name}: подія «{c.event}» відсутня в автоматі станів")
+                add("CO4", ln, f"{c.name}: event \"{c.event}\" is absent from the state machine")
                 continue
             to = [t for t in trs if t["dst"] == lit]
             if not to:
-                add("КО4", ln, f"{c.name}: автомат не має переходу за подією «{c.event}» у стан «{lit}» "
-                               f"(є: {', '.join(sorted({t['dst'] for t in trs}))})")
+                add("CO4", ln, f"{c.name}: the state machine has no transition on \"{c.event}\" to the state \"{lit}\" "
+                               f"(there are: {', '.join(sorted({t['dst'] for t in trs}))})")
                 continue
             srcs = {t["src"] for t in to}
-            allowed = set(re.findall(r"статус\s*=\s*" + W + r"::(" + W + r")", pre_txt))
+            allowed = set(re.findall(r"status\s*=\s*" + W + r"::(" + W + r")", pre_txt))
             if "[*]" in srcs:
                 continue
             if not allowed:
-                add("КО4", c.line, f"{c.name}: передумови не обмежують стан; автомат допускає «{c.event}» → «{lit}» "
-                                   f"лише зі станів {', '.join(sorted(srcs))}")
+                add("CO4", c.line, f"{c.name}: the preconditions do not restrict the state; the state machine allows \"{c.event}\" → \"{lit}\" "
+                                   f"only from states {', '.join(sorted(srcs))}")
             elif allowed - srcs:
-                add("КО4", c.line, f"{c.name}: передумова дозволяє стани {', '.join(sorted(allowed - srcs))}, "
-                                   f"з яких автомат не має переходу «{c.event}» → «{lit}»")
+                add("CO4", c.line, f"{c.name}: a precondition allows states {', '.join(sorted(allowed - srcs))}, "
+                                   f"from which the state machine has no transition \"{c.event}\" → \"{lit}\"")
             for t in to:
                 if t["guard"] and t["src"] in (allowed or srcs):
                     gv = re.findall(W, t["guard"])
                     gattr = [g for g in gv if model.has_feature(g)]
                     if gattr and not any(g in cond_txt for g in gattr):
-                        add("КО4", c.line, f"{c.name}: перехід {t['src']} → {lit} має сторожову умову "
-                                           f"[{t['guard']}], не відображену в передумовах", "попередження")
+                        add("CO4", c.line, f"{c.name}: the transition {t['src']} → {lit} has the guard "
+                                           f"[{t['guard']}] not reflected in the preconditions", "warning")
 
 
 # ----------------------------------------------------------------------------- SSD
@@ -488,11 +488,11 @@ def parse_ssd(path):
     fstack = []
     for no, line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
         s = line.strip()
-        cm = re.match(r"'\s*прецедент\s*:\s*(UC\d+(?:\s*,\s*UC\d+)*)", s)
+        cm = re.match(r"'\s*use case\s*:\s*(UC\d+(?:\s*,\s*UC\d+)*)", s)
         if cm:
             d["uc"] = [u.strip() for u in cm.group(1).split(",")]
             continue
-        ex = re.match(r"'\s*поза SSD\s*:\s*(\S+?)\s*[—-]\s*(.*)", s)
+        ex = re.match(r"'\s*outside the SSD\s*:\s*(\S+?)\s*[—-]\s*(.*)", s)
         if ex:
             d["excluded"][ex.group(1)] = ex.group(2)
             continue
@@ -544,13 +544,13 @@ def parse_ssd(path):
 
 
 def system_alias(d):
-    sys_ = [a for a, p in d["parts"].items() if p["st"].lower() in ("система", "system")]
+    sys_ = [a for a, p in d["parts"].items() if p["st"].lower() in ("system",)]
     return sys_
 
 
 def traces(items, sysa, limit=200):
-    """Множина трас системних операцій (повідомлень до системи) — семантика взаємодій UML: послідовна
-    композиція; alt — обʼєднання операндів; opt — 0 або 1 раз; loop — 0, 1 або 2 рази; break — операнд і завершення."""
+    """The set of traces of system operations (messages to the system) — semantics of UML interactions: sequential
+    composition; alt — union of operands; opt — 0 or 1 time; loop — 0, 1 or 2 times; break — the operand and stop."""
     res = [((), False)]
     for kind, x in items:
         if kind == "msg":
@@ -562,7 +562,7 @@ def traces(items, sysa, limit=200):
         if fr.kind == "alt":
             opts = [b for body in bodies for b in body]
             has_else = any(not g.strip("[] ") or g.strip("[] ") == "else" for g, _ in fr.operands[1:])
-            if not has_else:          # жодна умова не істинна — фрагмент пропускається
+            if not has_else:          # no guard is true — the fragment is skipped
                 opts = [((), False)] + opts
         elif fr.kind == "opt":
             opts = [((), False)] + bodies[0]
@@ -597,18 +597,18 @@ def parse_specs(path):
             continue
         if not cur:
             continue
-        a = re.match(r"Основний актор:\s*(.*)", line)
+        a = re.match(r"Primary actor:\s*(.*)", line)
         if a:
             specs[cur]["actor"] = a.group(1).strip()
-        if line.startswith("Розширення:"):
+        if line.startswith("Extensions:"):
             in_ext = True
             continue
-        if line.startswith("Вимоги:"):
+        if line.startswith("Requirements:"):
             in_ext = False
         st = re.match(r"(\d+)\.\s+(.*)", line)
         if st and not in_ext:
             specs[cur]["steps"].append((st.group(1), st.group(2)))
-        e = re.match(r"(\*?\d*[а-яa-z])\.\s+(.*)", line)
+        e = re.match(r"(\*?\d*[a-z])\.\s+(.*)", line)
         if e and in_ext:
             specs[cur]["ext"].append((e.group(1), e.group(2)))
     return specs
@@ -625,20 +625,20 @@ def uc_actors(paths):
 
 
 def check_ssd(d, contracts, actors, specs, findings):
-    def add(rule, line, msg, sev="помилка"):
-        findings.append({"правило": rule, "файл": d["file"], "рядок": line, "серйозність": sev, "опис": msg})
+    def add(rule, line, msg, sev="error"):
+        findings.append({"rule": rule, "file": d["file"], "line": line, "severity": sev, "message": msg})
 
     sysa = system_alias(d)
     if len(sysa) != 1:
-        add("СП1", 1, f"очікується рівно одна лінія життя системи зі стереотипом «система», знайдено {len(sysa)}")
+        add("SQ1", 1, f"exactly one lifeline with the stereotype \"system\" is expected, found {len(sysa)}")
     for a, p in d["parts"].items():
         if a in sysa:
             continue
         if p["kind"] != "actor":
-            add("СП2", p["line"], f"лінія життя «{p['name']}» ({p['kind']}) — внутрішній елемент системи; "
-                                  f"SSD розглядає систему як чорну скриньку")
+            add("SQ2", p["line"], f"lifeline \"{p['name']}\" ({p['kind']}) is an internal element of the system; "
+                                  f"an SSD treats the system as a black box")
         elif actors and p["name"] not in actors:
-            add("СП3", p["line"], f"актор «{p['name']}» відсутній у моделі прецедентів")
+            add("SQ3", p["line"], f"actor \"{p['name']}\" is absent from the use case model")
     cmap = {c.name: c for c in contracts}
     seen, called = set(), set()
     for m in d["msgs"]:
@@ -646,51 +646,51 @@ def check_ssd(d, contracts, actors, specs, findings):
         if from_sys and m["dst"] in d["parts"] and m["arrow"] != "-->":
             called.add(m["dst"])
         if to_sys and m["arrow"] == "-->" and m["src"] not in called:
-            add("СП9", m["line"], f"«{m['label']}»: відповідь (пунктир) від актора до системи — "
-                                  f"вхідна подія має бути викликом або сигналом")
+            add("SQ9", m["line"], f"\"{m['label']}\": a reply (dashed) from an actor to the system — "
+                                  f"an input event must be a call or a signal")
         if to_sys and m["arrow"] != "-->":
             seen.add(m["op"])
-            toks = [t.lower() for t in re.findall(r"[A-ZА-ЯҐЄІЇ]?[a-zа-яґєіїʼ]+", m["op"])]
+            toks = [t.lower() for t in re.findall(r"[A-Z]?[a-z]+", m["op"])]
             if any(t.startswith(w) for t in toks for w in UI_WORDS):
-                add("СП5", m["line"], f"«{m['op']}» — назва описує дію в інтерфейсі, а не намір актора")
+                add("SQ5", m["line"], f"\"{m['op']}\" — the name describes an action in the interface, not the intent of the actor")
             c = cmap.get(m["op"])
             if not c:
-                add("СП4", m["line"], f"системна операція «{m['op']}» не має контракту")
+                add("SQ4", m["line"], f"system operation \"{m['op']}\" has no contract")
             elif len(c.params) != len(m["args"]):
-                add("СП4", m["line"], f"«{m['op']}»: {len(m['args'])} аргумент(и) у SSD, {len(c.params)} у контракті")
+                add("SQ4", m["line"], f"\"{m['op']}\": {len(m['args'])} argument(s) in the SSD, {len(c.params)} in the contract")
             else:
                 for a, (pn, _) in zip(m["args"], c.params):
                     if a != pn:
-                        add("СП4", m["line"], f"«{m['op']}»: аргумент «{a}» не збігається з параметром контракту «{pn}»",
-                            "попередження")
+                        add("SQ4", m["line"], f"\"{m['op']}\": argument \"{a}\" does not match the contract parameter \"{pn}\"",
+                            "warning")
         if not to_sys and not from_sys and m["src"] != "[" and m["dst"] != "]":
-            add("СП6", m["line"], f"«{m['label']}»: повідомлення між «{m['src']}» і «{m['dst']}» оминає лінію життя системи — "
-                                  f"не є системною подією",
-                "попередження")
+            add("SQ6", m["line"], f"\"{m['label']}\": the message between \"{m['src']}\" and \"{m['dst']}\" bypasses the system lifeline — "
+                                  f"not a system event",
+                "warning")
     for fr in d["frags"]:
         if fr.kind == "alt":
             for k, (g, _) in enumerate(fr.operands):
                 last_else = k == len(fr.operands) - 1 and k > 0 and not g.strip("[] ")
                 if not g.strip("[] ") and not last_else:
-                    add("СП7", fr.line, "операнд фрагмента alt без сторожової умови")
+                    add("SQ7", fr.line, "an operand of an alt fragment without a guard")
     if not d["uc"]:
-        add("СП10", 1, "у SSD не зазначено прецедент (коментар «' прецедент: UCn»)")
+        add("SQ10", 1, "the SSD does not name its use case (comment \"' use case: UCn\")")
     elif specs is not None:
         guards = " ".join(g for fr in d["frags"] for g, _ in fr.operands)
         for uc in d["uc"]:
             sp = specs.get(uc)
             if not sp:
-                add("СП10", 1, f"прецедент {uc} не має специфікації — розширення неможливо звірити", "попередження")
+                add("SQ10", 1, f"use case {uc} has no specification — extensions cannot be verified", "warning")
                 continue
             for eid, etxt in sp["ext"]:
                 key = f"{uc}.{eid}" if len(d["uc"]) > 1 else eid
                 if not re.search(r"(^|[\s\[(])" + re.escape(key) + r"($|[\s:\]),])", guards)                         and key not in d["excluded"]:
-                    add("СП8", 1, f"розширення {uc} {eid} («{etxt[:60]}») не відображене фрагментом "
-                                  f"і не виключене явно")
+                    add("SQ8", 1, f"extension {uc} {eid} (\"{etxt[:60]}\") is neither shown by a fragment "
+                                  f"nor explicitly excluded")
     return seen
 
 
-# ----------------------------------------------------------------------------- виконання сценаріїв
+# ----------------------------------------------------------------------------- execution of scenarios
 def resolve(v, env):
     if isinstance(v, str) and v.startswith("@"):
         k = v[1:]
@@ -708,9 +708,9 @@ def resolve(v, env):
 
 def _var(env, name):
     if name not in env:
-        raise OclError(f"змінну «{name}» не означено в ефекті")
+        raise OclError(f"variable \"{name}\" is not defined in the effect")
     if not isinstance(env[name], Ref):
-        raise OclError(f"змінна «{name}» не посилається на обʼєкт (значення {env[name]!r})")
+        raise OclError(f"variable \"{name}\" does not refer to an object (value {env[name]!r})")
     return env[name]
 
 
@@ -720,20 +720,20 @@ def run_effect(world, nodes, env, log):
         k, g = classify(t)
         if k == "create":
             env[g[0]] = world.create(g[1])
-            log.append(f"створено {env[g[0]]!r} : {g[1]}")
+            log.append(f"created {env[g[0]]!r} : {g[1]}")
         elif k == "delete":
             r = ev.ev(ocl_parse(g[0]), env)
             world.delete(r)
-            log.append(f"знищено {r!r}")
+            log.append(f"destroyed {r!r}")
         elif k == "set":
             obj = _var(env, g[0])
             if g[1] not in world.m.attrs(world.cls_of(obj)):
-                raise OclError(f"клас {world.cls_of(obj)} не має атрибута «{g[1]}»")
+                raise OclError(f"class {world.cls_of(obj)} has no attribute \"{g[1]}\"")
             val = ev.ev(ocl_parse(g[2]), env)
             old = world.objs[obj.oid]["attrs"].get(g[1])
             world.objs[obj.oid]["attrs"][g[1]] = val
-            if g[1] == "статус":
-                log.append(f"статус {obj!r}: {old} → {val}")
+            if g[1] == "status":
+                log.append(f"status {obj!r}: {old} → {val}")
         elif k == "link":
             obj = _var(env, g[0])
             val = ev.ev(ocl_parse(g[3]), env)
@@ -762,21 +762,22 @@ def run_effect(world, nodes, env, log):
             if ev.ev(ocl_parse(g[0]), env):
                 run_effect(world, kids, env, log)
         else:
-            log.append(f"пропущено нерозпізнану дію «{t}» (рядок {ln})")
+            log.append(f"skipped an unrecognised action \"{t}\" (line {ln})")
 
 
 def frame_violations(world, allowed):
-    """Зміни стану, не охоплені рамкою операції. Рамка — множина «Клас» (створення/знищення обʼєктів класу)
-    і «Клас.властивість» (зміна атрибута або звʼязків ролі обʼєктів, що існували до операції)."""
+    """Changes of state not covered by the frame of the operation. The frame is a set of "Class" (creation/destruction
+    of objects of the class) and "Class.property" (changes of an attribute or of the links of a role of objects that
+    existed before the operation)."""
     out, pre, m = [], world.pre, world.m
     for oid in sorted(pre.objs):
         if oid not in world.objs and pre.objs[oid]["cls"] not in allowed:
-            out.append(f"знищено {oid} : {pre.objs[oid]['cls']}")
+            out.append(f"destroyed {oid} : {pre.objs[oid]['cls']}")
     for oid in sorted(world.objs):
         cls = world.objs[oid]["cls"]
         if oid in world.new:
             if cls not in allowed:
-                out.append(f"створено {oid} : {cls}")
+                out.append(f"created {oid} : {cls}")
             continue
         a0, a1 = pre.objs[oid]["attrs"], world.objs[oid]["attrs"]
         for an in sorted(set(a0) | set(a1)):
@@ -789,7 +790,7 @@ def frame_violations(world, allowed):
         ok = any(f"{k}.{r}" in allowed for (k, r) in ends)
         if not ok:
             names = "/".join(r for (_, r) in ends)
-            out.append(f"звʼязок {a}–{b} ({names}) {'утворено' if (i, a, b) in world.links else 'розірвано'}")
+            out.append(f"link {a}–{b} ({names}) {'formed' if (i, a, b) in world.links else 'broken'}")
     return out
 
 
@@ -801,13 +802,13 @@ def check_multiplicities(world):
         cls = o["cls"]
         for an, a in m.attrs(cls).items():
             if not a["derived"] and lower(a["mult"]) >= 1 and o["attrs"].get(an) is None:
-                out.append(f"{oid} : {cls} — атрибут «{an}» [{a['mult']}] не має значення")
+                out.append(f"{oid} : {cls} — attribute \"{an}\" [{a['mult']}] has no value")
         for (k_cls, role), (idx, d, mult, tcls) in m.roles.items():
             if k_cls != cls:
                 continue
             n = len(world.targets(Ref(oid), role))
             if n < lower(mult) or n > upper(mult):
-                out.append(f"{oid} : {cls} — роль «{role}»: {n} звʼязк., кратність {mult}")
+                out.append(f"{oid} : {cls} — role \"{role}\": {n} link(s), multiplicity {mult}")
     return out
 
 
@@ -821,35 +822,35 @@ def check_invariants(world):
             for where, v in vals:
                 try:
                     if not ev.ev(ast, {"self": v}):
-                        out.append(f"{name} порушено для {where} = {v}")
+                        out.append(f"{name} violated for {where} = {v}")
                 except OclError as e:
-                    out.append(f"{name} не обчислюється для {where}: {e}")
+                    out.append(f"{name} cannot be evaluated for {where}: {e}")
             continue
         for r in world.all_instances(cls):
             try:
                 if not ev.ev(ast, {"self": r}):
-                    out.append(f"{name} порушено для {r!r}")
+                    out.append(f"{name} violated for {r!r}")
             except OclError as e:
-                out.append(f"{name} не обчислюється для {r!r}: {e}")
+                out.append(f"{name} cannot be evaluated for {r!r}: {e}")
     return out
 
 
 def fmt_val(v):
     if isinstance(v, dict):
-        return v.get("значення") or ", ".join(str(x) for x in v.values())
+        return v.get("value") or ", ".join(str(x) for x in v.values())
     if isinstance(v, float):
-        return f"{v:.2f}".replace(".", ",")
+        return f"{v:.2f}"
     return str(v)
 
 
 def to_object_puml(world, title, keep=None):
-    """Знімок як діаграма обʼєктів PlantUML; нові обʼєкти позначено стереотипом «новий»."""
+    """The snapshot as a PlantUML object diagram; new objects have the stereotype "new"."""
     out = [f"@startuml {title}", "skinparam monochrome true", "skinparam shadowing false",
            'skinparam defaultFontName "Arial"', "skinparam defaultFontSize 13", "hide circle"]
     ids = [o for o in sorted(world.objs) if keep is None or o in keep]
     for oid in ids:
         o = world.objs[oid]
-        st = " <<новий>>" if oid in world.new else ""
+        st = " <<new>>" if oid in world.new else ""
         out.append(f'object "{oid} : {o["cls"]}" as {oid}{st} {{')
         for an, a in world.m.attrs(o["cls"]).items():
             if a["derived"]:
@@ -874,42 +875,42 @@ def to_object_puml(world, title, keep=None):
 def run_scenario(path, model, sm, contracts, ssds, findings, base, dump=None):
     sc = json.loads(Path(path).read_text(encoding="utf-8"))
     name = Path(path).name
-    snap = json.loads((Path(path).parent / sc["знімок"]).read_text(encoding="utf-8"))
-    world = World(model, snap, sc.get("годинник", "2026-11-28T12:00"), sc.get("крок_хв", 5))
+    snap = json.loads((Path(path).parent / sc["snapshot"]).read_text(encoding="utf-8"))
+    world = World(model, snap, sc.get("clock", "2026-11-28T12:00"), sc.get("step_min", 5))
     cmap = {c.name: c for c in contracts}
     env_vars = {}
     rows = []
 
-    def add(rule, step, msg, sev="помилка"):
-        findings.append({"правило": rule, "файл": name, "рядок": step, "серйозність": sev, "опис": msg})
+    def add(rule, step, msg, sev="error"):
+        findings.append({"rule": rule, "file": name, "line": step, "severity": sev, "message": msg})
 
     inv0 = check_invariants(world) + check_multiplicities(world)
     for x in inv0:
-        add("КО6", 0, f"початковий знімок: {x}")
+        add("CO6", 0, f"initial snapshot: {x}")
     stepno = 0
-    for seg in sc["сегменти"]:
-        ops = tuple(st["оп"] for st in seg["кроки"])
+    for seg in sc["segments"]:
+        ops = tuple(st["op"] for st in seg["steps"])
         d = ssds.get(seg["ssd"])
         if d is None:
-            add("СП11", 0, f"SSD «{seg['ssd']}» не передано для перевірки трас")
+            add("SQ11", 0, f"SSD \"{seg['ssd']}\" was not passed for the check of traces")
         else:
             tr = traces(d["root"], system_alias(d))
             if ops not in {t for t, _ in tr}:
-                add("СП11", stepno + 1, f"послідовність {' → '.join(ops)} не є допустимою трасою {seg['ssd']}")
-        for st in seg["кроки"]:
+                add("SQ11", stepno + 1, f"the sequence {' → '.join(ops)} is not an admissible trace of {seg['ssd']}")
+        for st in seg["steps"]:
             stepno += 1
-            c = cmap.get(st["оп"])
-            row = {"крок": stepno, "операція": st["оп"], "ssd": seg["ssd"], "pre": "", "ефект": "", "post": "",
-                   "інваріанти": "", "автомат": "", "очікування": st.get("очікування", "успіх")}
+            c = cmap.get(st["op"])
+            row = {"step": stepno, "operation": st["op"], "ssd": seg["ssd"], "pre": "", "effect": "", "post": "",
+                   "invariants": "", "state machine": "", "expected": st.get("expected", "success")}
             rows.append(row)
             if not c:
-                add("КО7", stepno, f"операція «{st['оп']}» не має контракту — виконання неможливе")
-                row["pre"] = "немає контракту"
+                add("CO7", stepno, f"operation \"{st['op']}\" has no contract — it cannot be executed")
+                row["pre"] = "no contract"
                 continue
-            env = {pn: resolve(st["арг"].get(pn), env_vars) for pn, _ in c.params}
-            missing = [pn for pn, _ in c.params if pn not in st["арг"]]
+            env = {pn: resolve(st["args"].get(pn), env_vars) for pn, _ in c.params}
+            missing = [pn for pn, _ in c.params if pn not in st["args"]]
             if missing:
-                add("КО7", stepno, f"{c.name}: у сценарії не задано аргументи {', '.join(missing)}")
+                add("CO7", stepno, f"{c.name}: the scenario does not give the arguments {', '.join(missing)}")
             ev = Evaluator(world)
             failed = []
             for pn, ast, txt, ln in c.pre:
@@ -918,23 +919,23 @@ def run_scenario(path, model, sm, contracts, ssds, findings, base, dump=None):
                         failed.append(pn)
                 except OclError as e:
                     failed.append(pn)
-                    add("КО1", stepno, f"{c.name} {pn}: {e}")
-            exp = st.get("очікування", "успіх")
+                    add("CO1", stepno, f"{c.name} {pn}: {e}")
+            exp = st.get("expected", "success")
             if failed:
-                row["pre"] = "хибна: " + ", ".join(failed)
-                if exp == "успіх":
-                    add("КО7", stepno, f"{c.name}: не виконано передумови {', '.join(failed)} в основному сценарії")
-                elif exp.startswith("відмова") and exp.split(":")[-1].strip() not in ("відмова", *failed):
-                    add("КО7", stepno, f"{c.name}: очікувалася відмова за {exp.split(':')[-1].strip()}, "
-                                       f"хибні {', '.join(failed)}")
+                row["pre"] = "false: " + ", ".join(failed)
+                if exp == "success":
+                    add("CO7", stepno, f"{c.name}: preconditions {', '.join(failed)} do not hold in the main scenario")
+                elif exp.startswith("rejected") and exp.split(":")[-1].strip() not in ("rejected", *failed):
+                    add("CO7", stepno, f"{c.name}: rejection by {exp.split(':')[-1].strip()} was expected, "
+                                       f"false are {', '.join(failed)}")
                 world.clock += dt.timedelta(minutes=world.step)
                 continue
-            row["pre"] = "істинна"
-            if exp.startswith("відмова"):
-                add("КО7", stepno, f"{c.name}: очікувалася відмова ({exp}), але всі передумови істинні — "
-                                   f"контракт не відхиляє розширення сценарію")
-            # статус до
-            status_before = {o: world.objs[o]["attrs"].get("статус") for o in world.objs}
+            row["pre"] = "true"
+            if exp.startswith("rejected"):
+                add("CO7", stepno, f"{c.name}: a rejection was expected ({exp}), but all preconditions are true — "
+                                   f"the contract does not reject the extension of the scenario")
+            # status before
+            status_before = {o: world.objs[o]["attrs"].get("status") for o in world.objs}
             world.pre = world.snapshot()
             world.new = set()
             log = []
@@ -942,14 +943,14 @@ def run_scenario(path, model, sm, contracts, ssds, findings, base, dump=None):
             try:
                 run_effect(world, c.effect, env, log)
             except OclError as e:
-                add("КО5", stepno, f"{c.name}: помилка виконання ефекту: {e}")
-                row["ефект"] = "помилка"
+                add("CO5", stepno, f"{c.name}: error while executing the effect: {e}")
+                row["effect"] = "error"
                 world.pre = None
                 continue
             for pn, _ in c.params:
                 env[pn + "@pre"] = env[pn]
-            row["ефект"] = (f"+{len(world.new)} обʼєкт., звʼязків {n_links0}→{len(world.links)}"
-                            + (f", обʼєктів {n_objs0}→{len(world.objs)}" if len(world.objs) - len(world.new) != n_objs0 else ""))
+            row["effect"] = (f"+{len(world.new)} objects, links {n_links0}→{len(world.links)}"
+                            + (f", objects {n_objs0}→{len(world.objs)}" if len(world.objs) - len(world.new) != n_objs0 else ""))
             bad = []
             ev = Evaluator(world)
             for pn, ast, txt, ln in c.post:
@@ -958,55 +959,55 @@ def run_scenario(path, model, sm, contracts, ssds, findings, base, dump=None):
                         bad.append(pn)
                 except OclError as e:
                     bad.append(pn)
-                    add("КО5", stepno, f"{c.name} {pn}: {e}")
-            if c.changes == "немає":
+                    add("CO5", stepno, f"{c.name} {pn}: {e}")
+            if c.changes == "none":
                 if world.objs != world.pre.objs or world.links != world.pre.links:
-                    bad.append("Н0_безЗмін")
-            elif c.changes:                      # рамка операції (підрозділ 7.2): «зміни: Клас.властивість, Клас, …»
+                    bad.append("N0_noChanges")
+            elif c.changes:                      # frame of the operation (section 7.2): "changes: Class.property, Class, …"
                 for x in frame_violations(world, {s.strip() for s in c.changes.split(",")}):
-                    add("КО10", stepno, f"{c.name}: зміна поза рамкою — {x}")
-            row["post"] = ("істинні" if c.post else "без змін") if not bad else "хибні: " + ", ".join(bad)
+                    add("CO10", stepno, f"{c.name}: a change outside the frame — {x}")
+            row["post"] = ("true" if c.post else "no changes") if not bad else "false: " + ", ".join(bad)
             if bad:
-                add("КО5", stepno, f"{c.name}: ефект не забезпечує постумов {', '.join(bad)}")
+                add("CO5", stepno, f"{c.name}: the effect does not establish the postconditions {', '.join(bad)}")
             viol = check_multiplicities(world)
             invs = check_invariants(world)
-            row["інваріанти"] = "так" if not (viol or invs) else f"{len(viol) + len(invs)} поруш."
+            row["invariants"] = "yes" if not (viol or invs) else f"{len(viol) + len(invs)} viol."
             for x in viol:
-                add("КО6", stepno, f"після {c.name}: {x}")
+                add("CO6", stepno, f"after {c.name}: {x}")
             for x in invs:
-                add("КО6", stepno, f"після {c.name}: {x}")
-            # автомат
+                add("CO6", stepno, f"after {c.name}: {x}")
+            # state machine
             moves = []
             for o, before in status_before.items():
                 if o in world.objs:
-                    after = world.objs[o]["attrs"].get("статус")
+                    after = world.objs[o]["attrs"].get("status")
                     if after != before:
                         moves.append((o, before, after))
             for o in world.new:
-                if world.objs[o]["attrs"].get("статус") is not None and o not in status_before:
-                    moves.append((o, "[*]", world.objs[o]["attrs"]["статус"]))
+                if world.objs[o]["attrs"].get("status") is not None and o not in status_before:
+                    moves.append((o, "[*]", world.objs[o]["attrs"]["status"]))
             labels = []
             for o, a, b in moves:
                 ok = [t for t in sm["transitions"] if t["src"] == a and t["dst"] == b and
                       (t["event"] == c.event or (c.event.startswith("after") and t["event"].startswith("after")))]
                 labels.append(f"{a}→{b}")
                 if not ok:
-                    add("КО8", stepno, f"{c.name}: зміна стану {o}: {a} → {b} за подією «{c.event or '—'}» "
-                                       f"не є переходом автомата")
-            row["автомат"] = ", ".join(labels) or "—"
-            if "як" in st:
-                env_vars[st["як"]] = env.get("result")
+                    add("CO8", stepno, f"{c.name}: the change of state of {o}: {a} → {b} on the event \"{c.event or '—'}\" "
+                                       f"is not a transition of the state machine")
+            row["state machine"] = ", ".join(labels) or "—"
+            if "as" in st:
+                env_vars[st["as"]] = env.get("result")
             if dump and dump[0] == name and dump[1] == stepno:
                 keep = set(world.new) | {x for (i, a1, b1) in world.links for x in (a1, b1)
                                          if a1 in world.new or b1 in world.new}
                 Path(dump[2]).write_text(to_object_puml(world, Path(dump[2]).stem, keep), encoding="utf-8")
             world.pre = None
             world.clock += dt.timedelta(minutes=world.step)
-    return {"сценарій": name, "назва": sc.get("назва", ""), "кроки": rows,
-            "обʼєктів": len(world.objs), "звʼязків": len(world.links)}
+    return {"scenario": name, "title": sc.get("title", ""), "steps": rows,
+            "objects": len(world.objs), "links": len(world.links)}
 
 
-# ----------------------------------------------------------------------------- головна
+# ----------------------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--model", required=True)
@@ -1018,8 +1019,8 @@ def main():
     ap.add_argument("--ssd", nargs="*", default=[])
     ap.add_argument("--scenario", nargs="*", default=[])
     ap.add_argument("--json")
-    ap.add_argument("--objects", nargs=3, metavar=("СЦЕНАРІЙ", "КРОК", "ФАЙЛ"),
-                    help="записати знімок після кроку сценарію як діаграму обʼєктів PlantUML")
+    ap.add_argument("--objects", nargs=3, metavar=("SCENARIO", "STEP", "FILE"),
+                    help="write the snapshot after a step of a scenario as a PlantUML object diagram")
     a = ap.parse_args()
     dump = (a.objects[0], int(a.objects[1]), a.objects[2]) if a.objects else None
 
@@ -1029,7 +1030,7 @@ def main():
     model = Model(dom, roles)
     if a.ocl:
         load_ocl(a.ocl, model)
-    findings = [{"правило": "КО0", "файл": Path(a.contracts).name, "рядок": ln, "серйозність": "помилка", "опис": msg}
+    findings = [{"rule": "CO0", "file": Path(a.contracts).name, "line": ln, "severity": "error", "message": msg}
                 for ln, msg in perr]
     static_contracts(model, sm, contracts, findings, Path(a.contracts).name)
     actors = uc_actors(a.uc)
@@ -1042,40 +1043,40 @@ def main():
         used |= check_ssd(d, contracts, actors, specs, findings)
     for c in contracts:
         if a.ssd and c.name not in used:
-            findings.append({"правило": "СП4", "файл": Path(a.contracts).name, "рядок": c.line,
-                             "серйозність": "попередження",
-                             "опис": f"контракт «{c.name}» не відповідає жодному повідомленню SSD"})
+            findings.append({"rule": "SQ4", "file": Path(a.contracts).name, "line": c.line,
+                             "severity": "warning",
+                             "message": f"contract \"{c.name}\" matches no message of any SSD"})
     runs = [run_scenario(p, model, sm, contracts, ssds, findings, Path(p).parent, dump) for p in a.scenario]
 
     out = sys.stdout
-    print(f"Модель: {Path(a.model).name} ({len(dom['classes'])} класів, {len(dom['assocs'])} асоціацій, "
-          f"ролей {len(model.roles)}); автомат: {Path(a.sm).name} ({len(sm['transitions'])} переходів); "
-          f"інваріантів OCL: {len(model.invs)}, похідних: {len(model.derive)}", file=out)
-    print(f"Контракти: {Path(a.contracts).name} — {len(contracts)} операцій; SSD: {len(ssds)}; "
-          f"сценаріїв: {len(runs)}", file=out)
+    print(f"Model: {Path(a.model).name} ({len(dom['classes'])} classes, {len(dom['assocs'])} associations, "
+          f"{len(model.roles)} roles); state machine: {Path(a.sm).name} ({len(sm['transitions'])} transitions); "
+          f"OCL invariants: {len(model.invs)}, derived: {len(model.derive)}", file=out)
+    print(f"Contracts: {Path(a.contracts).name} — {len(contracts)} operations; SSDs: {len(ssds)}; "
+          f"scenarios: {len(runs)}", file=out)
     for r in runs:
-        print(f"\nСценарій {r['сценарій']}: {r['назва']}", file=out)
-        print("  крок | операція | pre | ефект | post | інваріанти | автомат", file=out)
-        for row in r["кроки"]:
-            print(f"  {row['крок']:>2} | {row['операція']} | {row['pre']} | {row['ефект']} | {row['post']} | "
-                  f"{row['інваріанти']} | {row['автомат']}", file=out)
-    print("\nЗауваження:", file=out)
-    order = {"помилка": 0, "попередження": 1}
-    for f in sorted(findings, key=lambda f: (f["правило"][:2], int(re.sub(r"\D", "", f["правило"]) or 0),
-                                             f["файл"], f["рядок"])):
-        print(f"  [{f['правило']}] {f['файл']}:{f['рядок']} {f['серйозність']}: {f['опис']}", file=out)
-    errs = sum(1 for f in findings if f["серйозність"] == "помилка")
+        print(f"\nScenario {r['scenario']}: {r['title']}", file=out)
+        print("  step | operation | pre | effect | post | invariants | state machine", file=out)
+        for row in r["steps"]:
+            print(f"  {row['step']:>2} | {row['operation']} | {row['pre']} | {row['effect']} | {row['post']} | "
+                  f"{row['invariants']} | {row['state machine']}", file=out)
+    print("\nFindings:", file=out)
+    order = {"error": 0, "warning": 1}
+    for f in sorted(findings, key=lambda f: (f["rule"][:2], int(re.sub(r"\D", "", f["rule"]) or 0),
+                                             f["file"], f["line"])):
+        print(f"  [{f['rule']}] {f['file']}:{f['line']} {f['severity']}: {f['message']}", file=out)
+    errs = sum(1 for f in findings if f["severity"] == "error")
     warns = len(findings) - errs
     by_rule = {}
     for f in findings:
-        by_rule[f["правило"]] = by_rule.get(f["правило"], 0) + 1
-    print(f"\nПідсумок: помилок {errs}, попереджень {warns}; за правилами: "
+        by_rule[f["rule"]] = by_rule.get(f["rule"], 0) + 1
+    print(f"\nSummary: errors {errs}, warnings {warns}; by rule: "
           + (", ".join(f"{k} — {v}" for k, v in sorted(by_rule.items(), key=lambda kv: (kv[0][:2], int(kv[0][2:] or 0))))
-             or "немає"), file=out)
+             or "none"), file=out)
     if a.json:
-        Path(a.json).write_text(json.dumps({"помилок": errs, "попереджень": warns, "за_правилами": by_rule,
-                                            "сценарії": runs, "зауваження": findings,
-                                            "операцій": len(contracts), "ssd": len(ssds)},
+        Path(a.json).write_text(json.dumps({"errors": errs, "warnings": warns, "by_rule": by_rule,
+                                            "scenarios": runs, "findings": findings,
+                                            "operations": len(contracts), "ssd": len(ssds)},
                                            ensure_ascii=False, indent=1), encoding="utf-8")
     return 1 if errs else 0
 

@@ -16,8 +16,8 @@ for p in (ROOT / "chapters/ch09/code/p93", ROOT / "tools"):
     sys.path.insert(0, str(p))
 import twin_monitor as tm  # noqa: E402
 from hsm import Run  # noqa: E402
-from ocl_mini import Evaluator, OclError, Ref  # noqa: E402
-from ssd_check import parse_contracts, parse_domain  # noqa: E402
+from ocl_mini_uk import Evaluator, OclError, Ref  # noqa: E402
+from ssd_check_uk import parse_contracts, parse_domain  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 _, CONTRACTS, _ = parse_contracts(ROOT / "chapters/ch07/code/p73/contracts_v6.ct")

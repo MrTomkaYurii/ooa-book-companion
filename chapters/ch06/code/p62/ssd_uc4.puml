@@ -1,25 +1,25 @@
 @startuml ssd_uc4
-' прецедент: UC4
-' Системна діаграма послідовності UC4 «Підтвердити доставку» (версія 2). Кроки 3–5 обʼєднано
-' в одну системну операцію: код і підтвердження надходять разом (атомарність, без проміжного стану).
-' поза SSD: 2а — курʼєр звертається до оператора підтримки поза системою (окремий прецедент)
+' use case: UC4
+' System sequence diagram of UC4 "Confirm delivery" (version 2). Steps 3–5 are combined
+' into one system operation: the code and the confirmation arrive together (atomicity, no intermediate state).
+' outside the SSD: 2a — the courier contacts the support operator outside the system (a separate use case)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
 skinparam sequenceMessageAlign center
 hide footbox
-actor "Курʼєр" as Кр
-participant ":Платформа доставки" as С <<система>>
-opt 5а: спосібОплати = готівка
-  note over Кр : курʼєр отримує від клієнта\nготівку на суму замовлення
+actor "Courier" as Cr
+participant ":Delivery platform" as S <<system>>
+opt 5a: paymentMethod = cash
+  note over Cr : the courier receives cash\nfor the order total from the customer
 end
-Кр -> С : підтвердитиДоставку(замовлення, код)
-activate С
-alt 4а: код не збігається
-  С --> Кр : відмова(невідповідністьКоду)
-else інакше
-  С --> Кр : підтвердження(фактичнийЧас)
+Cr -> S : confirmDelivery(order, code)
+activate S
+alt 4a: the code does not match
+  S --> Cr : rejection(codeMismatch)
+else otherwise
+  S --> Cr : confirmation(actualTime)
 end
-deactivate С
+deactivate S
 @enduml

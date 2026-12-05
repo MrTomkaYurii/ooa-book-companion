@@ -23,8 +23,8 @@ from javarun import run  # noqa: E402
 from llm import ask  # noqa: E402
 from ocl_fix import fix  # noqa: E402
 import model_validate as mv  # noqa: E402
-from ssd_check import World, load_ocl  # noqa: E402
-from ocl_mini import Evaluator, OclError  # noqa: E402
+from ssd_check_uk import World, load_ocl  # noqa: E402
+from ocl_mini_uk import Evaluator, OclError  # noqa: E402
 
 P71 = ROOT / "chapters/ch07/code/p71"
 MODEL_TEXT = (ROOT / "chapters/ch07/code/p72/domain_v6.puml").read_text(encoding="utf-8")
