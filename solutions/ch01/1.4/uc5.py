@@ -1,6 +1,6 @@
-"""Завдання 1.4-3. Код UC1 (chapters/ch01/code/p14/v2/uc1.py) + системна операція скасувати_замовлення (UC5).
+"""Exercise 1.4-3. The UC1 code (chapters/ch01/code/p14/v2/uc1.py) + the system operation cancel_order (UC5).
 
-Нове порівняно з v2 позначено коментарем «UC5». Коди пунктів контракту (contract_uc5.txt) — у коментарях і назвах тестів.
+What is new compared with v2 is marked with a "UC5" comment. Contract item codes (contract_uc5.txt) are in comments and test names.
 """
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
@@ -8,267 +8,267 @@ from enum import Enum
 from typing import Protocol
 
 
-class ПорушенняПередумови(Exception):
+class PreconditionViolation(Exception):
     pass
 
 
 @dataclass(frozen=True)
-class Гроші:
-    копійки: int
-    валюта: str = "UAH"
+class Money:
+    kopiykas: int
+    currency: str = "UAH"
 
-    def плюс(self, інші: "Гроші") -> "Гроші":
-        if інші.валюта != self.валюта:
-            raise ValueError("різні валюти")
-        return Гроші(self.копійки + інші.копійки, self.валюта)
+    def plus(self, other: "Money") -> "Money":
+        if other.currency != self.currency:
+            raise ValueError("different currencies")
+        return Money(self.kopiykas + other.kopiykas, self.currency)
 
-    def помножити(self, n: int) -> "Гроші":
-        return Гроші(self.копійки * n, self.валюта)
-
-
-class СтатусЗамовлення(Enum):
-    СТВОРЕНО = "створено"
-    ОПЛАЧЕНО = "оплачено"
-    СКАСОВАНО = "скасовано"
+    def multiply(self, n: int) -> "Money":
+        return Money(self.kopiykas * n, self.currency)
 
 
-@dataclass
-class Товар:
-    ід: str
-    назва: str
-    ціна: Гроші
-    продавець_ід: str
+class OrderStatus(Enum):
+    CREATED = "created"
+    PAID = "paid"
+    CANCELLED = "cancelled"
 
 
 @dataclass
-class Продавець:
-    ід: str
-    назва: str
-    мінімальна_сума: Гроші
+class Product:
+    id: str
+    name: str
+    price: Money
+    merchant_id: str
 
 
-class Клієнт:                                                    # UC5: потрібен для П3 (бонуси)
-    def __init__(self, ід: str, імʼя: str, телефон: str = "", бонуси: int = 0):
-        self._ід, self._імʼя, self._телефон, self._бонуси = ід, імʼя, телефон, бонуси
-
-    ід = property(lambda self: self._ід)
-    імʼя = property(lambda self: self._імʼя)
-    телефон = property(lambda self: self._телефон)
-    бонуси = property(lambda self: self._бонуси)
-
-    def нарахувати_бонуси(self, кількість: int) -> None:          # Інформаційний експерт: клієнт знає свій баланс
-        if кількість < 0:
-            raise ПорушенняПередумови("кількість бонусів не може бути відʼємною")
-        self._бонуси += кількість
+@dataclass
+class Merchant:
+    id: str
+    name: str
+    min_order: Money
 
 
-class Відшкодування(Protocol):                                    # UC5: спільний інтерфейс П2/П3 (Поліморфізм)
-    def застосувати(self, клієнт: "Клієнт") -> None: ...
+class Customer:                                                    # UC5: needed for P3 (bonuses)
+    def __init__(self, id: str, name: str, phone: str = "", bonuses: int = 0):
+        self._id, self._name, self._phone, self._bonuses = id, name, phone, bonuses
+
+    id = property(lambda self: self._id)
+    name = property(lambda self: self._name)
+    phone = property(lambda self: self._phone)
+    bonuses = property(lambda self: self._bonuses)
+
+    def add_bonuses(self, qty: int) -> None:          # Information expert: the customer knows their balance
+        if qty < 0:
+            raise PreconditionViolation("the number of bonuses cannot be negative")
+        self._bonuses += qty
+
+
+class Reimbursement(Protocol):                                    # UC5: common interface of P2/P3 (Polymorphism)
+    def apply(self, customer: "Customer") -> None: ...
 
 
 @dataclass(frozen=True)
-class ПоверненняКоштів:                                          # UC5, П2
-    сума: Гроші
-    маска_картки: str
+class Refund:                                          # UC5, P2
+    amount: Money
+    card_mask: str
 
-    def застосувати(self, клієнт: "Клієнт") -> None:
-        """Повернення на картку виконує платіжний шлюз (поза фрагментом); стан клієнта не змінюється."""
+    def apply(self, customer: "Customer") -> None:
+        """The payment gateway refunds the card (outside this fragment); the customer's state does not change."""
 
 
 @dataclass(frozen=True)
-class Компенсація:                                               # UC5, П3
-    бонуси: int
-    клієнт_ід: str
+class Compensation:                                               # UC5, P3
+    bonuses: int
+    customer_id: str
 
-    def застосувати(self, клієнт: "Клієнт") -> None:
-        клієнт.нарахувати_бонуси(self.бонуси)                                    # П3
+    def apply(self, customer: "Customer") -> None:
+        customer.add_bonuses(self.bonuses)                                    # P3
 
 
-class Оплата(ABC):                                               # UC5: Поліморфізм замість розгалуження за способом
-    def __init__(self, сума: Гроші):
-        self._сума = сума
+class Payment(ABC):                                               # UC5: Polymorphism instead of branching on the method
+    def __init__(self, amount: Money):
+        self._amount = amount
 
-    сума = property(lambda self: self._сума)
+    amount = property(lambda self: self._amount)
 
     @abstractmethod
-    def відшкодувати(self, клієнт_ід: str) -> "Відшкодування":
-        """Створює відшкодування належного виду (Творець: оплата має всі дані для нього)."""
+    def reimburse(self, customer_id: str) -> "Reimbursement":
+        """Creates the reimbursement of the right kind (Creator: the payment has all its data)."""
 
 
-class ОплатаКарткою(Оплата):
-    def __init__(self, сума: Гроші, маска: str):
-        super().__init__(сума)
-        self._маска = маска
+class CardPayment(Payment):
+    def __init__(self, amount: Money, mask: str):
+        super().__init__(amount)
+        self._mask = mask
 
-    def відшкодувати(self, клієнт_ід: str) -> ПоверненняКоштів:
-        return ПоверненняКоштів(self._сума, self._маска)                         # П2
+    def reimburse(self, customer_id: str) -> Refund:
+        return Refund(self._amount, self._mask)                         # P2
 
 
-class ОплатаГотівкою(Оплата):
-    def відшкодувати(self, клієнт_ід: str) -> Компенсація:
-        return Компенсація(self._сума.копійки // 100, клієнт_ід)               # П3: ціла частина гривень
+class CashPayment(Payment):
+    def reimburse(self, customer_id: str) -> Compensation:
+        return Compensation(self._amount.kopiykas // 100, customer_id)               # P3: whole hryvnias
 
 
 @dataclass(frozen=True)
-class ПозиціяЗамовлення:
-    товар_ід: str
-    кількість: int
-    ціна: Гроші                      # історична ціна на момент замовлення
+class OrderItem:
+    product_id: str
+    qty: int
+    price: Money                      # historical price at the time of ordering
 
-    def вартість(self) -> Гроші:
-        return self.ціна.помножити(self.кількість)
-
-
-class Замовлення:
-    def __init__(self, номер: str, клієнт_ід: str, продавець_ід: str):
-        self._номер = номер
-        self._клієнт_ід = клієнт_ід
-        self._продавець_ід = продавець_ід
-        self._статус: СтатусЗамовлення | None = None     # до оформлення статусу немає
-        self._позиції: list[ПозиціяЗамовлення] = []
-        self._оплата: Оплата | None = None                                     # UC5
-        self._курʼєр_ід: str | None = None                                     # UC5
-        self._причина_скасування: str | None = None                            # UC5
-        self._відшкодування: Відшкодування | None = None       # UC5
-
-    номер = property(lambda self: self._номер)
-    клієнт_ід = property(lambda self: self._клієнт_ід)
-    продавець_ід = property(lambda self: self._продавець_ід)
-    статус = property(lambda self: self._статус)
-    позиції = property(lambda self: tuple(self._позиції))
-    оплата = property(lambda self: self._оплата)
-    курʼєр_ід = property(lambda self: self._курʼєр_ід)
-    причина_скасування = property(lambda self: self._причина_скасування)
-    відшкодування = property(lambda self: self._відшкодування)
-
-    def додати(self, товар: Товар, кількість: int) -> None:
-        if self._статус is not None:
-            raise ПорушенняПередумови("замовлення вже оформлено")
-        if кількість <= 0:
-            raise ПорушенняПередумови(f"кількість має бути додатною: {кількість}")
-        if товар.продавець_ід != self._продавець_ід:
-            raise ПорушенняПередумови(f"товар «{товар.назва}» не належить продавцю {self._продавець_ід}")
-        self._позиції.append(ПозиціяЗамовлення(товар.ід, кількість, товар.ціна))
-
-    def оформити(self, мінімальна_сума: Гроші) -> None:
-        if not self._позиції:
-            raise ПорушенняПередумови("замовлення має містити щонайменше одну позицію")
-        if self.сума().копійки < мінімальна_сума.копійки:                       # Р5 (нова)
-            raise ПорушенняПередумови("сума замовлення менша за мінімальну суму продавця")
-        self._статус = СтатусЗамовлення.СТВОРЕНО
-
-    def сума(self) -> Гроші:
-        с = Гроші(0)
-        for п in self._позиції:
-            с = с.плюс(п.вартість())
-        return с
-
-    # ---- UC5 і операції, від яких залежить його стан ----
-    def позначити_оплаченим(self, оплата: Оплата) -> None:
-        if self._статус is not СтатусЗамовлення.СТВОРЕНО:
-            raise ПорушенняПередумови("оплатити можна лише створене замовлення")
-        self._оплата = оплата
-        self._статус = СтатусЗамовлення.ОПЛАЧЕНО
-
-    def призначити_курʼєра(self, курʼєр_ід: str) -> None:
-        self._курʼєр_ід = курʼєр_ід
-
-    def скасувати(self, причина: str) -> "Відшкодування | None":
-        """Інформаційний експерт: замовлення знає свій статус, оплату і курʼєра. Спершу всі перевірки, потім зміни."""
-        if self._статус not in (СтатусЗамовлення.СТВОРЕНО, СтатусЗамовлення.ОПЛАЧЕНО):   # Р3
-            raise ПорушенняПередумови(f"скасувати можна лише створене або оплачене замовлення, а не {self._статус}")
-        if not причина.strip():                                                           # Р4
-            raise ПорушенняПередумови("причина скасування обовʼязкова")
-        відшкодування = (self._оплата.відшкодувати(self._клієнт_ід)                     # П2 / П3
-                         if self._статус is СтатусЗамовлення.ОПЛАЧЕНО else None)
-        self._статус = СтатусЗамовлення.СКАСОВАНО                                         # П1
-        self._причина_скасування = причина
-        self._курʼєр_ід = None                                                            # П4
-        self._відшкодування = відшкодування
-        return відшкодування                                                              # П5: позиції не змінюються
+    def subtotal(self) -> Money:
+        return self.price.multiply(self.qty)
 
 
-class Каталог:
-    def __init__(self, товари: list[Товар]):
-        self._товари = {т.ід: т for т in товари}
+class Order:
+    def __init__(self, number: str, customer_id: str, merchant_id: str):
+        self._number = number
+        self._customer_id = customer_id
+        self._merchant_id = merchant_id
+        self._status: OrderStatus | None = None     # no status before placing
+        self._items: list[OrderItem] = []
+        self._payment: Payment | None = None                                     # UC5
+        self._courier_id: str | None = None                                     # UC5
+        self._cancellation_reason: str | None = None                            # UC5
+        self._reimbursement: Reimbursement | None = None       # UC5
 
-    def знайти_товар(self, товар_ід: str) -> Товар:
-        if товар_ід not in self._товари:
-            raise ПорушенняПередумови(f"товар {товар_ід} відсутній у каталозі")
-        return self._товари[товар_ід]
+    number = property(lambda self: self._number)
+    customer_id = property(lambda self: self._customer_id)
+    merchant_id = property(lambda self: self._merchant_id)
+    status = property(lambda self: self._status)
+    items = property(lambda self: tuple(self._items))
+    payment = property(lambda self: self._payment)
+    courier_id = property(lambda self: self._courier_id)
+    cancellation_reason = property(lambda self: self._cancellation_reason)
+    reimbursement = property(lambda self: self._reimbursement)
+
+    def add(self, product: Product, qty: int) -> None:
+        if self._status is not None:
+            raise PreconditionViolation("the order has already been placed")
+        if qty <= 0:
+            raise PreconditionViolation(f"quantity must be positive: {qty}")
+        if product.merchant_id != self._merchant_id:
+            raise PreconditionViolation(f"product “{product.name}” does not belong to merchant {self._merchant_id}")
+        self._items.append(OrderItem(product.id, qty, product.price))
+
+    def place(self, min_order: Money) -> None:
+        if not self._items:
+            raise PreconditionViolation("an order must contain at least one item")
+        if self.total().kopiykas < min_order.kopiykas:                       # R5 (new)
+            raise PreconditionViolation("the order total is below the merchant's minimum")
+        self._status = OrderStatus.CREATED
+
+    def total(self) -> Money:
+        s = Money(0)
+        for it in self._items:
+            s = s.plus(it.subtotal())
+        return s
+
+    # ---- UC5 and the operations its state depends on ----
+    def mark_paid(self, payment: Payment) -> None:
+        if self._status is not OrderStatus.CREATED:
+            raise PreconditionViolation("only a created order can be paid")
+        self._payment = payment
+        self._status = OrderStatus.PAID
+
+    def assign_courier(self, courier_id: str) -> None:
+        self._courier_id = courier_id
+
+    def cancel(self, reason: str) -> "Reimbursement | None":
+        """Information expert: the order knows its status, payment and courier. All checks first, then the changes."""
+        if self._status not in (OrderStatus.CREATED, OrderStatus.PAID):   # R3
+            raise PreconditionViolation(f"only a created or paid order can be cancelled, not {self._status}")
+        if not reason.strip():                                                           # R4
+            raise PreconditionViolation("a cancellation reason is required")
+        reimbursement = (self._payment.reimburse(self._customer_id)                     # P2 / P3
+                         if self._status is OrderStatus.PAID else None)
+        self._status = OrderStatus.CANCELLED                                         # P1
+        self._cancellation_reason = reason
+        self._courier_id = None                                                            # P4
+        self._reimbursement = reimbursement
+        return reimbursement                                                              # P5: items do not change
 
 
-class РепозиторійПродавців:
-    def __init__(self, продавці: list[Продавець]):
-        self._продавці = {п.ід: п for п in продавці}
+class Catalog:
+    def __init__(self, products: list[Product]):
+        self._products = {t.id: t for t in products}
 
-    def знайти_продавця(self, продавець_ід: str) -> Продавець:
-        if продавець_ід not in self._продавці:
-            raise ПорушенняПередумови(f"продавець {продавець_ід} не зареєстрований")
-        return self._продавці[продавець_ід]
-
-
-class РепозиторійКлієнтів:                                       # UC5: Чиста вигадка
-    def __init__(self, клієнти: list[Клієнт]):
-        self._клієнти = {к.ід: к for к in клієнти}
-
-    def знайти_клієнта(self, клієнт_ід: str) -> Клієнт:
-        if клієнт_ід not in self._клієнти:
-            raise ПорушенняПередумови(f"клієнт {клієнт_ід} не зареєстрований")
-        return self._клієнти[клієнт_ід]
+    def find_product(self, product_id: str) -> Product:
+        if product_id not in self._products:
+            raise PreconditionViolation(f"product {product_id} is not in the catalogue")
+        return self._products[product_id]
 
 
-class РепозиторійЗамовлень:
+class MerchantRepository:
+    def __init__(self, merchants: list[Merchant]):
+        self._merchants = {it.id: it for it in merchants}
+
+    def find_merchant(self, merchant_id: str) -> Merchant:
+        if merchant_id not in self._merchants:
+            raise PreconditionViolation(f"merchant {merchant_id} is not registered")
+        return self._merchants[merchant_id]
+
+
+class CustomerRepository:                                       # UC5: Pure fabrication
+    def __init__(self, customers: list[Customer]):
+        self._customers = {c.id: c for c in customers}
+
+    def find_customer(self, customer_id: str) -> Customer:
+        if customer_id not in self._customers:
+            raise PreconditionViolation(f"customer {customer_id} is not registered")
+        return self._customers[customer_id]
+
+
+class OrderRepository:
     def __init__(self):
-        self._записи: dict[str, Замовлення] = {}
-        self._лічильник = 1023
+        self._records: dict[str, Order] = {}
+        self._counter = 1023
 
-    def наступний_номер(self) -> str:
-        self._лічильник += 1
-        return str(self._лічильник)
+    def next_number(self) -> str:
+        self._counter += 1
+        return str(self._counter)
 
-    def зберегти(self, з: Замовлення) -> None:
-        self._записи[з.номер] = з
+    def save(self, o: Order) -> None:
+        self._records[o.number] = o
 
-    def знайти(self, номер: str) -> Замовлення:                  # UC5
-        if номер not in self._записи:
-            raise ПорушенняПередумови(f"замовлення {номер} не існує")                    # Р1
-        return self._записи[номер]
-
-
-class КонтролерОформлення:
-    """Контролер системної операції (GRASP «Контролер»): приймає подію від інтерфейсу і делегує її."""
-
-    def __init__(self, каталог: Каталог, замовлення: РепозиторійЗамовлень, продавці: РепозиторійПродавців):
-        self._каталог = каталог
-        self._замовлення = замовлення
-        self._продавці = продавці
-
-    def оформити_замовлення(self, клієнт_ід: str, продавець_ід: str,
-                            рядки: list[tuple[str, int]]) -> Замовлення:
-        if not рядки:
-            raise ПорушенняПередумови("кошик порожній")
-        з = Замовлення(self._замовлення.наступний_номер(), клієнт_ід, продавець_ід)
-        for товар_ід, кількість in рядки:
-            з.додати(self._каталог.знайти_товар(товар_ід), кількість)
-        з.оформити(self._продавці.знайти_продавця(продавець_ід).мінімальна_сума)
-        self._замовлення.зберегти(з)
-        return з
+    def find(self, number: str) -> Order:                  # UC5
+        if number not in self._records:
+            raise PreconditionViolation(f"order {number} does not exist")                    # R1
+        return self._records[number]
 
 
-class КонтролерСкасування:
-    """UC5. Контролер прецедента: перевіряє Р1–Р2, делегує Замовленню, нараховує бонуси клієнтові (П3)."""
+class CheckoutController:
+    """Controller of the system operation (GRASP Controller): receives the event from the interface and delegates it."""
 
-    def __init__(self, замовлення: РепозиторійЗамовлень, клієнти: РепозиторійКлієнтів):
-        self._замовлення = замовлення
-        self._клієнти = клієнти
+    def __init__(self, catalog: Catalog, orders: OrderRepository, merchants: MerchantRepository):
+        self._catalog = catalog
+        self._orders = orders
+        self._merchants = merchants
 
-    def скасувати_замовлення(self, клієнт_ід: str, номер: str, причина: str) -> "Відшкодування | None":
-        з = self._замовлення.знайти(номер)                                                 # Р1
-        if з.клієнт_ід != клієнт_ід:                                                       # Р2
-            raise ПорушенняПередумови("скасувати замовлення може лише клієнт, який його оформив")
-        клієнт = self._клієнти.знайти_клієнта(клієнт_ід)       # до змін: невдалий пошук не лишає напівскасованого стану
-        відшкодування = з.скасувати(причина)
-        if відшкодування is not None:
-            відшкодування.застосувати(клієнт)                   # Поліморфізм: без розгалуження за видом відшкодування
-        return відшкодування
+    def place_order(self, customer_id: str, merchant_id: str,
+                            lines: list[tuple[str, int]]) -> Order:
+        if not lines:
+            raise PreconditionViolation("the cart is empty")
+        o = Order(self._orders.next_number(), customer_id, merchant_id)
+        for product_id, qty in lines:
+            o.add(self._catalog.find_product(product_id), qty)
+        o.place(self._merchants.find_merchant(merchant_id).min_order)
+        self._orders.save(o)
+        return o
+
+
+class CancellationController:
+    """UC5. Use-case controller: checks R1–R2, delegates to Order, credits bonuses to the customer (P3)."""
+
+    def __init__(self, orders: OrderRepository, customers: CustomerRepository):
+        self._orders = orders
+        self._customers = customers
+
+    def cancel_order(self, customer_id: str, number: str, reason: str) -> "Reimbursement | None":
+        o = self._orders.find(number)                                                 # R1
+        if o.customer_id != customer_id:                                                       # R2
+            raise PreconditionViolation("only the customer who placed the order can cancel it")
+        customer = self._customers.find_customer(customer_id)       # before changes: a failed lookup leaves no half-cancelled state
+        reimbursement = o.cancel(reason)
+        if reimbursement is not None:
+            reimbursement.apply(customer)                   # Polymorphism: no branching on the reimbursement kind
+        return reimbursement

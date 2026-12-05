@@ -1,27 +1,27 @@
-Операція:      додати_до_кошика(клієнт_ід, товар_ід, кількість)
-Посилання:     UC1 «Оформити замовлення», основний сценарій, крок додавання товару (кошик зберігається між сеансами)
-Передумови:    К1  товар товар_ід існує в каталозі;
-               К2  кількість додатна;
-               К3  клієнт не має кошика або його кошик — для продавця товару.
-Післяумови:    КП1 якщо клієнт не мав кошика: створено екземпляр к: Кошик;
-                   утворено асоціації Клієнт — к (має) і к — Продавець товару (для);
-               КП2 якщо в кошику є позиція пк з товаром: пк.кількість збільшено на кількість;
-                   інакше створено екземпляр пк: ПозиціяКошика з кількістю; утворено асоціації к — пк і пк — Товар.
-Інваріант:     якщо будь-яка передумова не виконана, стан системи не змінюється.
+Operation:      add_to_cart(customer_id, product_id, qty)
+Reference:      UC1 "Place order", main scenario, the step of adding a product (the cart persists between sessions)
+Preconditions:  C1  the product product_id exists in the catalogue;
+                C2  the quantity is positive;
+                C3  the customer has no cart or the cart is for the product's merchant.
+Postconditions: CP1 if the customer had no cart: an instance c: Cart was created;
+                    associations Customer — c (has) and c — Merchant of the product (for) were formed;
+                CP2 if the cart has an item ci with the product: ci.qty was increased by qty;
+                    otherwise an instance ci: CartItem with the quantity was created; associations c — ci and ci — Product were formed.
+Invariant:      if any precondition does not hold, the system state does not change.
 
-Операція:      оформити_замовлення(клієнт_ід)
-Посилання:     UC1 «Оформити замовлення», основний сценарій, крок підтвердження
-Передумови:    Р1  клієнт має кошик щонайменше з однією позицією;
-               Р4  кожен товар кошика існує в каталозі;
-               Р5  сума замовлення не менша за мінімальну суму продавця.
-               (Р2 і Р3 стали інваріантами кошика — їх забезпечують К3 і К2.)
-Післяумови:    П1  створено екземпляр з: Замовлення з унікальним номером;
-                   утворено асоціацію з — Клієнт (оформлює) і з — Продавець кошика (розміщене в);
-               П2  для кожної позиції кошика створено екземпляр п: ПозиціяЗамовлення;
-                   утворено асоціацію з — п (містить) і п — Товар (стосується);
-                   п.кількість змінено на кількість позиції кошика;
-               П3  п.ціна змінено на Товар.ціна на момент операції (історична ціна);
-               П4  з.статус змінено на «створено»; замовлення доступне для подальших операцій;
-               П5  з.сума дорівнює сумі добутків п.ціна × п.кількість (похідний атрибут);
-               П6  видалено екземпляр кошика клієнта і всі його позиції; асоціацію Клієнт — Кошик розірвано.
-Інваріант:     якщо будь-яка передумова не виконана, стан системи не змінюється (кошик зберігається).
+Operation:      place_order(customer_id)
+Reference:      UC1 "Place order", main scenario, the confirmation step
+Preconditions:  R1  the customer has a cart with at least one item;
+                R4  every product of the cart exists in the catalogue;
+                R5  the order total is not less than the merchant's minimum order.
+                (R2 and R3 became invariants of the cart — C3 and C2 ensure them.)
+Postconditions: P1  an instance o: Order with a unique number was created;
+                    associations o — Customer (places) and o — Merchant of the cart (placed at) were formed;
+                P2  for every cart item an instance it: OrderItem was created;
+                    associations o — it (contains) and it — Product (applies) were formed;
+                    it.qty was set to the quantity of the cart item;
+                P3  it.price was set to Product.price at the moment of the operation (historical price);
+                P4  o.status was set to "created"; the order is available for further operations;
+                P5  o.total equals the sum of it.price × it.qty (derived attribute);
+                P6  the instance of the customer's cart and all its items were destroyed; the association Customer — Cart was broken.
+Invariant:      if any precondition does not hold, the system state does not change (the cart stays).

@@ -1,9 +1,9 @@
-вбито    Р2 без перевірки власника              test_Р2_чуже_замовлення_відхилено_без_змін
-вбито    Р3 дозволено повторне скасування       test_Р3_повторне_скасування_відхилено_без_змін
-вбито    Р4 без перевірки причини               test_Р4_порожня_причина_відхилена_без_змін
-вбито    П1 причину не збережено                test_П1_статус_і_причина
-вбито    П3 бонуси не нараховано                test_П3_оплачене_готівкою_компенсація_бонусами
-вбито    П4 курʼєра не відвʼязано               test_П4_асоціацію_з_курʼєром_розірвано
-вбито    Атомарність: зміни до перевірки Р4     test_Р4_порожня_причина_відхилена_без_змін
+killed   R2 no owner check                      test_R2_foreign_order_rejected_unchanged
+killed   R3 repeated cancel allowed             test_R3_repeated_cancel_rejected_unchanged
+killed   R4 no reason check                     test_R4_empty_reason_rejected_unchanged
+killed   P1 reason not stored                   test_P1_status_and_reason
+killed   P3 bonuses not credited                test_P3_cash_paid_bonus_compensation
+killed   P4 courier not unlinked                test_P4_courier_link_broken
+killed   Atomicity: changes before check R4     test_R4_empty_reason_rejected_unchanged
 
-Вбито мутантів: 7/7
+Mutants killed: 7/7

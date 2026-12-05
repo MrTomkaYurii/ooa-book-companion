@@ -1,7 +1,7 @@
 @startuml analysis_uc1
-' context: Замовлення
-' Фрагмент канонічної моделі предметної області (рис. 5.2), потрібний для UC1 «Оформити замовлення».
-' Рівень аналізу: без операцій, видимості й навігованості.
+' context: Order
+' A fragment of the canonical domain model (Fig. 5.2) needed for UC1 "Place order".
+' Analysis level: no operations, visibility or navigability.
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -11,50 +11,50 @@ hide circle
 hide methods
 hide empty members
 
-class Клієнт {
-  імʼя : String
-  телефон : String
+class Customer {
+  name : String
+  phone : String
 }
-class Замовлення {
-  номер : String
-  статус : СтатусЗамовлення
-  /сума : Гроші
+class Order {
+  number : String
+  status : OrderStatus
+  /total : Money
 }
-class ПозиціяЗамовлення {
-  кількість : Integer
-  ціна : Гроші
+class OrderItem {
+  qty : Integer
+  price : Money
 }
-class Товар {
-  назва : String
-  ціна : Гроші
+class Product {
+  name : String
+  price : Money
 }
-class Продавець {
-  назва : String
-  мінімальнаСума : Гроші
+class Merchant {
+  name : String
+  minOrder : Money
 }
-class Кошик {
-  /сума : Гроші
+class Cart {
+  /total : Money
 }
-class ПозиціяКошика {
-  кількість : Integer
+class CartItem {
+  qty : Integer
 }
-enum СтатусЗамовлення <<enumeration>> {
-  створено
-  оплачено
-  скасовано
+enum OrderStatus <<enumeration>> {
+  created
+  paid
+  cancelled
 }
-class Гроші <<dataType>> {
-  сума : Real
-  валюта : String
+class Money <<dataType>> {
+  total : Real
+  currency : String
 }
 
-Клієнт "1" -- "0..*" Замовлення : оформлює >
-Замовлення "0..*" -- "1" Продавець : розміщене в >
-Замовлення "1" *-- "1..*" ПозиціяЗамовлення : містить >
-ПозиціяЗамовлення "0..*" -- "1" Товар : стосується >
-Продавець "1" *-- "0..*" Товар : пропонує >
-Клієнт "1" -- "0..1" Кошик : має >
-Кошик "0..*" -- "1" Продавець : для >
-Кошик "1" *-- "1..*" ПозиціяКошика : містить >
-ПозиціяКошика "0..*" -- "1" Товар : стосується >
+Customer "1" -- "0..*" Order : places >
+Order "0..*" -- "1" Merchant : placed at >
+Order "1" *-- "1..*" OrderItem : contains >
+OrderItem "0..*" -- "1" Product : applies >
+Merchant "1" *-- "0..*" Product : offers >
+Customer "1" -- "0..1" Cart : has >
+Cart "0..*" -- "1" Merchant : for >
+Cart "1" *-- "1..*" CartItem : contains >
+CartItem "0..*" -- "1" Product : applies >
 @enduml

@@ -1,121 +1,121 @@
 @startuml design_uc5_classes
-' Завдання 1.4-2. Проєктна діаграма класів UC1 (рис. 1.19, версія v2), доповнена для UC5 «Скасувати замовлення».
-' Нові класи й члени позначено коментарем «UC5» у uc5.py.
+' Exercise 1.4-2. Design class diagram of UC1 (Fig. 1.19, version v2) extended for UC5 "Cancel order".
+' New classes and members are marked with a "UC5" comment in uc5.py.
 hide circle
 hide empty members
 
-class КонтролерОформлення <<control>> {
-  -каталог : Каталог
-  -замовлення : РепозиторійЗамовлень
-  -продавці : РепозиторійПродавців
-  +оформити_замовлення(клієнт_ід : String, продавець_ід : String, рядки : Рядок [1..*]) : Замовлення
+class CheckoutController <<control>> {
+  -catalog : Catalog
+  -orders : OrderRepository
+  -merchants : MerchantRepository
+  +place_order(customer_id : String, merchant_id : String, lines : Line [1..*]) : Order
 }
-class КонтролерСкасування <<control>> {
-  -замовлення : РепозиторійЗамовлень
-  -клієнти : РепозиторійКлієнтів
-  +скасувати_замовлення(клієнт_ід : String, номер : String, причина : String) : Відшкодування [0..1]
+class CancellationController <<control>> {
+  -orders : OrderRepository
+  -customers : CustomerRepository
+  +cancel_order(customer_id : String, number : String, reason : String) : Reimbursement [0..1]
 }
-class Каталог <<repository>> {
-  +знайти_товар(товар_ід : String) : Товар
+class Catalog <<repository>> {
+  +find_product(product_id : String) : Product
 }
-class РепозиторійЗамовлень <<repository>> {
-  +наступний_номер() : String
-  +зберегти(з : Замовлення)
-  +знайти(номер : String) : Замовлення
+class OrderRepository <<repository>> {
+  +next_number() : String
+  +save(o : Order)
+  +find(number : String) : Order
 }
-class РепозиторійПродавців <<repository>> {
-  +знайти_продавця(продавець_ід : String) : Продавець
+class MerchantRepository <<repository>> {
+  +find_merchant(merchant_id : String) : Merchant
 }
-class РепозиторійКлієнтів <<repository>> {
-  +знайти_клієнта(клієнт_ід : String) : Клієнт
+class CustomerRepository <<repository>> {
+  +find_customer(customer_id : String) : Customer
 }
-class Клієнт {
-  +ід : String {readOnly}
-  +імʼя : String
-  +телефон : String
-  +бонуси : Integer {readOnly}
-  +нарахувати_бонуси(кількість : Integer)
+class Customer {
+  +id : String {readOnly}
+  +name : String
+  +phone : String
+  +bonuses : Integer {readOnly}
+  +add_bonuses(qty : Integer)
 }
-class Продавець {
-  +ід : String {readOnly}
-  +назва : String
-  +мінімальна_сума : Гроші
+class Merchant {
+  +id : String {readOnly}
+  +name : String
+  +min_order : Money
 }
-class Замовлення {
-  -номер : String {readOnly}
-  -клієнт_ід : String {readOnly}
-  -продавець_ід : String {readOnly}
-  -статус : СтатусЗамовлення [0..1]
-  -курʼєр_ід : String [0..1]
-  -причина_скасування : String [0..1]
-  +додати(товар : Товар, кількість : Integer)
-  +оформити(мінімальна_сума : Гроші)
-  +сума() : Гроші
-  +позначити_оплаченим(оплата : Оплата)
-  +призначити_курʼєра(курʼєр_ід : String)
-  +скасувати(причина : String) : Відшкодування [0..1]
+class Order {
+  -number : String {readOnly}
+  -customer_id : String {readOnly}
+  -merchant_id : String {readOnly}
+  -status : OrderStatus [0..1]
+  -courier_id : String [0..1]
+  -cancellation_reason : String [0..1]
+  +add(product : Product, qty : Integer)
+  +place(min_order : Money)
+  +total() : Money
+  +mark_paid(payment : Payment)
+  +assign_courier(courier_id : String)
+  +cancel(reason : String) : Reimbursement [0..1]
 }
-abstract class Оплата {
-  -сума : Гроші {readOnly}
-  +{abstract} відшкодувати(клієнт_ід : String) : Відшкодування
+abstract class Payment {
+  -amount : Money {readOnly}
+  +{abstract} reimburse(customer_id : String) : Reimbursement
 }
-class ОплатаКарткою {
-  -маска : String
-  +відшкодувати(клієнт_ід : String) : ПоверненняКоштів
+class CardPayment {
+  -mask : String
+  +reimburse(customer_id : String) : Refund
 }
-class ОплатаГотівкою {
-  +відшкодувати(клієнт_ід : String) : Компенсація
+class CashPayment {
+  +reimburse(customer_id : String) : Compensation
 }
-interface Відшкодування {
-  +застосувати(клієнт : Клієнт)
+interface Reimbursement {
+  +apply(customer : Customer)
 }
-class ПоверненняКоштів <<dataType>> {
-  +сума : Гроші
-  +маска_картки : String
-  +застосувати(клієнт : Клієнт)
+class Refund <<dataType>> {
+  +amount : Money
+  +card_mask : String
+  +apply(customer : Customer)
 }
-class Компенсація <<dataType>> {
-  +бонуси : Integer
-  +клієнт_ід : String
-  +застосувати(клієнт : Клієнт)
+class Compensation <<dataType>> {
+  +bonuses : Integer
+  +customer_id : String
+  +apply(customer : Customer)
 }
-class ПозиціяЗамовлення <<dataType>> {
-  +товар_ід : String
-  +кількість : Integer
-  +ціна : Гроші
-  +вартість() : Гроші
+class OrderItem <<dataType>> {
+  +product_id : String
+  +qty : Integer
+  +price : Money
+  +subtotal() : Money
 }
-class Товар {
-  +ід : String {readOnly}
-  +назва : String
-  +ціна : Гроші
-  +продавець_ід : String {readOnly}
+class Product {
+  +id : String {readOnly}
+  +name : String
+  +price : Money
+  +merchant_id : String {readOnly}
 }
-class Гроші <<dataType>> {
-  +копійки : Integer {readOnly}
-  +валюта : String {readOnly}
+class Money <<dataType>> {
+  +kopiykas : Integer {readOnly}
+  +currency : String {readOnly}
 }
-enum СтатусЗамовлення <<enumeration>> {
-  створено
-  оплачено
-  скасовано
+enum OrderStatus <<enumeration>> {
+  created
+  paid
+  cancelled
 }
 
-КонтролерОформлення --> "1" Каталог : -каталог
-КонтролерОформлення --> "1" РепозиторійЗамовлень : -замовлення
-КонтролерОформлення --> "1" РепозиторійПродавців : -продавці
-КонтролерОформлення ..> Замовлення : <<create>>
-КонтролерСкасування --> "1" РепозиторійЗамовлень : -замовлення
-КонтролерСкасування --> "1" РепозиторійКлієнтів : -клієнти
-РепозиторійПродавців "1" o--> "0..*" Продавець : -продавці
-РепозиторійКлієнтів "1" o--> "0..*" Клієнт : -клієнти
-Замовлення "1" *--> "1..*" ПозиціяЗамовлення : -позиції
-Замовлення "1" --> "0..1" Оплата : -оплата
-Замовлення "1" --> "0..1" Відшкодування : -відшкодування
-Оплата <|-- ОплатаКарткою
-Оплата <|-- ОплатаГотівкою
-Відшкодування <|.. ПоверненняКоштів
-Відшкодування <|.. Компенсація
-Оплата ..> Відшкодування : <<create>>
-Каталог "1" o--> "0..*" Товар : -товари
+CheckoutController --> "1" Catalog : -catalog
+CheckoutController --> "1" OrderRepository : -orders
+CheckoutController --> "1" MerchantRepository : -merchants
+CheckoutController ..> Order : <<create>>
+CancellationController --> "1" OrderRepository : -orders
+CancellationController --> "1" CustomerRepository : -customers
+MerchantRepository "1" o--> "0..*" Merchant : -merchants
+CustomerRepository "1" o--> "0..*" Customer : -customers
+Order "1" *--> "1..*" OrderItem : -items
+Order "1" --> "0..1" Payment : -payment
+Order "1" --> "0..1" Reimbursement : -reimbursement
+Payment <|-- CardPayment
+Payment <|-- CashPayment
+Reimbursement <|.. Refund
+Reimbursement <|.. Compensation
+Payment ..> Reimbursement : <<create>>
+Catalog "1" o--> "0..*" Product : -products
 @enduml

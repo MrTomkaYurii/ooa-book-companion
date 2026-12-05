@@ -1,5 +1,5 @@
 @startuml design_uc1_classes
-' Проєктна діаграма класів для UC1 «Оформити замовлення» (рівень проєктування, UML 2.5.1).
+' Design class diagram for UC1 "Place order" (design level, UML 2.5.1).
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -10,90 +10,90 @@ skinparam ranksep 55
 hide circle
 hide empty members
 
-class КонтролерОформлення <<control>> {
-  -каталог : Каталог
-  -замовлення : РепозиторійЗамовлень
-  -продавці : РепозиторійПродавців
-  -кошики : РепозиторійКошиків
-  +оформити_замовлення(клієнт_ід : String) : Замовлення
+class CheckoutController <<control>> {
+  -catalog : Catalog
+  -orders : OrderRepository
+  -merchants : MerchantRepository
+  -carts : CartRepository
+  +place_order(customer_id : String) : Order
 }
-class КонтролерКошика <<control>> {
-  -каталог : Каталог
-  -кошики : РепозиторійКошиків
-  +додати_до_кошика(клієнт_ід : String, товар_ід : String, кількість : Integer) : Кошик
+class CartController <<control>> {
+  -catalog : Catalog
+  -carts : CartRepository
+  +add_to_cart(customer_id : String, product_id : String, qty : Integer) : Cart
 }
-class РепозиторійКошиків <<repository>> {
-  +знайти(клієнт_ід : String) : Кошик [0..1]
-  +зберегти(к : Кошик)
-  +видалити(клієнт_ід : String)
+class CartRepository <<repository>> {
+  +find(customer_id : String) : Cart [0..1]
+  +save(c : Cart)
+  +delete(customer_id : String)
 }
-class Кошик {
-  -клієнт_ід : String {readOnly}
-  -продавець_ід : String {readOnly}
-  +додати(товар : Товар, кількість : Integer)
-  +сума(каталог : Каталог) : Гроші
+class Cart {
+  -customer_id : String {readOnly}
+  -merchant_id : String {readOnly}
+  +add(product : Product, qty : Integer)
+  +total(catalog : Catalog) : Money
 }
-class ПозиціяКошика <<dataType>> {
-  +товар_ід : String
-  +кількість : Integer
+class CartItem <<dataType>> {
+  +product_id : String
+  +qty : Integer
 }
-class Каталог <<repository>> {
-  +знайти_товар(товар_ід : String) : Товар
+class Catalog <<repository>> {
+  +find_product(product_id : String) : Product
 }
-class РепозиторійЗамовлень <<repository>> {
-  +наступний_номер() : String
-  +зберегти(з : Замовлення)
+class OrderRepository <<repository>> {
+  +next_number() : String
+  +save(order : Order)
 }
-class РепозиторійПродавців <<repository>> {
-  +знайти_продавця(продавець_ід : String) : Продавець
+class MerchantRepository <<repository>> {
+  +find_merchant(merchant_id : String) : Merchant
 }
-class Продавець {
-  +ід : String {readOnly}
-  +назва : String
-  +мінімальна_сума : Гроші
+class Merchant {
+  +id : String {readOnly}
+  +name : String
+  +min_order : Money
 }
-class Замовлення {
-  -номер : String {readOnly}
-  -клієнт_ід : String {readOnly}
-  -продавець_ід : String {readOnly}
-  -статус : СтатусЗамовлення [0..1]
-  +додати(товар : Товар, кількість : Integer)
-  +оформити(мінімальна_сума : Гроші)
-  +сума() : Гроші
+class Order {
+  -number : String {readOnly}
+  -customer_id : String {readOnly}
+  -merchant_id : String {readOnly}
+  -status : OrderStatus [0..1]
+  +add(product : Product, qty : Integer)
+  +place(min_order : Money)
+  +total() : Money
 }
-class ПозиціяЗамовлення <<dataType>> {
-  +товар_ід : String
-  +кількість : Integer
-  +ціна : Гроші
-  +вартість() : Гроші
+class OrderItem <<dataType>> {
+  +product_id : String
+  +qty : Integer
+  +price : Money
+  +subtotal() : Money
 }
-class Товар {
-  +ід : String {readOnly}
-  +назва : String
-  +ціна : Гроші
-  +продавець_ід : String {readOnly}
+class Product {
+  +id : String {readOnly}
+  +name : String
+  +price : Money
+  +merchant_id : String {readOnly}
 }
-class Гроші <<dataType>> {
-  +копійки : Integer {readOnly}
-  +валюта : String {readOnly}
+class Money <<dataType>> {
+  +kopiykas : Integer {readOnly}
+  +currency : String {readOnly}
 }
-enum СтатусЗамовлення <<enumeration>> {
-  створено
-  оплачено
-  скасовано
+enum OrderStatus <<enumeration>> {
+  created
+  paid
+  cancelled
 }
 
-КонтролерОформлення --> "1" Каталог : -каталог
-КонтролерОформлення --> "1" РепозиторійЗамовлень : -замовлення
-КонтролерОформлення --> "1" РепозиторійПродавців : -продавці
-КонтролерОформлення ..> Замовлення : <<create>>
-КонтролерОформлення --> "1" РепозиторійКошиків : -кошики
-КонтролерКошика --> "1" Каталог : -каталог
-КонтролерКошика --> "1" РепозиторійКошиків : -кошики
-КонтролерКошика ..> Кошик : <<create>>
-РепозиторійКошиків "1" o--> "0..*" Кошик
-Кошик "1" *--> "0..*" ПозиціяКошика : -позиції
-РепозиторійПродавців "1" o--> "0..*" Продавець : -продавці
-Замовлення "1" *--> "1..*" ПозиціяЗамовлення : -позиції
-Каталог "1" o--> "0..*" Товар : -товари
+CheckoutController --> "1" Catalog : -catalog
+CheckoutController --> "1" OrderRepository : -orders
+CheckoutController --> "1" MerchantRepository : -merchants
+CheckoutController ..> Order : <<create>>
+CheckoutController --> "1" CartRepository : -carts
+CartController --> "1" Catalog : -catalog
+CartController --> "1" CartRepository : -carts
+CartController ..> Cart : <<create>>
+CartRepository "1" o--> "0..*" Cart
+Cart "1" *--> "0..*" CartItem : -items
+MerchantRepository "1" o--> "0..*" Merchant : -merchants
+Order "1" *--> "1..*" OrderItem : -items
+Catalog "1" o--> "0..*" Product : -products
 @enduml
