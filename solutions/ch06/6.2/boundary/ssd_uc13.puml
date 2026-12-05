@@ -1,11 +1,11 @@
 @startuml ssd_uc13
-' прецедент: UC13
+' use case: UC13
 skinparam monochrome true
 hide footbox
-actor "Платіжний провайдер" as П
-participant ":Платформа доставки" as С <<система>>
-loop повторна доставка події
-  П -> С : обробитиСкасуванняЗамовлення(подія)
-  С --> П : прийнято
+actor "Payment provider" as P
+participant ":Platform deliveries" as S <<system>>
+loop the event is delivered again
+  P -> S : handleOrderCancellation(event)
+  S --> P : accepted
 end
 @enduml

@@ -1,233 +1,234 @@
--- Контракти системних операцій ітерації 1 (підрозділ 6.2), версія 2.
--- Модель: domain_v5.puml; автомат: ch05/code/p54/order_states_v5.puml; OCL: delivery_v3.ocl.
--- Ефект — операційна форма постумов (категорії К. Лармана: створення/знищення екземпляра,
--- утворення/розрив звʼязку, зміна атрибута); post — декларативні постумови OCL, перевіряються після ефекту.
+-- Contracts of the system operations of iteration 1 (section 6.2), version 2.
+-- Model: domain_v5.puml; state machine: ch05/code/p54/order_states_v5.puml; OCL: delivery_v3.ocl.
+-- effect is the operational form of the postconditions (the categories of C. Larman: creation/destruction of an
+-- instance, forming/breaking of a link, change of an attribute); post — declarative OCL postconditions, checked
+-- after the effect.
 
-ролі:
-  Клієнт -- Замовлення : клієнт / замовлення
-  Замовлення -- Продавець : замовлення / продавець
-  Замовлення -- ПозиціяЗамовлення : замовлення / позиції
-  ПозиціяЗамовлення -- Товар : позиції / товар
-  Продавець -- Товар : продавець / товари
-  Замовлення -- Платіж : замовлення / платежі
-  Замовлення -- Доставка : замовлення / доставка
-  Доставка -- Курʼєр : доставки / курʼєр
-кінець
+roles:
+  Customer -- Order : customer / order
+  Order -- Merchant : order / merchant
+  Order -- OrderItem : order / items
+  OrderItem -- Product : items / product
+  Merchant -- Product : merchant / products
+  Order -- Payment : order / payments
+  Order -- Delivery : order / delivery
+  Delivery -- Courier : deliveries / courier
+end
 
-операція оформитиЗамовлення(клієнт : Клієнт, продавець : Продавець, позиції : Sequence(Tuple(товар : Товар, кількість : Integer)), адреса : Адреса, спосібОплати : СпосібОплати) : Замовлення
-  прецедент: UC1, кроки 3–5
-  вимоги: СВ-01, СВ-02
-  актор: Клієнт
-  подія: оформити
-  pre П1_непорожнє: позиції->notEmpty()
-  pre П2_одинПродавець: позиції->forAll(е | е.товар.продавець = продавець)
-  pre П3_кількістьДодатна: позиції->forAll(е | е.кількість > 0)
-  pre П4_мінімальнаСума: позиції->collect(е | е.товар.ціна * е.кількість)->sum() >= продавець.мінімальнаСума
-  ефект:
-    створити з : Замовлення
-    встановити з.номер := новийНомер()
-    встановити з.код := новийКод()
-    встановити з.часСтворення := тепер()
-    встановити з.спосібОплати := спосібОплати
-    встановити з.статус := СтатусЗамовлення::створено
-    звʼязати з.клієнт := клієнт
-    звʼязати з.продавець := продавець
-    для е in позиції:
-      створити п : ПозиціяЗамовлення
-      встановити п.кількість := е.кількість
-      встановити п.ціна := е.товар.ціна
-      звʼязати п.товар := е.товар
-      звʼязати з.позиції += п
-    створити д : Доставка
-    встановити д.адреса := адреса
-    встановити д.плановийЧас := черезХв(45)
-    звʼязати з.доставка := д
-    результат := з
-  post Q1_новеЗамовлення: result.oclIsNew() and result.статус = СтатусЗамовлення::створено
-  post Q2_позиціїЗкошика: result.позиції->size() = позиції->size()
-  post Q3_історичніЦіни: result.позиції->forAll(п | п.ціна = п.товар.ціна)
-  post Q4_доставкаБезКурʼєра: result.доставка.адреса = адреса and result.доставка.курʼєр = null
-  post Q5_звʼязки: result.клієнт = клієнт and result.продавець = продавець and клієнт.замовлення->includes(result)
-кінець
+operation placeOrder(customer : Customer, merchant : Merchant, items : Sequence(Tuple(product : Product, qty : Integer)), address : Address, paymentMethod : PaymentMethod) : Order
+  use case: UC1, steps 3–5
+  requirements: SR-01, SR-02
+  actor: Customer
+  event: place
+  pre R1_notEmpty: items->notEmpty()
+  pre R2_oneMerchant: items->forAll(e | e.product.merchant = merchant)
+  pre R3_positiveQty: items->forAll(e | e.qty > 0)
+  pre R4_minOrder: items->collect(e | e.product.price * e.qty)->sum() >= merchant.minOrder
+  effect:
+    create o : Order
+    set o.number := newNumber()
+    set o.code := newCode()
+    set o.createdAt := now()
+    set o.paymentMethod := paymentMethod
+    set o.status := OrderStatus::created
+    link o.customer := customer
+    link o.merchant := merchant
+    for e in items:
+      create i : OrderItem
+      set i.qty := e.qty
+      set i.price := e.product.price
+      link i.product := e.product
+      link o.items += i
+    create d : Delivery
+    set d.address := address
+    set d.plannedTime := inMinutes(45)
+    link o.delivery := d
+    result := o
+  post Q1_newOrder: result.oclIsNew() and result.status = OrderStatus::created
+  post Q2_itemsFromCart: result.items->size() = items->size()
+  post Q3_historicalPrices: result.items->forAll(i | i.price = i.product.price)
+  post Q4_deliveryWithoutCourier: result.delivery.address = address and result.delivery.courier = null
+  post Q5_links: result.customer = customer and result.merchant = merchant and customer.order->includes(result)
+end
 
-операція оплатитиЗамовлення(замовлення : Замовлення)
-  прецедент: UC2, кроки 1–2
-  вимоги: СВ-15
-  актор: Клієнт
-  зміни: немає
-  pre П1_створено: замовлення.статус = СтатусЗамовлення::створено
-  pre П2_онлайн: замовлення.спосібОплати <> СпосібОплати::готівка
-кінець
+operation payOrder(order : Order)
+  use case: UC2, steps 1–2
+  requirements: SR-15
+  actor: Customer
+  changes: none
+  pre R1_created: order.status = OrderStatus::created
+  pre R2_online: order.paymentMethod <> PaymentMethod::cash
+end
 
-операція платіжПідтверджено(замовлення : Замовлення, сума : Real)
-  прецедент: UC2, кроки 3–4
-  вимоги: СВ-03, СВ-20
-  актор: Платіжний провайдер
-  подія: платіжПідтверджено
-  pre П1_створено: замовлення.статус = СтатусЗамовлення::створено
-  pre П2_онлайн: замовлення.спосібОплати <> СпосібОплати::готівка
-  pre П3_повнаСума: сума = замовлення.сума
-  ефект:
-    створити п : Платіж
-    встановити п.вид := ВидПлатежу::оплата
-    встановити п.сума := сума
-    встановити п.час := тепер()
-    звʼязати замовлення.платежі += п
-    встановити замовлення.статус := СтатусЗамовлення::оплачено
-  post Q1_оплачено: замовлення.статус = СтатусЗамовлення::оплачено
-  post Q2_платіж: замовлення.платежі->size() = замовлення.платежі@pre->size() + 1
-  post Q3_сума: замовлення.платежі->select(п | п.вид = ВидПлатежу::оплата)->collect(п | п.сума)->sum() = замовлення.сума
-кінець
+operation paymentConfirmed(order : Order, amount : Real)
+  use case: UC2, steps 3–4
+  requirements: SR-03, SR-20
+  actor: Payment provider
+  event: paymentConfirmed
+  pre R1_created: order.status = OrderStatus::created
+  pre R2_online: order.paymentMethod <> PaymentMethod::cash
+  pre R3_fullAmount: amount = order.total
+  effect:
+    create p : Payment
+    set p.kind := PaymentKind::payment
+    set p.amount := amount
+    set p.time := now()
+    link order.payments += p
+    set order.status := OrderStatus::paid
+  post Q1_paid: order.status = OrderStatus::paid
+  post Q2_payment: order.payments->size() = order.payments@pre->size() + 1
+  post Q3_amount: order.payments->select(p | p.kind = PaymentKind::payment)->collect(p | p.amount)->sum() = order.total
+end
 
-операція платіжВідхилено(замовлення : Замовлення, причина : String)
-  прецедент: UC2, розширення 3а
-  актор: Платіжний провайдер
-  зміни: немає
-  pre П1_створено: замовлення.статус = СтатусЗамовлення::створено
-  pre П2_причина: причина.size() > 0
-кінець
+operation paymentDeclined(order : Order, reason : String)
+  use case: UC2, extension 3a
+  actor: Payment provider
+  changes: none
+  pre R1_created: order.status = OrderStatus::created
+  pre R2_reason: reason.size() > 0
+end
 
-операція скасуватиНеоплачене(замовлення : Замовлення)
-  прецедент: UC2, розширення *а
-  вимоги: СВ-04
-  актор: Таймер (подія часу)
-  подія: after(15 хв)
-  pre П1_створено: замовлення.статус = СтатусЗамовлення::створено
-  pre П2_онлайн: замовлення.спосібОплати <> СпосібОплати::готівка
-  ефект:
-    встановити замовлення.статус := СтатусЗамовлення::скасовано
-  post Q1_скасовано: замовлення.статус = СтатусЗамовлення::скасовано
-  post Q2_безПлатежів: замовлення.платежі->isEmpty()
-кінець
+operation cancelUnpaid(order : Order)
+  use case: UC2, extension *a
+  requirements: SR-04
+  actor: Timer (time event)
+  event: after(15 min)
+  pre R1_created: order.status = OrderStatus::created
+  pre R2_online: order.paymentMethod <> PaymentMethod::cash
+  effect:
+    set order.status := OrderStatus::cancelled
+  post Q1_cancelled: order.status = OrderStatus::cancelled
+  post Q2_noPayments: order.payments->isEmpty()
+end
 
-операція прийнятиЗамовлення(замовлення : Замовлення)
-  прецедент: UC6 (включає UC3, кроки 1–3)
-  вимоги: СВ-08, СВ-26
-  актор: Продавець
-  подія: продавецьПрийняв
-  pre П1_можнаГотувати: замовлення.статус = СтатусЗамовлення::оплачено or (замовлення.статус = СтатусЗамовлення::створено and замовлення.спосібОплати = СпосібОплати::готівка)
-  ефект:
-    встановити замовлення.статус := СтатусЗамовлення::готується
-  post Q1_готується: замовлення.статус = СтатусЗамовлення::готується
-  post Q2_безКурʼєра: замовлення.доставка.курʼєр = null
-кінець
+operation acceptOrder(order : Order)
+  use case: UC6 (includes UC3, steps 1–3)
+  requirements: SR-08, SR-26
+  actor: Merchant
+  event: merchantAccepted
+  pre R1_canCook: order.status = OrderStatus::paid or (order.status = OrderStatus::created and order.paymentMethod = PaymentMethod::cash)
+  effect:
+    set order.status := OrderStatus::preparing
+  post Q1_preparing: order.status = OrderStatus::preparing
+  post Q2_noCourier: order.delivery.courier = null
+end
 
-операція прийнятиПризначення(замовлення : Замовлення, курʼєр : Курʼєр)
-  прецедент: UC3, кроки 4–5
-  вимоги: СВ-08
-  актор: Курʼєр
-  pre П1_готується: замовлення.статус = СтатусЗамовлення::готується
-  pre П2_неПризначено: замовлення.доставка.курʼєр = null
-  pre П3_вільний: курʼєр.доставки->forAll(д | д.фактичнийЧас <> null)
-  ефект:
-    нехай д := замовлення.доставка
-    звʼязати д.курʼєр := курʼєр
-  post Q1_призначено: замовлення.доставка.курʼєр = курʼєр
-  post Q2_одинАктивний: курʼєр.доставки->select(д | д.фактичнийЧас = null)->size() = 1
-кінець
+operation acceptAssignment(order : Order, courier : Courier)
+  use case: UC3, steps 4–5
+  requirements: SR-08
+  actor: Courier
+  pre R1_preparing: order.status = OrderStatus::preparing
+  pre R2_notAssigned: order.delivery.courier = null
+  pre R3_free: courier.deliveries->forAll(d | d.actualTime <> null)
+  effect:
+    let d := order.delivery
+    link d.courier := courier
+  post Q1_assigned: order.delivery.courier = courier
+  post Q2_oneActive: courier.deliveries->select(d | d.actualTime = null)->size() = 1
+end
 
-операція відхилитиПризначення(замовлення : Замовлення, курʼєр : Курʼєр)
-  прецедент: UC3, розширення 4а
-  актор: Курʼєр
-  зміни: немає
-  pre П1_неПризначено: замовлення.доставка.курʼєр = null
-  pre П2_відомийКурʼєр: Курʼєр.allInstances()->includes(курʼєр)
-кінець
+operation rejectAssignment(order : Order, courier : Courier)
+  use case: UC3, extension 4a
+  actor: Courier
+  changes: none
+  pre R1_notAssigned: order.delivery.courier = null
+  pre R2_knownCourier: Courier.allInstances()->includes(courier)
+end
 
-операція позначитиГотовим(замовлення : Замовлення)
-  прецедент: UC7, кроки 2–3
-  вимоги: СВ-24
-  актор: Продавець
-  подія: продавецьПозначивГотовим
-  pre П1_готується: замовлення.статус = СтатусЗамовлення::готується
-  pre П2_курʼєрПризначений: замовлення.доставка.курʼєр <> null
-  ефект:
-    встановити замовлення.статус := СтатусЗамовлення::готово
-  post Q1_готово: замовлення.статус = СтатусЗамовлення::готово
-кінець
+operation markReady(order : Order)
+  use case: UC7, steps 2–3
+  requirements: SR-24
+  actor: Merchant
+  event: merchantMarkedReady
+  pre R1_preparing: order.status = OrderStatus::preparing
+  pre R2_courierAssigned: order.delivery.courier <> null
+  effect:
+    set order.status := OrderStatus::ready
+  post Q1_ready: order.status = OrderStatus::ready
+end
 
-операція забратиЗамовлення(замовлення : Замовлення, курʼєр : Курʼєр, код : String)
-  прецедент: UC8 (включає UC11)
-  вимоги: СВ-09, СВ-25
-  актор: Курʼєр
-  подія: курʼєрЗабрав
-  pre П1_готово: замовлення.статус = СтатусЗамовлення::готово
-  pre П2_свійКурʼєр: замовлення.доставка.курʼєр = курʼєр
-  pre П3_код: замовлення.код.значення = код
-  ефект:
-    встановити замовлення.статус := СтатусЗамовлення::переданоКурʼєру
-  post Q1_передано: замовлення.статус = СтатусЗамовлення::переданоКурʼєру
-кінець
+operation pickUpOrder(order : Order, courier : Courier, code : String)
+  use case: UC8 (includes UC11)
+  requirements: SR-09, SR-25
+  actor: Courier
+  event: courierPickedUp
+  pre R1_ready: order.status = OrderStatus::ready
+  pre R2_ownCourier: order.delivery.courier = courier
+  pre R3_code: order.code.value = code
+  effect:
+    set order.status := OrderStatus::handedToCourier
+  post Q1_handedOver: order.status = OrderStatus::handedToCourier
+end
 
-операція підтвердитиДоставку(замовлення : Замовлення, код : String)
-  прецедент: UC4, кроки 3–6 і розширення 5а
-  вимоги: СВ-11, СВ-25, СВ-27
-  актор: Курʼєр
-  подія: підтвердитиДоставку
-  pre П1_передано: замовлення.статус = СтатусЗамовлення::переданоКурʼєру
-  pre П2_код: замовлення.код.значення = код
-  ефект:
-    нехай д := замовлення.доставка
-    встановити д.фактичнийЧас := тепер()
-    якщо замовлення.спосібОплати = СпосібОплати::готівка:
-      створити п : Платіж
-      встановити п.вид := ВидПлатежу::оплата
-      встановити п.сума := замовлення.сума
-      встановити п.час := тепер()
-      звʼязати замовлення.платежі += п
-    встановити замовлення.статус := СтатусЗамовлення::доставлено
-  post Q1_доставлено: замовлення.статус = СтатусЗамовлення::доставлено and замовлення.доставка.фактичнийЧас <> null
-  post Q2_оплаченоПовністю: замовлення.платежі->select(п | п.вид = ВидПлатежу::оплата)->collect(п | п.сума)->sum() = замовлення.сума
-  post Q3_готівкаЗафіксована: замовлення.спосібОплати = СпосібОплати::готівка implies замовлення.платежі->size() = замовлення.платежі@pre->size() + 1
-кінець
+operation confirmDelivery(order : Order, code : String)
+  use case: UC4, steps 3–6 and extension 5a
+  requirements: SR-11, SR-25, SR-27
+  actor: Courier
+  event: confirmDelivery
+  pre R1_handedOver: order.status = OrderStatus::handedToCourier
+  pre R2_code: order.code.value = code
+  effect:
+    let d := order.delivery
+    set d.actualTime := now()
+    if order.paymentMethod = PaymentMethod::cash:
+      create p : Payment
+      set p.kind := PaymentKind::payment
+      set p.amount := order.total
+      set p.time := now()
+      link order.payments += p
+    set order.status := OrderStatus::delivered
+  post Q1_delivered: order.status = OrderStatus::delivered and order.delivery.actualTime <> null
+  post Q2_paidInFull: order.payments->select(p | p.kind = PaymentKind::payment)->collect(p | p.amount)->sum() = order.total
+  post Q3_cashRecorded: order.paymentMethod = PaymentMethod::cash implies order.payments->size() = order.payments@pre->size() + 1
+end
 
-операція скасуватиЗамовлення(замовлення : Замовлення)
-  прецедент: UC5, кроки 3–5 (UC13)
-  вимоги: СВ-05, СВ-06
-  актор: Клієнт
-  подія: скасувати
-  pre П1_клієнтМожеСкасувати: замовлення.статус = СтатусЗамовлення::створено or замовлення.статус = СтатусЗамовлення::оплачено
-  ефект:
-    якщо замовлення.статус = СтатусЗамовлення::оплачено:
-      створити п : Платіж
-      встановити п.вид := ВидПлатежу::повернення
-      встановити п.сума := замовлення.сума
-      встановити п.час := тепер()
-      звʼязати замовлення.платежі += п
-    встановити замовлення.статус := СтатусЗамовлення::скасовано
-  post Q1_скасовано: замовлення.статус = СтатусЗамовлення::скасовано
-  post Q2_повернення: замовлення.статус@pre = СтатусЗамовлення::оплачено implies замовлення.платежі->exists(п | п.вид = ВидПлатежу::повернення and п.сума = замовлення.сума)
-кінець
+operation cancelOrder(order : Order)
+  use case: UC5, steps 3–5 (UC13)
+  requirements: SR-05, SR-06
+  actor: Customer
+  event: cancel
+  pre R1_customerMayCancel: order.status = OrderStatus::created or order.status = OrderStatus::paid
+  effect:
+    if order.status = OrderStatus::paid:
+      create p : Payment
+      set p.kind := PaymentKind::refund
+      set p.amount := order.total
+      set p.time := now()
+      link order.payments += p
+    set order.status := OrderStatus::cancelled
+  post Q1_cancelled: order.status = OrderStatus::cancelled
+  post Q2_refund: order.status@pre = OrderStatus::paid implies order.payments->exists(p | p.kind = PaymentKind::refund and p.amount = order.total)
+end
 
-операція скасуватиОператором(замовлення : Замовлення, причина : String)
-  прецедент: UC5, розширення 2б (UC12, UC13)
-  вимоги: СВ-07, СВ-21, СВ-28
-  актор: Оператор підтримки
-  подія: скасувати
-  pre П1_готуєтьсяАбоГотово: замовлення.статус = СтатусЗамовлення::готується or замовлення.статус = СтатусЗамовлення::готово
-  pre П2_причина: причина.size() > 0
-  ефект:
-    якщо замовлення.платежі->notEmpty():
-      створити п : Платіж
-      встановити п.вид := ВидПлатежу::повернення
-      встановити п.сума := замовлення.сума
-      встановити п.час := тепер()
-      звʼязати замовлення.платежі += п
-    нехай д := замовлення.доставка
-    розірвати д.курʼєр
-    встановити замовлення.статус := СтатусЗамовлення::скасовано
-  post Q1_скасовано: замовлення.статус = СтатусЗамовлення::скасовано
-  post Q2_курʼєраЗвільнено: замовлення.доставка.курʼєр = null
-кінець
+operation cancelByOperator(order : Order, reason : String)
+  use case: UC5, extension 2b (UC12, UC13)
+  requirements: SR-07, SR-21, SR-28
+  actor: Support operator
+  event: cancel
+  pre R1_preparingOrReady: order.status = OrderStatus::preparing or order.status = OrderStatus::ready
+  pre R2_reason: reason.size() > 0
+  effect:
+    if order.payments->notEmpty():
+      create p : Payment
+      set p.kind := PaymentKind::refund
+      set p.amount := order.total
+      set p.time := now()
+      link order.payments += p
+    let d := order.delivery
+    unlink d.courier
+    set order.status := OrderStatus::cancelled
+  post Q1_cancelled: order.status = OrderStatus::cancelled
+  post Q2_courierReleased: order.delivery.courier = null
+end
 
-операція змінитиЦіну(товар : Товар, ціна : Real)
-  прецедент: UC10
-  актор: Продавець
-  pre П1_додатна: ціна > 0
-  ефект:
-    встановити товар.ціна := ціна
-    для п in товар.позиції:
-      встановити п.ціна := ціна
-  post Q1_новаЦіна: товар.ціна = ціна
-  post Q2_історичніЦіниНезмінні: товар.позиції->forAll(п | п.ціна = п.ціна@pre)
-кінець
+operation changePrice(product : Product, price : Real)
+  use case: UC10
+  actor: Merchant
+  pre R1_positive: price > 0
+  effect:
+    set product.price := price
+    for p in product.items:
+      set p.price := price
+  post Q1_newPrice: product.price = price
+  post Q2_historicalPricesUnchanged: product.items->forAll(p | p.price = p.price@pre)
+end

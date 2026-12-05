@@ -1,17 +1,17 @@
-реалізація                                  перевірки       результат
-0. правильна                                з ІЦ і Q2       чисто
-0. правильна                                без ІЦ і Q2     чисто
-1. ефект переписує ціни в позиціях          з ІЦ і Q2       виявлено, зауважень 6
-      [КО5] с9_зміна_ціни.json:6 помилка: змінитиЦіну: ефект не забезпечує постумов Q2_історичніЦіниНезмінні
-      [КО5] с9_зміна_ціни.json:9 помилка: підтвердитиДоставку: ефект не забезпечує постумов Q2_оплаченоПовністю
-      [КО6] с9_зміна_ціни.json:6 помилка: після змінитиЦіну: ІЦ_сумаЗбігаєтьсяЗОплаченою порушено для @зам1
-      [КО6] с9_зміна_ціни.json:7 помилка: після позначитиГотовим: ІЦ_сумаЗбігаєтьсяЗОплаченою порушено для @зам1
-1. ефект переписує ціни в позиціях          без ІЦ і Q2     виявлено, зауважень 1
-      [КО5] с9_зміна_ціни.json:9 помилка: підтвердитиДоставку: ефект не забезпечує постумов Q2_оплаченоПовністю
-2. /сума через поточну ціну товару          з ІЦ і Q2       виявлено, зауважень 5
-      [КО5] с9_зміна_ціни.json:9 помилка: підтвердитиДоставку: ефект не забезпечує постумов Q2_оплаченоПовністю
-      [КО6] с9_зміна_ціни.json:6 помилка: після змінитиЦіну: ІЦ_сумаЗбігаєтьсяЗОплаченою порушено для @зам1
-      [КО6] с9_зміна_ціни.json:7 помилка: після позначитиГотовим: ІЦ_сумаЗбігаєтьсяЗОплаченою порушено для @зам1
-      [КО6] с9_зміна_ціни.json:8 помилка: після забратиЗамовлення: ІЦ_сумаЗбігаєтьсяЗОплаченою порушено для @зам1
-2. /сума через поточну ціну товару          без ІЦ і Q2     виявлено, зауважень 1
-      [КО5] с9_зміна_ціни.json:9 помилка: підтвердитиДоставку: ефект не забезпечує постумов Q2_оплаченоПовністю
+implementation                              checks          result
+0. correct                                  with PI and Q2  clean
+0. correct                                  without PI and Q2clean
+1. effect rewrites prices in items          with PI and Q2  detected, findings 6
+      [CO5] s9_price_change.json:6 error: changePrice: the effect does not establish the postconditions Q2_historicalPricesUnchanged
+      [CO5] s9_price_change.json:9 error: confirmDelivery: the effect does not establish the postconditions Q2_paidInFull
+      [CO6] s9_price_change.json:6 error: after changePrice: PI_totalMatchesPaid violated for @ord1
+      [CO6] s9_price_change.json:7 error: after markReady: PI_totalMatchesPaid violated for @ord1
+1. effect rewrites prices in items          without PI and Q2detected, findings 1
+      [CO5] s9_price_change.json:9 error: confirmDelivery: the effect does not establish the postconditions Q2_paidInFull
+2. /total from the current product price    with PI and Q2  detected, findings 5
+      [CO5] s9_price_change.json:9 error: confirmDelivery: the effect does not establish the postconditions Q2_paidInFull
+      [CO6] s9_price_change.json:6 error: after changePrice: PI_totalMatchesPaid violated for @ord1
+      [CO6] s9_price_change.json:7 error: after markReady: PI_totalMatchesPaid violated for @ord1
+      [CO6] s9_price_change.json:8 error: after pickUpOrder: PI_totalMatchesPaid violated for @ord1
+2. /total from the current product price    without PI and Q2detected, findings 1
+      [CO5] s9_price_change.json:9 error: confirmDelivery: the effect does not establish the postconditions Q2_paidInFull

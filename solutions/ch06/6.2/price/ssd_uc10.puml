@@ -1,9 +1,9 @@
 @startuml ssd_uc10
-' прецедент: UC10
+' use case: UC10
 skinparam monochrome true
 hide footbox
-actor "Продавець" as Пр
-participant ":Платформа доставки" as С <<система>>
-Пр -> С : змінитиЦіну(товар, ціна)
-С --> Пр : ціну змінено
+actor "Merchant" as M
+participant ":Platform deliveries" as S <<system>>
+M -> S : changePrice(product, price)
+S --> M : price changed
 @enduml

@@ -1,23 +1,23 @@
-===== А. старі інваріанти
-Сценарій с11_межа_контекстів.json: скасування оператором і обробка події в «Платежах» (з повторною доставкою події)
-   6 | скасуватиЗамовлення | хибна: П1_клієнтМожеСкасувати |  |  |  | 
-   7 | скасуватиОператором | істинна | +1 обʼєкт., звʼязків 12→13 | істинні | 1 поруш. | готується→скасовано
-   8 | обробитиСкасуванняЗамовлення | істинна | +1 обʼєкт., звʼязків 13→14 | істинні | так | —
-   9 | обробитиСкасуванняЗамовлення | хибна: П1_щеНеОброблена |  |  |  | 
-Зауваження:
-  [КО3] contracts_boundary.ct:231 помилка: обробитиСкасуванняЗамовлення: новий екземпляр п : Платіж — не утворено обовʼязковий звʼязок «замовлення» з Замовлення [1]
-  [КО6] с11_межа_контекстів.json:7 помилка: після скасуватиОператором: П2_скасованеБезСписання порушено для @зам1
-  [СП10] ssd_uc13.puml:1 попередження: прецедент UC13 не має специфікації — розширення неможливо звірити
+===== A. old invariants
+Scenario s11_context_boundary.json: cancellation by the operator and event handling in Payments (with redelivery of the event)
+   6 | cancelOrder | false: R1_customerMayCancel |  |  |  | 
+   7 | cancelByOperator | true | +1 objects, links 12→13 | true | 1 viol. | preparing→cancelled
+   8 | handleOrderCancellation | true | +1 objects, links 13→14 | true | yes | —
+   9 | handleOrderCancellation | false: R1_notYetProcessed |  |  |  | 
+Findings:
+  [CO3] contracts_boundary.ct:232 error: handleOrderCancellation: new instance p : Payment — mandatory link "order" to Order [1] not created
+  [CO6] s11_context_boundary.json:7 error: after cancelByOperator: P2_cancelledWithoutCharge violated for @ord1
+  [SQ10] ssd_uc13.puml:1 warning: use case UC13 has no specification — extensions cannot be verified
 
-Підсумок: помилок 2, попереджень 1; за правилами: КО3 — 1, КО6 — 1, СП10 — 1
-===== Б. П2 послаблено на час між скасуванням і обробкою події
-Сценарій с11_межа_контекстів.json: скасування оператором і обробка події в «Платежах» (з повторною доставкою події)
-   6 | скасуватиЗамовлення | хибна: П1_клієнтМожеСкасувати |  |  |  | 
-   7 | скасуватиОператором | істинна | +1 обʼєкт., звʼязків 12→13 | істинні | так | готується→скасовано
-   8 | обробитиСкасуванняЗамовлення | істинна | +1 обʼєкт., звʼязків 13→14 | істинні | так | —
-   9 | обробитиСкасуванняЗамовлення | хибна: П1_щеНеОброблена |  |  |  | 
-Зауваження:
-  [КО3] contracts_boundary.ct:231 помилка: обробитиСкасуванняЗамовлення: новий екземпляр п : Платіж — не утворено обовʼязковий звʼязок «замовлення» з Замовлення [1]
-  [СП10] ssd_uc13.puml:1 попередження: прецедент UC13 не має специфікації — розширення неможливо звірити
+Summary: errors 2, warnings 1; by rule: CO3 — 1, CO6 — 1, SQ10 — 1
+===== B. P2 weakened between the cancellation and the event handling
+Scenario s11_context_boundary.json: cancellation by the operator and event handling in Payments (with redelivery of the event)
+   6 | cancelOrder | false: R1_customerMayCancel |  |  |  | 
+   7 | cancelByOperator | true | +1 objects, links 12→13 | true | yes | preparing→cancelled
+   8 | handleOrderCancellation | true | +1 objects, links 13→14 | true | yes | —
+   9 | handleOrderCancellation | false: R1_notYetProcessed |  |  |  | 
+Findings:
+  [CO3] contracts_boundary.ct:232 error: handleOrderCancellation: new instance p : Payment — mandatory link "order" to Order [1] not created
+  [SQ10] ssd_uc13.puml:1 warning: use case UC13 has no specification — extensions cannot be verified
 
-Підсумок: помилок 1, попереджень 1; за правилами: КО3 — 1, СП10 — 1
+Summary: errors 1, warnings 1; by rule: CO3 — 1, SQ10 — 1

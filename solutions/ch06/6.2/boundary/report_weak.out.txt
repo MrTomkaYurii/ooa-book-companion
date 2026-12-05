@@ -1,20 +1,20 @@
-Модель: domain_boundary.puml (13 класів, 9 асоціацій, ролей 18); автомат: order_states_v5.puml (15 переходів); інваріантів OCL: 9, похідних: 1
-Контракти: contracts_boundary.ct — 14 операцій; SSD: 7; сценаріїв: 1
+Model: domain_boundary.puml (13 classes, 9 associations, 18 roles); state machine: order_states_v5.puml (15 transitions); OCL invariants: 9, derived: 1
+Contracts: contracts_boundary.ct — 14 operations; SSDs: 7; scenarios: 1
 
-Сценарій с11_межа_контекстів.json: скасування оператором і обробка події в «Платежах» (з повторною доставкою події)
-  крок | операція | pre | ефект | post | інваріанти | автомат
-   1 | оформитиЗамовлення | істинна | +4 обʼєкт., звʼязків 3→10 | істинні | так | [*]→створено
-   2 | оплатитиЗамовлення | істинна | +0 обʼєкт., звʼязків 10→10 | без змін | так | —
-   3 | платіжПідтверджено | істинна | +1 обʼєкт., звʼязків 10→11 | істинні | так | створено→оплачено
-   4 | прийнятиЗамовлення | істинна | +0 обʼєкт., звʼязків 11→11 | істинні | так | оплачено→готується
-   5 | прийнятиПризначення | істинна | +0 обʼєкт., звʼязків 11→12 | істинні | так | —
-   6 | скасуватиЗамовлення | хибна: П1_клієнтМожеСкасувати |  |  |  | 
-   7 | скасуватиОператором | істинна | +1 обʼєкт., звʼязків 12→13 | істинні | так | готується→скасовано
-   8 | обробитиСкасуванняЗамовлення | істинна | +1 обʼєкт., звʼязків 13→14 | істинні | так | —
-   9 | обробитиСкасуванняЗамовлення | хибна: П1_щеНеОброблена |  |  |  | 
+Scenario s11_context_boundary.json: cancellation by the operator and event handling in Payments (with redelivery of the event)
+  step | operation | pre | effect | post | invariants | state machine
+   1 | placeOrder | true | +4 objects, links 3→10 | true | yes | [*]→created
+   2 | payOrder | true | +0 objects, links 10→10 | no changes | yes | —
+   3 | paymentConfirmed | true | +1 objects, links 10→11 | true | yes | created→paid
+   4 | acceptOrder | true | +0 objects, links 11→11 | true | yes | paid→preparing
+   5 | acceptAssignment | true | +0 objects, links 11→12 | true | yes | —
+   6 | cancelOrder | false: R1_customerMayCancel |  |  |  | 
+   7 | cancelByOperator | true | +1 objects, links 12→13 | true | yes | preparing→cancelled
+   8 | handleOrderCancellation | true | +1 objects, links 13→14 | true | yes | —
+   9 | handleOrderCancellation | false: R1_notYetProcessed |  |  |  | 
 
-Зауваження:
-  [КО3] contracts_boundary.ct:231 помилка: обробитиСкасуванняЗамовлення: новий екземпляр п : Платіж — не утворено обовʼязковий звʼязок «замовлення» з Замовлення [1]
-  [СП10] ssd_uc13.puml:1 попередження: прецедент UC13 не має специфікації — розширення неможливо звірити
+Findings:
+  [CO3] contracts_boundary.ct:232 error: handleOrderCancellation: new instance p : Payment — mandatory link "order" to Order [1] not created
+  [SQ10] ssd_uc13.puml:1 warning: use case UC13 has no specification — extensions cannot be verified
 
-Підсумок: помилок 1, попереджень 1; за правилами: КО3 — 1, СП10 — 1
+Summary: errors 1, warnings 1; by rule: CO3 — 1, SQ10 — 1

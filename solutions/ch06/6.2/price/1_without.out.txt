@@ -1,20 +1,20 @@
-Модель: domain_v5.puml (12 класів, 8 асоціацій, ролей 16); автомат: order_states_v5.puml (15 переходів); інваріантів OCL: 9, похідних: 1
-Контракти: 1_without.ct — 14 операцій; SSD: 7; сценаріїв: 1
+Model: domain_v5.puml (12 classes, 8 associations, 16 roles); state machine: order_states_v5.puml (15 transitions); OCL invariants: 9, derived: 1
+Contracts: 1_without.ct — 14 operations; SSDs: 7; scenarios: 1
 
-Сценарій с9_зміна_ціни.json: Оформлення → оплата → зміна ціни товару → доставка
-  крок | операція | pre | ефект | post | інваріанти | автомат
-   1 | оформитиЗамовлення | істинна | +4 обʼєкт., звʼязків 3→10 | істинні | так | [*]→створено
-   2 | оплатитиЗамовлення | істинна | +0 обʼєкт., звʼязків 10→10 | без змін | так | —
-   3 | платіжПідтверджено | істинна | +1 обʼєкт., звʼязків 10→11 | істинні | так | створено→оплачено
-   4 | прийнятиЗамовлення | істинна | +0 обʼєкт., звʼязків 11→11 | істинні | так | оплачено→готується
-   5 | прийнятиПризначення | істинна | +0 обʼєкт., звʼязків 11→12 | істинні | так | —
-   6 | змінитиЦіну | істинна | +0 обʼєкт., звʼязків 12→12 | істинні | так | —
-   7 | позначитиГотовим | істинна | +0 обʼєкт., звʼязків 12→12 | істинні | так | готується→готово
-   8 | забратиЗамовлення | істинна | +0 обʼєкт., звʼязків 12→12 | істинні | так | готово→переданоКурʼєру
-   9 | підтвердитиДоставку | істинна | +0 обʼєкт., звʼязків 12→12 | хибні: Q2_оплаченоПовністю | так | переданоКурʼєру→доставлено
+Scenario s9_price_change.json: Placing → payment → product price change → delivery
+  step | operation | pre | effect | post | invariants | state machine
+   1 | placeOrder | true | +4 objects, links 3→10 | true | yes | [*]→created
+   2 | payOrder | true | +0 objects, links 10→10 | no changes | yes | —
+   3 | paymentConfirmed | true | +1 objects, links 10→11 | true | yes | created→paid
+   4 | acceptOrder | true | +0 objects, links 11→11 | true | yes | paid→preparing
+   5 | acceptAssignment | true | +0 objects, links 11→12 | true | yes | —
+   6 | changePrice | true | +0 objects, links 12→12 | true | yes | —
+   7 | markReady | true | +0 objects, links 12→12 | true | yes | preparing→ready
+   8 | pickUpOrder | true | +0 objects, links 12→12 | true | yes | ready→handedToCourier
+   9 | confirmDelivery | true | +0 objects, links 12→12 | false: Q2_paidInFull | yes | handedToCourier→delivered
 
-Зауваження:
-  [КО5] с9_зміна_ціни.json:9 помилка: підтвердитиДоставку: ефект не забезпечує постумов Q2_оплаченоПовністю
-  [СП10] ssd_uc10.puml:1 попередження: прецедент UC10 не має специфікації — розширення неможливо звірити
+Findings:
+  [CO5] s9_price_change.json:9 error: confirmDelivery: the effect does not establish the postconditions Q2_paidInFull
+  [SQ10] ssd_uc10.puml:1 warning: use case UC10 has no specification — extensions cannot be verified
 
-Підсумок: помилок 1, попереджень 1; за правилами: КО5 — 1, СП10 — 1
+Summary: errors 1, warnings 1; by rule: CO5 — 1, SQ10 — 1

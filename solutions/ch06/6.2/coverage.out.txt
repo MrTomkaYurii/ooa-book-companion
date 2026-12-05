@@ -1,35 +1,35 @@
-Сценарій с7_скасування_неоплаченого.json: UC5: клієнт скасовує неоплачене замовлення
-  крок | операція | pre | ефект | post | інваріанти | автомат
-   1 | оформитиЗамовлення | істинна | +4 обʼєкт., звʼязків 3→10 | істинні | так | [*]→створено
-   2 | скасуватиЗамовлення | істинна | +0 обʼєкт., звʼязків 10→10 | істинні | так | створено→скасовано
+Scenario s7_cancel_unpaid.json: UC5: the customer cancels an unpaid order
+  step | operation | pre | effect | post | invariants | state machine
+   1 | placeOrder | true | +4 objects, links 3→10 | true | yes | [*]→created
+   2 | cancelOrder | true | +0 objects, links 10→10 | true | yes | created→cancelled
 
-Сценарій с8_оператор_готово_готівка.json: UC5 2б: готівкове замовлення скасовує оператор у стані «готово»
-  крок | операція | pre | ефект | post | інваріанти | автомат
-   1 | оформитиЗамовлення | істинна | +4 обʼєкт., звʼязків 3→10 | істинні | так | [*]→створено
-   2 | прийнятиЗамовлення | істинна | +0 обʼєкт., звʼязків 10→10 | істинні | так | створено→готується
-   3 | прийнятиПризначення | істинна | +0 обʼєкт., звʼязків 10→11 | істинні | так | —
-   4 | позначитиГотовим | істинна | +0 обʼєкт., звʼязків 11→11 | істинні | так | готується→готово
-   5 | скасуватиЗамовлення | хибна: П1_клієнтМожеСкасувати |  |  |  | 
-   6 | скасуватиОператором | істинна | +0 обʼєкт., звʼязків 11→10 | істинні | так | готово→скасовано
+Scenario s8_operator_ready_cash.json: UC5 2b: the operator cancels a cash order in the ready state
+  step | operation | pre | effect | post | invariants | state machine
+   1 | placeOrder | true | +4 objects, links 3→10 | true | yes | [*]→created
+   2 | acceptOrder | true | +0 objects, links 10→10 | true | yes | created→preparing
+   3 | acceptAssignment | true | +0 objects, links 10→11 | true | yes | —
+   4 | markReady | true | +0 objects, links 11→11 | true | yes | preparing→ready
+   5 | cancelOrder | false: R1_customerMayCancel |  |  |  | 
+   6 | cancelByOperator | true | +0 objects, links 11→10 | true | yes | ready→cancelled
 
-Зауваження:
-  [СП10] ssd_uc3_6.puml:1 попередження: прецедент UC6 не має специфікації — розширення неможливо звірити
-  [СП10] ssd_uc7_8.puml:1 попередження: прецедент UC8 не має специфікації — розширення неможливо звірити
-  [СП11] с8_оператор_готово_готівка.json:4 помилка: послідовність позначитиГотовим не є допустимою трасою ssd_uc7_8.puml
+Findings:
+  [SQ10] ssd_uc3_6.puml:1 warning: use case UC6 has no specification — extensions cannot be verified
+  [SQ10] ssd_uc7_8.puml:1 warning: use case UC8 has no specification — extensions cannot be verified
+  [SQ11] s8_operator_ready_cash.json:4 error: the sequence markReady is not an admissible trace of ssd_uc7_8.puml
 
-Підсумок: помилок 1, попереджень 2; за правилами: СП10 — 2, СП11 — 1
+Summary: errors 1, warnings 2; by rule: SQ10 — 2, SQ11 — 1
 
-Покриття пар станів автомата v5 (без псевдостанів):
-перехід                             с1–с6   с1–с8
-готово → переданоКурʼєру            так     так     
-готово → скасовано                  —       так     
-готується → готово                  так     так     
-готується → скасовано               так     так     
-оплачено → готується                так     так     
-оплачено → скасовано                так     так     
-переданоКурʼєру → доставлено        так     так     
-створено → готується                так     так     
-створено → оплачено                 так     так     
-створено → скасовано                так     так     
-разом: с1–с6 — 9 з 10; с1–с8 — 10 з 10
-переходів автомата з урахуванням подій та умов: 12, пар станів: 10
+Coverage of state pairs of machine v5 (without pseudostates):
+transition                          s1–s6   s1–s8
+created → cancelled                 yes     yes     
+created → paid                      yes     yes     
+created → preparing                 yes     yes     
+handedToCourier → delivered         yes     yes     
+paid → cancelled                    yes     yes     
+paid → preparing                    yes     yes     
+preparing → cancelled               yes     yes     
+preparing → ready                   yes     yes     
+ready → cancelled                   —       yes     
+ready → handedToCourier             yes     yes     
+total: s1–s6 — 9 of 10; s1–s8 — 10 of 10
+transitions of the machine counting events and guards: 12, state pairs: 10
