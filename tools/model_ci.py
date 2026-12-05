@@ -1,14 +1,14 @@
-"""Конвеєр перевірки моделей як коду (етап CI для теки з моделями PlantUML).
+"""Models-as-code verification pipeline (a CI stage for a folder of PlantUML models).
 
-Кроки:
-  1. Синтаксис усіх діаграм (PlantUML -checkonly).
-  2. Правила моделі аналізу А1–А5 (check_domain_model.py).
-  3. Семантичні зміни моделі відносно базової версії (model_diff.py).
-  4. Відповідність автоматів станів таблицям переходів у коді (Python, ast).
-  5. Рендеринг SVG для документації.
+Steps:
+  1. Syntax of all diagrams (PlantUML -checkonly).
+  2. Analysis model rules A1–A5 (check_domain_model.py).
+  3. Semantic changes of the model relative to the baseline version (model_diff.py).
+  4. Conformance of state machines to the transition tables in code (Python, ast).
+  5. SVG rendering for documentation.
 
-Використання:  python tools/model_ci.py <тека проєкту>     (конфігурація: <тека>/ci/models.json)
-Код повернення: 0 — усі кроки пройдено, 1 — є помилки.
+Usage:  python tools/model_ci.py <project folder>     (configuration: <folder>/ci/models.json)
+Exit code: 0 — all steps passed, 1 — there are errors.
 """
 import os
 import ast
@@ -41,7 +41,7 @@ def puml_transitions(path):
 def code_transitions(path, table):
     tree = ast.parse(Path(path).read_text(encoding="utf-8"))
     values = {}
-    for node in ast.walk(tree):  # члени Enum: ІМʼЯ = "значення"
+    for node in ast.walk(tree):  # Enum members: NAME = "value"
         if isinstance(node, ast.ClassDef):
             for st in node.body:
                 if isinstance(st, ast.Assign) and isinstance(st.value, ast.Constant):
@@ -56,7 +56,7 @@ def code_transitions(path, table):
 
 
 def step(no, title, ok, lines):
-    print(f"[{'OK ' if ok else 'ПОМИЛКА'}] {no}. {title}")
+    print(f"[{'OK ' if ok else 'FAIL'}] {no}. {title}")
     for line in lines:
         print(f"      {line}")
     return ok
@@ -70,35 +70,35 @@ def main():
     results = []
 
     r = subprocess.run(PLANTUML + ["-checkonly"] + [str(m) for m in models], capture_output=True, text=True)
-    results.append(step(1, f"Синтаксис діаграм, файлів: {len(models)}", r.returncode == 0,
+    results.append(step(1, f"Diagram syntax, files: {len(models)}", r.returncode == 0,
                         [] if r.returncode == 0 else r.stderr.strip().splitlines()[:5]))
 
     classes, assocs, problems = check(root / cfg["domain"])
-    results.append(step(2, f"Правила А1–А5 для {cfg['domain']}: класифікаторів {len(classes)}, "
-                           f"асоціацій {len(assocs)}", not problems,
+    results.append(step(2, f"Rules A1–A5 for {cfg['domain']}: classifiers {len(classes)}, "
+                           f"associations {len(assocs)}", not problems,
                         [f"{code}: {text}" for code, text in problems]))
 
     changes = diff(root / cfg["baseline"], root / cfg["domain"])
-    breaking = [c for c in changes if c[0] == "НЕСУМІСНА"]
-    results.append(step(3, f"Зміни моделі відносно {cfg['baseline']}: {len(changes)}", not breaking,
+    breaking = [c for c in changes if c[0] == "BREAKING"]
+    results.append(step(3, f"Model changes relative to {cfg['baseline']}: {len(changes)}", not breaking,
                         [f"[{lvl}] {text}" for lvl, text in changes]))
 
     for sm in cfg["state_machines"]:
         model, code = puml_transitions(root / sm["model"]), code_transitions(root / sm["code"], sm["table"])
-        lines = [f"переходів у моделі: {len(model)}; у коді: {len(code)}"]
-        lines += [f"лише в коді:   {s} --{e}--> {t}" for s, e, t in sorted(code - model)]
-        lines += [f"лише в моделі: {s} --{e}--> {t}" for s, e, t in sorted(model - code)]
-        results.append(step(4, f"Автомат {sm['model']} ↔ {sm['code']}:{sm['table']}", model == code, lines))
+        lines = [f"transitions in the model: {len(model)}; in code: {len(code)}"]
+        lines += [f"only in code:  {s} --{e}--> {t}" for s, e, t in sorted(code - model)]
+        lines += [f"only in model: {s} --{e}--> {t}" for s, e, t in sorted(model - code)]
+        results.append(step(4, f"State machine {sm['model']} ↔ {sm['code']}:{sm['table']}", model == code, lines))
 
     out = root / cfg["render_dir"]
     r = subprocess.run(PLANTUML + ["-tsvg", "-o", str(out.resolve())] + [str(m) for m in models],
                        capture_output=True, text=True)
-    results.append(step(5, f"Рендеринг SVG у {cfg["render_dir"]}, файлів: {len(list(out.glob("*.svg")))}",
+    results.append(step(5, f"SVG rendering to {cfg["render_dir"]}, files: {len(list(out.glob("*.svg")))}",
                         r.returncode == 0, []))
 
     failed = results.count(False)
-    print(f"Підсумок: кроків {len(results)}, з помилками {failed} → "
-          f"{'злиття заблоковано' if failed else 'можна зливати'}")
+    print(f"Summary: steps {len(results)}, failed {failed} → "
+          f"{'merge blocked' if failed else 'ready to merge'}")
     return 1 if failed else 0
 
 
