@@ -126,7 +126,7 @@ checks.after = original_after
 print(f"   symmetry after every system operation: checked {checked[0]} times, violations "
       f"{sum(violations.values())} {dict(violations) or ''}; failed checks {len(failed)}")
 
-# ---------------------------------------------------------------- рівень М
+# ---------------------------------------------------------------- level M
 OPERATION = {"place_order": "placeOrder", "pay_order": "payOrder",
              "payment_confirmed": "paymentConfirmed", "payment_declined": "paymentDeclined",
              "cancel_unpaid": "cancelUnpaid", "accept_order": "acceptOrder",

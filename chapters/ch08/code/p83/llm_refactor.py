@@ -1,17 +1,14 @@
-"""FOR UKRAINIAN TEXT: a recorded experiment with Ukrainian prompts and a Ukrainian model; it uses the frozen
-Ukrainian files (p73-uk, p74, p81-uk, p82-uk). Messages are Ukrainian.
+"""Section 8.3. Code refactoring by a large language model and three oracles: tests, mutations, consistency with the model.
 
-Підрозділ 8.3. Рефакторинг коду великою мовною моделлю і три оракули: тести, мутації, узгодженість з моделлю.
-
-  python -I chapters/ch08/code/p83/llm_refactor.py run <завдання> [-tT -sS]
+  python -I chapters/ch08/code/p83/llm_refactor.py run <task> [-tT -sS]
   python -I chapters/ch08/code/p83/llm_refactor.py eval
 
-Завдання:
-  Ч — «читабельність»: покращити читабельність і усунути дублювання, не змінюючи поведінки й публічного інтерфейсу;
-  С — «стан»: перенести поведінку станів замовлення в шаблон «Стан» (Поліморфізм GRASP, практичне завдання 1 у 8.1).
-Оракули: (1) 94 перевірки 7.3 + 7 перевірок Д1–Д7 з постумовами й інваріантами (8.2);
-(2) мутаційна оцінка рефакторингованого коду оракулом Г (mutate.py --src);
-(3) узгодженість модель/проєкт/специфікація ↔ код (consistency.py).
+Tasks:
+  R - "readability": improve readability and remove duplication without changing behaviour and the public interface;
+  S - "state": move the behaviour of order states into the State pattern (GRASP Polymorphism, exercise 1 of 8.1).
+Oracles: (1) the 94 checks of 7.3 + 7 checks D1-D7 with postconditions and invariants (8.2);
+(2) mutation score of the refactored code with oracle D (mutate.py --src);
+(3) consistency model/design/specification <-> code (consistency.py).
 """
 import ast
 import json
@@ -24,7 +21,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-P82 = ROOT / "chapters/ch08/code/p82-uk"
+P82 = ROOT / "chapters/ch08/code/p82"
 sys.path.insert(0, str(P82))
 sys.stdout.reconfigure(encoding="utf-8")
 import checks  # noqa: E402
@@ -35,12 +32,12 @@ RUNS = HERE / "refactor"
 SRC = (P82 / "delivery.py").read_text(encoding="utf-8")
 LLM, OLLAMA = "qwen3:14b", "http://localhost:11434/api/chat"
 TASKS = {
-    "Ч": ("Покращ читабельність цього модуля Python і усунь дублювання коду. Поведінка, імена публічних класів і методів, "
-          "сигнатури, імена передумов у відмова_якщо(...) і модуль checks мають лишитися без змін."),
-    "С": ("Перенеси поведінку станів класу Замовлення в шаблон «Стан»: окремі класи станів (створено, оплачено, готується, "
-          "готово, переданоКурʼєру, доставлено, скасовано) з методами переходів, а Замовлення делегує їм. Публічні методи "
-          "Замовлення, атрибут статус (значення Статус), поведінка, імена передумов у відмова_якщо(...), інші класи й модуль "
-          "checks мають лишитися без змін."),
+    "R": ("Improve the readability of this Python module and remove code duplication. Behaviour, names of public classes "
+          "and methods, signatures, precondition names in refuse_if(...) and the module checks must stay unchanged."),
+    "S": ("Move the behaviour of the states of class Order into the State pattern: separate state classes (created, paid, "
+          "preparing, ready, handedToCourier, delivered, cancelled) with transition methods, and Order delegates to them. "
+          "The public methods of Order, the attribute status (values of Status), behaviour, precondition names in "
+          "refuse_if(...), the other classes and the module checks must stay unchanged."),
 }
 
 
@@ -56,7 +53,7 @@ def ollama(msgs, temp, seed):
         except OSError:
             import time
             time.sleep(30)
-    raise SystemExit("Ollama недоступна")
+    raise SystemExit("Ollama is not available")
 
 
 def extract(text):
@@ -76,54 +73,53 @@ def cmd_run(task, temp, seed):
     RUNS.mkdir(exist_ok=True)
     name = f"{task}-t{temp}-s{seed}"
     if (RUNS / f"{name}.py").exists():
-        print("кеш:", name)
+        print("cached:", name)
         return
-    msgs = [{"role": "system", "content": "Ти — досвідчений розробник Python. Відповідай повним текстом модуля в одному "
-                                          "блоці ```python```, без пояснень."},
+    msgs = [{"role": "system", "content": "You are an experienced Python developer. Answer with the full text of the module in one "
+                                          "```python``` block, without explanations."},
             {"role": "user", "content": f"{TASKS[task]}\n\n```python\n{SRC}```"}]
     text, pt, ot, sec = ollama(msgs, temp, seed)
     (RUNS / f"{name}.py").write_text(extract(text), encoding="utf-8")
     (RUNS / f"{name}.json").write_text(json.dumps({"task": task, "temp": temp, "seed": seed, "prompt_tokens": pt,
                                                     "out_tokens": ot, "sec": sec, "raw": text}, ensure_ascii=False),
                                        encoding="utf-8")
-    print(f"{name}: {sec:.0f} с, вивід {ot} лексем")
+    print(f"{name}: {sec:.0f} s, output {ot} tokens")
 
 
 def evaluate(path):
     src = path.read_text(encoding="utf-8")
-    row = {"прогін": path.stem, "рядків": src.count("\n")}
+    row = {"run": path.stem, "lines": src.count("\n")}
     try:
         ast.parse(src)
         m = load(src)
     except Exception as e:
-        row.update({"компілюється": False, "помилка": f"{type(e).__name__}: {e}"[:150]})
+        row.update({"compiles": False, "error": f"{type(e).__name__}: {e}"[:150]})
         return row
-    row["компілюється"] = True
+    row["compiles"] = True
     checks.POST = checks.INV = True
     failed = run_cases.run_all(m, checks)
     extra = extra_tests.run_extra(m, checks)
     checks.POST = checks.INV = False
-    row["тести 7.3 не пройдено"] = len(failed)
-    row["види непройдених"] = sorted({c["вид"] for c in failed})
-    row["Д не пройдено"] = extra
+    row["7.3 tests failed"] = len(failed)
+    row["kinds of failed"] = sorted({c["kind"] for c in failed})
+    row["D1-D7 failed"] = extra
     if not failed and not extra:
-        r = subprocess.run([sys.executable, "-I", str(P82 / "mutate.py"), "--src", str(path), "--json",
+        subprocess.run([sys.executable, "-I", str(P82 / "mutate.py"), "--src", str(path), "--json",
                             str(path.with_suffix(".mut.json"))], capture_output=True, text=True, encoding="utf-8")
-        line = next((ln for ln in r.stdout.splitlines() if ln.startswith("Разом")), "")
         rows = json.loads(path.with_suffix(".mut.json").read_text(encoding="utf-8"))
-        row["мутантів"] = len(rows)
-        row["оцінка Г, %"] = round(100 * sum(x["Г"] for x in rows) / len(rows), 1)
-        row["оцінка А, %"] = round(100 * sum(x["А"] for x in rows) / len(rows), 1)
+        row["mutants"] = len(rows)
+        row["score D, %"] = round(100 * sum(x["D"] for x in rows) / len(rows), 1)
+        row["score A, %"] = round(100 * sum(x["A"] for x in rows) / len(rows), 1)
     r = subprocess.run([sys.executable, "-I", str(HERE / "consistency.py"), str(path)], capture_output=True, text=True,
                        encoding="utf-8")
-    row["узгодженість"] = re.findall(r"(М↔К|П↔К|С↔К)[^:]*: знайдено (\d+), відсутнє (\d+)", r.stdout)
-    row["класів"] = len([n for n in ast.parse(src).body if isinstance(n, ast.ClassDef)])
+    row["consistency"] = re.findall(r"(M↔C|D↔C|S↔C)[^:]*: found (\d+), missing (\d+)", r.stdout)
+    row["classes"] = len([n for n in ast.parse(src).body if isinstance(n, ast.ClassDef)])
     return row
 
 
 def merge(fragment):
-    """Злиття неповної відповіді з оригінальним модулем (як зробив би розробник): класи й функції з тими самими
-    іменами замінюються, нові вставляються перед класом Замовлення; решта оригіналу зберігається."""
+    """Merge of an incomplete answer with the original module (as a developer would do): classes and functions with the
+    same names are replaced, new ones are inserted before class Order; the rest of the original is kept."""
     orig = ast.parse(SRC)
     try:
         frag = ast.parse(fragment)
@@ -133,7 +129,7 @@ def merge(fragment):
     body, inserted = [], False
     for n in orig.body:
         name = getattr(n, "name", None)
-        if isinstance(n, ast.ClassDef) and name == "Замовлення" and not inserted:
+        if isinstance(n, ast.ClassDef) and name == "Order" and not inserted:
             body += [x for k, x in new.items() if k not in {getattr(m, "name", None) for m in orig.body}]
             inserted = True
         body.append(new.get(name, n) if name in new else n)
@@ -143,17 +139,17 @@ def merge(fragment):
 
 def cmd_eval():
     rows = [evaluate(P82 / "delivery.py")]
-    rows[0]["прогін"] = "оригінал (8.2)"
+    rows[0]["run"] = "original (8.2)"
     for p in sorted(RUNS.glob("*.py")):
-        if p.stem.endswith("_злито"):
+        if p.stem.endswith("_merged"):
             continue
         row = evaluate(p)
         rows.append(row)
         src = p.read_text(encoding="utf-8")
-        if "class Система" not in src:                  # неповна відповідь — злити з оригіналом
+        if "class System" not in src:                  # incomplete answer - merge with the original
             m = merge(src)
             if m:
-                q = p.with_name(p.stem + "_злито.py")
+                q = p.with_name(p.stem + "_merged.py")
                 q.write_text(m, encoding="utf-8")
                 rows.append(evaluate(q))
     for r in rows:
