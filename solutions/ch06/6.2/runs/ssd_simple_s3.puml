@@ -1,0 +1,64 @@
+@startuml
+actor "Customer" as customer
+actor "Support Operator" as supportOperator
+participant "System" as system
+participant "Merchant" as merchant
+participant "Payment System" as paymentSystem
+participant "Courier System" as courierSystem
+
+activate customer
+customer -> system: Choose to cancel order
+activate system
+
+system -> system: Check if order is in cancellable state (SR-05)
+note right: Order must be in "paid" state
+
+system --> customer: Show cancellation confirmation
+activate customer
+customer --> system: Confirm cancellation {cancel}
+deactivate customer
+
+system -> system: Move order to "cancelled" state
+system -> system: Release product reservation
+system -> paymentSystem: Refund payment (UC13) [SR-06]
+activate paymentSystem
+paymentSystem --> system: Refund completed
+deactivate paymentSystem
+
+deactivate system
+
+note right: Main scenario ends successfully
+
+== Extension 2a: Order is already being cooked ==
+system --> customer: Inform customer that order is being cooked, cancellation requires support operator [SR-21]
+deactivate system
+note right: Scenario ends in failure, order remains in "preparing" state
+
+== Extension 2b: Support operator cancels order ==
+customer -> supportOperator: Request cancellation via support
+activate supportOperator
+supportOperator -> system: Request cancellation {cancel}
+activate system
+
+system -> system: Check if order is being cooked
+system -> merchant: Notify merchant about cancellation request [SR-21]
+activate merchant
+merchant --> system: Confirm cancellation
+deactivate merchant
+
+system -> paymentSystem: Refund payment (UC13) [SR-06]
+activate paymentSystem
+paymentSystem --> system: Refund completed
+deactivate paymentSystem
+
+system -> courierSystem: Release assigned courier [SR-28]
+activate courierSystem
+courierSystem --> system: Courier released
+deactivate courierSystem
+
+system -> system: Accrue merchant compensation (UC12) [SR-07]
+system -> system: Move order to "cancelled" state
+system --> supportOperator: Cancellation successful
+deactivate system
+deactivate supportOperator
+@enduml

@@ -1,0 +1,18 @@
+' use case: UC5
+participant ":Delivery platform" as S <<system>>
+
+Customer ->> S: cancelOrder(order: Order)
+alt 2a: merchantAccepted
+    S ->> Customer: informCancellationNotPossible(order: Order)
+    note right: "because order is already being cooked"
+end
+alt 2b: merchantAccepted
+    S ->> Customer: informCancellationRequiresSupport(order: Order)
+    note right: "customer must contact support operator"
+end
+opt 2a: merchantAccepted
+    note left: "outside SSD: 2a - order is being cooked"
+end
+opt 2b: merchantAccepted
+    note left: "outside SSD: 2b - customer contacts support operator"
+end

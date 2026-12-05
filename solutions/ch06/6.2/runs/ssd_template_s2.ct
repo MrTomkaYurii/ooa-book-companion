@@ -1,0 +1,63 @@
+operation cancelOrder(order: Order)
+    event: cancel
+    pre cancel: order.status = OrderStatus::paid
+    effect:
+        set order.status := OrderStatus::cancelled
+        create p : Payment
+        set p.kind := PaymentKind::refund
+        set p.amount := order.total
+        set p.time := DateTime::now()
+        link order.payments += p
+        releaseReservation(order)
+    post cancel: order.status = OrderStatus::cancelled and exists p : Payment | p.kind = PaymentKind::refund and p.amount = order.total and p.time = DateTime::now()
+
+end
+
+operation refundMoney(order: Order)
+    event: after cancellation
+    pre refundMoney: order.status = OrderStatus::cancelled
+    effect:
+        create p : Payment
+        set p.kind := PaymentKind::refund
+        set p.amount := order.total
+        set p.time := DateTime::now()
+        link order.payments += p
+    post refundMoney: exists p : Payment | p.kind = PaymentKind::refund and p.amount = order.total and p.time = DateTime::now()
+
+end
+
+operation informCancellationNotPossible(order: Order)
+    event: 
+    pre informCancellationNotPossible: order.status = OrderStatus::preparing
+    effect:
+        let d := order.delivery
+        if d.courier <> null then
+            unlink d.courier
+        end
+    post informCancellationNotPossible: order.status = OrderStatus::preparing
+
+end
+
+operation informCancellationSuccessful(order: Order)
+    event: 
+    pre informCancellationSuccessful: order.status = OrderStatus::cancelled
+    effect:
+        let d := order.delivery
+        if d.courier <> null then
+            unlink d.courier
+        end
+    post informCancellationSuccessful: order.status = OrderStatus::cancelled
+
+end
+
+operation releaseReservation(order: Order)
+    event: 
+    pre releaseReservation: order.status = OrderStatus::cancelled
+    effect:
+        let d := order.delivery
+        if d.courier <> null then
+            unlink d.courier
+        end
+    post releaseReservation: order.status = OrderStatus::cancelled
+
+end

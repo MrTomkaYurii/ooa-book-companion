@@ -1,0 +1,16 @@
+' use case: UC5
+participant ":Delivery platform" as S <<system>>
+
+Customer ->> S: cancelOrder(order: Order)
+alt 2a: merchantAccepted
+    S ->> Customer: inform("Order is already being cooked. Contact support operator.")
+    note right: failure scenario
+end
+alt 2b: merchantAccepted
+    note left: triggered by support operator
+    SupportOperator ->> S: cancelOrder(order: Order)
+    S ->> S: accrueMerchantCompensation(order: Order)
+    S ->> S: releaseCourier(order: Order)
+    S ->> S: updateOrderStatus(order: Order, status: OrderStatus::cancelled)
+    S ->> Customer: inform("Order cancelled successfully.")
+end

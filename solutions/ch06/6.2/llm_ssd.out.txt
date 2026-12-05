@@ -1,126 +1,117 @@
-== простий, прогін 1: 534 токенів, stop, блоків 1
-   А (SSD з еталонними контрактами): нових зауважень 17: СП1 — 1, СП10 — 1, СП2 — 1, СП4 — 2, СП6 — 12
-      [СП1] ssd_uc5.puml: очікується рівно одна лінія життя системи зі стереотипом «система», знайдено 0
-      [СП10] ssd_uc5.puml: у SSD не зазначено прецедент (коментар «' прецедент: UCn»)
-      [СП2] ssd_uc5.puml: лінія життя «Система» (participant) — внутрішній елемент системи; SSD розглядає систему як чорну скриньку
-      [СП4] contracts_v2.ct: контракт «скасуватиЗамовлення» не відповідає жодному повідомленню SSD
-      [СП4] contracts_v2.ct: контракт «скасуватиОператором» не відповідає жодному повідомленню SSD
-      [СП6] ssd_uc5.puml: «Звертається до оператора підтримки»: повідомлення між «Client» і «SupportOperator» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Нараховує продавцю компенсацію (UC12), звільняє призначеного кур'єра і переводить замовлення в стан «скасовано» (СВ-07, СВ-28)»: повідомлення між «System» і «System» оми
-      [СП6] ssd_uc5.puml: «Обирає скасування замовлення»: повідомлення між «Client» і «System» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Переводить замовлення в стан «скасовано» і знімає резерв товарів»: повідомлення між «System» і «System» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Перевіряє, що замовлення в стані, у якому клієнт може його скасувати (СВ-05)»: повідомлення між «System» і «System» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Повертає кошти клієнту (UC13, точка розширення «після скасування») (СВ-06)»: повідомлення між «System» і «System» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Повідомляє, що замовлення вже готується і скасування можливе лише через оператора підтримки (СВ-21)»: повідомлення між «System» і «Client» оминає лінію життя системи — н
-      [СП6] ssd_uc5.puml: «Підтверджує скасування {скасувати}»: повідомлення між «Client» і «System» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Скасовує замовлення {скасувати}»: повідомлення між «SupportOperator» і «System» оминає лінію життя системи — не є системною подією
-== простий, прогін 2: 562 токенів, stop, блоків 1
-   А (SSD з еталонними контрактами): нових зауважень 17: СП1 — 1, СП10 — 1, СП2 — 1, СП4 — 2, СП6 — 12
-      [СП1] ssd_uc5.puml: очікується рівно одна лінія життя системи зі стереотипом «система», знайдено 0
-      [СП10] ssd_uc5.puml: у SSD не зазначено прецедент (коментар «' прецедент: UCn»)
-      [СП2] ssd_uc5.puml: лінія життя «Система» (participant) — внутрішній елемент системи; SSD розглядає систему як чорну скриньку
-      [СП4] contracts_v2.ct: контракт «скасуватиЗамовлення» не відповідає жодному повідомленню SSD
-      [СП4] contracts_v2.ct: контракт «скасуватиОператором» не відповідає жодному повідомленню SSD
-      [СП6] ssd_uc5.puml: «Замовлення скасовано»: повідомлення між «System» і «Client» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Звертається до оператора підтримки»: повідомлення між «Client» і «SupportOperator» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Нараховує продавцю компенсацію (UC12), звільняє призначеного кур'єра і переводить замовлення в стан «скасовано» (СВ-07, СВ-28)»: повідомлення між «System» і «System» оми
-      [СП6] ssd_uc5.puml: «Обирає скасування замовлення»: повідомлення між «Client» і «System» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Переводить замовлення в стан «скасовано» і знімає резерв товарів»: повідомлення між «System» і «System» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Перевіряє, що замовлення в стані, у якому клієнт може його скасувати (СВ-05)»: повідомлення між «System» і «System» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Повертає кошти клієнту (UC13, точка розширення «після скасування») (СВ-06)»: повідомлення між «System» і «System» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Повідомляє, що замовлення вже готується і скасування можливе лише через оператора підтримки (СВ-21)»: повідомлення між «System» і «Client» оминає лінію життя системи — н
-      [СП6] ssd_uc5.puml: «Підтверджує скасування {скасувати}»: повідомлення між «Client» і «System» оминає лінію життя системи — не є системною подією
-== простий, прогін 3: 539 токенів, stop, блоків 1
-   А (SSD з еталонними контрактами): нових зауважень 19: СП1 — 1, СП10 — 1, СП2 — 1, СП4 — 2, СП6 — 14
-      [СП1] ssd_uc5.puml: очікується рівно одна лінія життя системи зі стереотипом «система», знайдено 0
-      [СП10] ssd_uc5.puml: у SSD не зазначено прецедент (коментар «' прецедент: UCn»)
-      [СП2] ssd_uc5.puml: лінія життя «Система» (participant) — внутрішній елемент системи; SSD розглядає систему як чорну скриньку
-      [СП4] contracts_v2.ct: контракт «скасуватиЗамовлення» не відповідає жодному повідомленню SSD
-      [СП4] contracts_v2.ct: контракт «скасуватиОператором» не відповідає жодному повідомленню SSD
-      [СП6] ssd_uc5.puml: «Звертається до оператора підтримки»: повідомлення між «Client» і «Support» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Звільняє призначеного кур'єра (СВ-28)»: повідомлення між «System» і «System» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Нараховує продавцю компенсацію (UC12) (СВ-07)»: повідомлення між «System» і «System» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Обирає скасування замовлення»: повідомлення між «Client» і «System» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Переводить замовлення в стан «скасовано» і знімає резерв товарів»: повідомлення між «System» і «System» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Переводить замовлення в стан «скасовано»»: повідомлення між «System» і «System» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Перевіряє, що замовлення в стані, у якому клієнт може його скасувати (СВ-05)»: повідомлення між «System» і «System» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Повертає кошти клієнту (UC13, точка розширення «після скасування») (СВ-06)»: повідомлення між «System» і «System» оминає лінію життя системи — не є системною подією
-      [СП6] ssd_uc5.puml: «Повідомляє, що замовлення вже готується і скасування можливе лише через оператора підтримки (СВ-21)»: повідомлення між «System» і «Client» оминає лінію життя системи — н
-== шаблон, прогін 1: 1057 токенів, stop, блоків 2
-   А (SSD з еталонними контрактами): нових зауважень 10: СП2 — 3, СП4 — 4, СП6 — 1, СП8 — 2
-      [СП2] ssd_uc5.puml: лінія життя «Клієнт» (participant) — внутрішній елемент системи; SSD розглядає систему як чорну скриньку
-      [СП2] ssd_uc5.puml: лінія життя «Оператор підтримки» (participant) — внутрішній елемент системи; SSD розглядає систему як чорну скриньку
-      [СП2] ssd_uc5.puml: лінія життя «Продавець» (participant) — внутрішній елемент системи; SSD розглядає систему як чорну скриньку
-      [СП4] contracts_v2.ct: контракт «скасуватиЗамовлення» не відповідає жодному повідомленню SSD
-      [СП4] contracts_v2.ct: контракт «скасуватиОператором» не відповідає жодному повідомленню SSD
-      [СП4] ssd_uc5.puml: системна операція «підтвердити» не має контракту
-      [СП4] ssd_uc5.puml: системна операція «скасувати» не має контракту
-      [СП6] ssd_uc5.puml: «звернутися до оператора»: повідомлення між «К» і «О» оминає лінію життя системи — не є системною подією
-      [СП8] ssd_uc5.puml: розширення UC5 2а («Тим часом продавець прийняв замовлення в роботу: {продавецьП») не відображене фрагментом і не виключене явно
-      [СП8] ssd_uc5.puml: розширення UC5 2б («Замовлення вже готується, і клієнт звертається до оператора ») не відображене фрагментом і не виключене явно
-   Б (SSD і контракти моделі, сценарії с5, с6) [не враховано розбіжностей лише в назві передумови: 1]: нових зауважень 19: КО1 — 3, КО4 — 2, КО5 — 2, СП11 — 2, СП2 — 3, СП4 — 4, СП6 — 1, СП8 — 2
-      [КО1] contracts_llm.ct: скасуватиЗамовлення: літерал ДатаЧас::значення відсутній у моделі
-      [КО1] contracts_llm.ct: скасуватиОператором: літерал ДатаЧас::значення відсутній у моделі
-      [КО1] contracts_llm.ct: скасуватиОператором: нерозпізнана дія ефекту «встановити замовлення.доставка.курʼєр := null»
-      [КО4] contracts_llm.ct: скасуватиЗамовлення: подія «скасування замовлення» відсутня в автоматі станів
-      [КО4] contracts_llm.ct: скасуватиОператором: подія «скасування замовлення через оператора» відсутня в автоматі станів
-      [КО5] с5_скасування.json: скасуватиЗамовлення: помилка виконання ефекту: невідоме імʼя «Платіж»
-      [КО5] с6_оператор.json: скасуватиОператором: помилка виконання ефекту: невідоме імʼя «Платіж»
-      [СП11] с5_скасування.json: послідовність скасуватиЗамовлення не є допустимою трасою ssd_uc5.puml
-      [СП11] с6_оператор.json: послідовність скасуватиЗамовлення → скасуватиОператором не є допустимою трасою ssd_uc5.puml
-      [СП2] ssd_uc5.puml: лінія життя «Клієнт» (participant) — внутрішній елемент системи; SSD розглядає систему як чорну скриньку
-      [СП2] ssd_uc5.puml: лінія життя «Оператор підтримки» (participant) — внутрішній елемент системи; SSD розглядає систему як чорну скриньку
-      [СП2] ssd_uc5.puml: лінія життя «Продавець» (participant) — внутрішній елемент системи; SSD розглядає систему як чорну скриньку
-      [СП4] contracts_llm.ct: контракт «скасуватиЗамовлення» не відповідає жодному повідомленню SSD
-      [СП4] contracts_llm.ct: контракт «скасуватиОператором» не відповідає жодному повідомленню SSD
-   операції в контрактах моделі: скасуватиЗамовлення, скасуватиОператором
-== шаблон, прогін 2: 1076 токенів, stop, блоків 2
-   А (SSD з еталонними контрактами): нових зауважень 11: СП2 — 1, СП4 — 7, СП8 — 2, СП9 — 1
-      [СП2] ssd_uc5.puml: лінія життя «Клієнт» (participant) — внутрішній елемент системи; SSD розглядає систему як чорну скриньку
-      [СП4] contracts_v2.ct: контракт «скасуватиЗамовлення» не відповідає жодному повідомленню SSD
-      [СП4] contracts_v2.ct: контракт «скасуватиОператором» не відповідає жодному повідомленню SSD
-      [СП4] ssd_uc5.puml: системна операція «звернутися» не має контракту
-      [СП4] ssd_uc5.puml: системна операція «звільнити» не має контракту
-      [СП4] ssd_uc5.puml: системна операція «нарахувати» не має контракту
-      [СП4] ssd_uc5.puml: системна операція «підтвердити» не має контракту
-      [СП4] ssd_uc5.puml: системна операція «скасувати» не має контракту
-      [СП8] ssd_uc5.puml: розширення UC5 2а («Тим часом продавець прийняв замовлення в роботу: {продавецьП») не відображене фрагментом і не виключене явно
-      [СП8] ssd_uc5.puml: розширення UC5 2б («Замовлення вже готується, і клієнт звертається до оператора ») не відображене фрагментом і не виключене явно
-      [СП9] ssd_uc5.puml: «скасувати замовлення (замовлення : Замовлення)»: відповідь (пунктир) від актора до системи — вхідна подія має бути викликом або сигналом
-   Б (SSD і контракти моделі, сценарії с5, с6) [не враховано розбіжностей лише в назві передумови: 1]: нових зауважень 20: КО1 — 1, КО3 — 2, КО4 — 2, КО5 — 2, СП11 — 2, СП2 — 1, СП4 — 7, СП8 — 2, СП9 — 1
-      [КО1] contracts_llm.ct: скасуватиЗамовлення: літерал Платіж::повернення відсутній у моделі
-      [КО3] contracts_llm.ct: скасуватиОператором: новий екземпляр п : Платіж — не встановлено обовʼязковий атрибут «сума» [1]
-      [КО3] contracts_llm.ct: скасуватиОператором: новий екземпляр п : Платіж — не встановлено обовʼязковий атрибут «час» [1]
-      [КО4] contracts_llm.ct: скасуватиЗамовлення: змінює статус на «скасовано», але не вказано подію автомата
-      [КО4] contracts_llm.ct: скасуватиОператором: змінює статус на «скасовано», але не вказано подію автомата
-      [КО5] с5_скасування.json: скасуватиЗамовлення: помилка виконання ефекту: літерал Платіж::повернення відсутній у моделі
-      [КО5] с6_оператор.json: скасуватиОператором: помилка виконання ефекту: змінну «д» не означено в ефекті
-      [СП11] с5_скасування.json: послідовність скасуватиЗамовлення не є допустимою трасою ssd_uc5.puml
-      [СП11] с6_оператор.json: послідовність скасуватиЗамовлення → скасуватиОператором не є допустимою трасою ssd_uc5.puml
-      [СП2] ssd_uc5.puml: лінія життя «Клієнт» (participant) — внутрішній елемент системи; SSD розглядає систему як чорну скриньку
-      [СП4] contracts_llm.ct: контракт «скасуватиЗамовлення» не відповідає жодному повідомленню SSD
-      [СП4] contracts_llm.ct: контракт «скасуватиОператором» не відповідає жодному повідомленню SSD
-      [СП4] ssd_uc5.puml: системна операція «звернутися» не має контракту
-      [СП4] ssd_uc5.puml: системна операція «звільнити» не має контракту
-   операції в контрактах моделі: скасуватиЗамовлення, скасуватиОператором
-== шаблон, прогін 3: 1167 токенів, stop, блоків 2
-   А (SSD з еталонними контрактами): нових зауважень 4: СП4 — 4
-      [СП4] contracts_v2.ct: контракт «скасуватиЗамовлення» не відповідає жодному повідомленню SSD
-      [СП4] contracts_v2.ct: контракт «скасуватиОператором» не відповідає жодному повідомленню SSD
-      [СП4] ssd_uc5.puml: системна операція «підтвердити» не має контракту
-      [СП4] ssd_uc5.puml: системна операція «скасувати» не має контракту
-   Б (SSD і контракти моделі, сценарії с5, с6) [не враховано розбіжностей лише в назві передумови: 1]: нових зауважень 13: КО1 — 1, КО3 — 2, КО4 — 2, КО5 — 1, КО7 — 1, СП11 — 2, СП4 — 4
-      [КО1] contracts_llm.ct: скасуватиЗамовлення: літерал Платіж::повернення відсутній у моделі
-      [КО3] contracts_llm.ct: скасуватиЗамовленняОператором: новий екземпляр п : Платіж — не встановлено обовʼязковий атрибут «сума» [1]
-      [КО3] contracts_llm.ct: скасуватиЗамовленняОператором: новий екземпляр п : Платіж — не встановлено обовʼязковий атрибут «час» [1]
-      [КО4] contracts_llm.ct: скасуватиЗамовлення: змінює статус на «скасовано», але не вказано подію автомата
-      [КО4] contracts_llm.ct: скасуватиЗамовленняОператором: змінює статус на «скасовано», але не вказано подію автомата
-      [КО5] с5_скасування.json: скасуватиЗамовлення: помилка виконання ефекту: літерал Платіж::повернення відсутній у моделі
-      [КО7] с6_оператор.json: операція «скасуватиОператором» не має контракту — виконання неможливе
-      [СП11] с5_скасування.json: послідовність скасуватиЗамовлення не є допустимою трасою ssd_uc5.puml
-      [СП11] с6_оператор.json: послідовність скасуватиЗамовлення → скасуватиОператором не є допустимою трасою ssd_uc5.puml
-      [СП4] contracts_llm.ct: контракт «скасуватиЗамовлення» не відповідає жодному повідомленню SSD
-      [СП4] contracts_llm.ct: контракт «скасуватиЗамовленняОператором» не відповідає жодному повідомленню SSD
-      [СП4] ssd_uc5.puml: системна операція «підтвердити» не має контракту
-      [СП4] ssd_uc5.puml: системна операція «скасувати» не має контракту
-   операції в контрактах моделі: скасуватиЗамовлення, скасуватиЗамовленняОператором
+[llm] ssd_simple_s1: 195 tokens, 9.7 s
+== simple, run 1: 195 tokens, stop, blocks 1
+   A (SSD with the reference contracts): new remarks 17: SQ1: 1, SQ10: 1, SQ2: 4, SQ3: 1, SQ4: 2, SQ6: 8
+      [SQ1] ssd_uc5.puml: exactly one lifeline with the stereotype "system" is expected, found 0
+      [SQ10] ssd_uc5.puml: the SSD does not name its use case (comment "' use case: UCn")
+      [SQ2] ssd_uc5.puml: lifeline "Courier System" (participant) is an internal element of the system; an SSD treats the system as a black box
+      [SQ2] ssd_uc5.puml: lifeline "Merchant" (participant) is an internal element of the system; an SSD treats the system as a black box
+      [SQ2] ssd_uc5.puml: lifeline "Payment System" (participant) is an internal element of the system; an SSD treats the system as a black box
+      [SQ2] ssd_uc5.puml: lifeline "System" (participant) is an internal element of the system; an SSD treats the system as a black box
+      [SQ3] ssd_uc5.puml: actor "Support Operator" is absent from the use case model
+      [SQ4] contracts_v2.ct: contract "cancelByOperator" matches no message of any SSD
+      [SQ4] contracts_v2.ct: contract "cancelOrder" matches no message of any SSD
+      [SQ6] ssd_uc5.puml: "Cancellation successful": the message between "system" and "customer" bypasses the system lifeline — not a system event
+      [SQ6] ssd_uc5.puml: "Check if order is in "paid" state (SR-05)": the message between "system" and "system" bypasses the system lifeline — not a system event
+      [SQ6] ssd_uc5.puml: "Choose to cancel order": the message between "customer" and "system" bypasses the system lifeline — not a system event
+      [SQ6] ssd_uc5.puml: "Confirm cancellation {cancel}": the message between "customer" and "system" bypasses the system lifeline — not a system event
+      [SQ6] ssd_uc5.puml: "Move order to "cancelled" state": the message between "system" and "system" bypasses the system lifeline — not a system event
+[llm] ssd_simple_s2: 376 tokens, 16.4 s
+== simple, run 2: 376 tokens, stop, blocks 1
+   A (SSD with the reference contracts): new remarks 21: SQ1: 1, SQ10: 1, SQ2: 4, SQ3: 1, SQ4: 2, SQ6: 12
+      [SQ1] ssd_uc5.puml: exactly one lifeline with the stereotype "system" is expected, found 0
+      [SQ10] ssd_uc5.puml: the SSD does not name its use case (comment "' use case: UCn")
+      [SQ2] ssd_uc5.puml: lifeline "Courier System" (participant) is an internal element of the system; an SSD treats the system as a black box
+      [SQ2] ssd_uc5.puml: lifeline "Merchant" (participant) is an internal element of the system; an SSD treats the system as a black box
+      [SQ2] ssd_uc5.puml: lifeline "Payment System" (participant) is an internal element of the system; an SSD treats the system as a black box
+      [SQ2] ssd_uc5.puml: lifeline "System" (participant) is an internal element of the system; an SSD treats the system as a black box
+      [SQ3] ssd_uc5.puml: actor "Support Operator" is absent from the use case model
+      [SQ4] contracts_v2.ct: contract "cancelByOperator" matches no message of any SSD
+      [SQ4] contracts_v2.ct: contract "cancelOrder" matches no message of any SSD
+      [SQ6] ssd_uc5.puml: "Accrue merchant compensation (UC12) [SR-07]": the message between "system" and "system" bypasses the system lifeline — not a system event
+      [SQ6] ssd_uc5.puml: "Cancel order {cancel} [SR-21]": the message between "supportOperator" and "system" bypasses the system lifeline — not a system event
+      [SQ6] ssd_uc5.puml: "Check if order is in cancellable state (SR-05)": the message between "system" and "system" bypasses the system lifeline — not a system event
+      [SQ6] ssd_uc5.puml: "Choose to cancel order": the message between "customer" and "system" bypasses the system lifeline — not a system event
+      [SQ6] ssd_uc5.puml: "Confirm cancellation {cancel}": the message between "customer" and "system" bypasses the system lifeline — not a system event
+[llm] ssd_simple_s3: 452 tokens, 19.3 s
+== simple, run 3: 452 tokens, stop, blocks 1
+   A (SSD with the reference contracts): new remarks 27: SQ1: 1, SQ10: 1, SQ2: 4, SQ3: 1, SQ4: 2, SQ6: 18
+      [SQ1] ssd_uc5.puml: exactly one lifeline with the stereotype "system" is expected, found 0
+      [SQ10] ssd_uc5.puml: the SSD does not name its use case (comment "' use case: UCn")
+      [SQ2] ssd_uc5.puml: lifeline "Courier System" (participant) is an internal element of the system; an SSD treats the system as a black box
+      [SQ2] ssd_uc5.puml: lifeline "Merchant" (participant) is an internal element of the system; an SSD treats the system as a black box
+      [SQ2] ssd_uc5.puml: lifeline "Payment System" (participant) is an internal element of the system; an SSD treats the system as a black box
+      [SQ2] ssd_uc5.puml: lifeline "System" (participant) is an internal element of the system; an SSD treats the system as a black box
+      [SQ3] ssd_uc5.puml: actor "Support Operator" is absent from the use case model
+      [SQ4] contracts_v2.ct: contract "cancelByOperator" matches no message of any SSD
+      [SQ4] contracts_v2.ct: contract "cancelOrder" matches no message of any SSD
+      [SQ6] ssd_uc5.puml: "Accrue merchant compensation (UC12) [SR-07]": the message between "system" and "system" bypasses the system lifeline — not a system event
+      [SQ6] ssd_uc5.puml: "Cancellation successful": the message between "system" and "supportOperator" bypasses the system lifeline — not a system event
+      [SQ6] ssd_uc5.puml: "Check if order is being cooked": the message between "system" and "system" bypasses the system lifeline — not a system event
+      [SQ6] ssd_uc5.puml: "Check if order is in cancellable state (SR-05)": the message between "system" and "system" bypasses the system lifeline — not a system event
+      [SQ6] ssd_uc5.puml: "Choose to cancel order": the message between "customer" and "system" bypasses the system lifeline — not a system event
+[llm] ssd_template_s1: 591 tokens, 27.4 s
+== template, run 1: 591 tokens, stop, blocks 3
+   A (SSD with the reference contracts): new remarks 5: SQ4: 5
+      [SQ4] contracts_v2.ct: contract "cancelByOperator" matches no message of any SSD
+      [SQ4] ssd_uc5.puml: "cancelOrder": argument "order: Order" does not match the contract parameter "order"
+      [SQ4] ssd_uc5.puml: system operation "accrueMerchantCompensation" has no contract
+      [SQ4] ssd_uc5.puml: system operation "releaseCourier" has no contract
+      [SQ4] ssd_uc5.puml: system operation "updateOrderStatus" has no contract
+   B (the model's SSD and contracts, scenarios s5, s6): new remarks 20: CO0: 5, CO1: 3, CO2: 1, CO3: 1, CO4: 1, CO5: 2, CO7: 2, SQ11: 1, SQ4: 4
+      [CO0] contracts_llm.ct: OCL syntax: unexpected element ":"
+      [CO0] contracts_llm.ct: a line outside the effect block: "post order.status = OrderStatus::cancelled"
+      [CO0] contracts_llm.ct: unrecognised line of a contract: "post order.payments->exists(p | p.kind = PaymentKind::refund and p.amount = order.total)"
+      [CO0] contracts_llm.ct: unrecognised line of a contract: "pre order.status = OrderStatus::paid"
+      [CO0] contracts_llm.ct: unrecognised line of a contract: "pre order.status = OrderStatus::preparing"
+      [CO1] contracts_llm.ct: cancelOrder: class "Compensation" is absent from the model
+      [CO1] contracts_llm.ct: cancelOrder: syntax of an expression: extra text after the expression: "("
+      [CO1] contracts_llm.ct: cancelOrder: unrecognised action of the effect "unlink order.delivery.courier"
+      [CO2] contracts_llm.ct: cancelOrder: a contract without postconditions — the change of the system state is not defined
+      [CO3] contracts_llm.ct: cancelOrder: new instance p : Payment — mandatory attribute "time" [1] not set
+      [CO4] contracts_llm.ct: cancelOrder: the preconditions do not restrict the state; the state machine allows "cancel" → "cancelled" only from states created, paid, preparing, ready
+      [CO5] s5_cancel.json: cancelOrder: error while executing the effect: extra text after the expression: "("
+      [CO5] s6_operator.json: cancelOrder: error while executing the effect: extra text after the expression: "("
+      [CO7] s6_operator.json: cancelOrder: a rejection was expected (rejected: R1_customerMayCancel), but all preconditions are true — the contract does not reject the extension of the scenario
+   operations in the model's contracts: cancelOrder, cancelOrder
+[llm] ssd_template_s2: 1046 tokens, 45.9 s
+== template, run 2: 1046 tokens, stop, blocks 2
+   A (SSD with the reference contracts): new remarks 2: SQ4: 2
+      [SQ4] contracts_v2.ct: contract "cancelByOperator" matches no message of any SSD
+      [SQ4] ssd_uc5.puml: "cancelOrder": argument "order: Order" does not match the contract parameter "order"
+   B (the model's SSD and contracts, scenarios s5, s6) [differences only in a precondition name not counted: 1]: new remarks 24: CO0: 5, CO1: 6, CO2: 3, CO3: 2, CO5: 1, CO7: 1, SQ11: 1, SQ4: 5
+      [CO0] contracts_llm.ct: OCL syntax: extra text after the expression: "p"
+      [CO0] contracts_llm.ct: unrecognised line: "end"
+      [CO0] contracts_llm.ct: unrecognised line: "post informCancellationNotPossible: order.status = OrderStatus::preparing"
+      [CO0] contracts_llm.ct: unrecognised line: "post informCancellationSuccessful: order.status = OrderStatus::cancelled"
+      [CO0] contracts_llm.ct: unrecognised line: "post releaseReservation: order.status = OrderStatus::cancelled"
+      [CO1] contracts_llm.ct: cancelOrder: syntax of an expression: extra text after the expression: "("
+      [CO1] contracts_llm.ct: cancelOrder: unrecognised action of the effect "releaseReservation(order)"
+      [CO1] contracts_llm.ct: informCancellationNotPossible: unrecognised action of the effect "if d.courier <> null then"
+      [CO1] contracts_llm.ct: informCancellationSuccessful: unrecognised action of the effect "if d.courier <> null then"
+      [CO1] contracts_llm.ct: refundMoney: syntax of an expression: extra text after the expression: "("
+      [CO1] contracts_llm.ct: releaseReservation: unrecognised action of the effect "if d.courier <> null then"
+      [CO2] contracts_llm.ct: informCancellationNotPossible: a contract without postconditions — the change of the system state is not defined
+      [CO2] contracts_llm.ct: informCancellationSuccessful: a contract without postconditions — the change of the system state is not defined
+      [CO2] contracts_llm.ct: releaseReservation: a contract without postconditions — the change of the system state is not defined
+   operations in the model's contracts: cancelOrder, refundMoney, informCancellationNotPossible, informCancellationSuccessful, releaseReservation
+[llm] ssd_template_s3: 730 tokens, 32.9 s
+== template, run 3: 730 tokens, stop, blocks 2
+   A (SSD with the reference contracts): new remarks 2: SQ4: 2
+      [SQ4] contracts_v2.ct: contract "cancelByOperator" matches no message of any SSD
+      [SQ4] ssd_uc5.puml: "cancelOrder": argument "order: Order" does not match the contract parameter "order"
+   B (the model's SSD and contracts, scenarios s5, s6): new remarks 21: CO0: 7, CO1: 3, CO2: 1, CO3: 3, CO4: 1, CO5: 2, CO7: 2, SQ11: 1, SQ4: 1
+      [CO0] contracts_llm.ct: a line outside the effect block: "post order.status = OrderStatus::cancelled"
+      [CO0] contracts_llm.ct: unrecognised line of a contract: "operation cancelOrderBySupport(order: Order)"
+      [CO0] contracts_llm.ct: unrecognised line of a contract: "post merchant.payments->exists(c | c.kind = PaymentKind::payment and c.amount = Merchant::compensation)"
+      [CO0] contracts_llm.ct: unrecognised line of a contract: "post order.delivery.courier = null"
+      [CO0] contracts_llm.ct: unrecognised line of a contract: "post order.payments->exists(p | p.kind = PaymentKind::refund and p.amount = order.total)"
+      [CO0] contracts_llm.ct: unrecognised line of a contract: "pre order.status = OrderStatus::paid"
+      [CO0] contracts_llm.ct: unrecognised line of a contract: "pre order.status = OrderStatus::preparing"
+      [CO1] contracts_llm.ct: cancelOrder: literal Merchant::compensation is absent from the model
+      [CO1] contracts_llm.ct: cancelOrder: syntax of an expression: extra text after the expression: "("
+      [CO1] contracts_llm.ct: cancelOrder: unrecognised action of the effect "unlink order.delivery.courier"
+      [CO2] contracts_llm.ct: cancelOrder: a contract without postconditions — the change of the system state is not defined
+      [CO3] contracts_llm.ct: cancelOrder: new instance c : Payment — mandatory attribute "time" [1] not set
+      [CO3] contracts_llm.ct: cancelOrder: new instance c : Payment — mandatory link "order" to Order [1] not created
+      [CO3] contracts_llm.ct: cancelOrder: new instance p : Payment — mandatory attribute "time" [1] not set
+   operations in the model's contracts: cancelOrder, cancelOrderBySupport

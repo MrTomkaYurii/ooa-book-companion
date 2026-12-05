@@ -1,0 +1,18 @@
+' use case: UC5
+participant ":Delivery platform" as S <<system>>
+
+Customer ->> S: cancelOrder(order: Order)
+alt 2a: merchantAccepted
+    S --> Customer: informCancellationNotPossible(order: Order)
+    note right: "order is already being cooked"
+end
+opt 2b: merchantAccepted
+    note right: "customer turns to support operator"
+    Customer ->> S: cancelOrder(order: Order)
+    S ->> Customer: informCancellationNotPossible(order: Order)
+end
+opt 4: cancel
+    S ->> Customer: confirmCancellation(order: Order)
+    S ->> Customer: informCancellationSuccessful(order: Order)
+    S ->> Customer: refundMoney(order: Order)
+end

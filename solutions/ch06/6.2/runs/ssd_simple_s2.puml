@@ -1,0 +1,47 @@
+@startuml
+actor "Customer" as customer
+actor "Support Operator" as supportOperator
+participant "System" as system
+participant "Merchant" as merchant
+participant "Payment System" as paymentSystem
+participant "Courier System" as courierSystem
+
+activate customer
+customer -> system: Choose to cancel order
+activate system
+
+system -> system: Check if order is in cancellable state (SR-05)
+note right: Order must be in "paid" state
+
+system --> customer: Show cancellation confirmation
+activate customer
+customer -> system: Confirm cancellation {cancel}
+deactivate customer
+
+system -> system: Move order to "cancelled" state
+system -> system: Release product reservation
+system -> paymentSystem: Refund payment (UC13, after cancellation) [SR-06]
+deactivate system
+
+note right: Main scenario ends successfully
+
+== Extension 2a: Order is already being cooked ==
+system --> customer: Inform that order is being cooked, cancellation requires support operator [SR-21]
+deactivate system
+note right: Scenario ends in failure, order remains in "preparing" state
+
+== Extension 2b: Support operator cancels order ==
+customer -> supportOperator: Request cancellation via support operator
+activate supportOperator
+supportOperator -> system: Cancel order {cancel} [SR-21]
+activate system
+
+system -> system: Accrue merchant compensation (UC12) [SR-07]
+system -> courierSystem: Release assigned courier [SR-28]
+system -> system: Move order to "cancelled" state
+system -> paymentSystem: Refund payment (UC13, after cancellation) [SR-06]
+deactivate system
+deactivate supportOperator
+
+note right: Scenario ends successfully for support operator, order is "cancelled"
+@enduml

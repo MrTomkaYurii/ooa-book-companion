@@ -1,0 +1,35 @@
+operation cancelOrder(order: Order)
+    event: cancel
+    pre order.status = OrderStatus::paid
+    effect:
+        set order.status := OrderStatus::cancelled
+        create p : Payment
+        set p.kind := PaymentKind::refund
+        set p.amount := order.total
+        set p.time := DateTime::now()
+        link order.payments += p
+        unlink order.delivery.courier
+    post order.status = OrderStatus::cancelled
+    post order.payments->exists(p | p.kind = PaymentKind::refund and p.amount = order.total)
+    post order.delivery.courier = null
+
+operation cancelOrderBySupport(order: Order)
+    event: cancel
+    pre order.status = OrderStatus::preparing
+    effect:
+        set order.status := OrderStatus::cancelled
+        create p : Payment
+        set p.kind := PaymentKind::refund
+        set p.amount := order.total
+        set p.time := DateTime::now()
+        link order.payments += p
+        unlink order.delivery.courier
+        create c : Payment
+        set c.kind := PaymentKind::payment
+        set c.amount := Merchant::compensation
+        set c.time := DateTime::now()
+        link merchant.payments += c
+    post order.status = OrderStatus::cancelled
+    post order.payments->exists(p | p.kind = PaymentKind::refund and p.amount = order.total)
+    post order.delivery.courier = null
+    post merchant.payments->exists(c | c.kind = PaymentKind::payment and c.amount = Merchant::compensation)

@@ -1,0 +1,30 @@
+@startuml
+actor "Customer" as customer
+actor "Support Operator" as supportOperator
+participant "System" as system
+participant "Merchant" as merchant
+participant "Payment System" as paymentSystem
+participant "Courier System" as courierSystem
+
+activate customer
+customer -> system: Choose to cancel order
+activate system
+
+system -> system: Check if order is in "paid" state (SR-05)
+note right: If not in "paid" state, cancellation is not allowed
+
+customer -> system: Confirm cancellation {cancel}
+activate system
+
+system -> system: Move order to "cancelled" state
+system -> system: Release product reservation
+system -> paymentSystem: Refund customer (UC13, SR-06)
+activate paymentSystem
+paymentSystem --> system: Refund processed
+deactivate paymentSystem
+
+system --> customer: Cancellation successful
+deactivate system
+deactivate customer
+
+@enduml
