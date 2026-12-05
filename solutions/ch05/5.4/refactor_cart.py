@@ -1,4 +1,8 @@
-"""Завдання 5.4-4. Рефакторинг «Виділити клас» (Кошик) на моделі v4 з перевірками на кожному кроці.
+"""Exercise 5.4-4. The "extract class" refactoring (Cart).
+
+FOR UKRAINIAN TEXT: the glossary check needs the Ukrainian glossary, so the artefacts and output stay Ukrainian.
+
+Завдання 5.4-4. Рефакторинг «Виділити клас» (Кошик) на моделі v4 з перевірками на кожному кроці.
 
   python solutions/ch05/5.4/refactor_cart.py
 
@@ -35,7 +39,7 @@ def write(name, text):
 
 base = {"domain.puml": read(P54 / "domain_v4.puml"), "glossary.csv": read(P54 / "glossary_v3.csv"),
         "requirements.json": read(P54 / "requirements_v5.json"), "rules.ocl": read(P54 / "delivery_v2.ocl"),
-        "uc_specs.md": read(HERE / "uc_specs_v4.md"), "stories.feature": read(HERE / "stories_v3.feature"),
+        "uc_specs.md": read(HERE / "frozen-uk/uc_specs_v4.md"), "stories.feature": read(HERE / "frozen-uk/stories_v3.feature"),
         "order_states.puml": read(P54 / "order_states_v5.puml")}
 new = dict(base)
 new["domain.puml"] = sub(base["domain.puml"], "class Замовлення {\n", """class Кошик {
@@ -106,7 +110,7 @@ def state(files, label):
                "--accepted", P54 / "inconsistency_log.txt")
     gl = tool("glossary_check_uk.py", d / "glossary.csv", d / "req_abs.json", d / "uc_specs.md", d / "stories.feature",
               "--models", d / "domain.puml", d / "order_states.puml")
-    dm = tool("check_domain_model.py", d / "domain.puml")
+    dm = tool("frozen-uk/check_domain_model.py", d / "domain.puml")
     print(f"== {label}")
     print("   check_domain_model: " + dm.strip().splitlines()[-1])
     print("   model_evolution:    " + evo.strip().splitlines()[-1])
@@ -128,7 +132,7 @@ write("domain_v4_base.puml", base["domain.puml"])
 print("== порівняння версій")
 print(tool("model_evolution_uk.py", "diff", OUT / "domain_v4_base.puml", OUT / "domain.puml").rstrip())
 print("== регресія сценаріїв для обох значень спосібОплати (з фільтром передумов із preconditions.py)")
-source = read(HERE / "preconditions.py")
+source = read(HERE / "frozen-uk/preconditions_uk.py")
 scope = {"re": __import__("re")}
 exec(source[source.index("def applicable("):source.index("for value in (")], scope)
 for value in ("картка", "готівка"):

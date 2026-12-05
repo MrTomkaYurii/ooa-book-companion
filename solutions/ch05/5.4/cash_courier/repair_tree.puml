@@ -1,16 +1,16 @@
 @startmindmap
 skinparam monochrome true
 skinparam defaultFontName "Arial"
-* Невідомо, який курʼєр отримав готівку\n(підозра Г3 «Курʼєр — Платіж»)
-** В1. Асоціація Платіж — Курʼєр [0..1]
-*** сумісна; інваріант: готівка ⇒ курʼєр
-*** власність: аналітик
-** В2. Атрибут Платіж.отримувачГотівки : ІдентифікаторКурʼєра [0..1]
-*** сумісна; новий тип даних
-*** для окремих контекстів «Платежі» і «Доставка»
-** В3. Обчислення Платіж → Замовлення → Доставка → Курʼєр
-*** без нових даних
-*** хибно після перепризначення курʼєра
-** В4. Нічого не змінювати (часткова відповідь)
-*** облік готівки поза системою — рішення власника
+* It is unknown which courier received the cash\n(suspected G3 «Courier — Payment»)
+** V1. Association Payment — Courier [0..1]
+*** compatible; invariant: cash ⇒ a courier
+*** owner: the analyst
+** V2. Attribute Payment.cashRecipient : CourierId [0..1]
+*** compatible; a new data type
+*** for separate contexts «Payments» and «Delivery»
+** V3. Derivation Payment → Order → Delivery → Courier
+*** no new data
+*** wrong after the courier is reassigned
+** V4. Change nothing (a partial answer)
+*** cash accounting outside the system — the owner's decision
 @endmindmap
