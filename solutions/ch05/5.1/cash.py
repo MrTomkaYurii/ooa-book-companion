@@ -105,7 +105,7 @@ for code, title, files in (("a", "(а) готівку вилучено", a), ("b
     report = []
     report.append("== glossary_check\n" + tool("glossary_check.py", d / "glossary.csv", d / "requirements.json",
                   d / "uc_specs.md", d / "stories.feature", "--models", d / "domain.puml", d / "order_states.puml"))
-    report.append("== req_check\n" + tool("req_check.py", d / "requirements.json"))
+    report.append("== req_check\n" + tool("req_check_uk.py", d / "requirements.json"))
     values = ["картка", "гаманець"] if code == "a" else ["картка", "готівка"]
     for value in values:
         for kind, f in (("uc", "uc_specs.md"), ("stories", "stories.feature")):

@@ -23,7 +23,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from req_check import VAGUE  # noqa: E402
+from req_check_uk import VAGUE  # noqa: E402
 from req2model import is_verb, is_adj  # noqa: E402
 
 W = r"[А-ЯІЇЄҐа-яіїєґʼ']+"

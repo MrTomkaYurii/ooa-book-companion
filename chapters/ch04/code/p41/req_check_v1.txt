@@ -1,48 +1,48 @@
-Специфікація: Вимоги до платформи замовлення та доставки їжі (ітерація 1), версія 1 (чернетка після нарад із зацікавленими сторонами)
-Системних вимог 18, вимог зацікавлених сторін 8; елементів моделей: класифікаторів 14, атрибутів 27, станів 7, переходів 12, подій 6, обмежень OCL 5
-1. Атрибути вимог
-   [НІ ] без зауважень 15 з 18
-         СВ-05 ДВ7: немає атрибутів: обґрунтування
-         СВ-06 ДВ7: немає атрибутів: верифікація
-         СВ-18 ДВ7: немає атрибутів: батьківська
-2. Мовні критерії (нечіткі терміни)
-   [НІ ] без зауважень 11 з 18
-         СВ-03 ДВ1: нечіткі прислівники й прикметники: «швидко»
-         СВ-07 ДВ1: відкритий перелік: «тощо»
-         СВ-08 ДВ1: нечіткі прислівники й прикметники: «відповідного»
-         СВ-12 ДВ1: суб'єктивна оцінка: «зручною»
-         СВ-13 ДВ1: суб'єктивна оцінка: «високу»
-         СВ-15 ДВ1: нечіткі прислівники й прикметники: «належним»
-         СВ-17 ДВ1: найвищий ступінь: «оптимальний»
-         СВ-17 ДВ1: відкритий перелік: «і т. д.»
-3. Формулювання і шаблон
-   [НІ ] без зауважень 13 з 18
-         СВ-05 ДВ2: слабка модальність або суб'єкт не «система»: «Клієнт може скасувати…»
-         СВ-09 ДВ4: заперечення: вимога каже, чого не робити
-         СВ-14 ДВ5: прихований суб'єкт (пасив) — шаблон не розпізнано
-         СВ-15 ДВ5: прихований суб'єкт (пасив) — шаблон не розпізнано
-         СВ-16 ДВ2: слабка модальність або суб'єкт не «система»: «Продавець може встановити…»
-   розпізнані шаблони EARS: повсюдна — 7; подієва (Коли…) — 5; небажана поведінка (Якщо…, то…) — 1
-4. Одиничність
-   [НІ ] без зауважень 16 з 18
-         СВ-02 ДВ3: кілька дій в одній вимозі: «відхилити оформлення і показати»
-         СВ-08 ДВ3: кілька дій в одній вимозі: «призначити відповідного курʼєра та повідомити»
-5. Вимірюваність вимог якості
-   [НІ ] без зауважень 15 з 18
-         СВ-12 ДВ6: вимога якості без числового критерію
-         СВ-13 ДВ6: вимога якості без числового критерію
-         СВ-14 ДВ6: вимога якості без числового критерію
-6. Трасування до моделей ООА
-   [НІ ] без зауважень 16 з 18
-         СВ-12 ДВ8: немає трасування до моделей
-         СВ-17 ДВ8: посилання на неіснуючий елемент «клас:Маршрут»
-7. Узгодженість з автоматом станів
-   [НІ ] без зауважень 17 з 18
-         СВ-04 ДВ9: у тексті інший час, ніж в автоматі: after(15 хв)
-8. Набір вимог
-   [НІ ] прогалин і порушень набору: 2
-         ДВ10: зацікавлені сторони без вимог: ЗС4 Оператор підтримки, ЗС5 Власник продукту
-         ДВ10: прецеденти без системних вимог: UC5
-9. Зворотне трасування автомата станів (інформативно)
-   [інфо] переходів без жодної вимоги: 4 з 9 (готово->переданоКурʼєру, готово->скасовано, готується->готово, створено->оплачено)
-Підсумок: вимог без зауважень 3 з 18; зауважень 26; ДВ1 — 8, ДВ2 — 2, ДВ3 — 2, ДВ4 — 1, ДВ5 — 2, ДВ6 — 3, ДВ7 — 3, ДВ8 — 2, ДВ9 — 1, ДВ10 — 2
+Specification: Requirements for the food ordering and delivery platform (iteration 1), version 1 (draft after stakeholder meetings)
+System requirements 18, stakeholder requirements 8; model elements: classifiers 14, attributes 27, states 7, transitions 12, events 6, OCL constraints 5
+1. Requirement attributes
+   [NO ] without findings 15 of 18
+         SR-05 RR7: missing attributes: rationale
+         SR-06 RR7: missing attributes: verification
+         SR-18 RR7: missing attributes: parent
+2. Language criteria (vague terms)
+   [NO ] without findings 11 of 18
+         SR-03 RR1: vague adverbs and adjectives: "quickly"
+         SR-07 RR1: open-ended list: "etc."
+         SR-08 RR1: vague adverbs and adjectives: "appropriate"
+         SR-12 RR1: subjective judgement: "convenient"
+         SR-13 RR1: subjective judgement: "high"
+         SR-15 RR1: vague adverbs and adjectives: "proper"
+         SR-17 RR1: superlative: "optimal"
+         SR-17 RR1: open-ended list: "and so on"
+3. Wording and template
+   [NO ] without findings 13 of 18
+         SR-05 RR2: weak modality or the subject is not "the system": "The customer may cancel…"
+         SR-09 RR4: negation: the requirement says what not to do
+         SR-14 RR5: hidden subject (passive) — template not recognised
+         SR-15 RR5: hidden subject (passive) — template not recognised
+         SR-16 RR2: weak modality or the subject is not "the system": "The merchant may set…"
+   recognised EARS patterns: ubiquitous — 7; event-driven (When…) — 5; unwanted behaviour (If…, then…) — 1
+4. Singularity
+   [NO ] without findings 16 of 18
+         SR-02 RR3: several actions in one requirement: "reject the placement and show"
+         SR-08 RR3: several actions in one requirement: "assign an appropriate courier and notify"
+5. Measurability of quality requirements
+   [NO ] without findings 15 of 18
+         SR-12 RR6: quality requirement without a numeric criterion
+         SR-13 RR6: quality requirement without a numeric criterion
+         SR-14 RR6: quality requirement without a numeric criterion
+6. Traceability to the OOA models
+   [NO ] without findings 16 of 18
+         SR-12 RR8: no trace to the models
+         SR-17 RR8: reference to a non-existent element "class:Route"
+7. Consistency with the state machine
+   [NO ] without findings 17 of 18
+         SR-04 RR9: the time in the text differs from the state machine: after(15 min)
+8. Requirement set
+   [NO ] gaps and violations of the set: 2
+         RR10: stakeholders without requirements: SH4 Support operator, SH5 Product owner
+         RR10: use cases without system requirements: UC5
+9. Backward traceability of the state machine (informative)
+   [info] transitions without any requirement: 4 of 9 (created->paid, preparing->ready, ready->cancelled, ready->handedToCourier)
+Summary: requirements without findings 3 of 18; findings 26; RR1 — 8, RR2 — 2, RR3 — 2, RR4 — 1, RR5 — 2, RR6 — 3, RR7 — 3, RR8 — 2, RR9 — 1, RR10 — 2

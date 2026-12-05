@@ -86,7 +86,7 @@ save(HERE / "uc4.out.txt", [
     tool("spec_check.py", "uc", HERE / "uc4_ext.md", REQ4, HERE / "order_states_uc4.puml", *UC)])
 v4b = [B / "requirements_v4b.json", B / "order_states_v4b.puml"]
 save(B / "all.out.txt", [
-    "== req_check", tool("req_check.py", v4b[0]),
+    "== req_check", tool("req_check_uk.py", v4b[0]),
     "== uc_check", tool("uc_check.py", v4b[0], *UC),
     "== spec_check uc", tool("spec_check.py", "uc", B / "uc_specs_v3.md", *v4b, *UC),
     "== spec_check stories", tool("spec_check.py", "stories", B / "stories_v3.feature", *v4b, *UC),

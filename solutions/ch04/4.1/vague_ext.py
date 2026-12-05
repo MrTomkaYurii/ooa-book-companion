@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
-from req_check import VAGUE  # noqa: E402
+from req_check_uk import VAGUE  # noqa: E402
 
 NEW = {  # основа: (регулярний вираз, приклад дефектної вимоги)
     "надійн": (r"надійн\w*", "Система повинна надійно зберігати замовлення."),
@@ -20,7 +20,7 @@ NEW = {  # основа: (регулярний вираз, приклад деф
     "прийнятн": (r"прийнятн\w*", "Система повинна відповідати за прийнятний час."),
 }
 REJECTED = {"мінімальн": r"мінімальн\w*", "доступн": r"доступн\w*"}
-SUITES = ["chapters/ch04/code/p41/requirements_v2.json", "chapters/ch04/code/p42/requirements_v3.json",
+SUITES = ["chapters/ch04/code/frozen-uk/requirements_v2.json", "chapters/ch04/code/p42/requirements_v3.json",
           "chapters/ch04/code/p43/requirements_v4.json", "solutions/ch04/4.1/library/requirements_v2.json"]
 
 
