@@ -1,59 +1,59 @@
-from typing import List, Tuple, Dict, Any, Optional
-from uuid import uuid4
+class Order:
+    def __init__(self, order_id, customer_id, seller_id, lines, total_amount):
+        self.order_id = order_id
+        self.customer_id = customer_id
+        self.seller_id = seller_id
+        self.lines = lines
+        self.total_amount = total_amount
+        self.status = "created"
 
-class Товар:
-    def __init__(self, ід: int, назва: str, ціна_в_копійках: int, продавець_ід: int):
-        self.ід = ід
-        self.назва = назва
-        self.ціна_в_копійках = ціна_в_копійках
-        self.продавець_ід = продавець_ід
 
-class Продавець:
-    def __init__(self, ід: int, назва: str, мінімальна_сума_в_копійках: int):
-        self.ід = ід
-        self.назва = назва
-        self.мінімальна_сума_в_копійках = мінімальна_сума_в_копійках
+class OrderSystem:
+    def __init__(self):
+        self.products = {}
+        self.sellers = {}
+        self.orders = {}
+        self.next_order_id = 1
 
-class Замовлення:
-    def __init__(self, ід: str, клієнт_ід: int, продавець_ід: int, рядки: List[Tuple[int, int]], сума: int):
-        self.ід = ід
-        self.клієнт_ід = клієнт_ід
-        self.продавець_ід = продавець_ід
-        self.рядки = рядки
-        self.сума = сума
-        self.стан = "створено"
+    def add_products(self, products):
+        for product_id, name, price, seller_id in products:
+            self.products[product_id] = {"name": name, "price": price, "seller_id": seller_id}
 
-class Система:
-    def __init__(self, товари: List[Товар], продавці: List[Продавець]):
-        self.товари = {т.ід: т for т in товари}
-        self.продавці = {п.ід: п for п in продавці}
-        self.замовлення = []
-        self.резервування = {}
+    def add_sellers(self, sellers):
+        for seller_id, name, minimum_amount in sellers:
+            self.sellers[seller_id] = {"name": name, "minimum_amount": minimum_amount}
 
-    def оформлення_замовлення(self, клієнт_ід: int, продавець_ід: int, рядки: List[Tuple[int, int]]) -> Замовлення:
-        if клієнт_ід is None:
-            raise ValueError("Клієнт не автентифікований")
-        продавець = self.продавці.get(продавець_ід)
-        if not продавець:
-            raise ValueError("Продавець не знайдений")
-        if not рядки:
-            raise ValueError("Кошик порожній")
-        if not all(т.продавець_ід == продавець_ід for товар_ід, _ in рядки if товар_ід in self.товари):
-            raise ValueError("Товари не належать одному продавцю")
-        загальна_сума = 0
-        for товар_ід, кількість in рядки:
-            товар = self.товари[товар_ід]
-            загальна_сума += товар.ціна_в_копійках * кількість
-        if загальна_сума < продавець.мінімальна_сума_в_копійках:
-            raise ValueError(f"Сума замовлення менша за мінімальну суму продавця: {продавець.мінімальна_сума_в_копійках}")
-        замовлення_ід = str(uuid4())
-        замовлення = Замовлення(замовлення_ід, клієнт_ід, продавець_ід, рядки, загальна_сума)
-        self.замовлення.append(замовлення)
-        for товар_ід, кількість in рядки:
-            self.резервування[(товар_ід, замовлення_ід)] = кількість
-        return замовлення
+    def place_order(self, customer_id, seller_id, lines):
+        if seller_id not in self.sellers:
+            raise ValueError("Seller does not exist")
+        if not self.products:
+            raise ValueError("No products available")
+        if not lines:
+            raise ValueError("No items in the order")
+        if len(set(product["seller_id"] for product_id, quantity in lines for product in [self.products[product_id]])) != 1:
+            raise ValueError("Order contains products from multiple sellers")
+        if seller_id not in self.sellers:
+            raise ValueError("Seller does not exist")
+        seller = self.sellers[seller_id]
+        total_amount = 0
+        for product_id, quantity in lines:
+            if product_id not in self.products:
+                raise ValueError("Product does not exist")
+            product = self.products[product_id]
+            if product["seller_id"] != seller_id:
+                raise ValueError("Product does not belong to the selected seller")
+            total_amount += product["price"] * quantity
+        if total_amount < seller["minimum_amount"]:
+            raise ValueError(f"Order amount must be at least {seller['minimum_amount']} kopiykas")
+        order_id = self.next_order_id
+        self.next_order_id += 1
+        order = Order(order_id, customer_id, seller_id, lines, total_amount)
+        self.orders[order_id] = order
+        return order
 
-def створити_систему(товари: List[Tuple[int, str, int, int]], продавці: List[Tuple[int, str, int]]) -> Система:
-    товари_об'єкти = [Товар(ід, назва, ціна_в_копійках, продавець_ід) for ід, назва, ціна_в_копійках, продавець_ід in товари]
-    продавці_об'єкти = [Продавець(ід, назва, мінімальна_сума_в_копійках) for ід, назва, мінімальна_сума_в_копійках in продавці]
-    return Система(товари_об'єкти, продавці_об'єкти)
+
+def create_system(products, sellers):
+    system = OrderSystem()
+    system.add_products(products)
+    system.add_sellers(sellers)
+    return system

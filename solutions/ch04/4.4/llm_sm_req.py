@@ -55,9 +55,15 @@ def spec_check(kind, text_file, sm):
 for seed in (1, 2, 3):
     rec = ask(HERE, f"smreq_s{seed}", PROMPT, seed=seed)
     text, aliases = normalize(code_block(rec["content"]))
+    # without an initial transition the state machine cannot be executed: it is added and reported
+    missing = "[*]" + " -->" not in text
+    if missing:
+        text = text.replace("@startuml", "@startuml\n[*] --> created : place", 1)
     sm = HERE / "runs" / f"smreq_s{seed}.puml"
     sm.write_text(text, encoding="utf-8", newline="\n")
     print(f"== run {seed} (aliases expanded {aliases})")
+    if missing:
+        print("   no initial transition in the answer: [*] --> created added for execution")
     for label, kind, f in (("specifications", "uc", P43 / "uc_specs_v2.md"),
                            ("stories", "stories", P43 / "stories_v2.feature")):
         summary, failed = spec_check(kind, f, sm)

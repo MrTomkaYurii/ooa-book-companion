@@ -1,111 +1,130 @@
-[llm] ssd_s1: 564 токенів, 22.2 с
-== прогін 1: рендеринг так
-   учасники: Клієнт; Платіжний провайдер; Система
-   фрагменти: alt Платіж підтверджено; opt Платіж не підтверджено протягом 15 хв; alt Платіж відхилено; loop Повернення до кроку 1; alt Платіж підтверджено; opt Платіж не підтверджено протягом 15 хв
-   3а (відмова провайдера): згадано так; повернення до кроку 1 як loop: так
-   *а (15 хв): час згадано так; скасування так
+[llm] ssd_s1: 288 tokens, 12.5 s
+== run 1: rendering yes
+   participants: Customer; Payment Provider; Merchant; System
+   fragments: alt paymentConfirmed; else; alt payment not confirmed; loop retry; alt paymentConfirmed; break; else; opt after(15 min)
+   3a (provider declines): mentioned yes; return to step 1 as loop: yes
+   *a (15 min): time mentioned yes; cancellation yes
 @startuml
-actor "Клієнт" as Client
-actor "Платіжний провайдер" as PaymentProvider
-participant "Система" as System
+actor Customer
+actor "Payment Provider" as PaymentProvider
+actor "Merchant" as Merchant
+participant "System" as System
 
-Client -> System: Обирає оплату замовлення і спосіб оплати
-System -> PaymentProvider: Передає суму і номер замовлення (без збереження даних картки)
-alt Платіж підтверджено
-    PaymentProvider --> System: Підтверджує платіж
-    System -> System: Переводить замовлення в стан «оплачено»
-    System -> System: Повідомляє продавця
-    System --> Client: Показує підтвердження оплати
-end
-opt Платіж не підтверджено протягом 15 хв
-    note right: {after(15 хв)}
-    System -> System: Скасовує замовлення і знімає резерв товарів
-    System --> Client: Повідомлення про невдачу
-end
-alt Платіж відхилено
-    PaymentProvider --> System: Відхиляє платіж
-    System --> Client: Показує причину відмови
-    loop Повернення до кроку 1
-        Client -> System: Обирає оплату замовлення і спосіб оплати
-        System -> PaymentProvider: Передає суму і номер замовлення (без збереження даних картки)
-        alt Платіж підтверджено
-            PaymentProvider --> System: Підтверджує платіж
-            System -> System: Переводить замовлення в стан «оплачено»
-            System -> System: Повідомляє продавця
-            System --> Client: Показує підтвердження оплати
+activate Customer
+Customer -> System: Choose to pay for order and select payment method
+System -> PaymentProvider: Send amount and order number (no card data stored)
+alt paymentConfirmed
+    PaymentProvider --> System: Confirm payment
+    System -> System: Update order state to "paid"
+    System -> Merchant: Notify merchant
+    System -> Customer: Show payment confirmation
+else
+    alt payment not confirmed
+        PaymentProvider --> System: Decline payment
+        System -> Customer: Show reason for refusal
+        loop retry
+            Customer -> System: Choose to pay for order and select payment method
+            System -> PaymentProvider: Send amount and order number (no card data stored)
+            alt paymentConfirmed
+                PaymentProvider --> System: Confirm payment
+                System -> System: Update order state to "paid"
+                System -> Merchant: Notify merchant
+                System -> Customer: Show payment confirmation
+                break
+            else
+                PaymentProvider --> System: Decline payment
+                System -> Customer: Show reason for refusal
+            end
         end
-        opt Платіж не підтверджено протягом 15 хв
-            note right: {after(15 хв)}
-            System -> System: Скасовує замовлення і знімає резерв товарів
-            System --> Client: Повідомлення про невдачу
+    end
+    opt after(15 min)
+        System -> System: Cancel order and release product reservation
+        System -> Customer: Show order cancellation
+    end
+@enduml
+
+[llm] ssd_s2: 237 tokens, 10.2 s
+== run 2: rendering yes
+   participants: Customer; Payment Provider; Merchant; System
+   fragments: alt paymentConfirmed; else; opt payment not confirmed; loop after(15 min); break; alt payment declined
+   3a (provider declines): mentioned yes; return to step 1 as loop: yes
+   *a (15 min): time mentioned yes; cancellation yes
+@startuml
+actor Customer
+actor "Payment Provider" as PaymentProvider
+actor "Merchant" as Merchant
+participant "System" as System
+
+activate Customer
+Customer -> System: Choose to pay for order and select payment method
+System -> PaymentProvider: Send amount and order number (no card data stored)
+note right: SR-15
+
+alt paymentConfirmed
+    PaymentProvider --> System: Confirm payment
+    System -> System: Move order to "paid" state
+    System -> Merchant: Notify merchant
+    note right: SR-03, SR-20
+    System --> Customer: Show payment confirmation
+else
+    opt payment not confirmed
+        loop after(15 min)
+            System -> System: Cancel order and release product reservation
+            note right: SR-04
+            System --> Customer: Show failure message
+            break
         end
+    end
+    alt payment declined
+        PaymentProvider --> System: Decline payment
+        System --> Customer: Show reason for refusal
+        Customer -> System: Choose to pay for order and select payment method
     end
 end
 @enduml
 
-[llm] ssd_s2: 369 токенів, 14.7 с
-== прогін 2: рендеринг так
-   учасники: Клієнт; Система; Платіжний провайдер
-   фрагменти: alt Платіж підтверджено; opt Платіж не підтверджено протягом 15 хв після оформлення {after(15 хв)}; alt Платіж відхилено
-   3а (відмова провайдера): згадано так; повернення до кроку 1 як loop: ні
-   *а (15 хв): час згадано так; скасування ні
+[llm] ssd_s3: 289 tokens, 12.2 s
+== run 3: rendering yes
+   participants: Customer; Payment Provider; Merchant; System
+   fragments: alt paymentConfirmed; else; alt payment not confirmed; loop; alt paymentConfirmed; break; else; opt after(15 min)
+   3a (provider declines): mentioned yes; return to step 1 as loop: yes
+   *a (15 min): time mentioned yes; cancellation yes
 @startuml
-actor "Клієнт" as Client
-participant "Система" as System
-participant "Платіжний провайдер" as PaymentProvider
+actor Customer
+actor "Payment Provider" as PaymentProvider
+actor "Merchant" as Merchant
+participant "System" as System
 
-Client -> System: Обирає оплату замовлення і спосіб оплати
-System -> PaymentProvider: Передає суму і номер замовлення (без збереження даних картки) [СВ-15]
-
-alt Платіж підтверджено
-    PaymentProvider --> System: Підтверджує платіж {платіжПідтверджено}
-    System -> System: Переводить замовлення в стан «оплачено» [СВ-03, СВ-20]
-    System -> System: Повідомляє продавця
-    System --> Client: Показує підтвердження оплати
-end
-
-opt Платіж не підтверджено протягом 15 хв після оформлення {after(15 хв)}
-    System -> System: Скасує замовлення і знімає резерв товарів [СВ-04]
-    System --> Client: Завершення невдачею
-end
-
-alt Платіж відхилено
-    PaymentProvider --> System: Відхиляє платіж
-    System --> Client: Показує причину відмови
-    System --> Client: Повертається до кроку 1
-end
-@enduml
-
-[llm] ssd_s3: 372 токенів, 14.8 с
-== прогін 3: рендеринг так
-   учасники: Клієнт; Платіжний провайдер; Система
-   фрагменти: alt Платіж підтверджено; opt Платіж не підтверджено протягом 15 хв після оформлення {after(15 хв)}; alt Платіж відхилено
-   3а (відмова провайдера): згадано так; повернення до кроку 1 як loop: ні
-   *а (15 хв): час згадано так; скасування так
-@startuml
-actor "Клієнт" as Client
-actor "Платіжний провайдер" as PaymentProvider
-participant "Система" as System
-
-Client -> System: Обирає оплату замовлення і спосіб оплати
-System -> PaymentProvider: Передає суму і номер замовлення (без збереження даних картки) [СВ-15]
-
-alt Платіж підтверджено
-    PaymentProvider --> System: Підтверджує платіж {платіжПідтверджено}
-    System -> System: Переводить замовлення в стан "оплачено" [СВ-03, СВ-20]
-    System -> System: Повідомляє продавця
-    System --> Client: Показує підтвердження оплати
-end
-
-opt Платіж не підтверджено протягом 15 хв після оформлення {after(15 хв)}
-    System -> System: Скасовує замовлення і знімає резерв товарів [СВ-04]
-    System --> Client: Повідомляє про невдачу
-end
-
-alt Платіж відхилено
-    PaymentProvider --> System: Відхиляє платіж
-    System --> Client: Показує причину відмови
-    System --> Client: Повертається до кроку 1
-end
+activate Customer
+Customer -> System: Choose to pay for order and select payment method
+System -> PaymentProvider: Send amount and order number (no card data stored)
+alt paymentConfirmed
+    PaymentProvider --> System: Confirm payment
+    System -> System: Move order to "paid" state
+    System -> Merchant: Notify merchant
+    System -> Customer: Show payment confirmation
+else
+    alt payment not confirmed
+        PaymentProvider --> System: Decline payment
+        System -> Customer: Show reason for refusal
+        loop
+            Customer -> System: Choose to pay for order and select payment method
+            System -> PaymentProvider: Send amount and order number (no card data stored)
+            alt paymentConfirmed
+                PaymentProvider --> System: Confirm payment
+                System -> System: Move order to "paid" state
+                System -> Merchant: Notify merchant
+                System -> Customer: Show payment confirmation
+                break
+            else
+                PaymentProvider --> System: Decline payment
+                System -> Customer: Show reason for refusal
+            end
+        end
+    end
+    opt after(15 min)
+        System -> System: Cancel order and release product reservation
+        System -> Customer: Show order cancellation
+    end
 @enduml
 

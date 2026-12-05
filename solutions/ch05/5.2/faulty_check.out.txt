@@ -10,9 +10,9 @@ Violations found: 18
   [A1] Order: visibility mark in '+customerId : String'
   [A1] Order: visibility mark in '+number : String'
   [A1] Order: visibility mark in '+status : String'
-  [A1] Payment: visibility mark in '+total : Real'
+  [A1] Payment: visibility mark in '+amount : Real'
+  [A1] Product: visibility mark in '+name : String'
   [A1] Product: visibility mark in '+price : Real'
-  [A1] Product: visibility mark in '+title : String'
   [A2] Order.customer: type 'Customer' is a model class (duplicates an association)
   [A2] Order.customerId: foreign key instead of an association
   [A4] Customer *-- Order: composite multiplicity '0..*' > 1

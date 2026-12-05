@@ -1,22 +1,22 @@
-# UC1 Видати книгу
-Основний сценарій:
-1. Бібліотекар обирає читача і примірник.
-2. Система перевіряє, що читач не має прострочених видач.
-3. Бібліотекар підтверджує видачу.
-4. Система створює видачу в стані «видано» і призначає строк повернення.
-Розширення:
-2а. Читач має прострочену видачу:
-  1. Система забороняє видачу і показує прострочені видачі читача.
+# UC1 Lend book
+Main scenario:
+1. The librarian selects a reader and a copy.
+2. The system checks that the reader has no overdue loans.
+3. The librarian confirms the loan.
+4. The system creates a loan in the "issued" state and sets the due date.
+Extensions:
+2a. The reader has an overdue loan:
+  1. The system forbids the loan and shows the reader's overdue loans.
 
-# UC2 Продовжити видачу
-Основний сценарій:
-1. Читач обирає активну видачу.
-2. Система перевіряє кількість продовжень.
-3. Читач продовжує видачу.
-4. Система переносить строк повернення.
+# UC2 Renew loan
+Main scenario:
+1. The reader selects an active loan.
+2. The system checks the number of renewals.
+3. The reader renews the loan.
+4. The system moves the due date.
 
-# UC3 Повернути книгу
-Основний сценарій:
-1. Читач віддає примірник.
-2. Бібліотекар повертає примірник за інвентарним номером.
-3. Система переводить видачу в стан «повернено».
+# UC3 Return book
+Main scenario:
+1. The reader hands over the copy.
+2. The librarian returns the copy by its inventory number.
+3. The system moves the loan to the "returned" state.

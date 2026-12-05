@@ -1,51 +1,51 @@
-Вхід I1: речень 12; еталон: акторів 4, прецедентів 6, класів 4, атрибутів 7, подій 4
-вид елемента кандидатів  влучних  знайдено  точність  повнота     F1
-актори                2        2    2 з 4       1,00     0,50   0,67
-      пропущено: Завідувач; Поштовий сервіс
-      хибні кандидати (до 12): 
-прецеденти            1        1    1 з 6       1,00     0,17   0,29
-      пропущено: Видати книгу; Нагадати про повернення; Переглянути прострочені видачі; Повернути книгу; Пояснити відмову
-      хибні кандидати (до 12): 
-класи                 4        2    2 з 4       0,50     0,50   0,50
-      пропущено: Видання; Примірник
-      хибні кандидати (до 12): біблі; повер
-атрибути              1        0    0 з 7       0,00     0,00   0,00
-      пропущено: Видання.назва; Видача.датаВидачі; Видача.продовжень; Видача.строкПовернення; Примірник.інвентарнийНомер; Читач.заблокований; Читач.імʼя
-      хибні кандидати (до 12): нову.цьому читачеві
-події                 1        0    0 з 4       0,00     0,00   0,00
-      пропущено: after(14 днів); видати; повернути; продовжити
-      хибні кандидати (до 12): бібліотекар сканує інвентарний номер
-Вхід I2: речень 25; еталон: акторів 4, прецедентів 6, класів 4, атрибутів 7, подій 4
-вид елемента кандидатів  влучних  знайдено  точність  повнота     F1
-актори                5        5    2 з 4       1,00     0,50   0,67
-      пропущено: Завідувач; Поштовий сервіс
-      хибні кандидати (до 12): 
-прецеденти            1        1    1 з 6       1,00     0,17   0,29
-      пропущено: Видати книгу; Нагадати про повернення; Переглянути прострочені видачі; Повернути книгу; Пояснити відмову
-      хибні кандидати (до 12): 
-класи                 7        3    3 з 4       0,43     0,75   0,55
-      пропущено: Видання
-      хибні кандидати (до 12): біблі; повер; прост; строк
-атрибути              1        0    0 з 7       0,00     0,00   0,00
-      пропущено: Видання.назва; Видача.датаВидачі; Видача.продовжень; Видача.строкПовернення; Примірник.інвентарнийНомер; Читач.заблокований; Читач.імʼя
-      хибні кандидати (до 12): нову.цьому читачеві
-події                 7        4    3 з 4       0,57     0,75   0,65
-      пропущено: after(14 днів)
-      хибні кандидати (до 12): Бібліотекар обирає читача і; Читач віддає примірник.; бібліотекар сканує інвентарний номер
-Вхід I3: речень 30; еталон: акторів 4, прецедентів 6, класів 4, атрибутів 7, подій 4
-вид елемента кандидатів  влучних  знайдено  точність  повнота     F1
-актори                7        7    3 з 4       1,00     0,75   0,86
-      пропущено: Поштовий сервіс
-      хибні кандидати (до 12): 
-прецеденти            5        2    2 з 6       0,40     0,33   0,36
-      пропущено: Нагадати про повернення; Переглянути прострочені видачі; Повернути книгу; Пояснити відмову
-      хибні кандидати (до 12): отримати нагадування; переглянути прострочені; повернути примірник
-класи                10        3    3 з 4       0,30     0,75   0,43
-      пропущено: Видання
-      хибні кандидати (до 12): біблі; завід; книгу; номер; повер; прост; строк
-атрибути              1        0    0 з 7       0,00     0,00   0,00
-      пропущено: Видання.назва; Видача.датаВидачі; Видача.продовжень; Видача.строкПовернення; Примірник.інвентарнийНомер; Читач.заблокований; Читач.імʼя
-      хибні кандидати (до 12): нову.цьому читачеві
-події                 7        4    3 з 4       0,57     0,75   0,65
-      пропущено: after(14 днів)
-      хибні кандидати (до 12): Бібліотекар обирає читача і; Читач віддає примірник.; бібліотекар сканує інвентарний номер
+Input I1: sentences 12; reference: actors 4, use cases 6, classes 4, attributes 7, events 4
+element kind candidates relevant     found precision   recall     F1
+actors                3        2    2 of 4       0.67     0.50   0.57
+      missed: Head of library; Mail service
+      false candidates (up to 12): system
+use cases             1        1    1 of 6       1.00     0.17   0.29
+      missed: Explain refusal; Lend book; Remind about return; Return book; Review overdue loans
+      false candidates (up to 12): 
+classes               6        2    2 of 4       0.33     0.50   0.40
+      missed: Copy; Edition
+      false candidates (up to 12): libra; overd; renew; retur
+attributes            2        0    0 of 7       0.00     0.00   0.00
+      missed: Copy.inventoryNumber; Edition.title; Loan.dueDate; Loan.loanDate; Loan.renewals; Reader.blocked; Reader.name
+      false candidates (up to 12): library.head; reader.overdue loans
+events                2        0    0 of 4       0.00     0.00   0.00
+      missed: after(14 days); issue; renew; return
+      false candidates (up to 12): librarian scans an inventory; system rejects a loan
+Input I2: sentences 25; reference: actors 4, use cases 6, classes 4, attributes 7, events 4
+element kind candidates relevant     found precision   recall     F1
+actors                3        2    2 of 4       0.67     0.50   0.57
+      missed: Head of library; Mail service
+      false candidates (up to 12): system
+use cases             1        1    1 of 6       1.00     0.17   0.29
+      missed: Explain refusal; Lend book; Remind about return; Return book; Review overdue loans
+      false candidates (up to 12): 
+classes              10        3    3 of 4       0.30     0.75   0.43
+      missed: Edition
+      false candidates (up to 12): date; libra; loans; numbe; overd; renew; retur
+attributes            2        0    0 of 7       0.00     0.00   0.00
+      missed: Copy.inventoryNumber; Edition.title; Loan.dueDate; Loan.loanDate; Loan.renewals; Reader.blocked; Reader.name
+      false candidates (up to 12): library.head; reader.overdue loans
+events                8        2    2 of 4       0.25     0.50   0.33
+      missed: after(14 days); issue
+      false candidates (up to 12): librarian confirms the loan; librarian scans an inventory; librarian selects a reader; reader hands over the; reader selects an active; system rejects a loan
+Input I3: sentences 30; reference: actors 4, use cases 6, classes 4, attributes 7, events 4
+element kind candidates relevant     found precision   recall     F1
+actors                4        3    3 of 4       0.75     0.75   0.75
+      missed: Mail service
+      false candidates (up to 12): system
+use cases             4        1    1 of 6       0.25     0.17   0.20
+      missed: Explain refusal; Lend book; Remind about return; Return book; Review overdue loans
+      false candidates (up to 12): receive reminder; return copy; review overdue
+classes              13        3    3 of 4       0.23     0.75   0.35
+      missed: Edition
+      false candidates (up to 12): book; date; head; inven; libra; loans; numbe; overd; renew; retur
+attributes            2        0    0 of 7       0.00     0.00   0.00
+      missed: Copy.inventoryNumber; Edition.title; Loan.dueDate; Loan.loanDate; Loan.renewals; Reader.blocked; Reader.name
+      false candidates (up to 12): library.head; reader.overdue loans
+events                8        2    2 of 4       0.25     0.50   0.33
+      missed: after(14 days); issue
+      false candidates (up to 12): librarian confirms the loan; librarian scans an inventory; librarian selects a reader; reader hands over the; reader selects an active; system rejects a loan

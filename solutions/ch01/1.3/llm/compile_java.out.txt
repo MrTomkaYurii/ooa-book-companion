@@ -1,5 +1,5 @@
-java_1: не компілюється, помилок 10: р.136: kopійки cannot be resolved to a variable; р.215: The method оформити() is undefined for the type Замовлення; р.248: oplата cannot be resolved to a variable
-java_2: не компілюється, помилок 8: р.87: The field Гроші.копійки is not visible; р.87: The field Гроші.копійки is not visible; р.204: The final field Замовлення.статус cannot be assigned
-java_3: не компілюється, помилок 3: р.84: suma cannot be resolved; р.158: kopійки cannot be resolved to a variable; р.228: The method оформити() is undefined for the type Замовлення
-java_4: не компілюється, помилок 4: р.32: The method add(BigDecimal) in the type BigDecimal is not applicable for the arguments (Гроші); р.90: The method копійки() is undefined for the type Гроші; р.90: The method копійки() is undefined for the type Гроші
-java_5: не компілюється, помилок 2: р.138: The final field UMLModelImplementation.Замовлення.статус cannot be assigned; р.225: No enclosing instance of type UMLModelImplementation is accessible. Must qualify the allocation with an enclosing instance of type UMLModelImplementation (e.g. x.new A() where x is an instance of UMLModelImplementation).
+java_1: does not compile, errors: 2: line 84: The method compareTo(Money) is undefined for the type Money; line 149: The final field Order.status cannot be assigned
+java_2: does not compile, errors: 1: line 112: The method divide(int) is undefined for the type UMLModel.Money
+java_3: does not compile, errors: 1: line 91: The method compareTo(UMLModel.Money) is undefined for the type UMLModel.Money
+java_4: does not compile, errors: 2: line 23: The final field Order.status cannot be assigned; line 88: The method compareTo(Money) is undefined for the type Money
+java_5: does not compile, errors: 9: line 95: The final field UMLModelImplementation.Order.status cannot be assigned; line 99: The method of(int, String) is undefined for the type UMLModelImplementation.Money; line 129: The method compareTo(UMLModelImplementation.Money) is undefined for the type UMLModelImplementation.Money

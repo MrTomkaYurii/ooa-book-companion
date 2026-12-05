@@ -1,11 +1,13 @@
+Total for order 1024: Money(38500 UAH)
 Traceback (most recent call last):
-  File "<runs>\py_5.py", line 248, in <module>
+  File "<runs>\py_5.py", line 204, in <module>
     main()
     ~~~~^^
-  File "<runs>\py_5.py", line 215, in main
-    print(f"Сума замовлення: {замовлення.сума()}")
-                              ~~~~~~~~~~~~~~~^^
-  File "<runs>\py_5.py", line 194, in сума
-    return sum(позиція.сума() for позиція in self.позиції)
-           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: unsupported operand type(s) for +: 'int' and 'Гроші'
+  File "<runs>\py_5.py", line 173, in main
+    amount_due_with_discount = order.amount_due(threshold_discount)
+  File "<runs>\py_5.py", line 148, in amount_due
+    discount = r.discount(total)
+  File "<runs>\py_5.py", line 70, in discount
+    if total >= self.threshold:
+       ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '>=' not supported between instances of 'Money' and 'Money'

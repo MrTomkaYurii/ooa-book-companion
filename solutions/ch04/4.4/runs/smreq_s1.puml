@@ -1,26 +1,36 @@
 @startuml
-stateDiagram
-    [*] --> створено : оформлення замовлення
-    створено --> оплачено : платіжПідтверджено / зарезервуватиТовари
-    створено --> скасовано : скасувати / зняттяРезерву
-    оплачено --> готується : продавецьПрийняв / повідомитиПродавця
-    оплачено --> скасовано : скасувати / повернутиКошти
-    готується --> готово : продавецьПозначивГотовим
-    готово --> переданоКурʼєру : курʼєрЗабрав / повідомитиКлієнта
-    переданоКурʼєру --> доставлено : підтвердитиДоставку / зафіксуватиЧасДоставки
-    готується --> скасовано : скасувати [оператор підтримки] / компенсуватиПродавцю
-    готово --> скасовано : скасувати [оператор підтримки] / компенсуватиПродавцю
-    створено --> скасовано : after(15 хв) / зняттяРезерву
-    state створено : entry / зарезервуватиТовари
-    state створено : exit / зняттяРезерву
-    state оплачено : entry / повідомитиКлієнта
-    state оплачено : exit / повідомитиКлієнта
-    state готується : entry / призначитиКурʼєра
-    state готується : exit / звільнитиКухню
-    state переданоКурʼєру : entry / повідомитиКлієнта
-    state переданоКурʼєру : exit / повідомитиКлієнта
-    state доставлено : entry / повідомитиКлієнта
-    state доставлено : exit / повідомитиКлієнта
-    state скасовано : entry / повідомитиКлієнта
-    state скасовано : exit / повідомитиКлієнта
+[*] --> created : place
+state created : entry / reserveProducts
+state paid
+state preparing
+state ready
+state handedToCourier
+state delivered
+state cancelled
+
+created --> paid : paymentConfirmed / notifyCustomer
+created --> cancelled : cancel / refundMoney
+created --> cancelled : after(15 min) [order.amount < merchant.minimumOrder] / refundMoney
+created --> cancelled : after(15 min) [order.amount >= merchant.minimumOrder] / releaseReservation
+
+paid --> preparing : merchantAccepted / notifyMerchant
+paid --> cancelled : cancel / refundMoney
+paid --> cancelled : after(15 min) / refundMoney
+
+preparing --> ready : merchantMarkedReady
+preparing --> cancelled : cancel [by support] / compensateMerchant
+state preparing : defer / courierPickedUp
+
+ready --> handedToCourier : courierPickedUp / notifyCustomer
+ready --> cancelled : cancel [by support] / compensateMerchant
+
+handedToCourier --> delivered : confirmDelivery / notifyCustomer
+handedToCourier --> delivered : after(15 min) / notifyCustomer
+
+state delivered : entry / recordDeliveryTime
+state cancelled : entry / releaseKitchen
+state created : entry / showMinimumOrder [order.amount < merchant.minimumOrder]
+
+created --> cancelled : after(15 min) [order.amount >= merchant.minimumOrder] / releaseReservation
+created --> cancelled : after(15 min) [order.amount < merchant.minimumOrder] / refundMoney
 @enduml

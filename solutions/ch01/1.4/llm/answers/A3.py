@@ -1,58 +1,71 @@
-class Товар:
-    def __init__(self, ід, назва, ціна_в_копійках, продавець_ід):
-        self.ід = ід
-        self.назва = назва
-        self.ціна_в_копійках = ціна_в_копійках
-        self.продавець_ід = продавець_ід
+class Order:
+    def __init__(self, order_id, customer_id, seller_id, lines, total_amount, delivery_address):
+        self.order_id = order_id
+        self.customer_id = customer_id
+        self.seller_id = seller_id
+        self.lines = lines
+        self.total_amount = total_amount
+        self.delivery_address = delivery_address
+        self.status = "created"
 
-class Продавець:
-    def __init__(self, ід, назва, мінімальна_сума_в_копійках):
-        self.ід = ід
-        self.назва = назва
-        self.мінімальна_сума_в_копійках = мінімальна_сума_в_копійках
 
-class Замовлення:
-    def __init__(self, ід, клієнт_ід, продавець_ід, рядки, сума, стан="створено"):
-        self.ід = ід
-        self.клієнт_ід = клієнт_ід
-        self.продавець_ід = продавець_ід
-        self.рядки = рядки
-        self.сума = сума
-        self.стан = стан
+class OrderSystem:
+    def __init__(self, products, sellers):
+        self.products = {pid: (name, price, sid) for pid, name, price, sid in products}
+        self.sellers = {sid: (name, min_amount) for sid, name, min_amount in sellers}
+        self.orders = {}
+        self.next_order_id = 1
 
-class Система:
-    def __init__(self, товари, продавці):
-        self.товари = {т.ід: т for т in товари}
-        self.продавці = {п.ід: п for п in продавці}
-        self.замовлення = []
-        self.останній_ід_замовлення = 0
+    def place_order(self, customer_id, seller_id, lines):
+        if seller_id not in self.sellers:
+            raise ValueError("Seller does not exist")
+        if not lines:
+            raise ValueError("No items in order")
+        if seller_id not in self.sellers:
+            raise ValueError("Invalid seller ID")
+        if not self._is_customer_authenticated(customer_id):
+            raise ValueError("Customer is not authenticated")
+        if not self._has_products_of_one_seller(lines):
+            raise ValueError("Cart contains products from multiple sellers")
 
-    def оформити_замовлення(self, клієнт_ід, продавець_ід, рядки):
-        if not рядки:
-            raise ValueError("Рядки замовлення не можуть бути порожніми")
-        продавець = self.продавці.get(продавець_ід)
-        if not продавець:
-            raise ValueError("Продавця не знайдено")
-        if продавець.мінімальна_сума_в_копійках <= 0:
-            raise ValueError("Мінімальна сума продавця не може бути меншою за 0")
-        сума = 0
-        for товар_ід, кількість in рядки:
-            товар = self.товари.get(товар_ід)
-            if not товар or товар.продавець_ід != продавець_ід:
-                raise ValueError("Товари мають належати тільки одному продавцю")
-            сума += товар.ціна_в_копійках * кількість
-        if сума < продавець.мінімальна_сума_в_копійках:
-            raise ValueError(f"Сума замовлення має бути не меншою ніж {продавець.мінімальна_сума_в_копійках} копійок")
-        self.останній_ід_замовлення += 1
-        замовлення = Замовлення(
-            ід=self.останній_ід_замовлення,
-            клієнт_ід=клієнт_ід,
-            продавець_ід=продавець_ід,
-            рядки=рядки,
-            сума=сума
-        )
-        self.замовлення.append(замовлення)
-        return замовлення
+        total_amount = 0
+        product_ids = set()
+        for pid, quantity in lines:
+            if pid not in self.products:
+                raise ValueError("Product does not exist")
+            _, price, sid = self.products[pid]
+            if sid != seller_id:
+                raise ValueError("Product belongs to a different seller")
+            product_ids.add(pid)
+            total_amount += price * quantity
 
-def створити_систему(товари, продавці):
-    return Система(товари, продавці)
+        min_amount = self.sellers[seller_id][1]
+        if total_amount < min_amount:
+            raise ValueError(f"Order amount is less than the minimum required amount of {min_amount} kopiykas")
+
+        order_id = self.next_order_id
+        self.next_order_id += 1
+        delivery_address = "Default delivery address"  # [SR-01]
+
+        order = Order(order_id, customer_id, seller_id, lines, total_amount, delivery_address)
+        self.orders[order_id] = order
+
+        return order
+
+    def _is_customer_authenticated(self, customer_id):
+        # Placeholder for authentication logic
+        return True
+
+    def _has_products_of_one_seller(self, lines):
+        seller_id = None
+        for pid, _ in lines:
+            _, _, sid = self.products[pid]
+            if seller_id is None:
+                seller_id = sid
+            elif seller_id != sid:
+                return False
+        return True
+
+
+def create_system(products, sellers):
+    return OrderSystem(products, sellers)

@@ -1,25 +1,26 @@
-[llm] smreq_s1: 604 токенів, 24.8 с
-== прогін 1 (псевдонімів розгорнуто 0)
-   специфікації: сценаріїв 16, успішних 15; поза автоматом 0
-      [НІ ] UC7 1а: курʼєрЗабрав: ВІДКИНУТО в «готується» → продавецьПозначивГотовим: готується → готово
-   історії: сценаріїв 7, успішних 4; поза автоматом 2
-      [НІ ] US-03 платіж підтверджено: платіжПідтверджено: створено → оплачено
-      [НІ ] US-06 продавець отримує компенсацію: скасувати: ВІДКИНУТО в «готується»
-      [НІ ] US-08 відкладене підтвердження спрацьовує після готовності: курʼєрЗабрав: ВІДКИНУТО в «готується» → продавецьПозначивГотовим: готується → готово
-[llm] smreq_s2: 538 токенів, 21.4 с
-== прогін 2 (псевдонімів розгорнуто 0)
-   специфікації: сценаріїв 16, успішних 15; поза автоматом 0
-      [НІ ] UC7 1а: курʼєрЗабрав: відкладено в «готується» → продавецьПозначивГотовим: готується → готово
-   історії: сценаріїв 7, успішних 5; поза автоматом 2
-      [НІ ] US-03 платіж підтверджено: платіжПідтверджено: створено → оплачено
-      [НІ ] US-08 відкладене підтвердження спрацьовує після готовності: курʼєрЗабрав: відкладено в «готується» → продавецьПозначивГотовим: готується → готово
-[llm] smreq_s3: 462 токенів, 18.7 с
-== прогін 3 (псевдонімів розгорнуто 0)
-   специфікації: сценаріїв 16, успішних 15; поза автоматом 0
-      [НІ ] UC7 1а: курʼєрЗабрав: ВІДКИНУТО в «готується» → продавецьПозначивГотовим: готується → готово
-   історії: сценаріїв 7, успішних 5; поза автоматом 2
-      [НІ ] US-03 платіж підтверджено: платіжПідтверджено: створено → оплачено
-      [НІ ] US-08 відкладене підтвердження спрацьовує після готовності: курʼєрЗабрав: ВІДКИНУТО в «готується» → продавецьПозначивГотовим: готується → готово
-== Еталон order_states_v4.puml
-   специфікації: сценаріїв 16, успішних 16; поза автоматом 0
-   історії: сценаріїв 8, успішних 8; поза автоматом 2
+== run 1 (aliases expanded 0)
+   no initial transition in the answer: [*] --> created added for execution
+   specifications: scenarios 16, successful 15; outside the state machine 0
+      [NO ] UC2 *a: after(15 min): DISCARDED in "created"
+   stories: scenarios 6, successful 3; outside the state machine 2
+      [NO ] US-03 the payment is confirmed: paymentConfirmed: created → paid
+      [NO ] US-04 the order is not paid in time: after(15 min): DISCARDED in "created"
+      [NO ] US-06 the merchant receives compensation: cancel: DISCARDED in "preparing"
+== run 2 (aliases expanded 0)
+   no initial transition in the answer: [*] --> created added for execution
+   specifications: scenarios 16, successful 14; outside the state machine 0
+      [NO ] UC2 *a: after(15 min): DISCARDED in "created"
+      [NO ] UC7 1a: courierPickedUp: DISCARDED in "preparing" → merchantMarkedReady: preparing → ready
+   stories: scenarios 7, successful 5; outside the state machine 2
+      [NO ] US-04 the order is not paid in time: after(15 min): DISCARDED in "created"
+      [NO ] US-08 the deferred confirmation takes effect after the order is ready: courierPickedUp: DISCARDED in "preparing" → merchantMarkedReady: preparing → ready
+== run 3 (aliases expanded 0)
+   no initial transition in the answer: [*] --> created added for execution
+   specifications: scenarios 16, successful 15; outside the state machine 0
+      [NO ] UC7 1a: courierPickedUp: DISCARDED in "preparing" → merchantMarkedReady: preparing → ready
+   stories: scenarios 3, successful 1; outside the state machine 2
+      [NO ] US-01 the order is created and the products are reserved: place: [*] → created
+      [NO ] US-08 the deferred confirmation takes effect after the order is ready: courierPickedUp: DISCARDED in "preparing" → merchantMarkedReady: preparing → ready
+== Reference order_states_v4.puml
+   specifications: scenarios 16, successful 16; outside the state machine 0
+   stories: scenarios 8, successful 8; outside the state machine 2

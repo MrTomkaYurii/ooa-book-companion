@@ -1,25 +1,33 @@
 @startuml
-stateDiagram
-    [*] --> створено
-    створено --> оплачено : платіжПідтверджено / зарезервуватиТовари
-    створено --> скасовано : скасувати / зняттяРезерву
-    оплачено --> готується : продавецьПрийняв / повідомитиПродавця
-    оплачено --> скасовано : скасувати / повернутиКошти
-    готується --> готово : продавецьПозначивГотовим
-    готово --> переданоКурʼєру : курʼєрЗабрав / повідомитиКлієнта
-    переданоКурʼєру --> доставлено : підтвердитиДоставку / звільнитиКухню
-    створено --> скасовано : after(15 хв) / зняттяРезерву
-    готується --> скасовано : скасувати / компенсуватиПродавцю
-    готово --> скасовано : скасувати / компенсуватиПродавцю
-    state створено : entry / зарезервуватиТовари
-    state створено : exit / зняттяРезерву
-    state оплачено : entry / повідомитиКлієнта
-    state оплачено : exit / повідомитиКлієнта
-    state готується : entry / призначитиКурʼєра
-    state готово : entry / повідомитиКлієнта
-    state переданоКурʼєру : entry / повідомитиКлієнта
-    state доставлено : entry / повідомитиКлієнта
-    state скасовано : entry / повідомитиКлієнта
-    state готується : defer / курʼєрЗабрав
-    state готово : defer / курʼєрЗабрав
+[*] --> created : place
+state created : entry / reserveProducts
+state paid
+state preparing
+state ready
+state handedToCourier
+state delivered
+state cancelled
+
+created --> paid : paymentConfirmed / notifyMerchant
+created --> cancelled : cancel / refundMoney
+created --> cancelled : after(15 min) [order not paid] / refundMoney
+
+paid --> preparing : merchantAccepted / assignCourier
+paid --> cancelled : cancel / refundMoney
+paid --> cancelled : after(15 min) [order not prepared] / refundMoney, compensateMerchant
+
+preparing --> ready : merchantMarkedReady / releaseReservation
+preparing --> cancelled : cancel [by support] / refundMoney, compensateMerchant
+
+ready --> handedToCourier : courierPickedUp / notifyCustomer
+ready --> cancelled : cancel [by support] / refundMoney, compensateMerchant
+
+handedToCourier --> delivered : confirmDelivery / notifyCustomer, releaseKitchen
+
+created --> cancelled : cancel / refundMoney
+paid --> cancelled : cancel / refundMoney
+preparing --> cancelled : defer / cancel
+ready --> cancelled : defer / cancel
+
+state cancelled : exit / notifyCustomer
 @enduml

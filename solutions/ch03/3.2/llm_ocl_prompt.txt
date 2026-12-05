@@ -1,94 +1,93 @@
-Запиши мовою OCL 2.4 інваріанти для пʼяти бізнес-правил платформи замовлення й доставки їжі.
-R1. У кожному замовленні є принаймні одна позиція.
-R2. Кількість у кожній позиції замовлення більша за нуль.
-R3. Сума замовлення (кількість × ціна за всіма позиціями) не менша за мінімальну суму продавця.
-R4. Якщо в доставки вказано фактичний час, то для неї призначено курʼєра.
-R5. У замовленні немає двох позицій з тим самим товаром.
-Формат: кожен інваріант окремо у вигляді
-context <Клас> inv <R1..R5>: <вираз>
-Відповідь — лише ці інваріанти в одному блоці ```, без пояснень.
+Write OCL 2.4 invariants for five business rules of a food ordering and delivery platform.
+R1. Every order has at least one item.
+R2. The quantity in every order item is greater than zero.
+R3. The order total (quantity x price over all items) is not less than the merchant's minimum order.
+R4. If a delivery has an actual time, a courier is assigned to it.
+R5. An order has no two items with the same product.
+Format: each invariant separately in the form
+context <Class> inv <R1..R5>: <expression>
+Answer with these invariants only in a single ``` block, without explanations.
 
-Модель:
+Model:
 @startuml
-class Клієнт {
-  імʼя : String
-  телефон : String
+class Customer {
+  name : String
+  phone : String
 }
-class Замовлення {
-  номер : String
-  створено : ДатаЧас
-  статус : СтатусЗамовлення
-  сума : Real
+class Order {
+  number : String
+  created : DateTime
+  status : OrderStatus
+  total : Real
 }
-class ПозиціяЗамовлення {
-  кількість : Integer
-  ціна : Real
+class OrderItem {
+  qty : Integer
+  price : Real
 }
-class Товар {
-  назва : String
-  ціна : Real
+class Product {
+  name : String
+  price : Real
 }
-class Продавець {
-  назва : String
-  адреса : Адреса
-  мінімальнаСума : Real
+class Merchant {
+  name : String
+  address : Address
+  minOrder : Real
 }
-class Платіж {
-  сума : Real
-  час : ДатаЧас
-  спосіб : СпосібОплати
+class Payment {
+  amount : Real
+  time : DateTime
+  method : PaymentMethod
 }
-class Доставка {
-  адреса : Адреса
-  плановийЧас : ДатаЧас
-  фактичнийЧас : ДатаЧас [0..1]
+class Delivery {
+  address : Address
+  plannedTime : DateTime
+  actualTime : DateTime [0..1]
 }
-class Курʼєр {
-  імʼя : String
-  транспорт : Транспорт
+class Courier {
+  name : String
+  transport : VehicleType
 }
-enum СтатусЗамовлення {
-  створено
-  оплачено
-  готується
-  переданоКурʼєру
-  доставлено
-  скасовано
+enum OrderStatus {
+  created
+  paid
+  preparing
+  handedToCourier
+  delivered
+  cancelled
 }
-enum Транспорт {
-  пішки
-  велосипед
-  автомобіль
+enum VehicleType {
+  foot
+  bicycle
+  car
 }
-enum СпосібОплати {
-  картка
-  готівка
-  гаманець
+enum PaymentMethod {
+  card
+  cash
+  wallet
 }
-class Адреса {
-  місто : String
-  вулиця : String
-  будинок : String
+class Address {
+  city : String
+  street : String
+  building : String
 }
-class ДатаЧас {
-  значення : String
-  значення : String
+class DateTime {
+  value : String
 }
-' асоціації: клас.роль : ціль [кратність]
-' Клієнт.замовлення : Замовлення [0..*]
-' Замовлення.клієнт : Клієнт [1..1]
-' Замовлення.продавець : Продавець [1..1]
-' Продавець.замовлення : Замовлення [0..*]
-' Замовлення.позиції : ПозиціяЗамовлення [1..*]
-' ПозиціяЗамовлення.замовлення : Замовлення [1..1]
-' ПозиціяЗамовлення.товар : Товар [1..1]
-' Товар.позиціяЗамовлення : ПозиціяЗамовлення [0..*]
-' Продавець.товари : Товар [0..*]
-' Товар.продавець : Продавець [1..1]
-' Замовлення.платежі : Платіж [0..*]
-' Платіж.замовлення : Замовлення [1..1]
-' Замовлення.доставка : Доставка [0..1]
-' Доставка.замовлення : Замовлення [1..1]
-' Доставка.курʼєр : Курʼєр [0..1]
-' Курʼєр.доставки : Доставка [0..*]
+' associations: class.role : target [multiplicity]
+' Customer.orders : Order [0..*]
+' Order.customer : Customer [1..1]
+' Order.merchant : Merchant [1..1]
+' Merchant.orders : Order [0..*]
+' Order.items : OrderItem [1..*]
+' OrderItem.order : Order [1..1]
+' OrderItem.product : Product [1..1]
+' Product.orderItem : OrderItem [0..*]
+' Merchant.products : Product [0..*]
+' Product.merchant : Merchant [1..1]
+' Order.payments : Payment [0..*]
+' Payment.order : Order [1..1]
+' Order.delivery : Delivery [0..1]
+' Delivery.order : Order [1..1]
+' Delivery.courier : Courier [0..1]
+' Courier.deliveries : Delivery [0..*]
 @enduml

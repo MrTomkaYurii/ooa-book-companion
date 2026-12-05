@@ -1,11 +1,8 @@
-Traceback (most recent call last):
-  File "<runs>\py_4.py", line 205, in <module>
-    main()
-    ~~~~^^
-  File "<runs>\py_4.py", line 174, in main
-    print(f"Сума замовлення: {замовлення.сума()}")
-                              ~~~~~~~~~~~~~~~^^
-  File "<runs>\py_4.py", line 98, in сума
-    return sum(п.сума() for п in self.позиції)
-           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: unsupported operand type(s) for +: 'int' and 'Гроші'
+Total: Money(38500 UAH)
+Amount due with 10% discount from 300.00: Money(34650 UAH)
+Amount due without discount: Money(38500 UAH)
+Error: Cannot add item to order after it is placed.
+Card description: Card ending with ****4242, Can refund: True
+Cash description: Cash, Can refund: False
+Loyalty points description: 500 loyalty points, Can refund: True
+Money(100) == Money(100): True

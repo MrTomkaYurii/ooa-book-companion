@@ -22,6 +22,6 @@ Artefacts of the running case (a food ordering and delivery platform) and the so
 
 Other files (`.puml`, `.ocl`, `.uml`, `.json`, `.csv`, `*_output.txt`) are the case models and the saved run results the book refers to.
 
-## Experiments on Ukrainian text
+## Rule-based derivation
 
-The experiments of sections 4.4 analyse **Ukrainian** text: their language rules work with Ukrainian morphology, and the numbers in the book come from these runs. Their input data therefore stays in Ukrainian (`code/p43-uk/`, `../ch02/code/frozen-uk/`); program messages are in English.
+`tools/req2model.py` holds the language rules for English text; `tools/req2model_uk.py` holds the rules for Ukrainian text.

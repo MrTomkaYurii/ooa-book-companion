@@ -1,112 +1,95 @@
-Актори книжкової моделі: Картографічний сервіс; Клієнт; Курʼєр; Оператор підтримки; Платіжний провайдер; Продавець
-[llm] uc_s1: 958 токенів, 39.0 с
+Actors of the book's model: Courier; Customer; Map service; Merchant; Payment provider; Support operator
+[llm] uc_s1: 699 tokens, 28.2 s
 
-== прогін 1: акторів 6, прецедентів 21, асоціацій 18, include 15, extend 3
-   актори: Клієнт; Продавець; Кур'єр; Оператор підтримки; Експлуатація; Служба безпеки
-   з книжкових знайдено 4 з 6; пропущено: Картографічний сервіс; Платіжний провайдер; інші: Експлуатація; Служба безпеки
-   Валідатор метамоделі UML: порушень 3
-      The feature 'extensionLocation' of «UC16 Перевірка безпеки платіжних даних/@extend.0» with 0 values must have at least 1 values
-      The feature 'extensionLocation' of «UC17 Встановлення мінімальної суми/@extend.0» with 0 values must have at least 1 values
-      The feature 'extensionLocation' of «UC21 Перевірка коду замовлення/@extend.0» with 0 values must have at least 1 values
-   uc_check: [НІ ] ДП1: зауважень 21; [НІ ] ДП4: зауважень 1; [НІ ] ДП7: зауважень 9; [НІ ] ДП8: зауважень 3; [НІ ] ДП9: зауважень 8; [НІ ] ДП10: зауважень 1; Підсумок: зауважень 43; прецедентів з вимогами 13 з 21
-   «Оформлення замовлення»: назва не має форми «дієслово + об'єкт»
-   «Перевірка мінімальної суми замовлення»: назва не має форми «дієслово + об'єкт»
-   «Операція оплати»: назва не має форми «дієслово + об'єкт»
-   «Скасування замовлення»: назва не має форми «дієслово + об'єкт»
-   «Перехід замовлення в стан «оплачено»»: назва не має форми «дієслово + об'єкт»
-   «Перехід замовлення в стан «готується»»: назва не має форми «дієслово + об'єкт»
-   «Перехід замовлення в стан «готово»»: назва не має форми «дієслово + об'єкт»
-   «Призначення кур'єра»: назва не має форми «дієслово + об'єкт»
-   «Повідомлення про передачу кур'єру»: назва не має форми «дієслово + об'єкт»
-   «Перевірка коду кур'єра»: назва не має форми «дієслово + об'єкт»
-   «Фіксація часу доставки»: назва не має форми «дієслово + об'єкт»
-   «Відображення статусу замовлення»: назва не має форми «дієслово + об'єкт»
-   «Повернення коштів»: назва не має форми «дієслово + об'єкт»
-   «Надання компенсації продавцю»: назва не має форми «дієслово + об'єкт»
-   «Відображення затримок подій»: назва не має форми «дієслово + об'єкт»
-   «Перевірка безпеки платіжних даних»: назва не має форми «дієслово + об'єкт»
-   «Встановлення мінімальної суми»: назва не має форми «дієслово + об'єкт»
-   «Перевірка доступності замовлення»: назва не має форми «дієслово + об'єкт»
-   «Вимірювання затримок»: назва не має форми «дієслово + об'єкт»
-   «Надсилання сповіщення про затримку»: назва не має форми «дієслово + об'єкт»
-   «Перевірка коду замовлення»: назва не має форми «дієслово + об'єкт»
-   «UC19 Вимірювання затримок»: прецедент без актора, не включений і не розширювальний
-   ланцюжок include «UC1 Оформлення замовлення» → «UC3 Операція оплати» → «UC5 Перехід замовлення в стан «оплачено»»: функціональна декомпозиція
-   ланцюжок include «UC3 Операція оплати» → «UC5 Перехід замовлення в стан «оплачено»» → «UC6 Перехід замовлення в стан «готується»»: функціональна деком
-   ланцюжок include «UC6 Перехід замовлення в стан «готується»» → «UC7 Перехід замовлення в стан «готово»» → «UC8 Призначення кур'єра»: функціональна дек
-   ланцюжок include «UC7 Перехід замовлення в стан «готово»» → «UC8 Призначення кур'єра» → «UC9 Повідомлення про передачу кур'єру»: функціональна декомпо
-   ланцюжок include «UC8 Призначення кур'єра» → «UC9 Повідомлення про передачу кур'єру» → «UC10 Перевірка коду кур'єра»: функціональна декомпозиція
-   ланцюжок include «UC9 Повідомлення про передачу кур'єру» → «UC10 Перевірка коду кур'єра» → «UC11 Фіксація часу доставки»: функціональна декомпозиція
-   ланцюжок include «UC10 Перевірка коду кур'єра» → «UC11 Фіксація часу доставки» → «UC12 Відображення статусу замовлення»: функціональна декомпозиція
-   ланцюжок include «UC11 Фіксація часу доставки» → «UC12 Відображення статусу замовлення» → «UC15 Відображення затримок подій»: функціональна декомпозиц
-   ланцюжок include «UC5 Перехід замовлення в стан «оплачено»» → «UC6 Перехід замовлення в стан «готується»» → «UC7 Перехід замовлення в стан «готово»»: 
-   базовий прецедент «UC2 Перевірка мінімальної суми замовлення» не має точок розширення
-   базовий прецедент «UC3 Операція оплати» не має точок розширення
-   базовий прецедент «UC8 Призначення кур'єра» не має точок розширення
-   UC14 «Надання компенсації продавцю»: жодна системна вимога не посилається на прецедент
-   UC15 «Відображення затримок подій»: жодна системна вимога не посилається на прецедент
-   UC16 «Перевірка безпеки платіжних даних»: жодна системна вимога не посилається на прецедент
-   UC17 «Встановлення мінімальної суми»: жодна системна вимога не посилається на прецедент
-   UC18 «Перевірка доступності замовлення»: жодна системна вимога не посилається на прецедент
-   UC19 «Вимірювання затримок»: жодна системна вимога не посилається на прецедент
-   UC20 «Надсилання сповіщення про затримку»: жодна системна вимога не посилається на прецедент
-   UC21 «Перевірка коду замовлення»: жодна системна вимога не посилається на прецедент
-   актор «Кур'єр» не є ні зацікавленою стороною, ні зовнішньою системою опису архітектури
-[llm] uc_s2: 756 токенів, 30.1 с
+== run 1: actors 6, use cases 18, associations 19, include 22, extend 3
+   actors: Customer; Merchant; Courier; Support Operator; Operations Engineer; Security Service
+   found of the book's: 4 of 6; missing: Map service; Payment provider; other: Operations Engineer; Security Service
+   UML metamodel validator: violations 9
+      Use case «Cancel order» cannot include itself.
+      The feature 'extensionLocation' of «Set minimum order amount/@extend.0» with 0 values must have at least 1 values
+      The feature 'extensionLocation' of «Set minimum order amount/@extend.1» with 0 values must have at least 1 values
+      Use case «Receive compensation» cannot include itself.
+      The feature 'extensionLocation' of «Send delay notification/@extend.0» with 0 values must have at least 1 values
+      Use case «Reject order» cannot include itself.
+      Use case «Show minimum order» cannot include itself.
+      Use case «Refund customer» cannot include itself.
+      Use case «Credit merchant» cannot include itself.
+   uc_check: [NO ] UR7: findings 34; [NO ] UR8: findings 3; [NO ] UR9: findings 31; [NO ] UR10: findings 3; Summary: findings 71; use cases with requirements 0 of 18
+   include chain "Place order" → "Measure delivery delay" → "Send delay notification": functional decomposition
+   include chain "Place order" → "Show minimum order" → "Reject order": functional decomposition
+   include chain "Place order" → "Refund customer" → "Cancel order": functional decomposition
+   include chain "Place order" → "Reject order" → "Show minimum order": functional decomposition
+   include chain "Cancel order" → "Credit merchant" → "Receive compensation": functional decomposition
+   include chain "Cancel order" → "Refund customer" → "Cancel order": functional decomposition
+   include chain "Cancel order" → "View order status" → "Compare courier code": functional decomposition
+   include chain "Cancel order" → "View order status" → "Notify about order handed to courier": functional decomposition
+   include chain "View order status" → "Compare courier code" → "Notify about order handed to courier": functional decomposition
+   include chain "Receive compensation" → "Credit merchant" → "Receive compensation": functional decomposition
+   include chain "Confirm order acceptance" → "Mark order as ready" → "Assign courier": functional decomposition
+   include chain "Mark order as ready" → "Assign courier" → "Notify about order handed to courier": functional decomposition
+   include chain "Reject order" → "Show minimum order" → "Reject order": functional decomposition
+   include chain "Show minimum order" → "Reject order" → "Show minimum order": functional decomposition
+   include chain "Refund customer" → "Cancel order" → "Credit merchant": functional decomposition
+   include chain "Refund customer" → "Cancel order" → "Refund customer": functional decomposition
+   include chain "Refund customer" → "Cancel order" → "View order status": functional decomposition
+   include chain "Credit merchant" → "Receive compensation" → "Credit merchant": functional decomposition
+   include chain "Pass payment data" → "Place order" → "Measure delivery delay": functional decomposition
+   include chain "Pass payment data" → "Place order" → "Show minimum order": functional decomposition
+   include chain "Pass payment data" → "Place order" → "Send delay notification": functional decomposition
+   include chain "Pass payment data" → "Place order" → "Refund customer": functional decomposition
+   include chain "Pass payment data" → "Place order" → "Reject order": functional decomposition
+   include cycle: Place order → Show minimum order → Reject order → Show minimum order
+   include cycle: Place order → Refund customer → Cancel order → Credit merchant → Receive compensation → Credit merchant
+   include cycle: Place order → Refund customer → Cancel order → Refund customer
+   include cycle: Cancel order → Credit merchant → Receive compensation → Credit merchant
+   include cycle: Cancel order → Refund customer → Cancel order
+   include cycle: Receive compensation → Credit merchant → Receive compensation
+   include cycle: Reject order → Show minimum order → Reject order
+   include cycle: Refund customer → Cancel order → Credit merchant → Receive compensation → Credit merchant
+   include cycle: Pass payment data → Place order → Show minimum order → Reject order → Show minimum order
+   include cycle: Pass payment data → Place order → Refund customer → Cancel order → Credit merchant → Receive compensation → Credit merchant
+   include cycle: Pass payment data → Place order → Refund customer → Cancel order → Refund customer
+   the base use case "Reject order" has no extension points
+   the base use case "Show minimum order" has no extension points
+   the base use case "Receive compensation" has no extension points
+   actor "Support Operator" is neither a stakeholder nor an external system of the architecture description
+   actor "Operations Engineer" is neither a stakeholder nor an external system of the architecture description
+   actor "Security Service" is neither a stakeholder nor an external system of the architecture description
+[llm] uc_s2: 473 tokens, 19.6 s
 
-== прогін 2: акторів 6, прецедентів 16, асоціацій 15, include 2, extend 1
-   актори: Клієнт; Продавець; Кур'єр; Оператор підтримки; Експлуатація; Служба безпеки
-   з книжкових знайдено 4 з 6; пропущено: Картографічний сервіс; Платіжний провайдер; інші: Експлуатація; Служба безпеки
-   Валідатор метамоделі UML: порушень 1
-      The feature 'extensionLocation' of «UC11 Відстежувати затримки подій/@extend.0» with 0 values must have at least 1 values
-   uc_check: [НІ ] ДП4: зауважень 3; [НІ ] ДП7: зауважень 1; [НІ ] ДП8: зауважень 1; [НІ ] ДП9: зауважень 3; [НІ ] ДП10: зауважень 1; Підсумок: зауважень 9; прецедентів з вимогами 13 з 16
-   «UC2 Перевірити мінімальну суму замовлення»: прецедент без актора, не включений і не розширювальний
-   «UC3 Опрацювати оплату»: прецедент без актора, не включений і не розширювальний
-   «UC15 Зберігати інформацію про доставку»: прецедент без актора, не включений і не розширювальний
-   ланцюжок include «UC2 Перевірити мінімальну суму замовлення» → «UC6 Встановити мінімальну суму замовлення» → «UC7 Підтвердити прийняття замовлення»: ф
-   базовий прецедент «UC15 Зберігати інформацію про доставку» не має точок розширення
-   UC14 «Повідомити про передачу замовлення кур'єру»: жодна системна вимога не посилається на прецедент
-   UC15 «Зберігати інформацію про доставку»: жодна системна вимога не посилається на прецедент
-   UC16 «Перевірити доступність замовлення»: жодна системна вимога не посилається на прецедент
-   актор «Кур'єр» не є ні зацікавленою стороною, ні зовнішньою системою опису архітектури
-[llm] uc_s3: 658 токенів, 26.5 с
+== run 2: actors 6, use cases 15, associations 16, include 7, extend 3
+   actors: Customer; Merchant; Courier; Support Operator; Operations Engineer; Security Service
+   found of the book's: 4 of 6; missing: Map service; Payment provider; other: Operations Engineer; Security Service
+   UML metamodel validator: violations 3
+      The feature 'extensionLocation' of «Cancel order/@extend.0» with 0 values must have at least 1 values
+      The feature 'extensionLocation' of «Set minimum order amount/@extend.0» with 0 values must have at least 1 values
+      The feature 'extensionLocation' of «Log payment card data/@extend.0» with 0 values must have at least 1 values
+   uc_check: [NO ] UR4: findings 1; [NO ] UR7: findings 1; [NO ] UR8: findings 3; [NO ] UR9: findings 28; [NO ] UR10: findings 3; Summary: findings 36; use cases with requirements 0 of 15
+   "Receive compensation": a use case with no actor, neither included nor extending
+   include chain "Confirm order acceptance" → "Mark order as ready" → "Assign courier": functional decomposition
+   the base use case "Receive compensation" has no extension points
+   the base use case "Cancel order" has no extension points
+   the base use case "Place order" has no extension points
+   actor "Support Operator" is neither a stakeholder nor an external system of the architecture description
+   actor "Operations Engineer" is neither a stakeholder nor an external system of the architecture description
+   actor "Security Service" is neither a stakeholder nor an external system of the architecture description
+[llm] uc_s3: 606 tokens, 23.8 s
 
-== прогін 3: акторів 6, прецедентів 13, асоціацій 12, include 9, extend 3
-   актори: Клієнт; Продавець; Кур'єр; Оператор підтримки; Експлуатація; Служба безпеки
-   з книжкових знайдено 4 з 6; пропущено: Картографічний сервіс; Платіжний провайдер; інші: Експлуатація; Служба безпеки
-   Валідатор метамоделі UML: порушень 6
-      The feature 'extensionLocation' of «UC3 Скасувати замовлення/@extend.0» with 0 values must have at least 1 values
-      The feature 'extensionLocation' of «UC3 Скасувати замовлення/@extend.1» with 0 values must have at least 1 values
-      Use case «UC7 Призначити кур'єра» cannot include itself.
-      The feature 'extensionLocation' of «UC9 Показати затримки подій/@extend.0» with 0 values must have at least 1 values
-      Use case «UC12 Перевірити готовність замовлення» cannot include itself.
-      Use case «UC13 Підтвердити доставку» cannot include itself.
-   uc_check: [НІ ] ДП4: зауважень 1; [НІ ] ДП7: зауважень 23; [НІ ] ДП8: зауважень 3; [НІ ] ДП10: зауважень 1; Підсумок: зауважень 28; прецедентів з вимогами 13 з 13
-   «UC5 Отримати компенсацію за скасування»: прецедент без актора, не включений і не розширювальний
-   ланцюжок include «UC1 Оформити замовлення» → «UC12 Перевірити готовність замовлення» → «UC7 Призначити кур'єра»: функціональна декомпозиція
-   ланцюжок include «UC1 Оформити замовлення» → «UC12 Перевірити готовність замовлення» → «UC13 Підтвердити доставку»: функціональна декомпозиція
-   ланцюжок include «UC7 Призначити кур'єра» → «UC12 Перевірити готовність замовлення» → «UC7 Призначити кур'єра»: функціональна декомпозиція
-   ланцюжок include «UC7 Призначити кур'єра» → «UC12 Перевірити готовність замовлення» → «UC13 Підтвердити доставку»: функціональна декомпозиція
-   ланцюжок include «UC13 Підтвердити доставку» → «UC12 Перевірити готовність замовлення» → «UC7 Призначити кур'єра»: функціональна декомпозиція
-   ланцюжок include «UC13 Підтвердити доставку» → «UC12 Перевірити готовність замовлення» → «UC13 Підтвердити доставку»: функціональна декомпозиція
-   ланцюжок include «UC6 Прийняти замовлення в роботу» → «UC12 Перевірити готовність замовлення» → «UC7 Призначити кур'єра»: функціональна декомпозиція
-   ланцюжок include «UC6 Прийняти замовлення в роботу» → «UC12 Перевірити готовність замовлення» → «UC13 Підтвердити доставку»: функціональна декомпозиці
-   ланцюжок include «UC8 Перевірити код кур'єра» → «UC13 Підтвердити доставку» → «UC12 Перевірити готовність замовлення»: функціональна декомпозиція
-   ланцюжок include «UC10 Передати дані картки безпосередньо платіжному провайдеру» → «UC1 Оформити замовлення» → «UC12 Перевірити готовність замовлення»
-   ланцюжок include «UC12 Перевірити готовність замовлення» → «UC7 Призначити кур'єра» → «UC12 Перевірити готовність замовлення»: функціональна декомпози
-   ланцюжок include «UC12 Перевірити готовність замовлення» → «UC13 Підтвердити доставку» → «UC12 Перевірити готовність замовлення»: функціональна декомп
-   цикл include: UC1 Оформити замовлення → UC12 Перевірити готовність замовлення → UC7 Призначити кур'єра → UC12 Перевірити готовність замовлення
-   цикл include: UC1 Оформити замовлення → UC12 Перевірити готовність замовлення → UC13 Підтвердити доставку → UC12 Перевірити готовність замовлення
-   цикл include: UC7 Призначити кур'єра → UC12 Перевірити готовність замовлення → UC7 Призначити кур'єра
-   цикл include: UC7 Призначити кур'єра → UC12 Перевірити готовність замовлення → UC13 Підтвердити доставку → UC12 Перевірити готовність замовлення
-   цикл include: UC13 Підтвердити доставку → UC12 Перевірити готовність замовлення → UC13 Підтвердити доставку
-   цикл include: UC6 Прийняти замовлення в роботу → UC12 Перевірити готовність замовлення → UC7 Призначити кур'єра → UC12 Перевірити готовність замовленн
-   цикл include: UC6 Прийняти замовлення в роботу → UC12 Перевірити готовність замовлення → UC13 Підтвердити доставку → UC12 Перевірити готовність замовл
-   цикл include: UC8 Перевірити код кур'єра → UC13 Підтвердити доставку → UC12 Перевірити готовність замовлення → UC7 Призначити кур'єра → UC12 Перевірит
-   цикл include: UC8 Перевірити код кур'єра → UC13 Підтвердити доставку → UC12 Перевірити готовність замовлення → UC13 Підтвердити доставку
-   цикл include: UC10 Передати дані картки безпосередньо платіжному провайдеру → UC1 Оформити замовлення → UC12 Перевірити готовність замовлення → UC7 Пр
-   цикл include: UC10 Передати дані картки безпосередньо платіжному провайдеру → UC1 Оформити замовлення → UC12 Перевірити готовність замовлення → UC13 П
-   базовий прецедент «UC5 Отримати компенсацію за скасування» не має точок розширення
-   базовий прецедент «UC11 Скасувати замовлення після розгляду скарги» не має точок розширення
-   базовий прецедент «UC1 Оформити замовлення» не має точок розширення
-   актор «Кур'єр» не є ні зацікавленою стороною, ні зовнішньою системою опису архітектури
+== run 3: actors 6, use cases 20, associations 20, include 14, extend 1
+   actors: Customer; Merchant; Courier; Support Operator; Operations Engineer; Security Service
+   found of the book's: 4 of 6; missing: Map service; Payment provider; other: Operations Engineer; Security Service
+   UML metamodel validator: violations 1
+      The feature 'extensionLocation' of «Place order/@extend.0» with 0 values must have at least 1 values
+   uc_check: [NO ] UR4: findings 2; [NO ] UR7: findings 6; [NO ] UR8: findings 1; [NO ] UR9: findings 33; [NO ] UR10: findings 3; Summary: findings 45; use cases with requirements 0 of 20
+   "Receive compensation": a use case with no actor, neither included nor extending
+   "Reject order": a use case with no actor, neither included nor extending
+   include chain "Place order" → "Process payment" → "Check order status": functional decomposition
+   include chain "Place order" → "Process payment" → "Show order status": functional decomposition
+   include chain "Mark order as ready" → "Assign courier" → "Notify customer of courier pickup": functional decomposition
+   include chain "Confirm order acceptance" → "Mark order as ready" → "Assign courier": functional decomposition
+   include chain "Pass payment data to provider" → "Process payment" → "Check order status": functional decomposition
+   include chain "Pass payment data to provider" → "Process payment" → "Show order status": functional decomposition
+   the base use case "Reject order" has no extension points
+   actor "Support Operator" is neither a stakeholder nor an external system of the architecture description
+   actor "Operations Engineer" is neither a stakeholder nor an external system of the architecture description
+   actor "Security Service" is neither a stakeholder nor an external system of the architecture description

@@ -1,116 +1,136 @@
 @startuml
-' А. Класи з вимогами
-class Замовлення {
-  ' СВ-01, СВ-02, СВ-03, СВ-04, СВ-05, СВ-06, СВ-07, СВ-18, СВ-20, СВ-21, СВ-24
-}
-class ПозиціяЗамовлення {
-  ' СВ-01, СВ-02
-}
-class Курьер {
-  ' СВ-08, СВ-22, СВ-25
-}
-class Доставка {
-  ' СВ-11, СВ-25
-}
-class Доставлення {
-  ' СВ-11
-}
-class Вантаж {
-  ' СВ-01, СВ-02
-}
-class Адреса {
-  ' <<dataType>>
-}
-class Одержувач {
-  ' <<dataType>>
-}
-class Інтервал {
-  ' <<dataType>>
-}
-class ДатаЧас {
-  ' <<dataType>>
-}
-class СтатусВідправлення {
-  ' <<dataType>>
-}
-class ВидТранспорту {
-  ' <<dataType>>
-}
-class ВидПідтвердження {
-  ' <<dataType>>
-}
-class Товар {
-  ' СВ-01, СВ-02, СВ-16
-}
-class Каталог {
-  ' СВ-01, СВ-02, СВ-16
+
+' Classes with requirements justification
+
+class Order {
+  ' SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-18, SR-20, SR-21, SR-24
+  orderNumber : String
+  state : ShipmentStatus
+  totalAmount : Money
+  customer : Recipient
+  deliveryAddress : Address
+  merchant : Merchant
+  items : OrderItem
+  createdAt : DateTime
 }
 
-' Б. Атрибути
-Замовлення "1" -- "0..*" ПозиціяЗамовлення : "Позиції замовлення"
-Замовлення "1" -- "1" Одержувач : "Одержувач"
-Замовлення "1" -- "1" Адреса : "Адреса доставки"
-Замовлення "1" -- "1" СтатусВідправлення : "Статус"
-Замовлення "1" -- "1" ДатаЧас : "Час створення"
-Замовлення "1" -- "1" ДатаЧас : "Час оплати"
-Замовлення "1" -- "1" ДатаЧас : "Час скасування"
-Замовлення "1" -- "1" Гроші : "Сума замовлення"
-Замовлення "1" -- "1" Гроші : "Мінімальна сума продавця"
+class OrderItem {
+  ' SR-01, SR-12
+  product : Product
+  quantity : Integer
+  price : Money
+}
 
-ПозиціяЗамовлення "1" -- "1" Товар : "Товар"
-ПозиціяЗамовлення "1" -- "1" Гроші : "Ціна"
-ПозиціяЗамовлення "1" -- "1" Integer : "Кількість"
+class Product {
+  ' SR-01, SR-16
+  name : String
+  description : String
+  price : Money
+  merchant : Merchant
+}
 
-Курьер "1" -- "0..*" Зміна : "Робочі зміни"
-Курьер "1" -- "0..*" Доставка : "Виконані доставки"
-Курьер "1" -- "1" ВидТранспорту : "Тип транспорту"
-Курьер "1" -- "1" ВидПідтвердження : "Тип підтвердження"
-Курьер "1" -- "1" ДатаЧас : "Час призначення"
-Курьер "1" -- "1" ДатаЧас : "Час завершення"
+class Merchant {
+  ' SR-01, SR-16
+  name : String
+  minimumOrderAmount : Money
+  orders : Order
+}
 
-Доставка "1" -- "1" Вантаж : "Вантаж"
-Доставка "1" -- "1" Курьер : "Курьер"
-Доставка "1" -- "1" Адреса : "Адреса доставки"
-Доставка "1" -- "1" ДатаЧас : "Час доставки"
-Доставка "1" -- "1" СтатусВідправлення : "Статус доставки"
-Доставка "1" -- "1" ВидПідтвердження : "Підтвердження"
-Доставка "1" -- "1" Доставлення : "Факт доставки"
-Доставка "1" -- "1" Замовлення : "Замовлення"
+class ShipmentStatus {
+  ' SR-03, SR-04, SR-05, SR-06, SR-07, SR-18, SR-24
+  name : String
+}
 
-Доставлення "1" -- "1" ДатаЧас : "Час вручення"
-Доставлення "1" -- "1" Одержувач : "Одержувач"
-Доставлення "1" -- "1" Курьер : "Курьер"
-Доставлення "1" -- "1" Замовлення : "Замовлення"
+class DeliveryRecord {
+  ' SR-11, SR-25
+  deliveryTime : DateTime
+  confirmationKind : ConfirmationKind
+  shipment : Delivery
+}
 
-Вантаж "1" -- "1" Гроші : "Вага"
-Вантаж "1" -- "1" Гроші : "Об'єм"
-Вантаж "1" -- "1" String : "Назва"
+class Delivery {
+  ' SR-08, SR-09, SR-11, SR-25
+  shipmentStatus : ShipmentStatus
+  courier : Courier
+  order : Order
+  pickupConfirmed : Boolean
+  deliveryConfirmed : Boolean
+  deliveryTime : DateTime
+  pickupTime : DateTime
+  deliveryAddress : Address
+  recipient : Recipient
+}
 
-Адреса "1" -- "1" String : "Вулиця"
-Адреса "1" -- "1" String : "Номер будинку"
-Адреса "1" -- "1" String : "Місто"
-Адреса "1" -- "1" String : "Країна"
+class Courier {
+  ' SR-08, SR-22
+  name : String
+  vehicleType : VehicleType
+  currentShift : Shift
+  deliveries : Delivery
+}
 
-Одержувач "1" -- "1" String : "Ім'я"
-Одержувач "1" -- "1" String : "Телефон"
-Одержувач "1" -- "1" String : "Електронна пошта"
+class Shift {
+  ' SR-08
+  startTime : DateTime
+  endTime : DateTime
+  courier : Courier
+}
 
-Інтервал "1" -- "1" ДатаЧас : "Початок"
-Інтервал "1" -- "1" ДатаЧас : "Кінець"
+class Address {
+  ' SR-01, SR-02, SR-11
+  street : String
+  city : String
+  postalCode : String
+}
 
-ДатаЧас "1" -- "1" String : "Формат ISO 8601"
+class Recipient {
+  ' SR-01, SR-02, SR-11
+  name : String
+  phoneNumber : String
+  email : String
+}
 
-СтатусВідправлення "1" -- "1" String : "Назва статусу"
+class DateTime {
+  ' SR-01, SR-02, SR-11
+  value : String
+}
 
-ВидТранспорту "1" -- "1" String : "Назва"
+class Money {
+  ' SR-01, SR-02, SR-11
+  amount : Real
+  currency : String
+}
 
-ВидПідтвердження "1" -- "1" String : "Назва"
+class ConfirmationKind {
+  ' SR-11, SR-25
+  name : String
+}
 
-Товар "1" -- "1" String : "Назва"
-Товар "1" -- "1" Гроші : "Ціна"
-Товар "1" -- "1" String : "Опис"
-Товар "1" -- "1" Каталог : "Каталог"
+class VehicleType {
+  ' SR-08
+  name : String
+}
 
-Каталог "1" -- "0..*" Товар : "Товари"
-Каталог "1" -- "1" Гроші : "Мінімальна сума"
+' Associations
+
+Order "1" -- "0..*" OrderItem : contains /contains
+Order "1" -- "1" Merchant : belongsTo /belongsTo
+Order "1" -- "1" Recipient : hasRecipient /hasRecipient
+Order "1" -- "1" Address : deliveryAddress /deliveryAddress
+Order "1" -- "1" ShipmentStatus : hasStatus /hasStatus
+
+Product "1" -- "1" Merchant : belongsTo /belongsTo
+
+Delivery "1" -- "1" Order : relatesTo /relatesTo
+Delivery "1" -- "1" Courier : assignedTo /assignedTo
+Delivery "1" -- "1" Address : deliveryAddress /deliveryAddress
+Delivery "1" -- "1" Recipient : recipient /recipient
+Delivery "1" -- "1" ShipmentStatus : hasStatus /hasStatus
+Delivery "1" -- "1" DeliveryRecord : hasDeliveryRecord /hasDeliveryRecord
+
+Courier "1" -- "1..*" Shift : worksIn /worksIn
+Courier "1" -- "0..*" Delivery : delivers /delivers
+
+Shift "1" -- "1" Courier : belongsTo /belongsTo
+
 @enduml

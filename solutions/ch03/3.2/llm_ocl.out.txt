@@ -1,58 +1,58 @@
-== умова «опис», прогін 1
-   R1 не розбирається: О1 неіснуючий клас                  Order: self.items->size() >= 1
-        немає класу Order
-   R2 не розбирається: О1 неіснуючий клас                  OrderItem: self.quantity > 0
-        немає класу OrderItem
-   R3 не розбирається: О1 неіснуючий клас                  Order: self.totalAmount >= self.seller.minOrderAmount
-        немає класу Order
-   R4 не розбирається: О1 неіснуючий клас                  Delivery: self.actualDeliveryTime.isDefined() implies self.courier.isDefined()
-        немає класу Delivery
-   R5 не розбирається: О1 неіснуючий клас                  Order: self.items->isUnique(oi | oi.product)
-        немає класу Order
-== умова «опис», прогін 2
-   R1 не розбирається: О1 неіснуючий клас                  Order: self.items->size() >= 1
-        немає класу Order
-   R2 не розбирається: О1 неіснуючий клас                  OrderItem: self.quantity > 0
-        немає класу OrderItem
-   R3 не розбирається: О1 неіснуючий клас                  Order: self.totalPrice >= self.seller.minOrderAmount
-        немає класу Order
-   R4 не розбирається: О1 неіснуючий клас                  Delivery: self.actualDeliveryTime.isDefined() implies self.courier.isDefined()
-        немає класу Delivery
-   R5 не розбирається: О1 неіснуючий клас                  Order: self.items->isUniqueBy( item | item.product )
-        немає класу Order
-== умова «опис», прогін 3
-   R1 не розбирається: О1 неіснуючий клас                  Order: self.items->size() >= 1
-        немає класу Order
-   R2 не розбирається: О1 неіснуючий клас                  OrderItem: self.quantity > 0
-        немає класу OrderItem
-   R3 не розбирається: О1 неіснуючий клас                  Order: self.totalAmount >= self.seller.minimumOrderAmount
-        немає класу Order
-   R4 не розбирається: О1 неіснуючий клас                  Delivery: self.actualDeliveryTime.isDefined() implies self.courier.isDefined()
-        немає класу Delivery
-   R5 не розбирається: О1 неіснуючий клас                  Order: self.items->isUnique(item | item.product)
-        немає класу Order
-== умова «модель», прогін 1
-   R1 коректний                                            Замовлення: позиції->size() >= 1
-   R2 коректний                                            ПозиціяЗамовлення: кількість > 0
-   R3 коректний                                            Замовлення: сума >= продавець.мінімальнаСума
-   R4 коректний                                            Доставка: фактичнийЧас->notEmpty() implies курʼєр->notEmpty()
-   R5 не розбирається: О1 неіснуюча властивість чи операція Замовлення: позиції->groupBy(товар)->forAll(g | g->size() = 1)
-        SemanticException: Unrecognized variable: (товар)
-== умова «модель», прогін 2
-   R1 коректний                                            Замовлення: self.позиції->size() >= 1
-   R2 коректний                                            ПозиціяЗамовлення: self.кількість > 0
-   R3 не розбирається: О1 неіснуюча властивість чи операція Замовлення: self.suma >= self.продавець.мінімальнаСума
-        SemanticException: Unrecognized variable: (suma)
-   R4 коректний                                            Доставка: self.фактичнийЧас->notEmpty() implies self.курʼєр->notEmpty()
-   R5 не розбирається: синтаксис та інше                   Замовлення: self.позиції->groupBy(позиція: ПозиціяЗамовлення | позиція.товар)->forAll(група | група->s
-        SemanticException: Incomplete iterator expression: (self."<null>"->groupBy(позиція : "<null>" | позиція."<null>"))
-== умова «модель», прогін 3
-   R1 коректний                                            Замовлення: self.позиції->size() >= 1
-   R2 коректний                                            ПозиціяЗамовлення: self.кількість > 0
-   R3 коректний                                            Замовлення: self.сума >= self.продавець.мінімальнаСума
-   R4 коректний                                            Доставка: self.фактичнийЧас->notEmpty() implies self.курʼєр->notEmpty()
-   R5 не розбирається: синтаксис та інше                   Замовлення: self.позиції->groupBy(позиція: ПозиціяЗамовлення | позиція.товар)->forAll(group | group->s
-        SemanticException: Incomplete iterator expression: (self."<null>"->groupBy(позиція : "<null>" | позиція."<null>"))
-== Підсумок (15 виразів на умову)
-   опис: не розбирається: О1 неіснуючий клас — 15
-   модель: коректний — 11; не розбирається: О1 неіснуюча властивість чи операція — 2; не розбирається: синтаксис та інше — 2
+[llm] ocl_text_s1: 83 tokens, 4.9 s
+== condition 'description', run 1
+   R1 correct                                              Order: self.items->size() >= 1
+   R2 does not parse: E1 non-existent property or operation OrderItem: self.quantity > 0
+        SemanticException: Unrecognized variable: (quantity)
+   R3 does not parse: E1 non-existent property or operation Order: self.total >= self.merchant.minimumOrder
+        SemanticException: Unrecognized variable: (minimumOrder)
+   R4 does not parse: E1/E2 operation not for this type    Delivery: self.actualTime.isDefined() implies self.courier.isDefined()
+        SemanticException: Cannot find operation (isDefined()) for the type (DateTime)
+   R5 correct                                              Order: self.items->isUnique(item | item.product)
+[llm] ocl_text_s2: 104 tokens, 5.5 s
+== condition 'description', run 2
+   R1 correct                                              Order: self.items->size() >= 1
+   R2 does not parse: E1 non-existent property or operation OrderItem: self.quantity > 0
+        SemanticException: Unrecognized variable: (quantity)
+   R3 does not parse: E1 non-existent property or operation Order: self.total >= self.merchant.minimumOrder
+        SemanticException: Unrecognized variable: (minimumOrder)
+   R4 does not parse: E1/E2 operation not for this type    Delivery: self.actualTime.isDefined() implies self.courier.oclIsKindOf(Courier)
+        SemanticException: Cannot find operation (isDefined()) for the type (DateTime)
+   R5 correct                                              Order: self.items->forAll(i1, i2 | i1.product = i2.product implies i1 = i2)
+[llm] ocl_text_s3: 104 tokens, 5.5 s
+== condition 'description', run 3
+   R1 correct                                              Order: self.items->size() >= 1
+   R2 does not parse: E1 non-existent property or operation OrderItem: self.quantity > 0
+        SemanticException: Unrecognized variable: (quantity)
+   R3 does not parse: E1 non-existent property or operation Order: self.total >= self.merchant.minimumOrder
+        SemanticException: Unrecognized variable: (minimumOrder)
+   R4 does not parse: E1/E2 operation not for this type    Delivery: self.actualTime.isDefined() implies self.courier.oclIsKindOf(Courier)
+        SemanticException: Cannot find operation (isDefined()) for the type (DateTime)
+   R5 correct                                              Order: self.items->forAll(i1, i2 | i1 <> i2 implies i1.product <> i2.product)
+[llm] ocl_model_s1: 84 tokens, 5.1 s
+== condition 'model', run 1
+   R1 correct                                              Order: items->size() >= 1
+   R2 correct                                              OrderItem: qty > 0
+   R3 correct                                              Order: total >= merchant.minOrder
+   R4 correct                                              Delivery: actualTime->notEmpty() implies courier->notEmpty()
+   R5 parses but wrong                                     Order: items->forAll(oi1, oi2 | oi1.product <> oi2.product)
+        e1: false, expected true
+[llm] ocl_model_s2: 86 tokens, 5.0 s
+== condition 'model', run 2
+   R1 correct                                              Order: items->size() >= 1
+   R2 correct                                              OrderItem: qty > 0
+   R3 correct                                              Order: total >= merchant.minOrder
+   R4 parses but wrong                                     Delivery: actualTime.oclIsUndefined() implies courier = null
+        d0: true, expected false
+   R5 parses but wrong                                     Order: items->forAll(oi1, oi2 | oi1.product <> oi2.product)
+        e1: false, expected true
+[llm] ocl_model_s3: 83 tokens, 4.9 s
+== condition 'model', run 3
+   R1 correct                                              Order: items->size() >= 1
+   R2 correct                                              OrderItem: qty > 0
+   R3 correct                                              Order: total >= merchant.minOrder
+   R4 correct                                              Delivery: actualTime->notEmpty() implies courier->notEmpty()
+   R5 parses but wrong                                     Order: items->forAll(item1, item2 | item1.product <> item2.product)
+        e1: false, expected true
+== Summary (15 expressions per condition)
+   description: correct: 6; does not parse: E1 non-existent property or operation: 6; does not parse: E1/E2 operation not for this type: 3
+   model: correct: 11; parses but wrong: 4

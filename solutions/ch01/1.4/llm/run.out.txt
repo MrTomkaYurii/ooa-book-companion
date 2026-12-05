@@ -1,63 +1,75 @@
-[llm] A1: 1166 токенів, 34.7 с
+[llm] A1: 523 tokens, 18.9 s
 A1.py:
-модуль не імпортується: SyntaxError: unterminated string literal (detected at line 57) (A1.py, line 57)
-  0/7
-[llm] B1-1: 270 токенів, 8.4 с
-B1 модель: check_domain_model код 1
-[llm] B1-1r: 264 токенів, 8.8 с
-[llm] B1-2: 400 токенів, 11.7 с
-[llm] B1-3: 617 токенів, 16.8 с
-[llm] B1-4: 1510 токенів, 40.2 с
+OK   valid order accepted
+  OK   P1 empty cart
+  OK   P2 product of another seller
+  FAIL P3 zero quantity
+  OK   P4 unknown product
+  OK   P5 below the minimum amount
+  OK   P5 boundary: above the minimum
+  6/7
+[llm] B1-1: 174 tokens, 6.3 s
+B1 model: check_domain_model exit code 1
+[llm] B1-1r: 206 tokens, 7.4 s
+[llm] B1-2: 256 tokens, 8.3 s
+[llm] B1-3: 377 tokens, 11.5 s
+[llm] B1-4: 1181 tokens, 31.3 s
 B1.py:
-FAIL допустиме замовлення прийнято (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р1 порожній кошик (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р2 товар іншого продавця (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р3 нульова кількість (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р4 невідомий товар (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р5 менше мінімальної суми (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р5 межа: більше мінімальної (AttributeError: 'tuple' object has no attribute 'ід')
+FAIL valid order accepted (AttributeError: 'NoneType' object has no attribute 'authentication_status')
+  FAIL P1 empty cart (AttributeError: 'NoneType' object has no attribute 'authentication_status')
+  FAIL P2 product of another seller (AttributeError: 'NoneType' object has no attribute 'authentication_status')
+  FAIL P3 zero quantity (AttributeError: 'NoneType' object has no attribute 'authentication_status')
+  FAIL P4 unknown product (AttributeError: 'NoneType' object has no attribute 'authentication_status')
+  FAIL P5 below the minimum amount (AttributeError: 'NoneType' object has no attribute 'authentication_status')
+  FAIL P5 boundary: above the minimum (AttributeError: 'NoneType' object has no attribute 'authentication_status')
   0/7
-[llm] A2: 912 токенів, 23.9 с
+[llm] A2: 501 tokens, 13.9 s
 A2.py:
-FAIL допустиме замовлення прийнято (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р1 порожній кошик (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р2 товар іншого продавця (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р3 нульова кількість (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р4 невідомий товар (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р5 менше мінімальної суми (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р5 межа: більше мінімальної (AttributeError: 'tuple' object has no attribute 'ід')
+FAIL valid order accepted (ValueError: Customer not authenticated)
+  FAIL P1 empty cart (ValueError: Customer not authenticated)
+  FAIL P2 product of another seller (ValueError: Customer not authenticated)
+  FAIL P3 zero quantity (ValueError: Customer not authenticated)
+  FAIL P4 unknown product (ValueError: Customer not authenticated)
+  FAIL P5 below the minimum amount (ValueError: Customer not authenticated)
+  FAIL P5 boundary: above the minimum (ValueError: Customer not authenticated)
   0/7
-[llm] B2-1: 291 токенів, 9.2 с
-B2 модель: check_domain_model код 1
-[llm] B2-1r: 341 токенів, 11.0 с
-[llm] B2-2: 532 токенів, 15.4 с
-[llm] B2-3: 548 токенів, 15.7 с
-[llm] B2-4: 1902 токенів, 49.8 с
+[llm] B2-1: 159 tokens, 5.8 s
+B2 model: check_domain_model exit code 1
+[llm] B2-1r: 201 tokens, 7.1 s
+[llm] B2-2: 338 tokens, 10.0 s
+[llm] B2-3: 395 tokens, 11.8 s
+[llm] B2-4: 1151 tokens, 30.3 s
 B2.py:
-модуль не імпортується: SyntaxError: unterminated string literal (detected at line 59) (B2.py, line 59)
+FAIL valid order accepted (AttributeError: module 'answer' has no attribute 'create_system')
+  FAIL P1 empty cart (AttributeError: module 'answer' has no attribute 'create_system')
+  FAIL P2 product of another seller (AttributeError: module 'answer' has no attribute 'create_system')
+  FAIL P3 zero quantity (AttributeError: module 'answer' has no attribute 'create_system')
+  FAIL P4 unknown product (AttributeError: module 'answer' has no attribute 'create_system')
+  FAIL P5 below the minimum amount (AttributeError: module 'answer' has no attribute 'create_system')
+  FAIL P5 boundary: above the minimum (AttributeError: module 'answer' has no attribute 'create_system')
   0/7
-[llm] A3: 925 токенів, 24.2 с
+[llm] A3: 570 tokens, 15.8 s
 A3.py:
-FAIL допустиме замовлення прийнято (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р1 порожній кошик (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р2 товар іншого продавця (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р3 нульова кількість (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р4 невідомий товар (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р5 менше мінімальної суми (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р5 межа: більше мінімальної (AttributeError: 'tuple' object has no attribute 'ід')
-  0/7
-[llm] B3-1: 226 токенів, 7.4 с
-B3 модель: check_domain_model код 1
-[llm] B3-1r: 263 токенів, 8.7 с
-[llm] B3-2: 649 токенів, 17.6 с
-[llm] B3-3: 705 токенів, 18.8 с
-[llm] B3-4: 1117 токенів, 29.9 с
+OK   valid order accepted
+  OK   P1 empty cart
+  OK   P2 product of another seller
+  FAIL P3 zero quantity
+  OK   P4 unknown product
+  OK   P5 below the minimum amount
+  OK   P5 boundary: above the minimum
+  6/7
+[llm] B3-1: 173 tokens, 6.1 s
+B3 model: check_domain_model exit code 1
+[llm] B3-1r: 210 tokens, 7.4 s
+[llm] B3-2: 291 tokens, 9.1 s
+[llm] B3-3: 376 tokens, 11.1 s
+[llm] B3-4: 1069 tokens, 27.9 s
 B3.py:
-FAIL допустиме замовлення прийнято (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р1 порожній кошик (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р2 товар іншого продавця (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р3 нульова кількість (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р4 невідомий товар (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р5 менше мінімальної суми (AttributeError: 'tuple' object has no attribute 'ід')
-  FAIL Р5 межа: більше мінімальної (AttributeError: 'tuple' object has no attribute 'ід')
+FAIL valid order accepted (AttributeError: 'OrderService' object has no attribute 'place_order')
+  FAIL P1 empty cart (AttributeError: 'OrderService' object has no attribute 'place_order')
+  FAIL P2 product of another seller (AttributeError: 'OrderService' object has no attribute 'place_order')
+  FAIL P3 zero quantity (AttributeError: 'OrderService' object has no attribute 'place_order')
+  FAIL P4 unknown product (AttributeError: 'OrderService' object has no attribute 'place_order')
+  FAIL P5 below the minimum amount (AttributeError: 'OrderService' object has no attribute 'place_order')
+  FAIL P5 boundary: above the minimum (AttributeError: 'OrderService' object has no attribute 'place_order')
   0/7

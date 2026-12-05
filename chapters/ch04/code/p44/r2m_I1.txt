@@ -1,17 +1,17 @@
 Input I1: sentences 35; reference: actors 6, use cases 13, classes 8, attributes 21, events 8
 element kind candidates relevant     found precision   recall     F1
-actors                8        6    4 of 6       0.75     0.67   0.71
-      missed: Картографічний сервіс; Оператор підтримки
-      false candidates (up to 12): оператор; скасування
+actors                6        5    5 of 6       0.83     0.83   0.83
+      missed: Map service
+      false candidates (up to 12): system
 use cases             3        2    2 of 13      0.67     0.15   0.25
-      missed: Ідентифікувати замовлення; Встановити мінімальну суму; Відстежити замовлення; Забрати замовлення; Нарахувати компенсацію продавцю; Оплатити замовлення; Повернути кошти; Позначити замовлення готовим; Призначити курʼєра; Прийняти замовлення; Підтвердити доставку
-      false candidates (up to 12): встановлювати мінімальну
-classes              13        6    6 of 8       0.46     0.75   0.57
-      missed: ПозиціяЗамовлення; Товар
-      false candidates (up to 12): готов; затри; опера; оформ; прова; підтр; суму
-attributes            6        3    3 of 21      0.50     0.14   0.22
-      missed: Доставка.адреса; Доставка.плановийЧас; Доставка.фактичнийЧас; Замовлення.номер; Замовлення.створено; Клієнт.телефон; Клієнт.імʼя; Курʼєр.транспорт; Курʼєр.імʼя; Платіж.спосіб; Платіж.сума; Платіж.час; ПозиціяЗамовлення.кількість; ПозиціяЗамовлення.ціна; Продавець.адреса; Продавець.назва; Товар.назва; Товар.ціна
-      false candidates (up to 12): експлуатації.черговому інженеру; отримання.призначеним курʼєром; предметної.кожної події
-events                9        7    7 of 8       0.78     0.88   0.82
-      missed: курʼєрЗабрав
-      false candidates (up to 12): курʼєр забирає замовлення; курʼєр забирає замовлення або
+      missed: Accept order; Accrue merchant compensation; Assign courier; Confirm delivery; Identify order; Mark order ready; Pay for order; Pick up order; Refund money; Set minimum amount; Track order
+      false candidates (up to 12): set minimum
+classes              19        6    7 of 8       0.32     0.88   0.46
+      missed: Product
+      false candidates (up to 12): allow; amoun; cance; confi; delay; event; move; opera; paid; place; provi; ready
+attributes            7        3    3 of 21      0.43     0.14   0.21
+      missed: Courier.name; Courier.transport; Customer.name; Customer.phone; Delivery.address; Delivery.plannedTime; Merchant.address; Merchant.name; Order.created; Order.number; Order.total; OrderItem.price; OrderItem.qty; Payment.amount; Payment.method; Payment.time; Product.name; Product.price
+      false candidates (up to 12): courier.pickup confirmation; equals.default UAH; event.delay; order.minimum amount
+events               11        9    7 of 8       0.82     0.88   0.85
+      missed: merchantMarkedReady
+      false candidates (up to 12): merchant marks an order; system rejects an order

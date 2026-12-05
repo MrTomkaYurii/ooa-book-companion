@@ -1,21 +1,9 @@
-== run 1 (449 tokens)
-1. reading: yes
-2. constructs unknown to UML: 7
-3. uml:Profile; validation warnings: 1
-     All elements imported via metaclass references or metamodel references owned by profile 'org.eclipse.uml2.uml.internal.impl.ProfileImplprofile_s1.prof
-4. stereotypes: 4; with a valid metaclass extension: 0
-5. defining and applying the profile: yes; applicable to class Замовлення (Order): []
-== run 2 (665 tokens)
-1. reading: yes
-2. constructs unknown to UML: 11
-3. uml:Profile; validation warnings: 1
-     All elements imported via metaclass references or metamodel references owned by profile 'org.eclipse.uml2.uml.internal.impl.ProfileImplprofile_s2.prof
-4. stereotypes: 4; with a valid metaclass extension: 0
-5. defining and applying the profile: yes; applicable to class Замовлення (Order): []
-== run 3 (445 tokens)
-1. reading: yes
-2. constructs unknown to UML: 7
-3. uml:Profile; validation warnings: 1
-     All elements imported via metaclass references or metamodel references owned by profile 'org.eclipse.uml2.uml.internal.impl.ProfileImplprofile_s3.prof
-4. stereotypes: 4; with a valid metaclass extension: 0
-5. defining and applying the profile: yes; applicable to class Замовлення (Order): []
+[llm] profile_s1: 307 tokens, 12.6 s
+== run 1 (307 tokens)
+1. reading: NO — org.eclipse.emf.ecore.xmi.IllegalValueException: Value 'org.eclipse.emf.ecore.xml.type.impl.AnyTypeImpl (eClass: org.eclipse.emf.ecore.impl.EClassImpl
+[llm] profile_s2: 307 tokens, 12.9 s
+== run 2 (307 tokens)
+1. reading: NO — org.eclipse.emf.ecore.xmi.IllegalValueException: Value 'org.eclipse.emf.ecore.xml.type.impl.AnyTypeImpl (eClass: org.eclipse.emf.ecore.impl.EClassImpl
+[llm] profile_s3: 385 tokens, 15.8 s
+== run 3 (385 tokens)
+1. reading: NO — org.eclipse.emf.ecore.xmi.IllegalValueException: Value 'org.eclipse.emf.ecore.xml.type.impl.AnyTypeImpl (eClass: org.eclipse.emf.ecore.impl.EClassImpl

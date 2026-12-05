@@ -1,24 +1,25 @@
 @startuml
-stateDiagram
-    [*] --> створено
-    створено --> оплачено : платіжПідтверджено / зарезервуватиТовари
-    створено --> скасовано : after(15 хв) / зняттяРезерву
-    створено --> скасовано : скасувати / зняттяРезерву
-    оплачено --> готується : продавецьПрийняв / повідомитиПродавця
-    оплачено --> скасовано : скасувати / повернутиКошти
-    готується --> готово : продавецьПозначивГотовим
-    готово --> переданоКурʼєру : курʼєрЗабрав / повідомитиКлієнта
-    переданоКурʼєру --> доставлено : підтвердитиДоставку
-    доставлено --> [*]
-    готується --> скасовано : скасувати / компенсуватиПродавцю
-    готово --> скасовано : скасувати / компенсуватиПродавцю
-state створено : entry / зарезервуватиТовари
-state створено : exit / зняттяРезерву
-state оплачено : entry / повідомитиКлієнта
-state готується : entry / призначитиКурʼєра
-state готується : exit / звільнитиКухню
-    state створено : defer / скасувати
-    state оплачено : defer / скасувати
-    state готується : defer / скасувати
-    state готово : defer / скасувати
-@enduml
+[*] --> created : place
+state created
+state paid
+state preparing
+state ready
+state handedToCourier
+state delivered
+state cancelled
+
+created --> paid : paymentConfirmed / reserveProducts
+created --> cancelled : cancel / releaseReservation, notifyCustomer
+created --> cancelled : after(15 min) / releaseReservation, notifyCustomer
+
+paid --> preparing : merchantAccepted / notifyMerchant, assignCourier
+paid --> cancelled : cancel / refundMoney, releaseReservation, notifyCustomer
+paid --> cancelled : after(15 min) / refundMoney, releaseReservation, notifyCustomer
+
+preparing --> ready : merchantMarkedReady / notifyMerchant, releaseKitchen
+preparing --> cancelled : cancel [by support] / compensateMerchant, releaseReservation, notifyCustomer
+
+ready --> handedToCourier : courierPickedUp / notifyCustomer
+ready --> cancelled : cancel [by support] / compensateMerchant, releaseReservation, notifyCustomer
+
+handedToCourier --> delivered : confirmDelivery / notifyCustomer

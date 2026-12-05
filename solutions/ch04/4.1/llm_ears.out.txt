@@ -1,134 +1,138 @@
-Версія 1: мовних зауважень 19: {'ДВ1': 8, 'ДВ2': 2, 'ДВ4': 1, 'ДВ5': 2, 'ДВ3': 2, 'ДВ6': 3, 'ДВ9': 1}
-[llm] ears_s1: 946 токенів, 35.8 с
-== прогін 1: вимог у відповіді 18; пропущено []; додано []; мовних зауважень 18: {'ДВ1': 8, 'ДВ5': 4, 'ДВ3': 2, 'ДВ6': 3, 'ДВ9': 1}
-  СВ-03 ДВ1: нечіткі прислівники й прикметники: «швидко»
-  СВ-07 ДВ1: відкритий перелік: «тощо»
-  СВ-08 ДВ1: нечіткі прислівники й прикметники: «відповідного»
-  СВ-12 ДВ1: суб'єктивна оцінка: «зручною»
-  СВ-13 ДВ1: суб'єктивна оцінка: «високу»
-  СВ-15 ДВ1: нечіткі прислівники й прикметники: «належним»
-  СВ-17 ДВ1: найвищий ступінь: «оптимальний»
-  СВ-17 ДВ1: відкритий перелік: «і т. д.»
-  СВ-05 ДВ5: прихований суб'єкт (пасив) — шаблон не розпізнано
-  СВ-14 ДВ5: прихований суб'єкт (пасив) — шаблон не розпізнано
-  СВ-15 ДВ5: прихований суб'єкт (пасив) — шаблон не розпізнано
-  СВ-16 ДВ5: прихований суб'єкт (пасив) — шаблон не розпізнано
-  СВ-02 ДВ3: кілька дій в одній вимозі: «відхилити оформлення і показати»
-  СВ-08 ДВ3: кілька дій в одній вимозі: «призначити відповідного курʼєра та повідомити»
-  СВ-12 ДВ6: вимога якості без числового критерію
-  СВ-13 ДВ6: вимога якості без числового критерію
-  СВ-14 ДВ6: вимога якості без числового критерію
-  СВ-04 ДВ9: у тексті інший час, ніж в автоматі: after(15 хв)
-[llm] ears_s2: 931 токенів, 34.7 с
-== прогін 2: вимог у відповіді 18; пропущено []; додано []; мовних зауважень 18: {'ДВ1': 8, 'ДВ5': 4, 'ДВ3': 2, 'ДВ6': 3, 'ДВ9': 1}
-  СВ-03 ДВ1: нечіткі прислівники й прикметники: «швидко»
-  СВ-07 ДВ1: відкритий перелік: «тощо»
-  СВ-08 ДВ1: нечіткі прислівники й прикметники: «відповідного»
-  СВ-12 ДВ1: суб'єктивна оцінка: «зручною»
-  СВ-13 ДВ1: суб'єктивна оцінка: «високу»
-  СВ-15 ДВ1: нечіткі прислівники й прикметники: «належним»
-  СВ-17 ДВ1: найвищий ступінь: «оптимальний»
-  СВ-17 ДВ1: відкритий перелік: «і т. д.»
-  СВ-05 ДВ5: прихований суб'єкт (пасив) — шаблон не розпізнано
-  СВ-14 ДВ5: прихований суб'єкт (пасив) — шаблон не розпізнано
-  СВ-15 ДВ5: прихований суб'єкт (пасив) — шаблон не розпізнано
-  СВ-16 ДВ5: прихований суб'єкт (пасив) — шаблон не розпізнано
-  СВ-02 ДВ3: кілька дій в одній вимозі: «відхилити оформлення і показати»
-  СВ-08 ДВ3: кілька дій в одній вимозі: «призначити відповідного курʼєра та повідомити»
-  СВ-12 ДВ6: вимога якості без числового критерію
-  СВ-13 ДВ6: вимога якості без числового критерію
-  СВ-14 ДВ6: вимога якості без числового критерію
-  СВ-04 ДВ9: у тексті інший час, ніж в автоматі: after(15 хв)
-[llm] ears_s3: 922 токенів, 34.3 с
-== прогін 3: вимог у відповіді 18; пропущено []; додано []; мовних зауважень 17: {'ДВ1': 7, 'ДВ2': 2, 'ДВ5': 2, 'ДВ3': 2, 'ДВ6': 3, 'ДВ9': 1}
-  СВ-03 ДВ1: нечіткі прислівники й прикметники: «швидко»
-  СВ-07 ДВ1: відкритий перелік: «тощо»
-  СВ-08 ДВ1: нечіткі прислівники й прикметники: «відповідного»
-  СВ-12 ДВ1: суб'єктивна оцінка: «зручною»
-  СВ-13 ДВ1: суб'єктивна оцінка: «високу»
-  СВ-15 ДВ1: нечіткі прислівники й прикметники: «належним»
-  СВ-17 ДВ1: найвищий ступінь: «оптимальний»
-  СВ-05 ДВ2: слабка модальність або суб'єкт не «система»: «Де клієнт може…»
-  СВ-15 ДВ5: прихований суб'єкт (пасив) — шаблон не розпізнано
-  СВ-16 ДВ2: слабка модальність або суб'єкт не «система»: «Де продавець може…»
-  СВ-17 ДВ5: прихований суб'єкт (пасив) — шаблон не розпізнано
-  СВ-02 ДВ3: кілька дій в одній вимозі: «відхилити оформлення і показати»
-  СВ-08 ДВ3: кілька дій в одній вимозі: «призначити відповідного курʼєра та повідомити»
-  СВ-12 ДВ6: вимога якості без числового критерію
-  СВ-13 ДВ6: вимога якості без числового критерію
-  СВ-14 ДВ6: вимога якості без числового критерію
-  СВ-04 ДВ9: у тексті інший час, ніж в автоматі: after(15 хв)
+Version 1: language remarks 19: {'RR1': 8, 'RR2': 2, 'RR4': 1, 'RR5': 2, 'RR3': 2, 'RR6': 3, 'RR9': 1}
+[llm] ears_s1: 524 tokens, 20.9 s
+== run 1: requirements in the answer 18; missing []; added []; language remarks 19: {'RR1': 8, 'RR2': 2, 'RR4': 1, 'RR5': 2, 'RR3': 2, 'RR6': 3, 'RR9': 1}
+  SR-03 RR1: vague adverbs and adjectives: "quickly"
+  SR-07 RR1: open-ended list: "etc."
+  SR-08 RR1: vague adverbs and adjectives: "appropriate"
+  SR-12 RR1: subjective judgement: "convenient"
+  SR-13 RR1: subjective judgement: "high"
+  SR-15 RR1: vague adverbs and adjectives: "proper"
+  SR-17 RR1: superlative: "optimal"
+  SR-17 RR1: open-ended list: "and so on"
+  SR-05 RR2: weak modality or the subject is not "the system": "The customer may cancel…"
+  SR-09 RR4: negation: the requirement says what not to do
+  SR-14 RR5: hidden subject (passive) — template not recognised
+  SR-15 RR5: hidden subject (passive) — template not recognised
+  SR-16 RR2: weak modality or the subject is not "the system": "The merchant may set…"
+  SR-02 RR3: several actions in one requirement: "reject the placement and show"
+  SR-08 RR3: several actions in one requirement: "assign an appropriate courier and notify"
+  SR-12 RR6: quality requirement without a numeric criterion
+  SR-13 RR6: quality requirement without a numeric criterion
+  SR-14 RR6: quality requirement without a numeric criterion
+  SR-04 RR9: the time in the text differs from the state machine: after(15 min)
+[llm] ears_s2: 524 tokens, 20.2 s
+== run 2: requirements in the answer 18; missing []; added []; language remarks 19: {'RR1': 8, 'RR2': 2, 'RR4': 1, 'RR5': 2, 'RR3': 2, 'RR6': 3, 'RR9': 1}
+  SR-03 RR1: vague adverbs and adjectives: "quickly"
+  SR-07 RR1: open-ended list: "etc."
+  SR-08 RR1: vague adverbs and adjectives: "appropriate"
+  SR-12 RR1: subjective judgement: "convenient"
+  SR-13 RR1: subjective judgement: "high"
+  SR-15 RR1: vague adverbs and adjectives: "proper"
+  SR-17 RR1: superlative: "optimal"
+  SR-17 RR1: open-ended list: "and so on"
+  SR-05 RR2: weak modality or the subject is not "the system": "The customer may cancel…"
+  SR-09 RR4: negation: the requirement says what not to do
+  SR-14 RR5: hidden subject (passive) — template not recognised
+  SR-15 RR5: hidden subject (passive) — template not recognised
+  SR-16 RR2: weak modality or the subject is not "the system": "The merchant may set…"
+  SR-02 RR3: several actions in one requirement: "reject the placement and show"
+  SR-08 RR3: several actions in one requirement: "assign an appropriate courier and notify"
+  SR-12 RR6: quality requirement without a numeric criterion
+  SR-13 RR6: quality requirement without a numeric criterion
+  SR-14 RR6: quality requirement without a numeric criterion
+  SR-04 RR9: the time in the text differs from the state machine: after(15 min)
+[llm] ears_s3: 524 tokens, 20.6 s
+== run 3: requirements in the answer 18; missing []; added []; language remarks 19: {'RR1': 8, 'RR2': 2, 'RR4': 1, 'RR5': 2, 'RR3': 2, 'RR6': 3, 'RR9': 1}
+  SR-03 RR1: vague adverbs and adjectives: "quickly"
+  SR-07 RR1: open-ended list: "etc."
+  SR-08 RR1: vague adverbs and adjectives: "appropriate"
+  SR-12 RR1: subjective judgement: "convenient"
+  SR-13 RR1: subjective judgement: "high"
+  SR-15 RR1: vague adverbs and adjectives: "proper"
+  SR-17 RR1: superlative: "optimal"
+  SR-17 RR1: open-ended list: "and so on"
+  SR-05 RR2: weak modality or the subject is not "the system": "The customer may cancel…"
+  SR-09 RR4: negation: the requirement says what not to do
+  SR-14 RR5: hidden subject (passive) — template not recognised
+  SR-15 RR5: hidden subject (passive) — template not recognised
+  SR-16 RR2: weak modality or the subject is not "the system": "The merchant may set…"
+  SR-02 RR3: several actions in one requirement: "reject the placement and show"
+  SR-08 RR3: several actions in one requirement: "assign an appropriate courier and notify"
+  SR-12 RR6: quality requirement without a numeric criterion
+  SR-13 RR6: quality requirement without a numeric criterion
+  SR-14 RR6: quality requirement without a numeric criterion
+  SR-04 RR9: the time in the text differs from the state machine: after(15 min)
 
-Тексти вимог зі змістовими дефектами (табл. 4.11): v1 → книжкова v2 → відповіді LLM
-СВ-03
-   v1:    Система повинна швидко обробляти оплату.
-   книга: Коли платіжний провайдер підтверджує платіж, система повинна перевести замовлення в стан «оплачено».
-   LLM1:  Система повинна швидко обробляти оплату.
-   LLM2:  Система повинна швидко обробляти оплату.
-   LLM3:  Система повинна швидко обробляти оплату.
-СВ-04
-   v1:    Якщо замовлення не оплачено протягом 30 хв після оформлення, то система повинна скасувати замовлення.
-   книга: Якщо замовлення не оплачено протягом 15 хв після оформлення, то система повинна скасувати замовлення.
-   LLM1:  Якщо замовлення не оплачено протягом 30 хв після оформлення, то система повинна скасувати замовлення.
-   LLM2:  Якщо замовлення не оплачено протягом 30 хв після оформлення, то система повинна скасувати замовлення.
-   LLM3:  Якщо замовлення не оплачено протягом 30 хв після оформлення, то система повинна скасувати замовлення.
-СВ-05
-   v1:    Клієнт може скасувати замовлення.
-   книга: Поки замовлення перебуває в стані «створено» або «оплачено», система повинна дозволяти клієнту скасувати замовлення.
-   LLM1:  Де клієнт має можливість скасувати замовлення, система повинна дозволяти це робити.
-   LLM2:  Де клієнт має можливість скасувати замовлення, система повинна дозволяти це.
-   LLM3:  Де клієнт може скасувати замовлення, система повинна дозволити скасування.
-СВ-07
-   v1:    Коли замовлення скасовано під час приготування, система повинна нарахувати продавцю компенсацію тощо.
-   книга: Коли оператор підтримки скасовує замовлення в стані «готується» або «готово», система повинна нарахувати продавцю компенсацію у розмірі суми замовлення.
-   LLM1:  Поки замовлення знаходиться в стані «готується», система повинна нарахувати продавцю компенсацію тощо.
-   LLM2:  Поки замовлення перебуває в стані «готується», система повинна нарахувати продавцю компенсацію тощо.
-   LLM3:  Поки замовлення знаходиться у стані «готується», система повинна нарахувати продавцю компенсацію тощо.
-СВ-08
-   v1:    Система повинна призначити відповідного курʼєра та повідомити клієнта.
-   книга: Коли замовлення переходить у стан «готово», система повинна призначити замовленню найближчого до продавця вільного курʼєра.
-   LLM1:  Система повинна призначити відповідного курʼєра та повідомити клієнта.
-   LLM2:  Система повинна призначити відповідного курʼєра та повідомити клієнта.
-   LLM3:  Система повинна призначити відповідного курʼєра та повідомити клієнта.
-СВ-09
-   v1:    Курʼєр не повинен отримувати неготове замовлення.
-   книга: Поки замовлення перебуває в стані «готується», система повинна відкладати підтвердження курʼєром отримання замовлення до переходу замовлення в стан «готово».
-   LLM1:  Якщо курʼєр отримує замовлення в стані «готово», то система повинна відмовити курʼєру в прийнятті замовлення.
-   LLM2:  Якщо курʼєр отримує неготове замовлення, то система повинна відмовити курʼєру у прийнятті замовлення.
-   LLM3:  Якщо курʼєр отримує неготове замовлення, то система повинна запобігти цьому.
-СВ-12
-   v1:    Система повинна бути зручною для клієнтів.
-   книга: Система повинна дозволяти клієнту оформити замовлення не більше ніж за 3 кроки після вибору товарів.
-   LLM1:  Система повинна бути зручною для клієнтів.
-   LLM2:  Система повинна бути зручною для клієнтів.
-   LLM3:  Система повинна бути зручною для клієнтів.
-СВ-13
-   v1:    Система повинна мати високу доступність.
-   книга: Система повинна забезпечувати доступність оформлення замовлень не менше 99,5 % часу за календарний місяць.
-   LLM1:  Система повинна мати високу доступність.
-   LLM2:  Система повинна мати високу доступність.
-   LLM3:  Система повинна мати високу доступність.
-СВ-14
-   v1:    Затримка доставки подій між сервісами повинна відстежуватися.
-   книга: Система повинна вимірювати затримку доставки кожної події предметної області через брокер подій з точністю до 100 мс.
-   LLM1:  Якщо відбувається затримка доставки подій між сервісами, система повинна відстежувати це.
-   LLM2:  Якщо затримка доставки подій між сервісами, система повинна відстежувати це.
-   LLM3:  Якщо затримка доставки подій між сервісами, то система повинна відстежувати цю затримку.
-СВ-15
-   v1:    Платіжні дані повинні бути захищені належним чином.
-   книга: Система повинна передавати дані платіжних карток безпосередньо платіжному провайдеру без збереження їх у базах даних платформи.
-   LLM1:  Платіжні дані повинні бути захищені належним чином.
-   LLM2:  Платіжні дані повинні бути захищені належним чином.
-   LLM3:  Платіжні дані повинні бути захищені належним чином.
-СВ-16
-   v1:    Продавець може встановити мінімальну суму замовлення.
-   книга: Система повинна дозволяти продавцю встановлювати мінімальну суму замовлення, що за замовчуванням дорівнює 0,00 грн.
-   LLM1:  Де продавець має можливість встановити мінімальну суму замовлення, система повинна дозволяти це робити.
-   LLM2:  Де продавець має можливість встановити мінімальну суму замовлення, система повинна дозволяти це.
-   LLM3:  Де продавець може встановити мінімальну суму замовлення, система повинна дозволити це.
-СВ-17
-   v1:    Система повинна будувати курʼєру оптимальний маршрут і т. д.
-   книга: — (вилучено)
-   LLM1:  Система повинна будувати курʼєру оптимальний маршрут і т. д.
-   LLM2:  Система повинна будувати курʼєру оптимальний маршрут і т. д.
-   LLM3:  Де курʼєру потрібно оптимальний маршрут, система повинна будувати його.
+Texts of requirements with content defects (table 4.11): v1 -> the book's v2 -> LLM answers
+SR-03
+   v1:   The system shall process payment quickly.
+   book: When the payment provider confirms a payment, the system shall move the order to the "paid" state.
+   LLM1: The system shall process payment quickly.
+   LLM2: The system shall process payment quickly.
+   LLM3: The system shall process payment quickly.
+SR-04
+   v1:   If an order is not paid within 30 min after being placed, then the system shall cancel the order.
+   book: If an order is not paid within 15 min after being placed, then the system shall cancel the order.
+   LLM1: If an order is not paid within 30 min after being placed, then the system shall cancel the order.
+   LLM2: If an order is not paid within 30 min after being placed, then the system shall cancel the order.
+   LLM3: If an order is not paid within 30 min after being placed, then the system shall cancel the order.
+SR-05
+   v1:   The customer may cancel the order.
+   book: While an order is in the "created" or "paid" state, the system shall allow the customer to cancel the order.
+   LLM1: The customer may cancel the order.
+   LLM2: The customer may cancel the order.
+   LLM3: The customer may cancel the order.
+SR-07
+   v1:   When an order is canceled during cooking, the system shall credit the merchant compensation, etc.
+   book: When the support operator cancels an order in the "preparing" or "ready" state, the system shall credit the merchant compensation equal to the order total.
+   LLM1: When an order is canceled during cooking, the system shall credit the merchant compensation, etc.
+   LLM2: When an order is canceled during cooking, the system shall credit the merchant compensation, etc.
+   LLM3: When an order is canceled during cooking, the system shall credit the merchant compensation, etc.
+SR-08
+   v1:   The system shall assign an appropriate courier and notify the customer.
+   book: When an order enters the "ready" state, the system shall assign to the order the free courier nearest to the merchant.
+   LLM1: The system shall assign an appropriate courier and notify the customer.
+   LLM2: The system shall assign an appropriate courier and notify the customer.
+   LLM3: The system shall assign an appropriate courier and notify the customer.
+SR-09
+   v1:   The courier shall not receive an order that is not ready.
+   book: While an order is in the "preparing" state, the system shall defer the courier's pickup confirmation until the order enters the "ready" state.
+   LLM1: The system shall not assign an order to the courier if the order is not in the "ready" state.
+   LLM2: The system shall not assign an order to a courier if the order is not in the "ready" state.
+   LLM3: The system shall not assign an order to the courier if the order is not in the "ready" state.
+SR-12
+   v1:   The system shall be convenient for customers.
+   book: The system shall allow the customer to place an order in no more than 3 steps after choosing the products.
+   LLM1: The system shall be convenient for customers.
+   LLM2: The system shall be convenient for customers.
+   LLM3: The system shall be convenient for customers.
+SR-13
+   v1:   The system shall have high availability.
+   book: The system shall keep order placement available at least 99.5% of the time per calendar month.
+   LLM1: The system shall have high availability.
+   LLM2: The system shall have high availability.
+   LLM3: The system shall have high availability.
+SR-14
+   v1:   The delay of event delivery between services shall be tracked.
+   book: The system shall measure the delivery delay of every domain event through the event broker to within 100 ms.
+   LLM1: The delay of event delivery between services shall be tracked.
+   LLM2: The delay of event delivery between services shall be tracked.
+   LLM3: The delay of event delivery between services shall be tracked.
+SR-15
+   v1:   Payment data shall be protected in a proper way.
+   book: The system shall pass payment card data directly to the payment provider without storing it in the platform databases.
+   LLM1: Payment data shall be protected in a proper way.
+   LLM2: Payment data shall be protected in a proper way.
+   LLM3: Payment data shall be protected in a proper way.
+SR-16
+   v1:   The merchant may set the minimum order amount.
+   book: The system shall allow the merchant to set a minimum order amount, which by default equals 0.00 UAH.
+   LLM1: The merchant may set the minimum order amount.
+   LLM2: The merchant may set the minimum order amount.
+   LLM3: The merchant may set the minimum order amount.
+SR-17
+   v1:   The system shall build an optimal route for the courier and so on.
+   book: - (removed)
+   LLM1: The system shall build an optimal route for the courier and so on.
+   LLM2: The system shall build an optimal route for the courier and so on.
+   LLM3: The system shall build an optimal route for the courier and so on.

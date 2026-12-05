@@ -1,16 +1,20 @@
-== прогін 1: переходів 10; псевдонімів розгорнуто 7; клітинок, що збігаються: 29 з 30
-   готується × курʼєрЗабрав: еталон відкл., LLM —
-   сторожових умов: 0; переходи за завершенням: []
-   ефекти переходів: еталон 3, збіглося 0; пропущено [('готово', 'скасувати', 'компенсуватиПродавцю'), ('готується', 'скасувати', 'компенсуватиПродавцю'), ('оплачено', 'скасувати', 'повернутиКошти')]; зайві [('готово', 'курʼєрЗабрав', 'повідомитиКлієнта'), ('готово', 'скасувати', 'зняттяРезерву, повернутиКошти, компенсуватиПродавцю'), ('готується', 'скасувати', 'зняттяРезерву, повернутиКошти, компенсуватиПродавцю'), ('оплачено', 'продавецьПрийняв', 'приготування'), ('оплачено', 'скасувати', 'зняттяРезерву, повернутиКошти'), ('переданоКурʼєру', 'підтвердитиДоставку', 'повідомитиКлієнта'), ('створено', 'after(15 хв)', 'зняттяРезерву, повернутиКошти'), ('створено', 'платіжПідтверджено', 'повідомитиПродавця'), ('створено', 'скасувати', 'зняттяРезерву, повернутиКошти')]
-   дії станів: еталон 6, збіглося 1; пропущено [('готується', 'do', 'приготування'), ('готується', 'exit', 'звільнитиКухню'), ('оплачено', 'entry', 'повідомитиПродавця'), ('переданоКурʼєру', 'entry', 'повідомитиКлієнта'), ('скасовано', 'entry', 'зняттяРезерву')]; зайві []
-== прогін 2: переходів 11; псевдонімів розгорнуто 7; клітинок, що збігаються: 29 з 30
-   готується × курʼєрЗабрав: еталон відкл., LLM переданоКурʼєру
-   сторожових умов: 0; переходи за завершенням: []
-   ефекти переходів: еталон 3, збіглося 0; пропущено [('готово', 'скасувати', 'компенсуватиПродавцю'), ('готується', 'скасувати', 'компенсуватиПродавцю'), ('оплачено', 'скасувати', 'повернутиКошти')]; зайві [('готово', 'курʼєрЗабрав', 'повідомитиКлієнта'), ('готово', 'скасувати', 'зняттяРезерву, повернутиКошти, компенсуватиПродавцю'), ('готується', 'курʼєрЗабрав', 'повідомитиКлієнта'), ('готується', 'скасувати', 'зняттяРезерву, повернутиКошти, компенсуватиПродавцю'), ('оплачено', 'продавецьПрийняв', 'зарезервуватиТовари'), ('оплачено', 'скасувати', 'зняттяРезерву, повернутиКошти, компенсуватиПродавцю'), ('переданоКурʼєру', 'підтвердитиДоставку', 'повідомитиКлієнта'), ('створено', 'after(15 хв)', 'зняттяРезерву, повернутиКошти'), ('створено', 'платіжПідтверджено', 'повідомитиПродавця'), ('створено', 'скасувати', 'зняттяРезерву, повернутиКошти')]
-   дії станів: еталон 6, збіглося 3; пропущено [('готується', 'do', 'приготування'), ('готується', 'exit', 'звільнитиКухню'), ('переданоКурʼєру', 'entry', 'повідомитиКлієнта')]; зайві [('готується', 'entry', 'приготування')]
-== прогін 3: переходів 9; псевдонімів розгорнуто 7; клітинок, що збігаються: 28 з 30
-   готується × курʼєрЗабрав: еталон відкл., LLM —
-   готово × скасувати: еталон скасовано, LLM —
-   сторожових умов: 0; переходи за завершенням: []
-   ефекти переходів: еталон 3, збіглося 0; пропущено [('готово', 'скасувати', 'компенсуватиПродавцю'), ('готується', 'скасувати', 'компенсуватиПродавцю'), ('оплачено', 'скасувати', 'повернутиКошти')]; зайві [('готово', 'курʼєрЗабрав', 'повідомитиКлієнта'), ('готується', 'скасувати', 'зняттяРезерву, повернутиКошти, компенсуватиПродавцю'), ('оплачено', 'продавецьПрийняв', 'приготування'), ('оплачено', 'скасувати', 'зняттяРезерву, повернутиКошти'), ('переданоКурʼєру', 'підтвердитиДоставку', 'повідомитиКлієнта'), ('створено', 'after(15 хв)', 'зняттяРезерву, повернутиКошти'), ('створено', 'платіжПідтверджено', 'повідомитиПродавця'), ('створено', 'скасувати', 'зняттяРезерву, повернутиКошти')]
-   дії станів: еталон 6, збіглося 1; пропущено [('готується', 'do', 'приготування'), ('готується', 'exit', 'звільнитиКухню'), ('оплачено', 'entry', 'повідомитиПродавця'), ('переданоКурʼєру', 'entry', 'повідомитиКлієнта'), ('скасовано', 'entry', 'зняттяРезерву')]; зайві []
+[llm] sm_s1: 154 tokens, 7.7 s
+== run 1: transitions 9; aliases expanded 0; matching cells: 29 of 30
+   created x cancel: reference cancelled, LLM -
+   guards: 0; completion transitions: []
+   transition effects: reference 3, matched 1; missed [('preparing', 'cancel', 'compensateMerchant'), ('ready', 'cancel', 'compensateMerchant')]; extra [('created', 'after(15 min)', 'releaseReservation'), ('created', 'paymentConfirmed', 'notifyMerchant'), ('handedToCourier', 'confirmDelivery', 'notifyCustomer'), ('preparing', 'cancel', 'refundMoney, compensateMerchant'), ('ready', 'cancel', 'refundMoney, compensateMerchant')]
+   state actions: reference 6, matched 2; missed [('handedToCourier', 'entry', 'notifyCustomer'), ('paid', 'entry', 'notifyMerchant'), ('preparing', 'do', 'cooking'), ('preparing', 'exit', 'releaseKitchen')]; extra []
+[llm] sm_s2: 215 tokens, 9.6 s
+== run 2: transitions 11; aliases expanded 0; matching cells: 29 of 30
+   handedToCourier x cancel: reference -, LLM cancelled
+   guards: 0; completion transitions: []
+   transition effects: reference 3, matched 3; missed []; extra [('created', 'after(15 min)', 'releaseReservation'), ('created', 'cancel', 'refundMoney'), ('created', 'paymentConfirmed', 'notifyMerchant'), ('handedToCourier', 'cancel', 'compensateMerchant'), ('preparing', 'cooking', 'notifyCustomer')]
+   state actions: reference 6, matched 3; missed [('cancelled', 'entry', 'releaseReservation'), ('preparing', 'do', 'cooking'), ('preparing', 'exit', 'releaseKitchen')]; extra [('cancelled', 'exit', 'releaseReservation'), ('delivered', 'entry', 'confirmDelivery'), ('preparing', 'entry', 'notifyMerchant'), ('ready', 'entry', 'notifyCustomer')]
+[llm] sm_s3: 180 tokens, 8.1 s
+== run 3: transitions 10; aliases expanded 0; matching cells: 27 of 30
+   paid x cancel: reference cancelled, LLM -
+   ready x cancel: reference cancelled, LLM -
+   handedToCourier x cancel: reference -, LLM cancelled
+   guards: 0; completion transitions: []
+   transition effects: reference 3, matched 0; missed [('paid', 'cancel', 'refundMoney'), ('preparing', 'cancel', 'compensateMerchant'), ('ready', 'cancel', 'compensateMerchant')]; extra [('created', 'after(15 min)', 'releaseReservation'), ('created', 'cancel', 'refundMoney'), ('created', 'paymentConfirmed', 'notifyMerchant'), ('handedToCourier', 'cancel', 'refundMoney'), ('preparing', 'cancel', 'refundMoney / compensateMerchant')]
+   state actions: reference 6, matched 3; missed [('paid', 'entry', 'notifyMerchant'), ('preparing', 'do', 'cooking'), ('preparing', 'exit', 'releaseKitchen')]; extra [('delivered', 'entry', 'notifyCustomer')]

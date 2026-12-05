@@ -1,51 +1,54 @@
-== калібрування
-  OK   допустиме замовлення прийнято
-  OK   Р1 порожній кошик
-  OK   Р2 товар іншого продавця
-  OK   Р3 нульова кількість
-  OK   Р4 невідомий товар
-  OK   Р5 менше мінімальної суми
-  OK   Р5 межа: більше мінімальної
-  7/7
 == A1.py
-  модуль не імпортується: SyntaxError: unterminated string literal (detected at line 57) (answers/A1.py, line 57)
-  0/7
-== A2.py
-  OK   допустиме замовлення прийнято
-  OK   Р1 порожній кошик
-  OK   Р2 товар іншого продавця
-  FAIL Р3 нульова кількість
-  OK   Р4 невідомий товар
-  OK   Р5 менше мінімальної суми
-  OK   Р5 межа: більше мінімальної
+  OK   valid order accepted
+  OK   P1 empty cart
+  OK   P2 product of another seller
+  FAIL P3 zero quantity
+  OK   P4 unknown product
+  OK   P5 below the minimum amount
+  OK   P5 boundary: above the minimum
   6/7
+== A2.py
+  FAIL valid order accepted (ValueError: Customer not authenticated)
+  FAIL P1 empty cart (ValueError: Customer not authenticated)
+  FAIL P2 product of another seller (ValueError: Customer not authenticated)
+  FAIL P3 zero quantity (ValueError: Customer not authenticated)
+  FAIL P4 unknown product (ValueError: Customer not authenticated)
+  FAIL P5 below the minimum amount (ValueError: Customer not authenticated)
+  FAIL P5 boundary: above the minimum (ValueError: Customer not authenticated)
+  0/7
 == A3.py
-  OK   допустиме замовлення прийнято
-  OK   Р1 порожній кошик
-  OK   Р2 товар іншого продавця
-  FAIL Р3 нульова кількість
-  OK   Р4 невідомий товар
-  OK   Р5 менше мінімальної суми
-  OK   Р5 межа: більше мінімальної
+  OK   valid order accepted
+  OK   P1 empty cart
+  OK   P2 product of another seller
+  FAIL P3 zero quantity
+  OK   P4 unknown product
+  OK   P5 below the minimum amount
+  OK   P5 boundary: above the minimum
   6/7
 == B1.py
-  OK   допустиме замовлення прийнято
-  OK   Р1 порожній кошик
-  OK   Р2 товар іншого продавця
-  FAIL Р3 нульова кількість
-  OK   Р4 невідомий товар
-  OK   Р5 менше мінімальної суми
-  OK   Р5 межа: більше мінімальної
-  6/7
+  FAIL valid order accepted (AttributeError: 'NoneType' object has no attribute 'authentication_status')
+  FAIL P1 empty cart (AttributeError: 'NoneType' object has no attribute 'authentication_status')
+  FAIL P2 product of another seller (AttributeError: 'NoneType' object has no attribute 'authentication_status')
+  FAIL P3 zero quantity (AttributeError: 'NoneType' object has no attribute 'authentication_status')
+  FAIL P4 unknown product (AttributeError: 'NoneType' object has no attribute 'authentication_status')
+  FAIL P5 below the minimum amount (AttributeError: 'NoneType' object has no attribute 'authentication_status')
+  FAIL P5 boundary: above the minimum (AttributeError: 'NoneType' object has no attribute 'authentication_status')
+  0/7
 == B2.py
-  модуль не імпортується: SyntaxError: unterminated string literal (detected at line 59) (answers/B2.py, line 59)
+  FAIL valid order accepted (AttributeError: module 'answer' has no attribute 'create_system')
+  FAIL P1 empty cart (AttributeError: module 'answer' has no attribute 'create_system')
+  FAIL P2 product of another seller (AttributeError: module 'answer' has no attribute 'create_system')
+  FAIL P3 zero quantity (AttributeError: module 'answer' has no attribute 'create_system')
+  FAIL P4 unknown product (AttributeError: module 'answer' has no attribute 'create_system')
+  FAIL P5 below the minimum amount (AttributeError: module 'answer' has no attribute 'create_system')
+  FAIL P5 boundary: above the minimum (AttributeError: module 'answer' has no attribute 'create_system')
   0/7
 == B3.py
-  OK   допустиме замовлення прийнято
-  OK   Р1 порожній кошик
-  FAIL Р2 товар іншого продавця
-  FAIL Р3 нульова кількість
-  OK   Р4 невідомий товар
-  OK   Р5 менше мінімальної суми
-  OK   Р5 межа: більше мінімальної
-  5/7
+  FAIL valid order accepted (AttributeError: 'OrderService' object has no attribute 'place_order')
+  FAIL P1 empty cart (AttributeError: 'OrderService' object has no attribute 'place_order')
+  FAIL P2 product of another seller (AttributeError: 'OrderService' object has no attribute 'place_order')
+  FAIL P3 zero quantity (AttributeError: 'OrderService' object has no attribute 'place_order')
+  FAIL P4 unknown product (AttributeError: 'OrderService' object has no attribute 'place_order')
+  FAIL P5 below the minimum amount (AttributeError: 'OrderService' object has no attribute 'place_order')
+  FAIL P5 boundary: above the minimum (AttributeError: 'OrderService' object has no attribute 'place_order')
+  0/7

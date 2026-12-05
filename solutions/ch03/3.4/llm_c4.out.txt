@@ -1,30 +1,31 @@
-[llm] c4_s1: 478 токенів, 20.1 с
-== прогін 1: синтаксис і рендеринг PlantUML — НІ
-   Some diagram description contains errors
-Error line 8 in file: c4.puml
+[llm] c4_s1: 310 tokens, 12.8 s
+== run 1: PlantUML syntax and rendering: yes
+   elements 0, relationships 0, relationships with unknown elements 0
+   services without a container by the name pattern: Customers, Catalog, Order, Payments, Delivery; brokers 0; databases 0
+   PaymentConfirmed: publisher->broker no, broker->subscriber no
+   OrderPaid: publisher->broker no, broker->subscriber no
+   DeliveryCompleted: publisher->broker no, broker->subscriber no
+[llm] c4_s2: 278 tokens, 11.9 s
+== run 2: PlantUML syntax and rendering: NO
+   Some diagram description contains errors
+
+Error line 20 in file: c4.puml
+
 Some diagram description contains errors
-   елементів 0, звʼязків 0, звʼязків з невідомими елементами 0
-   сервісів без контейнера за шаблоном назви: Клієнти, Каталог, Замовлення, Платежі, Доставка; брокерів 0; баз даних 0
-   ПлатіжПідтверджено: видавець→брокер ні, брокер→підписник ні
-   ЗамовленняОплачено: видавець→брокер ні, брокер→підписник ні
-   ДоставкуЗавершено: видавець→брокер ні, брокер→підписник ні
-[llm] c4_s2: 882 токенів, 35.4 с
-== прогін 2: синтаксис і рендеринг PlantUML — НІ
-   Some diagram description contains errors
-Error line 8 in file: c4.puml
+   elements 0, relationships 0, relationships with unknown elements 0
+   services without a container by the name pattern: Customers, Catalog, Order, Payments, Delivery; brokers 0; databases 0
+   PaymentConfirmed: publisher->broker no, broker->subscriber no
+   OrderPaid: publisher->broker no, broker->subscriber no
+   DeliveryCompleted: publisher->broker no, broker->subscriber no
+[llm] c4_s3: 422 tokens, 16.9 s
+== run 3: PlantUML syntax and rendering: NO
+   Some diagram description contains errors
+
+Error line 21 in file: c4.puml
+
 Some diagram description contains errors
-   елементів 0, звʼязків 0, звʼязків з невідомими елементами 0
-   сервісів без контейнера за шаблоном назви: Клієнти, Каталог, Замовлення, Платежі, Доставка; брокерів 0; баз даних 0
-   ПлатіжПідтверджено: видавець→брокер ні, брокер→підписник ні
-   ЗамовленняОплачено: видавець→брокер ні, брокер→підписник ні
-   ДоставкуЗавершено: видавець→брокер ні, брокер→підписник ні
-[llm] c4_s3: 1532 токенів, 61.2 с
-== прогін 3: синтаксис і рендеринг PlantUML — НІ
-   Some diagram description contains errors
-Error line 7 in file: c4.puml
-Some diagram description contains errors
-   елементів 0, звʼязків 0, звʼязків з невідомими елементами 0
-   сервісів без контейнера за шаблоном назви: Клієнти, Каталог, Замовлення, Платежі, Доставка; брокерів 0; баз даних 0
-   ПлатіжПідтверджено: видавець→брокер ні, брокер→підписник ні
-   ЗамовленняОплачено: видавець→брокер ні, брокер→підписник ні
-   ДоставкуЗавершено: видавець→брокер ні, брокер→підписник ні
+   elements 0, relationships 0, relationships with unknown elements 0
+   services without a container by the name pattern: Customers, Catalog, Order, Payments, Delivery; brokers 0; databases 0
+   PaymentConfirmed: publisher->broker no, broker->subscriber no
+   OrderPaid: publisher->broker no, broker->subscriber no
+   DeliveryCompleted: publisher->broker no, broker->subscriber no

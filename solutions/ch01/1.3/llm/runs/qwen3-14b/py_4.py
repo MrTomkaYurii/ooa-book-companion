@@ -1,205 +1,174 @@
+from typing import List, Union, Optional
 from enum import Enum
-from dataclasses import dataclass
-from typing import Optional, Union, Protocol, runtime_checkable
-from abc import ABC, abstractmethod
 
-# <<dataType>>: Незмінний тип з рівністю за значенням
-@dataclass(frozen=True)
-class Гроші:
-    копійки: int
-    валюта: str = "UAH"
+class OrderStatus(Enum):
+    DRAFT = "DRAFT"
+    PLACED = "PLACED"
+    PAID = "PAID"
 
-    def __post_init__(self):
-        if self.копійки < 0:
-            raise ValueError("Кількість копійок не може бути від'ємною")
-        if self.валюта != "UAH":
-            raise ValueError("Валюта має бути 'UAH'")
+class Money:
+    def __init__(self, kopiykas: int, currency: str = "UAH"):
+        self.kopiykas = kopiykas
+        self.currency = currency
 
-    def плюс(self, інші: "Гроші") -> "Гроші":
-        if self.валюта != інші.валюта:
-            raise ValueError("Неможливо додати гроші з різною валютою")
-        return Гроші(self.копійки + інші.копійки, self.валюта)
-
-    def мінус(self, інші: "Гроші") -> "Гроші":
-        if self.валюта != інші.валюта:
-            raise ValueError("Неможливо відняти гроші з різною валютою")
-        if self.копійки < інші.копійки:
-            raise ValueError("Неможливо відняти більшу суму від меншої")
-        return Гроші(self.копійки - інші.копійки, self.валюта)
-
-    def помножити(self, n: int) -> "Гроші":
-        return Гроші(self.копійки * n, self.валюта)
-
-    def частка(self, відсотки: int) -> "Гроші":
-        return Гроші((self.копійки * відсотки) // 100, self.валюта)
-
-    def __eq__(self, other: object) -> bool:
-        if not isinstance(other, Гроші):
+    def __eq__(self, other: "Money") -> bool:
+        if not isinstance(other, Money):
             return False
-        return self.копійки == other.копійки and self.валюта == other.валюта
+        return self.kopiykas == other.kopiykas and self.currency == other.currency
 
-    def __str__(self):
-        гривні = self.копійки // 100
-        копійки = self.копійки % 100
-        return f"{гривні}.{копійки:02d} {self.валюта}"
+    def __repr__(self):
+        return f"Money({self.kopiykas} {self.currency})"
 
-# <<enumeration>>
-class СтатусЗамовлення(Enum):
-    ЧЕРНЕТКА = "Чернетка"
-    ОФОРМЛЕНО = "Оформлено"
-    ОПЛАЧЕНО = "Оплачено"
+    def plus(self, other: "Money") -> "Money":
+        if self.currency != other.currency:
+            raise ValueError("Cannot add different currencies.")
+        return Money(self.kopiykas + other.kopiykas, self.currency)
 
-# <<interface>>
-@runtime_checkable
-class ПравилоЗнижки(Protocol):
-    def знижка(self, сума: Гроші) -> Гроші:
-        ...
+    def minus(self, other: "Money") -> "Money":
+        if self.currency != other.currency:
+            raise ValueError("Cannot subtract different currencies.")
+        return Money(self.kopiykas - other.kopiykas, self.currency)
 
-class БезЗнижки:
-    def знижка(self, сума: Гроші) -> Гроші:
-        return сума
+    def multiply(self, n: int) -> "Money":
+        return Money(self.kopiykas * n, self.currency)
 
-class ЗнижкаВідСуми:
-    def __init__(self, поріг: Гроші, відсотки: int):
-        self.поріг = поріг
-        self.відсотки = відсотки
+    def share(self, percent: int) -> "Money":
+        return Money(self.kopiykas * percent // 100, self.currency)
 
-    def знижка(self, сума: Гроші) -> Гроші:
-        if сума >= self.поріг:
-            return сума.частка(self.відсотки)
-        return Гроші(0)
+class Item:
+    def __init__(self, name: str, price: Money, qty: int):
+        self.name = name
+        self.price = price
+        self.qty = qty
 
-class Позиція:
-    def __init__(self, назва: str, ціна: Гроші, кількість: int):
-        self.назва = назва
-        self.ціна = ціна
-        self.кількість = кількість
+class Order:
+    def __init__(self, number: str):
+        self.number = number
+        self.status = OrderStatus.DRAFT
+        self.items: List[Item] = []
 
-    def сума(self) -> Гроші:
-        return self.ціна.помножити(self.кількість)
+    def add(self, it: Item):
+        if self.status != OrderStatus.DRAFT:
+            raise ValueError("Cannot add item to order after it is placed.")
+        self.items.append(it)
 
-class Замовлення:
-    def __init__(self, номер: str):
-        self.номер = номер
-        self.статус = СтатусЗамовлення.ЧЕРНЕТКА
-        self.позиції: list[Позиція] = []
+    def place(self):
+        self.status = OrderStatus.PLACED
 
-    def додати(self, п: Позиція):
-        if self.статус != СтатусЗамовлення.ЧЕРНЕТКА:
-            raise Exception("Неможливо додати позицію до оформленого замовлення")
-        self.позиції.append(п)
+    def total(self) -> Money:
+        total = Money(0)
+        for item in self.items:
+            total = total.plus(item.price.multiply(item.qty))
+        return total
 
-    def оформлення(self):
-        self.статус = СтатусЗамовлення.ОФОРМЛЕНО
+    def amount_due(self, r: "DiscountRule") -> Money:
+        total = self.total()
+        discount = r.discount(total)
+        return total.minus(discount)
 
-    def сума(self) -> Гроші:
-        if self.статус != СтатусЗамовлення.ОФОРМЛЕНО:
-            raise Exception("Сума може бути обчислена лише для оформленого замовлення")
-        return sum(п.сума() for п in self.позиції)
+class DiscountRule:
+    def discount(self, total: Money) -> Money:
+        raise NotImplementedError("DiscountRule is abstract")
 
-    def до_сплати(self, пр: "ПравилоЗнижки") -> Гроші:
-        if self.статус != СтатусЗамовлення.ОФОРМЛЕНО:
-            raise Exception("Сума до сплати може бути обчислена лише для оформленого замовлення")
-        return self.сума().мінус(пр.знижка(self.сума()))
+class ThresholdDiscount(DiscountRule):
+    def __init__(self, threshold: Money, percent: int):
+        self.threshold = threshold
+        self.percent = percent
 
-# Абстрактна клас-ієрархія
-class Оплата(ABC):
-    @abstractmethod
-    def опис(self) -> str:
-        pass
+    def discount(self, total: Money) -> Money:
+        if total.kopiykas >= self.threshold.kopiykas:
+            return total.share(self.percent)
+        return Money(0)
 
-    @abstractmethod
-    def можна_повернути(self) -> bool:
-        pass
+class NoDiscount(DiscountRule):
+    def discount(self, total: Money) -> Money:
+        return Money(0)
 
-class Картка(Оплата):
-    def __init__(self, маска: str):
-        self.маска = маска
+class Payment:
+    def describe(self) -> str:
+        raise NotImplementedError("Payment is abstract")
 
-    def опис(self) -> str:
-        return f"Картка з маскою {self.маска}"
+    def can_refund(self) -> bool:
+        raise NotImplementedError("Payment is abstract")
 
-    def можна_повернути(self) -> bool:
+class Card(Payment):
+    def __init__(self, mask: str):
+        self.mask = mask
+
+    def describe(self) -> str:
+        return f"Card ending with {self.mask}"
+
+    def can_refund(self) -> bool:
         return True
 
-class Готівка(Оплата):
-    def опис(self) -> str:
-        return "Готівка"
+class Cash(Payment):
+    def describe(self) -> str:
+        return "Cash"
 
-    def можна_повернути(self) -> bool:
+    def can_refund(self) -> bool:
         return False
 
-class Бонуси(Оплата):
-    def __init__(self, кількість: int):
-        self.кількість = кількість
+class LoyaltyPoints(Payment):
+    def __init__(self, qty: int):
+        self.qty = qty
 
-    def опис(self) -> str:
-        return f"{self.кількість} бонусів"
+    def describe(self) -> str:
+        return f"{self.qty} loyalty points"
 
-    def можна_повернути(self) -> bool:
-        return False
-
-def опис(оплата: Оплата) -> str:
-    if isinstance(оплата, Картка):
-        return f"Картка: {оплата.маска}"
-    elif isinstance(оплата, Готівка):
-        return "Готівка"
-    elif isinstance(оплата, Бонуси):
-        return f"Бонуси: {оплата.кількість}"
-    else:
-        raise ValueError("Невідомий тип оплати")
-
-def можна_повернути(оплата: Оплата) -> bool:
-    if isinstance(оплата, Картка):
+    def can_refund(self) -> bool:
         return True
-    elif isinstance(оплата, Готівка):
-        return False
-    elif isinstance(оплата, Бонуси):
-        return False
-    else:
-        raise ValueError("Невідомий тип оплати")
+
+def describe(payment: Payment) -> str:
+    return payment.describe()
+
+def can_refund(payment: Payment) -> bool:
+    return payment.can_refund()
 
 def main():
-    # Створення замовлення
-    замовлення = Замовлення("1024")
+    # Create money instances
+    money_150 = Money(15000)  # 150.00
+    money_85 = Money(8500)    # 85.00
+    money_300 = Money(30000)  # 300.00
 
-    борщ = Позиція("Борщ", Гроші(15000), 2)  # 150.00
-    пампушки = Позиція("Пампушки", Гроші(8500), 1)  # 85.00
+    # Create items
+    item1 = Item("Borshch", money_150, 2)
+    item2 = Item("Pampushky", money_85, 1)
 
-    замовлення.додати(борщ)
-    замовлення.додати(пампушки)
-    замовлення.оформлення()
+    # Create order
+    order = Order("1024")
+    order.add(item1)
+    order.add(item2)
+    order.place()
 
-    # Сума замовлення
-    print(f"Сума замовлення: {замовлення.сума()}")
+    # Print total
+    print(f"Total: {order.total()}")
 
-    # Знижка 10% від 300.00
-    пр_знижка = ЗнижкаВідСуми(Гроші(30000), 10)
-    сума_з_знижкою = замовлення.до_сплати(пр_знижка)
-    print(f"Сума до сплати зі знижкою: {suma_з_знижкою}")
+    # Amount due with 10% discount from 300.00
+    discount_rule = ThresholdDiscount(money_300, 10)
+    amount_due_discount = order.amount_due(discount_rule)
+    print(f"Amount due with 10% discount from 300.00: {amount_due_discount}")
 
-    # Без знижки
-    пр_без_знижки = БезЗнижки()
-    сума_без_знижки = замовлення.до_сплати(пр_без_знижки)
-    print(f"Сума до сплати без знижки: {сума_без_знижки}")
+    # Amount due without discount
+    amount_due_no_discount = order.amount_due(NoDiscount())
+    print(f"Amount due without discount: {amount_due_no_discount}")
 
-    # Спроба додати позицію після оформлення
+    # Try to add item after placing (should fail)
     try:
-        замовлення.додати(Позиція("Компот", Гроші(3000), 1))
-    except Exception as e:
-        print(f"Помилка: {e}")
+        order.add(Item("Water", Money(1000), 1))  # 1.00
+    except ValueError as e:
+        print(f"Error: {e}")
 
-    # Опис і можливість повернення для різних способів оплати
-    картка = Картка("**** 4242")
-    готівка = Готівка()
-    бонуси = Бонуси(500)
+    # Describe and check refund for different payments
+    card_payment = Card("****4242")
+    cash_payment = Cash()
+    points_payment = LoyaltyPoints(500)
 
-    print(f"Опис картки: {опис(картка)} | Можна повернути: {можна_повернути(картка)}")
-    print(f"Опис готівки: {опис(готівка)} | Можна повернути: {можна_повернути(готівка)}")
-    print(f"Опис бонусів: {опис(бонуси)} | Можна повернути: {можна_повернути(бонуси)}")
+    print(f"Card description: {describe(card_payment)}, Can refund: {can_refund(card_payment)}")
+    print(f"Cash description: {describe(cash_payment)}, Can refund: {can_refund(cash_payment)}")
+    print(f"Loyalty points description: {describe(points_payment)}, Can refund: {can_refund(points_payment)}")
 
-    # Перевірка рівності Гроші
-    print(f"Гроші(100) == Гроші(100): {Гроші(100) == Гроші(100)}")
+    # Check equality of money
+    print(f"Money(100) == Money(100): {Money(100) == Money(100)}")
 
 if __name__ == "__main__":
     main()

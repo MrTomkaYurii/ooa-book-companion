@@ -1,30 +1,60 @@
-== прогін 1
-   ітерація 0: класифікаторів 1, асоціацій 1; А1–А5: 0; Г1/Г2/Г3: 0/0/0
-   класи: збіг 1 з 8; пропущено (ПВ2): Доставка, Клієнт, Курʼєр, Платіж, ПозиціяЗамовлення, Продавець, Товар; зайві (ПВ1/ПВ9): немає
-   атрибути класів: збіг 0 з 21; зайвих 0
-   асоціації за парами класів: збіг 0 з 8
-      пропущені (ПВ3): Доставка—Замовлення; Доставка—Курʼєр; Замовлення—Клієнт; Замовлення—Платіж; Замовлення—ПозиціяЗамовлення; Замовлення—Продавець; ПозиціяЗамовлення—Товар; Продавець—Товар
-      зайві (ПВ3): немає
-   хибна кратність серед спільних пар (ПВ4): 0: немає
-   структурні порушення (ПВ5–ПВ7): 0
-== прогін 2
-   ітерація 0: класифікаторів 15, асоціацій 15; А1–А5: 0; Г1/Г2/Г3: 0/0/0
-   класи: збіг 4 з 8; пропущено (ПВ2): Клієнт, Курʼєр, Платіж, Продавець; зайві (ПВ1/ПВ9): Вантаж, Доставлення, Зміна, Курьер
-   атрибути класів: збіг 0 з 21; зайвих 0
-   асоціації за парами класів: збіг 3 з 8
-      пропущені (ПВ3): Доставка—Курʼєр; Замовлення—Клієнт; Замовлення—Платіж; Замовлення—Продавець; Продавець—Товар
-      зайві (ПВ3): Інтервал—Замовлення; Інтервал—Зміна; Вантаж—Доставка; Вантаж—Замовлення; ВидПідтвердження—Доставка; ВидПідтвердження—Замовлення; ВидТранспорту—Доставка; ВидТранспорту—Замовлення; ДатаЧас—Доставка; ДатаЧас—Доставлення; ДатаЧас—Замовлення; Доставка—Курьер; Доставка—Одержувач; Доставлення—Замовлення; Доставлення—Одержувач; Замовлення—Зміна; Замовлення—Курьер; Замовлення—Одержувач; Замовлення—СтатусВідправлення; Замовлення—Товар; Зміна—Курьер
-   хибна кратність серед спільних пар (ПВ4): 3: Доставка—Замовлення; Замовлення—ПозиціяЗамовлення; ПозиціяЗамовлення—Товар
-   структурні порушення (ПВ5–ПВ7): 0
-== прогін 3
-   ітерація 0: класифікаторів 15, асоціацій 15; А1–А5: 0; Г1/Г2/Г3: 3/0/2
-   ітерація 1: класифікаторів 15, асоціацій 15; А1–А5: 0; Г1/Г2/Г3: 3/0/2
-   ітерація 2: класифікаторів 15, асоціацій 15; А1–А5: 0; Г1/Г2/Г3: 3/0/0
-   ітерація 3: класифікаторів 15, асоціацій 15; А1–А5: 0; Г1/Г2/Г3: 3/0/0
-   класи: збіг 4 з 8; пропущено (ПВ2): Клієнт, Курʼєр, Платіж, Продавець; зайві (ПВ1/ПВ9): Інтервал, Адреса, Вантаж, ВидПідтвердження, ВидТранспорту, ДатаЧас, Доставлення, Каталог, Курьер, Одержувач, СтатусВідправлення
-   атрибути класів: збіг 0 з 21; зайвих 0
-   асоціації за парами класів: збіг 3 з 8
-      пропущені (ПВ3): Доставка—Курʼєр; Замовлення—Клієнт; Замовлення—Платіж; Замовлення—Продавець; Продавець—Товар
-      зайві (ПВ3): Інтервал—ДатаЧас; Адреса—Доставка; Адреса—Замовлення; Вантаж—Доставка; ВидПідтвердження—Доставка; ВидПідтвердження—Курьер; ВидТранспорту—Курьер; ДатаЧас—Доставка; ДатаЧас—Доставлення; ДатаЧас—Замовлення; ДатаЧас—Курьер; Доставка—Доставлення; Доставка—Курьер; Доставка—СтатусВідправлення; Доставка—Товар; Доставлення—Замовлення; Доставлення—Курьер; Доставлення—Одержувач; Доставлення—Товар; Замовлення—Одержувач; Замовлення—СтатусВідправлення; Каталог—Товар
-   хибна кратність серед спільних пар (ПВ4): 3: Доставка—Замовлення; Замовлення—ПозиціяЗамовлення; ПозиціяЗамовлення—Товар
-   структурні порушення (ПВ5–ПВ7): 0
+[llm] domain_s1_i0: 1415 tokens, 63.6 s
+[llm] domain_s1_i1: 1415 tokens, 67.9 s
+[llm] domain_s1_i2: 1415 tokens, 67.2 s
+[llm] domain_s1_i3: 1415 tokens, 66.4 s
+== run 1
+   iteration 0: classifiers 15, associations 15; A1-A5: 7; G1/G2/G3: 1/0/3
+   iteration 1: classifiers 15, associations 15; A1-A5: 7; G1/G2/G3: 1/0/3
+   iteration 2: classifiers 15, associations 15; A1-A5: 7; G1/G2/G3: 1/0/3
+   iteration 3: classifiers 15, associations 15; A1-A5: 7; G1/G2/G3: 1/0/3
+   classes: matched 6 of 8; missing (PE2): Delivery, Payment; extra (PE1/E9): Address, ConfirmationKind, DateTime, DeliveryRecord, Interval, Recipient, Shift, ShipmentStatus, VehicleType
+   class attributes: matched 0 of 21; extra 0
+   associations by class pairs: matched 5 of 8
+      missing (PE3): Courier—Delivery; Delivery—Order; Order—Payment
+      extra (PE3): Address—Courier; Address—Customer; Address—DeliveryRecord; Address—Merchant; Address—Order; ConfirmationKind—DeliveryRecord; Courier—DateTime; Courier—Shift; Courier—VehicleType; Customer—Recipient; DateTime—DeliveryRecord; DateTime—Merchant; DateTime—Order; DateTime—Shift; DeliveryRecord—Order; DeliveryRecord—Recipient; Order—ShipmentStatus
+   wrong multiplicity among common pairs (PE4): 5: Customer—Order; Merchant—Order; Merchant—Product; OrderItem—Product; Order—OrderItem
+   structural violations (PE5-PE7): 7
+      [A3] Address: attribute '<<dataType>>' has no type
+      [A3] Recipient: attribute '<<dataType>>' has no type
+      [A3] Interval: attribute '<<dataType>>' has no type
+      [A3] DateTime: attribute '<<dataType>>' has no type
+      [A3] ShipmentStatus: attribute '<<enumeration>>' has no type
+      [A3] VehicleType: attribute '<<enumeration>>' has no type
+[llm] domain_s2_i0: 863 tokens, 40.7 s
+[llm] domain_s2_i1: 1095 tokens, 50.9 s
+[llm] domain_s2_i2: 1095 tokens, 52.0 s
+[llm] domain_s2_i3: 1095 tokens, 54.2 s
+== run 2
+   iteration 0: classifiers 15, associations 15; A1-A5: 0; G1/G2/G3: 1/0/10
+   iteration 1: classifiers 15, associations 15; A1-A5: 0; G1/G2/G3: 1/0/3
+   iteration 2: classifiers 15, associations 15; A1-A5: 0; G1/G2/G3: 1/0/3
+   iteration 3: classifiers 15, associations 15; A1-A5: 0; G1/G2/G3: 1/0/3
+   classes: matched 6 of 8; missing (PE2): Delivery, Payment; extra (PE1/E9): Address, ConfirmationKind, DateTime, DeliveryRecord, Interval, Recipient, Shift, ShipmentStatus, VehicleType
+   class attributes: matched 0 of 21; extra 0
+   associations by class pairs: matched 5 of 8
+      missing (PE3): Courier—Delivery; Delivery—Order; Order—Payment
+      extra (PE3): Address—Customer; Address—Order; ConfirmationKind—DeliveryRecord; Courier—DateTime; Courier—DeliveryRecord; Courier—Order; Courier—Shift; Courier—VehicleType; Customer—OrderItem; DateTime—DeliveryRecord; DateTime—Order; DeliveryRecord—Order; Merchant—OrderItem; Order—Product; Order—Recipient; Order—ShipmentStatus
+   wrong multiplicity among common pairs (PE4): 1: Order—OrderItem
+   structural violations (PE5-PE7): 0
+[llm] domain_s3_i0: 879 tokens, 41.0 s
+[llm] domain_s3_i1: 874 tokens, 45.1 s
+[llm] domain_s3_i2: 874 tokens, 43.8 s
+[llm] domain_s3_i3: 874 tokens, 42.8 s
+== run 3
+   iteration 0: classifiers 15, associations 15; A1-A5: 30; G1/G2/G3: 1/9/3
+   iteration 1: classifiers 15, associations 15; A1-A5: 29; G1/G2/G3: 1/8/3
+   iteration 2: classifiers 15, associations 15; A1-A5: 29; G1/G2/G3: 1/8/3
+   iteration 3: classifiers 15, associations 15; A1-A5: 29; G1/G2/G3: 1/8/3
+   classes: matched 6 of 8; missing (PE2): Customer, Payment; extra (PE1/E9): Address, ConfirmationKind, DateTime, DeliveryRecord, Money, Recipient, Shift, ShipmentStatus, VehicleType
+   class attributes: matched 5 of 21; extra 44
+   associations by class pairs: matched 5 of 8
+      missing (PE3): Customer—Order; OrderItem—Product; Order—Payment
+      extra (PE3): Address—Delivery; Address—Order; Courier—Shift; Delivery—DeliveryRecord; Delivery—Recipient; Delivery—ShipmentStatus; Order—Recipient; Order—ShipmentStatus
+   wrong multiplicity among common pairs (PE4): 5: Courier—Delivery; Delivery—Order; Merchant—Order; Merchant—Product; Order—OrderItem
+   structural violations (PE5-PE7): 29
+      [A2] Order.state: type 'ShipmentStatus' is a model class (duplicates an association)
+      [A2] Order.totalAmount: type 'Money' is a model class (duplicates an association)
+      [A2] Order.customer: type 'Recipient' is a model class (duplicates an association)
+      [A2] Order.deliveryAddress: type 'Address' is a model class (duplicates an association)
+      [A2] Order.merchant: type 'Merchant' is a model class (duplicates an association)
+      [A2] Order.items: type 'OrderItem' is a model class (duplicates an association)

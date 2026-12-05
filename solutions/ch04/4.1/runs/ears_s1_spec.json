@@ -1,17 +1,17 @@
 {
- "специфікація": "Вимоги до платформи замовлення та доставки їжі (ітерація 1)",
- "версія": "1 (чернетка після нарад із зацікавленими сторонами)",
- "моделі": {
-  "предметна_область": "../../../../chapters/ch04/code/p41/../../../ch02/code/p23/models/domain_v2.puml",
-  "автомат": "../../../../chapters/ch04/code/p41/../../../ch03/code/frozen-uk/order_states_exec_v2.puml",
-  "ocl": "../../../../chapters/ch04/code/p41/../../../ch03/code/frozen-uk/delivery.ocl",
+ "specification": "Requirements for the food ordering and delivery platform (iteration 1)",
+ "version": "1 (draft after stakeholder meetings)",
+ "models": {
+  "domain": "../../../../chapters/ch04/code/p41/../../../ch02/code/p23/models/domain_v2.puml",
+  "state_machine": "../../../../chapters/ch04/code/p41/../../../ch03/code/order_states_exec_v2.puml",
+  "ocl": "../../../../chapters/ch04/code/p41/../../../ch03/code/delivery.ocl",
   "c4": [
-   "../../../../chapters/ch04/code/p41/../../../ch03/code/frozen-uk/arch/c4_context.puml",
-   "../../../../chapters/ch04/code/p41/../../../ch03/code/frozen-uk/arch/c4_container.puml",
-   "../../../../chapters/ch04/code/p41/../../../ch03/code/frozen-uk/arch/c4_deployment.puml"
+   "../../../../chapters/ch04/code/p41/../../../ch03/code/arch/c4_context.puml",
+   "../../../../chapters/ch04/code/p41/../../../ch03/code/arch/c4_container.puml",
+   "../../../../chapters/ch04/code/p41/../../../ch03/code/arch/c4_deployment.puml"
   ],
-  "adr": "../../../../chapters/ch04/code/p41/../../../ch03/code/frozen-uk/arch/adr",
-  "прецеденти": [
+  "adr": "../../../../chapters/ch04/code/p41/../../../ch03/code/arch/adr",
+  "use_cases": [
    "UC1",
    "UC2",
    "UC3",
@@ -19,300 +19,300 @@
    "UC5"
   ]
  },
- "зацікавлені_сторони": {
-  "ЗС1": "Клієнт",
-  "ЗС2": "Продавець",
-  "ЗС3": "Курʼєр",
-  "ЗС4": "Оператор підтримки",
-  "ЗС5": "Власник продукту",
-  "ЗС6": "Експлуатація (DevOps)",
-  "ЗС7": "Служба безпеки"
+ "stakeholders": {
+  "SH1": "Customer",
+  "SH2": "Merchant",
+  "SH3": "Courier",
+  "SH4": "Support operator",
+  "SH5": "Product owner",
+  "SH6": "Operations (DevOps)",
+  "SH7": "Security service"
  },
- "бізнес_цілі": {
-  "БЦ1": "Збільшити частку замовлень, оформлених і оплачених без звернень до підтримки",
-  "БЦ2": "Зменшити кількість скасувань з вини платформи",
-  "БЦ3": "Залучити продавців прозорими правилами розрахунків"
+ "business_goals": {
+  "BG1": "Increase the share of orders placed and paid without contacting support",
+  "BG2": "Reduce the number of cancellations caused by the platform",
+  "BG3": "Attract merchants with transparent settlement rules"
  },
- "вимоги_зацікавлених_сторін": [
+ "stakeholder_requirements": [
   {
-   "id": "ВЗС-01",
-   "текст": "Клієнт хоче замовити їжу в одного продавця й оплатити її онлайн.",
-   "джерело": "ЗС1",
-   "ціль": "БЦ1",
-   "пріоритет": "must"
+   "id": "StR-01",
+   "text": "The customer wants to order food from one merchant and pay for it online.",
+   "source": "SH1",
+   "goal": "BG1",
+   "priority": "must"
   },
   {
-   "id": "ВЗС-02",
-   "текст": "Клієнт хоче знати, на якому етапі його замовлення.",
-   "джерело": "ЗС1",
-   "ціль": "БЦ1",
-   "пріоритет": "must"
+   "id": "StR-02",
+   "text": "The customer wants to know what stage the order is at.",
+   "source": "SH1",
+   "goal": "BG1",
+   "priority": "must"
   },
   {
-   "id": "ВЗС-03",
-   "текст": "Клієнт хоче скасувати замовлення без втрати коштів, поки його не почали готувати.",
-   "джерело": "ЗС1",
-   "ціль": "БЦ2",
-   "пріоритет": "must"
+   "id": "StR-03",
+   "text": "The customer wants to cancel an order without losing money until it has started being cooked.",
+   "source": "SH1",
+   "goal": "BG2",
+   "priority": "must"
   },
   {
-   "id": "ВЗС-04",
-   "текст": "Продавець хоче встановлювати мінімальну суму замовлення.",
-   "джерело": "ЗС2",
-   "ціль": "БЦ3",
-   "пріоритет": "should"
+   "id": "StR-04",
+   "text": "The merchant wants to set a minimum order amount.",
+   "source": "SH2",
+   "goal": "BG3",
+   "priority": "should"
   },
   {
-   "id": "ВЗС-05",
-   "текст": "Продавець хоче отримувати компенсацію, якщо замовлення скасовано під час приготування.",
-   "джерело": "ЗС2",
-   "ціль": "БЦ3",
-   "пріоритет": "must"
+   "id": "StR-05",
+   "text": "The merchant wants to receive compensation if an order is canceled during cooking.",
+   "source": "SH2",
+   "goal": "BG3",
+   "priority": "must"
   },
   {
-   "id": "ВЗС-06",
-   "текст": "Курʼєр хоче отримувати лише готові до передачі замовлення.",
-   "джерело": "ЗС3",
-   "ціль": "БЦ2",
-   "пріоритет": "must"
+   "id": "StR-06",
+   "text": "The courier wants to receive only orders that are ready for handover.",
+   "source": "SH3",
+   "goal": "BG2",
+   "priority": "must"
   },
   {
-   "id": "ВЗС-07",
-   "текст": "Експлуатація хоче бачити затримки подій між сервісами.",
-   "джерело": "ЗС6",
-   "ціль": "БЦ2",
-   "пріоритет": "should"
+   "id": "StR-07",
+   "text": "Operations wants to see event delays between services.",
+   "source": "SH6",
+   "goal": "BG2",
+   "priority": "should"
   },
   {
-   "id": "ВЗС-08",
-   "текст": "Служба безпеки вимагає, щоб платформа не зберігала дані платіжних карток.",
-   "джерело": "ЗС7",
-   "ціль": "БЦ1",
-   "пріоритет": "must"
+   "id": "StR-08",
+   "text": "The security service requires that the platform does not store payment card data.",
+   "source": "SH7",
+   "goal": "BG1",
+   "priority": "must"
   }
  ],
- "системні_вимоги": [
+ "system_requirements": [
   {
-   "id": "СВ-01",
-   "текст": "Система повинна дозволяти клієнту оформити замовлення з одним або кількома товарами одного продавця.",
-   "тип": "функціональна",
-   "батьківська": "ВЗС-01",
-   "пріоритет": "must",
-   "обґрунтування": "Основний сценарій UC1",
-   "верифікація": "тест",
-   "трасування": [
+   "id": "SR-01",
+   "text": "The system shall allow the customer to place an order with one or several products of one merchant.",
+   "type": "functional",
+   "parent": "StR-01",
+   "priority": "must",
+   "rationale": "Main scenario of UC1",
+   "verification": "test",
+   "trace": [
     "uc:UC1",
-    "клас:Замовлення",
-    "клас:ПозиціяЗамовлення",
-    "ocl:І1_непорожнє"
+    "class:Order",
+    "class:OrderItem",
+    "ocl:I1_notEmpty"
    ]
   },
   {
-   "id": "СВ-02",
-   "текст": "Коли клієнт оформлює замовлення на суму, меншу за мінімальну суму продавця, система повинна відхилити оформлення і показати мінімальну суму.",
-   "тип": "функціональна",
-   "батьківська": "ВЗС-04",
-   "пріоритет": "should",
-   "обґрунтування": "Вимога В6 (підрозділ 1.4)",
-   "верифікація": "тест",
-   "трасування": [
+   "id": "SR-02",
+   "text": "When the customer places an order for an amount below the merchant's minimum order, the system shall reject the placement and show the minimum order.",
+   "type": "functional",
+   "parent": "StR-04",
+   "priority": "should",
+   "rationale": "Requirement B6 (section 1.4)",
+   "verification": "test",
+   "trace": [
     "uc:UC1",
-    "атрибут:Продавець.мінімальнаСума",
-    "ocl:В6_мінімальнаСума"
+    "attribute:Merchant.minOrder",
+    "ocl:B6_minOrder"
    ]
   },
   {
-   "id": "СВ-03",
-   "текст": "Система повинна швидко обробляти оплату.",
-   "тип": "функціональна",
-   "батьківська": "ВЗС-01",
-   "пріоритет": "must",
-   "обґрунтування": "Клієнти скаржаться на очікування",
-   "верифікація": "тест",
-   "трасування": [
+   "id": "SR-03",
+   "text": "The system shall process payment quickly.",
+   "type": "functional",
+   "parent": "StR-01",
+   "priority": "must",
+   "rationale": "Customers complain about waiting",
+   "verification": "test",
+   "trace": [
     "uc:UC2",
-    "клас:Платіж"
+    "class:Payment"
    ]
   },
   {
-   "id": "СВ-04",
-   "текст": "Якщо замовлення не оплачено протягом 30 хв після оформлення, то система повинна скасувати замовлення.",
-   "тип": "функціональна",
-   "батьківська": "ВЗС-01",
-   "пріоритет": "must",
-   "обґрунтування": "Звільнення зарезервованих товарів",
-   "верифікація": "тест",
-   "трасування": [
-    "перехід:створено->скасовано"
+   "id": "SR-04",
+   "text": "If an order is not paid within 30 min after being placed, then the system shall cancel the order.",
+   "type": "functional",
+   "parent": "StR-01",
+   "priority": "must",
+   "rationale": "Release of reserved products",
+   "verification": "test",
+   "trace": [
+    "transition:created->cancelled"
    ]
   },
   {
-   "id": "СВ-05",
-   "текст": "Де клієнт має можливість скасувати замовлення, система повинна дозволяти це робити.",
-   "тип": "функціональна",
-   "батьківська": "ВЗС-03",
-   "пріоритет": "must",
-   "обґрунтування": "",
-   "верифікація": "тест",
-   "трасування": [
-    "стан:скасовано"
+   "id": "SR-05",
+   "text": "The customer may cancel the order.",
+   "type": "functional",
+   "parent": "StR-03",
+   "priority": "must",
+   "rationale": "",
+   "verification": "test",
+   "trace": [
+    "state:cancelled"
    ]
   },
   {
-   "id": "СВ-06",
-   "текст": "Коли клієнт скасовує оплачене замовлення, система повинна повернути кошти клієнту.",
-   "тип": "функціональна",
-   "батьківська": "ВЗС-03",
-   "пріоритет": "must",
-   "обґрунтування": "Без втрати коштів",
-   "трасування": [
-    "перехід:оплачено->скасовано"
+   "id": "SR-06",
+   "text": "When the customer cancels a paid order, the system shall refund the money to the customer.",
+   "type": "functional",
+   "parent": "StR-03",
+   "priority": "must",
+   "rationale": "No loss of money",
+   "trace": [
+    "transition:paid->cancelled"
    ]
   },
   {
-   "id": "СВ-07",
-   "текст": "Поки замовлення знаходиться в стані «готується», система повинна нарахувати продавцю компенсацію тощо.",
-   "тип": "функціональна",
-   "батьківська": "ВЗС-05",
-   "пріоритет": "must",
-   "обґрунтування": "Продавець уже витратив продукти",
-   "верифікація": "тест",
-   "трасування": [
-    "перехід:готується->скасовано"
+   "id": "SR-07",
+   "text": "When an order is canceled during cooking, the system shall credit the merchant compensation, etc.",
+   "type": "functional",
+   "parent": "StR-05",
+   "priority": "must",
+   "rationale": "The merchant has already used the ingredients",
+   "verification": "test",
+   "trace": [
+    "transition:preparing->cancelled"
    ]
   },
   {
-   "id": "СВ-08",
-   "текст": "Система повинна призначити відповідного курʼєра та повідомити клієнта.",
-   "тип": "функціональна",
-   "батьківська": "ВЗС-06",
-   "пріоритет": "must",
-   "обґрунтування": "UC3",
-   "верифікація": "тест",
-   "трасування": [
+   "id": "SR-08",
+   "text": "The system shall assign an appropriate courier and notify the customer.",
+   "type": "functional",
+   "parent": "StR-06",
+   "priority": "must",
+   "rationale": "UC3",
+   "verification": "test",
+   "trace": [
     "uc:UC3",
-    "клас:Курʼєр"
+    "class:Courier"
    ]
   },
   {
-   "id": "СВ-09",
-   "текст": "Якщо курʼєр отримує замовлення в стані «готово», то система повинна відмовити курʼєру в прийнятті замовлення.",
-   "тип": "функціональна",
-   "батьківська": "ВЗС-06",
-   "пріоритет": "must",
-   "обґрунтування": "Проблема P1 з підрозділу 3.3",
-   "верифікація": "тест",
-   "трасування": [
-    "подія:курʼєрЗабрав"
+   "id": "SR-09",
+   "text": "The system shall not assign an order to the courier if the order is not in the \"ready\" state.",
+   "type": "functional",
+   "parent": "StR-06",
+   "priority": "must",
+   "rationale": "Problem P1 of section 3.3",
+   "verification": "test",
+   "trace": [
+    "event:courierPickedUp"
    ]
   },
   {
-   "id": "СВ-10",
-   "текст": "Система повинна показувати клієнту поточний статус замовлення.",
-   "тип": "функціональна",
-   "батьківська": "ВЗС-02",
-   "пріоритет": "must",
-   "обґрунтування": "Менше звернень до підтримки",
-   "верифікація": "демонстрація",
-   "трасування": [
-    "атрибут:Замовлення.статус"
+   "id": "SR-10",
+   "text": "The system shall show the customer the current status of the order.",
+   "type": "functional",
+   "parent": "StR-02",
+   "priority": "must",
+   "rationale": "Fewer calls to support",
+   "verification": "demonstration",
+   "trace": [
+    "attribute:Order.status"
    ]
   },
   {
-   "id": "СВ-11",
-   "текст": "Коли курʼєр підтверджує доставку, система повинна зафіксувати фактичний час доставки.",
-   "тип": "функціональна",
-   "батьківська": "ВЗС-02",
-   "пріоритет": "must",
-   "обґрунтування": "UC4; розрахунки з курʼєрами",
-   "верифікація": "тест",
-   "трасування": [
+   "id": "SR-11",
+   "text": "When the courier confirms the delivery, the system shall record the actual delivery time.",
+   "type": "functional",
+   "parent": "StR-02",
+   "priority": "must",
+   "rationale": "UC4; settlements with couriers",
+   "verification": "test",
+   "trace": [
     "uc:UC4",
-    "перехід:переданоКурʼєру->доставлено",
-    "атрибут:Доставка.фактичнийЧас",
-    "ocl:Д1_фактичнийПіслязапланованого"
+    "transition:handedToCourier->delivered",
+    "attribute:Delivery.actualTime",
+    "ocl:D1_actualAfterPlanned"
    ]
   },
   {
-   "id": "СВ-12",
-   "текст": "Система повинна бути зручною для клієнтів.",
-   "тип": "якість",
-   "батьківська": "ВЗС-01",
-   "пріоритет": "should",
-   "обґрунтування": "БЦ1",
-   "верифікація": "інспекція",
-   "трасування": []
+   "id": "SR-12",
+   "text": "The system shall be convenient for customers.",
+   "type": "quality",
+   "parent": "StR-01",
+   "priority": "should",
+   "rationale": "BG1",
+   "verification": "inspection",
+   "trace": []
   },
   {
-   "id": "СВ-13",
-   "текст": "Система повинна мати високу доступність.",
-   "тип": "якість",
-   "батьківська": "ВЗС-01",
-   "пріоритет": "must",
-   "обґрунтування": "Втрата замовлень під час збоїв",
-   "верифікація": "аналіз",
-   "трасування": [
+   "id": "SR-13",
+   "text": "The system shall have high availability.",
+   "type": "quality",
+   "parent": "StR-01",
+   "priority": "must",
+   "rationale": "Loss of orders during failures",
+   "verification": "analysis",
+   "trace": [
     "c4:orders"
    ]
   },
   {
-   "id": "СВ-14",
-   "текст": "Якщо відбувається затримка доставки подій між сервісами, система повинна відстежувати це.",
-   "тип": "якість",
-   "батьківська": "ВЗС-07",
-   "пріоритет": "should",
-   "обґрунтування": "Інтерес К8 (підрозділ 3.4)",
-   "верифікація": "демонстрація",
-   "трасування": [
+   "id": "SR-14",
+   "text": "The delay of event delivery between services shall be tracked.",
+   "type": "quality",
+   "parent": "StR-07",
+   "priority": "should",
+   "rationale": "Concern Q8 (section 3.4)",
+   "verification": "demonstration",
+   "trace": [
     "c4:broker",
     "c4:monitoring"
    ]
   },
   {
-   "id": "СВ-15",
-   "текст": "Платіжні дані повинні бути захищені належним чином.",
-   "тип": "обмеження",
-   "батьківська": "ВЗС-08",
-   "пріоритет": "must",
-   "обґрунтування": "Інтерес К9",
-   "верифікація": "інспекція",
-   "трасування": [
+   "id": "SR-15",
+   "text": "Payment data shall be protected in a proper way.",
+   "type": "constraint",
+   "parent": "StR-08",
+   "priority": "must",
+   "rationale": "Concern Q9",
+   "verification": "inspection",
+   "trace": [
     "c4:psp"
    ]
   },
   {
-   "id": "СВ-16",
-   "текст": "Де продавець має можливість встановити мінімальну суму замовлення, система повинна дозволяти це робити.",
-   "тип": "функціональна",
-   "батьківська": "ВЗС-04",
-   "пріоритет": "should",
-   "обґрунтування": "Вимога В6",
-   "верифікація": "тест",
-   "трасування": [
-    "атрибут:Продавець.мінімальнаСума"
+   "id": "SR-16",
+   "text": "The merchant may set the minimum order amount.",
+   "type": "functional",
+   "parent": "StR-04",
+   "priority": "should",
+   "rationale": "Requirement B6",
+   "verification": "test",
+   "trace": [
+    "attribute:Merchant.minOrder"
    ]
   },
   {
-   "id": "СВ-17",
-   "текст": "Система повинна будувати курʼєру оптимальний маршрут і т. д.",
-   "тип": "функціональна",
-   "батьківська": "ВЗС-06",
-   "пріоритет": "could",
-   "обґрунтування": "Пропозиція розробників",
-   "верифікація": "тест",
-   "трасування": [
-    "клас:Маршрут"
+   "id": "SR-17",
+   "text": "The system shall build an optimal route for the courier and so on.",
+   "type": "functional",
+   "parent": "StR-06",
+   "priority": "could",
+   "rationale": "A proposal of the developers",
+   "verification": "test",
+   "trace": [
+    "class:Route"
    ]
   },
   {
-   "id": "СВ-18",
-   "текст": "Коли продавець приймає замовлення, система повинна перевести замовлення в стан «готується».",
-   "тип": "функціональна",
-   "пріоритет": "must",
-   "обґрунтування": "UC2, крок продавця",
-   "верифікація": "тест",
-   "трасування": [
-    "перехід:оплачено->готується"
+   "id": "SR-18",
+   "text": "When the merchant accepts an order, the system shall move the order to the \"preparing\" state.",
+   "type": "functional",
+   "priority": "must",
+   "rationale": "UC2, merchant step",
+   "verification": "test",
+   "trace": [
+    "transition:paid->preparing"
    ]
   }
  ]

@@ -1,140 +1,163 @@
-class Товар:
-    def __init__(self, ід, назва, ціна_в_копійках, продавець_ід):
-        self.ід = ід
-        self.назва = назва
-        self.ціна_в_копійках = ціна_в_копійках
-        self.продавець_ід = продавець_ід
+class Customer:
+    def __init__(self, customer_id, name, address):
+        self.customer_id = customer_id
+        self.name = name
+        self.address = address
+
+    def authenticate(self):
+        # P1: Customer is authenticated
+        return True  # Assume authentication is always successful for this example
 
 
-class Продавець:
-    def __init__(self, ід, назва, мінімальна_сума_в_копійках):
-        self.ід = ід
-        self.назва = назва
-        self.мінімальна_сума_в_копійках = мінімальна_сума_в_копійках
+class Merchant:
+    def __init__(self, merchant_id, name, minimum_order_amount):
+        self.merchant_id = merchant_id
+        self.name = name
+        self.minimum_order_amount = minimum_order_amount
+
+    def get_minimum_order_amount(self):
+        return self.minimum_order_amount
 
 
-class Адреса:
-    def __init__(self, вулиця, номер, місто, країна):
-        self.вулиця = вулиця
-        self.номер = номер
-        self.місто = місто
-        self.країна = країна
+class Product:
+    def __init__(self, product_id, name, price, seller_id):
+        self.product_id = product_id
+        self.name = name
+        self.price = price
+        self.seller_id = seller_id
+        self.reserved = False
+
+    def reserve(self):
+        # Reserve product
+        self.reserved = True
+        return True
+
+    def unreserve(self):
+        # Unreserve product
+        self.reserved = False
+        return True
 
 
-class Сума:
-    def __init__(self, значення_в_копійках):
-        self.значення_в_копійках = значення_в_копійках
+class Order:
+    def __init__(self, order_number, customer_id, merchant_id, items, total_price, creation_date):
+        self.order_number = order_number
+        self.customer_id = customer_id
+        self.merchant_id = merchant_id
+        self.items = items
+        self.total_price = total_price
+        self.creation_date = creation_date
+        self.status = "created"
 
 
-class СтанЗамовлення:
-    def __init__(self, стан):
-        self.стан = стан
+class Cart:
+    def __init__(self, customer_id, merchant_id):
+        self.customer_id = customer_id
+        self.merchant_id = merchant_id
+        self.items = []  # List of (product_id, quantity)
+        self.total_amount = 0
+
+    def get_items(self):
+        return self.items
+
+    def get_total_amount(self):
+        return self.total_amount
+
+    def add_product(self, product_id, quantity, product_price):
+        self.items.append((product_id, quantity))
+        self.total_amount += product_price * quantity
 
 
-class Замовлення:
-    def __init__(self, ід, продавець_ід, товари, сума, адреса, стан):
-        self.ід = ід
-        self.продавець_ід = продавець_ід
-        self.товари = товари
-        self.сума = сума
-        self.адреса = адреса
-        self.стан = стан
+class Courier:
+    def __init__(self, name, contact_info):
+        self.name = name
+        self.contact_info = contact_info
 
 
-class Кошик:
-    def __init__(self, клієнт_ід, продавець_ід, товари, сума, адреса, стан):
-        self.клієнт_ід = клієнт_ід
-        self.продавець_ід = продавець_ід
-        self.товари = товари
-        self.сума = сума
-        self.адреса = адреса
-        self.стан = стан
+class System:
+    def __init__(self, products, sellers):
+        self.customers = {}
+        self.merchants = {}
+        self.products = {}
+        self.carts = {}
+        self.orders = {}
+        self.next_order_number = 1
 
+        # Initialize products and sellers
+        for product_id, name, price, seller_id in products:
+            self.products[product_id] = Product(product_id, name, price, seller_id)
 
-class Клієнт:
-    def __init__(self, ід):
-        self.ід = ід
+        for merchant_id, name, minimum_amount in sellers:
+            self.merchants[merchant_id] = Merchant(merchant_id, name, minimum_amount)
 
+    def place_order(self, customer_id, seller_id, lines):
+        # P1: Customer is authenticated
+        if customer_id not in self.customers or not self.customers[customer_id].authenticate():
+            raise Exception("Authentication failed")
 
-class Кур'єр:
-    def __init__(self, ід, адреса):
-        self.ід = ід
-        self.адреса = адреса
+        # P2: Cart contains products from one merchant
+        if seller_id not in self.merchants:
+            raise Exception("Seller not found")
 
+        if customer_id not in self.carts:
+            self.carts[customer_id] = Cart(customer_id, seller_id)
 
-class Система:
-    def __init__(self, товари, продавці):
-        self.товари = {товар.ід: товар for товар in товари}
-        self.продавці = {продавець.ід: продавець for продавець in продавці}
-        self.замовлення = []
-        self.ід_замовлення = 1
+        cart = self.carts[customer_id]
 
-    def оформити_замовлення(self, клієнт_ід, продавець_ід, рядки):
-        # R1: Клієнт автентифікований
-        # (Тут має бути перевірка автентифікації клієнта, яка не реалізована в коді)
+        # Check if all products belong to the seller
+        for product_id, quantity in lines:
+            if product_id not in self.products or self.products[product_id].seller_id != seller_id:
+                raise Exception("Cart contains products from different merchants")
 
-        # R2: Кошик містить товари одного продавця
-        # (Тут має бути перевірка, що всі товари у кошику належать одному продавцю, яка не реалізована в коді)
+        # P3: Order amount is not less than merchant's minimum amount
+        total_amount = 0
+        for product_id, quantity in lines:
+            product = self.products[product_id]
+            total_amount += product.price * quantity
 
-        # СВ-01: Система показує склад замовлення, суму, адресу доставки
-        # (Тут має бути відображення інформації, яке не реалізовано в коді)
+        if total_amount < self.merchants[seller_id].get_minimum_order_amount():
+            raise Exception(f"Order amount is below the minimum required by the merchant: {self.merchants[seller_id].get_minimum_order_amount()}")
 
-        # Клієнт підтверджує склад, адресу, оформлення
-        # (Тут має бути обробка підтвердження клієнта, яка не реалізована в коді)
+        # Reserve products
+        for product_id, quantity in lines:
+            product = self.products[product_id]
+            for _ in range(quantity):
+                if not product.reserve():
+                    raise Exception("Failed to reserve product")
 
-        # СВ-02: Система перевіряє, що сума замовлення ≥ мінімальної суми продавця
-        # Обчислення суми замовлення
-        загальна_сума = 0
-        for товар_ід, кількість in рядки:
-            товар = self.товари.get(товар_ід)
-            if товар is None:
-                raise ValueError("Товар з ід {} не знайдено".format(товар_ід))
-            загальна_сума += товар.ціна_в_копійках * кількість
+        # Create order
+        order_number = f"ORDER-{self.next_order_number}"
+        self.next_order_number += 1
+        order = Order(order_number, customer_id, seller_id, lines, total_amount, datetime.now())
 
-        продавець = self.продавці.get(продавець_ід)
-        if продавець is None:
-            raise ValueError("Продавець з ід {} не знайдено".format(продавець_ід))
+        # Functional postconditions
+        # - Order is stored in "created" state with items and historical prices
+        self.orders[order_number] = order
+        # - Products are reserved
+        # - Customer sees order number
 
-        # Перевірка мінімальної суми
-        if загальна_сума < продавець.мінімальна_сума_в_копійках:
-            raise ValueError("Сума замовлення менше мінімальної суми продавця")
+        # Return the order
+        return order
 
-        # Створення замовлення у стані "створено", зарезервування товарів
-        # (Тут має бути логіка зарезервування товарів, яка не реалізована в коді)
+    def show_order_contents(self, order_number):
+        # Show order contents
+        if order_number not in self.orders:
+            return False
+        return True
 
-        # Створення замовлення
-        замовлення = Замовлення(
-            ід=self.ід_замовлення,
-            продавець_ід=продавець_ід,
-            товари=рядки,
-            сума=Сума(загальна_сума),
-            адреса=Адреса("Вулиця", "1", "Місто", "Країна"),
-            стан=СтанЗамовлення("створено")
-        )
-        self.замовлення.append(замовлення)
-        self.ід_замовлення += 1
+    def confirm_checkout(self):
+        # Confirm checkout
+        return True
 
-        # UC2: Система показує номер замовлення, пропонує оплатити
-        # (Тут має бути відображення номеру замовлення, яке не реалізовано в коді)
+    def check_minimum_order_amount(self, seller_id, total_amount):
+        # Check if order amount meets merchant's minimum
+        if seller_id not in self.merchants:
+            return False
+        return total_amount >= self.merchants[seller_id].get_minimum_order_amount()
 
-        # Запис історичних цін
-        # (Тут має бути запис історичних цін, який не реалізований в коді)
+    def create_order(self, order_number, customer_id, seller_id, items, total_price):
+        # Create order
+        return True
 
-        return замовлення
-
-
-def створити_систему(товари, продавці):
-    # Створення об'єктів Товар
-    товари_об'єкти = []
-    for товар in товари:
-        ід, назва, ціна_в_копійках, продавець_ід = товар
-        товари_об'єкти.append(Товар(ід, назва, ціна_в_копійках, продавець_ід))
-
-    # Створення об'єктів Продавець
-    продавці_об'єкти = []
-    for продавець in продавці:
-        ід, назва, мінімальна_сума_в_копійках = продавець
-        продавці_об'єкти.append(Продавець(ід, назва, мінімальна_сума_в_копійках))
-
-    # Створення об'єкту Система
-    return Система(товари_об'єкти, продавці_об'єкти)
+    def show_order_number(self, order_number):
+        # Show order number
+        return True

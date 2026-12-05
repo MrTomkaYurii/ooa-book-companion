@@ -9,11 +9,11 @@
  "messages": [
   {
    "role": "user",
-   "content": "Запиши мовою OCL 2.4 інваріанти для пʼяти бізнес-правил платформи замовлення й доставки їжі.\nR1. У кожному замовленні є принаймні одна позиція.\nR2. Кількість у кожній позиції замовлення більша за нуль.\nR3. Сума замовлення (кількість × ціна за всіма позиціями) не менша за мінімальну суму продавця.\nR4. Якщо в доставки вказано фактичний час, то для неї призначено курʼєра.\nR5. У замовленні немає двох позицій з тим самим товаром.\nФормат: кожен інваріант окремо у вигляді\ncontext <Клас> inv <R1..R5>: <вираз>\nВідповідь — лише ці інваріанти в одному блоці ```, без пояснень."
+   "content": "Write OCL 2.4 invariants for five business rules of a food ordering and delivery platform.\nR1. Every order has at least one item.\nR2. The quantity in every order item is greater than zero.\nR3. The order total (quantity x price over all items) is not less than the merchant's minimum order.\nR4. If a delivery has an actual time, a courier is assigned to it.\nR5. An order has no two items with the same product.\nFormat: each invariant separately in the form\ncontext <Class> inv <R1..R5>: <expression>\nAnswer with these invariants only in a single ``` block, without explanations."
   }
  ],
- "content": "```ocl\ncontext Order inv R1: self.items->size() >= 1\ncontext OrderItem inv R2: self.quantity > 0\ncontext Order inv R3: self.totalAmount >= self.seller.minOrderAmount\ncontext Delivery inv R4: self.actualDeliveryTime.isDefined() implies self.courier.isDefined()\ncontext Order inv R5: self.items->isUnique(oi | oi.product)\n```",
+ "content": "```  \ncontext Order inv R1: self.items->size() >= 1  \ncontext OrderItem inv R2: self.quantity > 0  \ncontext Order inv R3: self.total >= self.merchant.minimumOrder  \ncontext Delivery inv R4: self.actualTime.isDefined() implies self.courier.isDefined()  \ncontext Order inv R5: self.items->isUnique(item | item.product)  \n```",
  "done_reason": "stop",
- "eval_count": 86,
- "seconds": 5.2
+ "eval_count": 83,
+ "seconds": 4.9
 }

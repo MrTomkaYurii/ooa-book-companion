@@ -1,26 +1,42 @@
 @startuml
-class Клієнт
-class Продавець
-class Кур'єр
-class Замовлення
-class Товар
-class Кошик
-class Адреса
-class Сума
-class СтанЗамовлення
+class Customer {
+  name: String
+  address: String
+}
 
-Клієнт "1" -- "1" Кошик : має
-Кошик "1" -- "1" Продавець : відноситься до
-Кошик "1" -- "*" Товар : містить
-Кошик "1" -- "1" Адреса : має
-Кошик "1" -- "1" Сума : має
-Кошик "1" -- "1" СтанЗамовлення : має
-Кошик "1" -- "1" Замовлення : створює
-Замовлення "1" -- "1" Продавець : відноситься до
-Замовлення "1" -- "*" Товар : містить
-Замовлення "1" -- "1" Адреса : має
-Замовлення "1" -- "1" Сума : має
-Замовлення "1" -- "1" СтанЗамовлення : має
-Продавець "1" -- "1" Сума : має
-Кур'єр "1" -- "1" Адреса : має
+class Merchant {
+  name: String
+  minimumOrderAmount: Double
+}
+
+class Product {
+  name: String
+  price: Double
+}
+
+class Order {
+  orderNumber: String
+  status: String
+  totalPrice: Double
+  creationDate: Date
+}
+
+class Cart {
+  items: List<Product>
+  totalAmount: Double
+}
+
+class Courier {
+  name: String
+  contactInfo: String
+}
+
+Customer "1" --> "1" Cart : contains
+Cart "1" --> "1" Merchant : belongsTo
+Cart "1" --> "*" Product : contains
+Order "1" --> "1" Cart : basedOn
+Order "1" --> "1" Customer : placedBy
+Order "1" --> "1" Merchant : for
+Order "1" --> "*" Product : includes
+Merchant "1" --> "*" Product : offers
 @enduml

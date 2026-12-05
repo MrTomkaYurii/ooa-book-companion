@@ -1,291 +1,269 @@
-import java.math.BigDecimal;
-import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 
-class Замовлення {
-    private String номер;
-    private СтатусЗамовлення статус;
-    private java.util.List<Позиція> позиції;
+class Order {
+    private final String number;
+    private final OrderStatus status;
+    private final List<Item> items = new ArrayList<>();
 
-    public Замовлення(String номер) {
-        this.номер = номер;
-        this.статус = СтатусЗамовлення.ЧЕРНЕТКА;
-        this.позиції = new java.util.ArrayList<>();
+    public Order(String number) {
+        this.number = number;
+        this.status = OrderStatus.DRAFT;
     }
 
-    public void додати(Позиція п) {
-        if (статус == СтатусЗамовлення.ОФОРМЛЕНО) {
-            throw new IllegalStateException("Неможливо додавати позиції до оформленого замовлення.");
+    public void add(Item it) {
+        if (status != OrderStatus.DRAFT) {
+            throw new IllegalStateException("Cannot add items after placing the order.");
         }
-        позиції.add(п);
+        items.add(it);
     }
 
-    public void оформленити() {
-        if (статус != СтатусЗамовлення.ЧЕРНЕТКА) {
-            throw new IllegalStateException("Замовлення вже оформлено або оплачено.");
-        }
-        статус = СтатусЗамовлення.ОФОРМЛЕНО;
+    public void place() {
+        status = OrderStatus.PLACED;
     }
 
-    public Гроші сума() {
-        BigDecimal total = BigDecimal.ZERO;
-        for (Позиція п : позиції) {
-            total = total.add(п.ціна().помножити(п.кількість()));
-        }
-        return new Гроші(total, "UAH");
+    public Money total() {
+        return items.stream()
+                .map(Item::price)
+                .reduce(Money.ZERO, Money::plus);
     }
 
-    public Гроші до_сплати(ПравилоЗнижки пр) {
-        Гроші сума = сума();
-        return сума.мінус(пр.знижка(сума));
+    public Money amount_due(DiscountRule r) {
+        return r.discount(total());
     }
 
-    public String toString() {
-        return "Замовлення №" + номер + ", Статус: " + статус + ", Позиції: " + позиції.size();
+    public String number() {
+        return number;
+    }
+
+    public OrderStatus status() {
+        return status;
+    }
+
+    public List<Item> items() {
+        return List.copyOf(items);
     }
 }
 
-class Позиція {
-    private String назва;
-    private Гроші ціна;
-    private Integer кількість;
+class Item {
+    private final String name;
+    private final Money price;
+    private final int qty;
 
-    public Позиція(String назва, Гроші ціна, Integer кількість) {
-        this.назва = назва;
-        this.ціна = ціна;
-        this.кількість = кількість;
+    public Item(String name, Money price, int qty) {
+        this.name = name;
+        this.price = price;
+        this.qty = qty;
     }
 
-    public String назва() {
-        return назва;
+    public String name() {
+        return name;
     }
 
-    public Гроші ціна() {
-        return ціна;
+    public Money price() {
+        return price;
     }
 
-    public Integer кількість() {
-        return кількість;
-    }
-
-    public String toString() {
-        return назва + " (" + ціна + " × " + кількість + ")";
+    public int qty() {
+        return qty;
     }
 }
 
-interface ПравилоЗнижки {
-    Гроші знижка(Гроші сума);
+interface DiscountRule {
+    Money discount(Money total);
 }
 
-class ЗнижкаВідСуми implements ПравилоЗнижки {
-    private Гроші поріг;
-    private Integer відсотки;
+class ThresholdDiscount implements DiscountRule {
+    private final Money threshold;
+    private final int percent;
 
-    public ЗнижкаВідСуми(Гроші поріг, Integer відсотки) {
-        this.поріг = поріг;
-        this.відсотки = відсотки;
+    public ThresholdDiscount(Money threshold, int percent) {
+        this.threshold = threshold;
+        this.percent = percent;
     }
 
     @Override
-    public Гроші знижка(Гроші сума) {
-        if (сума.плюс(поріг).копійки() > поріг.копійки()) {
-            return сума.частка(відсотки);
-        } else {
-            return new Гроші(BigDecimal.ZERO, "UAH");
+    public Money discount(Money total) {
+        if (total.compareTo(threshold) >= 0) {
+            return total.multiply(percent).share(100);
         }
-    }
-
-    public String toString() {
-        return "Знижка від суми: " + відсотки + "%, поріг: " + поріг;
+        return Money.ZERO;
     }
 }
 
-class БезЗнижки implements ПравилоЗнижки {
+class NoDiscount implements DiscountRule {
     @Override
-    public Гроші знижка(Гроші сума) {
-        return new Гроші(BigDecimal.ZERO, "UAH");
-    }
-
-    public String toString() {
-        return "Без знижки";
+    public Money discount(Money total) {
+        return Money.ZERO;
     }
 }
 
-class Гроші {
-    private final Integer копійки;
-    private final String валюта;
+class Money {
+    public static final Money ZERO = new Money(0, "UAH");
 
-    public Гроші(BigDecimal value, String валюта) {
-        this.валюта = валюта;
-        this.копійки = value.multiply(new BigDecimal(100)).setScale(0, RoundingMode.HALF_UP).intValue();
+    private final int kopiykas;
+    private final String currency;
+
+    public Money(int kopiykas, String currency) {
+        this.kopiykas = kopiykas;
+        this.currency = currency;
     }
 
-    public Гроші(Integer копійки, String валюта) {
-        this.валюта = валюта;
-        this.копійки = копійки;
+    public static Money of(int kopiykas) {
+        return new Money(kopiykas, "UAH");
     }
 
-    public static Гроші of(Integer копійки, String валюта) {
-        return new Гроші(копійки, валюта);
+    public static Money of(int kopiykas, String currency) {
+        return new Money(kopiykas, currency);
     }
 
-    public static Гроші of(BigDecimal value, String валюта) {
-        return new Гроші(value.multiply(new BigDecimal(100)).setScale(0, RoundingMode.HALF_UP).intValue(), валюта);
+    public int kopiykas() {
+        return kopiykas;
     }
 
-    public static Гроші parse(String str) {
-        String[] parts = str.split("\\s+");
-        if (parts.length != 2) {
-            throw new IllegalArgumentException("Invalid format");
+    public String currency() {
+        return currency;
+    }
+
+    public Money plus(Money other) {
+        if (!currency.equals(other.currency)) {
+            throw new IllegalArgumentException("Cannot add different currencies");
         }
-        BigDecimal value = new BigDecimal(parts[0]);
-        String валюта = parts[1];
-        return of(value, валюта);
+        return new Money(kopiykas + other.kopiykas, currency);
     }
 
-    public Гроші плюс(Гроші інші) {
-        if (!валюта.equals(інші.валюта)) {
-            throw new IllegalArgumentException("Гроші в різних валютах: " + валюта + " vs " + інші.валюта);
+    public Money minus(Money other) {
+        if (!currency.equals(other.currency)) {
+            throw new IllegalArgumentException("Cannot subtract different currencies");
         }
-        return new Гроші(копійки + інші.копійки, валюта);
+        return new Money(kopiykas - other.kopiykas, currency);
     }
 
-    public Гроші мінус(Гроші інші) {
-        if (!валюта.equals(інші.валюта)) {
-            throw new IllegalArgumentException("Гроші в різних валютах: " + валюта + " vs " + інші.валюта);
-        }
-        return new Гроші(копійки - інші.копійки, валюта);
+    public Money multiply(int n) {
+        return new Money(kopiykas * n, currency);
     }
 
-    public Гроші помножити(Integer n) {
-        return new Гроші(копійки * n, валюта);
-    }
-
-    public Гроші частка(Integer відсотки) {
-        BigDecimal value = new BigDecimal(копійки).divide(new BigDecimal(100)).multiply(new BigDecimal(відсотки));
-        return new Гроші(value.setScale(0, RoundingMode.HALF_UP).intValue(), валюта);
-    }
-
-    public String toString() {
-        BigDecimal value = new BigDecimal(копійки).divide(new BigDecimal(100));
-        return value.stripTrailingZeros().toPlainString() + " " + валюта;
-    }
-
-    public boolean equals(Гроші other) {
-        return валюта.equals(other.валюта) && копійки == other.копійки;
-    }
-}
-
-enum СтатусЗамовлення {
-    ЧЕРНЕТКА,
-    ОФОРМЛЕНО,
-    ОПЛАЧЕНО
-}
-
-abstract class Оплата {
-    public abstract String опис();
-    public abstract boolean можна_повернути();
-}
-
-class Картка extends Оплата {
-    private final String маска;
-
-    public Картка(String маска) {
-        this.маска = маска;
+    public Money share(int percent) {
+        return new Money(kopiykas * percent / 100, currency);
     }
 
     @Override
-    public String опис() {
-        return "Оплата карткою: " + маска;
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Money money = (Money) o;
+        return kopiykas == money.kopiykas && currency.equals(money.currency);
     }
 
     @Override
-    public boolean можна_повернути() {
+    public int hashCode() {
+        return Objects.hash(kopiykas, currency);
+    }
+}
+
+enum OrderStatus {
+    DRAFT, PLACED, PAID
+}
+
+abstract class Payment {
+    public abstract String describe();
+
+    public abstract boolean canRefund();
+}
+
+class Card extends Payment {
+    private final String mask;
+
+    public Card(String mask) {
+        this.mask = mask;
+    }
+
+    @Override
+    public String describe() {
+        return "Card: " + mask;
+    }
+
+    @Override
+    public boolean canRefund() {
         return true;
     }
 }
 
-class Готівка extends Оплата {
+class Cash extends Payment {
     @Override
-    public String опис() {
-        return "Оплата готівкою";
+    public String describe() {
+        return "Cash";
     }
 
     @Override
-    public boolean можна_повернути() {
+    public boolean canRefund() {
         return false;
     }
 }
 
-class Бонуси extends Оплата {
-    private final Integer кількість;
+class LoyaltyPoints extends Payment {
+    private final int qty;
 
-    public Бонуси(Integer кількість) {
-        this.кількість = кількість;
+    public LoyaltyPoints(int qty) {
+        this.qty = qty;
     }
 
     @Override
-    public String опис() {
-        return "Оплата бонусами: " + кількість + " бонусів";
+    public String describe() {
+        return "LoyaltyPoints: " + qty;
     }
 
     @Override
-    public boolean можна_повернути() {
+    public boolean canRefund() {
         return true;
     }
 }
 
 public class Main {
     public static void main(String[] args) {
-        // Створення замовлення
-        Замовлення замовлення = new Замовлення("1024");
+        Order order = new Order("1024");
 
-        // Додавання позицій
-        Гроші цінаБорщу = new Гроші(new BigDecimal("150.00"), "UAH");
-        Гроші цінаПампушок = new Гроші(new BigDecimal("85.00"), "UAH");
+        Item borshch = new Item("Borshch", new Money(15000, "UAH"), 2);
+        Item pampushky = new Item("Pampushky", new Money(8500, "UAH"), 1);
 
-        Позиція борщ = new Позиція("Борщ", цінаБорщу, 2);
-        Позиція пампушки = new Позиція("Пампушки", цінаПампушок, 1);
+        order.add(borshch);
+        order.add(pampushky);
 
-        замовлення.додати(борщ);
-        замовлення.додати(пампушки);
+        order.place();
 
-        // Оформлення замовлення
-        замовлення.оформити();
+        Money total = order.total();
+        System.out.println("Total: " + total.kopiykas() + " UAH");
 
-        // Вивести суму замовлення
-        System.out.println("Сума замовлення: " + замовлення.сума());
+        DiscountRule thresholdDiscount = new ThresholdDiscount(new Money(30000, "UAH"), 10);
+        Money amountWithDiscount = order.amount_due(thresholdDiscount);
+        System.out.println("Amount due with 10% discount from 300.00: " + amountWithDiscount.kopiykas() + " UAH");
 
-        // Знижка 10% від 300.00
-        ПравилоЗнижки знижка10 = new ЗнижкаВідСуми(new Гроші(new BigDecimal("300.00"), "UAH"), 10);
-        System.out.println("Сума до сплати зі знижкою: " + замовлення.до_сплати(знижка10));
+        DiscountRule noDiscount = new NoDiscount();
+        Money amountNoDiscount = order.amount_due(noDiscount);
+        System.out.println("Amount due without discount: " + amountNoDiscount.kopiykas() + " UAH");
 
-        // Без знижки
-        ПравилоЗнижки безЗнижки = new БезЗнижки();
-        System.out.println("Сума до сплати без знижки: " + замовлення.до_сплати(безЗнижки));
-
-        // Спроба додати позицію після оформлення
         try {
-            замовлення.додати(new Позиція("Салат", new Гроші(new BigDecimal("100.00"), "UAH"), 1));
+            order.add(new Item("New Item", new Money(10000, "UAH"), 1));
         } catch (IllegalStateException e) {
-            System.out.println("Помилка: " + e.getMessage());
+            System.out.println("Cannot add items after placing the order: " + e.getMessage());
         }
 
-        // Опис і можливість повернення для різних способів оплати
-        Оплата картка = new Картка("**** 4242");
-        System.out.println("Опис картки: " + картка.опис());
-        System.out.println("Можна повернути картку? " + картка.можна_повернути());
+        Payment card = new Card("****4242");
+        Payment cash = new Cash();
+        Payment loyaltyPoints = new LoyaltyPoints(500);
 
-        Оплата готівка = new Готівка();
-        System.out.println("Опис готівки: " + готівка.опис());
-        System.out.println("Можна повернути готівку? " + готівка.можна_повернути());
+        System.out.println("Description of card: " + card.describe());
+        System.out.println("Can refund card: " + card.canRefund());
 
-        Оплата бонуси = new Бонуси(500);
-        System.out.println("Опис бонусів: " + бонуси.опис());
-        System.out.println("Можна повернути бонуси? " + бонуси.можна_повернути());
+        System.out.println("Description of cash: " + cash.describe());
+        System.out.println("Can refund cash: " + cash.canRefund());
 
-        // Перевірка рівності Гроші
-        Гроші гроші1 = new Гроші(new BigDecimal("100.00"), "UAH");
-        Гроші гроші2 = new Гроші(new BigDecimal("100.00"), "UAH");
-        System.out.println("Гроші(100) == Гроші(100)? " + гроші1.equals(гроші2));
+        System.out.println("Description of loyalty points: " + loyaltyPoints.describe());
+        System.out.println("Can refund loyalty points: " + loyaltyPoints.canRefund());
+
+        Money m1 = new Money(100, "UAH");
+        Money m2 = new Money(100, "UAH");
+        System.out.println("Money(100) == Money(100): " + m1.equals(m2));
     }
 }

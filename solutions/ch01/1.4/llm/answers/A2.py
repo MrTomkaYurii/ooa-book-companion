@@ -1,63 +1,55 @@
-class Товар:
-    def __init__(self, ід, назва, ціна_в_копійках, продавець_ід):
-        self.ід = ід
-        self.назва = назва
-        self.ціна_в_копійках = ціна_в_копійках
-        self.продавець_ід = продавець_ід
+class Order:
+    def __init__(self, order_id, customer_id, seller_id, lines, total_amount, delivery_address):
+        self.order_id = order_id
+        self.customer_id = customer_id
+        self.seller_id = seller_id
+        self.lines = lines
+        self.total_amount = total_amount
+        self.delivery_address = delivery_address
+        self.status = "created"
 
 
-class Продавець:
-    def __init__(self, ід, назва, мінімальна_сума_в_копійках):
-        self.ід = ід
-        self.назва = назва
-        self.мінімальна_сума_в_копійках = мінімальна_сума_в_копійках
+class OrderSystem:
+    def __init__(self):
+        self.customers = {}
+        self.sellers = {}
+        self.products = {}
+        self.orders = {}
+        self.next_order_id = 1
+
+    def create_system(self, products, sellers):
+        for product_id, name, price, seller_id in products:
+            self.products[product_id] = {"name": name, "price": price, "seller_id": seller_id}
+        for seller_id, name, min_amount in sellers:
+            self.sellers[seller_id] = {"name": name, "minimum_amount": min_amount}
+        return self
+
+    def place_order(self, customer_id, seller_id, lines):
+        if customer_id not in self.customers:
+            raise ValueError("Customer not authenticated")
+        if seller_id not in self.sellers:
+            raise ValueError("Seller not found")
+        if not lines:
+            raise ValueError("No items in order")
+        if len(set(product["seller_id"] for product_id, quantity in lines for product in [self.products[product_id]])) != 1:
+            raise ValueError("Order contains products from multiple sellers")
+        seller = self.sellers[seller_id]
+        total_amount = 0
+        for product_id, quantity in lines:
+            product = self.products[product_id]
+            if product["seller_id"] != seller_id:
+                raise ValueError("Order contains products from multiple sellers")
+            total_amount += product["price"] * quantity
+        if total_amount < seller["minimum_amount"]:
+            raise ValueError(f"Order amount {total_amount} is less than minimum required {seller['minimum_amount']}")
+        order_id = self.next_order_id
+        self.next_order_id += 1
+        order = Order(order_id, customer_id, seller_id, lines, total_amount, "default delivery address")
+        self.orders[order_id] = order
+        return order
 
 
-class Замовлення:
-    def __init__(self, ід, клієнт_ід, продавець_ід, рядки, сума, статус):
-        self.ід = ід
-        self.клієнт_ід = клієнт_ід
-        self.продавець_ід = продавець_ід
-        self.рядки = рядки
-        self.сума = сума
-        self.статус = статус
-
-
-class Система:
-    def __init__(self, товари, продавці):
-        self.товари = {т.ід: т for т in товари}
-        self.продавці = {п.ід: п for п in продавці}
-        self.замовлення = []
-        self.останній_ід_замовлення = 0
-
-    def оформити_замовлення(self, клієнт_ід, продавець_ід, рядки):
-        if not рядки:
-            raise ValueError("Рядки замовлення не можуть бути порожніми")
-        продавець = self.продавці.get(продавець_ід)
-        if not продавець:
-            raise ValueError("Продавця не знайдено")
-        загальна_сума = 0
-        for товар_ід, кількість in рядки:
-            товар = self.товари.get(товар_ід)
-            if not товар:
-                raise ValueError(f"Товар з ід {товар_ід} не знайдено")
-            if товар.продавець_ід != продавець_ід:
-                raise ValueError("Товари повинні належати одному продавцю")
-            загальна_сума += товар.ціна_в_копійках * кількість
-        if загальна_сума < продавець.мінімальна_сума_в_копійках:
-            raise ValueError(f"Сума замовлення менша за мінімальну суму продавця: {продавець.мінімальна_сума_в_копійках}")
-        self.останній_ід_замовлення += 1
-        замовлення = Замовлення(
-            ід=self.останній_ід_замовлення,
-            клієнт_ід=клієнт_ід,
-            продавець_ід=продавець_ід,
-            рядки=рядки,
-            сума=загальна_сума,
-            статус="створено"
-        )
-        self.замовлення.append(замовлення)
-        return замовлення
-
-
-def створити_систему(товари, продавці):
-    return Система(товари, продавці)
+def create_system(products, sellers):
+    system = OrderSystem()
+    system.create_system(products, sellers)
+    return system

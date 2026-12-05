@@ -25,11 +25,11 @@ class Order {
   +getTotal() : Real
 }
 class Product {
-  +title : String
+  +name : String
   +price : Real
 }
 class Payment {
-  +total : Real
+  +amount : Real
 }
 class CardPayment
 class CashPayment

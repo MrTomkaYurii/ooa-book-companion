@@ -1,20 +1,20 @@
-[llm] java_1: 2515 токенів, 46.8 с
-java_1: код повернення 1; П.2+ П.5− П.6+ П.9+; Error: A JNI error has occurred, please check your installation and try again
-[llm] java_2: 2845 токенів, 50.1 с
-java_2: код повернення 1; П.2+ П.5− П.6+ П.9+; Error: A JNI error has occurred, please check your installation and try again
-[llm] java_3: 2636 токенів, 46.3 с
-java_3: код повернення 1; П.2+ П.5− П.6+ П.9+; Error: A JNI error has occurred, please check your installation and try again
-[llm] java_4: 2881 токенів, 50.5 с
-java_4: код повернення 1; П.2+ П.5− П.6+ П.9+; Error: A JNI error has occurred, please check your installation and try again
-[llm] java_5: 2423 токенів, 42.2 с
-java_5: код повернення 1; П.2+ П.5− П.6− П.9+; Error: A JNI error has occurred, please check your installation and try again
-[llm] py_1: 2662 токенів, 46.9 с
-py_1: код повернення 1; П.2+ П.5− П.6− П.9+; TypeError: unsupported operand type(s) for +: 'int' and 'Гроші'
-[llm] py_2: 2031 токенів, 35.5 с
-py_2: код повернення 1; П.2+ П.5− П.6− П.9+; TypeError: '>=' not supported between instances of 'Гроші' and 'Гроші'
-[llm] py_3: 2234 токенів, 38.9 с
-py_3: код повернення 1; П.2+ П.5− П.6− П.9+; TypeError: unsupported operand type(s) for +: 'int' and 'Гроші'
-[llm] py_4: 2541 токенів, 44.4 с
-py_4: код повернення 1; П.2+ П.5− П.6− П.9+; TypeError: unsupported operand type(s) for +: 'int' and 'Гроші'
-[llm] py_5: 2891 токенів, 50.5 с
-py_5: код повернення 1; П.2+ П.5− П.6− П.9+; TypeError: unsupported operand type(s) for +: 'int' and 'Гроші'
+[llm] java_1: 1744 tokens, 40.6 s
+java_1: exit code 1; item2+ item5− item6+ item9+; Error: A JNI error has occurred, please check your installation and try again
+[llm] java_2: 1646 tokens, 28.9 s
+java_2: exit code 1; item2+ item5− item6− item9+; Error: A JNI error has occurred, please check your installation and try again
+[llm] java_3: 1715 tokens, 30.6 s
+java_3: exit code 1; item2+ item5− item6− item9+; Error: A JNI error has occurred, please check your installation and try again
+[llm] java_4: 1547 tokens, 27.7 s
+java_4: exit code 1; item2+ item5− item6+ item9+; Error: A JNI error has occurred, please check your installation and try again
+[llm] java_5: 1449 tokens, 25.9 s
+java_5: exit code 1; item2+ item5− item6− item9+; Error: A JNI error has occurred, please check your installation and try again
+[llm] py_1: 1469 tokens, 25.9 s
+py_1: exit code 1; item2+ item5− item6− item9+; TypeError: '>=' not supported between instances of 'Money' and 'Money'
+[llm] py_2: 1450 tokens, 25.7 s
+py_2: exit code 1; item2+ item5− item6− item9+; TypeError: unsupported operand type(s) for +: 'int' and 'Money'
+[llm] py_3: 1483 tokens, 26.2 s
+py_3: exit code 0; item2+ item5− item6− item9+; Error: Cannot add items after order is placed
+[llm] py_4: 1360 tokens, 24.3 s
+py_4: exit code 0; item2+ item5− item6− item9+; Error: Cannot add item to order after it is placed.
+[llm] py_5: 1478 tokens, 26.1 s
+py_5: exit code 1; item2+ item5− item6− item9+; TypeError: '>=' not supported between instances of 'Money' and 'Money'
