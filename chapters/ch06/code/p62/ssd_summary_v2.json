@@ -1,405 +1,405 @@
 {
- "помилок": 0,
- "попереджень": 2,
- "за_правилами": {
-  "СП10": 2
+ "errors": 0,
+ "warnings": 2,
+ "by_rule": {
+  "SQ10": 2
  },
- "сценарії": [
+ "scenarios": [
   {
-   "сценарій": "с1_картка.json",
-   "назва": "Основний потік: UC1 → UC2 → UC6/UC3 → UC7 → UC8 → UC4, оплата карткою",
-   "кроки": [
+   "scenario": "s1_card.json",
+   "title": "Main flow: UC1 → UC2 → UC6/UC3 → UC7 → UC8 → UC4, card payment",
+   "steps": [
     {
-     "крок": 1,
-     "операція": "оформитиЗамовлення",
+     "step": 1,
+     "operation": "placeOrder",
      "ssd": "ssd_uc1.puml",
-     "pre": "істинна",
-     "ефект": "+4 обʼєкт., звʼязків 3→10",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "[*]→створено",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+4 objects, links 3→10",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "[*]→created",
+     "expected": "success"
     },
     {
-     "крок": 2,
-     "операція": "оплатитиЗамовлення",
+     "step": 2,
+     "operation": "payOrder",
      "ssd": "ssd_uc2.puml",
-     "pre": "істинна",
-     "ефект": "+0 обʼєкт., звʼязків 10→10",
-     "post": "без змін",
-     "інваріанти": "так",
-     "автомат": "—",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+0 objects, links 10→10",
+     "post": "no changes",
+     "invariants": "yes",
+     "state machine": "—",
+     "expected": "success"
     },
     {
-     "крок": 3,
-     "операція": "платіжПідтверджено",
+     "step": 3,
+     "operation": "paymentConfirmed",
      "ssd": "ssd_uc2.puml",
-     "pre": "істинна",
-     "ефект": "+1 обʼєкт., звʼязків 10→11",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "створено→оплачено",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+1 objects, links 10→11",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "created→paid",
+     "expected": "success"
     },
     {
-     "крок": 4,
-     "операція": "прийнятиЗамовлення",
+     "step": 4,
+     "operation": "acceptOrder",
      "ssd": "ssd_uc3_6.puml",
-     "pre": "істинна",
-     "ефект": "+0 обʼєкт., звʼязків 11→11",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "оплачено→готується",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+0 objects, links 11→11",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "paid→preparing",
+     "expected": "success"
     },
     {
-     "крок": 5,
-     "операція": "прийнятиПризначення",
+     "step": 5,
+     "operation": "acceptAssignment",
      "ssd": "ssd_uc3_6.puml",
-     "pre": "істинна",
-     "ефект": "+0 обʼєкт., звʼязків 11→12",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "—",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+0 objects, links 11→12",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "—",
+     "expected": "success"
     },
     {
-     "крок": 6,
-     "операція": "позначитиГотовим",
+     "step": 6,
+     "operation": "markReady",
      "ssd": "ssd_uc7_8.puml",
-     "pre": "істинна",
-     "ефект": "+0 обʼєкт., звʼязків 12→12",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "готується→готово",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+0 objects, links 12→12",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "preparing→ready",
+     "expected": "success"
     },
     {
-     "крок": 7,
-     "операція": "забратиЗамовлення",
+     "step": 7,
+     "operation": "pickUpOrder",
      "ssd": "ssd_uc7_8.puml",
-     "pre": "істинна",
-     "ефект": "+0 обʼєкт., звʼязків 12→12",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "готово→переданоКурʼєру",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+0 objects, links 12→12",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "ready→handedToCourier",
+     "expected": "success"
     },
     {
-     "крок": 8,
-     "операція": "підтвердитиДоставку",
+     "step": 8,
+     "operation": "confirmDelivery",
      "ssd": "ssd_uc4.puml",
-     "pre": "істинна",
-     "ефект": "+0 обʼєкт., звʼязків 12→12",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "переданоКурʼєру→доставлено",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+0 objects, links 12→12",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "handedToCourier→delivered",
+     "expected": "success"
     }
    ],
-   "обʼєктів": 13,
-   "звʼязків": 12
+   "objects": 13,
+   "links": 12
   },
   {
-   "сценарій": "с2_готівка.json",
-   "назва": "Оплата готівкою: UC1 → UC6/UC3 → UC7 → UC8 → UC4 (5а)",
-   "кроки": [
+   "scenario": "s2_cash.json",
+   "title": "Cash payment: UC1 → UC6/UC3 → UC7 → UC8 → UC4 (5a)",
+   "steps": [
     {
-     "крок": 1,
-     "операція": "оформитиЗамовлення",
+     "step": 1,
+     "operation": "placeOrder",
      "ssd": "ssd_uc1.puml",
-     "pre": "істинна",
-     "ефект": "+4 обʼєкт., звʼязків 3→10",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "[*]→створено",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+4 objects, links 3→10",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "[*]→created",
+     "expected": "success"
     },
     {
-     "крок": 2,
-     "операція": "прийнятиЗамовлення",
+     "step": 2,
+     "operation": "acceptOrder",
      "ssd": "ssd_uc3_6.puml",
-     "pre": "істинна",
-     "ефект": "+0 обʼєкт., звʼязків 10→10",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "створено→готується",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+0 objects, links 10→10",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "created→preparing",
+     "expected": "success"
     },
     {
-     "крок": 3,
-     "операція": "прийнятиПризначення",
+     "step": 3,
+     "operation": "acceptAssignment",
      "ssd": "ssd_uc3_6.puml",
-     "pre": "істинна",
-     "ефект": "+0 обʼєкт., звʼязків 10→11",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "—",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+0 objects, links 10→11",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "—",
+     "expected": "success"
     },
     {
-     "крок": 4,
-     "операція": "позначитиГотовим",
+     "step": 4,
+     "operation": "markReady",
      "ssd": "ssd_uc7_8.puml",
-     "pre": "істинна",
-     "ефект": "+0 обʼєкт., звʼязків 11→11",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "готується→готово",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+0 objects, links 11→11",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "preparing→ready",
+     "expected": "success"
     },
     {
-     "крок": 5,
-     "операція": "забратиЗамовлення",
+     "step": 5,
+     "operation": "pickUpOrder",
      "ssd": "ssd_uc7_8.puml",
-     "pre": "істинна",
-     "ефект": "+0 обʼєкт., звʼязків 11→11",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "готово→переданоКурʼєру",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+0 objects, links 11→11",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "ready→handedToCourier",
+     "expected": "success"
     },
     {
-     "крок": 6,
-     "операція": "підтвердитиДоставку",
+     "step": 6,
+     "operation": "confirmDelivery",
      "ssd": "ssd_uc4.puml",
-     "pre": "істинна",
-     "ефект": "+1 обʼєкт., звʼязків 11→12",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "переданоКурʼєру→доставлено",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+1 objects, links 11→12",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "handedToCourier→delivered",
+     "expected": "success"
     }
    ],
-   "обʼєктів": 13,
-   "звʼязків": 12
+   "objects": 13,
+   "links": 12
   },
   {
-   "сценарій": "с3_мінсума.json",
-   "назва": "UC1, розширення 4а: сума 90 < мінімальної 200",
-   "кроки": [
+   "scenario": "s3_minorder.json",
+   "title": "UC1, extension 4a: amount 90 < minimum 200",
+   "steps": [
     {
-     "крок": 1,
-     "операція": "оформитиЗамовлення",
+     "step": 1,
+     "operation": "placeOrder",
      "ssd": "ssd_uc1.puml",
-     "pre": "хибна: П4_мінімальнаСума",
-     "ефект": "",
+     "pre": "false: R4_minOrder",
+     "effect": "",
      "post": "",
-     "інваріанти": "",
-     "автомат": "",
-     "очікування": "відмова: П4_мінімальнаСума"
+     "invariants": "",
+     "state machine": "",
+     "expected": "rejected: R4_minOrder"
     }
    ],
-   "обʼєктів": 8,
-   "звʼязків": 3
+   "objects": 8,
+   "links": 3
   },
   {
-   "сценарій": "с4_таймаут.json",
-   "назва": "UC2, розширення 3а і *а: відмова провайдера, тайм-аут 15 хв",
-   "кроки": [
+   "scenario": "s4_timeout.json",
+   "title": "UC2, extensions 3a and *a: the provider declines, 15 min time-out",
+   "steps": [
     {
-     "крок": 1,
-     "операція": "оформитиЗамовлення",
+     "step": 1,
+     "operation": "placeOrder",
      "ssd": "ssd_uc1.puml",
-     "pre": "істинна",
-     "ефект": "+4 обʼєкт., звʼязків 3→10",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "[*]→створено",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+4 objects, links 3→10",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "[*]→created",
+     "expected": "success"
     },
     {
-     "крок": 2,
-     "операція": "оплатитиЗамовлення",
+     "step": 2,
+     "operation": "payOrder",
      "ssd": "ssd_uc2.puml",
-     "pre": "істинна",
-     "ефект": "+0 обʼєкт., звʼязків 10→10",
-     "post": "без змін",
-     "інваріанти": "так",
-     "автомат": "—",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+0 objects, links 10→10",
+     "post": "no changes",
+     "invariants": "yes",
+     "state machine": "—",
+     "expected": "success"
     },
     {
-     "крок": 3,
-     "операція": "платіжВідхилено",
+     "step": 3,
+     "operation": "paymentDeclined",
      "ssd": "ssd_uc2.puml",
-     "pre": "істинна",
-     "ефект": "+0 обʼєкт., звʼязків 10→10",
-     "post": "без змін",
-     "інваріанти": "так",
-     "автомат": "—",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+0 objects, links 10→10",
+     "post": "no changes",
+     "invariants": "yes",
+     "state machine": "—",
+     "expected": "success"
     },
     {
-     "крок": 4,
-     "операція": "скасуватиНеоплачене",
+     "step": 4,
+     "operation": "cancelUnpaid",
      "ssd": "ssd_uc2.puml",
-     "pre": "істинна",
-     "ефект": "+0 обʼєкт., звʼязків 10→10",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "створено→скасовано",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+0 objects, links 10→10",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "created→cancelled",
+     "expected": "success"
     }
    ],
-   "обʼєктів": 12,
-   "звʼязків": 10
+   "objects": 12,
+   "links": 10
   },
   {
-   "сценарій": "с5_скасування.json",
-   "назва": "UC5: скасування клієнтом після оплати (UC13 — повернення коштів)",
-   "кроки": [
+   "scenario": "s5_cancel.json",
+   "title": "UC5: cancellation by the customer after payment (UC13 — refund)",
+   "steps": [
     {
-     "крок": 1,
-     "операція": "оформитиЗамовлення",
+     "step": 1,
+     "operation": "placeOrder",
      "ssd": "ssd_uc1.puml",
-     "pre": "істинна",
-     "ефект": "+4 обʼєкт., звʼязків 3→10",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "[*]→створено",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+4 objects, links 3→10",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "[*]→created",
+     "expected": "success"
     },
     {
-     "крок": 2,
-     "операція": "оплатитиЗамовлення",
+     "step": 2,
+     "operation": "payOrder",
      "ssd": "ssd_uc2.puml",
-     "pre": "істинна",
-     "ефект": "+0 обʼєкт., звʼязків 10→10",
-     "post": "без змін",
-     "інваріанти": "так",
-     "автомат": "—",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+0 objects, links 10→10",
+     "post": "no changes",
+     "invariants": "yes",
+     "state machine": "—",
+     "expected": "success"
     },
     {
-     "крок": 3,
-     "операція": "платіжПідтверджено",
+     "step": 3,
+     "operation": "paymentConfirmed",
      "ssd": "ssd_uc2.puml",
-     "pre": "істинна",
-     "ефект": "+1 обʼєкт., звʼязків 10→11",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "створено→оплачено",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+1 objects, links 10→11",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "created→paid",
+     "expected": "success"
     },
     {
-     "крок": 4,
-     "операція": "скасуватиЗамовлення",
+     "step": 4,
+     "operation": "cancelOrder",
      "ssd": "ssd_uc5.puml",
-     "pre": "істинна",
-     "ефект": "+1 обʼєкт., звʼязків 11→12",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "оплачено→скасовано",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+1 objects, links 11→12",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "paid→cancelled",
+     "expected": "success"
     }
    ],
-   "обʼєктів": 14,
-   "звʼязків": 12
+   "objects": 14,
+   "links": 12
   },
   {
-   "сценарій": "с6_оператор.json",
-   "назва": "UC5, розширення 2а і 2б: замовлення готується, скасування оператором",
-   "кроки": [
+   "scenario": "s6_operator.json",
+   "title": "UC5, extensions 2a and 2b: order preparing, cancellation by operator",
+   "steps": [
     {
-     "крок": 1,
-     "операція": "оформитиЗамовлення",
+     "step": 1,
+     "operation": "placeOrder",
      "ssd": "ssd_uc1.puml",
-     "pre": "істинна",
-     "ефект": "+4 обʼєкт., звʼязків 3→10",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "[*]→створено",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+4 objects, links 3→10",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "[*]→created",
+     "expected": "success"
     },
     {
-     "крок": 2,
-     "операція": "оплатитиЗамовлення",
+     "step": 2,
+     "operation": "payOrder",
      "ssd": "ssd_uc2.puml",
-     "pre": "істинна",
-     "ефект": "+0 обʼєкт., звʼязків 10→10",
-     "post": "без змін",
-     "інваріанти": "так",
-     "автомат": "—",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+0 objects, links 10→10",
+     "post": "no changes",
+     "invariants": "yes",
+     "state machine": "—",
+     "expected": "success"
     },
     {
-     "крок": 3,
-     "операція": "платіжПідтверджено",
+     "step": 3,
+     "operation": "paymentConfirmed",
      "ssd": "ssd_uc2.puml",
-     "pre": "істинна",
-     "ефект": "+1 обʼєкт., звʼязків 10→11",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "створено→оплачено",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+1 objects, links 10→11",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "created→paid",
+     "expected": "success"
     },
     {
-     "крок": 4,
-     "операція": "прийнятиЗамовлення",
+     "step": 4,
+     "operation": "acceptOrder",
      "ssd": "ssd_uc3_6.puml",
-     "pre": "істинна",
-     "ефект": "+0 обʼєкт., звʼязків 11→11",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "оплачено→готується",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+0 objects, links 11→11",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "paid→preparing",
+     "expected": "success"
     },
     {
-     "крок": 5,
-     "операція": "прийнятиПризначення",
+     "step": 5,
+     "operation": "acceptAssignment",
      "ssd": "ssd_uc3_6.puml",
-     "pre": "істинна",
-     "ефект": "+0 обʼєкт., звʼязків 11→12",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "—",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+0 objects, links 11→12",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "—",
+     "expected": "success"
     },
     {
-     "крок": 6,
-     "операція": "скасуватиЗамовлення",
+     "step": 6,
+     "operation": "cancelOrder",
      "ssd": "ssd_uc5.puml",
-     "pre": "хибна: П1_клієнтМожеСкасувати",
-     "ефект": "",
+     "pre": "false: R1_customerMayCancel",
+     "effect": "",
      "post": "",
-     "інваріанти": "",
-     "автомат": "",
-     "очікування": "відмова: П1_клієнтМожеСкасувати"
+     "invariants": "",
+     "state machine": "",
+     "expected": "rejected: R1_customerMayCancel"
     },
     {
-     "крок": 7,
-     "операція": "скасуватиОператором",
+     "step": 7,
+     "operation": "cancelByOperator",
      "ssd": "ssd_uc5.puml",
-     "pre": "істинна",
-     "ефект": "+1 обʼєкт., звʼязків 12→12",
-     "post": "істинні",
-     "інваріанти": "так",
-     "автомат": "готується→скасовано",
-     "очікування": "успіх"
+     "pre": "true",
+     "effect": "+1 objects, links 12→12",
+     "post": "true",
+     "invariants": "yes",
+     "state machine": "preparing→cancelled",
+     "expected": "success"
     }
    ],
-   "обʼєктів": 14,
-   "звʼязків": 12
+   "objects": 14,
+   "links": 12
   }
  ],
- "зауваження": [
+ "findings": [
   {
-   "правило": "СП10",
-   "файл": "ssd_uc3_6.puml",
-   "рядок": 1,
-   "серйозність": "попередження",
-   "опис": "прецедент UC6 не має специфікації — розширення неможливо звірити"
+   "rule": "SQ10",
+   "file": "ssd_uc3_6.puml",
+   "line": 1,
+   "severity": "warning",
+   "message": "use case UC6 has no specification — extensions cannot be verified"
   },
   {
-   "правило": "СП10",
-   "файл": "ssd_uc7_8.puml",
-   "рядок": 1,
-   "серйозність": "попередження",
-   "опис": "прецедент UC8 не має специфікації — розширення неможливо звірити"
+   "rule": "SQ10",
+   "file": "ssd_uc7_8.puml",
+   "line": 1,
+   "severity": "warning",
+   "message": "use case UC8 has no specification — extensions cannot be verified"
   }
  ],
- "операцій": 13,
+ "operations": 13,
  "ssd": 6
 }

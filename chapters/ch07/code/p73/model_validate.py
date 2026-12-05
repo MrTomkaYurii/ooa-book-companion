@@ -26,8 +26,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "tools"))
 from model_evolution_uk import parse_domain, parse_sm  # noqa: E402
-from ocl_mini import Evaluator, OclError, Ref  # noqa: E402
-from ssd_check import (Model, World, check_invariants, check_multiplicities, frame_violations,  # noqa: E402
+from ocl_mini_uk import Evaluator, OclError, Ref  # noqa: E402
+from ssd_check_uk import (Model, World, check_invariants, check_multiplicities, frame_violations,  # noqa: E402
                        load_ocl, parse_contracts, run_effect)
 
 P72 = ROOT / "chapters/ch07/code/p72"

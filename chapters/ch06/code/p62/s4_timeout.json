@@ -1,0 +1,65 @@
+{
+ "snapshot": "snapshot0.json",
+ "clock": "2026-11-28T12:00",
+ "step_min": 7,
+ "title": "UC2, extensions 3a and *a: the provider declines, 15 min time-out",
+ "segments": [
+  {
+   "ssd": "ssd_uc1.puml",
+   "steps": [
+    {
+     "op": "placeOrder",
+     "args": {
+      "customer": "@c1",
+      "merchant": "@pr1",
+      "items": [
+       {
+        "product": "@prod1",
+        "qty": 1
+       },
+       {
+        "product": "@prod2",
+        "qty": 1
+       }
+      ],
+      "address": {
+       "city": "Kyiv",
+       "street": "Sichovykh Striltsiv",
+       "building": "21"
+      },
+      "paymentMethod": "PaymentMethod::card"
+     },
+     "as": "o1",
+     "expected": "success"
+    }
+   ]
+  },
+  {
+   "ssd": "ssd_uc2.puml",
+   "steps": [
+    {
+     "op": "payOrder",
+     "args": {
+      "order": "@o1"
+     },
+     "expected": "success"
+    },
+    {
+     "op": "paymentDeclined",
+     "args": {
+      "order": "@o1",
+      "reason": "insufficient funds"
+     },
+     "expected": "success"
+    },
+    {
+     "op": "cancelUnpaid",
+     "args": {
+      "order": "@o1"
+     },
+     "expected": "success"
+    }
+   ]
+  }
+ ]
+}

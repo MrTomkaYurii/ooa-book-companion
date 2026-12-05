@@ -1,31 +1,31 @@
 @startuml ssd_uc2
-' прецедент: UC2
-' Системна діаграма послідовності UC2 «Оплатити замовлення» (версія 2, підрозділ 6.2).
+' use case: UC2
+' System sequence diagram of UC2 "Pay for order" (version 2, section 6.2).
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
 skinparam sequenceMessageAlign center
 hide footbox
-actor "Клієнт" as К
-participant ":Платформа доставки" as С <<система>>
-actor "Платіжний провайдер" as П
-loop доки платіж не підтверджено
-  К -> С : оплатитиЗамовлення(замовлення)
-  activate С
-  С ->> П : запитатиПлатіж(номер, сума)
-  deactivate С
-  alt 3а: провайдер відхилив платіж
-    П ->> С : платіжВідхилено(замовлення, причина)
-    С --> К : причинаВідмови
-  else платіж підтверджено
-    П ->> С : платіжПідтверджено(замовлення, сума)
-    С --> К : підтвердженняОплати
+actor "Customer" as C
+participant ":Delivery platform" as S <<system>>
+actor "Payment provider" as P
+loop until the payment is confirmed
+  C -> S : payOrder(order)
+  activate S
+  S ->> P : requestPayment(number, amount)
+  deactivate S
+  alt 3a: the provider declined the payment
+    P ->> S : paymentDeclined(order, reason)
+    S --> C : declineReason
+  else payment confirmed
+    P ->> S : paymentConfirmed(order, amount)
+    S --> C : paymentConfirmation
   end
 end
-break *а: минуло 15 хв від часуСтворення без підтвердження
-  [->> С : скасуватиНеоплачене(замовлення)
-  С --> К : повідомленняПроСкасування
+break *a: 15 min passed since createdAt without confirmation
+  [->> S : cancelUnpaid(order)
+  S --> C : cancellationNotice
 end
-note over К, П : {часПідтвердження − часСтворення ≤ 15 хв}
+note over C, P : {confirmationTime − creationTime ≤ 15 min}
 @enduml

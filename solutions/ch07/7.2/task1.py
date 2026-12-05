@@ -111,7 +111,7 @@ print(f"постумова (КО5) спрацювала на {only} з {len(rows
 
 # громіздкість: скільки пар «клас.властивість» треба було б перелічити постумовами замість рамки
 sys.path.insert(0, str(Path(cs.ROOT) / "tools"))
-from ssd_check import Model, parse_contracts, parse_domain  # noqa: E402
+from ssd_check_uk import Model, parse_contracts, parse_domain  # noqa: E402
 
 domain = parse_domain(cs.MODEL)
 roles, contracts, _ = parse_contracts(CT)

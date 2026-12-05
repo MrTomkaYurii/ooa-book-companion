@@ -18,9 +18,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-import ssd_check  # noqa: E402
+import ssd_check_uk as ssd_check  # noqa: E402
 
-P54, P62 = ROOT / "chapters/ch05/code/p54-uk", ROOT / "chapters/ch06/code/p62"
+P54, P62 = ROOT / "chapters/ch05/code/p54-uk", ROOT / "chapters/ch06/code/p62-uk"
 SSD = ["ssd_uc1.puml", "ssd_uc2.puml", "ssd_uc3_6.puml", "ssd_uc7_8.puml", "ssd_uc4.puml", "ssd_uc5.puml"]
 SCEN = ["с1_картка.json", "с2_готівка.json", "с3_мінсума.json", "с4_таймаут.json", "с5_скасування.json",
         "с6_оператор.json"]
@@ -48,7 +48,7 @@ def oracle(folder, extra=()):
             target = folder / Path(source).name
             target.write_text(json.dumps(dict(data, сегменти=positive), ensure_ascii=False), encoding="utf-8")
             scenarios.append(target)
-    args = [sys.executable, "-I", ROOT / "tools/ssd_check.py", "--model", folder / "domain_v5.puml",
+    args = [sys.executable, "-I", ROOT / "tools/ssd_check_uk.py", "--model", folder / "domain_v5.puml",
             "--sm", P54 / "order_states_v5.puml", "--ocl", folder / "delivery_v3.ocl",
             "--uc", ROOT / "chapters/ch04/code/p43-uk/uc_v3_client.puml",
             ROOT / "chapters/ch04/code/p43-uk/uc_v3_seller_courier.puml", "--specs", P54 / "uc_specs_v3.md",

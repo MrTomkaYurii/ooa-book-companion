@@ -1,46 +1,46 @@
-Модель: domain_v4.puml (12 класів, 8 асоціацій, ролей 16); автомат: order_states_v5.puml (15 переходів); інваріантів OCL: 7, похідних: 1
-Контракти: contracts_v1.ct — 3 операцій; SSD: 1; сценаріїв: 1
+Model: domain_v4.puml (12 classes, 8 associations, 16 roles); state machine: order_states_v5.puml (15 transitions); OCL invariants: 7, derived: 1
+Contracts: contracts_v1.ct — 3 operations; SSDs: 1; scenarios: 1
 
-Сценарій с0_v1.json: Чернетка: UC1 → UC2 за версією 1
-  крок | операція | pre | ефект | post | інваріанти | автомат
-   1 | натиснутиОформити | немає контракту |  |  |  | 
-   2 | оформитиЗамовлення | істинна | +3 обʼєкт., звʼязків 3→8 | істинні | 4 поруш. | [*]→створено
-   3 | оплатити | істинна | помилка |  |  | 
-   4 | підтвердитиОплату | немає контракту |  |  |  | 
+Scenario s0_v1.json: Draft: UC1 → UC2 according to version 1
+  step | operation | pre | effect | post | invariants | state machine
+   1 | clickPlace | no contract |  |  |  | 
+   2 | placeOrder | true | +3 objects, links 3→8 | true | 4 viol. | [*]→created
+   3 | pay | true | error |  |  | 
+   4 | confirmPayment | no contract |  |  |  | 
 
-Зауваження:
-  [КО1] contracts_v1.ct:45 помилка: оплатити: клас Платіж не має атрибута «спосіб»
-  [КО2] contracts_v1.ct:33 помилка: оформитиЗамовлення: «показати клієнту номер замовлення» — вивід інформації актору не є зміною стану; його місце — у повідомленні-відповіді SSD
-  [КО2] contracts_v1.ct:52 помилка: скасувати: контракт без постумов — зміну стану системи не визначено
-  [КО3] contracts_v1.ct:22 помилка: оформитиЗамовлення: новий екземпляр з : Замовлення — не встановлено обовʼязковий атрибут «код» [1]
-  [КО3] contracts_v1.ct:22 помилка: оформитиЗамовлення: новий екземпляр з : Замовлення — не встановлено обовʼязковий атрибут «спосібОплати» [1]
-  [КО3] contracts_v1.ct:22 помилка: оформитиЗамовлення: новий екземпляр з : Замовлення — не утворено обовʼязковий звʼязок «продавець» з Продавець [1]
-  [КО3] contracts_v1.ct:44 помилка: оплатити: новий екземпляр п : Платіж — не встановлено обовʼязковий атрибут «час» [1]
-  [КО4] contracts_v1.ct:48 помилка: оплатити: подія «оплатити» відсутня в автоматі станів
-  [КО4] contracts_v1.ct:52 помилка: скасувати: передумови не обмежують стан; автомат допускає «скасувати» → «скасовано» лише зі станів готово, готується, оплачено, створено
-  [КО5] с0_v1.json:3 помилка: оплатити: помилка виконання ефекту: клас Платіж не має атрибута «спосіб»
-  [КО6] с0_v1.json:2 помилка: після оформитиЗамовлення: зам1 : Замовлення — атрибут «код» [1] не має значення
-  [КО6] с0_v1.json:2 помилка: після оформитиЗамовлення: зам1 : Замовлення — атрибут «спосібОплати» [1] не має значення
-  [КО6] с0_v1.json:2 помилка: після оформитиЗамовлення: зам1 : Замовлення — роль «продавець»: 0 звʼязк., кратність 1
-  [КО6] с0_v1.json:2 помилка: після оформитиЗамовлення: В6_мінімальнаСума не обчислюється для @зам1: операція >= над невизначеним значенням (null)
-  [КО7] с0_v1.json:1 помилка: операція «натиснутиОформити» не має контракту — виконання неможливе
-  [КО7] с0_v1.json:4 помилка: операція «підтвердитиОплату» не має контракту — виконання неможливе
-  [КО9] contracts_v1.ct:15 попередження: оформитиЗамовлення: параметр «адреса» не використано ні в умовах, ні в ефекті — інформацію, передану актором, втрачено
-  [СП2] ssd_v1.puml:11 помилка: лінія життя «КонтролерЗамовлень» (control) — внутрішній елемент системи; SSD розглядає систему як чорну скриньку
-  [СП2] ssd_v1.puml:12 помилка: лінія життя «БазаДаних» (database) — внутрішній елемент системи; SSD розглядає систему як чорну скриньку
-  [СП4] contracts_v1.ct:52 попередження: контракт «скасувати» не відповідає жодному повідомленню SSD
-  [СП4] ssd_v1.puml:14 помилка: системна операція «натиснутиОформити» не має контракту
-  [СП4] ssd_v1.puml:15 помилка: «оформитиЗамовлення»: 2 аргумент(и) у SSD, 4 у контракті
-  [СП4] ssd_v1.puml:24 помилка: системна операція «підтвердитиОплату» не має контракту
-  [СП4] ssd_v1.puml:26 помилка: системна операція «відхилитиОплату» не має контракту
-  [СП5] ssd_v1.puml:14 помилка: «натиснутиОформити» — назва описує дію в інтерфейсі, а не намір актора
-  [СП6] ssd_v1.puml:17 попередження: «зберегти(замовлення)»: повідомлення між «КЗ» і «БД» оминає лінію життя системи — не є системною подією
-  [СП6] ssd_v1.puml:18 попередження: «ok»: повідомлення між «БД» і «КЗ» оминає лінію життя системи — не є системною подією
-  [СП7] ssd_v1.puml:23 помилка: операнд фрагмента alt без сторожової умови
-  [СП8] ssd_v1.puml:1 помилка: розширення UC1 3а («Клієнт змінює склад замовлення або адресу:») не відображене фрагментом і не виключене явно
-  [СП8] ssd_v1.puml:1 помилка: розширення UC1 4а («Сума замовлення менша за мінімальну суму продавця:») не відображене фрагментом і не виключене явно
-  [СП8] ssd_v1.puml:1 помилка: розширення UC2 3а («Платіжний провайдер відхиляє платіж:») не відображене фрагментом і не виключене явно
-  [СП8] ssd_v1.puml:1 помилка: розширення UC2 *а («Платіж не підтверджено протягом 15 хв після оформлення: {aft») не відображене фрагментом і не виключене явно
-  [СП9] ssd_v1.puml:20 помилка: «ok»: відповідь (пунктир) від актора до системи — вхідна подія має бути викликом або сигналом
+Findings:
+  [CO1] contracts_v1.ct:45 error: pay: class Payment has no attribute "method"
+  [CO2] contracts_v1.ct:33 error: placeOrder: "show the customer the order number" — output of information to an actor is not a change of state; it belongs to the reply message of the SSD
+  [CO2] contracts_v1.ct:52 error: cancel: a contract without postconditions — the change of the system state is not defined
+  [CO3] contracts_v1.ct:22 error: placeOrder: new instance o : Order — mandatory attribute "code" [1] not set
+  [CO3] contracts_v1.ct:22 error: placeOrder: new instance o : Order — mandatory attribute "paymentMethod" [1] not set
+  [CO3] contracts_v1.ct:22 error: placeOrder: new instance o : Order — mandatory link "merchant" to Merchant [1] not created
+  [CO3] contracts_v1.ct:44 error: pay: new instance p : Payment — mandatory attribute "time" [1] not set
+  [CO4] contracts_v1.ct:48 error: pay: event "pay" is absent from the state machine
+  [CO4] contracts_v1.ct:52 error: cancel: the preconditions do not restrict the state; the state machine allows "cancel" → "cancelled" only from states created, paid, preparing, ready
+  [CO5] s0_v1.json:3 error: pay: error while executing the effect: class Payment has no attribute "method"
+  [CO6] s0_v1.json:2 error: after placeOrder: ord1 : Order — attribute "code" [1] has no value
+  [CO6] s0_v1.json:2 error: after placeOrder: ord1 : Order — attribute "paymentMethod" [1] has no value
+  [CO6] s0_v1.json:2 error: after placeOrder: ord1 : Order — role "merchant": 0 link(s), multiplicity 1
+  [CO6] s0_v1.json:2 error: after placeOrder: B6_minOrder cannot be evaluated for @ord1: operation >= on an undefined value (null)
+  [CO7] s0_v1.json:1 error: operation "clickPlace" has no contract — it cannot be executed
+  [CO7] s0_v1.json:4 error: operation "confirmPayment" has no contract — it cannot be executed
+  [CO9] contracts_v1.ct:15 warning: placeOrder: parameter "address" is used neither in the conditions nor in the effect — the information passed by the actor is lost
+  [SQ2] ssd_v1.puml:11 error: lifeline "OrderController" (control) is an internal element of the system; an SSD treats the system as a black box
+  [SQ2] ssd_v1.puml:12 error: lifeline "Database" (database) is an internal element of the system; an SSD treats the system as a black box
+  [SQ4] contracts_v1.ct:52 warning: contract "cancel" matches no message of any SSD
+  [SQ4] ssd_v1.puml:14 error: system operation "clickPlace" has no contract
+  [SQ4] ssd_v1.puml:15 error: "placeOrder": 2 argument(s) in the SSD, 4 in the contract
+  [SQ4] ssd_v1.puml:24 error: system operation "confirmPayment" has no contract
+  [SQ4] ssd_v1.puml:26 error: system operation "rejectPayment" has no contract
+  [SQ5] ssd_v1.puml:14 error: "clickPlace" — the name describes an action in the interface, not the intent of the actor
+  [SQ6] ssd_v1.puml:17 warning: "save(order)": the message between "OC" and "DB" bypasses the system lifeline — not a system event
+  [SQ6] ssd_v1.puml:18 warning: "ok": the message between "DB" and "OC" bypasses the system lifeline — not a system event
+  [SQ7] ssd_v1.puml:23 error: an operand of an alt fragment without a guard
+  [SQ8] ssd_v1.puml:1 error: extension UC1 3a ("The customer changes the order contents or the address:") is neither shown by a fragment nor explicitly excluded
+  [SQ8] ssd_v1.puml:1 error: extension UC1 4a ("The order amount is less than the merchant's minimum amount:") is neither shown by a fragment nor explicitly excluded
+  [SQ8] ssd_v1.puml:1 error: extension UC2 3a ("The payment provider declines the payment:") is neither shown by a fragment nor explicitly excluded
+  [SQ8] ssd_v1.puml:1 error: extension UC2 *a ("The payment is not confirmed within 15 min after placing: {a") is neither shown by a fragment nor explicitly excluded
+  [SQ9] ssd_v1.puml:20 error: "ok": a reply (dashed) from an actor to the system — an input event must be a call or a signal
 
-Підсумок: помилок 29, попереджень 4; за правилами: КО1 — 1, КО2 — 2, КО3 — 4, КО4 — 2, КО5 — 1, КО6 — 4, КО7 — 2, КО9 — 1, СП2 — 2, СП4 — 5, СП5 — 1, СП6 — 2, СП7 — 1, СП8 — 4, СП9 — 1
+Summary: errors 29, warnings 4; by rule: CO1 — 1, CO2 — 2, CO3 — 4, CO4 — 2, CO5 — 1, CO6 — 4, CO7 — 2, CO9 — 1, SQ2 — 2, SQ4 — 5, SQ5 — 1, SQ6 — 2, SQ7 — 1, SQ8 — 4, SQ9 — 1

@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ssd_ext  # noqa: E402,F401  — до імпорту inv_matrix, щоб load_ocl читав і операції-запити
 from kit import HERE, P72, analyse, cs, run, summary  # noqa: E402
 import inv_matrix  # noqa: E402
-from ssd_check import Model, load_ocl, parse_contracts, parse_domain  # noqa: E402
+from ssd_check_uk import Model, load_ocl, parse_contracts, parse_domain  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 CT, OCL = P72 / "contracts_v5.ct", P72 / "delivery_v6.ocl"

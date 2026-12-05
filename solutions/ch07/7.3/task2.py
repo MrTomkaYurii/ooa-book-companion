@@ -22,7 +22,7 @@ ROOT = HERE.parents[2]
 P73 = ROOT / "chapters/ch07/code/p73"
 sys.path.insert(0, str(P73))
 import model_validate as mv  # noqa: E402
-from ocl_mini import Ref  # noqa: E402
+from ocl_mini_uk import Ref  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 mv.OCL, mv.CT = mv.VERSIONS["v7"]

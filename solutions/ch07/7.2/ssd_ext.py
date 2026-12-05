@@ -13,8 +13,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
-import ssd_check  # noqa: E402
-from ocl_mini import Evaluator, Ref, parse as ocl_parse  # noqa: E402
+import ssd_check_uk as ssd_check  # noqa: E402
+from ocl_mini_uk import Evaluator, Ref, parse as ocl_parse  # noqa: E402
 
 QUERIES = {}
 _load, _call, _snapshot = ssd_check.load_ocl, Evaluator.call, ssd_check.World.snapshot

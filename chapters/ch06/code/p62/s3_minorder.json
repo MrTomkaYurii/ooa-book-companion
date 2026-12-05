@@ -1,0 +1,34 @@
+{
+ "snapshot": "snapshot0.json",
+ "clock": "2026-11-28T12:00",
+ "step_min": 5,
+ "title": "UC1, extension 4a: amount 90 < minimum 200",
+ "segments": [
+  {
+   "ssd": "ssd_uc1.puml",
+   "steps": [
+    {
+     "op": "placeOrder",
+     "args": {
+      "customer": "@c1",
+      "merchant": "@pr1",
+      "items": [
+       {
+        "product": "@prod2",
+        "qty": 2
+       }
+      ],
+      "address": {
+       "city": "Kyiv",
+       "street": "Sichovykh Striltsiv",
+       "building": "21"
+      },
+      "paymentMethod": "PaymentMethod::card"
+     },
+     "as": "o1",
+     "expected": "rejected: R4_minOrder"
+    }
+   ]
+  }
+ ]
+}

@@ -1,22 +1,22 @@
 @startuml ssd_uc1
-' прецедент: UC1
-' Системна діаграма послідовності UC1 «Оформити замовлення» (версія 2, підрозділ 6.2).
-' поза SSD: 3а — зміна складу кошика й адреси відбувається на боці клієнта до виклику системної операції
+' use case: UC1
+' System sequence diagram of UC1 "Place order" (version 2, section 6.2).
+' outside the SSD: 3a — changing the cart contents and address happens on the client side before the system operation is called
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
 skinparam sequenceMessageAlign center
 hide footbox
-actor "Клієнт" as К
-participant ":Платформа доставки" as С <<система>>
-К -> С : оформитиЗамовлення(клієнт, продавець, позиції, адреса, спосібОплати)
-activate С
-alt 4а: сума позицій < продавець.мінімальнаСума
-  С --> К : відмова(мінімальнаСума)
-else інакше
-  С --> К : номер, сума, код
+actor "Customer" as C
+participant ":Delivery platform" as S <<system>>
+C -> S : placeOrder(customer, merchant, items, address, paymentMethod)
+activate S
+alt 4a: sum of items < merchant.minOrder
+  S --> C : rejection(minOrder)
+else otherwise
+  S --> C : number, amount, code
 end
-deactivate С
-note right of К : кроки 1–2 (перегляд складу й суми кошика)\nне змінюють стану системи — запит, не системна подія
+deactivate S
+note right of C : steps 1–2 (viewing the cart contents and amount)\ndo not change the state of the system — a query, not a system event
 @enduml

@@ -1,35 +1,35 @@
 @startuml ssd_uc5
-' прецедент: UC5
-' Системна діаграма послідовності UC5 «Скасувати замовлення» (версія 2).
+' use case: UC5
+' System sequence diagram of UC5 "Cancel order" (version 2).
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
 skinparam sequenceMessageAlign center
 hide footbox
-actor "Клієнт" as К
-participant ":Платформа доставки" as С <<система>>
-actor "Оператор підтримки" as О
-actor "Платіжний провайдер" as П
-alt статус = створено або оплачено
-  К -> С : скасуватиЗамовлення(замовлення)
-  activate С
-  opt статус = оплачено
-    С ->> П : повернутиКошти(номер, сума)
+actor "Customer" as C
+participant ":Delivery platform" as S <<system>>
+actor "Support operator" as O
+actor "Payment provider" as P
+alt status = created or paid
+  C -> S : cancelOrder(order)
+  activate S
+  opt status = paid
+    S ->> P : refundMoney(number, amount)
   end
-  С --> К : підтвердженняСкасування
-  deactivate С
-else 2а: продавець уже прийняв замовлення
-  К -> С : скасуватиЗамовлення(замовлення)
-  С --> К : відмова(звернутисяДоОператора)
-  opt 2б: клієнт звертається до оператора підтримки
-    О -> С : скасуватиОператором(замовлення, причина)
-    activate С
-    opt є онлайн-платіж
-      С ->> П : повернутиКошти(номер, сума)
+  S --> C : cancellationConfirmation
+  deactivate S
+else 2a: the merchant has already accepted the order
+  C -> S : cancelOrder(order)
+  S --> C : rejection(contactOperator)
+  opt 2b: the customer turns to the support operator
+    O -> S : cancelByOperator(order, reason)
+    activate S
+    opt there is an online payment
+      S ->> P : refundMoney(number, amount)
     end
-    С --> О : підтвердженняСкасування
-    deactivate С
+    S --> O : cancellationConfirmation
+    deactivate S
   end
 end
 @enduml

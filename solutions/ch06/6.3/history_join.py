@@ -19,7 +19,7 @@ import hsm  # noqa: E402
 from model_evolution_uk import parse_domain  # noqa: E402
 
 P63 = ROOT / "chapters/ch06/code/p63"
-DOMAIN = ROOT / "chapters/ch06/code/p62/domain_v5.puml"
+DOMAIN = ROOT / "chapters/ch06/code/p62-uk/domain_v5.puml"
 STATUSES = set(parse_domain(DOMAIN)["enums"]["СтатусЗамовлення"])
 V6 = (P63 / "order_states_v6.puml").read_text(encoding="utf-8")
 

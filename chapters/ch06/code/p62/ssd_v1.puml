@@ -1,29 +1,29 @@
 @startuml ssd_v1
-' прецедент: UC1, UC2
-' Чернетка SSD для UC1 і UC2 (версія 1, підрозділ 6.2): типові помилки, систематизовані в п. 6.2.6.
+' use case: UC1, UC2
+' Draft SSD of UC1 and UC2 (version 1, section 6.2): typical errors, systematised in subsection 6.2.6.
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
 hide footbox
-actor "Клієнт" as К
-participant ":Платформа" as С <<система>>
-control "КонтролерЗамовлень" as КЗ
-database "БазаДаних" as БД
-actor "Платіжний провайдер" as П
-К -> С : натиснутиОформити()
-К -> С : оформитиЗамовлення(кошик, адреса)
-С -> КЗ : створитиЗамовлення(кошик)
-КЗ -> БД : зберегти(замовлення)
-БД --> КЗ : ok
-С --> К : номер
-К --> С : ok
-К -> С : оплатити(замовлення, спосібОплати)
-С -> П : запитатиПлатіж(сума)
+actor "Customer" as C
+participant ":Platform" as S <<system>>
+control "OrderController" as OC
+database "Database" as DB
+actor "Payment provider" as P
+C -> S : clickPlace()
+C -> S : placeOrder(cart, address)
+S -> OC : createOrder(cart)
+OC -> DB : save(order)
+DB --> OC : ok
+S --> C : number
+C --> S : ok
+C -> S : pay(order, paymentMethod)
+S -> P : requestPayment(total)
 alt
-  П -> С : підтвердитиОплату(замовлення)
+  P -> S : confirmPayment(order)
 else
-  П -> С : відхилитиОплату(замовлення)
+  P -> S : rejectPayment(order)
 end
-С --> К : результатОплати
+S --> C : paymentResult
 @enduml

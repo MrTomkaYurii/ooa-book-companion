@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ocl_mini import Evaluator, OclError, parse as ocl_parse  # noqa: E402
+from ocl_mini_uk import Evaluator, OclError, parse as ocl_parse  # noqa: E402
 
 W = r"[^\W\d][\wʼ]*"
 DO_DURATION = {"приготування": 20}          # тривалість doActivity, хв (як у sm_exec.py, підрозділ 3.3)
@@ -693,7 +693,7 @@ def main():
         m = Machine(a.sm)
         contracts = None
         if a.contracts:
-            from ssd_check import parse_contracts
+            from ssd_check_uk import parse_contracts
             contracts = parse_contracts(a.contracts)[1]
         F, matrix, events = check(m, contracts, statuses)
         comp = [s for s in m.states.values() if s.composite]

@@ -4,50 +4,50 @@ skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
 hide circle
-object "дос1 : Доставка" as дос1 <<новий>> {
-  адреса = Київ, Січових Стрільців, 21
-  плановийЧас = 2026-11-28T12:45
+object "c1 : Customer" as c1 {
+  name = Olena
+  phone = +380501112233
 }
-object "зам1 : Замовлення" as зам1 <<новий>> {
-  код = 6200
-  номер = З-0001
-  часСтворення = 2026-11-28T12:00
-  спосібОплати = картка
-  статус = створено
-  /сума = 225
+object "dlv1 : Delivery" as dlv1 <<new>> {
+  address = Kyiv, Sichovykh Striltsiv, 21
+  plannedTime = 2026-11-28T12:45
 }
-object "к1 : Клієнт" as к1 {
-  імʼя = Олена
-  телефон = +380501112233
+object "item1 : OrderItem" as item1 <<new>> {
+  qty = 1
+  price = 180
 }
-object "поз1 : ПозиціяЗамовлення" as поз1 <<новий>> {
-  кількість = 1
-  ціна = 180
+object "item2 : OrderItem" as item2 <<new>> {
+  qty = 1
+  price = 45
 }
-object "поз2 : ПозиціяЗамовлення" as поз2 <<новий>> {
-  кількість = 1
-  ціна = 45
+object "ord1 : Order" as ord1 <<new>> {
+  code = 6200
+  number = O-0001
+  createdAt = 2026-11-28T12:00
+  paymentMethod = card
+  status = created
+  /total = 225
 }
-object "пр1 : Продавець" as пр1 {
-  назва = Піцерія «Тераса»
-  адреса = Київ, Хрещатик, 10
-  мінімальнаСума = 200
+object "pr1 : Merchant" as pr1 {
+  name = Pizzeria "Terrace"
+  address = Kyiv, Khreshchatyk, 10
+  minOrder = 200
 }
-object "т1 : Товар" as т1 {
-  назва = Піца «Маргарита»
-  ціна = 180
+object "prod1 : Product" as prod1 {
+  name = Pizza "Margherita"
+  price = 180
 }
-object "т2 : Товар" as т2 {
-  назва = Лимонад
-  ціна = 45
+object "prod2 : Product" as prod2 {
+  name = Lemonade
+  price = 45
 }
-к1 -[bold]- зам1 : замовлення
-зам1 -[bold]- пр1 : продавець
-зам1 -[bold]- поз1 : позиції
-зам1 -[bold]- поз2 : позиції
-поз1 -[bold]- т1 : товар
-поз2 -[bold]- т2 : товар
-пр1 -- т1 : товари
-пр1 -- т2 : товари
-зам1 -[bold]- дос1 : доставка
+c1 -[bold]- ord1 : order
+ord1 -[bold]- pr1 : merchant
+ord1 -[bold]- item1 : items
+ord1 -[bold]- item2 : items
+item1 -[bold]- prod1 : product
+item2 -[bold]- prod2 : product
+pr1 -- prod1 : products
+pr1 -- prod2 : products
+ord1 -[bold]- dlv1 : delivery
 @enduml

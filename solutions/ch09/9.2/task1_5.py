@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "chapters/ch09/code/p92"))
 sys.path.insert(0, str(ROOT / "tools"))
 import eval_study as e  # noqa: E402
-from ocl_mini import names_in, parse  # noqa: E402
-from ssd_check import Model, parse_contracts, parse_domain  # noqa: E402
+from ocl_mini_uk import names_in, parse  # noqa: E402
+from ssd_check_uk import Model, parse_contracts, parse_domain  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 P72 = ROOT / "chapters/ch07/code/p72"

@@ -114,7 +114,7 @@ print(f"   нові виявлені: {sorted(with_q6 - BASE['Б'])}")
 # ============================================================ 2. Відмови оформлення
 print("===== Завдання 2. Відмови оформлення й граничні знімки П4")
 import model_validate as mv  # noqa: E402
-from ocl_mini import Ref  # noqa: E402
+from ocl_mini_uk import Ref  # noqa: E402
 
 mv.OCL, mv.CT = mv.VERSIONS["v7"]
 MODEL, CONTRACTS, _ = mv.load()

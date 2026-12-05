@@ -1,0 +1,53 @@
+{
+ "snapshot": "snapshot0.json",
+ "clock": "2026-11-28T12:00",
+ "step_min": 5,
+ "title": "Draft: UC1 → UC2 according to version 1",
+ "segments": [
+  {
+   "ssd": "ssd_v1.puml",
+   "steps": [
+    {
+     "op": "clickPlace",
+     "args": {}
+    },
+    {
+     "op": "placeOrder",
+     "args": {
+      "customer": "@c1",
+      "merchant": "@pr1",
+      "items": [
+       {
+        "product": "@prod1",
+        "qty": 1
+       },
+       {
+        "product": "@prod2",
+        "qty": 1
+       }
+      ],
+      "address": {
+       "city": "Kyiv",
+       "street": "Sichovykh Striltsiv",
+       "building": "21"
+      }
+     },
+     "as": "o1"
+    },
+    {
+     "op": "pay",
+     "args": {
+      "order": "@o1",
+      "paymentMethod": "PaymentMethod::card"
+     }
+    },
+    {
+     "op": "confirmPayment",
+     "args": {
+      "order": "@o1"
+     }
+    }
+   ]
+  }
+ ]
+}

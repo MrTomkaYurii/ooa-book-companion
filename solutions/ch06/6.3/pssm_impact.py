@@ -64,7 +64,7 @@ print("===== hsm diff v6 ↔ варіанти з виправленим вибо
 original, hsm.Run = hsm.Run, PssmRun
 for label in ("варіант A", "варіант B"):
     sys.argv = ["hsm.py", "diff", str(MODELS["v6"]), str(MODELS[label]), *map(str, sorted(P63.glob("ш*.json"))),
-                "--model", str(ROOT / "chapters/ch06/code/p62/domain_v5.puml")]
+                "--model", str(ROOT / "chapters/ch06/code/p62-uk/domain_v5.puml")]
     print(f"-- {label}")
     try:
         hsm.main()

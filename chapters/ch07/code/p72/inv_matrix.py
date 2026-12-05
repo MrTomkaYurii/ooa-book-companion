@@ -13,8 +13,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "tools"))
-from ssd_check import Model, load_ocl, parse_contracts, parse_domain  # noqa: E402
-from ocl_mini import names_in  # noqa: E402
+from ssd_check_uk import Model, load_ocl, parse_contracts, parse_domain  # noqa: E402
+from ocl_mini_uk import names_in  # noqa: E402
 
 
 def reads(model, cls, ast):
