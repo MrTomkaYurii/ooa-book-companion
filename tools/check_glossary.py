@@ -1,16 +1,16 @@
-"""Перевірка моделей обмежених контекстів на узгодженість з глосарієм (підрозділ 5.3).
+"""Checking bounded context models for consistency with the glossary (section 5.3).
 
   python -I tools/check_glossary.py <glossary.csv> <model1.puml> [model2.puml ...]
 
-Глосарій: CSV з роздільником «;» і полями контекст;термін;вид;визначення;синоніми (синоніми через кому).
-Модель: PlantUML-файл, у якому є рядок-коментар «' context: <назва контексту>».
+Glossary: CSV with the separator ";" and the fields context;term;kind;definition;synonyms (synonyms comma-separated).
+Model: a PlantUML file with a comment line "' context: <context name>".
 
-Перевірки:
-  Г1 — кожен класифікатор моделі є терміном глосарію свого контексту;
-  Г2 — назва класифікатора не є синонімом (відхиленим варіантом) терміна;
-  Г3 — атрибут не має типу-класу з іншого контексту (між контекстами — лише ідентифікатори/значення);
-  Г4 — (інформаційно) терміни, що трапляються в кількох контекстах, мають різні визначення.
-Код повернення 1 — є порушення Г1–Г3.
+Checks:
+  G1 — every classifier of the model is a term of the glossary of its context;
+  G2 — a classifier name is not a synonym (rejected variant) of a term;
+  G3 — an attribute has no type that is a class of another context (between contexts only identifiers/values);
+  G4 — (information) terms occurring in several contexts have different definitions.
+Exit code 1 — there are violations of G1–G3.
 """
 import csv
 import re
@@ -21,20 +21,20 @@ sys.stdout.reconfigure(encoding="utf-8")
 CLASS_RE = re.compile(r'^\s*(class|enum|abstract class)\s+"?([^\s"{<]+)"?')
 
 gloss_path, models = sys.argv[1], sys.argv[2:]
-terms = defaultdict(dict)      # контекст -> термін -> рядок
-synonyms = defaultdict(dict)   # контекст -> синонім -> термін
+terms = defaultdict(dict)      # context -> term -> row
+synonyms = defaultdict(dict)   # context -> synonym -> term
 for row in csv.DictReader(open(gloss_path, encoding="utf-8"), delimiter=";"):
-    terms[row["контекст"]][row["термін"]] = row
-    for s in filter(None, (x.strip().lower() for x in row["синоніми"].split(","))):
-        synonyms[row["контекст"]][s] = row["термін"]
-all_classes = {t: c for c in terms for t, r in terms[c].items() if r["вид"] == "клас"}
+    terms[row["context"]][row["term"]] = row
+    for s in filter(None, (x.strip().lower() for x in row["synonyms"].split(","))):
+        synonyms[row["context"]][s] = row["term"]
+all_classes = {t: c for c in terms for t, r in terms[c].items() if r["kind"] == "class"}
 
 problems = []
 for path in models:
     text = open(path, encoding="utf-8").read()
     m = re.search(r"^'\s*context:\s*(.+)$", text, flags=re.M)
     if not m:
-        problems.append(("—", f"{path}: немає рядка «' context: …»"))
+        problems.append(("—", f"{path}: no line \"' context: …\""))
         continue
     ctx = m.group(1).strip()
     current = None
@@ -44,9 +44,9 @@ for path in models:
             name = cm.group(2)
             if name not in terms[ctx]:
                 if name.lower() in synonyms[ctx]:
-                    problems.append(("Г2", f"[{ctx}] «{name}» — синонім; у глосарії прийнято «{synonyms[ctx][name.lower()]}»"))
+                    problems.append(("G2", f"[{ctx}] \"{name}\" is a synonym; the glossary uses \"{synonyms[ctx][name.lower()]}\""))
                 else:
-                    problems.append(("Г1", f"[{ctx}] «{name}» відсутній у глосарії контексту"))
+                    problems.append(("G1", f"[{ctx}] \"{name}\" is absent from the context glossary"))
             current = name if line.rstrip().endswith("{") else None
             continue
         if current and line.strip() == "}":
@@ -57,23 +57,23 @@ for path in models:
             typ = re.sub(r"\[.*\]|\{.*\}", "", typ).strip()
             owner_ctx = all_classes.get(typ)
             if owner_ctx and owner_ctx != ctx:
-                problems.append(("Г3", f"[{ctx}] {current}.{attr} : {typ} — пряме посилання на клас контексту «{owner_ctx}»;"
-                                       f" використовуйте ідентифікатор або значення"))
+                problems.append(("G3", f"[{ctx}] {current}.{attr} : {typ} — a direct reference to a class of the context \"{owner_ctx}\";"
+                                       f" use an identifier or a value"))
 
-print(f"Глосарій: {sum(len(v) for v in terms.values())} термінів у {len(terms)} контекстах; моделей: {len(models)}")
+print(f"Glossary: {sum(len(v) for v in terms.values())} terms in {len(terms)} contexts; models: {len(models)}")
 by_term = defaultdict(list)
 for c in terms:
     for t, r in terms[c].items():
-        by_term[t].append((c, r["визначення"]))
+        by_term[t].append((c, r["definition"]))
 for t, defs in by_term.items():
     if len(defs) > 1:
         same = len({d for _, d in defs}) == 1
-        print(f"  [Г4] «{t}» у контекстах {', '.join(c for c, _ in defs)}: "
-              + ("однакові визначення — кандидат у спільне ядро" if same else "різні визначення (омонімія — допустимо)"))
+        print(f"  [G4] \"{t}\" in contexts {', '.join(c for c, _ in defs)}: "
+              + ("identical definitions — a candidate for a shared kernel" if same else "different definitions (homonymy is allowed)"))
 if not problems:
-    print("Порушень Г1–Г3 не виявлено.")
+    print("No violations of G1–G3 found.")
     sys.exit(0)
-print(f"Виявлено порушень: {len(problems)}")
+print(f"Violations found: {len(problems)}")
 for code, msg in problems:
     print(f"  [{code}] {msg}")
 sys.exit(1)
