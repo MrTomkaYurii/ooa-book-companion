@@ -1,12 +1,12 @@
-"""Підрозділ 8.3. Перевірка узгодженості моделі аналізу, проєкту і коду.
+"""Section 8.3. Consistency check of the analysis model, the design and the code.
 
-  python -I chapters/ch08/code/p83/consistency.py [code.py ...]   (типово — chapters/ch08/code/p82-uk/delivery.py)
+  python -I chapters/ch08/code/p83/consistency.py [code.py ...]   (default — chapters/ch08/code/p82/delivery.py)
 
-Три рівні відповідності (імена моделі camelCase ↔ імена коду snake_case):
-  М↔К  модель предметної області (domain_v6.puml, ролі contracts_v6.ct) ↔ класи й атрибути коду;
-  П↔К  проєкт взаємодій (design_v2_grasp.grasp): кожне отримане повідомлення ↔ метод класу коду;
-  С↔К  специфікація: імена передумов контрактів ↔ рядки коду; постумови й інваріанти ↔ checks.py.
-Звіт: знайдено / відсутнє / зайве для кожного рівня; узгодженість = знайдено / (знайдено + відсутнє).
+Three levels of correspondence (model names camelCase ↔ code names snake_case):
+  M↔C  domain model (domain_v6.puml, roles of contracts_v6.ct) ↔ classes and attributes of the code;
+  D↔C  design interactions (design_v2_grasp.grasp): every received message ↔ a method of the code class;
+  S↔C  specification: precondition names of the contracts ↔ lines of the code; postconditions and invariants ↔ checks.py.
+Report: found / missing / extra for every level; conformance = found / (found + missing).
 """
 import ast
 import json
@@ -16,24 +16,24 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-sys.path.insert(0, str(ROOT / "chapters/ch08/code/p81-uk"))
+sys.path.insert(0, str(ROOT / "chapters/ch08/code/p81"))
 sys.stdout.reconfigure(encoding="utf-8")
 import grasp_check as gc  # noqa: E402
 
-P82 = ROOT / "chapters/ch08/code/p82-uk"
-DESIGN = ROOT / "chapters/ch08/code/p81-uk/design_v2_grasp.grasp"
+P82 = ROOT / "chapters/ch08/code/p82"
+DESIGN = ROOT / "chapters/ch08/code/p81/design_v2_grasp.grasp"
 OCL = "\n".join(re.sub(r"--.*", "", ln) for ln in
-                (ROOT / "chapters/ch07/code/p73-uk/delivery_v7.ocl").read_text(encoding="utf-8").splitlines())
-SKIP_ATTR = {"сума"}                                  # похідний атрибут — метод сума_значення()
+                (ROOT / "chapters/ch07/code/p73/delivery_v7.ocl").read_text(encoding="utf-8").splitlines())
+SKIP_ATTR = {"total"}                                 # derived attribute: the method total_value()
 
 
 def snake(name):
-    s = re.sub(r"([a-zа-яіїєґʼ0-9])([A-ZА-ЯІЇЄҐ])", r"\1_\2", name)
+    s = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name)
     return s.lower()
 
 
 def code_index(src):
-    """Класи коду: {клас: {"attrs": set, "methods": set}} — атрибути з self.x = …, полів dataclass і параметрів."""
+    """Classes of the code: {class: {"attrs": set, "methods": set}} — attributes from self.x = … and dataclass fields."""
     tree = ast.parse(src)
     out = {}
     for c in tree.body:
@@ -54,20 +54,20 @@ def code_index(src):
 
 
 def navigated():
-    """Пари (клас, цільовий клас), між якими проєкт v2 надсилає повідомлення (навігованість асоціації)."""
+    """Pairs (class, target class) between which design v2 sends messages (navigability of the association)."""
     d = gc.Design(DESIGN)
     return {(s["from"], s["to"]) for st in d.ops.values() for s in st}
 
 
 def level_model(idx):
-    """Атрибути моделі — мають бути в коді; ролі — лише ті, що проходить проєкт (навігованість) або потрібні коду."""
+    """Model attributes must be in the code; roles only those the design traverses (navigability) or the code needs."""
     found, missing, unnavigated = [], [], []
     nav = navigated()
     for cls, attrs in gc.DOM["classes"].items():
         if cls in gc.DOM["datatypes"]:
             continue
         if cls not in idx:
-            missing.append(f"клас {cls}")
+            missing.append(f"class {cls}")
             continue
         have = idx[cls]["attrs"]
         for a in sorted(x for x in attrs if x not in SKIP_ATTR):
@@ -78,7 +78,7 @@ def level_model(idx):
             if snake(r) in have or r in have:
                 found.append(f"{cls}.{r}")
             elif (cls, tgt) in nav:
-                missing.append(f"{cls}.{r} (роль)")
+                missing.append(f"{cls}.{r} (role)")
             else:
                 unnavigated.append(f"{cls}.{r}")
     return found, missing, unnavigated
@@ -89,7 +89,7 @@ def level_design(idx):
     need = {}
     for op, steps in d.ops.items():
         for s in steps:
-            if s["to"] == "Система" or "«create»" in s["msg"]:
+            if s["to"] == "System" or "«create»" in s["msg"]:
                 continue
             m = snake(re.sub(r"\(.*", "", s["msg"]).strip())
             need.setdefault(s["to"], set()).add(m)
@@ -122,17 +122,17 @@ def report(path):
     mf, mm, mu = level_model(idx)
     df, dm, de = level_design(idx)
     sf, sm = level_spec(src, checks_src)
-    res = {"файл": str(Path(path).name),
-           "М↔К": {"знайдено": len(mf), "відсутнє": mm, "кінці без навігації": mu},
-           "П↔К": {"знайдено": len(df), "відсутнє": dm, "зайве": de},
-           "С↔К": {"знайдено": len(sf), "відсутнє": sm}}
+    res = {"file": str(Path(path).name),
+           "M↔C": {"found": len(mf), "missing": mm, "ends without navigation": mu},
+           "D↔C": {"found": len(df), "missing": dm, "extra": de},
+           "S↔C": {"found": len(sf), "missing": sm}}
     print(f"=== {Path(path).name}")
-    for lvl, f, m in (("М↔К модель ↔ код", mf, mm), ("П↔К проєкт ↔ код", df, dm), ("С↔К специфікація ↔ код", sf, sm)):
-        print(f"  {lvl}: знайдено {len(f)}, відсутнє {len(m)} — узгодженість {100 * len(f) / max(1, len(f) + len(m)):.1f} %")
+    for lvl, f, m in (("M↔C model ↔ code", mf, mm), ("D↔C design ↔ code", df, dm), ("S↔C specification ↔ code", sf, sm)):
+        print(f"  {lvl}: found {len(f)}, missing {len(m)} — conformance {100 * len(f) / max(1, len(f) + len(m)):.1f} %")
         for x in m[:12]:
-            print(f"      відсутнє: {x}")
-    print(f"  кінців асоціацій без навігації (рішення проєкту): {len(mu)} ({', '.join(mu)})")
-    print(f"  методів коду поза проєктом: {len(de)}" + (f" ({', '.join(de[:8])}{'…' if len(de) > 8 else ''})" if de else ""))
+            print(f"      missing: {x}")
+    print(f"  association ends without navigation (design decisions): {len(mu)} ({', '.join(mu)})")
+    print(f"  code methods outside the design: {len(de)}" + (f" ({', '.join(de[:8])}{'…' if len(de) > 8 else ''})" if de else ""))
     return res
 
 

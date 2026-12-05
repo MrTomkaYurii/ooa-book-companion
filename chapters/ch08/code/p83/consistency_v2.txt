@@ -1,12 +1,13 @@
 === delivery.py
-  М↔К модель ↔ код: знайдено 29, відсутнє 3 — узгодженість 90.6 %
-      відсутнє: Клієнт.телефон
-      відсутнє: Продавець.адреса
-      відсутнє: Курʼєр.транспорт
-  П↔К проєкт ↔ код: знайдено 40, відсутнє 3 — узгодженість 93.0 %
-      відсутнє: Замовлення.додати_платіж
-      відсутнє: Замовлення.ініціалізувати
-      відсутнє: Товар.ціна
-  С↔К специфікація ↔ код: знайдено 69, відсутнє 0 — узгодженість 100.0 %
-  кінців асоціацій без навігації (рішення проєкту): 5 (ПозиціяЗамовлення.замовлення, Товар.позиції, Продавець.замовлення, Платіж.замовлення, Доставка.замовлення)
-  методів коду поза проєктом: 4 (Годинник.крок_операції, Годинник.через_хв, Замовлення.валюта, Замовлення.онлайн)
+  M↔C model ↔ code: found 29, missing 4 — conformance 87.9 %
+      missing: Customer.phone
+      missing: Customer.order (role)
+      missing: Merchant.address
+      missing: Courier.transport
+  D↔C design ↔ code: found 40, missing 3 — conformance 93.0 %
+      missing: Order.add_payment
+      missing: Order.initialize
+      missing: Product.price
+  S↔C specification ↔ code: found 69, missing 0 — conformance 100.0 %
+  association ends without navigation (design decisions): 5 (OrderItem.order, Product.items, Merchant.order, Payment.order, Delivery.order)
+  code methods outside the design: 4 (Clock.in_minutes, Clock.operation_step, Order.currency, Order.online)

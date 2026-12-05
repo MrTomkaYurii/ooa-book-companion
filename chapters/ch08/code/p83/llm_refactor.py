@@ -1,4 +1,7 @@
-"""Підрозділ 8.3. Рефакторинг коду великою мовною моделлю і три оракули: тести, мутації, узгодженість з моделлю.
+"""FOR UKRAINIAN TEXT: a recorded experiment with Ukrainian prompts and a Ukrainian model; it uses the frozen
+Ukrainian files (p73-uk, p74, p81-uk, p82-uk). Messages are Ukrainian.
+
+Підрозділ 8.3. Рефакторинг коду великою мовною моделлю і три оракули: тести, мутації, узгодженість з моделлю.
 
   python -I chapters/ch08/code/p83/llm_refactor.py run <завдання> [-tT -sS]
   python -I chapters/ch08/code/p83/llm_refactor.py eval

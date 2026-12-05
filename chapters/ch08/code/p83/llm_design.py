@@ -1,4 +1,7 @@
-"""Підрозділ 8.3. Розподіл обов’язків великою мовною моделлю і його перевірка засобом grasp_check.py (8.1).
+"""FOR UKRAINIAN TEXT: a recorded experiment with Ukrainian prompts and a Ukrainian model; it uses the frozen
+Ukrainian files (p73-uk, p74, p81-uk, p82-uk). Messages are Ukrainian.
+
+Підрозділ 8.3. Розподіл обов’язків великою мовною моделлю і його перевірка засобом grasp_check.py (8.1).
 
   python -I chapters/ch08/code/p83/llm_design.py run <умова> [-tT -sS]   — запит до qwen3:14b (Ollama), кеш у runs/
   python -I chapters/ch08/code/p83/llm_design.py eval                      — перевірка всіх прогонів
