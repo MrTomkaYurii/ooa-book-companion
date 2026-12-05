@@ -18,7 +18,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-sys.path.insert(0, str(ROOT / "chapters/ch08/code/p81"))
+sys.path.insert(0, str(ROOT / "chapters/ch08/code/p81-uk"))
 sys.path.insert(0, str(ROOT / "chapters/ch07/code/p74"))
 sys.stdout.reconfigure(encoding="utf-8")
 import grasp_check as gc  # noqa: E402

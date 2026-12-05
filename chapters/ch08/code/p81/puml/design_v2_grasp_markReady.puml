@@ -1,0 +1,13 @@
+@startuml design_v2_grasp_markReady
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+actor "Actor" as System
+participant "KitchenController" as KitchenController <<control>>
+participant "Order" as Order
+System -> KitchenController : markReady(order)
+KitchenController -> Order : markReady()\n<size:10>[set Order.status]</size>
+@enduml

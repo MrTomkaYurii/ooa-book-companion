@@ -1,17 +1,17 @@
-=== design_v2a_draft.grasp: операцій 13
-  К1: 1
-  П1: 1
-  Т1: 1
-  Е1: 3
-  З1: 2
-  [Е1] оформитиЗамовлення (рядок 20): «встановити Замовлення.статус» виконує Клієнт, а не власник даних Замовлення
-  [Т1] оформитиЗамовлення (рядок 25): Продавець створює ПозиціяЗамовлення, але не містить і не записує його
-  [К1] прийнятиЗамовлення (рядок 54): контролер КонтролерКухні сам виконує «встановити Замовлення.статус»
-  [Е1] прийнятиЗамовлення (рядок 54): «встановити Замовлення.статус» виконує КонтролерКухні, а не власник даних Замовлення
-  [З1] прийнятиПризначення (рядок 58): КонтролерДоставки не має видимості Доставка (немає асоціації, параметра чи створення)
-  [З1] скасуватиЗамовлення (рядок 84): КонтролерСкасування не має видимості ПозиціяЗамовлення (немає асоціації, параметра чи створення)
-  [Е1] скасуватиЗамовлення (рядок 84): «знати Замовлення.сумаЗначення» виконує ПозиціяЗамовлення, а не власник даних Замовлення
-  [П1] скасуватиОператором (рядок 0): обов’язок «розірвати Доставка.курʼєр» не призначено
-Метрики: класів у взаємодіях 16; повідомлень 55; пар залежностей 23; макс. вихідних залежностей 7; обов’язків 50; частка обов’язків контролерів, % 2.0; макс. обов’язків на клас 26; контролерів 5; макс. системних операцій на контролер 4
-Обов’язки за класами: Замовлення 26, Платіж 12, ПозиціяЗамовлення 4, Доставка 4, Клієнт 2, Продавець 1, КонтролерКухні 1
-Творці й видимість: видимість:асоціація 10, видимість:немає 2, видимість:параметр 12, видимість:створення 1, видимість:фабрикація 6, творець:асоціація 6, творець:інше 1
+=== design_v2a_draft.grasp: operations 13
+  K1: 1
+  R1: 1
+  C1: 1
+  E1: 3
+  V1: 2
+  [E1] placeOrder (line 20): "set Order.status" is performed by Customer, not by the owner of the Order data
+  [C1] placeOrder (line 25): Merchant creates OrderItem but neither contains nor records it
+  [K1] acceptOrder (line 54): controller KitchenController performs "set Order.status" itself
+  [E1] acceptOrder (line 54): "set Order.status" is performed by KitchenController, not by the owner of the Order data
+  [V1] acceptAssignment (line 58): DeliveryController has no visibility of Delivery (no association, parameter or creation)
+  [V1] cancelOrder (line 84): CancellationController has no visibility of OrderItem (no association, parameter or creation)
+  [E1] cancelOrder (line 84): "know Order.totalValue" is performed by OrderItem, not by the owner of the Order data
+  [R1] cancelByOperator (line 0): responsibility "unlink Delivery.courier" is not assigned
+Metrics: classes in interactions 16; messages 55; dependency pairs 23; max. outgoing dependencies 7; responsibilities 50; share of controller responsibilities, % 2.0; max. responsibilities per class 26; controllers 5; max. system operations per controller 4
+Responsibilities by class: Order 26, Payment 12, OrderItem 4, Delivery 4, Customer 2, Merchant 1, KitchenController 1
+Creators and visibility: creator:association 6, creator:other 1, visibility:association 10, visibility:creation 1, visibility:fabrication 6, visibility:none 2, visibility:parameter 12

@@ -1,0 +1,16 @@
+@startuml design_v2_grasp_paymentConfirmed
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+actor "Actor" as System
+participant "PaymentController" as PaymentController <<control>>
+participant "Order" as Order
+participant "Payment" as Payment
+System -> PaymentController : paymentConfirmed(order, amount)
+PaymentController -> Order : registerPayment(amount)\n<size:10>[set Order.status]</size>
+Order -> Payment : «create»(payment, amount, time)\n<size:10>[create Payment]</size>\n<size:10>[set Payment.kind]</size>\n<size:10>[set Payment.amount]</size>\n<size:10>[set Payment.time]</size>
+Order -> Order : addPayment(p)\n<size:10>[link Order.payments]</size>
+@enduml

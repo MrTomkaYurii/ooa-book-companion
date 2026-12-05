@@ -16,12 +16,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-sys.path.insert(0, str(ROOT / "chapters/ch08/code/p81"))
+sys.path.insert(0, str(ROOT / "chapters/ch08/code/p81-uk"))
 sys.stdout.reconfigure(encoding="utf-8")
 import grasp_check as gc  # noqa: E402
 
 P82 = ROOT / "chapters/ch08/code/p82"
-DESIGN = ROOT / "chapters/ch08/code/p81/design_v2_grasp.grasp"
+DESIGN = ROOT / "chapters/ch08/code/p81-uk/design_v2_grasp.grasp"
 OCL = "\n".join(re.sub(r"--.*", "", ln) for ln in
                 (ROOT / "chapters/ch07/code/p73-uk/delivery_v7.ocl").read_text(encoding="utf-8").splitlines())
 SKIP_ATTR = {"сума"}                                  # похідний атрибут — метод сума_значення()

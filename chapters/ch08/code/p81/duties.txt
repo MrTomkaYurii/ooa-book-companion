@@ -1,15 +1,15 @@
-оформитиЗамовлення (Клієнт): створити Замовлення; встановити Замовлення.номер; встановити Замовлення.код; встановити Замовлення.часСтворення; встановити Замовлення.спосібОплати; встановити Замовлення.статус; звʼязати Замовлення.клієнт; звʼязати Замовлення.продавець; створити ПозиціяЗамовлення; встановити ПозиціяЗамовлення.кількість; встановити ПозиціяЗамовлення.ціна; звʼязати ПозиціяЗамовлення.товар; звʼязати Замовлення.позиції; створити Доставка; встановити Доставка.адреса; встановити Доставка.плановийЧас; звʼязати Замовлення.доставка
-оплатитиЗамовлення (Клієнт): лише перевірки передумов
-платіжПідтверджено (Платіжний провайдер): створити Платіж; встановити Платіж.вид; встановити Платіж.сума; встановити Платіж.час; звʼязати Замовлення.платежі; встановити Замовлення.статус
-платіжВідхилено (Платіжний провайдер): лише перевірки передумов
-скасуватиНеоплачене (Таймер (подія часу)): встановити Замовлення.статус
-прийнятиЗамовлення (Продавець): встановити Замовлення.статус
-прийнятиПризначення (Курʼєр): звʼязати Доставка.курʼєр
-відхилитиПризначення (Курʼєр): лише перевірки передумов
-позначитиГотовим (Продавець): встановити Замовлення.статус
-забратиЗамовлення (Курʼєр): встановити Замовлення.статус
-підтвердитиДоставку (Курʼєр): встановити Доставка.фактичнийЧас; створити Платіж; встановити Платіж.вид; встановити Платіж.сума; знати Замовлення.сумаЗначення; встановити Платіж.час; звʼязати Замовлення.платежі; встановити Замовлення.статус
-скасуватиЗамовлення (Клієнт): створити Платіж; встановити Платіж.вид; встановити Платіж.сума; знати Замовлення.сумаЗначення; встановити Платіж.час; звʼязати Замовлення.платежі; встановити Замовлення.статус
-скасуватиОператором (Оператор підтримки): створити Платіж; встановити Платіж.вид; встановити Платіж.сума; знати Замовлення.сумаЗначення; встановити Платіж.час; звʼязати Замовлення.платежі; розірвати Доставка.курʼєр; встановити Замовлення.статус
+placeOrder (Customer): create Order; set Order.number; set Order.code; set Order.createdAt; set Order.paymentMethod; set Order.status; link Order.customer; link Order.merchant; create OrderItem; set OrderItem.qty; set OrderItem.price; link OrderItem.product; link Order.items; create Delivery; set Delivery.address; set Delivery.plannedTime; link Order.delivery
+payOrder (Customer): precondition checks only
+paymentConfirmed (Payment provider): create Payment; set Payment.kind; set Payment.amount; set Payment.time; link Order.payments; set Order.status
+paymentDeclined (Payment provider): precondition checks only
+cancelUnpaid (Timer (time event)): set Order.status
+acceptOrder (Merchant): set Order.status
+acceptAssignment (Courier): link Delivery.courier
+rejectAssignment (Courier): precondition checks only
+markReady (Merchant): set Order.status
+pickUpOrder (Courier): set Order.status
+confirmDelivery (Courier): set Delivery.actualTime; create Payment; set Payment.kind; set Payment.amount; know Order.totalValue; set Payment.time; link Order.payments; set Order.status
+cancelOrder (Customer): create Payment; set Payment.kind; set Payment.amount; know Order.totalValue; set Payment.time; link Order.payments; set Order.status
+cancelByOperator (Support operator): create Payment; set Payment.kind; set Payment.amount; know Order.totalValue; set Payment.time; link Order.payments; unlink Delivery.courier; set Order.status
 
-Усього обов’язків дії й знання: 51 у 13 операціях
+Total doing and knowing responsibilities: 51 in 13 operations

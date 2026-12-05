@@ -1,15 +1,15 @@
-показник                                 design_v1_naive design_v2_grasp
-порушень К1                                          27              0
-порушень П1                                           0              0
-порушень Т1                                           7              0
-порушень Е1                                          30              0
-порушень З1                                           3              0
-класів у взаємодіях                                   5             15
-повідомлень                                          30             56
-пар залежностей                                       5             18
-макс. вихідних залежностей                            5              6
-обов’язків                                           51             51
-частка обов’язків контролерів, %                   94.1            0.0
-макс. обов’язків на клас                             48             30
-контролерів                                           1              5
-макс. системних операцій на контролер                13              4
+metric                                   design_v1_naive design_v2_grasp
+K1 violations                                        27              0
+R1 violations                                         0              0
+C1 violations                                         7              0
+E1 violations                                        30              0
+V1 violations                                         3              0
+classes in interactions                               5             15
+messages                                             30             56
+dependency pairs                                      5             18
+max. outgoing dependencies                            5              6
+responsibilities                                     51             51
+share of controller responsibilities, %            94.1            0.0
+max. responsibilities per class                      48             30
+controllers                                           1              5
+max. system operations per controller                13              4

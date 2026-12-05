@@ -1,0 +1,32 @@
+@startuml design_v2_grasp_placeOrder
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+actor "Actor" as System
+participant "CheckoutController" as CheckoutController <<control>>
+participant "Customer" as Customer
+participant "Order" as Order
+participant "NumberGenerator" as NumberGenerator <<fabrication>>
+participant "Clock" as Clock <<fabrication>>
+participant "OrderItem" as OrderItem
+participant "Product" as Product
+participant "Delivery" as Delivery
+participant "OrderRepository" as OrderRepository <<repository>>
+System -> CheckoutController : placeOrder(customer, merchant, items, address, paymentMethod)
+CheckoutController -> Customer : place(merchant, items, address, paymentMethod)
+Customer -> Order : «create»(customer, merchant, paymentMethod)\n<size:10>[create Order]</size>\n<size:10>[link Order.customer]</size>\n<size:10>[link Order.merchant]</size>\n<size:10>[set Order.paymentMethod]</size>\n<size:10>[set Order.status]</size>
+Order -> NumberGenerator : newNumber()
+Order -> NumberGenerator : newCode()
+Order -> Clock : now()
+Order -> Order : initialize(number, code, time)\n<size:10>[set Order.number]</size>\n<size:10>[set Order.code]</size>\n<size:10>[set Order.createdAt]</size>
+Order -> OrderItem : «create»(product, qty)\n<size:10>[create OrderItem]</size>\n<size:10>[set OrderItem.qty]</size>\n<size:10>[link OrderItem.product]</size>
+OrderItem -> Product : price()
+OrderItem -> OrderItem : fixPrice(price)\n<size:10>[set OrderItem.price]</size>
+Order -> Order : addItem(i)\n<size:10>[link Order.items]</size>
+Order -> Delivery : «create»(address, plannedTime)\n<size:10>[create Delivery]</size>\n<size:10>[set Delivery.address]</size>\n<size:10>[set Delivery.plannedTime]</size>
+Order -> Order : assignDelivery(d)\n<size:10>[link Order.delivery]</size>
+CheckoutController -> OrderRepository : save(o)
+@enduml

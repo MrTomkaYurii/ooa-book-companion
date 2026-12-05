@@ -1,427 +1,427 @@
 {
  "findings": [
   [
-   "Т1",
-   "оформитиЗамовлення",
+   "C1",
+   "placeOrder",
    8,
-   "контролер КонтролерСистеми сам створює Замовлення (Творець — клас, що містить або записує Замовлення)"
+   "controller SystemController creates Order itself (the Creator is a class that contains or records Order)"
   ],
   [
-   "К1",
-   "оформитиЗамовлення",
+   "K1",
+   "placeOrder",
    9,
-   "контролер КонтролерСистеми сам виконує «встановити Замовлення.*»"
+   "controller SystemController performs \"set Order.*\" itself"
   ],
   [
-   "Е1",
-   "оформитиЗамовлення",
+   "E1",
+   "placeOrder",
    9,
-   "«встановити Замовлення.*» виконує КонтролерСистеми, а не власник даних Замовлення"
+   "\"set Order.*\" is performed by SystemController, not by the owner of the Order data"
   ],
   [
-   "К1",
-   "оформитиЗамовлення",
+   "K1",
+   "placeOrder",
    9,
-   "контролер КонтролерСистеми сам виконує «звʼязати Замовлення.клієнт»"
+   "controller SystemController performs \"link Order.customer\" itself"
   ],
   [
-   "Е1",
-   "оформитиЗамовлення",
+   "E1",
+   "placeOrder",
    9,
-   "«звʼязати Замовлення.клієнт» виконує КонтролерСистеми, а не Замовлення"
+   "\"link Order.customer\" is performed by SystemController, not by Order"
   ],
   [
-   "К1",
-   "оформитиЗамовлення",
+   "K1",
+   "placeOrder",
    9,
-   "контролер КонтролерСистеми сам виконує «звʼязати Замовлення.продавець»"
+   "controller SystemController performs \"link Order.merchant\" itself"
   ],
   [
-   "Е1",
-   "оформитиЗамовлення",
+   "E1",
+   "placeOrder",
    9,
-   "«звʼязати Замовлення.продавець» виконує КонтролерСистеми, а не Замовлення"
+   "\"link Order.merchant\" is performed by SystemController, not by Order"
   ],
   [
-   "К1",
-   "оформитиЗамовлення",
+   "K1",
+   "placeOrder",
    9,
-   "контролер КонтролерСистеми сам виконує «звʼязати Замовлення.позиції»"
+   "controller SystemController performs \"link Order.items\" itself"
   ],
   [
-   "Е1",
-   "оформитиЗамовлення",
+   "E1",
+   "placeOrder",
    9,
-   "«звʼязати Замовлення.позиції» виконує КонтролерСистеми, а не Замовлення"
+   "\"link Order.items\" is performed by SystemController, not by Order"
   ],
   [
-   "К1",
-   "оформитиЗамовлення",
+   "K1",
+   "placeOrder",
    9,
-   "контролер КонтролерСистеми сам виконує «звʼязати Замовлення.доставка»"
+   "controller SystemController performs \"link Order.delivery\" itself"
   ],
   [
-   "Е1",
-   "оформитиЗамовлення",
+   "E1",
+   "placeOrder",
    9,
-   "«звʼязати Замовлення.доставка» виконує КонтролерСистеми, а не Замовлення"
+   "\"link Order.delivery\" is performed by SystemController, not by Order"
   ],
   [
-   "Т1",
-   "оформитиЗамовлення",
+   "C1",
+   "placeOrder",
    10,
-   "контролер КонтролерСистеми сам створює ПозиціяЗамовлення (Творець — клас, що містить або записує ПозиціяЗамовлення)"
+   "controller SystemController creates OrderItem itself (the Creator is a class that contains or records OrderItem)"
   ],
   [
-   "К1",
-   "оформитиЗамовлення",
+   "K1",
+   "placeOrder",
    11,
-   "контролер КонтролерСистеми сам виконує «встановити ПозиціяЗамовлення.*»"
+   "controller SystemController performs \"set OrderItem.*\" itself"
   ],
   [
-   "Е1",
-   "оформитиЗамовлення",
+   "E1",
+   "placeOrder",
    11,
-   "«встановити ПозиціяЗамовлення.*» виконує КонтролерСистеми, а не власник даних ПозиціяЗамовлення"
+   "\"set OrderItem.*\" is performed by SystemController, not by the owner of the OrderItem data"
   ],
   [
-   "К1",
-   "оформитиЗамовлення",
+   "K1",
+   "placeOrder",
    11,
-   "контролер КонтролерСистеми сам виконує «звʼязати ПозиціяЗамовлення.товар»"
+   "controller SystemController performs \"link OrderItem.product\" itself"
   ],
   [
-   "Е1",
-   "оформитиЗамовлення",
+   "E1",
+   "placeOrder",
    11,
-   "«звʼязати ПозиціяЗамовлення.товар» виконує КонтролерСистеми, а не ПозиціяЗамовлення"
+   "\"link OrderItem.product\" is performed by SystemController, not by OrderItem"
   ],
   [
-   "Т1",
-   "оформитиЗамовлення",
+   "C1",
+   "placeOrder",
    12,
-   "контролер КонтролерСистеми сам створює Доставка (Творець — клас, що містить або записує Доставка)"
+   "controller SystemController creates Delivery itself (the Creator is a class that contains or records Delivery)"
   ],
   [
-   "К1",
-   "оформитиЗамовлення",
+   "K1",
+   "placeOrder",
    13,
-   "контролер КонтролерСистеми сам виконує «встановити Доставка.*»"
+   "controller SystemController performs \"set Delivery.*\" itself"
   ],
   [
-   "Е1",
-   "оформитиЗамовлення",
+   "E1",
+   "placeOrder",
    13,
-   "«встановити Доставка.*» виконує КонтролерСистеми, а не власник даних Доставка"
+   "\"set Delivery.*\" is performed by SystemController, not by the owner of the Delivery data"
   ],
   [
-   "Т1",
-   "платіжПідтверджено",
+   "C1",
+   "paymentConfirmed",
    20,
-   "контролер КонтролерСистеми сам створює Платіж (Творець — клас, що містить або записує Платіж)"
+   "controller SystemController creates Payment itself (the Creator is a class that contains or records Payment)"
   ],
   [
-   "К1",
-   "платіжПідтверджено",
+   "K1",
+   "paymentConfirmed",
    21,
-   "контролер КонтролерСистеми сам виконує «встановити Платіж.*»"
+   "controller SystemController performs \"set Payment.*\" itself"
   ],
   [
-   "Е1",
-   "платіжПідтверджено",
+   "E1",
+   "paymentConfirmed",
    21,
-   "«встановити Платіж.*» виконує КонтролерСистеми, а не власник даних Платіж"
+   "\"set Payment.*\" is performed by SystemController, not by the owner of the Payment data"
   ],
   [
-   "К1",
-   "платіжПідтверджено",
+   "K1",
+   "paymentConfirmed",
    21,
-   "контролер КонтролерСистеми сам виконує «звʼязати Замовлення.платежі»"
+   "controller SystemController performs \"link Order.payments\" itself"
   ],
   [
-   "Е1",
-   "платіжПідтверджено",
+   "E1",
+   "paymentConfirmed",
    21,
-   "«звʼязати Замовлення.платежі» виконує КонтролерСистеми, а не Замовлення"
+   "\"link Order.payments\" is performed by SystemController, not by Order"
   ],
   [
-   "К1",
-   "платіжПідтверджено",
+   "K1",
+   "paymentConfirmed",
    21,
-   "контролер КонтролерСистеми сам виконує «встановити Замовлення.статус»"
+   "controller SystemController performs \"set Order.status\" itself"
   ],
   [
-   "Е1",
-   "платіжПідтверджено",
+   "E1",
+   "paymentConfirmed",
    21,
-   "«встановити Замовлення.статус» виконує КонтролерСистеми, а не власник даних Замовлення"
+   "\"set Order.status\" is performed by SystemController, not by the owner of the Order data"
   ],
   [
-   "К1",
-   "скасуватиНеоплачене",
+   "K1",
+   "cancelUnpaid",
    27,
-   "контролер КонтролерСистеми сам виконує «встановити Замовлення.статус»"
+   "controller SystemController performs \"set Order.status\" itself"
   ],
   [
-   "Е1",
-   "скасуватиНеоплачене",
+   "E1",
+   "cancelUnpaid",
    27,
-   "«встановити Замовлення.статус» виконує КонтролерСистеми, а не власник даних Замовлення"
+   "\"set Order.status\" is performed by SystemController, not by the owner of the Order data"
   ],
   [
-   "К1",
-   "прийнятиЗамовлення",
+   "K1",
+   "acceptOrder",
    30,
-   "контролер КонтролерСистеми сам виконує «встановити Замовлення.статус»"
+   "controller SystemController performs \"set Order.status\" itself"
   ],
   [
-   "Е1",
-   "прийнятиЗамовлення",
+   "E1",
+   "acceptOrder",
    30,
-   "«встановити Замовлення.статус» виконує КонтролерСистеми, а не власник даних Замовлення"
+   "\"set Order.status\" is performed by SystemController, not by the owner of the Order data"
   ],
   [
-   "К1",
-   "прийнятиПризначення",
+   "K1",
+   "acceptAssignment",
    33,
-   "контролер КонтролерСистеми сам виконує «звʼязати Доставка.курʼєр»"
+   "controller SystemController performs \"link Delivery.courier\" itself"
   ],
   [
-   "Е1",
-   "прийнятиПризначення",
+   "E1",
+   "acceptAssignment",
    33,
-   "«звʼязати Доставка.курʼєр» виконує КонтролерСистеми, а не Доставка"
+   "\"link Delivery.courier\" is performed by SystemController, not by Delivery"
   ],
   [
-   "К1",
-   "позначитиГотовим",
+   "K1",
+   "markReady",
    39,
-   "контролер КонтролерСистеми сам виконує «встановити Замовлення.статус»"
+   "controller SystemController performs \"set Order.status\" itself"
   ],
   [
-   "Е1",
-   "позначитиГотовим",
+   "E1",
+   "markReady",
    39,
-   "«встановити Замовлення.статус» виконує КонтролерСистеми, а не власник даних Замовлення"
+   "\"set Order.status\" is performed by SystemController, not by the owner of the Order data"
   ],
   [
-   "К1",
-   "забратиЗамовлення",
+   "K1",
+   "pickUpOrder",
    42,
-   "контролер КонтролерСистеми сам виконує «встановити Замовлення.статус»"
+   "controller SystemController performs \"set Order.status\" itself"
   ],
   [
-   "Е1",
-   "забратиЗамовлення",
+   "E1",
+   "pickUpOrder",
    42,
-   "«встановити Замовлення.статус» виконує КонтролерСистеми, а не власник даних Замовлення"
+   "\"set Order.status\" is performed by SystemController, not by the owner of the Order data"
   ],
   [
-   "К1",
-   "підтвердитиДоставку",
+   "K1",
+   "confirmDelivery",
    45,
-   "контролер КонтролерСистеми сам виконує «встановити Доставка.фактичнийЧас»"
+   "controller SystemController performs \"set Delivery.actualTime\" itself"
   ],
   [
-   "Е1",
-   "підтвердитиДоставку",
+   "E1",
+   "confirmDelivery",
    45,
-   "«встановити Доставка.фактичнийЧас» виконує КонтролерСистеми, а не власник даних Доставка"
+   "\"set Delivery.actualTime\" is performed by SystemController, not by the owner of the Delivery data"
   ],
   [
-   "К1",
-   "підтвердитиДоставку",
+   "K1",
+   "confirmDelivery",
    45,
-   "контролер КонтролерСистеми сам виконує «встановити Замовлення.статус»"
+   "controller SystemController performs \"set Order.status\" itself"
   ],
   [
-   "Е1",
-   "підтвердитиДоставку",
+   "E1",
+   "confirmDelivery",
    45,
-   "«встановити Замовлення.статус» виконує КонтролерСистеми, а не власник даних Замовлення"
+   "\"set Order.status\" is performed by SystemController, not by the owner of the Order data"
   ],
   [
-   "З1",
-   "підтвердитиДоставку",
+   "V1",
+   "confirmDelivery",
    46,
-   "КонтролерСистеми не має видимості ПозиціяЗамовлення (немає асоціації, параметра чи створення)"
+   "SystemController has no visibility of OrderItem (no association, parameter or creation)"
   ],
   [
-   "Е1",
-   "підтвердитиДоставку",
+   "E1",
+   "confirmDelivery",
    46,
-   "«знати Замовлення.сумаЗначення» виконує ПозиціяЗамовлення, а не власник даних Замовлення"
+   "\"know Order.totalValue\" is performed by OrderItem, not by the owner of the Order data"
   ],
   [
-   "Т1",
-   "підтвердитиДоставку",
+   "C1",
+   "confirmDelivery",
    47,
-   "контролер КонтролерСистеми сам створює Платіж (Творець — клас, що містить або записує Платіж)"
+   "controller SystemController creates Payment itself (the Creator is a class that contains or records Payment)"
   ],
   [
-   "К1",
-   "підтвердитиДоставку",
+   "K1",
+   "confirmDelivery",
    48,
-   "контролер КонтролерСистеми сам виконує «встановити Платіж.*»"
+   "controller SystemController performs \"set Payment.*\" itself"
   ],
   [
-   "Е1",
-   "підтвердитиДоставку",
+   "E1",
+   "confirmDelivery",
    48,
-   "«встановити Платіж.*» виконує КонтролерСистеми, а не власник даних Платіж"
+   "\"set Payment.*\" is performed by SystemController, not by the owner of the Payment data"
   ],
   [
-   "К1",
-   "підтвердитиДоставку",
+   "K1",
+   "confirmDelivery",
    48,
-   "контролер КонтролерСистеми сам виконує «звʼязати Замовлення.платежі»"
+   "controller SystemController performs \"link Order.payments\" itself"
   ],
   [
-   "Е1",
-   "підтвердитиДоставку",
+   "E1",
+   "confirmDelivery",
    48,
-   "«звʼязати Замовлення.платежі» виконує КонтролерСистеми, а не Замовлення"
+   "\"link Order.payments\" is performed by SystemController, not by Order"
   ],
   [
-   "К1",
-   "скасуватиЗамовлення",
+   "K1",
+   "cancelOrder",
    51,
-   "контролер КонтролерСистеми сам виконує «встановити Замовлення.статус»"
+   "controller SystemController performs \"set Order.status\" itself"
   ],
   [
-   "Е1",
-   "скасуватиЗамовлення",
+   "E1",
+   "cancelOrder",
    51,
-   "«встановити Замовлення.статус» виконує КонтролерСистеми, а не власник даних Замовлення"
+   "\"set Order.status\" is performed by SystemController, not by the owner of the Order data"
   ],
   [
-   "З1",
-   "скасуватиЗамовлення",
+   "V1",
+   "cancelOrder",
    52,
-   "КонтролерСистеми не має видимості ПозиціяЗамовлення (немає асоціації, параметра чи створення)"
+   "SystemController has no visibility of OrderItem (no association, parameter or creation)"
   ],
   [
-   "Е1",
-   "скасуватиЗамовлення",
+   "E1",
+   "cancelOrder",
    52,
-   "«знати Замовлення.сумаЗначення» виконує ПозиціяЗамовлення, а не власник даних Замовлення"
+   "\"know Order.totalValue\" is performed by OrderItem, not by the owner of the Order data"
   ],
   [
-   "Т1",
-   "скасуватиЗамовлення",
+   "C1",
+   "cancelOrder",
    53,
-   "контролер КонтролерСистеми сам створює Платіж (Творець — клас, що містить або записує Платіж)"
+   "controller SystemController creates Payment itself (the Creator is a class that contains or records Payment)"
   ],
   [
-   "К1",
-   "скасуватиЗамовлення",
+   "K1",
+   "cancelOrder",
    54,
-   "контролер КонтролерСистеми сам виконує «встановити Платіж.*»"
+   "controller SystemController performs \"set Payment.*\" itself"
   ],
   [
-   "Е1",
-   "скасуватиЗамовлення",
+   "E1",
+   "cancelOrder",
    54,
-   "«встановити Платіж.*» виконує КонтролерСистеми, а не власник даних Платіж"
+   "\"set Payment.*\" is performed by SystemController, not by the owner of the Payment data"
   ],
   [
-   "К1",
-   "скасуватиЗамовлення",
+   "K1",
+   "cancelOrder",
    54,
-   "контролер КонтролерСистеми сам виконує «звʼязати Замовлення.платежі»"
+   "controller SystemController performs \"link Order.payments\" itself"
   ],
   [
-   "Е1",
-   "скасуватиЗамовлення",
+   "E1",
+   "cancelOrder",
    54,
-   "«звʼязати Замовлення.платежі» виконує КонтролерСистеми, а не Замовлення"
+   "\"link Order.payments\" is performed by SystemController, not by Order"
   ],
   [
-   "К1",
-   "скасуватиОператором",
+   "K1",
+   "cancelByOperator",
    57,
-   "контролер КонтролерСистеми сам виконує «встановити Замовлення.статус»"
+   "controller SystemController performs \"set Order.status\" itself"
   ],
   [
-   "Е1",
-   "скасуватиОператором",
+   "E1",
+   "cancelByOperator",
    57,
-   "«встановити Замовлення.статус» виконує КонтролерСистеми, а не власник даних Замовлення"
+   "\"set Order.status\" is performed by SystemController, not by the owner of the Order data"
   ],
   [
-   "К1",
-   "скасуватиОператором",
+   "K1",
+   "cancelByOperator",
    57,
-   "контролер КонтролерСистеми сам виконує «розірвати Доставка.курʼєр»"
+   "controller SystemController performs \"unlink Delivery.courier\" itself"
   ],
   [
-   "Е1",
-   "скасуватиОператором",
+   "E1",
+   "cancelByOperator",
    57,
-   "«розірвати Доставка.курʼєр» виконує КонтролерСистеми, а не Доставка"
+   "\"unlink Delivery.courier\" is performed by SystemController, not by Delivery"
   ],
   [
-   "З1",
-   "скасуватиОператором",
+   "V1",
+   "cancelByOperator",
    58,
-   "КонтролерСистеми не має видимості ПозиціяЗамовлення (немає асоціації, параметра чи створення)"
+   "SystemController has no visibility of OrderItem (no association, parameter or creation)"
   ],
   [
-   "Е1",
-   "скасуватиОператором",
+   "E1",
+   "cancelByOperator",
    58,
-   "«знати Замовлення.сумаЗначення» виконує ПозиціяЗамовлення, а не власник даних Замовлення"
+   "\"know Order.totalValue\" is performed by OrderItem, not by the owner of the Order data"
   ],
   [
-   "Т1",
-   "скасуватиОператором",
+   "C1",
+   "cancelByOperator",
    59,
-   "контролер КонтролерСистеми сам створює Платіж (Творець — клас, що містить або записує Платіж)"
+   "controller SystemController creates Payment itself (the Creator is a class that contains or records Payment)"
   ],
   [
-   "К1",
-   "скасуватиОператором",
+   "K1",
+   "cancelByOperator",
    60,
-   "контролер КонтролерСистеми сам виконує «встановити Платіж.*»"
+   "controller SystemController performs \"set Payment.*\" itself"
   ],
   [
-   "Е1",
-   "скасуватиОператором",
+   "E1",
+   "cancelByOperator",
    60,
-   "«встановити Платіж.*» виконує КонтролерСистеми, а не власник даних Платіж"
+   "\"set Payment.*\" is performed by SystemController, not by the owner of the Payment data"
   ],
   [
-   "К1",
-   "скасуватиОператором",
+   "K1",
+   "cancelByOperator",
    60,
-   "контролер КонтролерСистеми сам виконує «звʼязати Замовлення.платежі»"
+   "controller SystemController performs \"link Order.payments\" itself"
   ],
   [
-   "Е1",
-   "скасуватиОператором",
+   "E1",
+   "cancelByOperator",
    60,
-   "«звʼязати Замовлення.платежі» виконує КонтролерСистеми, а не Замовлення"
+   "\"link Order.payments\" is performed by SystemController, not by Order"
   ]
  ],
  "metrics": {
-  "класів у взаємодіях": 5,
-  "повідомлень": 30,
-  "пар залежностей": 5,
-  "макс. вихідних залежностей": 5,
-  "обов’язків": 51,
-  "частка обов’язків контролерів, %": 94.1,
-  "макс. обов’язків на клас": 48,
-  "контролерів": 1,
-  "макс. системних операцій на контролер": 13
+  "classes in interactions": 5,
+  "messages": 30,
+  "dependency pairs": 5,
+  "max. outgoing dependencies": 5,
+  "responsibilities": 51,
+  "share of controller responsibilities, %": 94.1,
+  "max. responsibilities per class": 48,
+  "controllers": 1,
+  "max. system operations per controller": 13
  },
  "by_rule": {
-  "Т1": 7,
-  "К1": 27,
-  "Е1": 30,
-  "З1": 3
+  "C1": 7,
+  "K1": 27,
+  "E1": 30,
+  "V1": 3
  },
  "owner": {
-  "КонтролерСистеми": 48,
-  "ПозиціяЗамовлення": 3
+  "SystemController": 48,
+  "OrderItem": 3
  }
 }
