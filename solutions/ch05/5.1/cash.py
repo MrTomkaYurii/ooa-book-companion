@@ -1,4 +1,8 @@
-"""Завдання 5.1-4. Дефект ДГ10 (готівка): (а) вилучити готівку з ітерації; (б) додати шлях автомата.
+"""Exercise 5.1-4. Defect GR10 (cash): (a) remove cash from the iteration; (b) add a path in the state machine.
+
+FOR UKRAINIAN TEXT: the experiment analyses a Ukrainian glossary and Ukrainian project texts, so inputs, rules and output stay Ukrainian.
+
+Завдання 5.1-4. Дефект ДГ10 (готівка): (а) вилучити готівку з ітерації; (б) додати шлях автомата.
 
   python solutions/ch05/5.1/cash.py
 

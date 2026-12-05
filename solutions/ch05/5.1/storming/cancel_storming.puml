@@ -1,31 +1,31 @@
 @startuml cancel_storming
-' Завдання 5.1-2. Подієвий штурм скасування замовлення (форма рис. 5.3):
-' актор → команда → [політика] → доменна подія; H — гаряча точка.
+' Exercise 5.1-2. EventStorming of order cancellation (the form of fig. 5.3):
+' actor → command → [policy] → domain event; H — hot spot.
 skinparam monochrome true
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 11
 left to right direction
 
-rectangle "а) клієнт: «створено» або «оплачено»" {
-  actor "Клієнт" as C1
-  card "К1 Скасувати замовлення" as K1
-  card "П1 Замовлення створене\nабо оплачене" as P1 #DDDDDD
-  card "Е1 Замовлення скасовано\nклієнтом" as E1 #BBBBBB
-  card "Е2 Кошти повернуто\n(лише якщо оплачене)" as E2 #BBBBBB
-  card "H1 Що з платежем,\nякий ще в дорозі?" as H1
-  card "H2 Чи бачить клієнт строк\nповернення коштів?" as H2
+rectangle "a) customer: \"created\" or \"paid\"" {
+  actor "Customer" as C1
+  card "K1 Cancel order" as K1
+  card "P1 Order is created\nor paid" as P1 #DDDDDD
+  card "E1 Order cancelled\nby the customer" as E1 #BBBBBB
+  card "E2 Money refunded\n(only if paid)" as E2 #BBBBBB
+  card "H1 What about a payment\nthat is still in flight?" as H1
+  card "H2 Does the customer see\nthe refund deadline?" as H2
 }
-rectangle "б) оператор: «готується» або «готово»" {
-  actor "Клієнт " as C2
-  actor "Оператор\nпідтримки" as O
-  card "К2 Звернутися\nдо підтримки" as K2
-  card "Е3 Звернення\nзареєстровано" as E3 #BBBBBB
-  card "К3 Скасувати за\nзверненням" as K3
-  card "Е4 Замовлення скасовано\nоператором" as E4 #BBBBBB
-  card "Е5 Компенсацію\nпродавцю нараховано" as E5 #BBBBBB
-  card "Е6 Курʼєра звільнено" as E6 #BBBBBB
-  card "H3 Чи повертаються кошти\nклієнту й скільки?" as H3
-  card "H4 На якій підставі\nоператор відмовляє?" as H4
+rectangle "b) operator: \"preparing\" or \"ready\"" {
+  actor "Customer " as C2
+  actor "Support\noperator" as O
+  card "K2 Contact\nsupport" as K2
+  card "E3 Request\nregistered" as E3 #BBBBBB
+  card "K3 Cancel on\nthe request" as K3
+  card "E4 Order cancelled\nby the operator" as E4 #BBBBBB
+  card "E5 Compensation to the\nmerchant accrued" as E5 #BBBBBB
+  card "E6 Courier released" as E6 #BBBBBB
+  card "H3 Is the money refunded\nto the customer, and how much?" as H3
+  card "H4 On what grounds does\nthe operator refuse?" as H4
 }
 C1 --> K1
 K1 --> P1

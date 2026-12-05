@@ -1,4 +1,4 @@
-"""Завдання 5.1-2. Чи є в моделях кейсу елементи, на які відображено стікери штурму."""
+"""Exercise 5.1-2. Whether the case models contain the elements to which the storming sticky notes are mapped."""
 import csv
 import json
 import sys
@@ -8,24 +8,24 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
-from spec_check_uk import Automaton  # noqa: E402
+from spec_check import Automaton  # noqa: E402
 
 sm = Automaton(ROOT / "solutions/ch04/4.3/v4b/order_states_v4b.puml")
 reqs = {r["id"] for r in json.loads((ROOT / "solutions/ch04/4.3/v4b/requirements_v4b.json").read_text(
-    encoding="utf-8"))["системні_вимоги"]}
+    encoding="utf-8"))["system_requirements"]}
 for row in csv.DictReader((HERE / "mapping.csv").open(encoding="utf-8"), delimiter=";"):
-    if not row["перехід"]:
-        print(f"{row['код']}: у моделях відповідника НЕМАЄ — {row['елемент UML (табл. 5.7)']}")
+    if not row["transition"]:
+        print(f"{row['code']}: NO counterpart in the models — {row['UML element (table 5.7)']}")
         continue
-    src, dst = row["перехід"].split("->")
+    src, dst = row["transition"].split("->")
     found = [t for t in sm.trans if t["src"] == src and t["dst"] == dst]
     if not found:
-        print(f"{row['код']}: переходу {row['перехід']} немає")
+        print(f"{row['code']}: there is no transition {row['transition']}")
         continue
     end, actions, _log, rejected = sm.run(src, [found[0]["trigger"]])
     problems = []
-    if row["дія"] and row["дія"] not in actions:
-        problems.append(f"дії «{row['дія']}» під час переходу немає (є: {', '.join(actions) or 'жодних'})")
-    if row["вимога"] not in reqs:
-        problems.append(f"вимоги {row['вимога']} немає")
-    print(f"{row['код']}: {row['перехід']} [{found[0]['trigger']}] — " + ("; ".join(problems) or "є в моделі"))
+    if row["action"] and row["action"] not in actions:
+        problems.append(f"the action \"{row['action']}\" is not performed on the transition (there are: {', '.join(actions) or 'none'})")
+    if row["requirement"] not in reqs:
+        problems.append(f"there is no requirement {row['requirement']}")
+    print(f"{row['code']}: {row['transition']} [{found[0]['trigger']}] — " + ("; ".join(problems) or "present in the model"))

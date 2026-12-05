@@ -1,4 +1,8 @@
-"""Завдання 5.1-6. Кандидати ДГ9 без службових слів шаблонів.
+"""Exercise 5.1-6. GR9 candidates without the function words of the templates.
+
+FOR UKRAINIAN TEXT: the experiment analyses a Ukrainian glossary and Ukrainian project texts, so inputs, rules and output stay Ukrainian.
+
+Завдання 5.1-6. Кандидати ДГ9 без службових слів шаблонів.
 
   python solutions/ch05/5.1/dg9.py
 

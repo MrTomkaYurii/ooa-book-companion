@@ -4,13 +4,13 @@
  "моделі": {
   "предметна_область": "domain.puml",
   "автомат": "order_states.puml",
-  "ocl": "../../../../chapters/ch04/code/p43/../../../ch03/code/frozen-uk/delivery.ocl",
+  "ocl": "../../../../chapters/ch04/code/p43-uk/../../../ch03/code/frozen-uk/delivery.ocl",
   "c4": [
-   "../../../../chapters/ch04/code/p43/../../../ch03/code/frozen-uk/arch/c4_context.puml",
-   "../../../../chapters/ch04/code/p43/../../../ch03/code/frozen-uk/arch/c4_container.puml",
-   "../../../../chapters/ch04/code/p43/../../../ch03/code/frozen-uk/arch/c4_deployment.puml"
+   "../../../../chapters/ch04/code/p43-uk/../../../ch03/code/frozen-uk/arch/c4_context.puml",
+   "../../../../chapters/ch04/code/p43-uk/../../../ch03/code/frozen-uk/arch/c4_container.puml",
+   "../../../../chapters/ch04/code/p43-uk/../../../ch03/code/frozen-uk/arch/c4_deployment.puml"
   ],
-  "adr": "../../../../chapters/ch04/code/p43/../../../ch03/code/frozen-uk/arch/adr",
+  "adr": "../../../../chapters/ch04/code/p43-uk/../../../ch03/code/frozen-uk/arch/adr",
   "прецеденти": [
    "UC1",
    "UC2",
