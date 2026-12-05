@@ -1,10 +1,10 @@
-код;елемент штурму;елемент UML (табл. 5.7);модель;перехід;дія;вимога
-К1;команда клієнта;крок UC5, подія «скасувати»;автомат;створено->скасовано;зняттяРезерву;СВ-05
-Е1;доменна подія;стан-наслідок «скасовано»;автомат;оплачено->скасовано;зняттяРезерву;СВ-05
-Е2;доменна подія з політикою;ефект переходу;автомат;оплачено->скасовано;повернутиКошти;СВ-06
-К2;команда клієнта;прецедент звернення (немає в моделі);прецеденти;;;
-Е3;доменна подія;клас Звернення (немає в моделі);предметна область;;;
-К3;команда оператора;подія «скасувати» оператором;автомат;готується->скасовано;;СВ-21
-Е4;доменна подія;стан-наслідок «скасовано»;автомат;готово->скасовано;зняттяРезерву;СВ-21
-Е5;політика «коли — тоді»;ефект переходу;автомат;готується->скасовано;компенсуватиПродавцю;СВ-07
-Е6;політика «коли — тоді»;ефект переходу;автомат;готово->скасовано;звільнитиКурʼєра;СВ-28
+code;storming element;UML element (table 5.7);model;transition;action;requirement
+K1;customer's command;step of UC5, event "cancel";state machine;created->cancelled;releaseReservation;SR-05
+E1;domain event;resulting state "cancelled";state machine;paid->cancelled;releaseReservation;SR-05
+E2;domain event with a policy;transition effect;state machine;paid->cancelled;refundMoney;SR-06
+K2;customer's command;a support request use case (not in the model);use cases;;;
+E3;domain event;class SupportRequest (not in the model);domain;;;
+K3;operator's command;event "cancel" by the operator;state machine;preparing->cancelled;;SR-21
+E4;domain event;resulting state "cancelled";state machine;ready->cancelled;releaseReservation;SR-21
+E5;policy "when — then";transition effect;state machine;preparing->cancelled;compensateMerchant;SR-07
+E6;policy "when — then";transition effect;state machine;ready->cancelled;releaseCourier;SR-28

@@ -1,4 +1,8 @@
-"""Завдання 5.1-5. LLM переписує визначення глосарію v1 у родо-видову форму.
+"""Exercise 5.1-5. Glossary definitions from an LLM.
+
+FOR UKRAINIAN TEXT: the experiment analyses a Ukrainian glossary and Ukrainian project texts, so inputs, rules and output stay Ukrainian.
+
+Завдання 5.1-5. LLM переписує визначення глосарію v1 у родо-видову форму.
 
   python solutions/ch05/5.1/llm_glossary.py     — 3 прогони (кеш у runs/)
 
