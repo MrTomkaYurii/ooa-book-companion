@@ -1,4 +1,8 @@
-"""Завдання 6.1-5. Правило АД13: назва дії містить основу хоча б одного терміна глосарію v3.
+"""Exercise 6.1-5. Rule AD13: an action name contains the stem of a glossary term.
+
+FOR UKRAINIAN TEXT: the exercise was run on the Ukrainian artefacts, so inputs and output stay Ukrainian.
+
+Завдання 6.1-5. Правило АД13: назва дії містить основу хоча б одного терміна глосарію v3.
 
   python solutions/ch06/6.1/ad13.py [<модель.act> ...]
 

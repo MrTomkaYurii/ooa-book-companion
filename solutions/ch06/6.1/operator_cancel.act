@@ -1,54 +1,54 @@
-# Завдання 6.1-2. Розгляд скарги і скасування оператором у станах «готується» і «готово» (СВ-21, СВ-07, СВ-28).
-діяльність СкасуванняОператором; контекст Замовлення
+# Exercise 6.1-2. Complaint review and cancellation by the operator in "preparing" and "ready" (SR-21, SR-07, SR-28).
+activity OperatorCancellation; context Order
 
-вузол поч  початковий
-вузол а1   дія          "Звернутися до підтримки зі скаргою"
-вузол р0   рішення
-вузол о1   обʼєкт       "Замовлення [готується]"
-вузол о2   обʼєкт       "Замовлення [готово]"
-вузол а2   дія          "Розглянути скаргу під час приготування"
-вузол а3   дія          "Розглянути скаргу на готове замовлення"
-вузол р1   рішення
-вузол р2   рішення
-вузол а4   дія          "Відхилити скаргу з поясненням"
-вузол з2   злиття
-вузол кін3 фінальний
-вузол а5   дія          "Скасувати замовлення під час приготування"
-вузол а6   дія          "Скасувати готове замовлення"
-вузол о3   обʼєкт       "Замовлення [скасовано]"
-вузол о4   обʼєкт       "Замовлення [скасовано]"
-вузол з3   злиття
-вузол ф1   розгалуження
-вузол а7   дія          "Нарахувати компенсацію продавцю"
-вузол а8   дія          "Звільнити курʼєра"
-вузол зʼ1  зʼєднання
-вузол кін  фінальний
+node start  initial
+node a1     action       "Contact support with a complaint"
+node d0     decision
+node o1     object       "Order [preparing]"
+node o2     object       "Order [ready]"
+node a2     action       "Review the complaint during cooking"
+node a3     action       "Review the complaint on a ready order"
+node d1     decision
+node d2     decision
+node a4     action       "Reject the complaint with an explanation"
+node j2     merge
+node fin3   final
+node a5     action       "Cancel the order during cooking"
+node a6     action       "Cancel the ready order"
+node o3     object       "Order [cancelled]"
+node o4     object       "Order [cancelled]"
+node j3     merge
+node f1     fork
+node a7     action       "Accrue compensation to the merchant"
+node a8     action       "Release the courier"
+node jm1    join
+node fin    final
 
-доріжка Клієнт: а1
-доріжка Оператор підтримки: а2, а3, р1, р2, а4, а5, а6
-доріжка Платформа: поч, р0, о1, о2, з2, кін3, о3, о4, з3, ф1, а7, а8, зʼ1, кін
+lane Customer: a1
+lane Support operator: a2, a3, d1, d2, a4, a5, a6
+lane Platform: start, d0, o1, o2, j2, fin3, o3, o4, j3, f1, a7, a8, jm1, fin
 
-потік поч -> а1
-потік а1 -> р0
-потік р0 -> о1 [статус = готується]
-потік р0 -> о2 [else]
-потік о1 -> а2
-потік а2 -> р1
-потік р1 -> а5 [скаргу задоволено]
-потік р1 -> з2 [else]
-потік а5 -> о3
-потік о3 -> з3
-потік о2 -> а3
-потік а3 -> р2
-потік р2 -> а6 [скаргу задоволено]
-потік р2 -> з2 [else]
-потік а6 -> о4
-потік о4 -> з3
-потік з2 -> а4
-потік а4 -> кін3
-потік з3 -> ф1
-потік ф1 -> а7
-потік ф1 -> а8
-потік а7 -> зʼ1
-потік а8 -> зʼ1
-потік зʼ1 -> кін
+flow start -> a1
+flow a1 -> d0
+flow d0 -> o1 [status = preparing]
+flow d0 -> o2 [else]
+flow o1 -> a2
+flow a2 -> d1
+flow d1 -> a5 [complaint upheld]
+flow d1 -> j2 [else]
+flow a5 -> o3
+flow o3 -> j3
+flow o2 -> a3
+flow a3 -> d2
+flow d2 -> a6 [complaint upheld]
+flow d2 -> j2 [else]
+flow a6 -> o4
+flow o4 -> j3
+flow j2 -> a4
+flow a4 -> fin3
+flow j3 -> f1
+flow f1 -> a7
+flow f1 -> a8
+flow a7 -> jm1
+flow a8 -> jm1
+flow jm1 -> fin

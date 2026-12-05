@@ -1,30 +1,28 @@
-== cancel_refund
-Діяльність: СкасуванняКлієнтом (контекст Замовлення); вузлів 16, потоків 16, доріжок 3, областей переривання 0
-Гра токенів: досяжних станів 18
-[так] АД1: зауважень 0
-[так] АД2: зауважень 0
-[так] АД3: зауважень 0
-[так] АД4: зауважень 0
-[так] АД5: зауважень 0
-[так] АД6: зауважень 0
-[так] АД7: зауважень 0
-[так] АД8: зауважень 0
-[так] АД9: зауважень 0
-[так] АД10: зауважень 0
-[інфо] переходів автомата, покритих діяльністю: 1 з 10; не покрито: готово→переданоКурʼєру, готово→скасовано, готується→готово, готується→скасовано, оплачено→готується, переданоКурʼєру→доставлено, створено→готується, створено→оплачено, створено→скасовано
-Підсумок: зауважень 0
-== operator_cancel
-Діяльність: СкасуванняОператором (контекст Замовлення); вузлів 22, потоків 24, доріжок 3, областей переривання 0
-Гра токенів: досяжних станів 24
-[так] АД1: зауважень 0
-[так] АД2: зауважень 0
-[так] АД3: зауважень 0
-[так] АД4: зауважень 0
-[так] АД5: зауважень 0
-[так] АД6: зауважень 0
-[так] АД7: зауважень 0
-[так] АД8: зауважень 0
-[так] АД9: зауважень 0
-[так] АД10: зауважень 0
-[інфо] переходів автомата, покритих діяльністю: 2 з 10; не покрито: готово→переданоКурʼєру, готується→готово, оплачено→готується, оплачено→скасовано, переданоКурʼєру→доставлено, створено→готується, створено→оплачено, створено→скасовано
-Підсумок: зауважень 0
+Activity: CustomerCancellation (context Order); nodes 16, flows 16, lanes 3, interruptible regions 0
+Token game: reachable states 18
+[yes] AD1: findings 0
+[yes] AD2: findings 0
+[yes] AD3: findings 0
+[yes] AD4: findings 0
+[yes] AD5: findings 0
+[yes] AD6: findings 0
+[yes] AD7: findings 0
+[yes] AD8: findings 0
+[yes] AD9: findings 0
+[yes] AD10: findings 0
+[info] state machine transitions covered by the activity: 1 of 10; not covered: created→cancelled, created→paid, created→preparing, handedToCourier→delivered, paid→preparing, preparing→cancelled, preparing→ready, ready→cancelled, ready→handedToCourier
+Summary: findings 0
+Activity: OperatorCancellation (context Order); nodes 22, flows 24, lanes 3, interruptible regions 0
+Token game: reachable states 24
+[yes] AD1: findings 0
+[yes] AD2: findings 0
+[yes] AD3: findings 0
+[yes] AD4: findings 0
+[yes] AD5: findings 0
+[yes] AD6: findings 0
+[yes] AD7: findings 0
+[yes] AD8: findings 0
+[yes] AD9: findings 0
+[yes] AD10: findings 0
+[info] state machine transitions covered by the activity: 2 of 10; not covered: created→cancelled, created→paid, created→preparing, handedToCourier→delivered, paid→cancelled, paid→preparing, preparing→ready, ready→handedToCourier
+Summary: findings 0

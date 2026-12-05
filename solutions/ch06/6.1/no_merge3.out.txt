@@ -1,12 +1,9 @@
-Семантика UML (activity_check.py), модель без з3:
-  Гра токенів: досяжних станів 35
-  [НІ ] АД2: зауважень 1
-  «Скасувати замовлення»: вхідних потоків 2 — неявне зʼєднання, дія чекатиме на всі
-  [НІ ] АД4: зауважень 2
-  мертве блокування; токени: «15 хв»→«Скасувати замовлення»
-  мертве блокування; токени: «скасувати»→«Скасувати замовлення»
-  [НІ ] АД5: зауважень 3
-  «Скасувати замовлення»: вузол ніколи не спрацьовує
-  «Замовлення [скасовано]»: вузол ніколи не спрацьовує
-  кін2: вузол ніколи не спрацьовує
-  Підсумок: зауважень 6
+UML semantics (activity_check.py), the model without j3:
+  Token game: reachable states 35
+  "Cancel order": incoming flows 2 — implicit join, the action will wait for all of them
+  deadlock; tokens: "15 min"→"Cancel order"
+  deadlock; tokens: "cancel"→"Cancel order"
+  "Cancel order": the node never fires
+  "Order [cancelled]": the node never fires
+  fin2: the node never fires
+  Summary: findings 6

@@ -1,4 +1,8 @@
-"""Завдання 6.1-6. LLM будує діаграму діяльності процесу за специфікаціями v3; перевірка activity_check.py.
+"""Exercise 6.1-6. An LLM builds an activity diagram of the process from the specifications.
+
+FOR UKRAINIAN TEXT: the exercise was run on the Ukrainian artefacts, so inputs and output stay Ukrainian.
+
+Завдання 6.1-6. LLM будує діаграму діяльності процесу за специфікаціями v3; перевірка activity_check.py.
 
   python solutions/ch06/6.1/llm_activity.py     — 3 прогони (кеш у runs/)
 
