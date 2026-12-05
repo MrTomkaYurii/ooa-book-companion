@@ -1,5 +1,5 @@
 === delivery.py
-  M↔C model ↔ code: found 30, missing 3 — conformance 90.9 %
+  M↔C model ↔ code: found 29, missing 3 — conformance 90.6 %
       missing: Customer.phone
       missing: Merchant.address
       missing: Courier.transport

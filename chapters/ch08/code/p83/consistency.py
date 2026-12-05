@@ -24,7 +24,7 @@ P82 = ROOT / "chapters/ch08/code/p82"
 DESIGN = ROOT / "chapters/ch08/code/p81/design_v2_grasp.grasp"
 OCL = "\n".join(re.sub(r"--.*", "", ln) for ln in
                 (ROOT / "chapters/ch07/code/p73/delivery_v7.ocl").read_text(encoding="utf-8").splitlines())
-SKIP_ATTR = {"total"}                                 # derived attribute: the method total_value()
+SKIP_ATTR = {"total", "amount"}                       # money values: derived /total of Order (method total_value()) and Payment.amount
 
 
 def snake(name):
