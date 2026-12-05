@@ -16,7 +16,7 @@ sys.path.insert(0, str(HERE))
 sys.stdout.reconfigure(encoding="utf-8")
 from order_impl import Courier, Order, Payment, Refusal, Violation  # noqa: E402
 
-FEATURE = ROOT / "chapters/ch07/code/p73/generated/order_lifecycle.feature"
+FEATURE = ROOT / "chapters/ch07/code/p73-uk/generated/order_lifecycle.feature"
 OPERATIONS = {"прийнятиЗамовлення": "accept", "прийнятиПризначення": "assign", "скасуватиОператором": "cancel_by_operator"}
 PATTERNS = {"немає": [], "оплата": [("оплата", 225)], "оплата+повернення": [("оплата", 225), ("повернення", 225)]}
 STATE = re.compile(r"статус «(.+?)», оплата «(.+?)», курʼєр (призначений|не призначений), "

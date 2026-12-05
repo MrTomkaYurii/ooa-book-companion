@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "chapters/ch07/code/p73"))
+sys.path.insert(0, str(ROOT / "chapters/ch07/code/p73-uk"))
 import model_validate as mv  # noqa: E402
 from ocl_mini_uk import Ref  # noqa: E402
 

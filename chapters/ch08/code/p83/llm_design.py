@@ -25,7 +25,7 @@ import grasp_check as gc  # noqa: E402
 from ocl_llm import model_text  # noqa: E402
 
 RUNS = HERE / "runs"
-CT = (ROOT / "chapters/ch07/code/p73/contracts_v6.ct").read_text(encoding="utf-8")
+CT = (ROOT / "chapters/ch07/code/p73-uk/contracts_v6.ct").read_text(encoding="utf-8")
 LLM, OLLAMA = "qwen3:14b", "http://localhost:11434/api/chat"
 
 FORMAT = """Формат відповіді — текстовий опис проєктних взаємодій (.grasp), без пояснень, між тегами <GRASP> і </GRASP>:

@@ -35,7 +35,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "tools"))
-sys.path.insert(0, str(ROOT / "chapters/ch07/code/p73"))
+sys.path.insert(0, str(ROOT / "chapters/ch07/code/p73-uk"))
 sys.stdout.reconfigure(encoding="utf-8")
 from ocl_mini_uk import Evaluator, OclError, Ref, parse as ocl_parse  # noqa: E402
 from ssd_check_uk import Model, World, check_multiplicities, load_ocl, parse_contracts  # noqa: E402
@@ -45,8 +45,8 @@ import model_validate as mv  # noqa: E402
 HERE = Path(__file__).resolve().parent
 RUNS = HERE / "runs"
 DOMAIN = ROOT / "chapters/ch07/code/p72-uk/domain_v6.puml"
-CT = ROOT / "chapters/ch07/code/p73/contracts_v6.ct"
-REF_OCL = ROOT / "chapters/ch07/code/p73/delivery_v7.ocl"
+CT = ROOT / "chapters/ch07/code/p73-uk/contracts_v6.ct"
+REF_OCL = ROOT / "chapters/ch07/code/p73-uk/delivery_v7.ocl"
 ECORE = HERE / "domain_v6.ecore"
 LLM = "qwen3:14b"
 OLLAMA = "http://localhost:11434/api/chat"

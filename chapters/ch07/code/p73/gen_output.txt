@@ -1,4 +1,4 @@
-Згенеровано тестів: 94 — перехід 47, відмова 24, порушення 23
-Сценаріїв Gherkin: 71; рядків файлу .feature: 608
-Передумови без тесту відмови: прийнятиПризначення.П3_вільний, відхилитиПризначення.П2_відомийКурʼєр
-Інваріанти без негативного знімка: І1_непорожнє, П1_поверненняНеБільшеОплати, Ж4_скасованеБезКурʼєра
+Tests generated: 94 — transition 47, refusal 24, violation 23
+Gherkin scenarios: 71; lines of the .feature file: 608
+Preconditions without a refusal test: acceptAssignment.R3_free, rejectAssignment.R2_knownCourier
+Invariants without a negative snapshot: I1_notEmpty, P1_refundNotAbovePayment, G4_cancelledWithoutCourier

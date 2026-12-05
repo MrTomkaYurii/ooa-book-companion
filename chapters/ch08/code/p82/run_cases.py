@@ -15,8 +15,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "tools"))
-sys.path.insert(0, str(ROOT / "chapters/ch07/code/p73"))
-CASES = json.loads((ROOT / "chapters/ch07/code/p73/generated/cases.json").read_text(encoding="utf-8"))["тести"]
+sys.path.insert(0, str(ROOT / "chapters/ch07/code/p73-uk"))
+CASES = json.loads((ROOT / "chapters/ch07/code/p73-uk/generated/cases.json").read_text(encoding="utf-8"))["тести"]
 ADDRESS = {"місто": "Київ", "вулиця": "Січових Стрільців", "будинок": "21"}
 
 

@@ -17,7 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "solutions/common"))
-sys.path.insert(0, str(ROOT / "chapters/ch07/code/p73"))
+sys.path.insert(0, str(ROOT / "chapters/ch07/code/p73-uk"))
 sys.stdout.reconfigure(encoding="utf-8")
 from javarun import run  # noqa: E402
 from llm import ask  # noqa: E402

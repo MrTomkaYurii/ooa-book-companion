@@ -1,16 +1,16 @@
-"""Підрозділ 7.3. Генерація перевірок з валідованої моделі аналізу (контракти v6, обмеження v7).
+"""Section 7.3. Generating checks from the validated analysis model (contracts v6, constraints v7).
 
   python -I chapters/ch07/code/p73/gen_checks.py <out_dir>
 
-Створює в <out_dir>:
-  cases.json             — тестові випадки трьох видів: «перехід» (кожен увімкнений виклик у кожному досяжному
-                           стані → очікуваний новий стан), «відмова» (для кожної пари «операція, передумова» —
-                           найкоротший шлях до стану, де хибна лише ця передумова), «порушення» (для кожного
-                           інваріанта — знімок, що порушує лише його);
-  order_lifecycle.feature — ті самі переходи й відмови як сценарії Gherkin українською (для рецензування й
-                           подальшого перетворення на приймальні тести коду);
-  test_generated.py      — виконуваний набір unittest, у якому оракулом є модель аналізу.
-Також друкує прогалини: передумови без тесту відмови, інваріанти без негативного знімка.
+Creates in <out_dir>:
+  cases.json             — test cases of three kinds: “transition” (every enabled call in every reachable state →
+                           the expected new state), “refusal” (for every pair “operation, precondition” the shortest
+                           path to a state where only this precondition is false), “violation” (for every invariant
+                           a snapshot violating only it);
+  order_lifecycle.feature — the same transitions and refusals as Gherkin scenarios (for review and later
+                           transformation into acceptance tests of the code);
+  test_generated.py      — an executable unittest suite whose oracle is the analysis model.
+Also prints the gaps: preconditions without a refusal test, invariants without a negative snapshot.
 """
 import collections
 import json
@@ -25,12 +25,12 @@ mv.OCL, mv.CT = mv.VERSIONS["v7"]
 
 def fmt_state(k):
     st, m, kr, ft, pays = k
-    return (f"статус «{st}», оплата «{m}», курʼєр {'призначений' if kr else 'не призначений'}, "
-            f"фактичний час {'зафіксовано' if ft else 'відсутній'}, платежі «{pays}»")
+    return (f"status \"{st}\", payment \"{m}\", {'courier assigned' if kr else 'no courier assigned'}, "
+            f"{'actual time recorded' if ft else 'no actual time'}, payments \"{pays}\"")
 
 
 def args_txt(args):
-    return ", ".join(f"{a} = {v if v != '' else '«»'}" for a, v in args.items() if a != "замовлення")
+    return ", ".join(f"{a} = {v if v != '' else '""'}" for a, v in args.items() if a != "order")
 
 
 def main(out):
@@ -38,70 +38,70 @@ def main(out):
     out.mkdir(parents=True, exist_ok=True)
     model, contracts, _ = mv.load()
     seen, edges, disabled, _ = mv.explore(model, contracts)
-    cases = [{"вид": "перехід", "шлях": e["шлях"], "виклик": e["виклик"], "зі": list(e["зі"]),
-              "очікування": {"стан": list(e["до"])}} for e in edges]
+    cases = [{"kind": "transition", "path": e["path"], "call": e["call"], "from": list(e["from"]),
+              "expected": {"state": list(e["to"])}} for e in edges]
     best = {}
     for d in disabled:
-        if len(d["хибні"]) != 1:
+        if len(d["false"]) != 1:
             continue
-        key = (d["операція"], d["хибні"][0])
-        if key not in best or len(d["шлях"]) < len(best[key]["шлях"]):
+        key = (d["operation"], d["false"][0])
+        if key not in best or len(d["path"]) < len(best[key]["path"]):
             best[key] = d
     for key in sorted(best):
         d = best[key]
-        cases.append({"вид": "відмова", "шлях": d["шлях"], "виклик": d["виклик"], "зі": list(d["стан"]),
-                      "очікування": {"відмова": key[1]}})
+        cases.append({"kind": "refusal", "path": d["path"], "call": d["call"], "from": list(d["state"]),
+                      "expected": {"refusal": key[1]}})
     sp = json.loads((mv.P73 / "space_v7.json").read_text(encoding="utf-8"))
-    for inv in sp["інваріанти"]:
-        hit = next((r for r in sp["простір"] + sp["збурення"] if r["порушено"] == [inv]), None)
+    for inv in sp["invariants"]:
+        hit = next((r for r in sp["space"] + sp["perturbations"] if r["violated"] == [inv]), None)
         if hit:
-            cases.append({"вид": "порушення", "знімок": {k: v for k, v in hit.items() if k != "порушено"},
-                          "очікування": {"порушено": inv}})
-    uncovered = [f"{c.name}.{pn}" for c in contracts if c.name != "оформитиЗамовлення" for pn, *_ in c.pre
+            cases.append({"kind": "violation", "snapshot": {k: v for k, v in hit.items() if k != "violated"},
+                          "expected": {"violated": inv}})
+    uncovered = [f"{c.name}.{pn}" for c in contracts if c.name != "placeOrder" for pn, *_ in c.pre
                  if (c.name, pn) not in best]
-    no_neg = [inv for inv in sp["інваріанти"]
-              if not any(c["вид"] == "порушення" and c["очікування"]["порушено"] == inv for c in cases)]
-    (out / "cases.json").write_text(json.dumps({"тести": cases, "передумови_без_тесту": uncovered,
-                                                "інваріанти_без_негативного_знімка": no_neg},
+    no_neg = [inv for inv in sp["invariants"]
+              if not any(c["kind"] == "violation" and c["expected"]["violated"] == inv for c in cases)]
+    (out / "cases.json").write_text(json.dumps({"tests": cases, "preconditions_without_test": uncovered,
+                                                "invariants_without_negative_snapshot": no_neg},
                                                ensure_ascii=False, indent=1), encoding="utf-8")
-    lines = ["# language: uk",
-             "# Згенеровано gen_checks.py (підрозділ 7.3) з контрактів v6 і обмежень v7; не редагувати вручну.",
-             "Функціонал: Життєвий цикл замовлення — перевірки, згенеровані з моделі аналізу", ""]
+    lines = ["# language: en",
+             "# Generated by gen_checks.py (section 7.3) from contracts v6 and constraints v7; do not edit by hand.",
+             "Feature: Order life cycle — checks generated from the analysis model", ""]
     n = 0
     for c in cases:
-        if c["вид"] == "порушення":
+        if c["kind"] == "violation":
             continue
         n += 1
-        name, args = c["виклик"]
+        name, args = c["call"]
         at = args_txt(args)
-        lines.append(f"  Сценарій: Т{n:03d} {name}" + (f" ({at})" if at else "")
-                     + (" — відмова" if c["вид"] == "відмова" else ""))
-        lines.append(f"    Дано замовлення, оформлене з оплатою «{c['шлях'][0][1]['спосібОплати']}»")
-        for op, a in c["шлях"][1:]:
+        lines.append(f"  Scenario: T{n:03d} {name}" + (f" ({at})" if at else "")
+                     + (" — refusal" if c["kind"] == "refusal" else ""))
+        lines.append(f"    Given an order placed with \"{c['path'][0][1]['paymentMethod'].split('::')[-1]}\" payment")
+        for op, a in c["path"][1:]:
             t = args_txt(a)
-            lines.append(f"    І виконано {op}" + (f" ({t})" if t else ""))
-        lines.append(f"    І стан: {fmt_state(c['зі'])}")
-        lines.append(f"    Коли виконується {name}" + (f" ({at})" if at else ""))
-        if c["вид"] == "перехід":
-            lines.append(f"    Тоді стан: {fmt_state(c['очікування']['стан'])}")
-            lines.append("    І виконуються постумови, інваріанти й рамка операції")
+            lines.append(f"    And {op}" + (f" ({t})" if t else "") + " has been performed")
+        lines.append(f"    And state: {fmt_state(c['from'])}")
+        lines.append(f"    When {name}" + (f" ({at})" if at else "") + " is performed")
+        if c["kind"] == "transition":
+            lines.append(f"    Then state: {fmt_state(c['expected']['state'])}")
+            lines.append("    And the postconditions, invariants and frame of the operation hold")
         else:
-            lines.append(f"    Тоді система відмовляє: хибна передумова {c['очікування']['відмова']}")
-            lines.append("    І стан не змінюється")
+            lines.append(f"    Then the system refuses: precondition {c['expected']['refusal']} is false")
+            lines.append("    And the state does not change")
         lines.append("")
     (out / "order_lifecycle.feature").write_text("\n".join(lines), encoding="utf-8")
     (out / "test_generated.py").write_text(TEMPLATE, encoding="utf-8")
-    kinds = collections.Counter(c["вид"] for c in cases)
-    print(f"Згенеровано тестів: {len(cases)} — " + ", ".join(f"{k} {v}" for k, v in kinds.items()))
-    print(f"Сценаріїв Gherkin: {n}; рядків файлу .feature: {len(lines)}")
-    print("Передумови без тесту відмови: " + (", ".join(uncovered) or "немає"))
-    print("Інваріанти без негативного знімка: " + (", ".join(no_neg) or "немає"))
+    kinds = collections.Counter(c["kind"] for c in cases)
+    print(f"Tests generated: {len(cases)} — " + ", ".join(f"{k} {v}" for k, v in kinds.items()))
+    print(f"Gherkin scenarios: {n}; lines of the .feature file: {len(lines)}")
+    print("Preconditions without a refusal test: " + (", ".join(uncovered) or "none"))
+    print("Invariants without a negative snapshot: " + (", ".join(no_neg) or "none"))
 
 
-TEMPLATE = '''"""Згенеровано gen_checks.py (підрозділ 7.3); не редагувати вручну.
-Модель аналізу як оракул: кожен тест відтворює шлях викликів від початкового знімка і перевіряє очікування —
-новий абстрактний стан, відмову за передумовою або порушення інваріанта.
-Запуск: python -I test_generated.py
+TEMPLATE = '''"""Generated by gen_checks.py (section 7.3); do not edit by hand.
+The analysis model is the oracle: every test reproduces the path of calls from the initial snapshot and checks the
+expectation — the new abstract state, a refusal by a precondition or a violation of an invariant.
+Run: python -I test_generated.py
 """
 import json
 import sys
@@ -114,41 +114,41 @@ import model_validate as mv  # noqa: E402
 mv.OCL, mv.CT = mv.VERSIONS["v7"]
 MODEL, CONTRACTS, _ = mv.load()
 CMAP = {c.name: c for c in CONTRACTS}
-CASES = json.loads(Path(__file__).with_name("cases.json").read_text(encoding="utf-8"))["тести"]
+CASES = json.loads(Path(__file__).with_name("cases.json").read_text(encoding="utf-8"))["tests"]
 
 
 def snapshot(k):
-    if "статус" in k:
-        return mv.order_snapshot(k["статус"], k["спосіб"], k["курʼєр"], k["фактичнийЧас"], k["платежі"],
-                                 k["плановийЧас"])
-    pert = mv.PERTURB[k["збурення"]]
+    if "status" in k:
+        return mv.order_snapshot(k["status"], k["method"], k["courier"], k["actualTime"], k["payments"],
+                                 k["plannedTime"])
+    pert = mv.PERTURB[k["perturbations"]]
     base, f = pert if isinstance(pert, tuple) else (mv.BASE, pert)
     return mv.order_snapshot(*base.values(), extra=f)
 
 
 def make(c):
     def test(self):
-        if c["вид"] == "порушення":
-            self.assertEqual(sorted(mv.violations(MODEL, snapshot(c["знімок"]))), [c["очікування"]["порушено"]])
+        if c["kind"] == "violation":
+            self.assertEqual(sorted(mv.violations(MODEL, snapshot(c["snapshot"]))), [c["expected"]["violated"]])
             return
-        w = mv.replay(MODEL, CONTRACTS, c["шлях"])
-        self.assertEqual(list(mv.abstract(w)), c["зі"])
-        name, args = c["виклик"]
+        w = mv.replay(MODEL, CONTRACTS, c["path"])
+        self.assertEqual(list(mv.abstract(w)), c["from"])
+        name, args = c["call"]
         failed, w2, notes = mv.step(w, CMAP[name], mv.deser(args))
-        if c["вид"] == "відмова":
-            self.assertEqual(failed, [c["очікування"]["відмова"]])
+        if c["kind"] == "refusal":
+            self.assertEqual(failed, [c["expected"]["refusal"]])
         else:
             self.assertEqual((failed, notes), ([], []))
-            self.assertEqual(list(mv.abstract(w2)), c["очікування"]["стан"])
+            self.assertEqual(list(mv.abstract(w2)), c["expected"]["state"])
     return test
 
 
-class Згенеровані(unittest.TestCase):
+class Generated(unittest.TestCase):
     pass
 
 
 for i, c in enumerate(CASES, 1):
-    setattr(Згенеровані, f"test_{i:03d}_{c['вид']}", make(c))
+    setattr(Generated, f"test_{i:03d}_{c['kind']}", make(c))
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
