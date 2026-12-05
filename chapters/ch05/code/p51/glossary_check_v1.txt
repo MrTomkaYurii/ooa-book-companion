@@ -1,63 +1,67 @@
-Glossary: glossary_v1.csv; terms 19; sentences in the texts 364
+Glossary: glossary_v1.csv; terms 19; sentences in the texts 367
 [yes] GR1: findings 0
-[NO ] GR2: findings 3
-      Замовлення: the definition is not genus-differentia: "Це коли клієнт замовляє їжу в продавця"
-      Доставка: the definition is not genus-differentia: "Доставка замовлення клієнту"
-      Скасування: the definition is not genus-differentia: "Скасування замовлення"
-[NO ] GR3: findings 7
-      Замовлення: the term is defined through itself
-      Продавець: the term is defined through itself
-      Доставка: the term is defined through itself
-      Готується: the term is defined through itself
-      Скасування: the term is defined through itself
-      Замовлення ↔ Клієнт: terms are defined through each other
-      Продавець ↔ Товар: terms are defined through each other
-[NO ] GR4: findings 3
-      Замовлення: pronoun without an antecedent: "це"
-      Компенсація: vague adverbs and adjectives: "достатня"
-      Компенсація: open-ended list: "тощо"
-[NO ] GR5: findings 3
-      Замовлення: synonym "кошик" occurs in the texts (4 times) — replace with the term or check whether it really is a synonym
-      Товар: synonym "страва" occurs in the texts (1 times) — replace with the term or check whether it really is a synonym
-      Платіж: synonym "оплата" occurs in the texts (13 times) — replace with the term or check whether it really is a synonym
-[NO ] GR6: findings 29
-      Клієнт.імʼя: model attribute without a glossary term
-      Клієнт.телефон: model attribute without a glossary term
-      Замовлення.номер: model attribute without a glossary term
-      Замовлення.створено: model attribute without a glossary term
-      ПозиціяЗамовлення.кількість: model attribute without a glossary term
-      ПозиціяЗамовлення.ціна: model attribute without a glossary term
-      Товар.назва: model attribute without a glossary term
-      Товар.ціна: model attribute without a glossary term
-      Продавець.назва: model attribute without a glossary term
-      Продавець.адреса: model attribute without a glossary term
-      Платіж.сума: model attribute without a glossary term
-      Платіж.час: model attribute without a glossary term
-      Платіж.спосіб: model attribute without a glossary term
-      Доставка.адреса: model attribute without a glossary term
-      Доставка.плановийЧас: model attribute without a glossary term
-      Курʼєр.імʼя: model attribute without a glossary term
-      Курʼєр.транспорт: model attribute without a glossary term
-      створено: model state without a glossary term
-      оформити: model event without a glossary term
-      оплачено: model state without a glossary term
-      платіжПідтверджено: model event without a glossary term
-      скасовано: model state without a glossary term
-      скасувати: model event without a glossary term
-      продавецьПрийняв: model event without a glossary term
-      продавецьПозначивГотовим: model event without a glossary term
-      переданоКурʼєру: model state without a glossary term
-      курʼєрЗабрав: model event without a glossary term
-      доставлено: model state without a glossary term
-      підтвердитиДоставку: model event without a glossary term
-[NO ] GR7: findings 2
-      Рейтинг курʼєра: absent from the project texts and not linked to the model
-      Програма лояльності: absent from the project texts and not linked to the model
+[NO ] GR2: findings 4
+      Order: the definition is not genus-differentia: "This is when a customer orders food from a merchan"
+      Delivery: the definition is not genus-differentia: "Delivery of an order to a customer"
+      Payment: the definition is not genus-differentia: "Payment for an order"
+      Cancellation: the definition is not genus-differentia: "Cancellation of an order"
+[NO ] GR3: findings 8
+      Order: the term is defined through itself
+      Merchant: the term is defined through itself
+      Delivery: the term is defined through itself
+      Payment: the term is defined through itself
+      Preparing: the term is defined through itself
+      Cancellation: the term is defined through itself
+      Merchant ↔ Product: terms are defined through each other
+      Customer ↔ Order: terms are defined through each other
+[NO ] GR4: findings 4
+      Order: pronoun without an antecedent: "this"
+      Compensation: vague adverbs and adjectives: "sufficient"
+      Compensation: open-ended list: "and so on"
+      Express shipping: vague adverbs and adjectives: "quickly"
+[NO ] GR5: findings 2
+      Order: synonym "cart" occurs in the texts (4 times) — replace with the term or check whether it really is a synonym
+      Product: synonym "dish" occurs in the texts (1 times) — replace with the term or check whether it really is a synonym
+[NO ] GR6: findings 30
+      Customer.name: model attribute without a glossary term
+      Customer.phone: model attribute without a glossary term
+      Order.code: model attribute without a glossary term
+      Order.number: model attribute without a glossary term
+      Order.created: model attribute without a glossary term
+      OrderItem.qty: model attribute without a glossary term
+      OrderItem.price: model attribute without a glossary term
+      Product.name: model attribute without a glossary term
+      Product.price: model attribute without a glossary term
+      Merchant.name: model attribute without a glossary term
+      Merchant.address: model attribute without a glossary term
+      Payment.amount: model attribute without a glossary term
+      Payment.time: model attribute without a glossary term
+      Payment.method: model attribute without a glossary term
+      Delivery.address: model attribute without a glossary term
+      Delivery.plannedTime: model attribute without a glossary term
+      Courier.name: model attribute without a glossary term
+      Courier.transport: model attribute without a glossary term
+      created: model state without a glossary term
+      place: model event without a glossary term
+      paid: model state without a glossary term
+      paymentConfirmed: model event without a glossary term
+      cancelled: model state without a glossary term
+      cancel: model event without a glossary term
+      merchantAccepted: model event without a glossary term
+      merchantMarkedReady: model event without a glossary term
+      handedToCourier: model state without a glossary term
+      courierPickedUp: model event without a glossary term
+      delivered: model state without a glossary term
+      confirmDelivery: model event without a glossary term
+[NO ] GR7: findings 3
+      Courier rating: absent from the project texts and not linked to the model
+      Express shipping: absent from the project texts and not linked to the model
+      Loyalty program: absent from the project texts and not linked to the model
 [NO ] GR8: findings 5
-      Готово: source "вимога: СВ-24", status "запропоновано" — expert confirmation needed
-      Компенсація: source "вимога: СВ-07", status "запропоновано" — expert confirmation needed
-      Рейтинг курʼєра: source "LLM", status "запропоновано" — expert confirmation needed
-      Швидка доставка: source "LLM", status "запропоновано" — expert confirmation needed
-      Програма лояльності: source "LLM", status "запропоновано" — expert confirmation needed
-[info] GR9 frequent stems of the texts outside the glossary (candidates, ≥ 6 uses): суму… (16), оформ… (11), перед… (9), підтв… (9), опера… (8), підтр… (7), подія… (7), приго… (6), прова… (6), сторо… (6), успіх… (6)
-Summary: findings 52
+      Ready: source "requirement: SR-24", status "proposed" — expert confirmation needed
+      Compensation: source "requirement: SR-07", status "proposed" — expert confirmation needed
+      Courier rating: source "LLM", status "proposed" — expert confirmation needed
+      Express shipping: source "LLM", status "proposed" — expert confirmation needed
+      Loyalty program: source "LLM", status "proposed" — expert confirmation needed
+[info] GR9 frequent stems of the texts outside the glossary (candidates, ≥ 6 uses): confi… (20), paid… (16), place… (13), event… (12), code… (11), opera… (10), retur… (9), occur… (8), money… (7), suppo… (7), accep… (7), addre… (7), shows… (7), actio… (7), witho… (6)
+Summary: findings 56
