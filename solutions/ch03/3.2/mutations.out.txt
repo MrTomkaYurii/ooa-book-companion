@@ -1,12 +1,12 @@
-Зміна моделі                                        крок OCL  перша причина
-без змін                                            пропускає 
-перейменовано атрибут кількість → число             БЛОКУЄ    6а розбір документа: SemanticException: Unrecognized variable: (кількість)
-видалено атрибут Продавець.мінімальнаСума           БЛОКУЄ    6а розбір документа: SemanticException: Unrecognized variable: (мінімальнаСума)
-тип кількість: Integer → String                     БЛОКУЄ    6а розбір документа: SemanticException: Cannot find operation (>(Integer)) for the type (String
-видалено літерал створено                           БЛОКУЄ    6а розбір документа: SemanticException: Unknown enumeration literal (створено)
-перейменовано клас Продавець → Постачальник         БЛОКУЄ    6а розбір документа: SemanticException: Unrecognized variable: (продавець)
-видалено асоціацію «стосується» (позиція—товар)     БЛОКУЄ    6а розбір документа: SemanticException: Unrecognized variable: (товар)
-кратність позицій 1..* → 0..*                       пропускає 
-кратність продавця 1 → 0..1                         пропускає 
-перейменовано асоціацію «оформлює»                  пропускає 
-додано атрибут Замовлення.коментар                  пропускає 
+Model change                                        OCL step  first reason
+no change                                           passes    
+attribute qty renamed → count                       BLOCKS    6a parsing the document: SemanticException: Unrecognized variable: (qty)
+attribute Merchant.minOrder removed                 BLOCKS    6a parsing the document: SemanticException: Unrecognized variable: (minOrder)
+type of qty: Integer → String                       BLOCKS    6a parsing the document: SemanticException: Cannot find operation (>(Integer)) for the type (St
+literal created removed                             BLOCKS    6a parsing the document: SemanticException: Unknown enumeration literal (created)
+class Merchant renamed → Supplier                   BLOCKS    6a parsing the document: SemanticException: Unrecognized variable: (merchant)
+association «applies» removed (item—product)        BLOCKS    6a parsing the document: SemanticException: Unrecognized variable: (product)
+multiplicity of items 1..* → 0..*                   passes    
+multiplicity of merchant 1 → 0..1                   passes    
+association «places» renamed                        passes    
+attribute Order.comment added                       passes    

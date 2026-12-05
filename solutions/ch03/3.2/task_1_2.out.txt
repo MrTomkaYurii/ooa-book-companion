@@ -1,16 +1,16 @@
-== Завдання 1. Інваріант І4_товариНеПовторюються
-PARSE	І4	ok
-CHECK	І4	З-1	true
-CHECK	І4	З-5	false
-CHECK	І4	З-6	true
-CHECK	І4	З-7	true
-== Завдання 2. А: обчислення постумови з @pre засобами рушія
+== Exercise 1. Invariant I4_uniqueProducts
+PARSE	I4	ok
+CHECK	I4	O-1	true
+CHECK	I4	O-5	false
+CHECK	I4	O-6	true
+CHECK	I4	O-7	true
+== Exercise 2. A: evaluating the postcondition with @pre by the engine
 PARSE	pre	ok
 PARSE	post	ok
-CHECK	post	З-1	false
-== Завдання 2. Б: знімок і підстановка
-   коректна реалізація (додає одну позицію)     pre: true   post після підстановки «self.позиції->size() = 1 + 1»: true
-   дефект: нічого не додає                      pre: true   post після підстановки «self.позиції->size() = 1 + 1»: false
-   дефект: додає двічі                          pre: true   post після підстановки «self.позиції->size() = 1 + 1»: false
-   дефект: збільшує кількість замість додавання pre: true   post після підстановки «self.позиції->size() = 1 + 1»: false
-   дефект: додає позицію й псує ціну наявної    pre: true   post після підстановки «self.позиції->size() = 1 + 1»: true
+CHECK	post	O-1	false
+== Exercise 2. B: snapshot and substitution
+   correct implementation (adds one item)           pre: true   post after substitution «self.items->size() = 1 + 1»: true
+   defect: adds nothing                             pre: true   post after substitution «self.items->size() = 1 + 1»: false
+   defect: adds twice                               pre: true   post after substitution «self.items->size() = 1 + 1»: false
+   defect: increases quantity instead of adding     pre: true   post after substitution «self.items->size() = 1 + 1»: false
+   defect: adds an item and spoils an existing price pre: true   post after substitution «self.items->size() = 1 + 1»: true

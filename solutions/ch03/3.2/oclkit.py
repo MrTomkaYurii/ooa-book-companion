@@ -1,30 +1,30 @@
-"""Спільна частина завдань 3.2: PlantUML → опис Ecore-моделі для OclTool.java і запуск сценаріїв OCL.
+"""Shared part of exercises 3.2: PlantUML → Ecore model description for OclTool.java, and running OCL scripts.
 
-Імена ролей: у моделі предметної області кінці асоціацій безіменні, тож за правилом OCL роль — це назва
-класу з малої літери. Документ delivery.ocl вживає «позиції», тому такі імена задаються в roles.json.
-Типи даних: відповідність (наприклад, Гроші → Real) і додаткові атрибути (ДатаЧас.значення) — там само.
+Role names: the association ends in the domain model are unnamed, so by the OCL rule a role is the class name
+with a lower-case first letter. The document delivery.ocl uses "items", so such names are set in roles.json.
+Data types: the mapping (for example, Money → Real) is set there too.
 """
 import json
 import sys
 import tempfile
 from pathlib import Path
 
-ТУТ = Path(__file__).resolve().parent
-КОРІНЬ = ТУТ.parents[2]
-sys.path.insert(0, str(КОРІНЬ / "tools"))
-sys.path.insert(0, str(ТУТ.parents[1] / "common"))
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(HERE.parents[1] / "common"))
 from javarun import run  # noqa: E402
 from model_diff import bounds  # noqa: E402
 from puml_convert import elements  # noqa: E402
 
-DOMAIN = КОРІНЬ / "chapters/ch02/code/frozen-uk/domain_v2.puml"
+DOMAIN = ROOT / "chapters/ch02/code/p23/models/domain_v2.puml"
 
 
 def num(x):
     return -1 if x == float("inf") else x
 
 
-def spec(puml, config=ТУТ / "roles.json"):
+def spec(puml, config=HERE / "roles.json"):
     cfg = json.loads(Path(config).read_text(encoding="utf-8"))
     mapped = cfg.get("types", {})
     els = elements(puml)
@@ -47,28 +47,28 @@ def spec(puml, config=ТУТ / "roles.json"):
     return "".join("\t".join(map(str, r)) + "\n" for r in rows)
 
 
-def ocl(script_rows, puml=DOMAIN, config=ТУТ / "roles.json"):
-    """Виконує сценарій (список кортежів-команд) на моделі puml; повертає рядки виводу."""
+def ocl(script_rows, puml=DOMAIN, config=HERE / "roles.json"):
+    """Runs a script (a list of command tuples) on the puml model; returns the output lines."""
     d = Path(tempfile.mkdtemp(prefix="oclkit_"))
     (d / "model.spec").write_text(spec(puml, config), encoding="utf-8")
     (d / "script.txt").write_text("".join("\t".join(map(str, r)) + "\n" for r in script_rows), encoding="utf-8")
-    code, out, err = run([ТУТ / "OclTool.java"], [d / "model.spec", d / "script.txt"])
+    code, out, err = run([HERE / "OclTool.java"], [d / "model.spec", d / "script.txt"])
     if code:
         sys.exit(out + err)
     return out.splitlines()
 
 
-def order(name, positions, seller="піца", minimum=200):
-    """Команди створення замовлення з позиціями [(кількість, ціна, товар)]."""
-    rows = [("OBJ", name, "Замовлення"), ("SET", name, "номер", name), ("SET", name, "статус", "створено"),
-            ("OBJ", f"{name}-{seller}", "Продавець"), ("SET", f"{name}-{seller}", "мінімальнаСума", minimum),
-            ("SET", name, "продавець", f"{name}-{seller}"),
-            # похідний /сума рушій сам не обчислює (немає правила derive) — задаємо значення, яке дало б виведення
-            ("SET", name, "сума", sum(q * c for q, c, _g in positions))]
+def order(name, positions, seller="pizza", minimum=200):
+    """Commands that create an order with items [(qty, price, product)]."""
+    rows = [("OBJ", name, "Order"), ("SET", name, "number", name), ("SET", name, "status", "created"),
+            ("OBJ", f"{name}-{seller}", "Merchant"), ("SET", f"{name}-{seller}", "minOrder", minimum),
+            ("SET", name, "merchant", f"{name}-{seller}"),
+            # the engine does not compute the derived /total itself (no derive rule), so set the value derivation would give
+            ("SET", name, "total", sum(q * c for q, c, _g in positions))]
     for i, (qty, price, goods) in enumerate(positions, 1):
-        p = f"{name}-п{i}"
-        rows += [("OBJ", p, "ПозиціяЗамовлення"), ("SET", p, "кількість", qty), ("SET", p, "ціна", price)]
-        if ("OBJ", f"товар:{goods}", "Товар") not in rows:
-            rows += [("OBJ", f"товар:{goods}", "Товар"), ("SET", f"товар:{goods}", "назва", goods)]
-        rows += [("SET", p, "товар", f"товар:{goods}"), ("ADD", name, "позиції", p)]
+        p = f"{name}-i{i}"
+        rows += [("OBJ", p, "OrderItem"), ("SET", p, "qty", qty), ("SET", p, "price", price)]
+        if ("OBJ", f"product:{goods}", "Product") not in rows:
+            rows += [("OBJ", f"product:{goods}", "Product"), ("SET", f"product:{goods}", "name", goods)]
+        rows += [("SET", p, "product", f"product:{goods}"), ("ADD", name, "items", p)]
     return rows
