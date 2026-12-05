@@ -1,41 +1,47 @@
-діяльність ВиконанняЗамовлення; контекст Замовлення
-вузол початковий початковий
-вузол створено дія "Створено"
-вузол оплачено дія "Оплачено"
-вузол готується дія "Готується"
-вузол готово дія "Готово"
-вузол переданоКурʼєру дія "Передано курʼєру"
-вузол доставлено дія "Доставлено"
-вузол скасовано дія "Скасовано"
-вузол таймАут дія "Тайм-аут"
-вузол рішенняОплати рішення
-вузол рішенняСкасування рішення
-вузол рішенняПризначення рішення
-вузол рішенняГотово рішення
-вузол рішенняДоставка рішення
-вузол фінальний фінальний
-доріжка Створення: початковий, створено
-доріжка Оплата: створено, оплачено
-доріжка Готування: оплачено, готується
-доріжка Готовність: готується, готово
-доріжка Передача: готово, переданоКурʼєру
-доріжка Доставка: переданоКурʼєру, доставлено
-доріжка Скасування: створено, скасовано
-доріжка ТаймАут: створено, таймАут
-потік початковий -> створено
-потік створено -> рішенняОплати
-потік рішенняОплати -> оплачено [спосібОплати <> готівка]
-потік рішенняОплати -> рішенняСкасування [спосібОплати = готівка]
-потік оплачено -> готується
-потік готується -> рішенняПризначення
-потік рішенняПризначення -> готово [курʼєр призначений]
-потік рішенняПризначення -> готується [курʼєр не призначений]
-потік готово -> рішенняГотово
-потік рішенняГотово -> переданоКурʼєру [курʼєр забрав]
-потік рішенняГотово -> готово [курʼєр не забрав]
-потік переданоКурʼєру -> рішенняДоставка
-потік рішенняДоставка -> доставлено [код підтверджено]
-потік рішенняДоставка -> переданоКурʼєру [код не підтверджено]
-потік скасовано -> фінальний
-потік таймАут -> скасовано
-потік створено -> скасовано [спосібОплати <> готівка]
+activity OrderFulfilment; context Order
+node s initial
+node a1 action "Place order"
+node d1 decision
+node a2 action "Confirm payment"
+node a3 action "Payment declined"
+node a4 action "Payment timeout"
+node a5 action "Cancel unpaid"
+node a6 action "Accept order"
+node d2 decision
+node a7 action "Assign courier"
+node a8 action "Mark ready"
+node a9 action "Pick up order"
+node d3 decision
+node a10 action "Confirm delivery"
+node a11 action "Cancel order"
+node a12 action "Cancel by operator"
+node f final
+lane Customer: s, a1, a2, a3, a4, a5, a11
+lane PaymentProvider: a2, a3
+lane Timer: a4
+lane Merchant: a6, a8
+lane Courier: a7, a9, a10
+lane SupportOperator: a12
+flow s -> a1
+flow a1 -> d1
+flow d1 -> a2 [paymentMethod <> cash]
+flow d1 -> a5 [paymentMethod = cash]
+flow a2 -> a6
+flow a2 -> d2
+flow d2 -> a10 [paymentMethod = cash]
+flow d2 -> a7 [paymentMethod <> cash]
+flow a3 -> a5
+flow a4 -> a5
+flow a5 -> d1
+flow a6 -> a8
+flow a8 -> a9
+flow a9 -> d3
+flow d3 -> a10 [paymentMethod = cash]
+flow d3 -> a7 [paymentMethod <> cash]
+flow a7 -> a8
+flow a10 -> f
+flow a11 -> f
+flow a12 -> f
+region R1: a1, a2, a3, a4, a5; interrupted by a4 -> a5
+region R2: a6, a7, a8, a9, a10; interrupted by a11 -> f
+region R3: a12; interrupted by a12 -> f

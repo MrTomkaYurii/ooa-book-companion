@@ -1,41 +1,63 @@
-діяльність ВиконанняЗамовлення; контекст Замовлення
-вузол початковий початковий
-вузол створено дія "Створено"
-вузол оплачено дія "Оплачено"
-вузол готується дія "Готується"
-вузол готово дія "Готово"
-вузол переданоКурʼєру дія "Передано курʼєру"
-вузол доставлено дія "Доставлено"
-вузол скасовано дія "Скасовано"
-вузол оплата дія "Оплата"
-вузол таймАут дія "Тайм-аут"
-вузол скасування дія "Скасування"
-вузол прийнято дія "Прийнято"
-вузол готовий дія "Готовий"
-вузол забрано дія "Забрано"
-вузол підтвердження дія "Підтвердження"
-вузол фінальний фінальний
-доріжка Оформлення: початковий, створено
-доріжка Оплата: оплачено, оплата
-доріжка ТаймАут: таймАут, скасовано
-доріжка Скасування: скасування, скасовано
-доріжка Приготування: готується, прийнято
-доріжка Готовність: готово, готовий
-доріжка Забрання: забрано, підтвердження
-доріжка Доставка: підтвердження, доставлено
-доріжка Фінал: доставлено, фінальний
-потік початковий -> створено
-потік створено -> оплата [спосібОплати = картка or спосібОплати = гаманець]
-потік створено -> таймАут [спосібОплати = картка or спосібОплати = гаманець]
-потік створено -> скасування [спосібОплати = готівка]
-потік оплата -> оплачено [оплата підтверджена]
-потік оплата -> скасування [оплата відхилено]
-потік таймАут -> скасовано [через 15 хв]
-потік скасування -> скасовано
-потік оплачено -> готується [прийнято продавцем]
-потік готується -> прийнято [прийнято продавцем]
-потік прийнято -> готово [позначено готовим]
-потік готово -> готовий [курʼєр призначений]
-потік готовий -> забрано [курʼєр забрав]
-потік забрано -> підтвердження [підтверджено курʼєром]
-потік підтвердження -> доставлено [фактичний час встановлений]
+activity OrderFulfilment; context Order
+node s initial
+node a1 action "Place order"
+node d1 decision
+node a2 action "Confirm payment"
+node d2 decision
+node a3 action "Payment confirmed"
+node a4 action "Payment declined"
+node a5 action "Cancel unpaid order"
+node a6 action "Accept order"
+node d3 decision
+node a7 action "Assign courier"
+node d4 decision
+node a8 action "Mark ready"
+node a9 action "Pick up order"
+node a10 action "Confirm delivery"
+node a11 action "Cancel order"
+node a12 action "Cancel by operator"
+node f final
+lane Customer: s, a1, a2, a5, a11
+lane PaymentProvider: a3, a4
+lane Timer: a5
+lane Merchant: a6, a8
+lane Courier: a7, a9, a10
+lane SupportOperator: a12
+node o1 object "Order [created]"
+node o2 object "Order [paid]"
+node o3 object "Order [preparing]"
+node o4 object "Order [ready]"
+node o5 object "Order [handedToCourier]"
+node o6 object "Order [delivered]"
+node o7 object "Order [cancelled]"
+flow s -> a1
+flow a1 -> o1
+flow o1 -> d1
+flow d1 -> a2 [paymentMethod = card or wallet]
+flow d1 -> a5 [paymentMethod = cash]
+flow a2 -> d2
+flow d2 -> a3 [paymentMethod = card or wallet]
+flow d2 -> a4 [else]
+flow a3 -> o2
+flow a4 -> o1
+flow a5 -> o7
+flow o2 -> d3
+flow d3 -> a6 [status = created and paymentMethod = cash]
+flow d3 -> a6 [status = paid]
+flow a6 -> o3
+flow o3 -> d4
+flow d4 -> a7 [status = preparing]
+flow d4 -> a8 [status = preparing and delivery.courier <> null]
+flow a7 -> o3
+flow a8 -> o4
+flow o4 -> a9
+flow a9 -> o5
+flow o5 -> a10
+flow a10 -> o6
+flow o6 -> f
+flow o1 -> a11 [status = created]
+flow o2 -> a11 [status = paid]
+flow o3 -> a12 [status = preparing or ready]
+flow a11 -> o7
+flow a12 -> o7
+flow o7 -> f

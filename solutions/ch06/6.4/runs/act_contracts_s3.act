@@ -1,50 +1,60 @@
-діяльність ВиконанняЗамовлення; контекст Замовлення
-вузол початковий початковий
-вузол створено дія "Створено"
-вузол оплачено дія "Оплачено"
-вузол готується дія "Готується"
-вузол готово дія "Готово"
-вузол переданоКурʼєру дія "Передано курʼєру"
-вузол доставлено дія "Доставлено"
-вузол скасовано дія "Скасовано"
-вузол платіжПідтверджено дія "Платіж підтверджено"
-вузол платіжВідхилено дія "Платіж відхилено"
-вузол таймАут дія "Тайм-аут оплати"
-вузол скасуватиНеоплачене дія "Скасувати неоплачене"
-вузол прийнятиЗамовлення дія "Прийняти замовлення"
-вузол прийнятиПризначення дія "Прийняти призначення курʼєра"
-вузол позначитиГотовим дія "Позначити готовим"
-вузол забратиЗамовлення дія "Забрати замовлення"
-вузол підтвердитиДоставку дія "Підтвердити доставку"
-вузол скасуватиЗамовлення дія "Скасувати замовлення"
-вузол скасуватиОператором дія "Скасувати оператором"
-вузол фінальний фінальний
-доріжка Оформлення: початковий, створено
-доріжка Оплата: створено, оплачено
-доріжка ТаймАут: створено, скасовано
-доріжка Скасування: створено, скасовано
-доріжка Приготування: оплачено, готується
-доріжка ПризначенняКурʼєра: готується, переданоКурʼєру
-доріжка Готовність: готується, готово
-доріжка Забрання: готово, переданоКурʼєру
-доріжка Доставка: переданоКурʼєру, доставлено
-доріжка СкасуванняОператором: готується, скасовано
-доріжка СкасуванняОператором2: готово, скасовано
-доріжка СкасуванняКлієнта: оплачено, скасовано
-потік початковий -> створено
-потік створено -> оплачено [спосібОплати <> готівка]
-потік створено -> таймАут [спосібОплати <> готівка]
-потік створено -> скасовано [спосібОплати = готівка]
-потік оплачено -> готується
-потік оплачено -> скасовано [спосібОплати = готівка]
-потік таймАут -> скасовано
-потік скасовано -> фінальний
-потік готується -> переданоКурʼєру [курʼєр призначено]
-потік готується -> готово
-потік готово -> переданоКурʼєру
-потік переданоКурʼєру -> доставлено
-потік доставлено -> фінальний
-потік скасовано -> фінальний
-потік оплачено -> скасовано [спосібОплати = готівка]
-потік оплачено -> скасовано [спосібОплати = картка]
-потік оплачено -> скасовано [спосібОплати = гаманець]
+activity OrderFulfilment; context Order
+node s initial
+node a1 action "Place order"
+node d1 decision
+node a2 action "Confirm payment"
+node d2 decision
+node a3 action "Payment confirmed"
+node a4 action "Payment declined"
+node a5 action "Cancel unpaid order"
+node a6 action "Accept order"
+node d3 decision
+node a7 action "Assign courier"
+node a8 action "Mark order ready"
+node a9 action "Pick up order"
+node a10 action "Confirm delivery"
+node a11 action "Cancel order"
+node a12 action "Cancel by operator"
+node f final
+lane Customer: s, a1, a2, a5, a11
+lane PaymentProvider: a3, a4
+lane Timer: a5
+lane Merchant: a6, a8
+lane Courier: a7, a9, a10
+lane SupportOperator: a12
+node o1 object "Order [created]"
+node o2 object "Order [paid]"
+node o3 object "Order [preparing]"
+node o4 object "Order [ready]"
+node o5 object "Order [handedToCourier]"
+node o6 object "Order [delivered]"
+node o7 object "Order [cancelled]"
+flow s -> a1
+flow a1 -> o1
+flow o1 -> d1
+flow d1 -> a2 [paymentMethod = card or wallet]
+flow d1 -> a5 [paymentMethod = cash]
+flow a2 -> d2
+flow d2 -> a3 [paymentMethod = card or wallet]
+flow d2 -> a4 [else]
+flow a3 -> o2
+flow a4 -> o1
+flow a5 -> o7
+flow o2 -> d3
+flow d3 -> a6 [status = created and paymentMethod = cash]
+flow d3 -> a6 [status = paid]
+flow a6 -> o3
+flow o3 -> a7
+flow a7 -> o3
+flow o3 -> a8
+flow a8 -> o4
+flow o4 -> a9
+flow a9 -> o5
+flow o5 -> a10
+flow a10 -> o6
+flow o6 -> f
+flow o1 -> a11 [status = created]
+flow o2 -> a11 [status = paid]
+flow a11 -> o7
+flow o3 -> a12 [status = preparing or ready]
+flow a12 -> o7
