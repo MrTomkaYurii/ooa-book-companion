@@ -1,0 +1,24 @@
+{
+ "title": "a cash order is cancelled during execution",
+ "context": {
+  "paymentMethod": "cash"
+ },
+ "events": [
+  [
+   0,
+   "place"
+  ],
+  [
+   3,
+   "merchantAccepted"
+  ],
+  [
+   5,
+   "acceptAssignment"
+  ],
+  [
+   8,
+   "cancel"
+  ]
+ ]
+}

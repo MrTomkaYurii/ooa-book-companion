@@ -1,13 +1,13 @@
-"""Виправлений вибір переходів для tools/hsm.py (завдання 6.3-6). Книжковий інструмент не змінено.
+"""Corrected transition selection for tools/hsm.py (exercise 6.3-6). The book's tool is not changed.
 
-Два правила PSSM 1.0, яких бракує в hsm.Run.enabled:
-  1. серед конфліктних переходів перемагає той, чиє джерело вкладене глибше (а не той, чий активний
-     листовий стан іде раніше за алфавітом);
-  2. подія відкладається, якщо якийсь активний стан її відкладає і немає переходу з вищим пріоритетом,
-     тобто з джерелом у самому цьому стані або в його підстані. Перехід в ортогональному регіоні
-     відкладення не скасовує.
+Two PSSM 1.0 rules missing from hsm.Run.enabled:
+  1. among conflicting transitions the one whose source is nested deeper wins (not the one whose active
+     leaf state comes first alphabetically);
+  2. an event is deferred if some active state defers it and there is no transition with a higher priority,
+     that is, with its source in that very state or in its substate. A transition in an orthogonal region
+     does not cancel the deferral.
 """
-import hsm_uk as hsm
+import hsm as hsm
 
 
 class PssmRun(hsm.Run):
@@ -35,5 +35,5 @@ class PssmRun(hsm.Run):
             if not any(self.m.is_desc(src, f.src.split("[")[0]) or self.m.is_desc(f.src.split("[")[0], src)
                        for f in final):
                 final.append(t)
-        # порядок виконання — за порядком регіонів у моделі, а не за глибиною
+        # execution order follows the order of regions in the model, not the depth
         return [t for t in chosen if t in final], False

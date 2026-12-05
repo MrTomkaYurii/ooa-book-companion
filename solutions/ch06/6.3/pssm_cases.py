@@ -1,11 +1,11 @@
-"""Завдання 6.3-6. Тестові випадки PSSM 1.0 у книжковому інструменті tools/hsm.py.
+"""Exercise 6.3-6. PSSM 1.0 test cases in the book's tool tools/hsm.py.
 
   python solutions/ch06/6.3/pssm_cases.py
 
-Моделі перемальовано з рисунків специфікації (https://www.omg.org/spec/PSSM/1.0/, розділи 9.3.4 і 9.3.16).
-Крапку в іменах станів замінено на «_». У модель внесено лише ті дії, що входять до еталонної траси
-(дії testEnd траса не містить). Кожен випадок виконується двічі: інструментом без змін і класом PssmRun,
-де за правилами PSSM змінено лише вибір переходів (метод enabled).
+The models are redrawn from the figures of the specification (https://www.omg.org/spec/PSSM/1.0/, sections
+9.3.4 and 9.3.16). The dot in state names is replaced by "_". Only the actions that appear in the reference
+trace are entered into a model (the trace has no testEnd actions). Each case is run twice: by the unchanged
+tool and by the PssmRun class, in which only the transition selection (the enabled method) follows PSSM.
 """
 import json
 import sys
@@ -16,7 +16,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(HERE))
 sys.stdout.reconfigure(encoding="utf-8")
-import hsm_uk as hsm  # noqa: E402
+import hsm as hsm  # noqa: E402
 from pssm_run import PssmRun  # noqa: E402
 
 CASES = {}
@@ -114,8 +114,8 @@ S1 : exit / x
 S1 --> [*]
 """)
 
-# Дія exit стану S1 у цьому тесті надсилає машині ще один Pending. Інструмент так не вміє,
-# тому другий Pending додано в кінець сценарію (у пулі PSSM він опиняється так само після першого).
+# In this test the exit action of S1 sends the machine one more Pending. The tool cannot do that,
+# so the second Pending is added to the end of the scenario (in the PSSM pool it also lands after the first).
 case("Deferred 005", "Start Continue AnotherSignal Pending Pending",
      "T3 S2(entry) T4 S2(entry) T5 S2(entry)", """
 wait --> S1 : Start
@@ -167,7 +167,7 @@ S1 --> [*] : Continue
 def trace(run):
     out = []
     for entry in run.events_log:
-        for action in entry["дії"]:
+        for action in entry["actions"]:
             head, tail = action.split("/", 1)
             if head.startswith(("entry ", "exit ")):
                 kind, state = head.split(" ", 1)
@@ -195,15 +195,15 @@ def main():
         machine = hsm.Machine(path)
         assert not machine.errors, (name, machine.errors)
         path.with_suffix(".json").write_text(
-            json.dumps({"назва": name, "події": [[i, e] for i, e in enumerate(events)]}, ensure_ascii=False) + "\n",
+            json.dumps({"title": name, "events": [[i, e] for i, e in enumerate(events)]}, ensure_ascii=False) + "\n",
             encoding="utf-8", newline="\n")
         print(f"== {name}: {', '.join(events)}")
-        print(f"   еталон PSSM : {expected}")
+        print(f"   PSSM trace  : {expected}")
         for cls, label in ((hsm.Run, "hsm.py      "), (PssmRun, "PssmRun     ")):
             got = trace(execute(cls, path, events))
             score[cls] += got == expected
-            print(f"   {label}: {got}   {'ЗБІГ' if got == expected else 'РОЗБІЖНІСТЬ'}")
-    print(f"Підсумок з {len(CASES)}: hsm.py — {score[hsm.Run]}, PssmRun — {score[PssmRun]}")
+            print(f"   {label}: {got}   {'MATCH' if got == expected else 'DIVERGENCE'}")
+    print(f"Total of {len(CASES)}: hsm.py — {score[hsm.Run]}, PssmRun — {score[PssmRun]}")
 
 
 if __name__ == "__main__":

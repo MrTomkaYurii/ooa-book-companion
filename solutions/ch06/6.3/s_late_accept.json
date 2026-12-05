@@ -1,0 +1,28 @@
+{
+ "title": "the courier accepts the assignment 1 min after cancellation",
+ "context": {
+  "paymentMethod": "card"
+ },
+ "events": [
+  [
+   0,
+   "place"
+  ],
+  [
+   2,
+   "paymentConfirmed"
+  ],
+  [
+   5,
+   "merchantAccepted"
+  ],
+  [
+   8,
+   "cancel"
+  ],
+  [
+   9,
+   "acceptAssignment"
+  ]
+ ]
+}
