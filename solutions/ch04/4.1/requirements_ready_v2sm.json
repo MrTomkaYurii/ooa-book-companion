@@ -3,7 +3,7 @@
  "версія": "2 + СВ-24",
  "моделі": {
   "предметна_область": "../../../chapters/ch04/code/p41/../../../ch02/code/frozen-uk/domain_v2.puml",
-  "автомат": "../../../chapters/ch04/code/p41/../../../ch03/code/order_states_exec_v2.puml",
+  "автомат": "../../../chapters/ch04/code/p41/../../../ch03/code/frozen-uk/order_states_exec_v2.puml",
   "ocl": "../../../chapters/ch04/code/p41/../../../ch03/code/delivery.ocl",
   "c4": [
    "../../../chapters/ch04/code/p41/../../../ch03/code/frozen-uk/arch/c4_context.puml",

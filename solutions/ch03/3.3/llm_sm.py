@@ -16,7 +16,7 @@ sys.path.insert(0, str(КОРІНЬ / "tools"))
 sys.path.insert(0, str(ТУТ.parents[1] / "common"))
 sys.path.insert(0, str(ТУТ))
 sys.stdout.reconfigure(encoding="utf-8")
-import sm_exec  # noqa: E402
+import sm_exec_uk as sm_exec  # noqa: E402
 from conformance_v2 import model_cell  # noqa: E402
 from llm import ask, code_block  # noqa: E402
 
@@ -73,7 +73,7 @@ def cell(trans, behav, s, e):
     return {"перехід": target, "відкинуто": "—", "відкладено": "відкл."}[kind]
 
 
-gold_t, gold_b = sm_exec.load(КОРІНЬ / "chapters/ch03/code/order_states_exec_v2.puml")
+gold_t, gold_b = sm_exec.load(КОРІНЬ / "chapters/ch03/code/frozen-uk/order_states_exec_v2.puml")
 gold = {(s, e): cell(gold_t, gold_b, s, e) for s in STATES for e in EVENTS}
 for seed in (1, 2, 3):
     rec = ask(ТУТ, f"sm_s{seed}", PROMPT, seed=seed)

@@ -1,20 +1,20 @@
 @startuml fig_timing
 skinparam monochrome true
 skinparam defaultFontName "Arial"
-concise "Замовлення" as З
-concise "doActivity приготування" as D
+concise "Order" as Z
+concise "doActivity cooking" as D
 scale 2 as 30 pixels
 @0
 D is {-}
-З is створено
+Z is created
 @5
-З is оплачено
+Z is paid
 @6
-З is готується
-D is виконується
+Z is preparing
+D is running
 @10
-З is скасовано
-D is перервано
+Z is cancelled
+D is interrupted
 @26
 D is {-}
 @enduml

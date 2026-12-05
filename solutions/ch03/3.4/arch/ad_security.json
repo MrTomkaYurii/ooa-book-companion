@@ -119,7 +119,7 @@
     "Вид поведінки замовлення": {
       "точка_зору": "Поведінка",
       "моделі": [
-        "../../../../chapters/ch03/code/order_states_exec.puml"
+        "../../../../chapters/ch03/code/frozen-uk/order_states_exec.puml"
       ]
     },
     "Вид розгортання": {

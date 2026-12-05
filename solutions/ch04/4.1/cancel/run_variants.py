@@ -6,7 +6,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "ch03/3.3"))
 sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, str(HERE.parents[3] / "tools"))
-import sm_exec  # noqa: E402
+import sm_exec_uk as sm_exec  # noqa: E402
 import sm_guards  # noqa: E402
 
 sm_guards.ЛІТЕРАЛИ |= {"клієнт", "оператор"}

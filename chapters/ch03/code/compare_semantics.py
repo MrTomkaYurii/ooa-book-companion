@@ -1,21 +1,21 @@
-"""Підрозділ 3.3. Порівняння семантики моделі (sm_exec.py, PSSM-подібна) і коду order.py (підрозділ 2.3)
-на сценарії С4: подія «скасувати» в стані переданоКурʼєру.
-Запуск з кореня проєкту: python chapters/ch03/code/compare_semantics.py
+"""Section 3.3. Compares the semantics of the model (sm_exec.py, PSSM-like) with the code order.py (section 2.3)
+on scenario S4: the "cancel" event in the handedToCourier state.
+Run from the project root: python chapters/ch03/code/compare_semantics.py
 """
 import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "ch02/code/p23"))
-from order import НедопустимийПерехід, Замовлення  # noqa: E402
+from order import InvalidTransition, Order  # noqa: E402
 
-події = ["платіжПідтверджено", "продавецьПрийняв", "курʼєрЗабрав", "скасувати", "підтвердитиДоставку"]
-з = Замовлення("З-5")
-print("Код order.py (підрозділ 2.3), ті самі події, що в сценарії С4:")
-for п in події:
+events = ["paymentConfirmed", "merchantAccepted", "courierPickedUp", "cancel", "confirmDelivery"]
+order = Order("O-5")
+print("Code order.py (section 2.3), the same events as in scenario S4:")
+for ev in events:
     try:
-        з.обробити(п)
-        print(f"   {п:<22} → {з.статус.value}")
-    except НедопустимийПерехід as e:
-        print(f"   {п:<22} → ВИНЯТОК НедопустимийПерехід ({e}); стан не змінено: {з.статус.value}")
-print("Модель (sm_exec.py): подію «скасувати» у стані переданоКурʼєру ВІДКИНУТО, виконання триває")
+        order.handle(ev)
+        print(f"   {ev:<22} → {order.status.value}")
+    except InvalidTransition as e:
+        print(f"   {ev:<22} → EXCEPTION InvalidTransition ({e}); state unchanged: {order.status.value}")
+print("Model (sm_exec.py): the \"cancel\" event in state handedToCourier is DISCARDED, execution continues")

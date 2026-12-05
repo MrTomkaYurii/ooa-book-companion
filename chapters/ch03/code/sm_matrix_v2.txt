@@ -1,9 +1,9 @@
-Автомат: order_states_exec_v2.puml; переходів 13; станів з поведінкою 5
-Матриця «стан × подія» (автоматичні сценарії: шлях до стану, потім подія):
-   стан            after(15 хв  курʼєрЗабра  платіжПідтв  продавецьПр  підтвердити  скасувати    
-   створено        скасовано    —            оплачено     —            —            скасовано    
-   оплачено        —            —            —            готується    —            скасовано    
-   готується       —            відкл.       —            —            —            скасовано    
-   готово          —            переданоКур  —            —            —            скасовано    
-   переданоКурʼєру —            —            —            —            доставлено   —            
-   комбінацій 30: перехід 9, відкинуто 20, відкладено 1
+Machine: order_states_exec_v2.puml; transitions 13; states with behavior 5
+State × event matrix (automatic scenarios: path to the state, then the event):
+   state           after(15 mi  cancel       confirmDeli  courierPick  merchantAcc  paymentConf  
+   created         cancelled    cancelled    —            —            —            paid         
+   paid            —            cancelled    —            —            preparing    —            
+   preparing       —            cancelled    —            defer        —            —            
+   ready           —            cancelled    —            handedToCou  —            —            
+   handedToCourier —            —            delivered    —            —            —            
+   combinations 30: fired 9, discarded 20, deferred 1

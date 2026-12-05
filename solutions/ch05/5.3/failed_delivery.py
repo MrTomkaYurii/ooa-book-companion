@@ -17,7 +17,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(HERE))
 sys.stdout.reconfigure(encoding="utf-8")
-import sm_exec  # noqa: E402
+import sm_exec_uk as sm_exec  # noqa: E402
 from context_cycles import analyse  # noqa: E402
 
 BASE = {

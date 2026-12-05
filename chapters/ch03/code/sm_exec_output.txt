@@ -1,94 +1,94 @@
-Автомат: order_states_exec.puml; переходів 11; станів з поведінкою 5
-== С1 успішна доставка
-   t= 0 хв  початковий крок: [*] → створено (оформити)
-   t= 0 хв  entry створено / зарезервуватиТовари
-   t= 5 хв  RTC-крок: подія «платіжПідтверджено»: створено → оплачено
-   t= 5 хв  подію часу after(15 хв) скасовано
-   t= 5 хв  entry оплачено / повідомитиПродавця
-   t= 7 хв  RTC-крок: подія «продавецьПрийняв»: оплачено → готується
-   t= 7 хв  старт doActivity приготування (триватиме 20 хв)
-   t=27 хв  doActivity приготування завершено → подія завершення стану готується
-   t=27 хв     переходу за подією завершення зі стану готується немає — подію відкинуто
-   t=30 хв  RTC-крок: подія «курʼєрЗабрав»: готується → переданоКурʼєру
-   t=30 хв  exit готується / звільнитиКухню
-   t=30 хв  entry переданоКурʼєру / повідомитиКлієнта
-   t=55 хв  RTC-крок: подія «підтвердитиДоставку»: переданоКурʼєру → доставлено
-   t=55 хв  RTC-крок: подія завершення стану доставлено → [*]
-   t=55 хв  автомат завершено (кінцевий стан)
-   підсумок: автомат завершено зі стану доставлено
-== С2 тайм-аут оплати
-   t= 0 хв  початковий крок: [*] → створено (оформити)
-   t= 0 хв  entry створено / зарезервуватиТовари
-   t=15 хв  RTC-крок: подія «after(15 хв)»: створено → скасовано
-   t=15 хв  entry скасовано / зняттяРезерву
-   t=15 хв  RTC-крок: подія завершення стану скасовано → [*]
-   t=15 хв  автомат завершено (кінцевий стан)
-   підсумок: автомат завершено зі стану скасовано
-== С3 скасування під час приготування
-   t= 0 хв  початковий крок: [*] → створено (оформити)
-   t= 0 хв  entry створено / зарезервуватиТовари
-   t= 5 хв  RTC-крок: подія «платіжПідтверджено»: створено → оплачено
-   t= 5 хв  подію часу after(15 хв) скасовано
-   t= 5 хв  entry оплачено / повідомитиПродавця
-   t= 6 хв  RTC-крок: подія «продавецьПрийняв»: оплачено → готується
-   t= 6 хв  старт doActivity приготування (триватиме 20 хв)
-   t=10 хв  RTC-крок: подія «скасувати»: готується → скасовано
-   t=10 хв  doActivity приготування ПЕРЕРВАНО при виході зі стану готується
-   t=10 хв  exit готується / звільнитиКухню
-   t=10 хв  effect / компенсуватиПродавцю
-   t=10 хв  entry скасовано / зняттяРезерву
-   t=10 хв  RTC-крок: подія завершення стану скасовано → [*]
-   t=10 хв  автомат завершено (кінцевий стан)
-   підсумок: автомат завершено зі стану скасовано
-== С4 подія без переходу
-   t= 0 хв  початковий крок: [*] → створено (оформити)
-   t= 0 хв  entry створено / зарезервуватиТовари
-   t= 5 хв  RTC-крок: подія «платіжПідтверджено»: створено → оплачено
-   t= 5 хв  подію часу after(15 хв) скасовано
-   t= 5 хв  entry оплачено / повідомитиПродавця
-   t= 6 хв  RTC-крок: подія «продавецьПрийняв»: оплачено → готується
-   t= 6 хв  старт doActivity приготування (триватиме 20 хв)
-   t=20 хв  RTC-крок: подія «курʼєрЗабрав»: готується → переданоКурʼєру
-   t=20 хв  doActivity приготування ПЕРЕРВАНО при виході зі стану готується
-   t=20 хв  exit готується / звільнитиКухню
-   t=20 хв  entry переданоКурʼєру / повідомитиКлієнта
-   t=25 хв  подія «скасувати» у стані переданоКурʼєру: придатного переходу немає — ВІДКИНУТО
-   t=40 хв  RTC-крок: подія «підтвердитиДоставку»: переданоКурʼєру → доставлено
-   t=40 хв  RTC-крок: подія завершення стану доставлено → [*]
-   t=40 хв  автомат завершено (кінцевий стан)
-   підсумок: автомат завершено зі стану доставлено
-== С6 курʼєр раніше за готовність
-   t= 0 хв  початковий крок: [*] → створено (оформити)
-   t= 0 хв  entry створено / зарезервуватиТовари
-   t= 5 хв  RTC-крок: подія «платіжПідтверджено»: створено → оплачено
-   t= 5 хв  подію часу after(15 хв) скасовано
-   t= 5 хв  entry оплачено / повідомитиПродавця
-   t= 6 хв  RTC-крок: подія «продавецьПрийняв»: оплачено → готується
-   t= 6 хв  старт doActivity приготування (триватиме 20 хв)
-   t=20 хв  RTC-крок: подія «курʼєрЗабрав»: готується → переданоКурʼєру
-   t=20 хв  doActivity приготування ПЕРЕРВАНО при виході зі стану готується
-   t=20 хв  exit готується / звільнитиКухню
-   t=20 хв  entry переданоКурʼєру / повідомитиКлієнта
-   t=40 хв  RTC-крок: подія «підтвердитиДоставку»: переданоКурʼєру → доставлено
-   t=40 хв  RTC-крок: подія завершення стану доставлено → [*]
-   t=40 хв  автомат завершено (кінцевий стан)
-   підсумок: автомат завершено зі стану доставлено
-== С5а оплата в момент тайм-ауту, подія часу першою
-   t= 0 хв  початковий крок: [*] → створено (оформити)
-   t= 0 хв  entry створено / зарезервуватиТовари
-   t=15 хв  RTC-крок: подія «after(15 хв)»: створено → скасовано
-   t=15 хв  entry скасовано / зняттяРезерву
-   t=15 хв  RTC-крок: подія завершення стану скасовано → [*]
-   t=15 хв  автомат завершено (кінцевий стан)
-   t=15 хв  подію «платіжПідтверджено» відкинуто: автомат завершено
-   підсумок: автомат завершено зі стану скасовано
-== С5б оплата в момент тайм-ауту, оплата першою
-   t= 0 хв  початковий крок: [*] → створено (оформити)
-   t= 0 хв  entry створено / зарезервуватиТовари
-   t=15 хв  RTC-крок: подія «платіжПідтверджено»: створено → оплачено
-   t=15 хв  подію часу after(15 хв) скасовано
-   t=15 хв  entry оплачено / повідомитиПродавця
-   підсумок: автомат залишився у стані оплачено
-Покриття пар «стан × подія» (стани з вихідними переходами: 4, події: 6):
-   усього пар 24; з них з переходом 8, без переходу 16
-   покрито сценаріями: 7 з 24 (з переходом 6 з 8, без переходу 1 з 16)
+Machine: order_states_exec.puml; transitions 11; states with behavior 5
+== S1 successful delivery
+   t= 0 min  initial step: [*] → created (place)
+   t= 0 min  entry created / reserveProducts
+   t= 5 min  RTC step: event «paymentConfirmed»: created → paid
+   t= 5 min  time event after(15 min) cancelled
+   t= 5 min  entry paid / notifyMerchant
+   t= 7 min  RTC step: event «merchantAccepted»: paid → preparing
+   t= 7 min  doActivity cooking started (will take 20 min)
+   t=27 min  doActivity cooking finished → completion event of state preparing
+   t=27 min     no completion transition from state preparing — event discarded
+   t=30 min  RTC step: event «courierPickedUp»: preparing → handedToCourier
+   t=30 min  exit preparing / freeKitchen
+   t=30 min  entry handedToCourier / notifyCustomer
+   t=55 min  RTC step: event «confirmDelivery»: handedToCourier → delivered
+   t=55 min  RTC step: completion event of state delivered → [*]
+   t=55 min  machine terminated (final state)
+   result: machine terminated from state delivered
+== S2 payment time-out
+   t= 0 min  initial step: [*] → created (place)
+   t= 0 min  entry created / reserveProducts
+   t=15 min  RTC step: event «after(15 min)»: created → cancelled
+   t=15 min  entry cancelled / releaseReservation
+   t=15 min  RTC step: completion event of state cancelled → [*]
+   t=15 min  machine terminated (final state)
+   result: machine terminated from state cancelled
+== S3 cancellation during cooking
+   t= 0 min  initial step: [*] → created (place)
+   t= 0 min  entry created / reserveProducts
+   t= 5 min  RTC step: event «paymentConfirmed»: created → paid
+   t= 5 min  time event after(15 min) cancelled
+   t= 5 min  entry paid / notifyMerchant
+   t= 6 min  RTC step: event «merchantAccepted»: paid → preparing
+   t= 6 min  doActivity cooking started (will take 20 min)
+   t=10 min  RTC step: event «cancel»: preparing → cancelled
+   t=10 min  doActivity cooking INTERRUPTED on leaving state preparing
+   t=10 min  exit preparing / freeKitchen
+   t=10 min  effect / compensateMerchant
+   t=10 min  entry cancelled / releaseReservation
+   t=10 min  RTC step: completion event of state cancelled → [*]
+   t=10 min  machine terminated (final state)
+   result: machine terminated from state cancelled
+== S4 event without a transition
+   t= 0 min  initial step: [*] → created (place)
+   t= 0 min  entry created / reserveProducts
+   t= 5 min  RTC step: event «paymentConfirmed»: created → paid
+   t= 5 min  time event after(15 min) cancelled
+   t= 5 min  entry paid / notifyMerchant
+   t= 6 min  RTC step: event «merchantAccepted»: paid → preparing
+   t= 6 min  doActivity cooking started (will take 20 min)
+   t=20 min  RTC step: event «courierPickedUp»: preparing → handedToCourier
+   t=20 min  doActivity cooking INTERRUPTED on leaving state preparing
+   t=20 min  exit preparing / freeKitchen
+   t=20 min  entry handedToCourier / notifyCustomer
+   t=25 min  event «cancel» in state handedToCourier: no enabled transition — DISCARDED
+   t=40 min  RTC step: event «confirmDelivery»: handedToCourier → delivered
+   t=40 min  RTC step: completion event of state delivered → [*]
+   t=40 min  machine terminated (final state)
+   result: machine terminated from state delivered
+== S6 courier before the order is ready
+   t= 0 min  initial step: [*] → created (place)
+   t= 0 min  entry created / reserveProducts
+   t= 5 min  RTC step: event «paymentConfirmed»: created → paid
+   t= 5 min  time event after(15 min) cancelled
+   t= 5 min  entry paid / notifyMerchant
+   t= 6 min  RTC step: event «merchantAccepted»: paid → preparing
+   t= 6 min  doActivity cooking started (will take 20 min)
+   t=20 min  RTC step: event «courierPickedUp»: preparing → handedToCourier
+   t=20 min  doActivity cooking INTERRUPTED on leaving state preparing
+   t=20 min  exit preparing / freeKitchen
+   t=20 min  entry handedToCourier / notifyCustomer
+   t=40 min  RTC step: event «confirmDelivery»: handedToCourier → delivered
+   t=40 min  RTC step: completion event of state delivered → [*]
+   t=40 min  machine terminated (final state)
+   result: machine terminated from state delivered
+== S5a payment at the time-out moment, time event first
+   t= 0 min  initial step: [*] → created (place)
+   t= 0 min  entry created / reserveProducts
+   t=15 min  RTC step: event «after(15 min)»: created → cancelled
+   t=15 min  entry cancelled / releaseReservation
+   t=15 min  RTC step: completion event of state cancelled → [*]
+   t=15 min  machine terminated (final state)
+   t=15 min  event «paymentConfirmed» discarded: machine terminated
+   result: machine terminated from state cancelled
+== S5b payment at the time-out moment, payment first
+   t= 0 min  initial step: [*] → created (place)
+   t= 0 min  entry created / reserveProducts
+   t=15 min  RTC step: event «paymentConfirmed»: created → paid
+   t=15 min  time event after(15 min) cancelled
+   t=15 min  entry paid / notifyMerchant
+   result: machine remains in state paid
+Coverage of state × event pairs (states with outgoing transitions: 4, events: 6):
+   pairs in total 24; with a transition 8, without 16
+   covered by scenarios: 7 of 24 (with a transition 6 of 8, without 1 of 16)
