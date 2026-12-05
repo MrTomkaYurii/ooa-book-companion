@@ -1,51 +1,51 @@
-Простір: 1008 знімків (7 × 2 × 2 × 3 × 6 × 2); допустимих 16 (1.6 %)
+Space: 1008 snapshots (7 × 2 × 2 × 3 × 6 × 2); valid 16 (1.6 %)
 
-Несуперечність — допустимі знімки за статусом:
-  створено            2   свідок: картка, курʼєр —, фактЧас —, платежі «немає»
-  оплачено            1   свідок: картка, курʼєр —, фактЧас —, платежі «оплата»
-  готується           4   свідок: картка, курʼєр —, фактЧас —, платежі «оплата»
-  готово              2   свідок: картка, курʼєр кр1, фактЧас —, платежі «оплата»
-  переданоКурʼєру     2   свідок: картка, курʼєр кр1, фактЧас —, платежі «оплата»
-  доставлено          2   свідок: картка, курʼєр кр1, фактЧас 13:30, платежі «оплата»
-  скасовано           3   свідок: картка, курʼєр —, фактЧас —, платежі «немає»
+Consistency — valid snapshots by status (count; witness):
+  created             2   witness: card, courier —, actTime —, payments "none"
+  paid                1   witness: card, courier —, actTime —, payments "payment"
+  preparing           4   witness: card, courier —, actTime —, payments "payment"
+  ready               2   witness: card, courier cr1, actTime —, payments "payment"
+  handedToCourier     2   witness: card, courier cr1, actTime —, payments "payment"
+  delivered           2   witness: card, courier cr1, actTime 13:30, payments "payment"
+  cancelled           3   witness: card, courier —, actTime —, payments "none"
 
-Незалежність — знімки, що порушують лише цей інваріант (простір + збурення):
-  І1_непорожнє                       порушують    1; лише його    0   ← НЕ НЕЗАЛЕЖНИЙ у просторі
-  І2_кількістьДодатна                порушують    1; лише його    1
-  І3_ціниНевідʼємні                  порушують    1; лише його    1
-  В6_мінімальнаСума                  порушують    2; лише його    1
-  В7_однаВалюта                      порушують  169; лише його    8
-  Д1а_фактичнийПісляОформлення       порушують  336; лише його    2
-  К1_чотириЦифри                     порушують    1; лише його    1
-  Г1_готівкаБезПлатежуДоВручення     порушують  360; лише його    9
-  П1_поверненняНеБільшеОплати        порушують  168; лише його    0   ← НЕ НЕЗАЛЕЖНИЙ у просторі
-  П2_скасованеБезСписання            порушують   96; лише його    2
-  Ж1_курʼєрПісляГотовності           порушують  216; лише його    6
-  Ж2_доставленеМаєЧас                порушують   48; лише його    2
-  Ж3_часЛишеДоставленого             порушують  576; лише його   14
-  Ж4_скасованеБезКурʼєра             порушують   72; лише його    0   ← НЕ НЕЗАЛЕЖНИЙ у просторі
-  Ж5_онлайнОплаченоПовністю          порушують  180; лише його   12
-  Ж6_готівкаПісляВручення            порушують   36; лише його    2
-  Кр1_неБільшеОднієїАктивної         порушують    1; лише його    1
-  Т1_плановийПісляОформлення         порушують  504; лише його   16
-  Т2_платіжНеРаншеОформлення         порушують    1; лише його    1
-  У1_унікальнийНомер                 порушують    1; лише його    1
-  У2_унікальнийКод                   порушують    1; лише його    1
-  Ж7_курʼєрНеРаншеПриготування       порушують  216; лише його    3
-  Ж8_створенеБезПлатежів             порушують  120; лише його    2
-  Ж9_оплаченоЛишеОнлайн              порушують   72; лише його    1
-  П3_поверненняЛишеСкасованого       порушують  288; лише його    7
-  кратність                          порушують    2; лише його    1
+Independence — snapshots violating only this invariant (space + perturbations):
+  I1_notEmpty                        violate    1; only it    0   ← NOT INDEPENDENT in the space
+  I2_positiveQty                     violate    1; only it    1
+  I3_nonNegativePrices               violate    1; only it    1
+  B6_minOrder                        violate    2; only it    1
+  B7_oneCurrency                     violate  169; only it    8
+  D1a_actualAfterPlaced              violate  336; only it    2
+  K1_fourDigits                      violate    1; only it    1
+  G1_cashNoPaymentBeforeHandover     violate  360; only it    9
+  P1_refundNotAbovePayment           violate  168; only it    0   ← NOT INDEPENDENT in the space
+  P2_cancelledWithoutCharge          violate   96; only it    2
+  G1_courierAfterReady               violate  216; only it    6
+  G2_deliveredHasTime                violate   48; only it    2
+  G3_timeOnlyWhenDelivered           violate  576; only it   14
+  G4_cancelledWithoutCourier         violate   72; only it    0   ← NOT INDEPENDENT in the space
+  G5_onlinePaidInFull                violate  180; only it   12
+  G6_cashAfterHandover               violate   36; only it    2
+  Cr1_atMostOneActive                violate    1; only it    1
+  T1_plannedAfterPlacing             violate  504; only it   16
+  T2_paymentNotBeforePlacing         violate    1; only it    1
+  U1_uniqueNumber                    violate    1; only it    1
+  U2_uniqueCode                      violate    1; only it    1
+  G7_courierNotBeforePreparing       violate  216; only it    3
+  G8_createdWithoutPayments          violate  120; only it    2
+  G9_paidOnlyOnline                  violate   72; only it    1
+  P3_refundOnlyWhenCancelled         violate  288; only it    7
+  multiplicity                       violate    2; only it    1
 
-Точкові збурення базового знімка:
-  позицій немає                              → І1_непорожнє, В6_мінімальнаСума, кратність
-  доставки немає                             → кратність
-  кількість 0 (друга позиція), перша ×2      → І2_кількістьДодатна
-  ціна −1 (друга позиція), перша ×2          → І3_ціниНевідʼємні
-  платіж датовано 11:00 (оплачене замовлення) → Т2_платіжНеРаншеОформлення
-  ціна 10 (сума < мінімальної)               → В6_мінімальнаСума
-  ціна позиції в EUR                         → В7_однаВалюта
-  код «62a0»                                 → К1_чотириЦифри
-  друге замовлення з тим самим номером       → У1_унікальнийНомер
-  друге замовлення з тим самим кодом         → У2_унікальнийКод
-  курʼєр має ще одну незавершену доставку    → Кр1_неБільшеОднієїАктивної
+Point perturbations of the base snapshot:
+  no items                                   → B6_minOrder, I1_notEmpty, multiplicity
+  no delivery                                → multiplicity
+  quantity 0 (second item), first ×2         → I2_positiveQty
+  price −1 (second item), first ×2           → I3_nonNegativePrices
+  payment dated 11:00 (paid order)           → T2_paymentNotBeforePlacing
+  price 10 (total < minimum)                 → B6_minOrder
+  item price in EUR                          → B7_oneCurrency
+  code "62a0"                                → K1_fourDigits
+  second order with the same number          → U1_uniqueNumber
+  second order with the same code            → U2_uniqueCode
+  the courier has another unfinished delivery → Cr1_atMostOneActive

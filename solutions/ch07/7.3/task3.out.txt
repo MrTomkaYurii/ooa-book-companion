@@ -1,7 +1,7 @@
-допустимих абстрактних станів у просторі (з фактичним часом 12:30, 13:30, 11:00): 18
-== (а) лише операції: абстрактних станів 25 (вузлів пошуку 25; після гаманець≡картка 16); зауважень 0
-   спільних із допустимими 16; досяжні й недопустимі 0; допустимі й недосяжні 2
-       ('доставлено', 'готівка', 'кр', 'не раніше планового', 'оплата')
-       ('доставлено', 'картка', 'кр', 'не раніше планового', 'оплата')
-== (б) операції й «минуло 60 хв»: абстрактних станів 28 (вузлів пошуку 53; після гаманець≡картка 18); зауважень 0
-   спільних із допустимими 18; досяжні й недопустимі 0; допустимі й недосяжні 0
+valid abstract states in the space (with actual time 12:30, 13:30, 11:00): 18
+== (a) operations only: abstract states 25 (search nodes 25; after wallet≡card 16); findings 0
+   common with the valid 16; reachable but invalid 0; valid but unreachable 2
+       ('delivered', 'card', 'cr', 'not earlier than planned', 'payment')
+       ('delivered', 'cash', 'cr', 'not earlier than planned', 'payment')
+== (b) operations and "60 min passed": abstract states 28 (search nodes 53; after wallet≡card 18); findings 0
+   common with the valid 18; reachable but invalid 0; valid but unreachable 0

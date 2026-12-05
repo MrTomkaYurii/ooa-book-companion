@@ -1,51 +1,51 @@
-== одне замовлення, типові межі атрибутів (0.9 с разом із запуском USE)
-   І1_непорожнє                       Not independent for given properties
-   І2_кількістьДодатна                Independent
-   І3_ціниНевідємні                   Independent
-   В6_мінімальнаСума                  Independent
-   В7_однаВалюта                      Independent
-   Д1а_фактичнийПісляОформлення       Independent
-   Г1_готівкаБезПлатежуДоВручення     Not independent for given properties
-   П1_поверненняНеБільшеОплати        Independent
-   П2_скасованеБезСписання            Not independent for given properties
-   Ж1_курєрПісляГотовності            Independent
-   Ж2_доставленеМаєЧас                Not independent for given properties
-   Ж3_часЛишеДоставленого             Independent
-   Ж4_скасованеБезКурєра              Not independent for given properties
-   Ж5_онлайнОплаченоПовністю          Independent
-   Ж6_готівкаПісляВручення            Independent
-   Кр1_неБільшеОднієїАктивної         Dependent
-   Т1_плановийПісляОформлення         Independent
-   Т2_платіжНеРаншеОформлення         Independent
-   У1_унікальнийНомер                 Dependent
-   У2_унікальнийКод                   Dependent
-   незалежних: 12 з 20
-== одне замовлення, фактичнийЧас може бути порожнім (0.9 с разом із запуском USE)
-   І1_непорожнє                       Not independent for given properties
-   І2_кількістьДодатна                Independent
-   І3_ціниНевідємні                   Independent
-   В6_мінімальнаСума                  Independent
-   В7_однаВалюта                      Independent
-   Д1а_фактичнийПісляОформлення       Independent
-   Г1_готівкаБезПлатежуДоВручення     Independent
-   П1_поверненняНеБільшеОплати        Independent
-   П2_скасованеБезСписання            Independent
-   Ж1_курєрПісляГотовності            Independent
-   Ж2_доставленеМаєЧас                Independent
-   Ж3_часЛишеДоставленого             Independent
-   Ж4_скасованеБезКурєра              Independent
-   Ж5_онлайнОплаченоПовністю          Independent
-   Ж6_готівкаПісляВручення            Independent
-   Кр1_неБільшеОднієїАктивної         Dependent
-   Т1_плановийПісляОформлення         Independent
-   Т2_платіжНеРаншеОформлення         Independent
-   У1_унікальнийНомер                 Dependent
-   У2_унікальнийКод                   Dependent
-   незалежних: 16 з 20
-== два замовлення: інваріанти, яких не можна порушити з одним
-   Кр1_неБільшеОднієїАктивної         Independent
-   У1_унікальнийНомер                 Independent
-   У2_унікальнийКод                   Independent
-== проба суми: 2 елементи зі значенням 2, сума = 4 (очевидно здійсненно)
+== one order, default attribute bounds (1.3 s including the start of USE)
+   I1_notEmpty                        Not independent for given properties
+   I2_positiveQty                     Independent
+   I3_nonNegativePrices               Independent
+   B6_minOrder                        Independent
+   B7_oneCurrency                     Independent
+   D1a_actualAfterPlaced              Independent
+   G1_cashNoPaymentBeforeHandover     Not independent for given properties
+   P1_refundNotAbovePayment           Independent
+   P2_cancelledWithoutCharge          Not independent for given properties
+   G1_courierAfterReady               Independent
+   G2_deliveredHasTime                Not independent for given properties
+   G3_timeOnlyWhenDelivered           Independent
+   G4_cancelledWithoutCourier         Not independent for given properties
+   G5_onlinePaidInFull                Independent
+   G6_cashAfterHandover               Independent
+   Cr1_atMostOneActive                Dependent
+   T1_plannedAfterPlacing             Independent
+   T2_paymentNotBeforePlacing         Independent
+   U1_uniqueNumber                    Dependent
+   U2_uniqueCode                      Dependent
+   independent: 12 of 20
+== one order, actualTime may be empty (1.2 s including the start of USE)
+   I1_notEmpty                        Not independent for given properties
+   I2_positiveQty                     Independent
+   I3_nonNegativePrices               Independent
+   B6_minOrder                        Independent
+   B7_oneCurrency                     Independent
+   D1a_actualAfterPlaced              Independent
+   G1_cashNoPaymentBeforeHandover     Independent
+   P1_refundNotAbovePayment           Independent
+   P2_cancelledWithoutCharge          Independent
+   G1_courierAfterReady               Independent
+   G2_deliveredHasTime                Independent
+   G3_timeOnlyWhenDelivered           Independent
+   G4_cancelledWithoutCourier         Independent
+   G5_onlinePaidInFull                Independent
+   G6_cashAfterHandover               Independent
+   Cr1_atMostOneActive                Dependent
+   T1_plannedAfterPlacing             Independent
+   T2_paymentNotBeforePlacing         Independent
+   U1_uniqueNumber                    Dependent
+   U2_uniqueCode                      Dependent
+   independent: 16 of 20
+== two orders: invariants that cannot be violated with one
+   Cr1_atMostOneActive                Independent
+   U1_uniqueNumber                    Independent
+   U2_uniqueCode                      Independent
+== sum probe: 2 elements with the value 2, sum = 4 (obviously satisfiable)
    The evaluation of sum expression `self.items->collect(b : B | b.v)->sum' might be wrong if source contains duplicates (Collection is interpreted as Set).
    UNSATISFIABLE

@@ -1,48 +1,48 @@
-Досяжних абстрактних станів: 49; переходів (увімкнених викликів): 95; вимкнених викликів: 1081; зауважень під час виконання: 0
-Стани за статусом: створено 3, оплачено 2, готується 14, готово 7, переданоКурʼєру 7, доставлено 7, скасовано 9
-Увімкнені операції: відхилитиПризначення 14, забратиЗамовлення 7, оплатитиЗамовлення 2, платіжВідхилено 3, платіжПідтверджено 2, позначитиГотовим 7, прийнятиЗамовлення 3, прийнятиПризначення 14, підтвердитиДоставку 7, скасуватиЗамовлення 5, скасуватиНеоплачене 2, скасуватиОператором 21, частковеПовернення 8
-Жодного разу не увімкнені: немає
+Reachable abstract states: 49; transitions (enabled calls): 95; disabled calls: 1081; findings during execution: 0
+States by status: created 3, paid 2, preparing 14, ready 7, handedToCourier 7, delivered 7, cancelled 9
+Enabled operations: acceptAssignment 14, acceptOrder 3, cancelByOperator 21, cancelOrder 5, cancelUnpaid 2, confirmDelivery 7, markReady 7, partialRefund 8, payOrder 2, paymentConfirmed 2, paymentDeclined 3, pickUpOrder 7, rejectAssignment 14
+Never enabled: none
 
-Переходи автомата: 13; покриті досяжними викликами: 11
-  не покрито: доставлено → [*]
-  не покрито: скасовано → [*]
+Transitions of the state machine: 13; covered by reachable calls: 11
+  not covered: cancelled → [*]
+  not covered: delivered → [*]
 
-Покриття передумов (хибна в досяжному стані: усього / як єдина причина відмови):
-  оплатитиЗамовлення.П1_створено: 46 / 40
-  оплатитиЗамовлення.П2_онлайн: 7 / 1
-  платіжПідтверджено.П1_створено: 92 / 40
-  платіжПідтверджено.П2_онлайн: 14 / 1
-  платіжПідтверджено.П3_повнаСума: 49 / 2
-  платіжВідхилено.П1_створено: 92 / 46
-  платіжВідхилено.П2_причина: 49 / 3
-  скасуватиНеоплачене.П1_створено: 46 / 40
-  скасуватиНеоплачене.П2_онлайн: 7 / 1
-  прийнятиЗамовлення.П1_можнаГотувати: 46 / 46
-  прийнятиПризначення.П1_готується: 70 / 28
-  прийнятиПризначення.П2_неПризначено: 56 / 7
-  прийнятиПризначення.П3_вільний: 21 / 0   ← ніколи не єдина причина
-  відхилитиПризначення.П0_готується: 70 / 28
-  відхилитиПризначення.П1_неПризначено: 56 / 14
-  відхилитиПризначення.П2_відомийКурʼєр: 0 / 0   ← ніколи не єдина причина
-  позначитиГотовим.П1_готується: 35 / 21
-  позначитиГотовим.П2_курʼєрПризначений: 21 / 7
-  забратиЗамовлення.П1_готово: 168 / 21
-  забратиЗамовлення.П2_свійКурʼєр: 140 / 7
-  забратиЗамовлення.П3_код: 98 / 7
-  підтвердитиДоставку.П1_передано: 84 / 42
-  підтвердитиДоставку.П2_код: 49 / 7
-  скасуватиЗамовлення.П1_клієнтМожеСкасувати: 44 / 44
-  скасуватиОператором.П1_готуєтьсяАбоГотово: 56 / 28
-  скасуватиОператором.П2_причина: 49 / 21
-  частковеПовернення.П1_готується: 105 / 15
-  частковеПовернення.П2_сумаДодатна: 49 / 12
-  частковеПовернення.П3_меншеЗалишку: 91 / 20
+Precondition coverage (false in a reachable state: total / as the only reason of refusal):
+  payOrder.R1_created: 46 / 40
+  payOrder.R2_online: 7 / 1
+  paymentConfirmed.R1_created: 92 / 40
+  paymentConfirmed.R2_online: 14 / 1
+  paymentConfirmed.R3_fullAmount: 49 / 2
+  paymentDeclined.R1_created: 92 / 46
+  paymentDeclined.R2_reason: 49 / 3
+  cancelUnpaid.R1_created: 46 / 40
+  cancelUnpaid.R2_online: 7 / 1
+  acceptOrder.R1_canCook: 46 / 46
+  acceptAssignment.R1_preparing: 70 / 28
+  acceptAssignment.R2_notAssigned: 56 / 7
+  acceptAssignment.R3_free: 21 / 0   ← never the only reason
+  rejectAssignment.P0_preparing: 70 / 28
+  rejectAssignment.R1_notAssigned: 56 / 14
+  rejectAssignment.R2_knownCourier: 0 / 0   ← never the only reason
+  markReady.R1_preparing: 35 / 21
+  markReady.R2_courierAssigned: 21 / 7
+  pickUpOrder.R1_ready: 168 / 21
+  pickUpOrder.R2_ownCourier: 140 / 7
+  pickUpOrder.R3_code: 98 / 7
+  confirmDelivery.R1_handedOver: 84 / 42
+  confirmDelivery.R2_code: 49 / 7
+  cancelOrder.R1_customerMayCancel: 44 / 44
+  cancelByOperator.R1_preparingOrReady: 56 / 28
+  cancelByOperator.R2_reason: 49 / 21
+  partialRefund.R1_preparing: 105 / 15
+  partialRefund.R2_positiveAmount: 49 / 12
+  partialRefund.R3_belowRemainder: 91 / 20
 
-Увімкнені виклики без зміни абстрактного стану (операція, статус: кількість):
-  відхилитиПризначення   готується        14
-  оплатитиЗамовлення     створено         2
-  платіжВідхилено        створено         3
+Enabled calls that do not change the abstract state (operation, status: count):
+  payOrder               created          2
+  paymentDeclined        created          3
+  rejectAssignment       preparing        14
 
-Допустимі знімки простору: 28; досяжні стани (гаманець ≡ картка): 28; спільні: 28
-Досяжні, але недопустимі: немає
-Допустимі, але недосяжні:
+Valid snapshots of the space: 28; reachable states (wallet ≡ card): 28; common: 28
+Reachable but invalid: none
+Valid but unreachable:

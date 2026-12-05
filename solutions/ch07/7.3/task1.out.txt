@@ -1,79 +1,79 @@
-===== v7 (книга)
-   Простір: 1008 знімків (7 × 2 × 2 × 3 × 6 × 2); допустимих 16 (1.6 %)
-   незалежності не показано: І1_непорожнє, П1_поверненняНеБільшеОплати, Ж4_скасованеБезКурʼєра
-   П1_поверненняНеБільшеОплати порушують 168; лише його 0 ← НЕ НЕЗАЛЕЖНИЙ у просторі
-   Досяжних абстрактних станів: 25; переходів (увімкнених викликів): 47; вимкнених викликів: 478; зауважень під час виконання: 0
-   Допустимі знімки простору: 16; досяжні стани (гаманець ≡ картка): 16; спільні: 16
-   Досяжні, але недопустимі: немає
-   допустимі, але недосяжні: 0
-   різних зауважень (операція, стан, текст): 0
-===== v8a: нова операція + послаблений П3
-   Простір: 1848 знімків (7 × 2 × 2 × 3 × 11 × 2); допустимих 48 (2.6 %)
-   незалежності не показано: І1_непорожнє, Ж4_скасованеБезКурʼєра
-   П1_поверненняНеБільшеОплати порушують 336; лише його 6
-   Досяжних абстрактних станів: 49; переходів (увімкнених викликів): 95; вимкнених викликів: 1081; зауважень під час виконання: 24
-   Допустимі знімки простору: 48; досяжні стани (гаманець ≡ картка): 28; спільні: 26
-   Досяжні, але недопустимі: ('скасовано', 'картка', None, None, "[('оплата', 225), ('повернення', 100), ('повернення', 100), ('повернення', 225)]"), ('скасовано', 'картка', None, None, 'оплата+понад оплату')
-   допустимі, але недосяжні: 22
-      платежі «оплата+повернення»: готово (картка), готується (картка), доставлено (готівка), доставлено (картка), переданоКурʼєру (картка)
-      платежі «оплата+часткове»: доставлено (готівка)
-      платежі «оплата+часткове+залишок»: готово (картка), готується (картка), доставлено (готівка), доставлено (картка), переданоКурʼєру (картка), скасовано (картка)
-      платежі «оплата+часткове×2»: доставлено (готівка)
-      платежі «оплата+часткове×2+залишок»: готово (картка), готується (картка), доставлено (готівка), доставлено (картка), переданоКурʼєру (картка), скасовано (картка)
-   різних зауважень (операція, стан, текст): 24
-   зауваження: скасуватиОператором зі стану ('готово', 'гаманець', 'кр', None, 'оплата+часткове'): П1_поверненняНеБільшеОплати порушено для @з1
-   зауваження: скасуватиОператором зі стану ('готово', 'гаманець', 'кр', None, 'оплата+часткове'): П2_скасованеБезСписання порушено для @з1
-   зауваження: скасуватиОператором зі стану ('готово', 'гаманець', 'кр', None, 'оплата+часткове×2'): П1_поверненняНеБільшеОплати порушено для @з1
-   зауваження: скасуватиОператором зі стану ('готово', 'гаманець', 'кр', None, 'оплата+часткове×2'): П2_скасованеБезСписання порушено для @з1
-   зауваження: скасуватиОператором зі стану ('готово', 'картка', 'кр', None, 'оплата+часткове'): П1_поверненняНеБільшеОплати порушено для @з1
-   зауваження: скасуватиОператором зі стану ('готово', 'картка', 'кр', None, 'оплата+часткове'): П2_скасованеБезСписання порушено для @з1
-   зауваження: скасуватиОператором зі стану ('готово', 'картка', 'кр', None, 'оплата+часткове×2'): П1_поверненняНеБільшеОплати порушено для @з1
-   зауваження: скасуватиОператором зі стану ('готово', 'картка', 'кр', None, 'оплата+часткове×2'): П2_скасованеБезСписання порушено для @з1
-===== v8: скасуватиОператором повертає залишок
-   Простір: 1848 знімків (7 × 2 × 2 × 3 × 11 × 2); допустимих 48 (2.6 %)
-   незалежності не показано: І1_непорожнє, Ж4_скасованеБезКурʼєра
-   П1_поверненняНеБільшеОплати порушують 336; лише його 6
-   Досяжних абстрактних станів: 49; переходів (увімкнених викликів): 95; вимкнених викликів: 1081; зауважень під час виконання: 0
-   Допустимі знімки простору: 48; досяжні стани (гаманець ≡ картка): 28; спільні: 28
-   Досяжні, але недопустимі: немає
-   допустимі, але недосяжні: 20
-      платежі «оплата+повернення»: готово (картка), готується (картка), доставлено (готівка), доставлено (картка), переданоКурʼєру (картка)
-      платежі «оплата+часткове»: доставлено (готівка)
-      платежі «оплата+часткове+залишок»: готово (картка), готується (картка), доставлено (готівка), доставлено (картка), переданоКурʼєру (картка)
-      платежі «оплата+часткове×2»: доставлено (готівка)
-      платежі «оплата+часткове×2+залишок»: готово (картка), готується (картка), доставлено (готівка), доставлено (картка), переданоКурʼєру (картка)
-   різних зауважень (операція, стан, текст): 0
-===== v9: v8 + Ж10, Ж11 (кандидати з недосяжних станів)
-   Простір: 1848 знімків (7 × 2 × 2 × 3 × 11 × 2); допустимих 28 (1.5 %)
-   незалежності не показано: І1_непорожнє, П1_поверненняНеБільшеОплати, Ж4_скасованеБезКурʼєра
-   П1_поверненняНеБільшеОплати порушують 336; лише його 0 ← НЕ НЕЗАЛЕЖНИЙ у просторі
-   Досяжних абстрактних станів: 49; переходів (увімкнених викликів): 95; вимкнених викликів: 1081; зауважень під час виконання: 0
-   Допустимі знімки простору: 28; досяжні стани (гаманець ≡ картка): 28; спільні: 28
-   Досяжні, але недопустимі: немає
-   допустимі, але недосяжні: 0
-   різних зауважень (операція, стан, текст): 0
-нові досяжні стани v8 порівняно з v7: 24
-   ('готово', 'гаманець', 'кр', None, 'оплата+часткове')
-   ('готово', 'гаманець', 'кр', None, 'оплата+часткове×2')
-   ('готово', 'картка', 'кр', None, 'оплата+часткове')
-   ('готово', 'картка', 'кр', None, 'оплата+часткове×2')
-   ('готується', 'гаманець', 'кр', None, 'оплата+часткове')
-   ('готується', 'гаманець', 'кр', None, 'оплата+часткове×2')
-   ('готується', 'гаманець', None, None, 'оплата+часткове')
-   ('готується', 'гаманець', None, None, 'оплата+часткове×2')
-   ('готується', 'картка', 'кр', None, 'оплата+часткове')
-   ('готується', 'картка', 'кр', None, 'оплата+часткове×2')
-   ('готується', 'картка', None, None, 'оплата+часткове')
-   ('готується', 'картка', None, None, 'оплата+часткове×2')
-   ('доставлено', 'гаманець', 'кр', 'є', 'оплата+часткове')
-   ('доставлено', 'гаманець', 'кр', 'є', 'оплата+часткове×2')
-   ('доставлено', 'картка', 'кр', 'є', 'оплата+часткове')
-   ('доставлено', 'картка', 'кр', 'є', 'оплата+часткове×2')
-   ('переданоКурʼєру', 'гаманець', 'кр', None, 'оплата+часткове')
-   ('переданоКурʼєру', 'гаманець', 'кр', None, 'оплата+часткове×2')
-   ('переданоКурʼєру', 'картка', 'кр', None, 'оплата+часткове')
-   ('переданоКурʼєру', 'картка', 'кр', None, 'оплата+часткове×2')
-   ('скасовано', 'гаманець', None, None, 'оплата+часткове+залишок')
-   ('скасовано', 'гаманець', None, None, 'оплата+часткове×2+залишок')
-   ('скасовано', 'картка', None, None, 'оплата+часткове+залишок')
-   ('скасовано', 'картка', None, None, 'оплата+часткове×2+залишок')
+===== v7 (book)
+   Space: 1008 snapshots (7 × 2 × 2 × 3 × 6 × 2); valid 16 (1.6 %)
+   independence not shown: I1_notEmpty, P1_refundNotAbovePayment, G4_cancelledWithoutCourier
+   P1_refundNotAbovePayment violate 168; only it 0 ← NOT INDEPENDENT in the space
+   Reachable abstract states: 25; transitions (enabled calls): 47; disabled calls: 478; findings during execution: 0
+   Valid snapshots of the space: 16; reachable states (wallet ≡ card): 16; common: 16
+   Reachable but invalid: none
+   valid but unreachable: 0
+   distinct findings (operation, state, text): 0
+===== v8a: new operation + weakened P3
+   Space: 1848 snapshots (7 × 2 × 2 × 3 × 11 × 2); valid 48 (2.6 %)
+   independence not shown: I1_notEmpty, G4_cancelledWithoutCourier
+   P1_refundNotAbovePayment violate 336; only it 6
+   Reachable abstract states: 49; transitions (enabled calls): 95; disabled calls: 1081; findings during execution: 24
+   Valid snapshots of the space: 48; reachable states (wallet ≡ card): 28; common: 26
+   Reachable but invalid: ('cancelled', 'card', None, None, "[('payment', 225), ('refund', 100), ('refund', 100), ('refund', 225)]"), ('cancelled', 'card', None, None, 'payment+above payment')
+   valid but unreachable: 22
+      payments "payment+partial": delivered (cash)
+      payments "payment+partial+remainder": cancelled (card), delivered (card), delivered (cash), handedToCourier (card), preparing (card), ready (card)
+      payments "payment+partial×2": delivered (cash)
+      payments "payment+partial×2+remainder": cancelled (card), delivered (card), delivered (cash), handedToCourier (card), preparing (card), ready (card)
+      payments "payment+refund": delivered (card), delivered (cash), handedToCourier (card), preparing (card), ready (card)
+   distinct findings (operation, state, text): 24
+   finding: cancelByOperator from state ('preparing', 'card', 'cr', None, 'payment+partial'): P1_refundNotAbovePayment violated for @o1
+   finding: cancelByOperator from state ('preparing', 'card', 'cr', None, 'payment+partial'): P2_cancelledWithoutCharge violated for @o1
+   finding: cancelByOperator from state ('preparing', 'card', 'cr', None, 'payment+partial×2'): P1_refundNotAbovePayment violated for @o1
+   finding: cancelByOperator from state ('preparing', 'card', 'cr', None, 'payment+partial×2'): P2_cancelledWithoutCharge violated for @o1
+   finding: cancelByOperator from state ('preparing', 'card', None, None, 'payment+partial'): P1_refundNotAbovePayment violated for @o1
+   finding: cancelByOperator from state ('preparing', 'card', None, None, 'payment+partial'): P2_cancelledWithoutCharge violated for @o1
+   finding: cancelByOperator from state ('preparing', 'card', None, None, 'payment+partial×2'): P1_refundNotAbovePayment violated for @o1
+   finding: cancelByOperator from state ('preparing', 'card', None, None, 'payment+partial×2'): P2_cancelledWithoutCharge violated for @o1
+===== v8: cancelByOperator refunds the remainder
+   Space: 1848 snapshots (7 × 2 × 2 × 3 × 11 × 2); valid 48 (2.6 %)
+   independence not shown: I1_notEmpty, G4_cancelledWithoutCourier
+   P1_refundNotAbovePayment violate 336; only it 6
+   Reachable abstract states: 49; transitions (enabled calls): 95; disabled calls: 1081; findings during execution: 0
+   Valid snapshots of the space: 48; reachable states (wallet ≡ card): 28; common: 28
+   Reachable but invalid: none
+   valid but unreachable: 20
+      payments "payment+partial": delivered (cash)
+      payments "payment+partial+remainder": delivered (card), delivered (cash), handedToCourier (card), preparing (card), ready (card)
+      payments "payment+partial×2": delivered (cash)
+      payments "payment+partial×2+remainder": delivered (card), delivered (cash), handedToCourier (card), preparing (card), ready (card)
+      payments "payment+refund": delivered (card), delivered (cash), handedToCourier (card), preparing (card), ready (card)
+   distinct findings (operation, state, text): 0
+===== v9: v8 + G10, G11 (candidates from unreachable states)
+   Space: 1848 snapshots (7 × 2 × 2 × 3 × 11 × 2); valid 28 (1.5 %)
+   independence not shown: I1_notEmpty, P1_refundNotAbovePayment, G4_cancelledWithoutCourier
+   P1_refundNotAbovePayment violate 336; only it 0 ← NOT INDEPENDENT in the space
+   Reachable abstract states: 49; transitions (enabled calls): 95; disabled calls: 1081; findings during execution: 0
+   Valid snapshots of the space: 28; reachable states (wallet ≡ card): 28; common: 28
+   Reachable but invalid: none
+   valid but unreachable: 0
+   distinct findings (operation, state, text): 0
+new reachable states of v8 compared with v7: 24
+   ('cancelled', 'card', None, None, 'payment+partial+remainder')
+   ('cancelled', 'card', None, None, 'payment+partial×2+remainder')
+   ('cancelled', 'wallet', None, None, 'payment+partial+remainder')
+   ('cancelled', 'wallet', None, None, 'payment+partial×2+remainder')
+   ('delivered', 'card', 'cr', 'yes', 'payment+partial')
+   ('delivered', 'card', 'cr', 'yes', 'payment+partial×2')
+   ('delivered', 'wallet', 'cr', 'yes', 'payment+partial')
+   ('delivered', 'wallet', 'cr', 'yes', 'payment+partial×2')
+   ('handedToCourier', 'card', 'cr', None, 'payment+partial')
+   ('handedToCourier', 'card', 'cr', None, 'payment+partial×2')
+   ('handedToCourier', 'wallet', 'cr', None, 'payment+partial')
+   ('handedToCourier', 'wallet', 'cr', None, 'payment+partial×2')
+   ('preparing', 'card', 'cr', None, 'payment+partial')
+   ('preparing', 'card', 'cr', None, 'payment+partial×2')
+   ('preparing', 'card', None, None, 'payment+partial')
+   ('preparing', 'card', None, None, 'payment+partial×2')
+   ('preparing', 'wallet', 'cr', None, 'payment+partial')
+   ('preparing', 'wallet', 'cr', None, 'payment+partial×2')
+   ('preparing', 'wallet', None, None, 'payment+partial')
+   ('preparing', 'wallet', None, None, 'payment+partial×2')
+   ('ready', 'card', 'cr', None, 'payment+partial')
+   ('ready', 'card', 'cr', None, 'payment+partial×2')
+   ('ready', 'wallet', 'cr', None, 'payment+partial')
+   ('ready', 'wallet', 'cr', None, 'payment+partial×2')

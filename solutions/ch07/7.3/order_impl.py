@@ -1,13 +1,13 @@
-"""Завдання 7.3-4. Реалізація класу «Замовлення» з твердженнями з контрактів v6 та інваріантів Ж1–Ж9.
+"""Exercise 7.3-4. An implementation of the class "Order" with assertions from contracts v6 and invariants G1–G9.
 
-Реалізовано лише операції прийнятиЗамовлення, прийнятиПризначення, скасуватиОператором. Відмова за
-передумовою — звичайна поведінка (виняток Відмова), а порушення постумови, рамки чи інваріанта — вада
-реалізації (виняток Порушення). Прапорець assertions вимикає перевірку тверджень, не передумов.
+Only the operations acceptOrder, acceptAssignment, cancelByOperator are implemented. A refusal by a precondition
+is normal behaviour (exception Refusal), while a violation of a postcondition, frame or invariant is an
+implementation defect (exception Violation). The assertions flag switches off the assertion checks, not the preconditions.
 """
 import copy
 import functools
 
-ACTIVE = ("готується", "готово", "переданоКурʼєру", "доставлено")
+ACTIVE = ("preparing", "ready", "handedToCourier", "delivered")
 
 
 class Refusal(Exception):
@@ -44,99 +44,99 @@ class Payment:
 
 
 class Order:
-    total, currency, seller_address, created = 225, "UAH", "Хрещатик, 10", 720     # час — у хвилинах доби
+    total, currency, seller_address, created = 225, "UAH", "Khreshchatyk, 10", 720     # time is in minutes of the day
 
-    def __init__(self, method, status="створено", assertions=True, defect=None, extra=False):
+    def __init__(self, method, status="created", assertions=True, defect=None, extra=False):
         self.extra = extra
         self.method, self.status = method, status
         self.assertions, self.defect = assertions, defect
-        self.delivery = Delivery("Січових Стрільців, 21", self.created + 45)
+        self.delivery = Delivery("Sichovykh Striltsiv, 21", self.created + 45)
         self.payments = []
         self.now = self.created + 15
 
-    # ---------------------------------------------------------------- твердження
+    # ---------------------------------------------------------------- assertions
     def state(self):
-        """Усе спостережуване — для перевірки рамки."""
-        return {"статус": self.status, "спосіб": self.method, "адреса": self.delivery.address,
-                "плановийЧас": self.delivery.planned, "фактичнийЧас": self.delivery.actual,
-                "курʼєр": self.delivery.courier.name if self.delivery.courier else None,
-                "платежі": [(p.kind, p.amount, p.currency, p.time) for p in self.payments],
-                "сума": self.total}
+        """Everything observable — for the frame check."""
+        return {"status": self.status, "method": self.method, "address": self.delivery.address,
+                "plannedTime": self.delivery.planned, "actualTime": self.delivery.actual,
+                "courier": self.delivery.courier.name if self.delivery.courier else None,
+                "payments": [(p.kind, p.amount, p.currency, p.time) for p in self.payments],
+                "total": self.total}
 
     def sum_of(self, kind):
         return sum(p.amount for p in self.payments if p.kind == kind)
 
     def invariants(self):
         status, courier, done = self.status, self.delivery.courier, self.delivery.actual
-        online = self.method != "готівка"
+        online = self.method != "cash"
         rules = {
-            "Ж1": status not in ("готово", "переданоКурʼєру", "доставлено") or courier is not None,
-            "Ж2": status != "доставлено" or done is not None,
-            "Ж3": done is None or status == "доставлено",
-            "Ж4": status != "скасовано" or courier is None,
-            "Ж5": not (online and status not in ("створено", "скасовано")) or self.sum_of("оплата") == self.total,
-            "Ж6": not (not online and status == "доставлено") or self.sum_of("оплата") == self.total,
-            "Ж7": courier is None or status in ACTIVE,
-            "Ж8": status != "створено" or not self.payments,
-            "Ж9": status != "оплачено" or online,
+            "G1": status not in ("ready", "handedToCourier", "delivered") or courier is not None,
+            "G2": status != "delivered" or done is not None,
+            "G3": done is None or status == "delivered",
+            "G4": status != "cancelled" or courier is None,
+            "G5": not (online and status not in ("created", "cancelled")) or self.sum_of("payment") == self.total,
+            "G6": not (not online and status == "delivered") or self.sum_of("payment") == self.total,
+            "G7": courier is None or status in ACTIVE,
+            "G8": status != "created" or not self.payments,
+            "G9": status != "paid" or online,
         }
-        if self.extra:                       # понад завдання: правила, яких бракує для вад В2 і В3
-            rules["кратність Платіж.час"] = all(p.time is not None for p in self.payments)
-            rules["В7"] = all(p.currency == self.currency for p in self.payments)
+        if self.extra:                       # beyond the exercise: rules missing for defects F2 and F3
+            rules["multiplicity Payment.time"] = all(p.time is not None for p in self.payments)
+            rules["B7"] = all(p.currency == self.currency for p in self.payments)
         return [name for name, holds in rules.items() if not holds]
 
     def check(self, label, holds):
         if self.assertions and not holds:
             raise Violation(label)
 
-    # ---------------------------------------------------------------- операції
+    # ---------------------------------------------------------------- operations
     def accept(self):
-        if not (self.status == "оплачено" or (self.status == "створено" and self.method == "готівка")):
-            raise Refusal("П1_можнаГотувати")
+        if not (self.status == "paid" or (self.status == "created" and self.method == "cash")):
+            raise Refusal("R1_canCook")
         before = self.state()
-        self.status = "готується"
-        self.check("постумова Q1_готується", self.status == "готується")
-        self.check("постумова Q2_безКурʼєра", self.delivery.courier is None)
-        self.after(before, {"статус"})
+        self.status = "preparing"
+        self.check("postcondition Q1_preparing", self.status == "preparing")
+        self.check("postcondition Q2_noCourier", self.delivery.courier is None)
+        self.after(before, {"status"})
 
     def assign(self, courier):
-        if self.status != "готується":
-            raise Refusal("П1_готується")
+        if self.status != "preparing":
+            raise Refusal("R1_preparing")
         if self.delivery.courier is not None:
-            raise Refusal("П2_неПризначено")
+            raise Refusal("R2_notAssigned")
         if any(d.actual is None for d in courier.deliveries):
-            raise Refusal("П3_вільний")
+            raise Refusal("R3_free")
         before = self.state()
         self.delivery.assign(courier)
-        self.check("постумова Q1_призначено", self.delivery.courier is courier)
-        self.check("постумова Q2_одинАктивний", sum(d.actual is None for d in courier.deliveries) == 1)
-        self.after(before, {"курʼєр"})
+        self.check("postcondition Q1_assigned", self.delivery.courier is courier)
+        self.check("postcondition Q2_oneActive", sum(d.actual is None for d in courier.deliveries) == 1)
+        self.after(before, {"courier"})
 
     def cancel_by_operator(self, reason):
-        if self.status not in ("готується", "готово"):
-            raise Refusal("П1_готуєтьсяАбоГотово")
+        if self.status not in ("preparing", "ready"):
+            raise Refusal("R1_preparingOrReady")
         if not reason:
-            raise Refusal("П2_причина")
+            raise Refusal("R2_reason")
         before = self.state()
         if self.payments:
             amount, currency, time = self.total, self.currency, self.now
-            if self.defect == "В2":
-                time = None                           # платіж без часу
-            if self.defect == "В3":
-                currency = "EUR"                      # хибна валюта
-            if self.defect == "В3а":
-                amount -= 1                           # на 1 грн менше
-            self.payments.append(Payment("повернення", amount, currency, time))
-        if self.defect == "В1":
-            self.delivery.address = self.seller_address      # побічна зміна
+            if self.defect == "F2":
+                time = None                           # a payment without time
+            if self.defect == "F3":
+                currency = "EUR"                      # wrong currency
+            if self.defect == "F3a":
+                amount -= 1                           # 1 UAH less
+            self.payments.append(Payment("refund", amount, currency, time))
+        if self.defect == "F1":
+            self.delivery.address = self.seller_address      # side effect
         self.delivery.release()
-        self.status = "скасовано"
-        self.check("постумова Q1_скасовано", self.status == "скасовано")
-        self.check("постумова Q2_курʼєраЗвільнено", self.delivery.courier is None)
-        self.after(before, {"платежі", "курʼєр", "статус"})
+        self.status = "cancelled"
+        self.check("postcondition Q1_cancelled", self.status == "cancelled")
+        self.check("postcondition Q2_courierReleased", self.delivery.courier is None)
+        self.after(before, {"payments", "courier", "status"})
 
     def after(self, before, frame):
         changed = {key for key, value in self.state().items() if before[key] != value}
-        self.check("рамка: змінено " + ", ".join(sorted(changed - frame)), not changed - frame)
+        self.check("frame: changed " + ", ".join(sorted(changed - frame)), not changed - frame)
         broken = self.invariants()
-        self.check("інваріанти " + ", ".join(broken), not broken)
+        self.check("invariants " + ", ".join(broken), not broken)
