@@ -1,30 +1,131 @@
-діяльність ВиконанняЗамовлення; контекст Замовлення
-вузол початковий початковий
-вузол створено дія "Створити замовлення"
-вузол оплачено дія "Оплатити замовлення"
-вузол готується дія "Перейти до приготування"
-вузол готово дія "Позначити як готове"
-вузол переданоКурʼєру дія "Передати курʼєру"
-вузол доставлено дія "Доставити замовлення"
-вузол скасовано дія "Скасувати замовлення"
-вузол таймАут рішення "Тайм-аут оплати"
-вузол обʼєкт обʼєкт "Замовлення [стан]"
-вузол фінальний фінальний
-доріжка Замовлення: початковий, створено, оплачено, готується, готово, переданоКурʼєру, доставлено, скасовано, таймАут, фінальний
-доріжка Система: обʼєкт, таймАут, фінальний
-потік початковий -> створено
-потік створено -> оплачено
-потік оплачено -> готується
-потік готується -> готово
-потік готово -> переданоКурʼєру
-потік переданоКурʼєру -> доставлено
-потік доставлено -> фінальний
-потік оплачено -> таймАут [таймАут = 15 хв]
-потік таймАут -> скасовано
-потік скасовано -> фінальний
-потік створено -> скасовано [спосібОплати = гаманець]
-потік скасовано -> фінальний
-потік оплачено -> скасовано [спосібОплати = готівка]
-потік скасовано -> фінальний
-потік оплачено -> скасовано [спосібОплати = картка]
-потік скасовано -> фінальний
+activity OrderFulfilment; context Order
+node s initial
+node c1 action "Choose to place order"
+node d1 decision
+node a1 action "Show order contents, amount, default delivery address"
+node a2 action "Customer confirms contents, address, checkout"
+node d2 decision
+node a3 action "Check order amount >= merchant minimum"
+node a4 action "Create order in 'created' state, reserve products"
+node a5 action "Show order number, offer to pay (UC2)"
+node d3 decision
+node a6 action "Customer changes order contents or address"
+node a7 action "Reject checkout"
+node a8 action "Show merchant minimum amount"
+node f1 final
+node a9 action "Customer chooses to pay, selects payment method"
+node a10 action "Pass amount and order number to payment provider"
+node d4 decision
+node a11 action "Payment confirmed"
+node a12 action "Move order to 'paid' state, notify merchant"
+node a13 action "Show payment confirmation"
+node a14 action "Show reason for payment refusal"
+node d5 timeEvent "after(15 min)"
+node a15 action "Cancel order, release product reservation"
+node f2 final
+node a16 action "Merchant accepts order (UC6)"
+node a17 action "Request distances from merchant to free couriers"
+node d6 decision
+node a18 action "No free couriers"
+node a19 action "Repeat search in 2 min"
+node a20 action "Offer order to nearest free courier"
+node a21 action "Courier accepts assignment"
+node a22 action "Attach courier to delivery"
+node a23 action "Courier informs customer of arrival"
+node a24 action "Customer shows order code"
+node a25 action "Courier passes order code to system (UC11)"
+node d7 decision
+node a26 action "Compare code with order code"
+node a27 action "Inform courier of code mismatch"
+node a28 action "Customer not at address"
+node a29 action "Informs support operator of delivery impossibility"
+node f3 final
+node a30 action "Confirm delivery"
+node a31 action "Record actual delivery time, move to 'delivered' state"
+node a32 action "Customer chooses to cancel order"
+node d8 decision
+node a33 action "Check if cancellation allowed"
+node a34 action "Inform customer order is being cooked, cancel via support"
+node a35 action "Customer confirms cancellation"
+node a36 action "Move order to 'cancelled' state, release reservation"
+node a37 action "Return money to customer (UC13)"
+node d9 decision
+node a38 action "Merchant has accepted order"
+node a39 action "Accrue merchant compensation, release courier, move to 'cancelled'"
+node a40 action "Merchant marks order ready"
+node a41 action "Move order to 'ready' state, inform courier"
+node d10 decision
+node a42 action "Courier picked up before ready"
+node a43 action "Defer courier confirmation until 'ready' state"
+node a44 action "Move to 'handedToCourier' state"
+node f4 final
+lane Customer: s, c1, a2, a6, a32, a35
+lane System: d1, a1, a3, a4, a5, d2, d3, a7, a8, a9, a10, d4, a11, a12, a13, a14, d5, a15, a16, a17, d6, a18, a19, a20, a21, a22, a23, a24, a25, d7, a26, a27, a28, a29, a30, a31, a33, a34, a36, a37, d8, a38, a39, a40, a41, d10, a42, a43, a44
+lane Merchant: a16, a40
+lane Courier: a21, a23, a25, a30
+lane SupportOperator: a34, a39
+lane PaymentProvider: a11, a14
+lane TimeEvent: d5
+flow s -> c1
+flow c1 -> d1
+flow d1 -> a1
+flow a1 -> d2
+flow d2 -> a2
+flow a2 -> d3
+flow d3 -> a3
+flow a3 -> a4
+flow a4 -> a5
+flow a5 -> d1
+flow d1 -> a6
+flow a6 -> a1
+flow a1 -> a7
+flow a7 -> a8
+flow a8 -> a1
+flow a1 -> a9
+flow a9 -> a10
+flow a10 -> d4
+flow d4 -> a11
+flow a11 -> a12
+flow a12 -> a13
+flow d4 -> a14
+flow a14 -> a9
+flow a1 -> d5
+flow d5 -> a15
+flow a15 -> f2
+flow a16 -> a17
+flow a17 -> d6
+flow d6 -> a18
+flow a18 -> a19
+flow a19 -> a17
+flow a17 -> a20
+flow a20 -> a21
+flow a21 -> a22
+flow a22 -> a40
+flow a23 -> a24
+flow a24 -> a25
+flow a25 -> d7
+flow d7 -> a26
+flow a26 -> a30
+flow a26 -> a27
+flow a27 -> a23
+flow a23 -> a28
+flow a28 -> a29
+flow a29 -> f3
+flow a30 -> a31
+flow a32 -> d8
+flow d8 -> a33
+flow a33 -> a34
+flow a34 -> a32
+flow a33 -> a35
+flow a35 -> a36
+flow a36 -> a37
+flow a37 -> f1
+flow a38 -> a39
+flow a39 -> a36
+flow a40 -> a41
+flow a41 -> a44
+flow a44 -> f4
+flow a40 -> d10
+flow d10 -> a42
+flow a42 -> a43
+flow a43 -> a41

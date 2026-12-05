@@ -1,287 +1,96 @@
-```act
-діяльність ВиконанняЗамовлення; контекст Замовлення
-вузол start початковий
-вузол create дія "Створити замовлення"
-вузол checkMinSum дія "Перевірити мінімальну суму"
-вузол reserve дія "Резервувати товари"
-вузол showOrder дія "Показати номер замовлення"
-вузол pay дія "Обрати спосіб оплати"
-вузол processPayment дія "Обробити оплату"
-вузол paymentFailed дія "Платіж відхилено"
-вузол paymentTimeout подіяЧасу "Тайм-аут оплати (15 хв)"
-вузол cancel дія "Скасувати замовлення"
-вузол prepare дія "Готувати замовлення"
-вузол assignCourier дія "Призначити курʼєра"
-вузол ready дія "Позначити замовлення готовим"
-вузол deliver дія "Передати курʼєру"
-вузол confirmDelivery дія "Підтвердити доставку"
-вузол delivered дія "Завершити доставку"
-вузол cancelByTimeout дія "Скасувати через тайм-аут"
-вузол canceled фінальний
-вузол paid фінальний
-вузол prepared фінальний
-вузол readyState фінальний
-вузол deliveredState фінальний
-вузол canceledByUser фінальний
-вузол canceledBySystem фінальний
-вузол canceledBySupport фінальний
-вузол canceledByTimeout фінальний
-вузол canceledBySupport2 фінальний
-вузол refund дія "Повернути кошти"
-вузол refundDone фінальний
-вузол assignCourier2 дія "Призначити курʼєра (UC3)"
-вузол confirmCourier дія "Курʼєр підтвердив"
-вузол confirmDelivery2 дія "Підтвердити доставку (UC4)"
-вузол confirmDeliveryDone фінальний
-вузол deliverToCourier дія "Передати курʼєру"
-вузол deliverToCourierDone фінальний
-вузол checkCode дія "Перевірити код"
-вузол cashPayment дія "Отримати готівку"
-вузол cashPaymentDone фінальний
-вузол refundDone2 фінальний
-вузол refundDone3 фінальний
-вузол refundDone4 фінальний
-вузол refundDone5 фінальний
-вузол refundDone6 фінальний
-вузол refundDone7 фінальний
-вузол refundDone8 фінальний
-вузол refundDone9 фінальний
-вузол refundDone10 фінальний
-вузол refundDone11 фінальний
-вузол refundDone12 фінальний
-вузол refundDone13 фінальний
-вузол refundDone14 фінальний
-вузол refundDone15 фінальний
-вузол refundDone16 фінальний
-вузол refundDone17 фінальний
-вузол refundDone18 фінальний
-вузол refundDone19 фінальний
-вузол refundDone20 фінальний
-вузол refundDone21 фінальний
-вузол refundDone22 фінальний
-вузол refundDone23 фінальний
-вузол refundDone24 фінальний
-вузол refundDone25 фінальний
-вузол refundDone26 фінальний
-вузол refundDone27 фінальний
-вузол refundDone28 фінальний
-вузол refundDone29 фінальний
-вузол refundDone30 фінальний
-вузол refundDone31 фінальний
-вузол refundDone32 фінальний
-вузол refundDone33 фінальний
-вузол refundDone34 фінальний
-вузол refundDone35 фінальний
-вузол refundDone36 фінальний
-вузол refundDone37 фінальний
-вузол refundDone38 фінальний
-вузол refundDone39 фінальний
-вузол refundDone40 фінальний
-вузол refundDone41 фінальний
-вузол refundDone42 фінальний
-вузол refundDone43 фінальний
-вузол refundDone44 фінальний
-вузол refundDone45 фінальний
-вузол refundDone46 фінальний
-вузол refundDone47 фінальний
-вузол refundDone48 фінальний
-вузол refundDone49 фінальний
-вузол refundDone50 фінальний
-вузол refundDone51 фінальний
-вузол refundDone52 фінальний
-вузол refundDone53 фінальний
-вузол refundDone54 фінальний
-вузол refundDone55 фінальний
-вузол refundDone56 фінальний
-вузол refundDone57 фінальний
-вузол refundDone58 фінальний
-вузол refundDone59 фінальний
-вузол refundDone60 фінальний
-вузол refundDone61 фінальний
-вузол refundDone62 фінальний
-вузол refundDone63 фінальний
-вузол refundDone64 фінальний
-вузол refundDone65 фінальний
-вузол refundDone66 фінальний
-вузол refundDone67 фінальний
-вузол refundDone68 фінальний
-вузол refundDone69 фінальний
-вузол refundDone70 фінальний
-вузол refundDone71 фінальний
-вузол refundDone72 фінальний
-вузол refundDone73 фінальний
-вузол refundDone74 фінальний
-вузол refundDone75 фінальний
-вузол refundDone76 фінальний
-вузол refundDone77 фінальний
-вузол refundDone78 фінальний
-вузол refundDone79 фінальний
-вузол refundDone80 фінальний
-вузол refundDone81 фінальний
-вузол refundDone82 фінальний
-вузол refundDone83 фінальний
-вузол refundDone84 фінальний
-вузол refundDone85 фінальний
-вузол refundDone86 фінальний
-вузол refundDone87 фінальний
-вузол refundDone88 фінальний
-вузол refundDone89 фінальний
-вузол refundDone90 фінальний
-вузол refundDone91 фінальний
-вузол refundDone92 фінальний
-вузол refundDone93 фінальний
-вузол refundDone94 фінальний
-вузол refundDone95 фінальний
-вузол refundDone96 фінальний
-вузол refundDone97 фінальний
-вузол refundDone98 фінальний
-вузол refundDone99 фінальний
-вузол refundDone100 фінальний
-вузол refundDone101 фінальний
-вузол refundDone102 фінальний
-вузол refundDone103 фінальний
-вузол refundDone104 фінальний
-вузол refundDone105 фінальний
-вузол refundDone106 фінальний
-вузол refundDone107 фінальний
-вузол refundDone108 фінальний
-вузол refundDone109 фінальний
-вузол refundDone110 фінальний
-вузол refundDone111 фінальний
-вузол refundDone112 фінальний
-вузол refundDone113 фінальний
-вузол refundDone114 фінальний
-вузол refundDone115 фінальний
-вузол refundDone116 фінальний
-вузол refundDone117 фінальний
-вузол refundDone118 фінальний
-вузол refundDone119 фінальний
-вузол refundDone120 фінальний
-вузол refundDone121 фінальний
-вузол refundDone122 фінальний
-вузол refundDone123 фінальний
-вузол refundDone124 фінальний
-вузол refundDone125 фінальний
-вузол refundDone126 фінальний
-вузол refundDone127 фінальний
-вузол refundDone128 фінальний
-вузол refundDone129 фінальний
-вузол refundDone130 фінальний
-вузол refundDone131 фінальний
-вузол refundDone132 фінальний
-вузол refundDone133 фінальний
-вузол refundDone134 фінальний
-вузол refundDone135 фінальний
-вузол refundDone136 фінальний
-вузол refundDone137 фінальний
-вузол refundDone138 фінальний
-вузол refundDone139 фінальний
-вузол refundDone140 фінальний
-вузол refundDone141 фінальний
-вузол refundDone142 фінальний
-вузол refundDone143 фінальний
-вузол refundDone144 фінальний
-вузол refundDone145 фінальний
-вузол refundDone146 фінальний
-вузол refundDone147 фінальний
-вузол refundDone148 фінальний
-вузол refundDone149 фінальний
-вузол refundDone150 фінальний
-вузол refundDone151 фінальний
-вузол refundDone152 фінальний
-вузол refundDone153 фінальний
-вузол refundDone154 фінальний
-вузол refundDone155 фінальний
-вузол refundDone156 фінальний
-вузол refundDone157 фінальний
-вузол refundDone158 фінальний
-вузол refundDone159 фінальний
-вузол refundDone160 фінальний
-вузол refundDone161 фінальний
-вузол refundDone162 фінальний
-вузол refundDone163 фінальний
-вузол refundDone164 фінальний
-вузол refundDone165 фінальний
-вузол refundDone166 фінальний
-вузол refundDone167 фінальний
-вузол refundDone168 фінальний
-вузол refundDone169 фінальний
-вузол refundDone170 фінальний
-вузол refundDone171 фінальний
-вузол refundDone172 фінальний
-вузол refundDone173 фінальний
-вузол refundDone174 фінальний
-вузол refundDone175 фінальний
-вузол refundDone176 фінальний
-вузол refundDone177 фінальний
-вузол refundDone178 фінальний
-вузол refundDone179 фінальний
-вузол refundDone180 фінальний
-вузол refundDone181 фінальний
-вузол refundDone182 фінальний
-вузол refundDone183 фінальний
-вузол refundDone184 фінальний
-вузол refundDone185 фінальний
-вузол refundDone186 фінальний
-вузол refundDone187 фінальний
-вузол refundDone188 фінальний
-вузол refundDone189 фінальний
-вузол refundDone190 фінальний
-вузол refundDone191 фінальний
-вузол refundDone192 фінальний
-вузол refundDone193 фінальний
-вузол refundDone194 фінальний
-вузол refundDone195 фінальний
-вузол refundDone196 фінальний
-вузол refundDone197 фінальний
-вузол refundDone198 фінальний
-вузол refundDone199 фінальний
-вузол refundDone200 фінальний
-вузол refundDone201 фінальний
-вузол refundDone202 фінальний
-вузол refundDone203 фінальний
-вузол refundDone204 фінальний
-вузол refundDone205 фінальний
-вузол refundDone206 фінальний
-вузол refundDone207 фінальний
-вузол refundDone208 фінальний
-вузол refundDone209 фінальний
-вузол refundDone210 фінальний
-вузол refundDone211 фінальний
-вузол refundDone212 фінальний
-вузол refundDone213 фінальний
-вузол refundDone214 фінальний
-вузол refundDone215 фінальний
-вузол refundDone216 фінальний
-вузол refundDone217 фінальний
-вузол refundDone218 фінальний
-вузол refundDone219 фінальний
-вузол refundDone220 фінальний
-вузол refundDone221 фінальний
-вузол refundDone222 фінальний
-вузол refundDone223 фінальний
-вузол refundDone224 фінальний
-вузол refundDone225 фінальний
-вузол refundDone226 фінальний
-вузол refundDone227 фінальний
-вузол refundDone228 фінальний
-вузол refundDone229 фінальний
-вузол refundDone230 фінальний
-вузол refundDone231 фінальний
-вузол refundDone232 фінальний
-вузол refundDone233 фінальний
-вузол refundDone234 фінальний
-вузол refundDone235 фінальний
-вузол refundDone236 фінальний
-вузол refundDone237 фінальний
-вузол refundDone238 фінальний
-вузол refundDone239 фінальний
-вузол refundDone240 фінальний
-вузол refundDone241 фінальний
-вузол refundDone242 фінальний
-вузол refundDone243 фінальний
-вузол refundDone244 фінальний
-вузол refundDone245 фінальний
-вузол refundDone246 фінальний
-вузол refundDone247 фінальний
-вузол refundDone
+activity OrderFulfilment; context Order
+node s initial
+node c1 action "Choose to place order"
+node o1 object "Order [created]"
+node c2 action "Show order contents, amount, delivery address"
+node c3 action "Confirm contents, address, checkout"
+node v1 action "Check order amount >= merchant minimum"
+node o2 object "Order [created]"
+node p1 action "Create order, reserve products"
+node p2 action "Show order number, offer to pay"
+node c4 action "Choose payment method"
+node p3 action "Pass amount and order to payment provider"
+node p4 action "Move order to 'paid' state, notify merchant"
+node p5 action "Show payment confirmation"
+node t1 timeEvent "15 min timeout"
+node c5 action "Cancel order, release reservation"
+node o3 object "Order [paid]"
+node c6 action "Assign courier"
+node o4 object "Order [preparing]"
+node c7 action "Request courier distances"
+node c8 action "Offer order to nearest courier"
+node c9 action "Courier accepts assignment"
+node o5 object "Order [preparing]"
+node c10 action "Inform customer about arrival"
+node c11 action "Customer shows order code"
+node c12 action "Courier passes code to system"
+node v2 decision
+node c13 action "Compare code with order code"
+node c14 action "Confirm delivery"
+node o6 object "Order [delivered]"
+node c15 action "Record delivery time"
+node c16 action "Customer chooses to cancel order"
+node v3 decision
+node c17 action "Check if cancellation allowed"
+node c18 action "Move order to 'cancelled' state, release reservation"
+node c19 action "Return money to customer"
+node o7 object "Order [cancelled]"
+node c20 action "Mark order ready"
+node o8 object "Order [ready]"
+node c21 action "Inform courier order is ready"
+node c22 action "Hand order to courier"
+node o9 object "Order [handedToCourier]"
+node f final
+lane Customer: s, c1, c3, c4, c16, c11, f
+lane System: c2, v1, p1, p2, p3, p4, p5, t1, c5, c6, c7, c8, c9, c12, v2, c13, c14, c15, v3, c17, c18, c19, c20, c21, c22
+lane Merchant: v1, c6, c20
+lane Courier: c10, c9, c14
+lane SupportOperator: c17, c18, c19
+flow s -> c1
+flow c1 -> c2
+flow c2 -> c3
+flow c3 -> v1
+flow v1 -> p1 [order.amount >= merchant.minimumAmount]
+flow v1 -> c3 [else]
+flow p1 -> o1
+flow o1 -> p2
+flow p2 -> c4
+flow c4 -> p3
+flow p3 -> p4
+flow p4 -> o3
+flow o3 -> p5
+flow p5 -> f
+flow o1 -> t1
+flow t1 -> c5
+flow c5 -> o7
+flow o7 -> f
+flow o3 -> c6
+flow c6 -> c7
+flow c7 -> c8
+flow c8 -> c9
+flow c9 -> o4
+flow o4 -> c20
+flow c20 -> o8
+flow o8 -> c21
+flow c21 -> o9
+flow o9 -> c22
+flow c22 -> o9
+flow o9 -> c10
+flow c10 -> c11
+flow c11 -> c12
+flow c12 -> v2
+flow v2 -> c13 [code == order.code]
+flow v2 -> c11 [else]
+flow c13 -> c14
+flow c14 -> o6
+flow o6 -> c15
+flow c15 -> f
+flow o3 -> c16
+flow c16 -> v3
+flow v3 -> c17 [order.state == 'paid']
+flow v3 -> c16 [else]
+flow c17 -> c18
+flow c18 -> o7
+flow o7 -> c19
+flow c19 -> f
+region R1: c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16, c17, c18, c19, c20, c21, c22; interrupted by t1 -> c5

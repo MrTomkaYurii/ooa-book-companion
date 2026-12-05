@@ -1,19 +1,63 @@
-== прогін 1 (4000 токенів, length)
-   інструмент не зміг прочитати модель: AttributeError: 'NoneType' object has no attribute 'group'
-== прогін 2 (606 токенів, stop)
-   Діяльність: ВиконанняЗамовлення (контекст Замовлення); вузлів 11, потоків 16, доріжок 2, областей переривання 0
-   Гра токенів: досяжних станів 17
-   [НІ ] АД1: зауважень 2
-         рішення «Тайм-аут оплати»: вхідних 1, вихідних 1
-         рішення «Тайм-аут оплати»: потік без умови
-   [НІ ] АД2: зауважень 1
-         «Скасувати замовлення»: вхідних потоків 4 — неявне зʼєднання, дія чекатиме на всі
-         «Створити замовлення»: вихідних потоків 2 — неявне розгалуження (інформаційно)
-         «Оплатити замовлення»: вихідних потоків 4 — неявне розгалуження (інформаційно)
-         «Скасувати замовлення»: вихідних потоків 4 — неявне розгалуження (інформаційно)
-   [НІ ] АД5: зауважень 1
-   [інфо] переходів автомата, покритих діяльністю: 0 з 10; не покрито: готово→переданоКурʼєру, готово→скасовано, готується→готово, готується→скасовано, оплачено→готується, оплачено→скасовано, переданоКурʼєру→доставлено, створено→готу
-   Підсумок: зауважень 4
-   вузлів без жодного потоку: 1; доріжки: Замовлення, Система
-== прогін 3 (4000 токенів, length)
-   інструмент не зміг прочитати модель: AttributeError: 'NoneType' object has no attribute 'group'
+[llm] act_s1: 1141 tokens, 52.7 s
+== run 1 (1141 tokens, stop)
+   the tool could not read the model: AttributeError: 'NoneType' object has no attribute 'group'
+[llm] act_s2: 1471 tokens, 67.1 s
+== run 2 (1471 tokens, stop)
+   Activity: OrderFulfilment (context Order); nodes 60, flows 63, lanes 7, interruptible regions 0
+   Token game: reachable states 2
+   [NO ] AD1: findings 16
+         decision d1: incoming 2, outgoing 2
+         decision d1: a flow without a guard
+         decision d2: incoming 1, outgoing 1
+         decision d2: a flow without a guard
+         decision d3: incoming 1, outgoing 1
+         decision d3: a flow without a guard
+         decision d4: a flow without a guard
+         decision d6: incoming 1, outgoing 1
+         decision d6: a flow without a guard
+         decision d7: incoming 1, outgoing 1
+         decision d7: a flow without a guard
+         decision d8: incoming 1, outgoing 1
+         decision d8: a flow without a guard
+         decision d9: incoming 0, outgoing 0
+         decision d10: incoming 1, outgoing 1
+         decision d10: a flow without a guard
+   [NO ] AD2: findings 5
+         "Show order contents, amount, default delivery address": incoming flows 3 — implicit join, the action will wait for all of them
+         "Customer chooses to pay, selects payment method": incoming flows 2 — implicit join, the action will wait for all of them
+         "Request distances from merchant to free couriers": incoming flows 2 — implicit join, the action will wait for all of them
+         "Move order to 'cancelled' state, release reservation": incoming flows 2 — implicit join, the action will wait for all of them
+         "Move order to 'ready' state, inform courier": incoming flows 2 — implicit join, the action will wait for all of them
+         "Show order contents, amount, default delivery address": outgoing flows 4 — implicit fork (information)
+         "Request distances from merchant to free couriers": outgoing flows 2 — implicit fork (information)
+         "Courier informs customer of arrival": outgoing flows 2 — implicit fork (information)
+         "Compare code with order code": outgoing flows 2 — implicit fork (information)
+         "Check if cancellation allowed": outgoing flows 2 — implicit fork (information)
+         "Merchant marks order ready": outgoing flows 2 — implicit fork (information)
+   [NO ] AD4: findings 1
+         deadlock; tokens: "Choose to place order"→d1
+   [NO ] AD5: findings 58
+   [info] state machine transitions covered by the activity: 0 of 10; not covered: created→cancelled, created→paid, created→preparing, handedToCourier→delivered, paid→cancelled, paid→preparing, preparing→cancelled, preparing→ready, r
+   Summary: findings 80
+   nodes without any flow: 1; lanes: Customer, System, Merchant, Courier, SupportOperator, PaymentProvider, TimeEvent
+[llm] act_s3: 1069 tokens, 48.4 s
+== run 3 (1069 tokens, stop)
+   Activity: OrderFulfilment (context Order); nodes 42, flows 48, lanes 5, interruptible regions 1
+   Token game: reachable states 3
+   [NO ] AD2: findings 6
+         "Confirm contents, address, checkout": incoming flows 2 — implicit join, the action will wait for all of them
+         "Cancel order, release reservation": incoming flows 2 — implicit join, the action will wait for all of them
+         "Customer shows order code": incoming flows 2 — implicit join, the action will wait for all of them
+         "Customer chooses to cancel order": incoming flows 2 — implicit join, the action will wait for all of them
+         "Order [cancelled]": incoming flows 2 — implicit join, the action will wait for all of them
+         "Order [handedToCourier]": incoming flows 2 — implicit join, the action will wait for all of them
+         "Check order amount >= merchant minimum": outgoing flows 2 — implicit fork (information)
+   [NO ] AD4: findings 1
+         deadlock; tokens: "Show order contents, amount, delivery address"→"Confirm contents, address, checkout"
+   [NO ] AD5: findings 39
+   [NO ] AD10: findings 2
+         Order [delivered] → [cancelled]: no such transition in the state machine ("Order [delivered]" → "Order [cancelled]")
+         Order [handedToCourier] → [cancelled]: no such transition in the state machine ("Order [handedToCourier]" → "Order [cancelled]")
+   [info] state machine transitions covered by the activity: 9 of 10; not covered: created→preparing
+   Summary: findings 48
+   nodes without any flow: 2; lanes: Customer, System, Merchant, Courier, SupportOperator
