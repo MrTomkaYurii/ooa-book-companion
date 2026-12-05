@@ -8,7 +8,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
-from spec_check import Automaton  # noqa: E402
+from spec_check_uk import Automaton  # noqa: E402
 
 sm = Automaton(ROOT / "solutions/ch04/4.3/v4b/order_states_v4b.puml")
 reqs = {r["id"] for r in json.loads((ROOT / "solutions/ch04/4.3/v4b/requirements_v4b.json").read_text(

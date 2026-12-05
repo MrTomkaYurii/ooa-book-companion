@@ -58,7 +58,7 @@ for value in ("картка", "готівка"):
         filtered, dropped = applicable(text, value)
         f = Path(tempfile.mkdtemp()) / name
         f.write_text(filtered, encoding="utf-8")
-        r = subprocess.run([sys.executable, str(ROOT / "tools/spec_check.py"), kind, str(f),
+        r = subprocess.run([sys.executable, str(ROOT / "tools/spec_check_uk.py"), kind, str(f),
                             str(P54 / "requirements_v5.json"), str(P54 / "order_states_v5.puml"), *map(str, UC),
                             "--var", f"спосібОплати={value}"], capture_output=True, encoding="utf-8")
         lines = [x for x in r.stdout.splitlines() if x.startswith(("Виконання", "Підсумок", "[НІ"))]
