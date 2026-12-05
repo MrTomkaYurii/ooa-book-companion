@@ -1,0 +1,42 @@
+@startuml c4_container
+' Вид контейнерів (C4, рівень 2). Сервіси відповідають обмеженим контекстам (підрозділ 5.3, рис. 2.16)
+!include <C4/C4_Container>
+skinparam defaultFontName "Arial"
+
+Person(client, "Клієнт")
+Person(seller, "Продавець")
+Person(courier, "Курʼєр")
+System_Ext(psp, "Платіжний провайдер")
+
+System_Boundary(platform, "Платформа доставки") {
+  Container(clientApp, "Застосунок клієнта", "мобільний застосунок", "Меню, кошик, оформлення, відстеження")
+  Container(sellerApp, "Кабінет продавця", "вебзастосунок", "Меню, прийняття замовлень")
+  Container(courierApp, "Застосунок курʼєра", "мобільний застосунок", "Призначення, підтвердження доставки")
+  Container(gateway, "API-шлюз", "шлюз", "Автентифікація, маршрутизація")
+  Container(orders, "Сервіс «Замовлення»", "Python", "Оформлення, життєвий цикл замовлення")
+  Container(catalog, "Сервіс «Каталог»", "Python", "Меню й товари продавців")
+  Container(payments, "Сервіс «Платежі»", "Python", "Платежі й повернення коштів")
+  Container(delivery, "Сервіс «Доставка»", "Python", "Призначення курʼєрів, маршрути")
+  Container(customers, "Сервіс «Клієнти»", "Python", "Профілі й адреси клієнтів")
+  ContainerQueue(broker, "Брокер подій", "брокер повідомлень", "ЗамовленняОплачено, ДоставкуЗавершено")
+  ContainerDb(db, "Бази даних сервісів", "реляційна СКБД", "Окрема схема для кожного сервісу")
+}
+
+Rel(client, clientApp, "Використовує")
+Rel(seller, sellerApp, "Використовує")
+Rel(courier, courierApp, "Використовує")
+Rel(clientApp, gateway, "Запити", "HTTPS/JSON")
+Rel(sellerApp, gateway, "Запити", "HTTPS/JSON")
+Rel(courierApp, gateway, "Запити", "HTTPS/JSON")
+Rel(gateway, orders, "Команди замовлень", "HTTP")
+Rel(gateway, catalog, "Пошук товарів", "HTTP")
+Rel(gateway, customers, "Профілі", "HTTP")
+Rel(gateway, delivery, "Призначення", "HTTP")
+Rel(orders, catalog, "Ціни й наявність", "HTTP")
+Rel(orders, payments, "Ініціює оплату", "HTTP")
+Rel(payments, psp, "Платежі й повернення", "HTTPS")
+Rel(payments, broker, "Публікує ЗамовленняОплачено")
+Rel(delivery, broker, "Публікує ДоставкуЗавершено")
+Rel(broker, orders, "Доставляє події")
+Rel(orders, db, "Читає й пише", "SQL")
+@enduml

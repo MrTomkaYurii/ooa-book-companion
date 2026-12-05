@@ -6,11 +6,11 @@
   "автомат": "../../../chapters/ch04/code/p41/../../../ch03/code/order_states_exec_v2.puml",
   "ocl": "../../../chapters/ch04/code/p41/../../../ch03/code/delivery.ocl",
   "c4": [
-   "../../../chapters/ch04/code/p41/../../../ch03/code/arch/c4_context.puml",
-   "../../../chapters/ch04/code/p41/../../../ch03/code/arch/c4_container.puml",
-   "../../../chapters/ch04/code/p41/../../../ch03/code/arch/c4_deployment.puml"
+   "../../../chapters/ch04/code/p41/../../../ch03/code/frozen-uk/arch/c4_context.puml",
+   "../../../chapters/ch04/code/p41/../../../ch03/code/frozen-uk/arch/c4_container.puml",
+   "../../../chapters/ch04/code/p41/../../../ch03/code/frozen-uk/arch/c4_deployment.puml"
   ],
-  "adr": "../../../chapters/ch04/code/p41/../../../ch03/code/arch/adr",
+  "adr": "../../../chapters/ch04/code/p41/../../../ch03/code/frozen-uk/arch/adr",
   "прецеденти": [
    "UC1",
    "UC2",

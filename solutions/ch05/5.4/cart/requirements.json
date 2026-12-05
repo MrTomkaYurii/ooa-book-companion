@@ -6,11 +6,11 @@
   "автомат": "order_states_v5.puml",
   "ocl": "delivery_v2.ocl",
   "c4": [
-   "../../../ch03/code/arch/c4_context.puml",
-   "../../../ch03/code/arch/c4_container.puml",
-   "../../../ch03/code/arch/c4_deployment.puml"
+   "../../../ch03/code/frozen-uk/arch/c4_context.puml",
+   "../../../ch03/code/frozen-uk/arch/c4_container.puml",
+   "../../../ch03/code/frozen-uk/arch/c4_deployment.puml"
   ],
-  "adr": "../../../ch03/code/arch/adr",
+  "adr": "../../../ch03/code/frozen-uk/arch/adr",
   "прецеденти": [
    "UC1",
    "UC2",
