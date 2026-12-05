@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "chapters/ch08/code/p83"))
+sys.path.insert(0, str(ROOT / "chapters/ch08/code/p83-uk"))
 import llm_design as D  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -48,7 +48,7 @@ def main():
             msgs.append({"role": "assistant", "content": text})
             f.write_text(json.dumps({"cond": "Зр", "messages": msgs, "history": [{"prompt_tokens": pt, "out_tokens": ot, "sec": sec}]},
                                     ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
-    book = json.loads((ROOT / "chapters/ch08/code/p83/design_eval.json").read_text(encoding="utf-8"))
+    book = json.loads((ROOT / "chapters/ch08/code/p83-uk/design_eval.json").read_text(encoding="utf-8"))
     rows = {n: {k: r[{"обовʼязків": "призначено обовʼязків", "контролери": "частка контролерів", "сеттери": "сеттери, %"}.get(k, k)]
                 for k in ("операцій", "порушень", "сеттери", "обовʼязків", "контролери", "контролерів")}
             for r in book for n in [r["прогін"]] if n.startswith("В-")}

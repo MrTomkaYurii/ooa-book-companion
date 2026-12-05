@@ -9,6 +9,10 @@ Artefacts of the running case (a food ordering and delivery platform) and the so
 - 8.3. Model–code consistency; large language models in the transition from analysis to design
 - 8.4. Research 2022–2026: responsibility assignment, transition to code and consistency with LLMs
 
+## Language of the files
+
+The code is in English. `llm_design.py`, `llm_refactor.py` and their recorded runs (`p83/runs/`, `p83/refactor/`) are experiments on the **Ukrainian** model and prompts; they stay **for Ukrainian text** and read the frozen `-uk` folders.
+
 ## Contents of `code/`
 
 - `p81/` — 28 files (section 8.1)

@@ -14,7 +14,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-P82, P83 = ROOT / "chapters/ch08/code/p82-uk", ROOT / "chapters/ch08/code/p83"
+P82, P83 = ROOT / "chapters/ch08/code/p82-uk", ROOT / "chapters/ch08/code/p83-uk"
 for p in (P82, P83, ROOT / "chapters/ch07/code/p73-uk", ROOT / "tools"):
     sys.path.insert(0, str(p))
 import checks  # noqa: E402
