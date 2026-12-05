@@ -9,7 +9,7 @@ skinparam defaultFontSize 13
 state created : entry / reserveProducts
 state paid : entry / notifyMerchant
 state preparing : do / cooking
-state preparing : exit / freeKitchen
+state preparing : exit / releaseKitchen
 state handedToCourier : entry / notifyCustomer
 state cancelled : entry / releaseReservation
 

@@ -25,7 +25,7 @@ Machine: order_states_v3.puml; transitions 13; states with behavior 6
    t= 5 min  entry paid / notifyMerchant
    t= 6 min  RTC step: event «merchantAccepted»: paid → preparing
    t=10 min  RTC step: event «cancel»: preparing → cancelled
-   t=10 min  exit preparing / freeKitchen
+   t=10 min  exit preparing / releaseKitchen
    t=10 min  effect / compensateMerchant
    t=10 min  entry cancelled / releaseReservation
    t=10 min  RTC step: completion event of state cancelled → [*]
@@ -40,7 +40,7 @@ Machine: order_states_v3.puml; transitions 13; states with behavior 6
    t= 6 min  RTC step: event «merchantAccepted»: paid → preparing
    t=20 min  event «courierPickedUp» in state preparing: DEFERRED (defer)
    t=25 min  RTC step: event «cancel»: preparing → cancelled
-   t=25 min  exit preparing / freeKitchen
+   t=25 min  exit preparing / releaseKitchen
    t=25 min  effect / compensateMerchant
    t=25 min  deferred event «courierPickedUp» returned to the pool
    t=25 min  entry cancelled / releaseReservation

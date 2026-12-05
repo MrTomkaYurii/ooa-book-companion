@@ -10,7 +10,7 @@ Machine: order_states_exec.puml; transitions 11; states with behavior 5
    t=27 min  doActivity cooking finished → completion event of state preparing
    t=27 min     no completion transition from state preparing — event discarded
    t=30 min  RTC step: event «courierPickedUp»: preparing → handedToCourier
-   t=30 min  exit preparing / freeKitchen
+   t=30 min  exit preparing / releaseKitchen
    t=30 min  entry handedToCourier / notifyCustomer
    t=55 min  RTC step: event «confirmDelivery»: handedToCourier → delivered
    t=55 min  RTC step: completion event of state delivered → [*]
@@ -34,7 +34,7 @@ Machine: order_states_exec.puml; transitions 11; states with behavior 5
    t= 6 min  doActivity cooking started (will take 20 min)
    t=10 min  RTC step: event «cancel»: preparing → cancelled
    t=10 min  doActivity cooking INTERRUPTED on leaving state preparing
-   t=10 min  exit preparing / freeKitchen
+   t=10 min  exit preparing / releaseKitchen
    t=10 min  effect / compensateMerchant
    t=10 min  entry cancelled / releaseReservation
    t=10 min  RTC step: completion event of state cancelled → [*]
@@ -50,7 +50,7 @@ Machine: order_states_exec.puml; transitions 11; states with behavior 5
    t= 6 min  doActivity cooking started (will take 20 min)
    t=20 min  RTC step: event «courierPickedUp»: preparing → handedToCourier
    t=20 min  doActivity cooking INTERRUPTED on leaving state preparing
-   t=20 min  exit preparing / freeKitchen
+   t=20 min  exit preparing / releaseKitchen
    t=20 min  entry handedToCourier / notifyCustomer
    t=25 min  event «cancel» in state handedToCourier: no enabled transition — DISCARDED
    t=40 min  RTC step: event «confirmDelivery»: handedToCourier → delivered
@@ -67,7 +67,7 @@ Machine: order_states_exec.puml; transitions 11; states with behavior 5
    t= 6 min  doActivity cooking started (will take 20 min)
    t=20 min  RTC step: event «courierPickedUp»: preparing → handedToCourier
    t=20 min  doActivity cooking INTERRUPTED on leaving state preparing
-   t=20 min  exit preparing / freeKitchen
+   t=20 min  exit preparing / releaseKitchen
    t=20 min  entry handedToCourier / notifyCustomer
    t=40 min  RTC step: event «confirmDelivery»: handedToCourier → delivered
    t=40 min  RTC step: completion event of state delivered → [*]

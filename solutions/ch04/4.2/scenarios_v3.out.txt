@@ -7,7 +7,7 @@
    t= 5 min  entry paid / notifyMerchant
    t= 7 min  RTC step: event «merchantAccepted»: paid → preparing
    t=27 min  RTC step: event «merchantMarkedReady»: preparing → ready
-   t=27 min  exit preparing / freeKitchen
+   t=27 min  exit preparing / releaseKitchen
    t=27 min  entry ready / assignCourier
    t=30 min  RTC step: event «courierPickedUp»: ready → handedToCourier
    t=30 min  entry handedToCourier / notifyCustomer
@@ -22,7 +22,7 @@
    t= 5 min  entry paid / notifyMerchant
    t= 6 min  RTC step: event «merchantAccepted»: paid → preparing
    t=10 min  RTC step: event «cancel»: preparing → cancelled
-   t=10 min  exit preparing / freeKitchen
+   t=10 min  exit preparing / releaseKitchen
    t=10 min  effect / compensateMerchant
    t=10 min  entry cancelled / releaseReservation
    t=10 min  RTC step: completion event of state cancelled → [*]
@@ -37,7 +37,7 @@
    t= 6 min  RTC step: event «merchantAccepted»: paid → preparing
    t=20 min  event «courierPickedUp» in state preparing: DEFERRED (defer)
    t=26 min  RTC step: event «merchantMarkedReady»: preparing → ready
-   t=26 min  exit preparing / freeKitchen
+   t=26 min  exit preparing / releaseKitchen
    t=26 min  deferred event «courierPickedUp» returned to the pool
    t=26 min  entry ready / assignCourier
    t=26 min  RTC step: event «courierPickedUp»: ready → handedToCourier
