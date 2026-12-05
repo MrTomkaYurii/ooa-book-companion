@@ -1,81 +1,81 @@
-# language: uk
-# Чернетка беклогу першої ітерації (до перевірки), підрозділ 4.3.
+# language: en
+# Draft backlog of the first iteration (before checking), section 4.3.
 
-Функціонал: US-01 Оформлення й оплата
-  Як користувач, я хочу швидко оформити і оплатити замовлення.
-  Прецедент: UC1, UC2; вимоги: СВ-01, СВ-03
+Feature: US-01 Checkout and payment
+  As a user, I want to quickly place and pay for an order.
+  Use case: UC1, UC2; requirements: SR-01, SR-03
 
-  Сценарій: успішне оформлення
-    Дано нове замовлення
-    Коли відбувається подія «оформити»
-    Тоді замовлення в стані «створено»
+  Scenario: successful checkout
+    Given a new order
+    When the event "place" occurs
+    Then the order is in the "created" state
 
-Функціонал: US-03 Оплата карткою
-  Як клієнт, я хочу оплатити замовлення карткою, щоб продавець почав його готувати.
-  Прецедент: UC2; вимоги: СВ-03
+Feature: US-03 Pay by card
+  As a customer, I want to pay for an order by card, so that the merchant starts cooking it.
+  Use case: UC2; requirements: SR-03
 
-  Сценарій: платіж підтверджено
-    Дано замовлення в стані «створено»
-    Коли відбувається подія «платіжПідтверджено»
-    Тоді замовлення в стані «оплачено»
-    І виконано дію «повідомитиПродавця»
+  Scenario: the payment is confirmed
+    Given an order in the "created" state
+    When the event "paymentConfirmed" occurs
+    Then the order is in the "paid" state
+    And the action "notifyMerchant" has been performed
 
-Функціонал: US-04 Тайм-аут оплати
-  Як продавець, я хочу, щоб неоплачені замовлення скасовувалися, щоб товари не залишалися зарезервованими.
-  Прецедент: UC2; вимоги: СВ-30
+Feature: US-04 Payment time-out
+  As a merchant, I want unpaid orders to be cancelled, so that products do not stay reserved.
+  Use case: UC2; requirements: SR-30
 
-  Сценарій: замовлення не оплачено вчасно
-    Дано замовлення в стані «створено»
-    Коли відбувається подія «after(15 хв)»
-    Тоді замовлення в стані «скасовано»
+  Scenario: the order is not paid in time
+    Given an order in the "created" state
+    When the event "after(15 min)" occurs
+    Then the order is in the "cancelled" state
 
-Функціонал: US-05 Скасування замовлення
-  Як клієнт, я хочу скасувати замовлення, щоб отримати кошти назад.
-  Прецедент: UC5; вимоги: СВ-05, СВ-06
+Feature: US-05 Order cancellation
+  As a customer, I want to cancel an order, so that I get my money back.
+  Use case: UC5; requirements: SR-05, SR-06
 
-  Сценарій: скасування під час приготування
-    Дано замовлення в стані «готується»
-    Коли відбувається подія «скасувати»
-    Тоді замовлення в стані «скасовано»
-    І виконано дію «повернутиКошти»
+  Scenario: cancellation during cooking
+    Given an order in the "preparing" state
+    When the event "cancel" occurs
+    Then the order is in the "cancelled" state
+    And the action "refundMoney" has been performed
 
-Функціонал: US-06 Скасування оператором
-  Як оператор підтримки, я хочу скасувати замовлення, яке вже готується, щоб розв'язати скаргу.
-  Прецедент: UC5; вимоги: СВ-21
+Feature: US-06 Cancellation by the operator
+  As a support operator, I want to cancel an order that is already being cooked, so that I resolve a complaint.
+  Use case: UC5; requirements: SR-21
 
-  Сценарій: оператор скасовує замовлення
-    Дано замовлення в стані «готується»
-    Коли відбувається подія «скасувати»
-    Тоді замовлення в стані «скасоване»
+  Scenario: the operator cancels the order
+    Given an order in the "preparing" state
+    When the event "cancel" occurs
+    Then the order is in the "canceled" state
 
-Функціонал: US-07 Призначення курʼєра
-  Як система, я хочу призначити курʼєра, щоб замовлення доставили.
-  Прецедент: UC3; вимоги: СВ-08
+Feature: US-07 Courier assignment
+  As a system, I want to assign a courier, so that the order is delivered.
+  Use case: UC3; requirements: SR-08
 
-  Сценарій: курʼєра призначено
-    Дано замовлення в стані «готується»
-    Коли відбувається подія «продавецьПозначивГотовим»
-    Тоді замовлення в стані «готово»
-    І виконано дію «призначитиКурʼєра»
+  Scenario: the courier is assigned
+    Given an order in the "preparing" state
+    When the event "merchantMarkedReady" occurs
+    Then the order is in the "ready" state
+    And the action "assignCourier" has been performed
 
-Функціонал: US-08 Отримання замовлення курʼєром
-  Як курʼєр, я хочу забрати замовлення, щойно приїду до продавця, щоб не чекати.
-  Прецедент: UC8; вимоги: СВ-22
+Feature: US-08 Pick-up of the order by the courier
+  As a courier, I want to pick up an order as soon as I arrive at the merchant, so that I do not wait.
+  Use case: UC8; requirements: SR-22
 
-  Сценарій: курʼєр приїхав раніше
-    Дано замовлення в стані «готується»
-    Коли відбувається подія «курʼєрЗабрав»
-    Тоді замовлення в стані «переданоКурʼєру»
+  Scenario: the courier arrived early
+    Given an order in the "preparing" state
+    When the event "courierPickedUp" occurs
+    Then the order is in the "handedToCourier" state
 
-Функціонал: US-09 Підтвердження доставки
-  Як курʼєр, я хочу підтвердити доставку, щоб її зарахували.
-  Прецедент: UC4; вимоги: СВ-11
+Feature: US-09 Delivery confirmation
+  As a courier, I want to confirm a delivery, so that it is counted.
+  Use case: UC4; requirements: SR-11
 
-Функціонал: US-11 Оплата карткою (повтор)
-  Як клієнт, я хочу оплатити замовлення карткою, щоб продавець почав його готувати.
-  Прецедент: UC2; вимоги: СВ-03
+Feature: US-11 Pay by card (repeat)
+  As a customer, I want to pay for an order by card, so that the merchant starts cooking it.
+  Use case: UC2; requirements: SR-03
 
-  Сценарій: платіж підтверджено
-    Дано замовлення в стані «створено»
-    Коли відбувається подія «платіжПідтверджено»
-    Тоді замовлення в стані «оплачено»
+  Scenario: the payment is confirmed
+    Given an order in the "created" state
+    When the event "paymentConfirmed" occurs
+    Then the order is in the "paid" state

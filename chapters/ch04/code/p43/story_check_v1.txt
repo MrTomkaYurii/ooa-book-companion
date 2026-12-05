@@ -1,31 +1,31 @@
-Історій: 9; критеріїв приймання 8
-[НІ ] ДІ1: зауважень 1
-      US-01: немає частини «щоб <мета>» — незрозуміло, навіщо
-[НІ ] ДІ2: зауважень 2
-      US-01: роль «користувач» не є актором моделі прецедентів
-      US-07: роль «система» не є актором моделі прецедентів
-[НІ ] ДІ3: зауважень 1
-      US-01: неатомарна: «оформити і оплатити»
-[НІ ] ДІ4: зауважень 1
-      US-01: нечіткі прислівники й прикметники: «швидко»
-[НІ ] ДІ5: зауважень 1
-      US-04: вимоги СВ-30 не існує
-[НІ ] ДІ6: зауважень 1
-      US-09: немає критеріїв приймання
-[НІ ] ДІ7: зауважень 1
-      US-06: «оператор скасовує замовлення»: невідомі в автоматі: скасоване
-[НІ ] ДІ8: зауважень 2
-      US-05: «скасування під час приготування»: очікувано «скасовано» і дії ['повернутиКошти'], автомат дав «скасовано», дії ['звільнитиКухню', 'компенсуватиПродавцю', 'зняттяРезерву']
-      US-08: «курʼєр приїхав раніше»: очікувано «переданоКурʼєру», автомат дав «готується»
-[НІ ] ДІ9: зауважень 2
-      US-03: історія повторюється
-      US-11: історія повторюється
-Виконання на автоматі станів (order_states_v3.puml): сценаріїв 7, успішних 5; поза автоматом 0
-   [так] US-01 успішне оформлення: оформити: [*] → створено
-   [так] US-03 платіж підтверджено: платіжПідтверджено: створено → оплачено
-   [так] US-04 замовлення не оплачено вчасно: after(15 хв): створено → скасовано
-   [НІ ] US-05 скасування під час приготування: скасувати: готується → скасовано
-   [так] US-07 курʼєра призначено: продавецьПозначивГотовим: готується → готово
-   [НІ ] US-08 курʼєр приїхав раніше: курʼєрЗабрав: відкладено в «готується»
-   [так] US-11 платіж підтверджено: платіжПідтверджено: створено → оплачено
-Підсумок: зауважень 12
+Stories: 9; acceptance criteria 8
+[NO ] StoryR1: findings 1
+      US-01: no "so that <goal>" part — the purpose is unclear
+[NO ] StoryR2: findings 2
+      US-01: role "user" is not an actor of the use case model
+      US-07: role "system" is not an actor of the use case model
+[NO ] StoryR3: findings 1
+      US-01: not atomic: "place and pay"
+[NO ] StoryR4: findings 1
+      US-01: vague adverbs and adjectives: "quickly"
+[NO ] StoryR5: findings 1
+      US-04: requirement SR-30 does not exist
+[NO ] StoryR6: findings 1
+      US-09: no acceptance criteria
+[NO ] StoryR7: findings 1
+      US-06: "the operator cancels the order": unknown in the state machine: canceled
+[NO ] StoryR8: findings 2
+      US-05: "cancellation during cooking": expected "cancelled" and actions ['refundMoney'], the state machine gave "cancelled", actions ['freeKitchen', 'compensateMerchant', 'releaseReservation']
+      US-08: "the courier arrived early": expected "handedToCourier", the state machine gave "preparing"
+[NO ] StoryR9: findings 2
+      US-03: the story is duplicated
+      US-11: the story is duplicated
+Execution on the state machine (order_states_v3.puml): scenarios 7, successful 5; outside the state machine 0
+   [yes] US-01 successful checkout: place: [*] → created
+   [yes] US-03 the payment is confirmed: paymentConfirmed: created → paid
+   [yes] US-04 the order is not paid in time: after(15 min): created → cancelled
+   [NO ] US-05 cancellation during cooking: cancel: preparing → cancelled
+   [yes] US-07 the courier is assigned: merchantMarkedReady: preparing → ready
+   [NO ] US-08 the courier arrived early: courierPickedUp: deferred in "preparing"
+   [yes] US-11 the payment is confirmed: paymentConfirmed: created → paid
+Summary: findings 12

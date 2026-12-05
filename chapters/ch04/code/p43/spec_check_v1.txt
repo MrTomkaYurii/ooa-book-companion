@@ -1,46 +1,46 @@
-Специфікацій прецедентів: 6; кроків основних сценаріїв 30; розширень 5
-[НІ ] ДС1: зауважень 2
-      UC1: бракує розділів: Мінімальні гарантії, Тригер
-      UC5: бракує розділів: Розширення
-[НІ ] ДС2: зауважень 1
-      UC3: основний актор «Система» не є актором моделі прецедентів
-[НІ ] ДС3: зауважень 5
-      UC1: крок 2: крок інтерфейсу чи технічна дія: «Клієнт натискає кнопку «Оформити».…»
-      UC1: крок 4: крок інтерфейсу чи технічна дія: «Клієнт вводить адресу доставки.…»
-      UC1: крок 8: не починається з актора чи «Система»: «Якщо сума менша за мінімальну, система показує пом…»
-      UC1: крок 9: крок інтерфейсу чи технічна дія: «Система зберігає замовлення в базі даних.…»
-      UC5: крок 4: не починається з актора чи «Система»: «Якщо замовлення оплачено, система повертає кошти к…»
-[НІ ] ДС4: зауважень 2
-      UC1: крок 8: умова в основному сценарії — її місце в розширеннях
-      UC5: крок 4: умова в основному сценарії — її місце в розширеннях
-[НІ ] ДС5: зауважень 1
-      UC1: основний сценарій має 11 кроків (рекомендовано 3–9)
-[НІ ] ДС6: зауважень 3
-      UC1: розширення 5а: немає завершення (повернення до кроку або результату)
-      UC2: розширення 6а посилається на неіснуючий крок 6
-      UC4: розширення 3а: немає завершення (повернення до кроку або результату)
-[НІ ] ДС7: зауважень 3
-      UC1: вимога СВ-12 посилається на UC1, але в специфікації не згадана
-      UC1: вимога СВ-19 посилається на UC1, але в специфікації не згадана
-      UC5: вимога СВ-21 посилається на UC5, але в специфікації не згадана
-[НІ ] ДС8: зауважень 7
-      UC2: подія {оплатаПідтверджена} відсутня в автоматі
-      UC2: основний сценарій: подію відкинуто (оплатаПідтверджена у «створено»)
-      UC2: основний сценарій завершується в «створено», а гарантія успіху — «оплачено»
-      UC2: розширення 6а: подію відкинуто (оплатаПідтверджена у «створено», оплатаПідтверджена у «створено»)
-      UC2: розширення 6а завершується в «створено», очікувано «оплачено»
-      UC4: основний сценарій завершується в «переданоКурʼєру», а гарантія успіху — «доставлено»
-      UC7: розширення 1а завершується в «переданоКурʼєру», очікувано «готово»
-Виконання на автоматі станів (order_states_v3.puml): сценаріїв 11, успішних 7; поза автоматом 0
-   [так] UC1 основний: (подій немає)
-   [так] UC1 5а: (подій немає)
-   [НІ ] UC2 основний: оплатаПідтверджена: ВІДКИНУТО в «створено»
-   [НІ ] UC2 6а: оплатаПідтверджена: ВІДКИНУТО в «створено» → оплатаПідтверджена: ВІДКИНУТО в «створено»
-   [так] UC3 основний: (подій немає)
-   [так] UC3 3а: (подій немає)
-   [НІ ] UC4 основний: (подій немає)
-   [так] UC4 3а: (подій немає)
-   [так] UC5 основний: скасувати: готується → скасовано
-   [так] UC7 основний: продавецьПозначивГотовим: готується → готово
-   [НІ ] UC7 1а: курʼєрЗабрав: відкладено в «готується» → продавецьПозначивГотовим: готується → готово → курʼєрЗабрав: готово → переданоКурʼєру
-Підсумок: зауважень 24
+Use case specifications: 6; main scenario steps 30; extensions 5
+[NO ] SpR1: findings 2
+      UC1: missing sections: Minimal guarantees, Trigger
+      UC5: missing sections: Extensions
+[NO ] SpR2: findings 1
+      UC3: primary actor "System" is not an actor of the use case model
+[NO ] SpR3: findings 5
+      UC1: step 2: interface step or technical action: "The customer clicks the "Place" button.…"
+      UC1: step 4: interface step or technical action: "The customer types the delivery address.…"
+      UC1: step 8: does not start with an actor or "The system": "If the amount is less than the minimum, the system…"
+      UC1: step 9: interface step or technical action: "The system saves the order to the database.…"
+      UC5: step 4: does not start with an actor or "The system": "If the order is paid, the system returns the money…"
+[NO ] SpR4: findings 2
+      UC1: step 8: a condition in the main scenario — it belongs in extensions
+      UC5: step 4: a condition in the main scenario — it belongs in extensions
+[NO ] SpR5: findings 1
+      UC1: the main scenario has 11 steps (3–9 recommended)
+[NO ] SpR6: findings 3
+      UC1: extension 5a: no ending (return to a step or result)
+      UC2: extension 6a refers to the non-existent step 6
+      UC4: extension 3a: no ending (return to a step or result)
+[NO ] SpR7: findings 3
+      UC1: requirement SR-12 refers to UC1 but is not mentioned in the specification
+      UC1: requirement SR-19 refers to UC1 but is not mentioned in the specification
+      UC5: requirement SR-21 refers to UC5 but is not mentioned in the specification
+[NO ] SpR8: findings 7
+      UC2: event {paymentApproved} is absent from the state machine
+      UC2: main scenario: event discarded (paymentApproved in created)
+      UC2: the main scenario ends in "created" while the success guarantee is "paid"
+      UC2: extension 6a: event discarded (paymentApproved in created, paymentApproved in created)
+      UC2: extension 6a ends in "created", expected "paid"
+      UC4: the main scenario ends in "handedToCourier" while the success guarantee is "delivered"
+      UC7: extension 1a ends in "handedToCourier", expected "ready"
+Execution on the state machine (order_states_v3.puml): scenarios 11, successful 7; outside the state machine 0
+   [yes] UC1 main: (no events)
+   [yes] UC1 5a: (no events)
+   [NO ] UC2 main: paymentApproved: DISCARDED in "created"
+   [NO ] UC2 6a: paymentApproved: DISCARDED in "created" → paymentApproved: DISCARDED in "created"
+   [yes] UC3 main: (no events)
+   [yes] UC3 3a: (no events)
+   [NO ] UC4 main: (no events)
+   [yes] UC4 3a: (no events)
+   [yes] UC5 main: cancel: preparing → cancelled
+   [yes] UC7 main: merchantMarkedReady: preparing → ready
+   [NO ] UC7 1a: courierPickedUp: deferred in "preparing" → merchantMarkedReady: preparing → ready → courierPickedUp: ready → handedToCourier
+Summary: findings 24

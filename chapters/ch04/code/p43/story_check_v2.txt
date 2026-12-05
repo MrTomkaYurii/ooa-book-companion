@@ -1,22 +1,22 @@
-Історій: 10; критеріїв приймання 10
-[так] ДІ1: зауважень 0
-[так] ДІ2: зауважень 0
-[так] ДІ3: зауважень 0
-[так] ДІ4: зауважень 0
-[так] ДІ5: зауважень 0
-[так] ДІ6: зауважень 0
-[так] ДІ7: зауважень 0
-[так] ДІ8: зауважень 0
-[так] ДІ9: зауважень 0
-Виконання на автоматі станів (order_states_v4.puml): сценаріїв 8, успішних 8; поза автоматом 2
-   [так] US-01 замовлення створено і товари зарезервовано: оформити: [*] → створено
-   [—  ] US-02 оформлення відхилено через мінімальну суму: поведінка поза автоматом — перевіряється тестами коду
-   [так] US-03 платіж підтверджено: платіжПідтверджено: створено → оплачено
-   [так] US-04 замовлення не оплачено вчасно: after(15 хв): створено → скасовано
-   [так] US-05 кошти повернуто: скасувати: оплачено → скасовано
-   [так] US-06 продавець отримує компенсацію: скасувати: готується → скасовано
-   [так] US-07 курʼєра призначено при прийнятті: продавецьПрийняв: оплачено → готується
-   [так] US-08 відкладене підтвердження спрацьовує після готовності: курʼєрЗабрав: відкладено в «готується» → продавецьПозначивГотовим: готується → готово → курʼєрЗабрав: готово → переданоКурʼєру
-   [так] US-09 доставку підтверджено: підтвердитиДоставку: переданоКурʼєру → доставлено
-   [—  ] US-10 статус показано: поведінка поза автоматом — перевіряється тестами коду
-Підсумок: зауважень 0
+Stories: 10; acceptance criteria 10
+[yes] StoryR1: findings 0
+[yes] StoryR2: findings 0
+[yes] StoryR3: findings 0
+[yes] StoryR4: findings 0
+[yes] StoryR5: findings 0
+[yes] StoryR6: findings 0
+[yes] StoryR7: findings 0
+[yes] StoryR8: findings 0
+[yes] StoryR9: findings 0
+Execution on the state machine (order_states_v4.puml): scenarios 8, successful 8; outside the state machine 2
+   [yes] US-01 the order is created and the products are reserved: place: [*] → created
+   [—  ] US-02 checkout is rejected because of the minimum amount: behavior outside the state machine — checked by code tests
+   [yes] US-03 the payment is confirmed: paymentConfirmed: created → paid
+   [yes] US-04 the order is not paid in time: after(15 min): created → cancelled
+   [yes] US-05 the money is returned: cancel: paid → cancelled
+   [yes] US-06 the merchant receives compensation: cancel: preparing → cancelled
+   [yes] US-07 the courier is assigned on acceptance: merchantAccepted: paid → preparing
+   [yes] US-08 the deferred confirmation takes effect after the order is ready: courierPickedUp: deferred in "preparing" → merchantMarkedReady: preparing → ready → courierPickedUp: ready → handedToCourier
+   [yes] US-09 the delivery is confirmed: confirmDelivery: handedToCourier → delivered
+   [—  ] US-10 the status is shown: behavior outside the state machine — checked by code tests
+Summary: findings 0
