@@ -1,14 +1,14 @@
-Специфікацій прецедентів: 1; кроків основних сценаріїв 5; розширень 2
-[так] ДС1: зауважень 0
-[так] ДС2: зауважень 0
-[так] ДС3: зауважень 0
-[так] ДС4: зауважень 0
-[так] ДС5: зауважень 0
-[так] ДС6: зауважень 0
-[так] ДС7: зауважень 0
-[так] ДС8: зауважень 0
-Виконання на автоматі станів (order_states_v4.puml): сценаріїв 3, успішних 3; поза автоматом 0
-   [так] UC6 основний: продавецьПрийняв: оплачено → готується
-   [так] UC6 2а: скасувати: оплачено → скасовано
-   [так] UC6 4а: продавецьПрийняв: оплачено → готується
-Підсумок: зауважень 0
+Use case specifications: 1; main scenario steps 5; extensions 2
+[yes] SpR1: findings 0
+[yes] SpR2: findings 0
+[yes] SpR3: findings 0
+[yes] SpR4: findings 0
+[yes] SpR5: findings 0
+[yes] SpR6: findings 0
+[yes] SpR7: findings 0
+[yes] SpR8: findings 0
+Execution on the state machine (order_states_v4.puml): scenarios 3, successful 3; outside the state machine 0
+   [yes] UC6 main: merchantAccepted: paid → preparing
+   [yes] UC6 2a: cancel: paid → cancelled
+   [yes] UC6 4a: merchantAccepted: paid → preparing
+Summary: findings 0

@@ -1,112 +1,112 @@
 == req_check
-Специфікація: Вимоги до платформи замовлення та доставки їжі (ітерація 1), версія 4 (узгоджено зі специфікаціями прецедентів, підрозділ 4.3; ADR-0007) + СВ-28 (завдання 4.3-3)
-Системних вимог 25, вимог зацікавлених сторін 11; елементів моделей: класифікаторів 14, атрибутів 27, станів 7, переходів 12, подій 7, обмежень OCL 5
-1. Атрибути вимог
-   [так] без зауважень 25 з 25
-2. Мовні критерії (нечіткі терміни)
-   [так] без зауважень 25 з 25
-3. Формулювання і шаблон
-   [так] без зауважень 25 з 25
-   розпізнані шаблони EARS: подієва (Коли…) — 12; повсюдна — 8; станова (Поки…) — 3; небажана поведінка (Якщо…, то…) — 2
-4. Одиничність
-   [так] без зауважень 25 з 25
-5. Вимірюваність вимог якості
-   [так] без зауважень 25 з 25
-6. Трасування до моделей ООА
-   [так] без зауважень 25 з 25
-7. Узгодженість з автоматом станів
-   [так] без зауважень 25 з 25
-8. Набір вимог
-   [так] прогалин і порушень набору: 0
-9. Зворотне трасування автомата станів (інформативно)
-   [інфо] переходів без жодної вимоги: 0 з 9
-Підсумок: вимог без зауважень 25 з 25; зауважень 0;
+Specification: Requirements for the food ordering and delivery platform (iteration 1), version 4 (aligned with the use case specifications, section 4.3; ADR-0007) + SR-28 (exercise 4.3-3)
+System requirements 25, stakeholder requirements 11; model elements: classifiers 14, attributes 27, states 7, transitions 12, events 7, OCL constraints 5
+1. Requirement attributes
+   [yes] without findings 25 of 25
+2. Language criteria (vague terms)
+   [yes] without findings 25 of 25
+3. Wording and template
+   [yes] without findings 25 of 25
+   recognised EARS patterns: event-driven (When…) — 12; ubiquitous — 8; state-driven (While…) — 3; unwanted behaviour (If…, then…) — 2
+4. Singularity
+   [yes] without findings 25 of 25
+5. Measurability of quality requirements
+   [yes] without findings 25 of 25
+6. Traceability to the OOA models
+   [yes] without findings 25 of 25
+7. Consistency with the state machine
+   [yes] without findings 25 of 25
+8. Requirement set
+   [yes] gaps and violations of the set: 0
+9. Backward traceability of the state machine (informative)
+   [info] transitions without any requirement: 0 of 9
+Summary: requirements without findings 25 of 25; findings 0;
 == uc_check
-Модель прецедентів: предмет «Платформа доставки»; акторів 6, прецедентів 13, асоціацій 14, include 3, extend 2
-[так] ДП1: зауважень 0
-[так] ДП2: зауважень 0
-[так] ДП3: зауважень 0
-[так] ДП4: зауважень 0
-[так] ДП5: зауважень 0
-[так] ДП6: зауважень 0
-[так] ДП7: зауважень 0
-[так] ДП8: зауважень 0
-[так] ДП9: зауважень 0
-[так] ДП10: зауважень 0
-Підсумок: зауважень 0; прецедентів з вимогами 13 з 13
+Use case model: subject "Delivery platform"; actors 6, use cases 13, associations 14, include 3, extend 2
+[yes] UR1: findings 0
+[yes] UR2: findings 0
+[yes] UR3: findings 0
+[yes] UR4: findings 0
+[yes] UR5: findings 0
+[yes] UR6: findings 0
+[yes] UR7: findings 0
+[yes] UR8: findings 0
+[yes] UR9: findings 0
+[yes] UR10: findings 0
+Summary: findings 0; use cases with requirements 13 of 13
 == spec_check uc
-Специфікацій прецедентів: 6; кроків основних сценаріїв 31; розширень 10
-[так] ДС1: зауважень 0
-[так] ДС2: зауважень 0
-[так] ДС3: зауважень 0
-[так] ДС4: зауважень 0
-[так] ДС5: зауважень 0
-[так] ДС6: зауважень 0
-[так] ДС7: зауважень 0
-[так] ДС8: зауважень 0
-Виконання на автоматі станів (order_states_v4b.puml): сценаріїв 16, успішних 16; поза автоматом 0
-   [так] UC1 основний: (подій немає)
-   [так] UC1 3а: (подій немає)
-   [так] UC1 4а: (подій немає)
-   [так] UC2 основний: платіжПідтверджено: створено → оплачено
-   [так] UC2 3а: платіжПідтверджено: створено → оплачено
-   [так] UC2 *а: after(15 хв): створено → скасовано
-   [так] UC3 основний: (подій немає)
-   [так] UC3 2а: (подій немає)
-   [так] UC3 4а: (подій немає)
-   [так] UC4 основний: підтвердитиДоставку: переданоКурʼєру → доставлено
-   [так] UC4 4а: підтвердитиДоставку: переданоКурʼєру → доставлено
-   [так] UC4 2а: (подій немає)
-   [так] UC5 основний: скасувати: оплачено → скасовано
-   [так] UC5 2а: продавецьПрийняв: оплачено → готується
-   [так] UC7 основний: продавецьПозначивГотовим: готується → готово
-   [так] UC7 1а: курʼєрЗабрав: відкладено в «готується» → продавецьПозначивГотовим: готується → готово → курʼєрЗабрав: готово → переданоКурʼєру
-Підсумок: зауважень 0
+Use case specifications: 6; main scenario steps 31; extensions 10
+[yes] SpR1: findings 0
+[yes] SpR2: findings 0
+[yes] SpR3: findings 0
+[yes] SpR4: findings 0
+[yes] SpR5: findings 0
+[yes] SpR6: findings 0
+[yes] SpR7: findings 0
+[yes] SpR8: findings 0
+Execution on the state machine (order_states_v4b.puml): scenarios 16, successful 16; outside the state machine 0
+   [yes] UC1 main: (no events)
+   [yes] UC1 3a: (no events)
+   [yes] UC1 4a: (no events)
+   [yes] UC2 main: paymentConfirmed: created → paid
+   [yes] UC2 3a: paymentConfirmed: created → paid
+   [yes] UC2 *a: after(15 min): created → cancelled
+   [yes] UC3 main: (no events)
+   [yes] UC3 2a: (no events)
+   [yes] UC3 4a: (no events)
+   [yes] UC4 main: confirmDelivery: handedToCourier → delivered
+   [yes] UC4 4a: confirmDelivery: handedToCourier → delivered
+   [yes] UC4 2a: (no events)
+   [yes] UC5 main: cancel: paid → cancelled
+   [yes] UC5 2a: merchantAccepted: paid → preparing
+   [yes] UC7 main: merchantMarkedReady: preparing → ready
+   [yes] UC7 1a: courierPickedUp: deferred in "preparing" → merchantMarkedReady: preparing → ready → courierPickedUp: ready → handedToCourier
+Summary: findings 0
 == spec_check stories
-Історій: 10; критеріїв приймання 11
-[так] ДІ1: зауважень 0
-[так] ДІ2: зауважень 0
-[так] ДІ3: зауважень 0
-[так] ДІ4: зауважень 0
-[так] ДІ5: зауважень 0
-[так] ДІ6: зауважень 0
-[так] ДІ7: зауважень 0
-[так] ДІ8: зауважень 0
-[так] ДІ9: зауважень 0
-Виконання на автоматі станів (order_states_v4b.puml): сценаріїв 9, успішних 9; поза автоматом 2
-   [так] US-01 замовлення створено і товари зарезервовано: оформити: [*] → створено
-   [—  ] US-02 оформлення відхилено через мінімальну суму: поведінка поза автоматом — перевіряється тестами коду
-   [так] US-03 платіж підтверджено: платіжПідтверджено: створено → оплачено
-   [так] US-04 замовлення не оплачено вчасно: after(15 хв): створено → скасовано
-   [так] US-05 кошти повернуто: скасувати: оплачено → скасовано
-   [так] US-06 продавець отримує компенсацію: скасувати: готується → скасовано
-   [так] US-06 курʼєра звільнено і під час скасування готового замовлення: скасувати: готово → скасовано
-   [так] US-07 курʼєра призначено при прийнятті: продавецьПрийняв: оплачено → готується
-   [так] US-08 відкладене підтвердження спрацьовує після готовності: курʼєрЗабрав: відкладено в «готується» → продавецьПозначивГотовим: готується → готово → курʼєрЗабрав: готово → переданоКурʼєру
-   [так] US-09 доставку підтверджено: підтвердитиДоставку: переданоКурʼєру → доставлено
-   [—  ] US-10 статус показано: поведінка поза автоматом — перевіряється тестами коду
-Підсумок: зауважень 0
-== негативна перевірка: нові історії на старому автоматі версії 4
-Історій: 10; критеріїв приймання 11
-[так] ДІ1: зауважень 0
-[так] ДІ2: зауважень 0
-[так] ДІ3: зауважень 0
-[так] ДІ4: зауважень 0
-[так] ДІ5: зауважень 0
-[так] ДІ6: зауважень 0
-[НІ ] ДІ7: зауважень 2
-      US-06: «продавець отримує компенсацію»: невідомі в автоматі: звільнитиКурʼєра
-      US-06: «курʼєра звільнено і під час скасування готового замовлення»: невідомі в автоматі: звільнитиКурʼєра
-[так] ДІ8: зауважень 0
-[так] ДІ9: зауважень 0
-Виконання на автоматі станів (order_states_v4.puml): сценаріїв 7, успішних 7; поза автоматом 2
-   [так] US-01 замовлення створено і товари зарезервовано: оформити: [*] → створено
-   [—  ] US-02 оформлення відхилено через мінімальну суму: поведінка поза автоматом — перевіряється тестами коду
-   [так] US-03 платіж підтверджено: платіжПідтверджено: створено → оплачено
-   [так] US-04 замовлення не оплачено вчасно: after(15 хв): створено → скасовано
-   [так] US-05 кошти повернуто: скасувати: оплачено → скасовано
-   [так] US-07 курʼєра призначено при прийнятті: продавецьПрийняв: оплачено → готується
-   [так] US-08 відкладене підтвердження спрацьовує після готовності: курʼєрЗабрав: відкладено в «готується» → продавецьПозначивГотовим: готується → готово → курʼєрЗабрав: готово → переданоКурʼєру
-   [так] US-09 доставку підтверджено: підтвердитиДоставку: переданоКурʼєру → доставлено
-   [—  ] US-10 статус показано: поведінка поза автоматом — перевіряється тестами коду
-Підсумок: зауважень 2
+Stories: 10; acceptance criteria 11
+[yes] StoryR1: findings 0
+[yes] StoryR2: findings 0
+[yes] StoryR3: findings 0
+[yes] StoryR4: findings 0
+[yes] StoryR5: findings 0
+[yes] StoryR6: findings 0
+[yes] StoryR7: findings 0
+[yes] StoryR8: findings 0
+[yes] StoryR9: findings 0
+Execution on the state machine (order_states_v4b.puml): scenarios 9, successful 9; outside the state machine 2
+   [yes] US-01 the order is created and the products are reserved: place: [*] → created
+   [—  ] US-02 checkout is rejected because of the minimum amount: behavior outside the state machine — checked by code tests
+   [yes] US-03 the payment is confirmed: paymentConfirmed: created → paid
+   [yes] US-04 the order is not paid in time: after(15 min): created → cancelled
+   [yes] US-05 the money is returned: cancel: paid → cancelled
+   [yes] US-06 the merchant receives compensation: cancel: preparing → cancelled
+   [yes] US-06 the courier is also released when a ready order is cancelled: cancel: ready → cancelled
+   [yes] US-07 the courier is assigned on acceptance: merchantAccepted: paid → preparing
+   [yes] US-08 the deferred confirmation takes effect after the order is ready: courierPickedUp: deferred in "preparing" → merchantMarkedReady: preparing → ready → courierPickedUp: ready → handedToCourier
+   [yes] US-09 the delivery is confirmed: confirmDelivery: handedToCourier → delivered
+   [—  ] US-10 the status is shown: behavior outside the state machine — checked by code tests
+Summary: findings 0
+== negative check: the new stories on the old version 4 machine
+Stories: 10; acceptance criteria 11
+[yes] StoryR1: findings 0
+[yes] StoryR2: findings 0
+[yes] StoryR3: findings 0
+[yes] StoryR4: findings 0
+[yes] StoryR5: findings 0
+[yes] StoryR6: findings 0
+[NO ] StoryR7: findings 2
+      US-06: "the merchant receives compensation": unknown in the state machine: releaseCourier
+      US-06: "the courier is also released when a ready order is cancelled": unknown in the state machine: releaseCourier
+[yes] StoryR8: findings 0
+[yes] StoryR9: findings 0
+Execution on the state machine (order_states_v4.puml): scenarios 7, successful 7; outside the state machine 2
+   [yes] US-01 the order is created and the products are reserved: place: [*] → created
+   [—  ] US-02 checkout is rejected because of the minimum amount: behavior outside the state machine — checked by code tests
+   [yes] US-03 the payment is confirmed: paymentConfirmed: created → paid
+   [yes] US-04 the order is not paid in time: after(15 min): created → cancelled
+   [yes] US-05 the money is returned: cancel: paid → cancelled
+   [yes] US-07 the courier is assigned on acceptance: merchantAccepted: paid → preparing
+   [yes] US-08 the deferred confirmation takes effect after the order is ready: courierPickedUp: deferred in "preparing" → merchantMarkedReady: preparing → ready → courierPickedUp: ready → handedToCourier
+   [yes] US-09 the delivery is confirmed: confirmDelivery: handedToCourier → delivered
+   [—  ] US-10 the status is shown: behavior outside the state machine — checked by code tests
+Summary: findings 2
