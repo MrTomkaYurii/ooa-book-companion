@@ -1,31 +1,31 @@
-Тестів (переходи й відмови): 71; мутантів: 140
-  ВД: мутантів 56; оракул А виявляє 45 (80.4 %); оракул Б — 56 (100.0 %)
-  ЗН: мутантів 34; оракул А виявляє 21 (61.8 %); оракул Б — 33 (97.1 %)
-  ДД: мутантів 50; оракул А виявляє 16 (32.0 %); оракул Б — 49 (98.0 %)
-  Разом: мутантів 140; оракул А виявляє 82 (58.6 %); оракул Б — 138 (98.6 %)
+Tests (transitions and refusals): 71; mutants: 140
+  DE: mutants 56; oracle A detects 45 (80.4 %); oracle B — 56 (100.0 %)
+  RV: mutants 34; oracle A detects 21 (61.8 %); oracle B — 33 (97.1 %)
+  ED: mutants 50; oracle A detects 16 (32.0 %); oracle B — 49 (98.0 %)
+  Total: mutants 140; oracle A detects 82 (58.6 %); oracle B — 138 (98.6 %)
 
-Не виявлені оракулом А (групи):
-  ВД встановити д.адреса := адреса: 1
-  ВД встановити д.плановийЧас := черезХв(45): 1
-  ВД встановити з.номер := новийНомер(): 1
-  ВД встановити з.часСтворення := тепер(): 1
-  ВД встановити п.час := тепер(): 4
-  ВД звʼязати з.клієнт := клієнт: 1
-  ВД звʼязати з.продавець := продавець: 1
-  ВД звʼязати п.товар := е.товар: 1
-  ДД адреса доставки: 10
-  ДД кількість позиції: 4
-  ДД номер замовлення: 10
-  ДД ціна в каталозі: 10
-  ЗН встановити д.адреса := адреса: 1
-  ЗН встановити д.плановийЧас := черезХв(45): 1
-  ЗН встановити д.фактичнийЧас := тепер(): 1
-  ЗН встановити з.часСтворення := тепер(): 1
-  ЗН встановити п.сума := гроші(замовлення.сумаЗначення, замовлен: 3
-  ЗН встановити п.сума := гроші(сума, замовлення.продавець.мініма: 1
-  ЗН встановити п.час := тепер(): 4
-  ЗН звʼязати з.продавець := продавець: 1
+Not detected by oracle A (groups):
+  DE link i.product := e.product: 1
+  DE link o.customer := customer: 1
+  DE link o.merchant := merchant: 1
+  DE set d.address := address: 1
+  DE set d.plannedTime := inMinutes(45): 1
+  DE set o.createdAt := now(): 1
+  DE set o.number := newNumber(): 1
+  DE set p.time := now(): 4
+  ED catalogue price: 10
+  ED delivery address: 10
+  ED item quantity: 4
+  ED order number: 10
+  RV link o.merchant := merchant: 1
+  RV set d.actualTime := now(): 1
+  RV set d.address := address: 1
+  RV set d.plannedTime := inMinutes(45): 1
+  RV set o.createdAt := now(): 1
+  RV set p.amount := money(amount, order.merchant.minOrder.curren: 1
+  RV set p.amount := money(order.totalValue, order.merchant.minOr: 3
+  RV set p.time := now(): 4
 
-Не виявлені й оракулом Б:
-  ЗН оформитиЗамовлення: встановити з.часСтворення := тепер() ⇒ := черезХв(-120)
-  ДД оформитиЗамовлення: номер замовлення
+Not detected even by oracle B:
+  RV placeOrder: set o.createdAt := now() ⇒ := inMinutes(-120)
+  ED placeOrder: order number

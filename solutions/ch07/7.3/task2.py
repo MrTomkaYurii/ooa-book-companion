@@ -19,7 +19,7 @@ from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-P73 = ROOT / "chapters/ch07/code/p73"
+P73 = ROOT / "chapters/ch07/code/p73-uk"
 sys.path.insert(0, str(P73))
 import model_validate as mv  # noqa: E402
 from ocl_mini_uk import Ref  # noqa: E402

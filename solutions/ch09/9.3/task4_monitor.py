@@ -20,7 +20,7 @@ from ocl_mini_uk import Evaluator, OclError, Ref  # noqa: E402
 from ssd_check_uk import parse_contracts, parse_domain  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
-_, CONTRACTS, _ = parse_contracts(ROOT / "chapters/ch07/code/p73/contracts_v6.ct")
+_, CONTRACTS, _ = parse_contracts(ROOT / "chapters/ch07/code/p73-uk/contracts_v6.ct")
 DOMAIN = parse_domain(ROOT / "chapters/ch07/code/p72-uk/domain_v6.puml")
 STATUSES = set(DOMAIN["enums"]["СтатусЗамовлення"])
 BY_EVENT = collections.defaultdict(list)

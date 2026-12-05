@@ -1,66 +1,66 @@
-Досяжних абстрактних станів: 25; переходів (увімкнених викликів): 67; вимкнених викликів: 458; зауважень під час виконання: 0
-Стани за статусом: створено 3, оплачено 2, готується 6, готово 3, переданоКурʼєру 3, доставлено 3, скасовано 5
-Увімкнені операції: відхилитиПризначення 26, забратиЗамовлення 3, оплатитиЗамовлення 2, платіжВідхилено 3, платіжПідтверджено 2, позначитиГотовим 3, прийнятиЗамовлення 3, прийнятиПризначення 6, підтвердитиДоставку 3, скасуватиЗамовлення 5, скасуватиНеоплачене 2, скасуватиОператором 9
-Жодного разу не увімкнені: немає
+Reachable abstract states: 25; transitions (enabled calls): 67; disabled calls: 458; findings during execution: 0
+States by status: created 3, paid 2, preparing 6, ready 3, handedToCourier 3, delivered 3, cancelled 5
+Enabled operations: acceptAssignment 6, acceptOrder 3, cancelByOperator 9, cancelOrder 5, cancelUnpaid 2, confirmDelivery 3, markReady 3, payOrder 2, paymentConfirmed 2, paymentDeclined 3, pickUpOrder 3, rejectAssignment 26
+Never enabled: none
 
-Переходи автомата: 13; покриті досяжними викликами: 11
-  не покрито: доставлено → [*]
-  не покрито: скасовано → [*]
+Transitions of the state machine: 13; covered by reachable calls: 11
+  not covered: cancelled → [*]
+  not covered: delivered → [*]
 
-Покриття передумов (хибна в досяжному стані: усього / як єдина причина відмови):
-  оплатитиЗамовлення.П1_створено: 22 / 16
-  оплатитиЗамовлення.П2_онлайн: 7 / 1
-  платіжПідтверджено.П1_створено: 44 / 16
-  платіжПідтверджено.П2_онлайн: 14 / 1
-  платіжПідтверджено.П3_повнаСума: 25 / 2
-  платіжВідхилено.П1_створено: 44 / 22
-  платіжВідхилено.П2_причина: 25 / 3
-  скасуватиНеоплачене.П1_створено: 22 / 16
-  скасуватиНеоплачене.П2_онлайн: 7 / 1
-  прийнятиЗамовлення.П1_можнаГотувати: 22 / 22
-  прийнятиПризначення.П1_готується: 38 / 20
-  прийнятиПризначення.П2_неПризначено: 24 / 3
-  прийнятиПризначення.П3_вільний: 9 / 0   ← ніколи не єдина причина
-  відхилитиПризначення.П1_неПризначено: 24 / 24
-  відхилитиПризначення.П2_відомийКурʼєр: 0 / 0   ← ніколи не єдина причина
-  позначитиГотовим.П1_готується: 19 / 9
-  позначитиГотовим.П2_курʼєрПризначений: 13 / 3
-  забратиЗамовлення.П1_готово: 88 / 9
-  забратиЗамовлення.П2_свійКурʼєр: 76 / 3
-  забратиЗамовлення.П3_код: 50 / 3
-  підтвердитиДоставку.П1_передано: 44 / 22
-  підтвердитиДоставку.П2_код: 25 / 3
-  скасуватиЗамовлення.П1_клієнтМожеСкасувати: 20 / 20
-  скасуватиОператором.П1_готуєтьсяАбоГотово: 32 / 16
-  скасуватиОператором.П2_причина: 25 / 9
+Precondition coverage (false in a reachable state: total / as the only reason of refusal):
+  payOrder.R1_created: 22 / 16
+  payOrder.R2_online: 7 / 1
+  paymentConfirmed.R1_created: 44 / 16
+  paymentConfirmed.R2_online: 14 / 1
+  paymentConfirmed.R3_fullAmount: 25 / 2
+  paymentDeclined.R1_created: 44 / 22
+  paymentDeclined.R2_reason: 25 / 3
+  cancelUnpaid.R1_created: 22 / 16
+  cancelUnpaid.R2_online: 7 / 1
+  acceptOrder.R1_canCook: 22 / 22
+  acceptAssignment.R1_preparing: 38 / 20
+  acceptAssignment.R2_notAssigned: 24 / 3
+  acceptAssignment.R3_free: 9 / 0   ← never the only reason
+  rejectAssignment.R1_notAssigned: 24 / 24
+  rejectAssignment.R2_knownCourier: 0 / 0   ← never the only reason
+  markReady.R1_preparing: 19 / 9
+  markReady.R2_courierAssigned: 13 / 3
+  pickUpOrder.R1_ready: 88 / 9
+  pickUpOrder.R2_ownCourier: 76 / 3
+  pickUpOrder.R3_code: 50 / 3
+  confirmDelivery.R1_handedOver: 44 / 22
+  confirmDelivery.R2_code: 25 / 3
+  cancelOrder.R1_customerMayCancel: 20 / 20
+  cancelByOperator.R1_preparingOrReady: 32 / 16
+  cancelByOperator.R2_reason: 25 / 9
 
-Увімкнені виклики без зміни абстрактного стану (операція, статус: кількість):
-  відхилитиПризначення   готується        6
-  відхилитиПризначення   оплачено         4
-  відхилитиПризначення   скасовано        10
-  відхилитиПризначення   створено         6
-  оплатитиЗамовлення     створено         2
-  платіжВідхилено        створено         3
+Enabled calls that do not change the abstract state (operation, status: count):
+  payOrder               created          2
+  paymentDeclined        created          3
+  rejectAssignment       cancelled        10
+  rejectAssignment       created          6
+  rejectAssignment       paid             4
+  rejectAssignment       preparing        6
 
-Допустимі знімки простору: 35; досяжні стани (гаманець ≡ картка): 16; спільні: 16
-Досяжні, але недопустимі: немає
-Допустимі, але недосяжні:
-  ('створено', 'готівка', 'кр', None, 'немає')
-  ('створено', 'картка', 'кр', None, 'немає')
-  ('створено', 'картка', 'кр', None, 'оплата')
-  ('створено', 'картка', 'кр', None, 'оплата+повернення')
-  ('створено', 'картка', 'кр', None, 'часткова')
-  ('створено', 'картка', None, None, 'оплата')
-  ('створено', 'картка', None, None, 'оплата+повернення')
-  ('створено', 'картка', None, None, 'часткова')
-  ('оплачено', 'готівка', 'кр', None, 'немає')
-  ('оплачено', 'готівка', None, None, 'немає')
-  ('оплачено', 'картка', 'кр', None, 'оплата')
-  ('оплачено', 'картка', 'кр', None, 'оплата+повернення')
-  ('оплачено', 'картка', None, None, 'оплата+повернення')
-  ('готується', 'картка', 'кр', None, 'оплата+повернення')
-  ('готується', 'картка', None, None, 'оплата+повернення')
-  ('готово', 'картка', 'кр', None, 'оплата+повернення')
-  ('переданоКурʼєру', 'картка', 'кр', None, 'оплата+повернення')
-  ('доставлено', 'готівка', 'кр', 'є', 'оплата+повернення')
-  ('доставлено', 'картка', 'кр', 'є', 'оплата+повернення')
+Valid snapshots of the space: 35; reachable states (wallet ≡ card): 16; common: 16
+Reachable but invalid: none
+Valid but unreachable:
+  ('created', 'card', 'cr', None, 'none')
+  ('created', 'card', 'cr', None, 'partial')
+  ('created', 'card', 'cr', None, 'payment')
+  ('created', 'card', 'cr', None, 'payment+refund')
+  ('created', 'card', None, None, 'partial')
+  ('created', 'card', None, None, 'payment')
+  ('created', 'card', None, None, 'payment+refund')
+  ('created', 'cash', 'cr', None, 'none')
+  ('paid', 'card', 'cr', None, 'payment')
+  ('paid', 'card', 'cr', None, 'payment+refund')
+  ('paid', 'card', None, None, 'payment+refund')
+  ('paid', 'cash', 'cr', None, 'none')
+  ('paid', 'cash', None, None, 'none')
+  ('preparing', 'card', 'cr', None, 'payment+refund')
+  ('preparing', 'card', None, None, 'payment+refund')
+  ('ready', 'card', 'cr', None, 'payment+refund')
+  ('handedToCourier', 'card', 'cr', None, 'payment+refund')
+  ('delivered', 'card', 'cr', 'yes', 'payment+refund')
+  ('delivered', 'cash', 'cr', 'yes', 'payment+refund')

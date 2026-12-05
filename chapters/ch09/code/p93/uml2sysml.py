@@ -30,9 +30,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 BOOK = HERE.parents[2]
 DOMAIN = BOOK / "ch07/code/p72-uk/domain_v6.puml"
-OCL = BOOK / "ch07/code/p73/delivery_v7.ocl"
+OCL = BOOK / "ch07/code/p73-uk/delivery_v7.ocl"
 STATES = BOOK / "ch06/code/p63-uk/order_states_v6.puml"
-CONTRACTS = BOOK / "ch07/code/p73/contracts_v6.ct"
+CONTRACTS = BOOK / "ch07/code/p73-uk/contracts_v6.ct"
 OUT = HERE / "out"
 
 PRIM = {"String": "ScalarValues::String", "Integer": "ScalarValues::Integer",

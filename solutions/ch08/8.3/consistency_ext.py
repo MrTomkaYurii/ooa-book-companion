@@ -15,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 P82, P83 = ROOT / "chapters/ch08/code/p82", ROOT / "chapters/ch08/code/p83"
-for p in (P82, P83, ROOT / "chapters/ch07/code/p73", ROOT / "tools"):
+for p in (P82, P83, ROOT / "chapters/ch07/code/p73-uk", ROOT / "tools"):
     sys.path.insert(0, str(p))
 import checks  # noqa: E402
 import consistency as base  # noqa: E402

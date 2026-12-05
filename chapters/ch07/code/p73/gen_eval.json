@@ -1,982 +1,982 @@
 [
  {
-  "оператор": "ВД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "створити з : Замовлення",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "placeOrder",
+  "mutation": "create o : Order",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "встановити з.номер := новийНомер()",
-  "А": false,
-  "Б": true
+  "operator": "DE",
+  "operation": "placeOrder",
+  "mutation": "set o.number := newNumber()",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "встановити з.код := новийКод()",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "placeOrder",
+  "mutation": "set o.code := newCode()",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "встановити з.часСтворення := тепер()",
-  "А": false,
-  "Б": true
+  "operator": "DE",
+  "operation": "placeOrder",
+  "mutation": "set o.createdAt := now()",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "оформитиЗамовлення",
-  "мутація": "встановити з.часСтворення := тепер() ⇒ := черезХв(-120)",
-  "А": false,
-  "Б": false
+  "operator": "RV",
+  "operation": "placeOrder",
+  "mutation": "set o.createdAt := now() ⇒ := inMinutes(-120)",
+  "A": false,
+  "B": false
  },
  {
-  "оператор": "ВД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "встановити з.спосібОплати := спосібОплати",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "placeOrder",
+  "mutation": "set o.paymentMethod := paymentMethod",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "оформитиЗамовлення",
-  "мутація": "встановити з.спосібОплати := спосібОплати ⇒ := СпосібОплати::гаманець",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "placeOrder",
+  "mutation": "set o.paymentMethod := paymentMethod ⇒ := PaymentMethod::wallet",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "встановити з.статус := СтатусЗамовлення::створено",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "placeOrder",
+  "mutation": "set o.status := OrderStatus::created",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "оформитиЗамовлення",
-  "мутація": "встановити з.статус := СтатусЗамовлення::створено ⇒ := СтатусЗамовлення::оплачено",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "placeOrder",
+  "mutation": "set o.status := OrderStatus::created ⇒ := OrderStatus::paid",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "звʼязати з.клієнт := клієнт",
-  "А": false,
-  "Б": true
+  "operator": "DE",
+  "operation": "placeOrder",
+  "mutation": "link o.customer := customer",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "звʼязати з.продавець := продавець",
-  "А": false,
-  "Б": true
+  "operator": "DE",
+  "operation": "placeOrder",
+  "mutation": "link o.merchant := merchant",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "оформитиЗамовлення",
-  "мутація": "звʼязати з.продавець := продавець ⇒ := Продавець.allInstances()->any(х | х <> продавець)",
-  "А": false,
-  "Б": true
+  "operator": "RV",
+  "operation": "placeOrder",
+  "mutation": "link o.merchant := merchant ⇒ := Merchant.allInstances()->any(x | x <> merchant)",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "для е in позиції:",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "placeOrder",
+  "mutation": "for e in items:",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "створити п : ПозиціяЗамовлення",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "placeOrder",
+  "mutation": "create i : OrderItem",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "встановити п.кількість := е.кількість",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "placeOrder",
+  "mutation": "set i.qty := e.qty",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "оформитиЗамовлення",
-  "мутація": "встановити п.кількість := е.кількість ⇒ := е.кількість + 1",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "placeOrder",
+  "mutation": "set i.qty := e.qty ⇒ := e.qty + 1",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "встановити п.ціна := е.товар.ціна",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "placeOrder",
+  "mutation": "set i.price := e.product.price",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "оформитиЗамовлення",
-  "мутація": "встановити п.ціна := е.товар.ціна ⇒ := гроші(е.товар.ціна.сума + 1, е.товар.ціна.валюта)",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "placeOrder",
+  "mutation": "set i.price := e.product.price ⇒ := money(e.product.price.total + 1, e.product.price.currency)",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "звʼязати п.товар := е.товар",
-  "А": false,
-  "Б": true
+  "operator": "DE",
+  "operation": "placeOrder",
+  "mutation": "link i.product := e.product",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "звʼязати з.позиції += п",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "placeOrder",
+  "mutation": "link o.items += i",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "створити д : Доставка",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "placeOrder",
+  "mutation": "create d : Delivery",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "встановити д.адреса := адреса",
-  "А": false,
-  "Б": true
+  "operator": "DE",
+  "operation": "placeOrder",
+  "mutation": "set d.address := address",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "оформитиЗамовлення",
-  "мутація": "встановити д.адреса := адреса ⇒ := продавець.адреса",
-  "А": false,
-  "Б": true
+  "operator": "RV",
+  "operation": "placeOrder",
+  "mutation": "set d.address := address ⇒ := merchant.address",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "встановити д.плановийЧас := черезХв(45)",
-  "А": false,
-  "Б": true
+  "operator": "DE",
+  "operation": "placeOrder",
+  "mutation": "set d.plannedTime := inMinutes(45)",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "оформитиЗамовлення",
-  "мутація": "встановити д.плановийЧас := черезХв(45) ⇒ := черезХв(-45)",
-  "А": false,
-  "Б": true
+  "operator": "RV",
+  "operation": "placeOrder",
+  "mutation": "set d.plannedTime := inMinutes(45) ⇒ := inMinutes(-45)",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "звʼязати з.доставка := д",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "placeOrder",
+  "mutation": "link o.delivery := d",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "результат := з",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "placeOrder",
+  "mutation": "result := o",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "платіжПідтверджено",
-  "мутація": "створити п : Платіж",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "paymentConfirmed",
+  "mutation": "create p : Payment",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "платіжПідтверджено",
-  "мутація": "встановити п.вид := ВидПлатежу::оплата",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "paymentConfirmed",
+  "mutation": "set p.kind := PaymentKind::payment",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "платіжПідтверджено",
-  "мутація": "встановити п.вид := ВидПлатежу::оплата ⇒ := ВидПлатежу::повернення",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "paymentConfirmed",
+  "mutation": "set p.kind := PaymentKind::payment ⇒ := PaymentKind::refund",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "платіжПідтверджено",
-  "мутація": "встановити п.сума := гроші(сума, замовлення.продавець.мінімальнаСума.валюта)",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "paymentConfirmed",
+  "mutation": "set p.amount := money(amount, order.merchant.minOrder.currency)",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "платіжПідтверджено",
-  "мутація": "встановити п.сума := гроші(сума, замовлення.продавець.мінімальнаСума.валюта) ⇒ := гроші(сума, 'EUR')",
-  "А": false,
-  "Б": true
+  "operator": "RV",
+  "operation": "paymentConfirmed",
+  "mutation": "set p.amount := money(amount, order.merchant.minOrder.currency) ⇒ := money(amount, 'EUR')",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "платіжПідтверджено",
-  "мутація": "встановити п.сума := гроші(сума, замовлення.продавець.мінімальнаСума.валюта) ⇒ := гроші(сума - 1, замовлення.продавець.мінімальнаСума.валюта)",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "paymentConfirmed",
+  "mutation": "set p.amount := money(amount, order.merchant.minOrder.currency) ⇒ := money(amount - 1, order.merchant.minOrder.currency)",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "платіжПідтверджено",
-  "мутація": "встановити п.час := тепер()",
-  "А": false,
-  "Б": true
+  "operator": "DE",
+  "operation": "paymentConfirmed",
+  "mutation": "set p.time := now()",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "платіжПідтверджено",
-  "мутація": "встановити п.час := тепер() ⇒ := черезХв(-120)",
-  "А": false,
-  "Б": true
+  "operator": "RV",
+  "operation": "paymentConfirmed",
+  "mutation": "set p.time := now() ⇒ := inMinutes(-120)",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "платіжПідтверджено",
-  "мутація": "звʼязати замовлення.платежі += п",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "paymentConfirmed",
+  "mutation": "link order.payments += p",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "платіжПідтверджено",
-  "мутація": "встановити замовлення.статус := СтатусЗамовлення::оплачено",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "paymentConfirmed",
+  "mutation": "set order.status := OrderStatus::paid",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "платіжПідтверджено",
-  "мутація": "встановити замовлення.статус := СтатусЗамовлення::оплачено ⇒ := СтатусЗамовлення::готується",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "paymentConfirmed",
+  "mutation": "set order.status := OrderStatus::paid ⇒ := OrderStatus::preparing",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "скасуватиНеоплачене",
-  "мутація": "встановити замовлення.статус := СтатусЗамовлення::скасовано",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "cancelUnpaid",
+  "mutation": "set order.status := OrderStatus::cancelled",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "скасуватиНеоплачене",
-  "мутація": "встановити замовлення.статус := СтатусЗамовлення::скасовано ⇒ := СтатусЗамовлення::створено",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "cancelUnpaid",
+  "mutation": "set order.status := OrderStatus::cancelled ⇒ := OrderStatus::created",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "прийнятиЗамовлення",
-  "мутація": "встановити замовлення.статус := СтатусЗамовлення::готується",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "acceptOrder",
+  "mutation": "set order.status := OrderStatus::preparing",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "прийнятиЗамовлення",
-  "мутація": "встановити замовлення.статус := СтатусЗамовлення::готується ⇒ := СтатусЗамовлення::готово",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "acceptOrder",
+  "mutation": "set order.status := OrderStatus::preparing ⇒ := OrderStatus::ready",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "прийнятиПризначення",
-  "мутація": "нехай д := замовлення.доставка",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "acceptAssignment",
+  "mutation": "let d := order.delivery",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "прийнятиПризначення",
-  "мутація": "звʼязати д.курʼєр := курʼєр",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "acceptAssignment",
+  "mutation": "link d.courier := courier",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "прийнятиПризначення",
-  "мутація": "звʼязати д.курʼєр := курʼєр ⇒ := Курʼєр.allInstances()->any(х | х <> курʼєр)",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "acceptAssignment",
+  "mutation": "link d.courier := courier ⇒ := Courier.allInstances()->any(x | x <> courier)",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "позначитиГотовим",
-  "мутація": "встановити замовлення.статус := СтатусЗамовлення::готово",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "markReady",
+  "mutation": "set order.status := OrderStatus::ready",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "позначитиГотовим",
-  "мутація": "встановити замовлення.статус := СтатусЗамовлення::готово ⇒ := СтатусЗамовлення::переданоКурʼєру",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "markReady",
+  "mutation": "set order.status := OrderStatus::ready ⇒ := OrderStatus::handedToCourier",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "забратиЗамовлення",
-  "мутація": "встановити замовлення.статус := СтатусЗамовлення::переданоКурʼєру",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "pickUpOrder",
+  "mutation": "set order.status := OrderStatus::handedToCourier",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "забратиЗамовлення",
-  "мутація": "встановити замовлення.статус := СтатусЗамовлення::переданоКурʼєру ⇒ := СтатусЗамовлення::доставлено",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "pickUpOrder",
+  "mutation": "set order.status := OrderStatus::handedToCourier ⇒ := OrderStatus::delivered",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "підтвердитиДоставку",
-  "мутація": "нехай д := замовлення.доставка",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "confirmDelivery",
+  "mutation": "let d := order.delivery",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "підтвердитиДоставку",
-  "мутація": "встановити д.фактичнийЧас := тепер()",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "confirmDelivery",
+  "mutation": "set d.actualTime := now()",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "підтвердитиДоставку",
-  "мутація": "встановити д.фактичнийЧас := тепер() ⇒ := черезХв(-120)",
-  "А": false,
-  "Б": true
+  "operator": "RV",
+  "operation": "confirmDelivery",
+  "mutation": "set d.actualTime := now() ⇒ := inMinutes(-120)",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "підтвердитиДоставку",
-  "мутація": "якщо замовлення.спосібОплати = СпосібОплати::готівка:",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "confirmDelivery",
+  "mutation": "if order.paymentMethod = PaymentMethod::cash:",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "підтвердитиДоставку",
-  "мутація": "створити п : Платіж",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "confirmDelivery",
+  "mutation": "create p : Payment",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "підтвердитиДоставку",
-  "мутація": "встановити п.вид := ВидПлатежу::оплата",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "confirmDelivery",
+  "mutation": "set p.kind := PaymentKind::payment",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "підтвердитиДоставку",
-  "мутація": "встановити п.вид := ВидПлатежу::оплата ⇒ := ВидПлатежу::повернення",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "confirmDelivery",
+  "mutation": "set p.kind := PaymentKind::payment ⇒ := PaymentKind::refund",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "підтвердитиДоставку",
-  "мутація": "встановити п.сума := гроші(замовлення.сумаЗначення, замовлення.продавець.мінімальнаСума.валюта)",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "confirmDelivery",
+  "mutation": "set p.amount := money(order.totalValue, order.merchant.minOrder.currency)",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "підтвердитиДоставку",
-  "мутація": "встановити п.сума := гроші(замовлення.сумаЗначення, замовлення.продавець.мінімальнаСума.валюта) ⇒ := гроші(замовлення.сумаЗначення, 'EUR')",
-  "А": false,
-  "Б": true
+  "operator": "RV",
+  "operation": "confirmDelivery",
+  "mutation": "set p.amount := money(order.totalValue, order.merchant.minOrder.currency) ⇒ := money(order.totalValue, 'EUR')",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "підтвердитиДоставку",
-  "мутація": "встановити п.сума := гроші(замовлення.сумаЗначення, замовлення.продавець.мінімальнаСума.валюта) ⇒ := гроші(замовлення.сумаЗначення - 1, замовлення.продавець.мінімальнаСума.валюта)",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "confirmDelivery",
+  "mutation": "set p.amount := money(order.totalValue, order.merchant.minOrder.currency) ⇒ := money(order.totalValue - 1, order.merchant.minOrder.currency)",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "підтвердитиДоставку",
-  "мутація": "встановити п.час := тепер()",
-  "А": false,
-  "Б": true
+  "operator": "DE",
+  "operation": "confirmDelivery",
+  "mutation": "set p.time := now()",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "підтвердитиДоставку",
-  "мутація": "встановити п.час := тепер() ⇒ := черезХв(-120)",
-  "А": false,
-  "Б": true
+  "operator": "RV",
+  "operation": "confirmDelivery",
+  "mutation": "set p.time := now() ⇒ := inMinutes(-120)",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "підтвердитиДоставку",
-  "мутація": "звʼязати замовлення.платежі += п",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "confirmDelivery",
+  "mutation": "link order.payments += p",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "підтвердитиДоставку",
-  "мутація": "встановити замовлення.статус := СтатусЗамовлення::доставлено",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "confirmDelivery",
+  "mutation": "set order.status := OrderStatus::delivered",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "підтвердитиДоставку",
-  "мутація": "встановити замовлення.статус := СтатусЗамовлення::доставлено ⇒ := СтатусЗамовлення::скасовано",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "confirmDelivery",
+  "mutation": "set order.status := OrderStatus::delivered ⇒ := OrderStatus::cancelled",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "скасуватиЗамовлення",
-  "мутація": "якщо замовлення.статус = СтатусЗамовлення::оплачено:",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "cancelOrder",
+  "mutation": "if order.status = OrderStatus::paid:",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "скасуватиЗамовлення",
-  "мутація": "створити п : Платіж",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "cancelOrder",
+  "mutation": "create p : Payment",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "скасуватиЗамовлення",
-  "мутація": "встановити п.вид := ВидПлатежу::повернення",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "cancelOrder",
+  "mutation": "set p.kind := PaymentKind::refund",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "скасуватиЗамовлення",
-  "мутація": "встановити п.вид := ВидПлатежу::повернення ⇒ := ВидПлатежу::оплата",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "cancelOrder",
+  "mutation": "set p.kind := PaymentKind::refund ⇒ := PaymentKind::payment",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "скасуватиЗамовлення",
-  "мутація": "встановити п.сума := гроші(замовлення.сумаЗначення, замовлення.продавець.мінімальнаСума.валюта)",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "cancelOrder",
+  "mutation": "set p.amount := money(order.totalValue, order.merchant.minOrder.currency)",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "скасуватиЗамовлення",
-  "мутація": "встановити п.сума := гроші(замовлення.сумаЗначення, замовлення.продавець.мінімальнаСума.валюта) ⇒ := гроші(замовлення.сумаЗначення, 'EUR')",
-  "А": false,
-  "Б": true
+  "operator": "RV",
+  "operation": "cancelOrder",
+  "mutation": "set p.amount := money(order.totalValue, order.merchant.minOrder.currency) ⇒ := money(order.totalValue, 'EUR')",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "скасуватиЗамовлення",
-  "мутація": "встановити п.сума := гроші(замовлення.сумаЗначення, замовлення.продавець.мінімальнаСума.валюта) ⇒ := гроші(замовлення.сумаЗначення - 1, замовлення.продавець.мінімальнаСума.валюта)",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "cancelOrder",
+  "mutation": "set p.amount := money(order.totalValue, order.merchant.minOrder.currency) ⇒ := money(order.totalValue - 1, order.merchant.minOrder.currency)",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "скасуватиЗамовлення",
-  "мутація": "встановити п.час := тепер()",
-  "А": false,
-  "Б": true
+  "operator": "DE",
+  "operation": "cancelOrder",
+  "mutation": "set p.time := now()",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "скасуватиЗамовлення",
-  "мутація": "встановити п.час := тепер() ⇒ := черезХв(-120)",
-  "А": false,
-  "Б": true
+  "operator": "RV",
+  "operation": "cancelOrder",
+  "mutation": "set p.time := now() ⇒ := inMinutes(-120)",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "скасуватиЗамовлення",
-  "мутація": "звʼязати замовлення.платежі += п",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "cancelOrder",
+  "mutation": "link order.payments += p",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "скасуватиЗамовлення",
-  "мутація": "встановити замовлення.статус := СтатусЗамовлення::скасовано",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "cancelOrder",
+  "mutation": "set order.status := OrderStatus::cancelled",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "скасуватиЗамовлення",
-  "мутація": "встановити замовлення.статус := СтатусЗамовлення::скасовано ⇒ := СтатусЗамовлення::створено",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "cancelOrder",
+  "mutation": "set order.status := OrderStatus::cancelled ⇒ := OrderStatus::created",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "скасуватиОператором",
-  "мутація": "якщо замовлення.платежі->notEmpty():",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "cancelByOperator",
+  "mutation": "if order.payments->notEmpty():",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "скасуватиОператором",
-  "мутація": "створити п : Платіж",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "cancelByOperator",
+  "mutation": "create p : Payment",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "скасуватиОператором",
-  "мутація": "встановити п.вид := ВидПлатежу::повернення",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "cancelByOperator",
+  "mutation": "set p.kind := PaymentKind::refund",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "скасуватиОператором",
-  "мутація": "встановити п.вид := ВидПлатежу::повернення ⇒ := ВидПлатежу::оплата",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "cancelByOperator",
+  "mutation": "set p.kind := PaymentKind::refund ⇒ := PaymentKind::payment",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "скасуватиОператором",
-  "мутація": "встановити п.сума := гроші(замовлення.сумаЗначення, замовлення.продавець.мінімальнаСума.валюта)",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "cancelByOperator",
+  "mutation": "set p.amount := money(order.totalValue, order.merchant.minOrder.currency)",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "скасуватиОператором",
-  "мутація": "встановити п.сума := гроші(замовлення.сумаЗначення, замовлення.продавець.мінімальнаСума.валюта) ⇒ := гроші(замовлення.сумаЗначення, 'EUR')",
-  "А": false,
-  "Б": true
+  "operator": "RV",
+  "operation": "cancelByOperator",
+  "mutation": "set p.amount := money(order.totalValue, order.merchant.minOrder.currency) ⇒ := money(order.totalValue, 'EUR')",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "скасуватиОператором",
-  "мутація": "встановити п.сума := гроші(замовлення.сумаЗначення, замовлення.продавець.мінімальнаСума.валюта) ⇒ := гроші(замовлення.сумаЗначення - 1, замовлення.продавець.мінімальнаСума.валюта)",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "cancelByOperator",
+  "mutation": "set p.amount := money(order.totalValue, order.merchant.minOrder.currency) ⇒ := money(order.totalValue - 1, order.merchant.minOrder.currency)",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "скасуватиОператором",
-  "мутація": "встановити п.час := тепер()",
-  "А": false,
-  "Б": true
+  "operator": "DE",
+  "operation": "cancelByOperator",
+  "mutation": "set p.time := now()",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "скасуватиОператором",
-  "мутація": "встановити п.час := тепер() ⇒ := черезХв(-120)",
-  "А": false,
-  "Б": true
+  "operator": "RV",
+  "operation": "cancelByOperator",
+  "mutation": "set p.time := now() ⇒ := inMinutes(-120)",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "скасуватиОператором",
-  "мутація": "звʼязати замовлення.платежі += п",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "cancelByOperator",
+  "mutation": "link order.payments += p",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "скасуватиОператором",
-  "мутація": "нехай д := замовлення.доставка",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "cancelByOperator",
+  "mutation": "let d := order.delivery",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "скасуватиОператором",
-  "мутація": "розірвати д.курʼєр",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "cancelByOperator",
+  "mutation": "unlink d.courier",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ВД",
-  "операція": "скасуватиОператором",
-  "мутація": "встановити замовлення.статус := СтатусЗамовлення::скасовано",
-  "А": true,
-  "Б": true
+  "operator": "DE",
+  "operation": "cancelByOperator",
+  "mutation": "set order.status := OrderStatus::cancelled",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ЗН",
-  "операція": "скасуватиОператором",
-  "мутація": "встановити замовлення.статус := СтатусЗамовлення::скасовано ⇒ := СтатусЗамовлення::створено",
-  "А": true,
-  "Б": true
+  "operator": "RV",
+  "operation": "cancelByOperator",
+  "mutation": "set order.status := OrderStatus::cancelled ⇒ := OrderStatus::created",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "спосіб оплати",
-  "А": true,
-  "Б": true
+  "operator": "ED",
+  "operation": "placeOrder",
+  "mutation": "payment method",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "адреса доставки",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "placeOrder",
+  "mutation": "delivery address",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "кількість позиції",
-  "А": true,
-  "Б": true
+  "operator": "ED",
+  "operation": "placeOrder",
+  "mutation": "item quantity",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "ціна в каталозі",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "placeOrder",
+  "mutation": "catalogue price",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "оформитиЗамовлення",
-  "мутація": "номер замовлення",
-  "А": false,
-  "Б": false
+  "operator": "ED",
+  "operation": "placeOrder",
+  "mutation": "order number",
+  "A": false,
+  "B": false
  },
  {
-  "оператор": "ДД",
-  "операція": "платіжПідтверджено",
-  "мутація": "спосіб оплати",
-  "А": true,
-  "Б": true
+  "operator": "ED",
+  "operation": "paymentConfirmed",
+  "mutation": "payment method",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "платіжПідтверджено",
-  "мутація": "адреса доставки",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "paymentConfirmed",
+  "mutation": "delivery address",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "платіжПідтверджено",
-  "мутація": "кількість позиції",
-  "А": true,
-  "Б": true
+  "operator": "ED",
+  "operation": "paymentConfirmed",
+  "mutation": "item quantity",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "платіжПідтверджено",
-  "мутація": "ціна в каталозі",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "paymentConfirmed",
+  "mutation": "catalogue price",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "платіжПідтверджено",
-  "мутація": "номер замовлення",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "paymentConfirmed",
+  "mutation": "order number",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "скасуватиНеоплачене",
-  "мутація": "спосіб оплати",
-  "А": true,
-  "Б": true
+  "operator": "ED",
+  "operation": "cancelUnpaid",
+  "mutation": "payment method",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "скасуватиНеоплачене",
-  "мутація": "адреса доставки",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "cancelUnpaid",
+  "mutation": "delivery address",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "скасуватиНеоплачене",
-  "мутація": "кількість позиції",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "cancelUnpaid",
+  "mutation": "item quantity",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "скасуватиНеоплачене",
-  "мутація": "ціна в каталозі",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "cancelUnpaid",
+  "mutation": "catalogue price",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "скасуватиНеоплачене",
-  "мутація": "номер замовлення",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "cancelUnpaid",
+  "mutation": "order number",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "прийнятиЗамовлення",
-  "мутація": "спосіб оплати",
-  "А": true,
-  "Б": true
+  "operator": "ED",
+  "operation": "acceptOrder",
+  "mutation": "payment method",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "прийнятиЗамовлення",
-  "мутація": "адреса доставки",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "acceptOrder",
+  "mutation": "delivery address",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "прийнятиЗамовлення",
-  "мутація": "кількість позиції",
-  "А": true,
-  "Б": true
+  "operator": "ED",
+  "operation": "acceptOrder",
+  "mutation": "item quantity",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "прийнятиЗамовлення",
-  "мутація": "ціна в каталозі",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "acceptOrder",
+  "mutation": "catalogue price",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "прийнятиЗамовлення",
-  "мутація": "номер замовлення",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "acceptOrder",
+  "mutation": "order number",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "прийнятиПризначення",
-  "мутація": "спосіб оплати",
-  "А": true,
-  "Б": true
+  "operator": "ED",
+  "operation": "acceptAssignment",
+  "mutation": "payment method",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "прийнятиПризначення",
-  "мутація": "адреса доставки",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "acceptAssignment",
+  "mutation": "delivery address",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "прийнятиПризначення",
-  "мутація": "кількість позиції",
-  "А": true,
-  "Б": true
+  "operator": "ED",
+  "operation": "acceptAssignment",
+  "mutation": "item quantity",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "прийнятиПризначення",
-  "мутація": "ціна в каталозі",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "acceptAssignment",
+  "mutation": "catalogue price",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "прийнятиПризначення",
-  "мутація": "номер замовлення",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "acceptAssignment",
+  "mutation": "order number",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "позначитиГотовим",
-  "мутація": "спосіб оплати",
-  "А": true,
-  "Б": true
+  "operator": "ED",
+  "operation": "markReady",
+  "mutation": "payment method",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "позначитиГотовим",
-  "мутація": "адреса доставки",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "markReady",
+  "mutation": "delivery address",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "позначитиГотовим",
-  "мутація": "кількість позиції",
-  "А": true,
-  "Б": true
+  "operator": "ED",
+  "operation": "markReady",
+  "mutation": "item quantity",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "позначитиГотовим",
-  "мутація": "ціна в каталозі",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "markReady",
+  "mutation": "catalogue price",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "позначитиГотовим",
-  "мутація": "номер замовлення",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "markReady",
+  "mutation": "order number",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "забратиЗамовлення",
-  "мутація": "спосіб оплати",
-  "А": true,
-  "Б": true
+  "operator": "ED",
+  "operation": "pickUpOrder",
+  "mutation": "payment method",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "забратиЗамовлення",
-  "мутація": "адреса доставки",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "pickUpOrder",
+  "mutation": "delivery address",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "забратиЗамовлення",
-  "мутація": "кількість позиції",
-  "А": true,
-  "Б": true
+  "operator": "ED",
+  "operation": "pickUpOrder",
+  "mutation": "item quantity",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "забратиЗамовлення",
-  "мутація": "ціна в каталозі",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "pickUpOrder",
+  "mutation": "catalogue price",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "забратиЗамовлення",
-  "мутація": "номер замовлення",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "pickUpOrder",
+  "mutation": "order number",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "підтвердитиДоставку",
-  "мутація": "спосіб оплати",
-  "А": true,
-  "Б": true
+  "operator": "ED",
+  "operation": "confirmDelivery",
+  "mutation": "payment method",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "підтвердитиДоставку",
-  "мутація": "адреса доставки",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "confirmDelivery",
+  "mutation": "delivery address",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "підтвердитиДоставку",
-  "мутація": "кількість позиції",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "confirmDelivery",
+  "mutation": "item quantity",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "підтвердитиДоставку",
-  "мутація": "ціна в каталозі",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "confirmDelivery",
+  "mutation": "catalogue price",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "підтвердитиДоставку",
-  "мутація": "номер замовлення",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "confirmDelivery",
+  "mutation": "order number",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "скасуватиЗамовлення",
-  "мутація": "спосіб оплати",
-  "А": true,
-  "Б": true
+  "operator": "ED",
+  "operation": "cancelOrder",
+  "mutation": "payment method",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "скасуватиЗамовлення",
-  "мутація": "адреса доставки",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "cancelOrder",
+  "mutation": "delivery address",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "скасуватиЗамовлення",
-  "мутація": "кількість позиції",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "cancelOrder",
+  "mutation": "item quantity",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "скасуватиЗамовлення",
-  "мутація": "ціна в каталозі",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "cancelOrder",
+  "mutation": "catalogue price",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "скасуватиЗамовлення",
-  "мутація": "номер замовлення",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "cancelOrder",
+  "mutation": "order number",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "скасуватиОператором",
-  "мутація": "спосіб оплати",
-  "А": true,
-  "Б": true
+  "operator": "ED",
+  "operation": "cancelByOperator",
+  "mutation": "payment method",
+  "A": true,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "скасуватиОператором",
-  "мутація": "адреса доставки",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "cancelByOperator",
+  "mutation": "delivery address",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "скасуватиОператором",
-  "мутація": "кількість позиції",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "cancelByOperator",
+  "mutation": "item quantity",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "скасуватиОператором",
-  "мутація": "ціна в каталозі",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "cancelByOperator",
+  "mutation": "catalogue price",
+  "A": false,
+  "B": true
  },
  {
-  "оператор": "ДД",
-  "операція": "скасуватиОператором",
-  "мутація": "номер замовлення",
-  "А": false,
-  "Б": true
+  "operator": "ED",
+  "operation": "cancelByOperator",
+  "mutation": "order number",
+  "A": false,
+  "B": true
  }
 ]

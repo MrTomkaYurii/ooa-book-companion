@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-for p in ("chapters/ch07/code/p73", "chapters/ch07/code/p74", "tools", "solutions/common"):
+for p in ("chapters/ch07/code/p73-uk", "chapters/ch07/code/p74", "tools", "solutions/common"):
     sys.path.insert(0, str(ROOT / p))
 import llm  # noqa: E402
 import model_validate as mv  # noqa: E402

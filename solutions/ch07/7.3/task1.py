@@ -2,7 +2,7 @@
 
   python solutions/ch07/7.3/task1.py
 
-Функції space і explore беруться з chapters/ch07/code/p73/model_validate.py без змін; доповнено лише
+Функції space і explore беруться з chapters/ch07/code/p73-uk/model_validate.py без змін; доповнено лише
 дані (шаблони платежів, кандидати викликів) і файли моделі. Три кроки:
   v7   — модель книги (відтворення);
   v8a  — додано операцію й послаблено П3, решту не змінено;
@@ -17,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-P73 = ROOT / "chapters/ch07/code/p73"
+P73 = ROOT / "chapters/ch07/code/p73-uk"
 sys.path.insert(0, str(P73))
 import model_validate as mv  # noqa: E402
 from ocl_mini_uk import Ref  # noqa: E402

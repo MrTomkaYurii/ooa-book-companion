@@ -1,47 +1,47 @@
-Простір: 1008 знімків (7 × 2 × 2 × 3 × 6 × 2); допустимих 35 (3.5 %)
+Space: 1008 snapshots (7 × 2 × 2 × 3 × 6 × 2); valid 35 (3.5 %)
 
-Несуперечність — допустимі знімки за статусом:
-  створено           10   свідок: картка, курʼєр —, фактЧас —, платежі «немає»
-  оплачено            6   свідок: картка, курʼєр —, фактЧас —, платежі «оплата»
-  готується           6   свідок: картка, курʼєр —, фактЧас —, платежі «оплата»
-  готово              3   свідок: картка, курʼєр кр1, фактЧас —, платежі «оплата»
-  переданоКурʼєру     3   свідок: картка, курʼєр кр1, фактЧас —, платежі «оплата»
-  доставлено          4   свідок: картка, курʼєр кр1, фактЧас 13:30, платежі «оплата»
-  скасовано           3   свідок: картка, курʼєр —, фактЧас —, платежі «немає»
+Consistency — valid snapshots by status (count; witness):
+  created            10   witness: card, courier —, actTime —, payments "none"
+  paid                6   witness: card, courier —, actTime —, payments "payment"
+  preparing           6   witness: card, courier —, actTime —, payments "payment"
+  ready               3   witness: card, courier cr1, actTime —, payments "payment"
+  handedToCourier     3   witness: card, courier cr1, actTime —, payments "payment"
+  delivered           4   witness: card, courier cr1, actTime 13:30, payments "payment"
+  cancelled           3   witness: card, courier —, actTime —, payments "none"
 
-Незалежність — знімки, що порушують лише цей інваріант (простір + збурення):
-  І1_непорожнє                       порушують    1; лише його    0   ← НЕ НЕЗАЛЕЖНИЙ у просторі
-  І2_кількістьДодатна                порушують    1; лише його    1
-  І3_ціниНевідʼємні                  порушують    1; лише його    1
-  В6_мінімальнаСума                  порушують    2; лише його    1
-  В7_однаВалюта                      порушують  169; лише його   11
-  Д1а_фактичнийПісляОформлення       порушують  336; лише його    4
-  К1_чотириЦифри                     порушують    1; лише його    1
-  Г1_готівкаБезПлатежуДоВручення     порушують  360; лише його   25
-  П1_поверненняНеБільшеОплати        порушують  168; лише його    2
-  П2_скасованеБезСписання            порушують   96; лише його    2
-  Ж1_курʼєрПісляГотовності           порушують  216; лише його   10
-  Ж2_доставленеМаєЧас                порушують   48; лише його    4
-  Ж3_часЛишеДоставленого             порушують  576; лише його   31
-  Ж4_скасованеБезКурʼєра             порушують   72; лише його    3
-  Ж5_онлайнОплаченоПовністю          порушують  180; лише його   14
-  Ж6_готівкаПісляВручення            порушують   36; лише його    2
-  Кр1_неБільшеОднієїАктивної         порушують    1; лише його    1
-  Т1_плановийПісляОформлення         порушують  504; лише його   35
-  Т2_платіжНеРаншеОформлення         порушують    1; лише його    1
-  У1_унікальнийНомер                 порушують    1; лише його    1
-  У2_унікальнийКод                   порушують    1; лише його    1
-  кратність                          порушують    2; лише його    1
+Independence — snapshots violating only this invariant (space + perturbations):
+  I1_notEmpty                        violate    1; only it    0   ← NOT INDEPENDENT in the space
+  I2_positiveQty                     violate    1; only it    1
+  I3_nonNegativePrices               violate    1; only it    1
+  B6_minOrder                        violate    2; only it    1
+  B7_oneCurrency                     violate  169; only it   11
+  D1a_actualAfterPlaced              violate  336; only it    4
+  K1_fourDigits                      violate    1; only it    1
+  G1_cashNoPaymentBeforeHandover     violate  360; only it   25
+  P1_refundNotAbovePayment           violate  168; only it    2
+  P2_cancelledWithoutCharge          violate   96; only it    2
+  G1_courierAfterReady               violate  216; only it   10
+  G2_deliveredHasTime                violate   48; only it    4
+  G3_timeOnlyWhenDelivered           violate  576; only it   31
+  G4_cancelledWithoutCourier         violate   72; only it    3
+  G5_onlinePaidInFull                violate  180; only it   14
+  G6_cashAfterHandover               violate   36; only it    2
+  Cr1_atMostOneActive                violate    1; only it    1
+  T1_plannedAfterPlacing             violate  504; only it   35
+  T2_paymentNotBeforePlacing         violate    1; only it    1
+  U1_uniqueNumber                    violate    1; only it    1
+  U2_uniqueCode                      violate    1; only it    1
+  multiplicity                       violate    2; only it    1
 
-Точкові збурення базового знімка:
-  позицій немає                              → І1_непорожнє, В6_мінімальнаСума, кратність
-  доставки немає                             → кратність
-  кількість 0 (друга позиція), перша ×2      → І2_кількістьДодатна
-  ціна −1 (друга позиція), перша ×2          → І3_ціниНевідʼємні
-  платіж датовано 11:00 (оплачене замовлення) → Т2_платіжНеРаншеОформлення
-  ціна 10 (сума < мінімальної)               → В6_мінімальнаСума
-  ціна позиції в EUR                         → В7_однаВалюта
-  код «62a0»                                 → К1_чотириЦифри
-  друге замовлення з тим самим номером       → У1_унікальнийНомер
-  друге замовлення з тим самим кодом         → У2_унікальнийКод
-  курʼєр має ще одну незавершену доставку    → Кр1_неБільшеОднієїАктивної
+Point perturbations of the base snapshot:
+  no items                                   → B6_minOrder, I1_notEmpty, multiplicity
+  no delivery                                → multiplicity
+  quantity 0 (second item), first ×2         → I2_positiveQty
+  price −1 (second item), first ×2           → I3_nonNegativePrices
+  payment dated 11:00 (paid order)           → T2_paymentNotBeforePlacing
+  price 10 (total < minimum)                 → B6_minOrder
+  item price in EUR                          → B7_oneCurrency
+  code "62a0"                                → K1_fourDigits
+  second order with the same number          → U1_uniqueNumber
+  second order with the same code            → U2_uniqueCode
+  the courier has another unfinished delivery → Cr1_atMostOneActive

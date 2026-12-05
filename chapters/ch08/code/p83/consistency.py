@@ -23,7 +23,7 @@ import grasp_check as gc  # noqa: E402
 P82 = ROOT / "chapters/ch08/code/p82"
 DESIGN = ROOT / "chapters/ch08/code/p81/design_v2_grasp.grasp"
 OCL = "\n".join(re.sub(r"--.*", "", ln) for ln in
-                (ROOT / "chapters/ch07/code/p73/delivery_v7.ocl").read_text(encoding="utf-8").splitlines())
+                (ROOT / "chapters/ch07/code/p73-uk/delivery_v7.ocl").read_text(encoding="utf-8").splitlines())
 SKIP_ATTR = {"сума"}                                  # похідний атрибут — метод сума_значення()
 
 

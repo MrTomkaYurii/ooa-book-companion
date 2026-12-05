@@ -1,7 +1,7 @@
-"""Підрозділ 7.3. Згенеровані тести (з моделі v7/контрактів v6) на попередній версії моделі (обмеження v6, контракти v5).
+"""Section 7.3. Tests generated from model v7 / contracts v6 run on the previous version (constraints v6, contracts v5).
 
   python -I chapters/ch07/code/p73/regress_v6.py
-Показує, які згенеровані тести «падають» на попередній версії, тобто які зміни поведінки внесла валідація.
+Shows which generated tests fail on the previous version, i.e. which behaviour changes validation introduced.
 """
 import collections
 import json
@@ -19,40 +19,40 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     model, contracts, _ = mv.load()
     cmap = {c.name: c for c in contracts}
-    cases = json.loads((HERE / "generated/cases.json").read_text(encoding="utf-8"))["тести"]
+    cases = json.loads((HERE / "generated/cases.json").read_text(encoding="utf-8"))["tests"]
     fails = collections.Counter()
     detail = []
     for c in cases:
-        if c["вид"] == "порушення":
-            k = c["знімок"]
-            snap = (mv.order_snapshot(k["статус"], k["спосіб"], k["курʼєр"], k["фактичнийЧас"], k["платежі"],
-                                      k["плановийЧас"]) if "статус" in k else None)
+        if c["kind"] == "violation":
+            k = c["snapshot"]
+            snap = (mv.order_snapshot(k["status"], k["method"], k["courier"], k["actualTime"], k["payments"],
+                                      k["plannedTime"]) if "status" in k else None)
             if snap is None:
-                pert = mv.PERTURB[k["збурення"]]
+                pert = mv.PERTURB[k["perturbations"]]
                 base, f = pert if isinstance(pert, tuple) else (mv.BASE, pert)
                 snap = mv.order_snapshot(*base.values(), extra=f)
             got = sorted(mv.violations(model, snap))
-            ok = got == [c["очікування"]["порушено"]]
+            ok = got == [c["expected"]["violated"]]
             if not ok:
-                fails["порушення"] += 1
-                detail.append(f"порушення {c['очікування']['порушено']}: на v6 порушено {got or 'нічого'}")
+                fails["violation"] += 1
+                detail.append(f"violation {c['expected']['violated']}: on v6 violated {got or 'nothing'}")
             continue
-        w = mv.replay(model, contracts, c["шлях"])
-        name, args = c["виклик"]
+        w = mv.replay(model, contracts, c["path"])
+        name, args = c["call"]
         failed, w2, notes = mv.step(w, cmap[name], mv.deser(args))
-        if c["вид"] == "відмова":
-            ok = failed == [c["очікування"]["відмова"]]
+        if c["kind"] == "refusal":
+            ok = failed == [c["expected"]["refusal"]]
         else:
-            ok = not failed and not notes and list(mv.abstract(w2)) == c["очікування"]["стан"]
+            ok = not failed and not notes and list(mv.abstract(w2)) == c["expected"]["state"]
         if not ok:
-            fails[c["вид"]] += 1
-            detail.append(f"{c['вид']} {name} у стані {c['зі'][0]}: очікувалось {c['очікування']}, "
-                          f"на v6 хибні {failed or '—'}")
-    kinds = collections.Counter(c["вид"] for c in cases)
-    print("Згенеровані тести (v7) на попередній версії моделі (обмеження v6, контракти v5):")
+            fails[c["kind"]] += 1
+            detail.append(f"{c['kind']} {name} in state {c['from'][0]}: expected {c['expected']}, "
+                          f"false on v6: {failed or '—'}")
+    kinds = collections.Counter(c["kind"] for c in cases)
+    print("Generated tests (v7) on the previous version of the model (constraints v6, contracts v5):")
     for k, n in kinds.items():
-        print(f"  {k}: {n - fails[k]} з {n} проходять, {fails[k]} не проходять")
-    print("\nТести, що не проходять:")
+        print(f"  {k}: {n - fails[k]} of {n} pass, {fails[k]} fail")
+    print("\nFailing tests:")
     for d in detail:
         print("  " + d)
 
