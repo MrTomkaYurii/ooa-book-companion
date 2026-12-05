@@ -1,5 +1,5 @@
 @startuml fig4_2_29148_processes
-' Рис. 4.2 — Процеси інженерії вимог та інформаційні об'єкти за ISO/IEC/IEEE 29148:2018 (спрощено)
+' Fig. 4.2 — Requirements engineering processes and information items per ISO/IEC/IEEE 29148:2018 (simplified)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -9,21 +9,21 @@ skinparam nodesep 45
 skinparam ranksep 55
 left to right direction
 
-rectangle "Процеси визначення вимог" as P {
-  rectangle "Аналіз бізнесу\nабо місії" as BA
-  rectangle "Визначення потреб і вимог\nзацікавлених сторін" as SN
-  rectangle "Визначення вимог до\nсистеми / програмного\nзабезпечення" as SR
+rectangle "Requirements definition processes" as P {
+  rectangle "Business or mission\nanalysis" as BA
+  rectangle "Stakeholder needs and\nrequirements definition" as SN
+  rectangle "System / software\nrequirements\ndefinition" as SR
 }
-file "BRS\nспецифікація\nбізнес-вимог" as BRS
-file "StRS\nспецифікація вимог\nзацікавлених сторін" as StRS
-file "SyRS / SRS\nспецифікація вимог\nдо системи / ПЗ" as SRS
+file "BRS\nbusiness requirements\nspecification" as BRS
+file "StRS\nstakeholder requirements\nspecification" as StRS
+file "SyRS / SRS\nsystem / software\nrequirements specification" as SRS
 
-rectangle "Інші технічні процеси" as O {
-  rectangle "Визначення\nархітектури" as AR
-  rectangle "Верифікація" as VE
-  rectangle "Валідація" as VA
+rectangle "Other technical processes" as O {
+  rectangle "Architecture\ndefinition" as AR
+  rectangle "Verification" as VE
+  rectangle "Validation" as VA
 }
-rectangle "Керування вимогами:\nтрасування, базові лінії,\nкерування змінами, вимірювання" as RM
+rectangle "Requirements management:\ntracing, baselines,\nchange management, measurement" as RM
 
 BA --> BRS
 BRS --> SN

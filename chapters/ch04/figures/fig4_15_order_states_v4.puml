@@ -1,31 +1,31 @@
 @startuml fig4_15_order_states_v4
-' Версія 4 автомата замовлення (підрозділ 4.3, ADR-0007): курʼєра призначають під час приготування
-' (entry-дія стану «готується»), щоб він міг прибути вчасно; відкладення події курʼєрЗабрав (ADR-0003)
-' стосується саме призначеного курʼєра. Перехід «готується → готово» — за подією продавця (версія 3, підрозділ 4.2).
+' Version 4 of the order state machine (section 4.3, ADR-0007): the courier is assigned during cooking
+' (entry action of state "preparing") so as to arrive in time; deferring courierPickedUp (ADR-0003)
+' applies to the assigned courier. The transition "preparing → ready" follows the merchant's event (version 3, section 4.2).
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
 
-state створено : entry / зарезервуватиТовари
-state оплачено : entry / повідомитиПродавця
-state готується : entry / призначитиКурʼєра
-state готується : exit / звільнитиКухню
-state готується : defer / курʼєрЗабрав
-state переданоКурʼєру : entry / повідомитиКлієнта
-state скасовано : entry / зняттяРезерву
+state created : entry / reserveProducts
+state paid : entry / notifyMerchant
+state preparing : entry / assignCourier
+state preparing : exit / freeKitchen
+state preparing : defer / courierPickedUp
+state handedToCourier : entry / notifyCustomer
+state cancelled : entry / releaseReservation
 
-[*] --> створено : оформити
-створено --> оплачено : платіжПідтверджено
-створено --> скасовано : скасувати
-створено --> скасовано : after(15 хв)
-оплачено --> готується : продавецьПрийняв
-оплачено --> скасовано : скасувати / повернутиКошти
-готується --> готово : продавецьПозначивГотовим
-готується --> скасовано : скасувати / компенсуватиПродавцю
-готово --> переданоКурʼєру : курʼєрЗабрав
-готово --> скасовано : скасувати / компенсуватиПродавцю
-переданоКурʼєру --> доставлено : підтвердитиДоставку
-доставлено --> [*]
-скасовано --> [*]
+[*] --> created : place
+created --> paid : paymentConfirmed
+created --> cancelled : cancel
+created --> cancelled : after(15 min)
+paid --> preparing : merchantAccepted
+paid --> cancelled : cancel / refundMoney
+preparing --> ready : merchantMarkedReady
+preparing --> cancelled : cancel / compensateMerchant
+ready --> handedToCourier : courierPickedUp
+ready --> cancelled : cancel / compensateMerchant
+handedToCourier --> delivered : confirmDelivery
+delivered --> [*]
+cancelled --> [*]
 @enduml

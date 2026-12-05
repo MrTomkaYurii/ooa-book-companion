@@ -1,34 +1,34 @@
 @startuml fig4_18_derivation_pipeline
-' Рис. 4.18 — Конвеєр виведення моделей з вимог з оракулами (діаграма діяльності UML 2.5.1; методика п. 4.4.3)
+' Fig. 4.18 — Pipeline for deriving models from requirements with oracles (UML 2.5.1 activity diagram; method of item 4.4.3)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 12
 
-|Аналітик|
+|Analyst|
 start
-:Вимоги, специфікації прецедентів,\nісторії, глосарій;
-|Інструменти перевірки входу|
-:req_check.py, uc_check.py, spec_check.py\n(підрозділи 4.1–4.3);
-if (Є зауваження до входу?) then (так)
-  :Повернути аналітику
-для виправлення;
+:Requirements, use case specifications,\nstories, glossary;
+|Input checking tools|
+:req_check.py, uc_check.py, spec_check.py\n(sections 4.1–4.3);
+if (Any findings on the input?) then (yes)
+  :Return to the analyst
+for correction;
   stop
-else (ні)
+else (no)
 endif
-|Генератор|
-:Виведення кандидатної моделі\n(правила NLP або LLM із запитом\nз глосарієм, шаблоном і обмеженнями);
+|Generator|
+:Deriving a candidate model\n(NLP rules or an LLM with a prompt\ncontaining glossary, template and constraints);
 repeat
-  |Оракули|
-  :Метамодель і синтаксис\n(Eclipse UML2, PlantUML -checkonly);
-  :Структурні правила моделі аналізу\n(check_domain_model.py, А1–А5);
-  :Обґрунтованість текстом вимог\n(model_grounding.py, Г1–Г3);
-  :Виконання сценаріїв і критеріїв\n(spec_check.py на автоматі);
-  |Генератор|
-  :Виправлення за зауваженнями\n(LLM отримує повідомлення оракулів);
-repeat while (Є зауваження оракулів\nі не вичерпано спроби?) is (так) not (ні)
-|Аналітик|
-:Рецензування: пропуски, кратності,\nсиноніми, рішення предметної області;
-:Модель → базова лінія, трасування до вимог;
+  |Oracles|
+  :Metamodel and syntax\n(Eclipse UML2, PlantUML -checkonly);
+  :Structural rules of the analysis model\n(check_domain_model.py, A1–A5);
+  :Grounding in the requirements text\n(model_grounding.py, G1–G3);
+  :Executing scenarios and criteria\n(spec_check.py on the state machine);
+  |Generator|
+  :Fixing the findings\n(the LLM receives the oracles' messages);
+repeat while (Oracle findings remain\nand attempts not exhausted?) is (yes) not (no)
+|Analyst|
+:Review: omissions, multiplicities,\nsynonyms, domain decisions;
+:Model → baseline, tracing to requirements;
 stop
 @enduml

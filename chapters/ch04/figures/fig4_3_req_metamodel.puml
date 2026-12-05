@@ -1,5 +1,5 @@
 @startuml fig4_3_req_metamodel
-' Рис. 4.3 — Модель понять специфікації вимог кейсу (діаграма класів UML 2.5.1; структура файлу requirements_v2.json)
+' Fig. 4.3 — Concept model of the case requirements specification (UML 2.5.1 class diagram; structure of requirements_v2.json)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -11,75 +11,75 @@ hide methods
 skinparam nodesep 40
 skinparam ranksep 50
 
-class ЗацікавленаСторона {
+class Stakeholder {
   id : String
-  назва : String
+  name : String
 }
-class БізнесЦіль {
+class BusinessGoal {
   id : String
-  текст : String
+  text : String
 }
-abstract class Вимога {
+abstract class Requirement {
   id : String {id}
-  текст : String
-  пріоритет : Пріоритет
+  text : String
+  priority : Priority
 }
-class ВимогаЗацікавленоїСторони
-class СистемнаВимога {
-  тип : ТипВимоги
-  обґрунтування : String
-  верифікація : МетодВерифікації
-  /шаблон : ШаблонEARS
+class StakeholderRequirement
+class SystemRequirement {
+  type : RequirementType
+  rationale : String
+  verification : VerificationMethod
+  /pattern : EarsPattern
 }
-abstract class ЕлементМоделі {
-  назва : String
+abstract class ModelElement {
+  name : String
 }
-class "Прецедент" as UC
-class "Клас / Атрибут" as CL
-class "Стан / Перехід / Подія" as SM
-class "ОбмеженняOCL" as OCL
-class "Елемент C4 / ADR" as ARC
+class "UseCase" as UC
+class "Class / Attribute" as CL
+class "State / Transition / Event" as SM
+class "OclConstraint" as OCL
+class "C4 element / ADR" as ARC
 
-enum Пріоритет <<enumeration>> {
+enum Priority <<enumeration>> {
   must
   should
   could
   won't
 }
-enum МетодВерифікації <<enumeration>> {
-  тест
-  аналіз
-  інспекція
-  демонстрація
+enum VerificationMethod <<enumeration>> {
+  test
+  analysis
+  inspection
+  demonstration
 }
-enum ТипВимоги <<enumeration>> {
-  функціональна
-  якість
-  обмеження
-  інтерфейс
+enum RequirementType <<enumeration>> {
+  functional
+  quality
+  constraint
+  interface
 }
 
-Вимога <|-- ВимогаЗацікавленоїСторони
-Вимога <|-- СистемнаВимога
-ЗацікавленаСторона "1" -- "0..*" ВимогаЗацікавленоїСторони : висуває >
-ЗацікавленаСторона "1" -- "0..*" БізнесЦіль : володіє >
-ВимогаЗацікавленоїСторони "1..*" -- "1" БізнесЦіль : підтримує >
-ВимогаЗацікавленоїСторони "1" -- "1..*" СистемнаВимога : уточнюється в >
-СистемнаВимога "0..*" -- "0..*" ЕлементМоделі : трасується до >
-ЕлементМоделі <|-- UC
-ЕлементМоделі <|-- CL
-ЕлементМоделі <|-- SM
-ЕлементМоделі <|-- OCL
-ЕлементМоделі <|-- ARC
-enum ШаблонEARS <<enumeration>> {
-  повсюдна
-  подієва
-  станова
-  небажанаПоведінка
-  необовʼязкова
+Requirement <|-- StakeholderRequirement
+Requirement <|-- SystemRequirement
+Stakeholder "1" -- "0..*" StakeholderRequirement : raises >
+Stakeholder "1" -- "0..*" BusinessGoal : owns >
+StakeholderRequirement "1..*" -- "1" BusinessGoal : supports >
+StakeholderRequirement "1" -- "1..*" SystemRequirement : is refined into >
+SystemRequirement "0..*" -- "0..*" ModelElement : traces to >
+ModelElement <|-- UC
+ModelElement <|-- CL
+ModelElement <|-- SM
+ModelElement <|-- OCL
+ModelElement <|-- ARC
+enum EarsPattern <<enumeration>> {
+  ubiquitous
+  eventDriven
+  stateDriven
+  unwantedBehavior
+  optional
 }
-Вимога -[hidden]right- ТипВимоги
-ТипВимоги -[hidden]down- МетодВерифікації
-МетодВерифікації -[hidden]down- Пріоритет
-Пріоритет -[hidden]down- ШаблонEARS
+Requirement -[hidden]right- RequirementType
+RequirementType -[hidden]down- VerificationMethod
+VerificationMethod -[hidden]down- Priority
+Priority -[hidden]down- EarsPattern
 @enduml
