@@ -1,11 +1,10 @@
-"""Завдання 4.3-5. Діаграма послідовності системного рівня для UC2 від LLM і порівняння з розширеннями.
+"""Exercise 4.3-5. A system sequence diagram for UC2 from an LLM and a comparison with the extensions.
 
-  python solutions/ch04/4.3/llm_ssd.py     — 3 прогони (кеш у runs/)
+  python solutions/ch04/4.3/llm_ssd.py     - 3 runs (cache in runs/)
 
-Машинно перевіряється: синтаксис PlantUML, учасники (на системному рівні — лише актори і «Система»), фрагменти
-alt/opt/loop/break і їхні умови, ознаки двох розширень (3а — відмова провайдера й повернення до кроку 1;
-*а — 15 хв без підтвердження → скасування). Ознаки розширень шукаються за ключовими словами, тому кожну
-діаграму переглянуто й вручну (висновки — у 4.3.md).
+Checked by machine: PlantUML syntax, participants (at system level only actors and "System"), alt/opt/loop/break
+fragments and their conditions, signs of the two extensions (3a: the provider declines, return to step 1; *a: 15 min
+without confirmation, cancellation). The signs are found by keywords, so every diagram is also reviewed by hand.
 """
 import os
 import re
@@ -21,12 +20,12 @@ sys.stdout.reconfigure(encoding="utf-8")
 from llm import ask, code_block  # noqa: E402
 
 JAR = Path(os.environ.get("OOA_TOOLCHAINS", ROOT.parent / "tools" / "vendor")) / "plantuml.jar"
-spec = (ROOT / "chapters/ch04/code/p43-uk/uc_specs_v2.md").read_text(encoding="utf-8")
+spec = (ROOT / "chapters/ch04/code/p43/uc_specs_v2.md").read_text(encoding="utf-8")
 uc2 = "# UC2" + spec.split("# UC2", 1)[1].split("\n# UC3", 1)[0]
-PROMPT = """Побудуй діаграму послідовності системного рівня (SSD) в PlantUML за специфікацією прецедента.
-На системному рівні система — «чорна скринька»: учасники лише актори прецедента і зовнішні системи та один
-учасник «Система». Покажи основний сценарій і всі розширення фрагментами alt, opt, loop або break.
-Відповідь — лише PlantUML в одному блоці ```.
+PROMPT = """Build a system sequence diagram (SSD) in PlantUML from the use case specification.
+At system level the system is a black box: the participants are only the actors of the use case and external systems and
+one participant "System". Show the main scenario and all extensions with alt, opt, loop or break fragments.
+Answer with PlantUML only in a single ``` block.
 
 """ + uc2
 
@@ -41,13 +40,13 @@ for seed in (1, 2, 3):
     names = [a or b for a, b in declared]
     frags = re.findall(r"^\s*(alt|opt|loop|break|else|par)\b(.*)$", text, re.M)
     low = text.lower()
-    ext3 = bool(re.search(r"відхил|відмов", low))
+    ext3 = bool(re.search(r"declin|reject|refus", low))
     back = any(k == "loop" for k, _ in frags)
-    timeout = bool(re.search(r"15\s*хв", low))
-    cancel = bool(re.search(r"скасов|скасову", low))
-    print(f"== прогін {seed}: рендеринг {'так' if r.returncode == 0 else 'НІ'}")
-    print(f"   учасники: {'; '.join(names) or 'не оголошені явно'}")
-    print("   фрагменти: " + ("; ".join(f"{k}{c.rstrip()}" for k, c in frags) or "немає"))
-    print(f"   3а (відмова провайдера): згадано {'так' if ext3 else 'ні'}; повернення до кроку 1 як loop: {'так' if back else 'ні'}")
-    print(f"   *а (15 хв): час згадано {'так' if timeout else 'ні'}; скасування {'так' if cancel else 'ні'}")
+    timeout = bool(re.search(r"15\s*min", low))
+    cancel = bool(re.search(r"cancel", low))
+    print(f"== run {seed}: rendering {'yes' if r.returncode == 0 else 'NO'}")
+    print(f"   participants: {'; '.join(names) or 'not declared explicitly'}")
+    print("   fragments: " + ("; ".join(f"{k}{c.rstrip()}" for k, c in frags) or "none"))
+    print(f"   3a (provider declines): mentioned {'yes' if ext3 else 'no'}; return to step 1 as loop: {'yes' if back else 'no'}")
+    print(f"   *a (15 min): time mentioned {'yes' if timeout else 'no'}; cancellation {'yes' if cancel else 'no'}")
     print(text)

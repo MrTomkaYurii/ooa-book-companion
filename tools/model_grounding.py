@@ -9,7 +9,6 @@ texts of requirements, specifications, stories and the glossary:
   G2 — the attribute is not mentioned (possible hallucination or domain knowledge outside the requirements);
   G3 — two classes occur in one sentence at least twice but have no association (possible omission).
 The tool does not decide whether an element is wrong: it shows which elements have no support, for review.
-FOR UKRAINIAN TEXT. The experiment of the book is run on the Ukrainian model and texts, so names are split and stemmed as Ukrainian.
 """
 import json
 import re
@@ -17,7 +16,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-W = r"[А-ЯІЇЄҐа-яіїєґʼ']+"
+W = r"[A-Za-z']+"
 
 
 def stem(w, n=4):
@@ -25,7 +24,7 @@ def stem(w, n=4):
 
 
 def parts(name):
-    return [p for p in re.split(r"(?<=[а-яіїєґʼ])(?=[А-ЯІЇЄҐ])", name) if p]
+    return [p for p in re.split(r"(?<=[a-z])(?=[A-Z])", name) if p]
 
 
 def load_model(path):
@@ -51,7 +50,7 @@ def load_model(path):
 
 
 def corpus(paths, req):
-    sents = [r["текст"] for r in req["вимоги_зацікавлених_сторін"] + req["системні_вимоги"]]
+    sents = [r["text"] for r in req["stakeholder_requirements"] + req["system_requirements"]]
     for p in paths:
         txt = Path(p).read_text(encoding="utf-8")
         sents += [s for s in re.split(r"[.\n;]", txt) if s.strip()]
