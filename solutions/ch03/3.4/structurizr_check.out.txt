@@ -1,7 +1,7 @@
 solutions/ch02/2.4/c4/workspace.dsl: validate — OK
-   export structurizr-Containers.puml: звʼязків 10
-   export structurizr-Context.puml: звʼязків 4
+   export structurizr-Containers.puml: relationships 10
+   export structurizr-Context.puml: relationships 4
 solutions/ch03/3.4/workspace.dsl: validate — OK
-   export structurizr-Containers.puml: звʼязків 19
-   export structurizr-Context.puml: звʼязків 8
-   export structurizr-OrdersComponents.puml: звʼязків 12
+   export structurizr-Containers.puml: relationships 19
+   export structurizr-Context.puml: relationships 8
+   export structurizr-OrdersComponents.puml: relationships 12

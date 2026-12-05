@@ -1,32 +1,32 @@
 @startuml c4_deployment
-' Вид розгортання (C4, додаткова діаграма) платформи доставки
+' Deployment view (C4, supplementary diagram) of the delivery platform
 !include <C4/C4_Deployment>
 skinparam defaultFontName "Arial"
 
-Deployment_Node(cloud, "Хмарний регіон", "постачальник хмарних послуг") {
-  Deployment_Node(k8s, "Кластер контейнерів", "оркестратор, 3 вузли") {
-    Container(gateway, "API-шлюз", "шлюз", "2 екземпляри")
-    Container(orders, "Сервіс «Замовлення»", "Python", "3 екземпляри, автомасштабування")
-    Container(catalog, "Сервіс «Каталог»", "Python", "2 екземпляри")
-    Container(payments, "Сервіс «Платежі»", "Python", "2 екземпляри, ізольований простір імен")
-    Container(delivery, "Сервіс «Доставка»", "Python", "2 екземпляри")
-    Container(customers, "Сервіс «Клієнти»", "Python", "2 екземпляри")
-    Container(monitoring, "Моніторинг і трасування", "збирання метрик і трас", "затримки подій, помилки")
+Deployment_Node(cloud, "Cloud region", "cloud provider") {
+  Deployment_Node(k8s, "Container cluster", "orchestrator, 3 nodes") {
+    Container(gateway, "API gateway", "gateway", "2 instances")
+    Container(orders, "Order service", "Python", "3 instances, autoscaling")
+    Container(catalog, "Catalog service", "Python", "2 instances")
+    Container(payments, "Payments service", "Python", "2 instances, isolated namespace")
+    Container(delivery, "Delivery service", "Python", "2 instances")
+    Container(customers, "Customers service", "Python", "2 instances")
+    Container(monitoring, "Monitoring and tracing", "metric and trace collection", "event delays, errors")
   }
-  Deployment_Node(managed, "Керовані сервіси", "постачальник хмарних послуг") {
-    ContainerQueue(broker, "Брокер подій", "брокер повідомлень", "реплікація, черги недоставлених подій")
-    ContainerDb(db, "Бази даних сервісів", "реляційна СКБД", "репліка для читання")
+  Deployment_Node(managed, "Managed services", "cloud provider") {
+    ContainerQueue(broker, "Event broker", "message broker", "replication, dead-letter queues")
+    ContainerDb(db, "Service databases", "relational DBMS", "read replica")
   }
 }
-Deployment_Node(devices, "Пристрої користувачів", "смартфони, браузери") {
-  Container(clientApp, "Застосунок клієнта", "мобільний застосунок")
+Deployment_Node(devices, "User devices", "smartphones, browsers") {
+  Container(clientApp, "Customer app", "mobile app")
 }
 
 Rel(clientApp, gateway, "HTTPS")
 Rel(gateway, orders, "HTTP")
-Rel(orders, broker, "події")
-Rel(payments, broker, "події")
+Rel(orders, broker, "events")
+Rel(payments, broker, "events")
 Rel(orders, db, "SQL")
-Rel(monitoring, broker, "метрики черг")
-Rel(monitoring, orders, "метрики й траси")
+Rel(monitoring, broker, "queue metrics")
+Rel(monitoring, orders, "metrics and traces")
 @enduml

@@ -1,13 +1,13 @@
-"""Завдання 3.4-4. Декларативні правила відповідностей між видами замість закодованих В1–В3.
+"""Exercise 3.4-4. Declarative correspondence rules between views instead of the hard-coded C1–C3.
 
   python solutions/ch03/3.4/ad_check_decl.py <ad.json>
 
-Розділи 1–3 і 5 виконує tools/ad_check.py; розділ 4 — правила з ad.json двох видів:
-  «елементи»     — кожен елемент джерела (відбір регулярним виразом або видами C4) після перетворення назви
-                   (шаблон, заміни) є серед елементів цілі; виняток дозволено лише з посиланням на ADR,
-                   який існує, має статус «прийнято» і називає цей елемент;
-  «потік подій»  — кожна подія мапи контекстів має на діаграмі контейнерів шлях видавець → брокер → підписник
-                   з назвою події на обох звʼязках.
+Sections 1–3 and 5 are run by tools/ad_check.py; section 4 consists of rules from ad.json of two kinds:
+  "elements"    — every element of the source (selected by a regular expression or C4 kinds), after its name is
+                  transformed (template, replacements), is among the elements of the target; an exception is allowed
+                  only with a reference to an ADR that exists, has status "accepted" and names the element;
+  "event flow"  — every event of the context map has a publisher → broker → subscriber path on the container
+                  diagram, with the event name on both relationships.
 """
 import json
 import re
@@ -16,8 +16,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-КОРІНЬ = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(КОРІНЬ / "tools"))
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tools"))
 from ad_check import c4_elements  # noqa: E402
 
 REL_LABEL = re.compile(r'^\s*Rel\w*\(\s*(\w+)\s*,\s*(\w+)\s*,\s*"([^"]*)"')
@@ -33,85 +33,85 @@ def select(path, how):
 def adr_justifies(adr_dir, number, element):
     for f in adr_dir.glob(f"{number}-*.md"):
         t = f.read_text(encoding="utf-8")
-        return bool(re.search(r"^Статус:\s*прийнято", t, re.M)) and element in t
+        return bool(re.search(r"^Status:\s*accepted", t, re.M)) and element in t
     return False
 
 
 def rule_elements(base, ad, r):
-    source = select(base / r["джерело"], r["відбір"])
-    target = set(select(base / r["ціль"], r["відбір_цілі"]))
+    source = select(base / r["source"], r["select"])
+    target = set(select(base / r["target"], r["select_target"]))
     missing, excused, bad_excuse = [], [], []
     for name in source:
-        wanted = r.get("шаблон", "{}").format(r.get("заміни", {}).get(name, name))
+        wanted = r.get("template", "{}").format(r.get("replacements", {}).get(name, name))
         if wanted in target:
             continue
-        adr = r.get("винятки", {}).get(name)
-        if adr and adr_justifies(base / ad["рішення"], adr, name):
+        adr = r.get("exceptions", {}).get(name)
+        if adr and adr_justifies(base / ad["decisions"], adr, name):
             excused.append(f"{name} (ADR-{adr})")
         elif adr:
-            bad_excuse.append(f"{name}: ADR-{adr} не існує, не прийнятий або не називає елемент")
+            bad_excuse.append(f"{name}: ADR-{adr} does not exist, is not accepted or does not name the element")
         else:
             missing.append(name)
-    details = f"елементів джерела {len(source)}, без відповідника: {', '.join(missing) or 'немає'}"
+    details = f"source elements {len(source)}, without a counterpart: {', '.join(missing) or 'none'}"
     if excused:
-        details += f"; винятки за рішеннями: {', '.join(excused)}"
+        details += f"; exceptions by decisions: {', '.join(excused)}"
     if bad_excuse:
-        details += f"; НЕЧИННІ винятки: {'; '.join(bad_excuse)}"
+        details += f"; INVALID exceptions: {'; '.join(bad_excuse)}"
     ok = bool(source) and not missing and not bad_excuse
     return ok, details, []
 
 
 def rule_events(base, ad, r):
-    text = (base / r["джерело"]).read_text(encoding="utf-8")
+    text = (base / r["source"]).read_text(encoding="utf-8")
     alias = {m.group(2): m.group(1) for m in re.finditer(r'^component\s+"([^"\\]+)[^"]*"\s+as\s+(\w+)', text, re.M)}
-    # у мапі контекстів D ..> U : «подія X» — верховий контекст U публікує, низовий D підписаний
+    # in the context map D ..> U : "event X" means the upstream context U publishes, the downstream D subscribes
     events = [(m.group(3), alias[m.group(2)], alias[m.group(1)])
-              for m in re.finditer(r'^(\w+)\s+\.\.>\s+(\w+)\s*:.*?подія\s+(\w+)', text, re.M)]
-    els, _ = c4_elements(base / r["ціль"])
+              for m in re.finditer(r'^(\w+)\s+\.\.>\s+(\w+)\s*:.*?event\s+(\w+)', text, re.M)]
+    els, _ = c4_elements(base / r["target"])
     ids = {e["name"]: k for k, e in els.items()}
-    rels = [m.groups() for m in map(REL_LABEL.match, (base / r["ціль"]).read_text(encoding="utf-8").splitlines()) if m]
-    broker = ids[r["брокер"]]
+    rels = [m.groups() for m in map(REL_LABEL.match, (base / r["target"]).read_text(encoding="utf-8").splitlines()) if m]
+    broker = ids[r["broker"]]
     lines = []
     for event, publisher, subscriber in events:
-        pub, sub = (ids.get(r["шаблон"].format(x)) for x in (publisher, subscriber))
+        pub, sub = (ids.get(r["template"].format(x)) for x in (publisher, subscriber))
         publishers = [els[a]["name"] for a, b, lab in rels if b == broker and event in lab]
         to_sub = [lab for a, b, lab in rels if a == broker and b == sub]
         faults = []
         if not any(a == pub and b == broker and event in lab for a, b, lab in rels):
-            faults.append(f"немає «{publisher} → брокер» з назвою події"
-                          + (f" (натомість її публікує {', '.join(publishers)})" if publishers else ""))
+            faults.append(f"no «{publisher} → broker» with the event name"
+                          + (f" (it is published instead by {', '.join(publishers)})" if publishers else ""))
         if not to_sub:
-            faults.append(f"немає звʼязку «брокер → {subscriber}»")
+            faults.append(f"no relationship «broker → {subscriber}»")
         elif not any(event in lab for lab in to_sub):
-            faults.append(f"звʼязок «брокер → {subscriber}» не називає подію («{to_sub[0]}»)")
+            faults.append(f"the relationship «broker → {subscriber}» does not name the event («{to_sub[0]}»)")
         lines.append((event, publisher, subscriber, faults))
     ok = bool(lines) and not any(f for *_x, f in lines)
-    detail = [f"{e}: {p} → {s}: " + ("; ".join(f) if f else "шлях є") for e, p, s, f in lines]
-    return ok, f"подій у мапі контекстів {len(lines)}, з невідповідностями {sum(bool(x[3]) for x in lines)}", detail
+    detail = [f"{e}: {p} → {s}: " + ("; ".join(f) if f else "path exists") for e, p, s, f in lines]
+    return ok, f"events in the context map {len(lines)}, with nonconformities {sum(bool(x[3]) for x in lines)}", detail
 
 
 def main(path):
     base = path.parent
     ad = json.loads(path.read_text(encoding="utf-8"))
-    # розділи 1–3 і 5 — засобом книги з порожнім переліком відповідностей
+    # sections 1–3 and 5: the book's tool with an empty list of correspondences
     stripped = base / "_no_rules.json"
-    stripped.write_text(json.dumps(dict(ad, відповідності=[]), ensure_ascii=False), encoding="utf-8")
+    stripped.write_text(json.dumps(dict(ad, correspondences=[]), ensure_ascii=False), encoding="utf-8")
     try:
-        out = subprocess.run([sys.executable, str(КОРІНЬ / "tools/frozen-uk/ad_check.py"), str(stripped)],
+        out = subprocess.run([sys.executable, str(ROOT / "tools/ad_check.py"), str(stripped)],
                              capture_output=True, encoding="utf-8").stdout.rstrip().splitlines()
     finally:
         stripped.unlink()
     print("\n".join(out[:-1]))
     base_problems = int(out[-1].split()[-1])
-    print("4д. Декларативні відповідності")
+    print("4d. Declarative correspondences")
     failed = 0
-    for r in ad["відповідності"]:
-        ok, text, detail = {"елементи": rule_elements, "потік подій": rule_events}[r["вид"]](base, ad, r)
+    for r in ad["correspondences"]:
+        ok, text, detail = {"elements": rule_elements, "event flow": rule_events}[r["kind"]](base, ad, r)
         failed += not ok
-        print(f"   [{'так' if ok else 'НІ '}] {r['назва']}: {text}")
+        print(f"   [{'yes' if ok else 'NO '}] {r['name']}: {text}")
         for d in detail:
             print(f"         {d}")
-    print(f"Підсумок: перевірок з невідповідностями {base_problems + failed}")
+    print(f"Total: checks with nonconformities {base_problems + failed}")
     return base_problems + failed
 
 

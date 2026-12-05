@@ -1,15 +1,15 @@
 == ad_loyalty_0
-   [так] 0008: статус «прийнято», розділи повні, елементів 1, невідомих 0
-   [НІ ] В1 контейнери ↔ обмежені контексти: елементів джерела 6, без відповідника: Лояльність
-Підсумок: перевірок з невідповідностями 1
+   [yes] 0008: status "accepted", sections complete, elements 1, unknown 0
+   [NO ] C1 containers ↔ bounded contexts: source elements 6, without a counterpart: Loyalty
+Total: checks with nonconformities 1
 == ad_loyalty_a
-   [так] 0008: статус «прийнято», розділи повні, елементів 1, невідомих 0
-   [так] В1 контейнери ↔ обмежені контексти: елементів джерела 6, без відповідника: немає
-Підсумок: перевірок з невідповідностями 0
+   [yes] 0008: status "accepted", sections complete, elements 1, unknown 0
+   [yes] C1 containers ↔ bounded contexts: source elements 6, without a counterpart: none
+Total: checks with nonconformities 0
 == ad_loyalty_b
-   [так] 0008: статус «прийнято», розділи повні, елементів 1, невідомих 0
-   [так] В1 контейнери ↔ обмежені контексти: елементів джерела 6, без відповідника: немає; винятки за рішеннями: Лояльність (ADR-0008)
-Підсумок: перевірок з невідповідностями 0
-== негативна перевірка: виняток з посиланням на неіснуючий ADR-0099
-   [НІ ] В1 контейнери ↔ обмежені контексти: елементів джерела 6, без відповідника: немає; НЕЧИННІ винятки: Лояльність: ADR-0099 не існує, не прийнятий або не називає елемент
-Підсумок: перевірок з невідповідностями 1
+   [yes] 0008: status "accepted", sections complete, elements 1, unknown 0
+   [yes] C1 containers ↔ bounded contexts: source elements 6, without a counterpart: none; exceptions by decisions: Loyalty (ADR-0008)
+Total: checks with nonconformities 0
+== negative check: an exception referring to a non-existent ADR-0099
+   [NO ] C1 containers ↔ bounded contexts: source elements 6, without a counterpart: none; INVALID exceptions: Loyalty: ADR-0099 does not exist, is not accepted or does not name the element
+Total: checks with nonconformities 1

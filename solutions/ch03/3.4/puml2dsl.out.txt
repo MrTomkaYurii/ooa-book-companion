@@ -1,11 +1,11 @@
-1. Той самий елемент на різних діаграмах
-   розбіжність «Клієнт»: context: Person «Замовляє й оплачує їжу, стежить за доставкою»; container: Person «»
-   розбіжність «Курʼєр»: context: Person «Забирає й доставляє замовлення»; container: Person «»
-   розбіжність «Платформа доставки»: context: System «Приймає замовлення, координує оплату, приготування й доставку»; container: System_Boundary «»
-   розбіжність «Платіжний провайдер»: context: System_Ext «Обробляє платежі карткою й гаманцем»; container: System_Ext «»
-   розбіжність «Продавець»: context: Person «Веде меню, приймає й готує замовлення»; container: Person «»
-   розбіжність «Сервіс «Замовлення»»: container: Container «Python»; component: Container_Boundary «»
-   спільних елементів 11, з розбіжностями опису 6
-2. Підсумок перетворення
-   оголошень елементів у трьох .puml: 35; елементів у моделі: 24
-   звʼязків у трьох .puml: 37; явних у моделі: 28; узагальнених із нижчих рівнів (DSL виводить неявно): 9
+1. The same element on different diagrams
+   discrepancy «Courier»: context: Person «Picks up and delivers orders»; container: Person «»
+   discrepancy «Customer»: context: Person «Orders and pays for food, tracks delivery»; container: Person «»
+   discrepancy «Delivery platform»: context: System «Takes orders, coordinates payment, cooking and delivery»; container: System_Boundary «»
+   discrepancy «Merchant»: context: Person «Maintains the menu, accepts and cooks orders»; container: Person «»
+   discrepancy «Order service»: container: Container «Python»; component: Container_Boundary «»
+   discrepancy «Payment provider»: context: System_Ext «Processes card and wallet payments»; container: System_Ext «»
+   shared elements 11, with differing descriptions 6
+2. Conversion summary
+   element declarations in the three .puml: 35; elements in the model: 24
+   relationships in the three .puml: 37; explicit in the model: 28; generalised from lower levels (inferred implicitly by DSL): 9

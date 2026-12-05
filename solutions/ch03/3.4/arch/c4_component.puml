@@ -1,31 +1,31 @@
 @startuml c4_component
-' Вид компонентів (C4, рівень 3) сервісу «Замовлення». Компоненти відповідають проєктним класам UC1 (підрозділ 1.4)
-' і автомату станів замовлення (підрозділи 2.3, 3.3).
+' Component view (C4, level 3) of the Order service. The components correspond to the design classes of UC1 (section 1.4)
+' and to the order state machine (sections 2.3, 3.3).
 !include <C4/C4_Component>
 skinparam defaultFontName "Arial"
 
-Container(gateway, "API-шлюз", "шлюз")
-Container(catalog, "Сервіс «Каталог»", "Python")
-Container(payments, "Сервіс «Платежі»", "Python")
-ContainerQueue(broker, "Брокер подій", "брокер повідомлень")
-ContainerDb(db, "Бази даних сервісів", "реляційна СКБД")
+Container(gateway, "API gateway", "gateway")
+Container(catalog, "Catalog service", "Python")
+Container(payments, "Payments service", "Python")
+ContainerQueue(broker, "Event broker", "message broker")
+ContainerDb(db, "Service databases", "relational DBMS")
 
-Container_Boundary(orders, "Сервіс «Замовлення»") {
-  Component(controller, "КонтролерОформлення", "клас «control»", "Системна операція оформити_замовлення (UC1)")
-  Component(machine, "АвтоматЗамовлення", "автомат станів", "Життєвий цикл замовлення (рис. 3.12)")
-  Component(repo, "РепозиторійЗамовлень", "клас «repository»", "Збереження замовлень")
-  Component(catalogClient, "КлієнтКаталогу", "адаптер", "Ціни й наявність товарів")
-  Component(paymentEvents, "ОбробникПодійОплати", "підписник", "Подія ЗамовленняОплачено → платіжПідтверджено")
+Container_Boundary(orders, "Order service") {
+  Component(controller, "CheckoutController", "«control» class", "System operation place_order (UC1)")
+  Component(machine, "OrderStateMachine", "state machine", "Order life cycle (fig. 3.12)")
+  Component(repo, "OrderRepository", "«repository» class", "Storing orders")
+  Component(catalogClient, "CatalogClient", "adapter", "Product prices and availability")
+  Component(paymentEvents, "PaymentEventHandler", "subscriber", "Event OrderPaid → paymentConfirmed")
 }
 
-Rel(gateway, controller, "оформити_замовлення, скасувати", "HTTP")
-Rel(controller, catalogClient, "Перевіряє ціни")
-Rel(catalogClient, catalog, "Ціни й наявність", "HTTP")
-Rel(controller, machine, "Подія оформити")
-Rel(controller, repo, "Зберігає замовлення")
-Rel(controller, payments, "Ініціює оплату", "HTTP")
-Rel(broker, paymentEvents, "ЗамовленняОплачено")
-Rel(paymentEvents, machine, "Сигнал платіжПідтверджено")
-Rel(machine, repo, "Зберігає стан")
-Rel(repo, db, "Читає й пише", "SQL")
+Rel(gateway, controller, "place_order, cancel", "HTTP")
+Rel(controller, catalogClient, "Checks prices")
+Rel(catalogClient, catalog, "Prices and availability", "HTTP")
+Rel(controller, machine, "Event place")
+Rel(controller, repo, "Stores the order")
+Rel(controller, payments, "Initiates payment", "HTTP")
+Rel(broker, paymentEvents, "OrderPaid")
+Rel(paymentEvents, machine, "Signal paymentConfirmed")
+Rel(machine, repo, "Stores the state")
+Rel(repo, db, "Reads and writes", "SQL")
 @enduml

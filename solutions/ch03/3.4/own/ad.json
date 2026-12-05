@@ -1,9 +1,9 @@
 {
-  "предмет_опису": "Супровідний репозиторій книги",
-  "зацікавлені_сторони": {"Читач книги": ["К1"], "Автор": ["К1", "К2"]},
-  "інтереси": {"К1": "Чи відтворюються лістинги й розв’язки?", "К2": "Де змінювати засоби?"},
-  "точки_зору": {"Контейнери": {"інтереси": ["К1", "К2"], "види_моделей": ["C4: діаграма контейнерів"]}},
-  "види": {"Вид репозиторію": {"точка_зору": "Контейнери", "моделі": ["c4_container.puml"]}},
-  "відповідності": [],
-  "рішення": "adr"
+  "entity_of_interest": "The book's companion repository",
+  "stakeholders": {"Reader of the book": ["Q1"], "Author": ["Q1", "Q2"]},
+  "concerns": {"Q1": "Are the listings and solutions reproducible?", "Q2": "Where should the tools be changed?"},
+  "viewpoints": {"Containers": {"concerns": ["Q1", "Q2"], "model_kinds": ["C4: container diagram"]}},
+  "views": {"Repository view": {"viewpoint": "Containers", "models": ["c4_container.puml"]}},
+  "correspondences": [],
+  "decisions": "adr"
 }
