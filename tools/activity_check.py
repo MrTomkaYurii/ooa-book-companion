@@ -1,33 +1,28 @@
-"""Перевірка діаграм діяльності UML 2.5.1 «грою токенів» і узгодженість з автоматом станів (підрозділ 6.1).
+"""Checking an activity diagram by token semantics and exporting it (section 6.1).
 
-  python tools/activity_check.py <модель.act> [--domain d.puml] [--sm automaton.puml] [--var x=v ...]
+  python tools/activity_check.py <model.act> [--domain domain.puml] [--sm machine.puml] [--var name=literal ...]
                                  [--dot out.puml] [--bpmn out.bpmn] [--bpmn-dot out.puml] [--summary out.json]
 
-Текстовий формат моделі (.act), по одному оголошенню в рядку, коментар — «#»:
-  діяльність <Назва>; контекст <Клас>
-  доріжка <Назва>: <id>, <id>, ...
-  вузол <id> <вид> "<мітка>"      вид: початковий | фінальний | фінальнийПотоку | дія | обʼєкт | рішення |
-                                       злиття | розгалуження | зʼєднання | подіяЧасу | подіяСигналу
-  потік <id> -> <id> [умова]       умова: x = v | x <> v | else
-  область <R>: <id>, <id>, ...; перериває <id події> -> <id цілі>
-Мітка обʼєктного вузла контекстного класу має вид «Клас [стан]».
-Семантика (спрощена за UML 2.5.1 і fUML): токени лежать на потоках; дія й обʼєктний вузол спрацьовують, коли
-токени є на всіх вхідних потоках (неявне зʼєднання), і пропонують токени на всі вихідні (неявне розгалуження);
-рішення передає токен на один потік з істинною умовою; злиття — будь-який вхідний на вихідний; розгалуження —
-на всі вихідні; зʼєднання — коли є токени на всіх вхідних; фінальний вузол діяльності завершує діяльність і
-знищує решту токенів; фінальний вузол потоку поглинає токен; подія без вхідних потоків в області переривання
-спрацьовує, коли область активна, і знищує всі токени області.
-Перевірки (коди АД — табл. 6.11):
-  АД1 — структурні правила UML 2.5.1 (кількість вхідних/вихідних потоків вузлів керування, умови рішень);
-  АД2 — дія з кількома вхідними потоками (неявне зʼєднання);
-  АД3 — дія з кількома вихідними потоками (неявне розгалуження), інформаційно;
-  АД4 — мертве блокування: токени є, жоден вузол не може спрацювати, діяльність не завершена;
-  АД5 — недосяжні вузли;
-  АД6 — завершення діяльності з незавершеними паралельними гілками (знищені токени);
-  АД7 — накопичення токенів: більше одного токена на потоці (відсутня синхронізація);
-  АД8 — з досяжного стану неможливо завершити діяльність;
-  АД9 — умови рішення: невідомі ідентифікатори або неповне покриття літералів перелічення без else;
-  АД10 — послідовність станів обʼєкта контекстного класу не відповідає переходам автомата станів.
+Format of a model (.act), one declaration per line, "#" starts a comment:
+  activity <Name>; context <Class>
+  lane <Name>: id, id, ...
+  node <id> <kind> "<label>"
+  flow a -> b [guard]
+  region R: id, id; interrupted by <event> -> <target>
+Node kinds: initial, final, flowFinal, action, object, decision, merge, fork, join, timeEvent, signalEvent.
+The label of an object node of the context class is "Class [state]".
+
+Checks:
+  AD1 — well-formedness: node references, arity of control nodes, guards of decisions;
+  AD2 — several incoming flows of an action or object node (implicit join);
+  AD3 — several outgoing flows of an action (implicit fork, information);
+  AD4 — deadlocks;
+  AD5 — unreachable nodes;
+  AD6 — the activity terminates while parallel branches are unfinished (tokens destroyed);
+  AD7 — tokens accumulate: more than one token on a flow (missing synchronisation);
+  AD8 — the activity cannot be completed from a reachable state;
+  AD9 — guards of decisions: unknown identifiers or enumeration literals not covered and no else;
+  AD10 — the sequence of states of the context object does not follow the transitions of the state machine.
 """
 import json
 import re
@@ -36,10 +31,9 @@ from collections import deque
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from model_evolution_uk import parse_domain, parse_sm  # noqa: E402
+from model_evolution import parse_domain, parse_sm  # noqa: E402
 
-W = r"[А-ЯІЇЄҐа-яіїєґʼ'A-Za-z_0-9]+"
-CTRL = {"початковий", "фінальний", "фінальнийПотоку", "рішення", "злиття", "розгалуження", "зʼєднання"}
+CTRL = {"initial", "final", "flowFinal", "decision", "merge", "fork", "join"}
 LIMIT, BOUND = 20000, 3
 
 
@@ -49,23 +43,23 @@ def parse(path):
         line = raw.split("#", 1)[0].strip()
         if not line:
             continue
-        if line.startswith("діяльність"):
-            g = re.match(r"діяльність\s+(\S+)\s*;\s*контекст\s+(\S+)", line)
+        if line.startswith("activity "):
+            g = re.match(r"activity\s+(\S+)\s*;\s*context\s+(\S+)", line)
             m["name"], m["context"] = g.group(1), g.group(2)
-        elif line.startswith("доріжка"):
-            name, ids = line[len("доріжка"):].split(":", 1)
+        elif line.startswith("lane "):
+            name, ids = line[len("lane"):].split(":", 1)
             for i in (x.strip() for x in ids.split(",") if x.strip()):
                 m["parts"][i] = name.strip()
-        elif line.startswith("вузол"):
-            g = re.match(r'вузол\s+(\S+)\s+(\S+)(?:\s+"([^"]*)")?', line)
+        elif line.startswith("node "):
+            g = re.match(r'node\s+(\S+)\s+(\S+)(?:\s+"([^"]*)")?', line)
             m["nodes"][g.group(1)] = {"kind": g.group(2), "label": g.group(3) or ""}
             m["order"].append(g.group(1))
-        elif line.startswith("потік"):
-            g = re.match(r"потік\s+(\S+)\s*->\s*(\S+)\s*(?:\[([^\]]*)\])?", line)
+        elif line.startswith("flow "):
+            g = re.match(r"flow\s+(\S+)\s*->\s*(\S+)\s*(?:\[([^\]]*)\])?", line)
             m["edges"].append({"src": g.group(1), "dst": g.group(2), "guard": (g.group(3) or "").strip(),
                                "interrupt": False})
-        elif line.startswith("область"):
-            g = re.match(r"область\s+(\S+)\s*:\s*([^;]+);\s*перериває\s+(\S+)\s*->\s*(\S+)", line)
+        elif line.startswith("region "):
+            g = re.match(r"region\s+(\S+)\s*:\s*([^;]+);\s*interrupted by\s+(\S+)\s*->\s*(\S+)", line)
             ids = [x.strip() for x in g.group(2).split(",") if x.strip()]
             m["regions"][g.group(1)] = {"nodes": set(ids), "event": g.group(3), "target": g.group(4)}
             m["edges"].append({"src": g.group(3), "dst": g.group(4), "guard": "", "interrupt": True,
@@ -75,7 +69,7 @@ def parse(path):
 
 def label(m, n):
     v = m["nodes"][n]
-    return f"«{v['label']}»" if v["label"] else n
+    return f'"{v["label"]}"' if v["label"] else n
 
 
 class Net:
@@ -111,7 +105,7 @@ class Net:
         res = []
         for n, v in self.m["nodes"].items():
             k, ins, outs = v["kind"], self.inc[n], [i for i in self.out[n] if not self.E[i]["interrupt"]]
-            if k in ("подіяЧасу", "подіяСигналу") and not ins:
+            if k in ("timeEvent", "signalEvent") and not ins:
                 r = self.region_of_event.get(n)
                 if r and self.region_active(mk, r):
                     new = list(mk)
@@ -122,9 +116,9 @@ class Net:
                         new[i] += 1
                     res.append((n, tuple(new), False, 0))
                 continue
-            if k == "початковий":
+            if k == "initial":
                 continue
-            if k in ("злиття",):
+            if k in ("merge",):
                 for i in ins:
                     if mk[i]:
                         new = list(mk)
@@ -135,7 +129,7 @@ class Net:
                 continue
             if not ins or not all(mk[i] for i in ins):
                 continue
-            if k == "рішення" and len(ins) == 1:
+            if k == "decision" and len(ins) == 1:
                 for o in outs:
                     if self.guard_ok(self.E[o], outs):
                         new = list(mk)
@@ -146,10 +140,10 @@ class Net:
             new = list(mk)
             for i in ins:
                 new[i] -= 1
-            if k == "фінальний":
+            if k == "final":
                 res.append((n, tuple(0 for _ in mk), True, sum(new)))
                 continue
-            if k == "зʼєднання":
+            if k == "join":
                 outs = outs[:1]
             for o in outs:
                 new[o] += 1
@@ -161,7 +155,7 @@ def explore(m, env):
     net = Net(m, env)
     start = [0] * len(m["edges"])
     for n, v in m["nodes"].items():
-        if v["kind"] == "початковий":
+        if v["kind"] == "initial":
             for o in net.out[n]:
                 start[o] += 1
     start = tuple(start)
@@ -169,7 +163,7 @@ def explore(m, env):
     fired, deadlocks, killed, over, terminal = set(), [], [], [], set()
     while q and len(seen) < LIMIT:
         mk = q.popleft()
-        if mk == "КІНЕЦЬ":
+        if mk == "END":
             continue
         succ = net.successors(mk)
         graph[mk] = []
@@ -178,7 +172,7 @@ def explore(m, env):
         for n, nm, term, rest in succ:
             fired.add(n)
             if term:
-                graph[mk].append("КІНЕЦЬ")
+                graph[mk].append("END")
                 terminal.add(mk)
                 if rest:
                     killed.append((mk, n, rest))
@@ -191,12 +185,12 @@ def explore(m, env):
             if nm not in seen:
                 seen[nm] = mk
                 q.append(nm)
-    # можливість завершення: зворотна досяжність від «КІНЕЦЬ»
+    # can the activity complete: backward reachability from "END"
     rev = {}
     for a, bs in graph.items():
         for b in bs:
             rev.setdefault(b, set()).add(a)
-    can, q2 = {"КІНЕЦЬ"}, deque(["КІНЕЦЬ"])
+    can, q2 = {"END"}, deque(["END"])
     while q2:
         x = q2.popleft()
         for p in rev.get(x, ()):
@@ -209,7 +203,7 @@ def explore(m, env):
 
 def obj_state(m, n):
     v = m["nodes"][n]
-    if v["kind"] != "обʼєкт":
+    if v["kind"] != "object":
         return None
     g = re.match(r"\s*(\S+)\s*\[([^\]]+)\]", v["label"])
     if g and g.group(1) == m["context"]:
@@ -218,7 +212,7 @@ def obj_state(m, n):
 
 
 def state_pairs(m):
-    """Пари послідовних станів обʼєкта контекстного класу вздовж потоків (з урахуванням переривань)."""
+    """Pairs of consecutive states of the context object along the flows (interruptions included)."""
     succ = {n: [] for n in m["nodes"]}
     for e in m["edges"]:
         succ[e["src"]].append(e["dst"])
@@ -230,7 +224,7 @@ def state_pairs(m):
         pred[e["dst"]].append(e["src"])
 
     def carries_obj(start):
-        """Чи є на гілці перед зʼєднанням (назад до розгалуження) обʼєкт контекстного класу."""
+        """Is there an object of the context class on the branch before the join (back to the fork)?"""
         q, seen = deque([start]), set()
         while q:
             x = q.popleft()
@@ -239,7 +233,7 @@ def state_pairs(m):
             seen.add(x)
             if obj_state(m, x):
                 return True
-            if m["nodes"][x]["kind"] == "розгалуження":
+            if m["nodes"][x]["kind"] == "fork":
                 continue
             q.extend(pred[x])
         return False
@@ -259,8 +253,8 @@ def state_pairs(m):
             if s1:
                 pairs.add((s0, s1, n, x))
                 continue
-            if m["nodes"][x]["kind"] == "зʼєднання" and                     any(carries_obj(p) for p in pred[x] if p != prev) and not carries_obj(prev):
-                continue  # стан після зʼєднання визначає інша гілка
+            if m["nodes"][x]["kind"] == "join" and                     any(carries_obj(p) for p in pred[x] if p != prev) and not carries_obj(prev):
+                continue  # the state after the join is set by the other branch
             q.extend((x, y) for y in succ[x])
     return pairs
 
@@ -280,59 +274,59 @@ def check(m, a):
     for e in E:
         for x in (e["src"], e["dst"]):
             if x not in N:
-                bad("АД1", f"потік {e['src']}->{e['dst']}: вузла {x} немає")
+                bad("AD1", f"flow {e['src']}->{e['dst']}: there is no node {x}")
     inc = {n: [e for e in E if e["dst"] == n] for n in N}
     out = {n: [e for e in E if e["src"] == n and not e["interrupt"]] for n in N}
-    if not any(v["kind"] == "початковий" for v in N.values()):
-        bad("АД1", "немає початкового вузла")
-    rules = {"початковий": (0, 0, 1, 99), "фінальний": (1, 99, 0, 0), "фінальнийПотоку": (1, 99, 0, 0),
-             "рішення": (1, 1, 2, 99), "злиття": (2, 99, 1, 1), "розгалуження": (1, 1, 2, 99),
-             "зʼєднання": (2, 99, 1, 1)}
+    if not any(v["kind"] == "initial" for v in N.values()):
+        bad("AD1", "there is no initial node")
+    rules = {"initial": (0, 0, 1, 99), "final": (1, 99, 0, 0), "flowFinal": (1, 99, 0, 0),
+             "decision": (1, 1, 2, 99), "merge": (2, 99, 1, 1), "fork": (1, 1, 2, 99),
+             "join": (2, 99, 1, 1)}
     for n, v in N.items():
         if v["kind"] in rules:
             a1, a2, b1, b2 = rules[v["kind"]]
             if not (a1 <= len(inc[n]) <= a2 and b1 <= len(out[n]) <= b2):
-                bad("АД1", f"{v['kind']} {label(m, n)}: вхідних {len(inc[n])}, вихідних {len(out[n])}")
-        if v["kind"] == "рішення":
+                bad("AD1", f"{v['kind']} {label(m, n)}: incoming {len(inc[n])}, outgoing {len(out[n])}")
+        if v["kind"] == "decision":
             gs = [e["guard"] for e in out[n]]
             if not all(gs):
-                bad("АД1", f"рішення {label(m, n)}: потік без умови")
+                bad("AD1", f"decision {label(m, n)}: a flow without a guard")
             if gs.count("else") > 1:
-                bad("АД1", f"рішення {label(m, n)}: кілька else")
-        if v["kind"] in ("дія", "обʼєкт") and len(inc[n]) > 1:
-            bad("АД2", f"{label(m, n)}: вхідних потоків {len(inc[n])} — неявне зʼєднання, дія чекатиме на всі")
-        if v["kind"] == "дія" and len(out[n]) > 1:
-            bad("АД3", f"{label(m, n)}: вихідних потоків {len(out[n])} — неявне розгалуження (інформаційно)")
+                bad("AD1", f"decision {label(m, n)}: several else")
+        if v["kind"] in ("action", "object") and len(inc[n]) > 1:
+            bad("AD2", f"{label(m, n)}: incoming flows {len(inc[n])} — implicit join, the action will wait for all of them")
+        if v["kind"] == "action" and len(out[n]) > 1:
+            bad("AD3", f"{label(m, n)}: outgoing flows {len(out[n])} — implicit fork (information)")
     env = {}
     for x in a.get("--var", []):
         k, _, v = x.partition("=")
         env[k] = v
     net, nstates, fired, deadlocks, killed, over, stuck = explore(m, env)
     for mk in deadlocks[:3]:
-        bad("АД4", f"мертве блокування; токени: {describe(m, net, mk)}")
-    act = {n for n, v in N.items() if v["kind"] not in ("початковий",)}
+        bad("AD4", f"deadlock; tokens: {describe(m, net, mk)}")
+    act = {n for n, v in N.items() if v["kind"] not in ("initial",)}
     reach = set(fired)
     for e in E:
-        if e["src"] in reach or N.get(e["src"], {}).get("kind") == "початковий":
+        if e["src"] in reach or N.get(e["src"], {}).get("kind") == "initial":
             pass
     for n in sorted(act - fired, key=m["order"].index):
-        if N[n]["kind"] in ("фінальний",) and n in fired:
+        if N[n]["kind"] in ("final",) and n in fired:
             continue
-        bad("АД5", f"{label(m, n)}: вузол ніколи не спрацьовує")
+        bad("AD5", f"{label(m, n)}: the node never fires")
     if killed:
         mk, n, rest = killed[0]
-        bad("АД6", f"{label(m, n)} завершує діяльність, знищуючи {rest} токен(и) незавершених гілок "
-                   f"(станів з такою ситуацією: {len(killed)}); приклад: {describe(m, net, mk)}")
+        bad("AD6", f"{label(m, n)} terminates the activity, destroying {rest} token(s) of unfinished branches "
+                   f"(states with such a situation: {len(killed)}); example: {describe(m, net, mk)}")
     if over:
         mk = over[0]
-        bad("АД7", f"кілька токенів на потоці (відсутня синхронізація): {describe(m, net, mk)}")
+        bad("AD7", f"several tokens on a flow (missing synchronisation): {describe(m, net, mk)}")
     if stuck and not deadlocks:
-        bad("АД8", f"з {len(stuck)} досяжних станів діяльність не може завершитися")
+        bad("AD8", f"the activity cannot be completed from {len(stuck)} reachable states")
     dom = parse_domain(a["--domain"]) if a.get("--domain") else None
     if dom:
         attrs = dom["classes"].get(m["context"], {})
         for n, v in N.items():
-            if v["kind"] != "рішення":
+            if v["kind"] != "decision":
                 continue
             gs = [e["guard"] for e in out[n]]
             var, lits = None, set()
@@ -340,12 +334,12 @@ def check(m, a):
                 x = re.fullmatch(r"\s*(\S+)\s*(=|<>)\s*(\S+)\s*", g)
                 if x:
                     if x.group(1) not in attrs:
-                        bad("АД9", f"рішення {label(m, n)}: «{x.group(1)}» не є атрибутом {m['context']}")
+                        bad("AD9", f"decision {label(m, n)}: \"{x.group(1)}\" is not an attribute of {m['context']}")
                         continue
                     var = x.group(1)
                     enum_t = dom["enums"].get(attrs[var]["type"])
                     if enum_t is not None and x.group(3) not in enum_t:
-                        bad("АД9", f"рішення {label(m, n)}: «{x.group(3)}» не є літералом переліку "
+                        bad("AD9", f"decision {label(m, n)}: \"{x.group(3)}\" is not a literal of the enumeration "
                                    f"{attrs[var]['type']}")
                     if x.group(2) == "=":
                         lits.add(x.group(3))
@@ -353,8 +347,8 @@ def check(m, a):
                 enum = dom["enums"].get(attrs[var]["type"], [])
                 miss = [l for l in enum if l not in lits]
                 if miss:
-                    bad("АД9", f"рішення {label(m, n)}: умови не покривають {var} = {', '.join(miss)}; "
-                               f"немає else — токен застрягне")
+                    bad("AD9", f"decision {label(m, n)}: the guards do not cover {var} = {', '.join(miss)}; "
+                               f"no else — the token will get stuck")
     pairs = state_pairs(m)
     covered = set()
     if a.get("--sm"):
@@ -364,35 +358,35 @@ def check(m, a):
             if s0 == s1:
                 continue
             if (s0, s1) not in trans:
-                bad("АД10", f"{m['context']} [{s0}] → [{s1}]: переходу немає в автоматі "
+                bad("AD10", f"{m['context']} [{s0}] → [{s1}]: no such transition in the state machine "
                             f"({label(m, n0)} → {label(m, n1)})")
             else:
                 covered.add((s0, s1))
-    print(f"Діяльність: {m['name']} (контекст {m['context']}); вузлів {len(N)}, потоків {len(E)}, "
-          f"доріжок {len(set(m['parts'].values()))}, областей переривання {len(m['regions'])}"
-          + (f"; змінні: {', '.join(f'{k}={v}' for k, v in env.items())}" if env else ""))
-    print(f"Гра токенів: досяжних станів {nstates}")
+    print(f"Activity: {m['name']} (context {m['context']}); nodes {len(N)}, flows {len(E)}, "
+          f"lanes {len(set(m['parts'].values()))}, interruptible regions {len(m['regions'])}"
+          + (f"; variables: {', '.join(f'{k}={v}' for k, v in env.items())}" if env else ""))
+    print(f"Token game: reachable states {nstates}")
     stats = {}
-    for code in [f"АД{k}" for k in range(1, 11)]:
+    for code in [f"AD{k}" for k in range(1, 11)]:
         rs = [x for c, x in issues if c == code]
         stats[code] = len(rs)
-        info = code == "АД3" or (code == "АД5" and env)  # з фіксованими змінними частина гілок недосяжна
-        mark = "інфо" if info and rs else ("так" if not rs else "НІ ")
-        print(f"[{mark}] {code}: зауважень {len(rs)}")
+        info = code == "AD3" or (code == "AD5" and env)  # with fixed variables some branches are unreachable
+        mark = "info" if info and rs else ("yes" if not rs else "NO ")
+        print(f"[{mark}] {code}: findings {len(rs)}")
         for x in rs:
             print(f"      {x}")
     if a.get("--sm"):
         unc = sorted(trans - covered - {t for t in trans if "[*]" in t})
-        print(f"[інфо] переходів автомата, покритих діяльністю: {len(covered)} з {len(trans - {t for t in trans if '[*]' in t})}"
-              + (f"; не покрито: {', '.join(f'{x}→{y}' for x, y in unc)}" if unc else ""))
-    total = sum(v for k, v in stats.items() if k != "АД3" and not (k == "АД5" and env))
-    print(f"Підсумок: зауважень {total}")
+        print(f"[info] state machine transitions covered by the activity: {len(covered)} of {len(trans - {t for t in trans if '[*]' in t})}"
+              + (f"; not covered: {', '.join(f'{x}→{y}' for x, y in unc)}" if unc else ""))
+    total = sum(v for k, v in stats.items() if k != "AD3" and not (k == "AD5" and env))
+    print(f"Summary: findings {total}")
     if a.get("--summary"):
-        Path(a["--summary"]).write_text(json.dumps({"стани": nstates, "дефекти": stats}, ensure_ascii=False),
+        Path(a["--summary"]).write_text(json.dumps({"states": nstates, "defects": stats}, ensure_ascii=False),
                                         encoding="utf-8")
 
 
-# --- експорт ---
+# --- export ---
 def q(s):
     return '"' + s.replace('"', "'") + '"'
 
@@ -405,23 +399,23 @@ def to_dot(m):
     def node(n):
         v, k = m["nodes"][n], m["nodes"][n]["kind"]
         st = ""
-        if k == "дія":
+        if k == "action":
             st = f'shape=box, style="rounded{",dashed" if n in region_nodes else ""}", label={q(v["label"])}'
-        elif k == "обʼєкт":
+        elif k == "object":
             st = f"shape=box, label={q(v['label'])}"
-        elif k in ("рішення", "злиття"):
+        elif k in ("decision", "merge"):
             st = 'shape=diamond, label="", width=0.3, height=0.3'
-        elif k in ("розгалуження", "зʼєднання"):
+        elif k in ("fork", "join"):
             st = 'shape=box, style=filled, fillcolor=black, label="", width=1.6, height=0.06'
-        elif k == "початковий":
+        elif k == "initial":
             st = 'shape=circle, style=filled, fillcolor=black, label="", width=0.22'
-        elif k == "фінальний":
+        elif k == "final":
             st = 'shape=doublecircle, style=filled, fillcolor=black, label="", width=0.16'
-        elif k == "фінальнийПотоку":
+        elif k == "flowFinal":
             st = 'shape=circle, label="×", width=0.22, fixedsize=true'
-        elif k == "подіяЧасу":
-            st = f'shape=invtriangle, label={q("час: " + v["label"])}, fontsize=10'
-        elif k == "подіяСигналу":
+        elif k == "timeEvent":
+            st = f'shape=invtriangle, label={q("time: " + v["label"])}, fontsize=10'
+        elif k == "signalEvent":
             st = f'shape=cds, label={q(v["label"])}, fontsize=10'
         return f"    {q(n)} [{st}];"
     parts = {}
@@ -440,25 +434,25 @@ def to_dot(m):
         if e["guard"]:
             attrs.append(f"label={q('[' + e['guard'] + ']')}")
         if e["interrupt"]:
-            attrs.append('style=bold, label="перериває"')
+            attrs.append('style=bold, label="interrupts"')
         L.append(f"  {q(e['src'])} -> {q(e['dst'])}" + (f" [{', '.join(attrs)}]" if attrs else "") + ";")
     L += ["}", "@enddot"]
     return "\n".join(L)
 
 
 def bpmn_view(m):
-    """Відображення діяльності на BPMN 2.0: вузли, потоки послідовності, підпроцеси, межові події, дані."""
-    kind = {"початковий": "startEvent", "фінальний": "endEvent:terminate", "фінальнийПотоку": "endEvent",
-            "дія": "task", "рішення": "exclusiveGateway", "злиття": "exclusiveGateway",
-            "розгалуження": "parallelGateway", "зʼєднання": "parallelGateway"}
+    """Mapping of the activity to BPMN 2.0: nodes, sequence flows, subprocesses, boundary events, data."""
+    kind = {"initial": "startEvent", "final": "endEvent:terminate", "flowFinal": "endEvent",
+            "action": "task", "decision": "exclusiveGateway", "merge": "exclusiveGateway",
+            "fork": "parallelGateway", "join": "parallelGateway"}
     flow, data = {}, {}
     for n, v in m["nodes"].items():
-        if v["kind"] == "обʼєкт":
+        if v["kind"] == "object":
             data[n] = v["label"]
         elif v["kind"] in kind:
             flow[n] = kind[v["kind"]]
     boundary = {r["event"]: (rid, m["nodes"][r["event"]]["kind"]) for rid, r in m["regions"].items()}
-    # потоки послідовності: обʼєктні вузли «прозорі»
+    # sequence flows: object nodes are "transparent"
     seq, assoc = [], []
     succ = {n: [] for n in m["nodes"]}
     for e in m["edges"]:
@@ -502,14 +496,14 @@ def to_bpmn(m):
         if n not in in_region:
             X.append(el(n, "    "))
     for rid, r in m["regions"].items():
-        X.append(f'    <subProcess id="{rid}" name="Область {rid}">')
+        X.append(f'    <subProcess id="{rid}" name="Region {rid}">')
         for n in r["nodes"]:
             if n in flow:
                 X.append(el(n, "      "))
         X.append("    </subProcess>")
         ev, k = r["event"], m["nodes"][r["event"]]["kind"]
         d = (f'<timerEventDefinition><timeDuration>{m["nodes"][ev]["label"]}</timeDuration></timerEventDefinition>'
-             if k == "подіяЧасу" else f'<messageEventDefinition messageRef="{m["nodes"][ev]["label"]}"/>')
+             if k == "timeEvent" else f'<messageEventDefinition messageRef="{m["nodes"][ev]["label"]}"/>')
         X.append(f'    <boundaryEvent id="{ev}" attachedToRef="{rid}" cancelActivity="true">{d}</boundaryEvent>')
     for n, lab in data.items():
         g = re.match(r"\s*(\S+)\s*\[([^\]]+)\]", lab)
@@ -552,11 +546,11 @@ def to_bpmn_dot(m):
                 regs.setdefault(in_region[n], []).append(n)
             elif n in boundary:
                 ev = m["nodes"][n]
-                L.append(f'    {q(n)} [shape=doublecircle, label={q(("час: " if ev["kind"] == "подіяЧасу" else "повідомлення: ") + ev["label"])}, fontsize=9, width=0.5];')
+                L.append(f'    {q(n)} [shape=doublecircle, label={q(("time: " if ev["kind"] == "timeEvent" else "message: ") + ev["label"])}, fontsize=9, width=0.5];')
             else:
                 L.append(nd(n))
         for r, rn in regs.items():
-            L.append(f'    subgraph cluster_r{r}_{k} {{ label={q("підпроцес " + r)}; style="rounded,dashed"; '
+            L.append(f'    subgraph cluster_r{r}_{k} {{ label={q("subprocess " + r)}; style="rounded,dashed"; '
                      f'fontsize=10;')
             for n in rn:
                 L.append("  " + nd(n))
@@ -569,7 +563,7 @@ def to_bpmn_dot(m):
         L.append(f"  {q(s)} -> {q(d)}{attrs};")
     for rid, r in m["regions"].items():
         first = sorted(r["nodes"], key=m["order"].index)[0]
-        L.append(f'  {q(r["event"])} -> {q(first)} [style=dotted, arrowhead=none, label="межова подія"];')
+        L.append(f'  {q(r["event"])} -> {q(first)} [style=dotted, arrowhead=none, label="boundary event"];')
     for s, o in assoc:
         L.append(f'  {q(s)} -> {q(o)} [style=dotted, arrowhead=open];')
     L += ["}", "@enddot"]

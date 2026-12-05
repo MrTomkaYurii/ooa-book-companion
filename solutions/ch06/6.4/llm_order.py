@@ -30,7 +30,7 @@ with_contracts = (base_prompt[:at] + "Контракти системних оп
 
 
 def check(path):
-    r = subprocess.run([sys.executable, str(ROOT / "tools/activity_check.py"), str(path), "--domain",
+    r = subprocess.run([sys.executable, str(ROOT / "tools/activity_check_uk.py"), str(path), "--domain",
                         str(P54 / "domain_v4.puml"), "--sm", str(P54 / "order_states_v5.puml")],
                        capture_output=True, encoding="utf-8", timeout=300)
     total = re.search(r"Підсумок: зауважень (\d+)", r.stdout)

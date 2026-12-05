@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 T = ROOT / "tools"
-P54, P61, P62, P63 = (ROOT / "chapters/ch05/code/p54-uk", ROOT / "chapters/ch06/code/p61", ROOT / "chapters/ch06/code/p62",
+P54, P61, P62, P63 = (ROOT / "chapters/ch05/code/p54-uk", ROOT / "chapters/ch06/code/p61-uk", ROOT / "chapters/ch06/code/p62",
                       ROOT / "chapters/ch06/code/p63")
 STATIC_SSD = re.compile(r"^(СП([1-9]|10)|КО[012349])$")
 
@@ -43,7 +43,7 @@ def rules(out, pat=r"\[(\w+\d+)\]"):
 
 # ------------------------------------------------------------------ діяльність
 def act_oracle(path):
-    out = run([T / "activity_check.py", path, "--domain", P54 / "domain_v4.puml", "--sm", P54 / "order_states_v5.puml"])
+    out = run([T / "activity_check_uk.py", path, "--domain", P54 / "domain_v4.puml", "--sm", P54 / "order_states_v5.puml"])
     c = {}
     for m in re.finditer(r"\[(?:НІ|ні|так)\s*\] (АД\d+): зауважень (\d+)", out):
         if int(m.group(2)):

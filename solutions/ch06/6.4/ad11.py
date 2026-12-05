@@ -15,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-from activity_check import parse  # noqa: E402
+from activity_check_uk import parse  # noqa: E402
 
 TRACE = json.loads((HERE / "trace.json").read_text(encoding="utf-8"))
 CONTRACTS = ROOT / "chapters/ch06/code/p62/contracts_v2.ct"
@@ -61,7 +61,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT / "chapters/ch06/code/p64"))
     import mutate_behavior as mb
 
-    source = ROOT / "chapters/ch06/code/p61/order_process_v2.act"
+    source = ROOT / "chapters/ch06/code/p61-uk/order_process_v2.act"
     if len(sys.argv) > 1:
         print("\n".join(check(sys.argv[1])) or "АД11: зауважень 0")
         sys.exit()

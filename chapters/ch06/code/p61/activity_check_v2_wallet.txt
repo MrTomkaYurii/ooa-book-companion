@@ -1,0 +1,15 @@
+Activity: OrderFulfilment (context Order); nodes 32, flows 33, lanes 5, interruptible regions 2; variables: paymentMethod=wallet
+Token game: reachable states 35
+[yes] AD1: findings 0
+[yes] AD2: findings 0
+[yes] AD3: findings 0
+[yes] AD4: findings 0
+[info] AD5: findings 1
+      "Receive cash": the node never fires
+[yes] AD6: findings 0
+[yes] AD7: findings 0
+[yes] AD8: findings 0
+[yes] AD9: findings 0
+[yes] AD10: findings 0
+[info] state machine transitions covered by the activity: 8 of 10; not covered: preparing→cancelled, ready→cancelled
+Summary: findings 0
