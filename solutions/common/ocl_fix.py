@@ -32,9 +32,9 @@ def add_else(text):
 def fix(expression):
     text = expression.replace("→", " implies ")
     text = re.sub(r"(?<![>.\w])(exists|forAll)\(\s*([\wʼ]+)\s*:\s*([\wʼ]+)\s*\|", r"\3.allInstances()->\1(\2 |", text)
-    text = re.sub(r"\.всі\s*\.\s*", ".allInstances().", text)
+    text = re.sub(r"\.(?:всі|all)\s*\.\s*", ".allInstances().", text)
     names = "|".join(COLLECTION)
     # a dot before a collection operation after allInstances(), a parenthesis or a many-valued role
-    text = re.sub(r"(allInstances\(\)|\)|\.доставки|\.платежі|\.позиції)\s*\.\s*(" + names + r")\s*\(", r"\1->\2(", text)
+    text = re.sub(r"(allInstances\(\)|\)|\.доставки|\.платежі|\.позиції|\.deliveries|\.payments|\.items)\s*\.\s*(" + names + r")\s*\(", r"\1->\2(", text)
     text = text.replace("->forall(", "->forAll(")
     return " ".join(add_else(text).split())
