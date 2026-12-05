@@ -1,142 +1,142 @@
 {
- "специфікація": "Видача книг навчальної бібліотеки (приклад до завдання 4.1-1)",
- "версія": "1 (перше перетворення за EARS)",
- "моделі": {
-  "предметна_область": "domain.puml",
-  "автомат": "loan_states.puml",
+ "specification": "Book lending in a teaching library (example for exercise 4.1-1)",
+ "version": "1 (first EARS transformation)",
+ "models": {
+  "domain": "domain.puml",
+  "state_machine": "loan_states.puml",
   "ocl": "rules.ocl",
   "c4": [
    "c4.puml"
   ],
   "adr": "adr",
-  "прецеденти": [
+  "use_cases": [
    "UC1",
    "UC2",
    "UC3"
   ]
  },
- "зацікавлені_сторони": {
-  "ЗС1": "Читач",
-  "ЗС2": "Бібліотекар",
-  "ЗС3": "Завідувач"
+ "stakeholders": {
+  "SH1": "Reader",
+  "SH2": "Librarian",
+  "SH3": "Head of the library"
  },
- "бізнес_цілі": {
-  "БЦ1": "Зменшити кількість прострочених видач"
+ "business_goals": {
+  "BG1": "Reduce the number of overdue loans"
  },
- "вимоги_зацікавлених_сторін": [
+ "stakeholder_requirements": [
   {
-   "id": "ВЗС-01",
-   "текст": "Читач хоче продовжити книгу без візиту до бібліотеки.",
-   "джерело": "ЗС1",
-   "ціль": "БЦ1",
-   "пріоритет": "must"
+   "id": "StR-01",
+   "text": "The reader wants to renew a book without visiting the library.",
+   "source": "SH1",
+   "goal": "BG1",
+   "priority": "must"
   },
   {
-   "id": "ВЗС-02",
-   "текст": "Читач хоче не забути про строк повернення.",
-   "джерело": "ЗС1",
-   "ціль": "БЦ1",
-   "пріоритет": "must"
+   "id": "StR-02",
+   "text": "The reader wants not to forget the due date.",
+   "source": "SH1",
+   "goal": "BG1",
+   "priority": "must"
   },
   {
-   "id": "ВЗС-03",
-   "текст": "Бібліотекар хоче не видавати нові книги боржникам.",
-   "джерело": "ЗС2",
-   "ціль": "БЦ1",
-   "пріоритет": "must"
+   "id": "StR-03",
+   "text": "The librarian wants not to lend new books to debtors.",
+   "source": "SH2",
+   "goal": "BG1",
+   "priority": "must"
   },
   {
-   "id": "ВЗС-04",
-   "текст": "Бібліотекар хоче швидко оформлювати повернення.",
-   "джерело": "ЗС2",
-   "ціль": "БЦ1",
-   "пріоритет": "should"
+   "id": "StR-04",
+   "text": "The librarian wants to register returns quickly.",
+   "source": "SH2",
+   "goal": "BG1",
+   "priority": "should"
   },
   {
-   "id": "ВЗС-05",
-   "текст": "Завідувач хоче бачити, які книги прострочені.",
-   "джерело": "ЗС3",
-   "ціль": "БЦ1",
-   "пріоритет": "should"
+   "id": "StR-05",
+   "text": "The head of the library wants to see which books are overdue.",
+   "source": "SH3",
+   "goal": "BG1",
+   "priority": "should"
   }
  ],
- "системні_вимоги": [
+ "system_requirements": [
   {
-   "id": "СВ-01",
-   "текст": "Поки видача перебуває в стані «видано», система повинна дозволяти читачеві продовжити видачу.",
-   "тип": "функціональна",
-   "батьківська": "ВЗС-01",
-   "пріоритет": "must",
-   "обґрунтування": "UC2",
-   "верифікація": "тест",
-   "трасування": [
+   "id": "SR-01",
+   "text": "While a loan is in the state \"issued\", the system shall allow the reader to renew the loan.",
+   "type": "functional",
+   "parent": "StR-01",
+   "priority": "must",
+   "rationale": "UC2",
+   "verification": "test",
+   "trace": [
     "uc:UC2",
-    "стан:видано",
-    "перехід:видано->видано"
+    "state:issued",
+    "transition:issued->issued"
    ]
   },
   {
-   "id": "СВ-02",
-   "текст": "Коли до строку повернення лишається 3 дні, система повинна своєчасно нагадати читачеві про повернення.",
-   "тип": "функціональна",
-   "батьківська": "ВЗС-02",
-   "пріоритет": "must",
-   "обґрунтування": "Менше прострочень",
-   "верифікація": "тест",
-   "трасування": [
-    "атрибут:Видача.строкПовернення",
+   "id": "SR-02",
+   "text": "When 3 days remain before the due date, the system shall remind the reader about the return in a timely manner.",
+   "type": "functional",
+   "parent": "StR-02",
+   "priority": "must",
+   "rationale": "Fewer overdue loans",
+   "verification": "test",
+   "trace": [
+    "attribute:Loan.dueDate",
     "c4:mail"
    ]
   },
   {
-   "id": "СВ-03",
-   "текст": "Якщо читач має прострочену видачу, то система повинна заборонити видачу та показати причину.",
-   "тип": "функціональна",
-   "батьківська": "ВЗС-03",
-   "пріоритет": "must",
-   "обґрунтування": "Правило бібліотеки",
-   "верифікація": "тест",
-   "трасування": [
+   "id": "SR-03",
+   "text": "If the reader has an overdue loan, then the system shall reject the loan and show the reason.",
+   "type": "functional",
+   "parent": "StR-03",
+   "priority": "must",
+   "rationale": "Library rule",
+   "verification": "test",
+   "trace": [
     "uc:UC1",
-    "стан:прострочено",
-    "атрибут:Читач.заблокований"
+    "state:overdue",
+    "attribute:Reader.blocked"
    ]
   },
   {
-   "id": "СВ-04",
-   "текст": "Коли бібліотекар сканує інвентарний номер, система повинна швидко оформити повернення.",
-   "тип": "якість",
-   "батьківська": "ВЗС-04",
-   "пріоритет": "should",
-   "обґрунтування": "Черги",
-   "верифікація": "тест",
-   "трасування": [
+   "id": "SR-04",
+   "text": "When the librarian scans an inventory number, the system shall quickly process the return.",
+   "type": "quality",
+   "parent": "StR-04",
+   "priority": "should",
+   "rationale": "Queues",
+   "verification": "test",
+   "trace": [
     "uc:UC3",
-    "атрибут:Примірник.інвентарнийНомер"
+    "attribute:Copy.inventoryNumber"
    ]
   },
   {
-   "id": "СВ-05",
-   "текст": "Система повинна показувати завідувачеві перелік видач у стані «боржник».",
-   "тип": "функціональна",
-   "батьківська": "ВЗС-05",
-   "пріоритет": "should",
-   "обґрунтування": "Контроль",
-   "верифікація": "демонстрація",
-   "трасування": [
-    "стан:прострочено"
+   "id": "SR-05",
+   "text": "The system shall show the head of the library the list of loans in the state \"debtor\".",
+   "type": "functional",
+   "parent": "StR-05",
+   "priority": "should",
+   "rationale": "Control",
+   "verification": "demonstration",
+   "trace": [
+    "state:overdue"
    ]
   },
   {
-   "id": "СВ-06",
-   "текст": "Якщо видачу не повернено протягом 30 днів, то система повинна перевести видачу в стан «прострочено».",
-   "тип": "функціональна",
-   "батьківська": "ВЗС-05",
-   "пріоритет": "must",
-   "обґрунтування": "Строк видачі",
-   "верифікація": "тест",
-   "трасування": [
-    "перехід:видано->прострочено"
+   "id": "SR-06",
+   "text": "If a loan is not returned within 30 days, then the system shall move the loan to the state \"overdue\".",
+   "type": "functional",
+   "parent": "StR-05",
+   "priority": "must",
+   "rationale": "Loan period",
+   "verification": "test",
+   "trace": [
+    "transition:issued->overdue"
    ]
   }
  ]

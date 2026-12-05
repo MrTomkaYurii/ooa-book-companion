@@ -1,20 +1,20 @@
-package доставка
+package delivery
 
-context Замовлення::компенсуватиПродавцю() : OclVoid
-pre  СВ07_підЧасПриготування:
-    self.статус = СтатусЗамовлення::готується
-pre  компенсаціюЩеНеНараховано:
-    self.компенсація->isEmpty()
-post СВ07_нараховано:
-    self.компенсація->notEmpty()
-post СВ07_сума:
-    self.компенсація.сума = self.сума
-post СВ07_одержувач:
-    self.компенсація.продавець = self.продавець
+context Order::compensateMerchant() : OclVoid
+pre  SR07_whilePreparing:
+    self.status = OrderStatus::preparing
+pre  notYetCompensated:
+    self.compensation->isEmpty()
+post SR07_recorded:
+    self.compensation->notEmpty()
+post SR07_amount:
+    self.compensation.amount = self.total
+post SR07_recipient:
+    self.compensation.merchant = self.merchant
 
-context Замовлення
-inv СВ07_сумаКомпенсації:
-    self.компенсація->notEmpty() implies
-        (self.компенсація.сума = self.сума and self.компенсація.продавець = self.продавець)
+context Order
+inv SR07_compensationAmount:
+    self.compensation->notEmpty() implies
+        (self.compensation.amount = self.total and self.compensation.merchant = self.merchant)
 
 endpackage
