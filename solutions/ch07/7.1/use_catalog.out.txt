@@ -1,39 +1,39 @@
-Модель (транслітерована) компілюється в USE без помилок
-== Каталог табл. 7.4: компіляція в USE
-ПОМ Е1 невідома властивість (вигадане імʼя атрибута)
-      90:13: Undefined operation named `zahalnaSuma' in expression `Zamovlennia.zahalnaSuma()'.
-ПОМ Е2 хибне імʼя ролі (імʼя класу замість ролі)
-      90:13: Undefined operation named `PozytsiiaZamovlennia' in expression `Zamovlennia.PozytsiiaZamovlennia()'.
-ПОМ Е3 літерал переліку без кваліфікації
-      90:22: Undefined operation named `stvoreno' in expression `Zamovlennia.stvoreno()'.
-ПОМ Е4 порівняння Гроші з числом
-      90:37: Undefined operation `Hroshi.>(Integer)'.
-ПОМ Е5 сума колекції нечислових значень
-      90:28: Undefined operation `Bag(Hroshi)->sum()'.
-ПОМ Е6 крапка замість стрілки: size() застосовано до кожного рядка
-      90:42: Undefined operation `Bag(Integer)->>(Integer)'.
-ПОМ Е7 стрілка до одиночного обʼєкта (неявне перетворення на Set)
-      90:24: Source of `forAll' expression must be a collection, found source expression of type `Prodavets'.
-ПОМ Е8 @pre в інваріанті
+The model compiles in USE without errors
+== Catalogue of table 7.4: compilation in USE
+ERR E1 unknown property (invented attribute name)
+      90:13: Undefined operation named `totalAmount' in expression `Order.totalAmount()'.
+ERR E2 wrong role name (class name instead of the role)
+      90:13: Undefined operation named `OrderItem' in expression `Order.OrderItem()'.
+ERR E3 enumeration literal without qualification
+      90:22: Undefined operation named `created' in expression `Order.created()'.
+ERR E4 comparison of Money with a number
+      90:31: Undefined operation `Money.>(Integer)'.
+ERR E5 sum of a collection of non-numeric values
+      90:30: Undefined operation `Bag(Money)->sum()'.
+ERR E6 dot instead of arrow: size() applied to every row
+      90:39: Undefined operation `Bag(Integer)->>(Integer)'.
+ERR E7 arrow on a single object (implicit conversion to Set)
+      90:23: Source of `forAll' expression must be a collection, found source expression of type `Merchant'.
+ERR E8 @pre in an invariant
       90:13: Modifier @pre is only allowed in postconditions.
-ПОМ Е9 oclIsNew() в інваріанті
+ERR E9 oclIsNew() in an invariant
       90:13: Operation oclIsNew is only allowed in postconditions.
-ПОМ Е10 порівняння різнотипних значень знаком =
-      Warning: Expression `(self.suma = self.pozytsiyi->size)' can never evaluate to true because `Hroshi' and `Integer' are unrelated.
-ПОМ Е11 рядок плюс число
-      90:21: Undefined operation `String.+(Integer)'.
-ПОМ Е12 ітератор без змінної у вкладеному виразі (неоднозначна неявна змінна)
-      90:50: Undefined operation named `prodavets' in expression `PozytsiiaZamovlennia.prodavets()'.
-ПОМ Е13 незакрита дужка
+ERR E10 comparison of values of different types with =
+      Warning: Expression `(self.total = self.items->size)' can never evaluate to true because `Money' and `Integer' are unrelated.
+ERR E11 string plus number
+      90:22: Undefined operation `String.+(Integer)'.
+ERR E12 iterator without a variable in a nested expression (ambiguous implicit variable)
+      90:47: Undefined operation named `merchant' in expression `OrderItem.merchant()'.
+ERR E13 unclosed parenthesis
       line 91:0 mismatched input '<EOF>' expecting )
-ТАК Е14 тип кортежу і вкладена колекція
-ТАК Е15 вкладена колекція і flatten
-== Обчислення на обʼєктах (use/objects.soil)
-  Гроші(45, 'UAH') = Гроші(45, 'UAH')           true : Boolean
-  п1.ціна = т2.ціна                             true : Boolean
-  Гроші(45, 'UAH') = Гроші(45, 'EUR')           false : Boolean
-  з1.доставка.курєр = null                      true : Boolean
-  з1.доставка.курєр <> null                     false : Boolean
-  з1.доставка                                   null : OclVoid
-  з1.позиції.кількість->asSet()->sum()          2 : Integer
-  з1.сума = 1                                   false : Boolean
+OK  E14 tuple type and nested collection
+OK  E15 nested collection and flatten
+== Evaluation on objects (use/objects.soil)
+  Money(45, 'UAH') = Money(45, 'UAH')           true : Boolean
+  i1.price = prod2.price                        true : Boolean
+  Money(45, 'UAH') = Money(45, 'EUR')           false : Boolean
+  o1.delivery.courier = null                    true : Boolean
+  o1.delivery.courier <> null                   false : Boolean
+  o1.delivery                                   null : OclVoid
+  o1.items.qty->asSet()->sum()                  2 : Integer
+  o1.total = 1                                  false : Boolean
