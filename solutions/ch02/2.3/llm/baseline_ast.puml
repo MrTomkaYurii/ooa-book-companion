@@ -1,23 +1,23 @@
 @startuml baseline_ast
-' Згенеровано з order.py обходом AST (без LLM) — еталон «структура без поведінки»
-enum СтатусЗамовлення {
-  СТВОРЕНО
-  ОПЛАЧЕНО
-  ГОТУЄТЬСЯ
-  ПЕРЕДАНО_КУРʼЄРУ
-  ДОСТАВЛЕНО
-  СКАСОВАНО
+' Generated from order.py by walking the AST (no LLM): the baseline 'structure without behaviour'
+enum OrderStatus {
+  CREATED
+  PAID
+  PREPARING
+  HANDED_TO_COURIER
+  DELIVERED
+  CANCELLED
 }
-class НедопустимийПерехід {
+class InvalidTransition {
 }
 class Exception
-Exception <|-- НедопустимийПерехід
-class Замовлення {
-  номер
-  статус
-  обробити(подія)
+Exception <|-- InvalidTransition
+class Order {
+  number
+  status
+  handle(event)
 }
-Замовлення --> СтатусЗамовлення : статус
-Замовлення ..> НедопустимийПерехід : <<raise>>
-note right of Замовлення : ПЕРЕХОДИ — словник (стан, подія) → стан на рівні модуля
+Order --> OrderStatus : status
+Order ..> InvalidTransition : <<raise>>
+note right of Order : TRANSITIONS is a module-level dictionary (state, event) → state
 @enduml

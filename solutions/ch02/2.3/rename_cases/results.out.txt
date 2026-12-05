@@ -1,65 +1,65 @@
-=== A_явне_перейменування_атрибута
+=== A_explicit_attribute_rename
   model_diff.py:
-    [МІГРАЦІЯ ] Продавець: додано атрибут мінімальнаСумаЗамовлення : Гроші (обовʼязковий)
-    [НЕСУМІСНА] Продавець: видалено атрибут мінімальнаСума
-    Підсумок: сумісна — 0; міграція — 1; несумісна — 1
+    [MIGRATION] Merchant: added attribute minOrderAmount : Money (required)
+    [BREAKING ] Merchant: removed attribute minOrder
+    Summary: compatible — 0; migration — 1; breaking — 1
   model_diff_rename.py:
-    [МІГРАЦІЯ ] Продавець: перейменовано атрибут мінімальнаСума → мінімальнаСумаЗамовлення (@rename)
-    Підсумок: сумісна — 0; міграція — 1; несумісна — 0
-=== B_неанотоване_перейменування_атрибута
+    [MIGRATION] Merchant: renamed attribute minOrder → minOrderAmount (@rename)
+    Summary: compatible — 0; migration — 1; breaking — 0
+=== B_unannotated_attribute_rename
   model_diff.py:
-    [МІГРАЦІЯ ] Продавець: додано атрибут мінімальнаСумаЗамовлення : Гроші (обовʼязковий)
-    [НЕСУМІСНА] Продавець: видалено атрибут мінімальнаСума
-    Підсумок: сумісна — 0; міграція — 1; несумісна — 1
+    [MIGRATION] Merchant: added attribute minOrderAmount : Money (required)
+    [BREAKING ] Merchant: removed attribute minOrder
+    Summary: compatible — 0; migration — 1; breaking — 1
   model_diff_rename.py:
-    [НЕСУМІСНА] Продавець: видалено атрибут мінімальнаСума — ймовірно перейменування на мінімальнаСумаЗамовлення (той самий тип і кратність, схожа назва); підтвердіть анотацією @rename
-    [МІГРАЦІЯ ] Продавець: додано атрибут мінімальнаСумаЗамовлення : Гроші (обовʼязковий)
-    Підсумок: сумісна — 0; міграція — 1; несумісна — 1
-=== C_видалення_й_додавання_різних_атрибутів
+    [BREAKING ] Merchant: removed attribute minOrder — probably renamed to minOrderAmount (same type and multiplicity, similar name); confirm with an @rename annotation
+    [MIGRATION] Merchant: added attribute minOrderAmount : Money (required)
+    Summary: compatible — 0; migration — 1; breaking — 1
+=== C_removal_and_addition_of_different_attributes
   model_diff.py:
-    [МІГРАЦІЯ ] Доставка: додано атрибут дедлайн : ДатаЧас (обовʼязковий)
-    [НЕСУМІСНА] Доставка: видалено атрибут плановийЧас
-    Підсумок: сумісна — 0; міграція — 1; несумісна — 1
+    [MIGRATION] Delivery: added attribute deadline : DateTime (required)
+    [BREAKING ] Delivery: removed attribute plannedTime
+    Summary: compatible — 0; migration — 1; breaking — 1
   model_diff_rename.py:
-    [МІГРАЦІЯ ] Доставка: додано атрибут дедлайн : ДатаЧас (обовʼязковий)
-    [НЕСУМІСНА] Доставка: видалено атрибут плановийЧас
-    Підсумок: сумісна — 0; міграція — 1; несумісна — 1
-=== D_перейменування_класу_без_анотації
+    [MIGRATION] Delivery: added attribute deadline : DateTime (required)
+    [BREAKING ] Delivery: removed attribute plannedTime
+    Summary: compatible — 0; migration — 1; breaking — 1
+=== D_class_rename_without_annotation
   model_diff.py:
-    [СУМІСНА  ] додано класифікатор Кур’єр («class»)
-    [НЕСУМІСНА] видалено класифікатор Курʼєр
-    [СУМІСНА  ] додано асоціацію Доставка "0..*" — "0..1" Кур’єр : виконується
-    [НЕСУМІСНА] видалено асоціацію Доставка — Курʼєр : виконується
-    Підсумок: сумісна — 2; міграція — 0; несумісна — 2
+    [COMPATIBLE] added classifier DeliveryCourier (class)
+    [BREAKING ] removed classifier Courier
+    [COMPATIBLE] added association Delivery "0..*" — "0..1" DeliveryCourier : performed by
+    [BREAKING ] removed association Delivery — Courier : performed by
+    Summary: compatible — 2; migration — 0; breaking — 2
   model_diff_rename.py:
-    [НЕСУМІСНА] видалено класифікатор Курʼєр — ймовірно перейменування на Кур’єр (спільних атрибутів ≥ 70 %); підтвердіть анотацією @rename
-    [НЕСУМІСНА] видалено асоціацію Доставка — Курʼєр : виконується — наслідок ймовірного перейменування класу (Доставка — Кур’єр)
-    [СУМІСНА  ] додано асоціацію Доставка "0..*" — "0..1" Кур’єр : виконується
-    Підсумок: сумісна — 1; міграція — 0; несумісна — 2
-=== G_перейменування_класу_з_анотацією
+    [BREAKING ] removed classifier Courier — probably renamed to DeliveryCourier (common attributes ≥ 70 %); confirm with an @rename annotation
+    [BREAKING ] removed association Delivery — Courier : performed by — result of a probable class rename (Delivery — DeliveryCourier)
+    [COMPATIBLE] added association Delivery "0..*" — "0..1" DeliveryCourier : performed by
+    Summary: compatible — 1; migration — 0; breaking — 2
+=== G_class_rename_with_annotation
   model_diff.py:
-    [СУМІСНА  ] додано класифікатор Кур’єр («class»)
-    [НЕСУМІСНА] видалено класифікатор Курʼєр
-    [СУМІСНА  ] додано асоціацію Доставка "0..*" — "0..1" Кур’єр : виконується
-    [НЕСУМІСНА] видалено асоціацію Доставка — Курʼєр : виконується
-    Підсумок: сумісна — 2; міграція — 0; несумісна — 2
+    [COMPATIBLE] added classifier DeliveryCourier (class)
+    [BREAKING ] removed classifier Courier
+    [COMPATIBLE] added association Delivery "0..*" — "0..1" DeliveryCourier : performed by
+    [BREAKING ] removed association Delivery — Courier : performed by
+    Summary: compatible — 2; migration — 0; breaking — 2
   model_diff_rename.py:
-    [МІГРАЦІЯ ] перейменовано класифікатор Курʼєр → Кур’єр (@rename)
-    Підсумок: сумісна — 0; міграція — 1; несумісна — 0
-=== E_перейменування_зі_зміною_типу_без_анотації
+    [MIGRATION] renamed classifier Courier → DeliveryCourier (@rename)
+    Summary: compatible — 0; migration — 1; breaking — 0
+=== E_rename_with_type_change_without_annotation
   model_diff.py:
-    [МІГРАЦІЯ ] Продавець: додано атрибут мінімальнаСумаКопійки : Integer (обовʼязковий)
-    [НЕСУМІСНА] Продавець: видалено атрибут мінімальнаСума
-    Підсумок: сумісна — 0; міграція — 1; несумісна — 1
+    [MIGRATION] Merchant: added attribute minOrderKopiykas : Integer (required)
+    [BREAKING ] Merchant: removed attribute minOrder
+    Summary: compatible — 0; migration — 1; breaking — 1
   model_diff_rename.py:
-    [МІГРАЦІЯ ] Продавець: додано атрибут мінімальнаСумаКопійки : Integer (обовʼязковий)
-    [НЕСУМІСНА] Продавець: видалено атрибут мінімальнаСума
-    Підсумок: сумісна — 0; міграція — 1; несумісна — 1
-=== F_перейменування_зі_зміною_типу_з_анотацією
+    [MIGRATION] Merchant: added attribute minOrderKopiykas : Integer (required)
+    [BREAKING ] Merchant: removed attribute minOrder
+    Summary: compatible — 0; migration — 1; breaking — 1
+=== F_rename_with_type_change_with_annotation
   model_diff.py:
-    [МІГРАЦІЯ ] Продавець: додано атрибут мінімальнаСумаКопійки : Integer (обовʼязковий)
-    [НЕСУМІСНА] Продавець: видалено атрибут мінімальнаСума
-    Підсумок: сумісна — 0; міграція — 1; несумісна — 1
+    [MIGRATION] Merchant: added attribute minOrderKopiykas : Integer (required)
+    [BREAKING ] Merchant: removed attribute minOrder
+    Summary: compatible — 0; migration — 1; breaking — 1
   model_diff_rename.py:
-    [МІГРАЦІЯ ] Продавець: перейменовано атрибут мінімальнаСума → мінімальнаСумаКопійки (@rename); тип Гроші → Integer
-    Підсумок: сумісна — 0; міграція — 1; несумісна — 0
+    [MIGRATION] Merchant: renamed attribute minOrder → minOrderKopiykas (@rename); type Money → Integer
+    Summary: compatible — 0; migration — 1; breaking — 0

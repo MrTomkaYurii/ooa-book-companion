@@ -1,13 +1,13 @@
 == baseline_ast.puml
-  синтаксис PlantUML: OK
-  сутності (recall): 1.00 (3/3); вигадані: —
-  стани (літерали): 1.00; події: 0.00; переходи: 0/8
-Модель: solutions/ch02/2.3/llm/baseline_ast.puml
-Класифікаторів: 4; асоціацій і зв'язків: 2
-Виявлено порушень: 6
-  [А1] Замовлення --> СтатусЗамовлення: навігована асоціація
-  [А1] Замовлення ..> НедопустимийПерехід: залежність — елемент проєктної моделі
-  [А1] Замовлення: операція «обробити(подія)» на рівні аналізу
-  [А3] Замовлення: атрибут «номер» без типу
-  [А3] Замовлення: атрибут «статус» без типу
-  [А5] Замовлення — СтатусЗамовлення: не вказано кратність на одному з кінців
+  PlantUML syntax: OK
+  entities (recall): 1.00 (3/3); invented: —
+  states (literals): 1.00; events: 0.00; transitions: 0/8
+Model: solutions/ch02/2.3/llm/baseline_ast.puml
+Classifiers: 4; associations and links: 2
+Violations found: 6
+  [A1] Order --> OrderStatus: navigable association
+  [A1] Order ..> InvalidTransition: a dependency is a design model element
+  [A1] Order: operation 'handle(event)' at the analysis level
+  [A3] Order: attribute 'number' has no type
+  [A3] Order: attribute 'status' has no type
+  [A5] Order — OrderStatus: multiplicity missing at one end

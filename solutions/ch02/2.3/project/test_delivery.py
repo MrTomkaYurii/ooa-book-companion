@@ -1,49 +1,49 @@
-"""Завдання 2.3-1. Тести автомата Доставка і його узгодженості з автоматом Замовлення."""
+"""Exercise 2.3-1. Tests of the Delivery state machine and its consistency with the Order state machine."""
 import unittest
 
-from delivery import НедопустимийПерехід, Доставка, СтатусДоставки as D
-from order import Замовлення, СтатусЗамовлення as S
+from delivery import InvalidTransition, Delivery, DeliveryStatus as D
+from order import Order, OrderStatus as S
 
 
-class ТестДоставки(unittest.TestCase):
-    def пройти(self, *події):
-        д = Доставка("З-1")
-        for п in події:
-            д.обробити(п)
-        return д
+class DeliveryTest(unittest.TestCase):
+    def run_events(self, *events):
+        d = Delivery("O-1")
+        for e in events:
+            d.handle(e)
+        return d
 
-    def test_успішна_доставка(self):
-        self.assertIs(self.пройти("курʼєраПризначено", "курʼєрЗабрав", "вручити").статус, D.ВРУЧЕНО)
+    def test_successful_delivery(self):
+        self.assertIs(self.run_events("courierAssigned", "courierPickedUp", "handOver").status, D.HANDED_OVER)
 
-    def test_відмова_курʼєра_повертає_в_очікування(self):
-        self.assertIs(self.пройти("курʼєраПризначено", "курʼєрВідмовився").статус, D.ОЧІКУЄ_КУРʼЄРА)
+    def test_courier_decline_returns_to_waiting(self):
+        self.assertIs(self.run_events("courierAssigned", "courierDeclined").status, D.AWAITING_COURIER)
 
-    def test_ескалація_без_курʼєра(self):
-        self.assertIs(self.пройти("after(10 хв)", "курʼєраПризначеноВручну").статус, D.КУРʼЄР_ПРИЗНАЧЕНО)
+    def test_escalation_without_courier(self):
+        self.assertIs(self.run_events("after(10 min)", "courierAssignedManually").status, D.COURIER_ASSIGNED)
 
-    def test_одна_повторна_спроба_вдається(self):
-        д = self.пройти("курʼєраПризначено", "курʼєрЗабрав", "клієнтНедоступний", "повторнаСпроба", "вручити")
-        self.assertIs(д.статус, D.ВРУЧЕНО)
+    def test_one_retry_succeeds(self):
+        d = self.run_events("courierAssigned", "courierPickedUp", "customerUnavailable", "retry", "handOver")
+        self.assertIs(d.status, D.HANDED_OVER)
 
-    def test_ліміт_спроб_повертає_продавцю(self):
-        д = self.пройти("курʼєраПризначено", "курʼєрЗабрав", "клієнтНедоступний", "повторнаСпроба",
-                        "клієнтНедоступний", "повторнаСпроба")
-        self.assertIs(д.статус, D.ПОВЕРНЕНО_ПРОДАВЦЮ)
-        self.assertEqual(д.спроб, 2)
+    def test_attempt_limit_returns_to_merchant(self):
+        d = self.run_events("courierAssigned", "courierPickedUp", "customerUnavailable", "retry",
+                            "customerUnavailable", "retry")
+        self.assertIs(d.status, D.RETURNED_TO_MERCHANT)
+        self.assertEqual(d.attempts, 2)
 
-    def test_не_можна_скасувати_в_дорозі(self):
-        with self.assertRaises(НедопустимийПерехід):
-            self.пройти("курʼєраПризначено", "курʼєрЗабрав", "замовленняСкасовано")
+    def test_cannot_cancel_on_the_way(self):
+        with self.assertRaises(InvalidTransition):
+            self.run_events("courierAssigned", "courierPickedUp", "orderCancelled")
 
-    def test_узгодженість_із_замовленням(self):
-        """Події, які надсилає Доставка, приводять Замовлення в «доставлено» без недопустимих переходів."""
-        з = Замовлення("З-1")
-        з.обробити("платіжПідтверджено")
-        з.обробити("продавецьПрийняв")
-        д = self.пройти("курʼєраПризначено", "курʼєрЗабрав", "вручити")
-        for подія in д.вихідні_події:
-            з.обробити(подія)
-        self.assertIs(з.статус, S.ДОСТАВЛЕНО)
+    def test_consistency_with_order(self):
+        """Events sent by Delivery bring the Order to "delivered" without invalid transitions."""
+        o = Order("O-1")
+        o.handle("paymentConfirmed")
+        o.handle("merchantAccepted")
+        d = self.run_events("courierAssigned", "courierPickedUp", "handOver")
+        for event in d.outgoing_events:
+            o.handle(event)
+        self.assertIs(o.status, S.DELIVERED)
 
 
 if __name__ == "__main__":

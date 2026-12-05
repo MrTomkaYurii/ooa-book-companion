@@ -1,0 +1,105 @@
+@startuml domain_v2
+' @rename Merchant.minOrder -> Merchant.minOrderKopiykas
+' Domain model, version 2 (requirement B6 and the transport type from section 1.2)
+' Notation: UML 2.5.1 (OMG formal/17-12-05), analysis level:
+'   no operations or visibility are shown, navigability is not specified.
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam nodesep 60
+skinparam ranksep 45
+hide circle
+hide methods
+hide empty members
+
+class Customer {
+  name : String
+  phone : String
+}
+class Order {
+  number : String
+  created : DateTime
+  status : OrderStatus
+  /total : Money
+}
+class OrderItem {
+  qty : Integer
+  price : Money
+}
+class Product {
+  name : String
+  price : Money
+}
+' ADR-0008: default value of minOrder
+class Merchant {
+  name : String
+  address : Address
+  minOrderKopiykas : Integer
+}
+class Payment {
+  amount : Money
+  time : DateTime
+  method : PaymentMethod
+}
+class Delivery {
+  address : Address
+  plannedTime : DateTime
+  actualTime : DateTime [0..1]
+}
+class Courier {
+  name : String
+  transport : VehicleType
+}
+
+package "Value types" {
+enum OrderStatus <<enumeration>> {
+  created
+  paid
+  preparing
+  handedToCourier
+  delivered
+  cancelled
+}
+enum VehicleType <<enumeration>> {
+  foot
+  bicycle
+  car
+}
+enum PaymentMethod <<enumeration>> {
+  card
+  cash
+  wallet
+}
+class Address <<dataType>> {
+  city : String
+  street : String
+  building : String
+}
+class Money <<dataType>> {
+  total : Real
+  currency : String
+}
+class DateTime <<dataType>> {
+  value : String
+}
+}
+
+Customer "1" -- "0..*" Order : places >
+Order "0..*" -- "1" Merchant : placed at >
+Order "1" *-- "1..*" OrderItem : contains >
+OrderItem "0..*" -- "1" Product : applies >
+Merchant "1" *-- "0..*" Product : offers >
+Order "1" -- "0..*" Payment : paid by >
+Order "1" -- "0..1" Delivery : delivered by >
+Delivery "0..*" -- "0..1" Courier : performed by >
+
+Product -[hidden]down- Address
+Courier -[hidden]down- PaymentMethod
+OrderStatus -[hidden]right- PaymentMethod
+Address -[hidden]right- Money
+Money -[hidden]right- DateTime
+DateTime -[hidden]right- OrderStatus
+@enduml

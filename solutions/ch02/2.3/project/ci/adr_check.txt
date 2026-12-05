@@ -1,13 +1,13 @@
-ADR-0008 (0008-minimalna-suma-za-zamovchuvanniam.md)
-  [OK] атрибут/літерал: Продавець.мінімальнаСума
-  [OK] класифікатор/стан: Продавець
-  [OK] файл моделі: models/domain_v2.puml
-ADR-0009 (0009-skasuvannia-pid-chas-pryhotuvannia.md)
-  [OK] перехід автомата: готується --скасувати--> скасовано
-  [OK] класифікатор/стан: переданоКурʼєру
-  [OK] перехід автомата: курʼєрПризначено --замовленняСкасовано--> скасовано
-  [OK] файл моделі: models/order_states.puml
-  [OK] файл моделі: models/delivery_states.puml
-[OK] models/domain_v2.puml → ADR-0008 і назад
-[OK] models/order_states.puml → ADR-0009 і назад
-Порушень: 0
+ADR-0008 (0008-default-minimum-order.md)
+  [OK] attribute/literal: Merchant.minOrder
+  [OK] classifier/state: Merchant
+  [OK] model file: models/domain_v2.puml
+ADR-0009 (0009-cancel-during-preparation.md)
+  [OK] state machine transition: preparing --cancel--> cancelled
+  [OK] classifier/state: handedToCourier
+  [OK] state machine transition: courierAssigned --orderCancelled--> cancelled
+  [OK] model file: models/order_states.puml
+  [OK] model file: models/delivery_states.puml
+[OK] models/domain_v2.puml → ADR-0008 and back
+[OK] models/order_states.puml → ADR-0009 and back
+Violations: 0

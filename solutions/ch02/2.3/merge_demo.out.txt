@@ -1,71 +1,71 @@
-=== 1. Лістинг 2.14: різні атрибути в тому самому класі
-  стандартний git: КОНФЛІКТ
-  з драйвером : злито
-    результат:
+=== 1. Listing 2.14: different attributes in the same class
+  standard git   : CONFLICT
+  with the driver: merged
+    result:
       @startuml domain
       hide circle
-      class Продавець {
-        назва : String
-        адреса : Адреса
-        мінімальнаСума : Гроші
-        рейтинг : Real [0..1]
+      class Merchant {
+        name : String
+        address : Address
+        minOrder : Money
+        rating : Real [0..1]
       }
-      class Товар {
-        назва : String
-        ціна : Гроші
+      class Product {
+        name : String
+        price : Money
       }
-      Продавець "1" *-- "0..*" Товар : пропонує >
+      Merchant "1" *-- "0..*" Product : offers >
       @enduml
-    model_diff база → результат:
-      [МІГРАЦІЯ ] Продавець: додано атрибут мінімальнаСума : Гроші (обовʼязковий)
-      [СУМІСНА  ] Продавець: додано атрибут рейтинг : Real [0..1]
-      Підсумок: сумісна — 1; міграція — 1; несумісна — 0
-=== 2. Справжня суперечність: той самий атрибут, різні типи
-  стандартний git: КОНФЛІКТ
-  з драйвером : КОНФЛІКТ
-    результат:
+    model_diff base → result:
+      [MIGRATION] Merchant: added attribute minOrder : Money (required)
+      [COMPATIBLE] Merchant: added attribute rating : Real [0..1]
+      Summary: compatible — 1; migration — 1; breaking — 0
+=== 2. A real contradiction: the same attribute, different types
+  standard git   : CONFLICT
+  with the driver: CONFLICT
+    result:
       @startuml domain
       hide circle
-      class Продавець {
-        назва : String
-        адреса : Адреса
-      <<<<<<< наша версія
-        рейтинг : Integer
+      class Merchant {
+        name : String
+        address : Address
+      <<<<<<< ours
+        rating : Integer
       =======
-        рейтинг : Real [0..1]
-      >>>>>>> їхня версія
+        rating : Real [0..1]
+      >>>>>>> theirs
       }
-      class Товар {
-        назва : String
-        ціна : Гроші
+      class Product {
+        name : String
+        price : Money
       }
-      Продавець "1" *-- "0..*" Товар : пропонує >
+      Merchant "1" *-- "0..*" Product : offers >
       @enduml
-=== 3. Різні класи + нова асоціація в одній гілці
-  стандартний git: злито
-  з драйвером : злито
-    результат:
+=== 3. Different classes + a new association in one branch
+  standard git   : merged
+  with the driver: merged
+    result:
       @startuml domain
       hide circle
-      class Продавець {
-        назва : String
-        адреса : Адреса
-        телефон : String
+      class Merchant {
+        name : String
+        address : Address
+        phone : String
       }
-      class Товар {
-        назва : String
-        ціна : Гроші
-        опис : String [0..1]
+      class Product {
+        name : String
+        price : Money
+        description : String [0..1]
       }
-      Продавець "1" *-- "0..*" Товар : пропонує >
-      class Категорія {
-        назва : String
+      Merchant "1" *-- "0..*" Product : offers >
+      class Category {
+        name : String
       }
-      Товар "0..*" -- "1" Категорія : належить >
+      Product "0..*" -- "1" Category : belongs to >
       @enduml
-    model_diff база → результат:
-      [СУМІСНА  ] додано класифікатор Категорія («class»)
-      [МІГРАЦІЯ ] Продавець: додано атрибут телефон : String (обовʼязковий)
-      [СУМІСНА  ] Товар: додано атрибут опис : String [0..1]
-      [МІГРАЦІЯ ] додано асоціацію Товар "0..*" — "1" Категорія : належить
-      Підсумок: сумісна — 2; міграція — 2; несумісна — 0
+    model_diff base → result:
+      [COMPATIBLE] added classifier Category (class)
+      [MIGRATION] Merchant: added attribute phone : String (required)
+      [COMPATIBLE] Product: added attribute description : String [0..1]
+      [MIGRATION] added association Product "0..*" — "1" Category : belongs to
+      Summary: compatible — 2; migration — 2; breaking — 0

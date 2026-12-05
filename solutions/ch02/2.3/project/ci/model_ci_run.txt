@@ -1,12 +1,12 @@
-[OK ] 1. Синтаксис діаграм, файлів: 5
-[OK ] 2. Правила А1–А5 для models/domain_v2.puml: класифікаторів 14, асоціацій 8
-[OK ] 3. Зміни моделі відносно models/domain_v1.puml: 3
-      [СУМІСНА] додано класифікатор Транспорт («enum»)
-      [МІГРАЦІЯ] Продавець: додано атрибут мінімальнаСума : Гроші (обовʼязковий)
-      [МІГРАЦІЯ] Курʼєр.транспорт: тип String → Транспорт
-[OK ] 4. Автомат models/order_states.puml ↔ order.py:ПЕРЕХОДИ
-      переходів у моделі: 8; у коді: 8
-[OK ] 4. Автомат models/delivery_states.puml ↔ delivery.py:ПЕРЕХОДИ_ДОСТАВКИ
-      переходів у моделі: 12; у коді: 12
-[OK ] 5. Рендеринг SVG у ci/svg, файлів: 5
-Підсумок: кроків 6, з помилками 0 → можна зливати
+[OK ] 1. Diagram syntax, files: 5
+[OK ] 2. Rules A1–A5 for models/domain_v2.puml: classifiers 14, associations 8
+[OK ] 3. Model changes relative to models/domain_v1.puml: 3
+      [COMPATIBLE] added classifier VehicleType (enum)
+      [MIGRATION] Merchant: added attribute minOrder : Money (required)
+      [MIGRATION] Courier.transport: type String → VehicleType
+[OK ] 4. State machine models/order_states.puml ↔ order.py:TRANSITIONS
+      transitions in the model: 8; in code: 8
+[OK ] 4. State machine models/delivery_states.puml ↔ delivery.py:DELIVERY_TRANSITIONS
+      transitions in the model: 12; in code: 12
+[OK ] 5. SVG rendering to ci/svg, files: 5
+Summary: steps 6, failed 0 → ready to merge

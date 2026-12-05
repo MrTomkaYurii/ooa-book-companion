@@ -1,22 +1,22 @@
 @startuml delivery_states
-' Завдання 2.3-1. Автомат станів класу Доставка (UML 2.5.1, StateMachine).
-' Назви станів збігаються зі значеннями СтатусДоставки в delivery.py; бізнес-рішення Б1–Б6 — у 2.3.md.
+' Exercise 2.3-1. State machine of class Delivery (UML 2.5.1, StateMachine).
+' State names match the values of DeliveryStatus in delivery.py; business decisions B1–B6 are in 2.3.md.
 hide empty description
 
-[*] --> очікуєКурʼєра : ЗамовленняПрийнято
-очікуєКурʼєра --> курʼєрПризначено : курʼєраПризначено
-очікуєКурʼєра --> ескалація : after(10 хв)
-ескалація --> курʼєрПризначено : курʼєраПризначеноВручну
-курʼєрПризначено --> очікуєКурʼєра : курʼєрВідмовився
-курʼєрПризначено --> вДорозі : курʼєрЗабрав / ЗамовленняПереданоКурʼєру
-вДорозі --> вручено : вручити / ДоставкуЗавершено
-вДорозі --> невдалаСпроба : клієнтНедоступний
-невдалаСпроба --> вДорозі : повторнаСпроба
-невдалаСпроба --> поверненоПродавцю : лімітСпробВичерпано
-невдалаСпроба --> поверненоПродавцю : after(30 хв)
-очікуєКурʼєра --> скасовано : замовленняСкасовано
-курʼєрПризначено --> скасовано : замовленняСкасовано
-вручено --> [*]
-поверненоПродавцю --> [*]
-скасовано --> [*]
+[*] --> awaitingCourier : OrderAccepted
+awaitingCourier --> courierAssigned : courierAssigned
+awaitingCourier --> escalation : after(10 min)
+escalation --> courierAssigned : courierAssignedManually
+courierAssigned --> awaitingCourier : courierDeclined
+courierAssigned --> onTheWay : courierPickedUp / OrderHandedToCourier
+onTheWay --> handedOver : handOver / DeliveryCompleted
+onTheWay --> failedAttempt : customerUnavailable
+failedAttempt --> onTheWay : retry
+failedAttempt --> returnedToMerchant : attemptLimitReached
+failedAttempt --> returnedToMerchant : after(30 min)
+awaitingCourier --> cancelled : orderCancelled
+courierAssigned --> cancelled : orderCancelled
+handedOver --> [*]
+returnedToMerchant --> [*]
+cancelled --> [*]
 @enduml
