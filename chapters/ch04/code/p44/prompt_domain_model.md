@@ -1,23 +1,21 @@
-РОЛЬ: Ти — аналітик, що будує модель предметної області (рівень аналізу, UML 2.5.1) для платформи доставки їжі.
-
-ВХІД:
-1. Глосарій (терміни є обовʼязковими назвами класів; синоніми заборонені): {глосарій}
-2. Системні вимоги з ідентифікаторами (перевірені req_check.py): {вимоги}
-3. Специфікації прецедентів (кроки з подіями у {}): {специфікації}
-
-ЗАВДАННЯ (виконуй підзадачами, кожну окремо):
-А. Перелічи класи. Для кожного вкажи вимоги [СВ-NN], що його обґрунтовують.
-Б. Для кожного класу перелічи атрибути з типами з набору {Integer, String, Boolean, Real, Гроші, Адреса, ДатаЧас}.
-   Атрибут без опори у вимогах познач коментарем ' ПРИПУЩЕННЯ.
-В. Перелічи асоціації з назвами і кратностями на обох кінцях; композицію — лише для частин цілого.
-
-ОБМЕЖЕННЯ:
-- без операцій, видимості, навігованості і зовнішніх ключів (…Id);
-- тип атрибута не може бути класом моделі — використовуй асоціацію;
-- не вигадуй класів, яких немає в глосарії і вимогах; якщо поняття потрібне, але відсутнє, — познач ' ПИТАННЯ.
-
-ФОРМАТ ВИХОДУ: лише код PlantUML між @startuml і @enduml.
-
-ЗВОРОТНИЙ ЗВʼЯЗОК (додається на наступних ітераціях):
-Зауваження оракулів до попередньої версії: {вивід check_domain_model.py і model_grounding.py}
-Виправ лише зазначені елементи, решту залиш без змін.
+ROLE: You are an analyst building a domain model (analysis level, UML 2.5.1)
+for a food delivery platform.
+INPUT:
+1. Glossary (the terms are mandatory class names; synonyms are forbidden): {glossary}
+2. System requirements with identifiers (checked by req_check.py): {requirements}
+3. Use case specifications (steps with events in {}): {specifications}
+TASK (work in subtasks, each separately):
+A. List the classes. For each, state the requirements [SR-NN] that justify it.
+B. For each class list the attributes with types from the set {Integer, String, Boolean, Real,
+   Money, Address, DateTime}. Mark an attribute unsupported by the requirements with the comment ' ASSUMPTION.
+C. List the associations with names and multiplicities at both ends; use composition only for
+   parts of a whole.
+CONSTRAINTS:
+- no operations, visibility, navigability or foreign keys (…Id);
+- an attribute type cannot be a model class — use an association;
+- do not invent classes absent from the glossary and requirements; if a concept is needed but
+  missing, mark ' QUESTION.
+OUTPUT FORMAT: only PlantUML code between @startuml and @enduml.
+FEEDBACK (added in the following iterations):
+Oracle findings on the previous version: {output of check_domain_model.py and model_grounding.py}
+Fix only the listed elements and leave the rest unchanged.
