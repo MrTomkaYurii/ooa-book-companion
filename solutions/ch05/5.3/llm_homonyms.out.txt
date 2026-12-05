@@ -1,33 +1,45 @@
-[llm] homonyms_s1: 174 токенів, 8.6 с
-== прогін 1: термінів 1
-   з конфліктів табл. 5.23 для цих двох служб: 1 з 3; пропущено: клієнт, статус
-   [табл. 5.23] замовлення: цитати дослівні — логістика так, фінанси так
-        логістика: процес від створення до вручення товару
-        фінанси:   процес оплати та списання коштів
-   записів з недослівною цитатою: 0
-[llm] homonyms_s2: 632 токенів, 23.7 с
-== прогін 2: термінів 3
-   з конфліктів табл. 5.23 для цих двох служб: 3 з 3; пропущено: немає
-   [табл. 5.23] замовлення: цитати дослівні — логістика так, фінанси так
-        логістика: процес створення, обслуговування і закриття замовлення кур'єром
-        фінанси:   процес створення платіжного запиту з призначенням платежу і сумою до списання
-   [табл. 5.23] статус: цитати дослівні — логістика так, фінанси так
-        логістика: змінюється на основі дій кур'єра (отримання пакунка, виїзд, вручення)
-        фінанси:   змінюється на основі повідомлень провайдера і повернення коштів
-   [табл. 5.23] клієнт: цитати дослівні — логістика так, фінанси так
-        логістика: особа, яка приймає замовлення біля дверей (може бути родичем або колегою)
-        фінанси:   особа, яка проходить перевірку власника картки і отримує чек на пошту
-   записів з недослівною цитатою: 0
-[llm] homonyms_s3: 647 токенів, 24.3 с
-== прогін 3: термінів 3
-   з конфліктів табл. 5.23 для цих двох служб: 3 з 3; пропущено: немає
-   [табл. 5.23] замовлення: цитати дослівні — логістика так, фінанси так
-        логістика: процес створення, обробки та доставки продуктів клієнту
-        фінанси:   процес оплати, списання коштів, або спроба списання
-   [табл. 5.23] статус: цитати дослівні — логістика так, фінанси так
-        логістика: зміна стану замовлення на різних етапах доставки (наприклад, отримання пакунку, виїзд кур'єра, вручення)
-        фінанси:   зміна стану замовлення відносно оплати (наприклад, підтверджений, повернення коштів)
-   [табл. 5.23] клієнт: цитати дослівні — логістика так, фінанси так
-        логістика: особа, яка отримує замовлення, може бути родичем або колегою замовника
-        фінанси:   особа, яка здійснює оплату, проходить перевірку власника картки
-   записів з недослівною цитатою: 0
+[llm] homonyms_s1: 497 tokens, 20.1 s
+== run 1: terms 5
+   of the conflicts of table 5.23 for these two services: 3 of 3; missed: none
+   [table 5.23] order: quotations verbatim: logistics yes, finance yes
+        logistics: A task created by dispatch when a payment notice arrives, and is closed after handing over the parcel.
+        finance:   A request that defines the purpose of the payment and the amount to charge.
+   [table 5.23] status: quotations verbatim: logistics yes, finance yes
+        logistics: The current state of an order, such as when the courier receives the parcel, leaves, or hands it over.
+        finance:   The current state of a payment request, such as confirmed, disputed, or changed after a refund.
+   [table 5.23] customer: quotations verbatim: logistics yes, finance yes
+        logistics: The person who receives the parcel at the door, possibly a relative or colleague of the buyer.
+        finance:   The person who passes the cardholder check and receives the receipt by e-mail.
+   [outside the table] charge: quotations verbatim: logistics NO, finance yes
+        logistics: Not used in this context.
+        finance:   The act of attempting to collect payment from the customer, considering currency, commission, and refunds.
+   [outside the table] dispute: quotations verbatim: logistics NO, finance yes
+        logistics: Not used in this context.
+        finance:   A conflict initiated by the customer regarding a charge, leading to a dispute with the provider.
+   records with a non-verbatim quotation: 2
+[llm] homonyms_s2: 338 tokens, 14.3 s
+== run 2: terms 3
+   of the conflicts of table 5.23 for these two services: 3 of 3; missed: none
+   [table 5.23] order: quotations verbatim: logistics yes, finance yes
+        logistics: A request for delivery, created by dispatch upon payment notice and closed after handing over the parcel.
+        finance:   A request for payment, defining the purpose and amount to charge.
+   [table 5.23] status: quotations verbatim: logistics yes, finance yes
+        logistics: The current state of an order, such as when the courier receives, leaves, or hands over the parcel.
+        finance:   The current state of a payment, such as confirmed, disputed, or changed after a refund.
+   [table 5.23] customer: quotations verbatim: logistics yes, finance yes
+        logistics: The person who receives the parcel at the door, possibly a relative or colleague of the buyer.
+        finance:   The person who makes the payment and receives the receipt by e-mail.
+   records with a non-verbatim quotation: 0
+[llm] homonyms_s3: 339 tokens, 14.1 s
+== run 3: terms 3
+   of the conflicts of table 5.23 for these two services: 3 of 3; missed: none
+   [table 5.23] order: quotations verbatim: logistics yes, finance yes
+        logistics: A request for delivery, created by dispatch upon receipt of a payment notice and closed after delivery.
+        finance:   A request for payment, defining the purpose and amount to charge.
+   [table 5.23] status: quotations verbatim: logistics yes, finance yes
+        logistics: The current state of an order, such as when the courier receives, leaves, or hands over the parcel.
+        finance:   The current state of a payment request, such as confirmed, disputed, or changed after a refund.
+   [table 5.23] customer: quotations verbatim: logistics yes, finance yes
+        logistics: The person who receives the parcel at the door, possibly a relative or colleague of the buyer.
+        finance:   The person who makes the payment and receives the receipt by e-mail.
+   records with a non-verbatim quotation: 0

@@ -1,102 +1,96 @@
-class Клієнт {
-  ім'я: String
-  прізвище: String
-  телефон: String
-  електронна пошта: String
-  адреса: String
-  мобільний пристрій: String
-  історія замовлень: List<Замовлення>
+class Customer {
+  name: String
+  contactInfo: String
+  preferredPaymentMethod: String
+  deliveryAddress: String
 }
 
-class Ресторан-партнер {
-  назва: String
-  адреса: String
-  контактний телефон: String
-  електронна пошта: String
-  час роботи: String
-  категорія: enumeration
-  статус: enumeration
+class Order {
+  orderNumber: String
+  orderDate: String
+  totalPrice: Real
+  state: Enumeration
+  paymentStatus: Enumeration
+  deliveryTime: String
+  customer: Customer
+  partnerRestaurant: PartnerRestaurant
+  payment: Payment
 }
 
-class Страва {
-  назва: String
-  опис: String
-  ціна: Real
-  категорія: enumeration
-  наявність: Boolean
-  час приготування: Integer
-  алергії: String
+class Item {
+  itemId: Integer
+  name: String
+  quantity: Integer
+  priceAtOrderTime: Real
+  partnerRestaurant: PartnerRestaurant
+  order: Order
 }
 
-class Замовлення {
-  дата створення: String
-  час оплати: String
-  час доставки: String
-  стан: enumeration
-  сума: Real
-  кількість позицій: Integer
-  тип оплати: enumeration
-  адреса доставки: String
-  кількість спроб оплати: Integer
-  код замовлення: String
+class PartnerRestaurant {
+  restaurantId: Integer
+  name: String
+  address: String
+  catalog: String
+  contactInfo: String
 }
 
-class Позиція замовлення {
-  кількість: Integer
-  ціна на момент замовлення: Real
-  загальна вартість: Real
+class Payment {
+  paymentId: Integer
+  paymentMethod: Enumeration
+  amount: Real
+  paymentDate: String
+  paymentStatus: Enumeration
+  order: Order
 }
 
-class Платіж {
-  тип: enumeration
-  сума: Real
-  статус: enumeration
-  дата: String
+class Refund {
+  refundId: Integer
+  refundAmount: Real
+  refundDate: String
+  payment: Payment
+  order: Order
 }
 
-class Доставка {
-  адреса: String
-  планований час доставки: String
-  фактичний час доставки: String
-  стан: enumeration
+class Delivery {
+  deliveryId: Integer
+  deliveryAddress: String
+  plannedDeliveryTime: String
+  actualDeliveryTime: String
+  order: Order
+  courier: Courier
+  deliveryStatus: Enumeration
 }
 
-class Кур'єр {
-  ім'я: String
-  прізвище: String
-  телефон: String
-  автомобіль: String
-  статус: enumeration
-  кількість доставок за зміну: Integer
-  кількість виконаних доставок: Integer
-  кількість скасованих доставок: Integer
+class Courier {
+  courierId: Integer
+  name: String
+  contactInfo: String
+  vehicleType: String
+  currentLocation: String
+  deliveries: List<Delivery>
 }
 
-class Стан замовлення {
-  назва: String
-  опис: String
-  зміна стану: String
+class Dispatcher {
+  dispatcherId: Integer
+  name: String
+  contactInfo: String
+  assignedCouriers: List<Courier>
+  deliveriesHandled: List<Delivery>
 }
 
-class Скасування замовлення {
-  причина: String
-  дата скасування: String
-  повернення коштів: Boolean
-  тип повернення: enumeration
-}
+Customer "1" -- "0..*" Order : places >
+Order "1" -- "1" PartnerRestaurant : belongs to >
+Order "1" -- "0..*" Item : contains >
+Order "1" -- "0..1" Payment : is paid by >
+Order "1" -- "0..1" Refund : is refunded by >
+Order "1" -- "0..1" Delivery : has delivery >
 
-Клієнт "1" -- "0..*" Замовлення : створює >
-Замовлення "1" -- "1" Статус замовлення : має >
-Замовлення "1" -- "0..*" Позиція замовлення : містить >
-Позиція замовлення "1" -- "1" Страва : містить >
-Замовлення "1" -- "1" Платіж : має >
-Платіж "1" -- "1" Замовлення : належить >
-Замовлення "1" -- "1" Доставка : має >
-Доставка "1" -- "1" Кур'єр : виконує >
-Доставка "1" -- "1" Замовлення : належить >
-Замовлення "1" -- "0..*" Скасування замовлення : має >
-Скасування замовлення "1" -- "1" Замовлення : належить >
-Ресторан-партнер "1" -- "0..*" Страва : має >
-Страва "1" -- "0..*" Замовлення : належить >
-Страва "1" -- "0..*" Позиція замовлення : належить >
-Кур'єр "1" -- "0..*" Доставка : виконує >
+Delivery "1" -- "1" Courier : is assigned to >
+Delivery "1" -- "1" Dispatcher : is handled by >
+
+Courier "1" -- "0..*" Delivery : performs >
+Dispatcher "1" -- "0..*" Courier : assigns >
+Dispatcher "1" -- "0..*" Delivery : handles >
+
+PartnerRestaurant "1" -- "0..*" Item : provides >
+PartnerRestaurant "1" -- "0..*" Order : has orders >

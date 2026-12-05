@@ -1,10 +1,25 @@
-Еталон: класів 8, атрибутів 20, асоціацій 8
-прогін      класи P/R/F1          атрибути P/R/F1       асоціації P/R/F1      А1–А5
-одним 1     0.44/0.50/0.47        0.16/0.20/0.18        0.38/0.38/0.38        37
-одним 2     0.33/0.38/0.35        0.07/0.10/0.09        0.25/0.25/0.25        48
-одним 3     0.36/0.50/0.42        0.18/0.25/0.21        0.27/0.38/0.32        38
-одним середнє F1 0.41; 0.16; 0.31
-поетапно 1  0.40/0.50/0.44        0.19/0.20/0.20        0.50/0.38/0.43        11 (до виправлення 11)
-поетапно 2  0.44/0.50/0.47        0.18/0.20/0.19        0.50/0.38/0.43        11 (до виправлення 11)
-поетапно 3  0.40/0.50/0.44        0.15/0.20/0.17        0.60/0.38/0.46        3 (до виправлення 8)
-поетапно середнє F1 0.45; 0.19; 0.44
+Reference: classes 8, attributes 20, associations 8
+run         classes P/R/F1        attributes P/R/F1     associations P/R/F1   A1-A5
+[llm] single_s1: 387 tokens, 16.1 s
+single 1    0.67/0.75/0.71        0.16/0.25/0.20        0.62/0.62/0.62        38
+[llm] single_s2: 395 tokens, 16.3 s
+single 2    0.67/0.75/0.71        0.00/0.00/0.00        0.62/0.62/0.62        54
+[llm] single_s3: 271 tokens, 11.7 s
+single 3    0.67/0.75/0.71        0.00/0.00/0.00        0.42/0.62/0.50        0
+single mean F1 0.71; 0.07; 0.58
+[llm] staged_s1_step1: 234 tokens, 10.6 s
+[llm] staged_s1_step2: 848 tokens, 33.9 s
+[llm] staged_s1_step3: 564 tokens, 24.3 s
+[llm] staged_s1_fix: 540 tokens, 23.2 s
+staged 1    0.56/0.62/0.59        0.06/0.15/0.08        0.40/0.50/0.44        25 (before the fix 25)
+[llm] staged_s2_step1: 213 tokens, 9.7 s
+[llm] staged_s2_step2: 876 tokens, 34.3 s
+[llm] staged_s2_step3: 522 tokens, 23.1 s
+[llm] staged_s2_fix: 606 tokens, 25.1 s
+staged 2    0.50/0.62/0.56        0.06/0.15/0.09        0.40/0.50/0.44        10 (before the fix 16)
+[llm] staged_s3_step1: 231 tokens, 10.4 s
+[llm] staged_s3_step2: 787 tokens, 30.7 s
+[llm] staged_s3_step3: 640 tokens, 26.8 s
+[llm] staged_s3_fix: 629 tokens, 26.2 s
+staged 3    0.50/0.62/0.56        0.05/0.15/0.08        0.33/0.50/0.40        24 (before the fix 24)
+staged mean F1 0.57; 0.08; 0.43

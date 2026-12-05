@@ -1,143 +1,105 @@
-@startuml
-' Класи
-class Клієнт {
-  ім'я: String
-  прізвище: String
-  телефон: String
-  електронна пошта: String
-  адреса: String
-  мобільний застосунок: Boolean
+class Customer {
+  name: String
+  contactInfo: String
+  preferredPaymentMethod: String
+  deliveryAddress: String
 }
 
-class Замовлення {
-  дата створення: String
-  сума: Real
-  стан: СтанЗамовлення
-  тип оплати: ТипОплати
-  адреса доставки: String
-  час доставки: String
-  оплачено: Boolean
-  скасовано: Boolean
-  кількість позицій: Integer
-  продавець: String
-  номер замовлення: String
+class Order {
+  orderNumber: String
+  creationTime: Real
+  paymentTime: Real
+  deliveryTime: Real
+  orderState: enumeration
+  totalPrice: Real
+  partnerRestaurant: PartnerRestaurant
+  customer: Customer
+  delivery: Delivery (nullable)
+  refund: Refund (nullable)
 }
 
-class Позиція замовлення {
-  назва страви: String
-  кількість: Integer
-  ціна на момент замовлення: Real
-  загальна вартість: Real
+class Item {
+  itemId: Integer
+  name: String
+  quantity: Integer
+  priceAtOrderTime: Real
+  partnerRestaurant: PartnerRestaurant
+  order: Order
 }
 
-class Страва {
-  назва: String
-  опис: String
-  ціна: Real
-  категорія: String
-  наявність: Boolean
-  ресторан-партнер: String
+class PartnerRestaurant {
+  restaurantId: Integer
+  name: String
+  address: String
+  catalogItems: Integer
+  phoneNumber: String
 }
 
-class Ресторан-партнер {
-  назва: String
-  адреса: String
-  контактна особа: String
-  телефон: String
-  електронна пошта: String
-  час роботи: String
-  кількість замовлень: Integer
+class Payment {
+  paymentId: Integer
+  paymentMethod: enumeration
+  amount: Real
+  paymentTime: Real
+  order: Order
+  isSuccessful: Boolean
+  refund: Refund (nullable)
 }
 
-class Платіж {
-  тип: ТипОплати
-  сума: Real
-  статус: СтатусПлатіж
-  дата: String
-  повернення: Boolean
-  замовлення: String
+class Refund {
+  refundId: Integer
+  refundAmount: Real
+  refundTime: Real
+  order: Order
+  payment: Payment
 }
 
-class Доставка {
-  адреса: String
-  планований час: String
-  фактичний час: String
-  статус: СтатусДоставки
-  кур'єр: String
-  відстань: Real
-  час виконання: Integer
+class Delivery {
+  deliveryId: Integer
+  plannedDeliveryTime: Real
+  actualDeliveryTime: Real
+  deliveryAddress: String
+  courier: Courier
+  order: Order
 }
 
-class Кур'єр {
-  ім'я: String
-  прізвище: String
-  телефон: String
-  статус: СтатусКур'єра
-  кількість доставок: Integer
-  зміна: String
+class Courier {
+  courierId: Integer
+  name: String
+  contactInfo: String
+  shiftStartTime: Real
+  shiftEndTime: Real
+  deliveriesAssigned: Integer
+  currentLocation: String
 }
 
-class Стан замовлення {
-  назва стану: СтанЗамовлення
-  дата зміни: String
-  замовлення: String
+class Dispatcher {
+  dispatcherId: Integer
+  name: String
+  contactInfo: String
+  assignedCouriers: Integer
+  deliveriesHandled: Integer
 }
 
-class Скасування замовлення {
-  дата скасування: String
-  причина: String
-  повернення коштів: Boolean
-  статус: СтатусСкасування
-  замовлення: String
+class State {
+  stateId: Integer
+  stateName: enumeration
+  transitionTime: Real
+  order: Order
 }
 
-' Переліки
-enum СтанЗамовлення {
-  Очікується
-  Виконується
-  Виконано
-  Скасовано
-}
-
-enum ТипОплати {
-  Наличні
-  Карта
-  Електронний гаманець
-}
-
-enum СтатусПлатіж {
-  Оплачено
-  Неоплачено
-  Повернено
-}
-
-enum СтатусДоставки {
-  Відправлено
-  В дорозі
-  Доставлено
-  Відмінено
-}
-
-enum СтатусКур'єра {
-  Доступний
-  Зайнятий
-  Відпустка
-}
-
-enum СтатусСкасування {
-  Відправлено
-  Прийнято
-  Відхилено
-}
-
-' Асоціації
-Клієнт "1" -- "0..*" Замовлення : створює >
-Замовлення "1" -- "1" Стан замовлення : має >
-Замовлення "1" -- "0..*" Позиція замовлення : містить >
-Позиція замовлення "1" -- "1" Страва : використовує >
-Страва "1" -- "1" Ресторан-партнер : належить >
-Замовлення "1" -- "1" Платіж : має >
-Замовлення "1" -- "0..*" Доставка : має >
-Доставка "1" -- "1" Кур'єр : призначає >
-Замовлення "1" -- "0..*" Скасування замовлення : має >
-@enduml
+Customer "1" -- "0..*" Order : places > 
+Order "1" -- "0..*" Item : contains > 
+Order "1" -- "0..1" Delivery : creates > 
+Order "1" -- "0..1" Refund : refunds > 
+Order "1" -- "1" PartnerRestaurant : belongs to > 
+Order "1" -- "1" State : has state > 
+Payment "1" -- "0..1" Refund : refunds > 
+Payment "1" -- "1" Order : pays > 
+Delivery "1" -- "1" Courier : assigned to > 
+Delivery "1" -- "1" Dispatcher : assigned by > 
+Courier "1" -- "0..*" Delivery : carries out > 
+Dispatcher "1" -- "0..*" Delivery : assigns > 
+Dispatcher "1" -- "0..*" Courier : manages > 
+PartnerRestaurant "1" -- "0..*" Item : has items > 
+PartnerRestaurant "1" -- "0..*" Order : has orders > 
+State "1" -- "1" Order : belongs to >

@@ -1,90 +1,36 @@
 @startuml
-' Клієнт
-class Клієнт {
-  +ім'я: String
-  +телефон: String
-  +електронна_пошта: String
-}
+' Domain Model (Analysis Level)
 
-' Ресторан-партнер
-class Ресторан {
-  +назва: String
-  +адреса: String
-  +телефон: String
-}
+class Customer
+class Restaurant
+class Order
+class OrderItem
+class Payment
+class Delivery
+class Courier
+class Address
+class State
 
-' Страва
-class Страва {
-  +назва: String
-  +опис: String
-  +ціна: Double
-  +категорія: String
-}
+Customer "1" -- "0..*" Order : places
+Order "1" -- "1" Restaurant : belongsTo
+Order "1" -- "1..*" OrderItem : contains
+Order "1" -- "1" Payment : has
+Order "1" -- "0..1" Delivery : has
+Order "1" -- "1" State : has
 
-' Замовлення
-class Замовлення {
-  +номер: String
-  +час_створення: DateTime
-  +стан: String
-  +сума: Double
-  +способ_оплати: String
-}
+OrderItem "1" -- "1" Restaurant : belongsTo
+OrderItem "1" -- "1" Payment : belongsTo
 
-' Позиція
-class Позиція {
-  +кількість: Integer
-  +ціна_на_момент: Double
-  +загальна_сума: Double
-}
+Payment "1" -- "1" Order : belongsTo
+Payment "1" -- "1" State : has
 
-' Платіж
-class Платіж {
-  +номер: String
-  +час: DateTime
-  +статус: String
-}
+Delivery "1" -- "1" Address : to
+Delivery "1" -- "1" State : has
+Delivery "1" -- "1" Courier : assignedTo
+Courier "1" -- "0..*" Delivery : handles
 
-' Доставка
-class Доставка {
-  +адреса: String
-  +планований_час: DateTime
-  +статус: String
-}
+State "1" -- "0..*" Order : appliesTo
+State "1" -- "0..*" Payment : appliesTo
+State "1" -- "0..*" Delivery : appliesTo
 
-' Кур'єр
-class Кур'єр {
-  +ім'я: String
-  +телефон: String
-  +автомобіль: String
-}
-
-' Стан замовлення
-class СтанЗамовлення {
-  +назва: String
-  +опис: String
-}
-
-' Спосіб оплати
-class СпосібОплати {
-  +назва: String
-  +опис: String
-}
-
-' Категорія страви
-class КатегоріяСтрави {
-  +назва: String
-}
-
-' Асоціації
-Клієнт "1" -- "0..*" Замовлення : "створив"
-Ресторан "1" -- "0..*" Страва : "має в каталозі"
-Замовлення "1" -- "1" Ресторан : "відноситься до"
-Замовлення "1" -- "1" СтанЗамовлення : "має стан"
-Замовлення "1" -- "0..*" Позиція : "містить"
-Позиція "1" -- "1" Страва : "відноситься до"
-Замовлення "1" -- "0..*" Платіж : "оплачено"
-Замовлення "1" -- "0..*" Доставка : "має доставку"
-Доставка "1" -- "1" Кур'єр : "призначено"
-Страва "1" -- "1" КатегоріяСтрави : "належить до"
-Замовлення "1" -- "1" СпосібОплати : "оплачено"
 @enduml

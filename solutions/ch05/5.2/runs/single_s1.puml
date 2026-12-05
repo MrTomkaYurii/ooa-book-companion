@@ -1,78 +1,70 @@
 @startuml
-' Клієнт
-class Клієнт {
-  +ім'я: String
-  +телефон: String
-  +електронна_пошта: String
+class Customer {
+  -id: String
+  -name: String
+  -contactInfo: String
 }
 
-' Ресторан
-class Ресторан {
-  +назва: String
-  +адреса: String
-  +телефон: String
+class PartnerRestaurant {
+  -id: String
+  -name: String
+  -address: String
 }
 
-' Страва
-class Страва {
-  +назва: String
-  +опис: String
-  +ціна: Double
-  +категорія: String
+class Dish {
+  -id: String
+  -name: String
+  -description: String
+  -currentPrice: Double
 }
 
-' Замовлення
-class Замовлення {
-  +ідентифікатор: String
-  +час_створення: DateTime
-  +стан: String
-  +сума: Double
-  +способ_оплати: String
+class Order {
+  -id: String
+  -orderDate: Date
+  -totalPrice: Double
+  -status: String
+  -paymentMethod: String
 }
 
-' Позиція
-class Позиція {
-  +кількість: Integer
-  +ціна_на_момент_замовлення: Double
-  +загальна_сума: Double
+class OrderItem {
+  -id: String
+  -quantity: Integer
+  -priceAtOrder: Double
 }
 
-' Платіж
-class Платіж {
-  +ідентифікатор: String
-  +час: DateTime
-  +статус: String
+class Payment {
+  -id: String
+  -paymentDate: Date
+  -amount: Double
+  -status: String
 }
 
-' Доставка
-class Доставка {
-  +ідентифікатор: String
-  +адреса: String
-  +планований_час: DateTime
-  +статус: String
+class Delivery {
+  -id: String
+  -deliveryAddress: String
+  -plannedTime: DateTime
+  -status: String
 }
 
-' Кур'єр
-class Кур'єр {
-  +ім'я: String
-  +телефон: String
-  +автомобіль: String
+class Courier {
+  -id: String
+  -name: String
+  -contactInfo: String
 }
 
-' Диспетчер
-class Диспетчер {
-  +ім'я: String
-  +телефон: String
+class Dispatcher {
+  -id: String
+  -name: String
 }
 
-' Асоціації
-Клієнт "1" -- "0..*" Замовлення : "створює"
-Замовлення "1" -- "1" Ресторан : "відноситься_до"
-Замовлення "1" -- "0..*" Позиція : "містить"
-Позиція "1" -- "1" Страва : "відноситься_до"
-Замовлення "1" -- "0..1" Платіж : "оплачується"
-Платіж "1" -- "0..1" Замовлення : "відноситься_до"
-Замовлення "1" -- "0..1" Доставка : "має_доставку"
-Доставка "1" -- "1" Кур'єр : "призначено_кур'єру"
-Доставка "1" -- "1" Диспетчер : "призначено_диспетчером"
+Customer "1" -- "0..*" Order : places
+Order "1" -- "1" PartnerRestaurant : belongsTo
+Order "1" -- "1..*" OrderItem : contains
+OrderItem "1" -- "1" Dish : refersTo
+Order "1" -- "0..*" Payment : hasPayment
+Payment "1" -- "0..1" Order : relatesTo
+Order "1" -- "0..1" Delivery : hasDelivery
+Delivery "1" -- "1" Dispatcher : assignedBy
+Delivery "1" -- "1" Courier : assignedTo
+Courier "1" -- "0..*" Delivery : performs
 @enduml

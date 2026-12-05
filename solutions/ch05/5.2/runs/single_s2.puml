@@ -1,85 +1,89 @@
 @startuml
-' Клієнт
-class Клієнт {
-  +ім'я: String
-  +телефон: String
-  +електронна_пошта: String
+' Domain Model - Analysis Level
+
+class Customer {
+  +String name
+  +String contactInfo
 }
 
-' Ресторан-партнер
-class Ресторан {
-  +назва: String
-  +адреса: String
-  +телефон: String
+class Restaurant {
+  +String name
+  +String address
 }
 
-' Страва
-class Страва {
-  +назва: String
-  +опис: String
-  +ціна: Double
-  +ресторан: Ресторан
+class Dish {
+  +String name
+  +String description
+  +Double price
 }
 
-' Замовлення
-class Замовлення {
-  +ідентифікатор: String
-  +дата_створення: Date
-  +стан: String
-  +клієнт: Клієнт
-  +ресторан: Ресторан
-  +оплата: Оплата
+class Order {
+  +String orderId
+  +Date orderTime
+  +OrderStatus status
+  +PaymentMethod paymentMethod
+  +Double totalPrice
+  +List<OrderItem> items
 }
 
-' Позиція
-class Позиція {
-  +кількість: Integer
-  +ціна_на_момент: Double
-  +замовлення: Замовлення
-  +страва: Страва
+class OrderItem {
+  +Integer quantity
+  +Double priceAtOrderTime
+  +Dish dish
 }
 
-' Оплата
-class Оплата {
-  +тип: String
-  +статус: String
-  +замовлення: Замовлення
+class Payment {
+  +String paymentId
+  +Date paymentTime
+  +Boolean success
+  +Double amount
 }
 
-' Доставка
-class Доставка {
-  +ідентифікатор: String
-  +адреса: String
-  +планований_час: Time
-  +замовлення: Замовлення
-  +кур'єр: Кур'єр
+class Delivery {
+  +String deliveryId
+  +Date plannedTime
+  +String address
+  +DeliveryStatus status
 }
 
-' Кур'єр
-class Кур'єр {
-  +ім'я: String
-  +телефон: String
-  +доставки: Доставка
+class Courier {
+  +String name
+  +String contactInfo
 }
 
-' Диспетчер
-class Диспетчер {
-  +ім'я: String
-  +телефон: String
-  +призначити_кур'єра: Доставка
+class Dispatcher {
+  +String name
 }
 
-' Стани замовлення
-note "Стани замовлення: створено → оплачено → готується → передано кур'єру → доставлено або скасовується"
-end note
+enum OrderStatus {
+  Created
+  Paid
+  BeingPrepared
+  HandedToCourier
+  Delivered
+  Canceled
+}
 
-' Асоціації
-Клієнт "1" -- "0..*" Замовлення : "створює"
-Ресторан "1" -- "0..*" Замовлення : "виконує"
-Замовлення "1" -- "1" Оплата : "має"
-Замовлення "1" -- "0..*" Позиція : "містить"
-Позиція "1" -- "1" Страва : "відноситься"
-Замовлення "1" -- "0..1" Доставка : "має"
-Доставка "1" -- "1" Кур'єр : "виконує"
-Доставка "1" -- "1" Диспетчер : "призначає"
+enum PaymentMethod {
+  Card
+  Cash
+  DigitalWallet
+}
+
+enum DeliveryStatus {
+  Scheduled
+  InProgress
+  Completed
+  Canceled
+}
+
+Customer "1" -- "0..*" Order : places
+Order "1" -- "1" Restaurant : belongsTo
+Order "1" -- "1" Payment : paidBy
+Order "1" -- "0..1" Delivery : hasDelivery
+Delivery "1" -- "1" Dispatcher : assignedTo
+Delivery "1" -- "1" Courier : assignedTo
+Courier "1" -- "0..*" Delivery : performs
+Order "1" -- "1..*" OrderItem : contains
+OrderItem "1" -- "1" Dish : refersTo
 @enduml

@@ -1,91 +1,122 @@
-class Клієнт {
-  ім'я: String
-  прізвище: String
-  телефон: String
-  електронна пошта: String
-  адреса: String
-  мобільний застосунок: Boolean
+class Customer {
+  name: String
+  contactInfo: String
+  preferredPaymentMethod: String
+  address: String
 }
 
-class Страва {
-  назва: String
-  опис: String
-  ціна: Real
-  категорія: enumeration
-  продавець: String
-  доступність: Boolean
+class Order {
+  orderDate: String
+  totalPrice /: Real
+  currentState: State
+  paymentStatus: PaymentStatus
+  deliveryStatus: DeliveryStatus
+  partnerRestaurantId: Integer
+  deliveryAddress: String
+  plannedDeliveryTime: String
 }
 
-class Замовлення {
-  дата створення: String
-  час створення: String
-  статус: enumeration
-  сума: Real
-  способ оплати: enumeration
-  продавець: String
-  адреса доставки: String
-  час доставки: String
-  кур'єр: String
-  кількість позицій: Integer
-  загальна кількість: Integer
-  оплачено: Boolean
-  відправлено: Boolean
-  доставлено: Boolean
-  скасовано: Boolean
-  кількість повторних спроб оплати: Integer
-  час оплати: String
-  час скасування: String
-  кількість страв: Integer
-  кількість позицій: Integer
-  кількість страв на одиницю: Real
-  загальна сума: Real
+class Item {
+  dishId: Integer
+  quantity: Integer
+  priceAtOrderTime: Real
+  unitPrice: Real
 }
 
-class Позиція замовлення {
-  назва страви: String
-  кількість: Integer
-  ціна на момент замовлення: Real
-  сума: Real
-  продавець: String
-  замовлення: String
+class PartnerRestaurant {
+  name: String
+  catalogId: Integer
+  contactEmail: String
+  deliveryAvailable: Boolean
+  minimumOrderValue: Real
 }
 
-class Платіж {
-  тип: enumeration
-  статус: enumeration
-  кількість спроб: Integer
+class Payment {
+  paymentMethod: PaymentMethod
+  amount: Real
+  paymentDate: String
+  paymentStatus: PaymentStatus
+  orderId: Integer
 }
 
-class Доставка {
-  адреса: String
-  плановий час: String
-  кур'єр: String
-  статус: enumeration
+class Refund {
+  refundDate: String
+  amount: Real
+  reason: String
+  paymentId: Integer
 }
 
-class Кур'єр {
-  ім'я: String
-  прізвище: String
-  телефон: String
+class Delivery {
+  deliveryId: Integer
+  courierId: Integer
+  deliveryTime: String
+  deliveryAddress: String
+  estimatedDeliveryTime: String
+  deliveryStatus: DeliveryStatus
+  orderId: Integer
 }
 
-class Диспетчер {
-  ім'я: String
-  прізвище: String
-  телефон: String
+class Courier {
+  name: String
+  contactInfo: String
+  vehicleType: String
+  available: Boolean
+  currentLocation: String
 }
 
-class Скасування замовлення {
-  час: String
-  причина: String
+class Dispatcher {
+  name: String
+  contactInfo: String
+  assignedCouriers: Integer
+  currentShiftStart: String
+  currentShiftEnd: String
 }
 
-Клієнт "1" -- "0..*" Замовлення : створити >
-Замовлення "1" -- "0..*" Позиція замовлення : містити >
-Замовлення "1" -- "0..1" Платіж : оплатити >
-Замовлення "1" -- "0..1" Доставка : створити >
-Доставка "1" -- "1" Кур'єр : призначити >
-Доставка "1" -- "1" Диспетчер : призначити >
-Замовлення "1" -- "0..1" Скасування замовлення : скасувати >
-Страва "0..*" -- "1" Замовлення : використати >
-Позиція замовлення "1" -- "1" Страва : використати >
+class State {
+  stateName: StateName
+  transitionDate: String
+  orderId: Integer
+}
+
+enum PaymentMethod {
+  CreditCard
+  PayPal
+  CashOnDelivery
+  BankTransfer
+}
+
+enum PaymentStatus {
+  Pending
+  Completed
+  Failed
+  Refunded
+}
+
+enum DeliveryStatus {
+  Pending
+  InProgress
+  Delivered
+  Cancelled
+}
+
+enum StateName {
+  Created
+  Processing
+  Paid
+  Shipped
+  Delivered
+  Cancelled
+}
+
+Customer "1" -- "0..*" Order : places > 
+Order "1" -- "0..*" Item : contains > 
+Order "1" -- "0..1" Payment : pays > 
+Payment "1" -- "0..1" Refund : refunds > 
+Order "1" -- "0..1" Delivery : creates > 
+Delivery "1" -- "1" Courier : assigns > 
+Delivery "1" -- "1" Dispatcher : assigns > 
+Order "1" -- "1" PartnerRestaurant : belongs to > 
+Order "1" -- "1" State : transitions to > 
+Courier "0..*" -- "1" Delivery : performs > 
+Dispatcher "1" -- "0..*" Courier : manages > 
+Dispatcher "1" -- "0..*" Delivery : manages >
