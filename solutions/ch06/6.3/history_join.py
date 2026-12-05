@@ -1,10 +1,10 @@
-"""Завдання 6.3-3 (призупинення з історією) і 6.3-4 (join замість умови oclIsInState).
+"""Exercises 6.3-3 (suspension with history) and 6.3-4 (join instead of the oclIsInState guard).
 
   python solutions/ch06/6.3/history_join.py
 
-Для глибокої історії клас Run книжкового hsm.py розширено: перед виходом зі складеного стану
-запамʼятовується вся активна конфігурація під ним, а перехід у X[H*] тимчасово підставляє збережені
-стани як початкові в усіх вкладених регіонах.
+For deep history the Run class of the book's hsm.py is extended: before a composite state is exited, the whole
+active configuration below it is remembered, and a transition to X[H*] temporarily substitutes the saved
+states as the initial ones in all nested regions.
 """
 import json
 import subprocess
@@ -15,12 +15,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
-import hsm_uk as hsm  # noqa: E402
-from model_evolution_uk import parse_domain  # noqa: E402
+import hsm as hsm  # noqa: E402
+from model_evolution import parse_domain  # noqa: E402
 
-P63 = ROOT / "chapters/ch06/code/p63-uk"
-DOMAIN = ROOT / "chapters/ch06/code/p62-uk/domain_v5.puml"
-STATUSES = set(parse_domain(DOMAIN)["enums"]["СтатусЗамовлення"])
+P63 = ROOT / "chapters/ch06/code/p63"
+DOMAIN = ROOT / "chapters/ch06/code/p62/domain_v5.puml"
+STATUSES = set(parse_domain(DOMAIN)["enums"]["OrderStatus"])
 V6 = (P63 / "order_states_v6.puml").read_text(encoding="utf-8")
 
 
@@ -56,10 +56,10 @@ class DeepRun(hsm.Run):
 
 def run(path, scenario, cls):
     machine = hsm.Machine(path)
-    r = cls(machine, scenario.get("контекст", {}))
+    r = cls(machine, scenario.get("context", {}))
     r.STATUSES = None
     first = machine.top.initial[3]
-    for time, event in scenario["події"]:
+    for time, event in scenario["events"]:
         r.advance(time)
         if not r.started and event == first:
             r.start(event)
@@ -69,7 +69,7 @@ def run(path, scenario, cls):
 
 
 def leaves(entry, machine_states):
-    return ", ".join(s for s in entry["конфігурація"] if not machine_states[s].composite) or "—"
+    return ", ".join(s for s in entry["configuration"] if not machine_states[s].composite) or "—"
 
 
 def write(name, text):
@@ -82,74 +82,74 @@ def sub(text, old, new, count=1):
     return text.replace(old, new)
 
 
-# ---------------- завдання 3 ----------------
-print("===== Завдання 3. Призупинення з історією")
-BEFORE = [[0, "оформити"], [2, "платіжПідтверджено"], [5, "продавецьПрийняв"]]
+# ---------------- exercise 3 ----------------
+print("===== Exercise 3. Suspension with history")
+BEFORE = [[0, "place"], [2, "paymentConfirmed"], [5, "merchantAccepted"]]
 CASES = {
-    "курʼєра призначено, страва готова": [[6, "прийнятиПризначення"], [8, "продавецьПозначивГотовим"]],
-    "курʼєра призначено, ще готується": [[6, "прийнятиПризначення"]],
-    "страва готова, курʼєра ще шукають": [[6, "продавецьПозначивГотовим"]],
+    "courier assigned, dish ready": [[6, "acceptAssignment"], [8, "merchantMarkedReady"]],
+    "courier assigned, still preparing": [[6, "acceptAssignment"]],
+    "dish ready, courier still sought": [[6, "merchantMarkedReady"]],
 }
 for kind in ("H", "H*"):
     model = write(f"order_states_suspend_{'deep' if kind == 'H*' else 'shallow'}.puml",
-                  sub(V6, "доставлено --> [*]\n", "Виконання --> Призупинено : призупинити\n"
-                      f"Призупинено --> Виконання[{kind}] : відновити\nдоставлено --> [*]\n"))
-    print(f"-- {'глибока' if kind == 'H*' else 'неглибока'} історія [{kind}]"
-          + (" (DeepRun)" if kind == "H*" else " (hsm.py без змін)"))
+                  sub(V6, "delivered --> [*]\n", "Execution --> Suspended : suspend\n"
+                      f"Suspended --> Execution[{kind}] : resume\nдоставлено --> [*]\n"))
+    print(f"-- {'deep' if kind == 'H*' else 'shallow'} history [{kind}]"
+          + (" (DeepRun)" if kind == "H*" else " (hsm.py unchanged)"))
     for title, middle in CASES.items():
-        sc = {"контекст": {"спосібОплати": "картка"},
-              "події": BEFORE + middle + [[10, "призупинити"], [15, "відновити"]]}
+        sc = {"context": {"paymentMethod": "card"},
+              "events": BEFORE + middle + [[10, "suspend"], [15, "resume"]]}
         r = run(model, sc, DeepRun if kind == "H*" else hsm.Run)
-        before = next(e for e in reversed(r.events_log) if e["подія"] not in ("призупинити", "відновити")
-                      and e["час"] < 10)
+        before = next(e for e in reversed(r.events_log) if e["event"] not in ("suspend", "resume")
+                      and e["time"] < 10)
         after = r.events_log[-1]
-        same = set(before["конфігурація"]) == set(after["конфігурація"])
-        print(f"   {title:<36} до: {leaves(before, r.m.states):<36} після: {leaves(after, r.m.states):<36} "
-              + ("відновлено" if same else "ВТРАЧЕНО"))
-sc = {"контекст": {"спосібОплати": "картка"},
-      "події": BEFORE + [[6, "призупинити"], [7, "прийнятиПризначення"], [9, "відновити"]]}
+        same = set(before["configuration"]) == set(after["configuration"])
+        print(f"   {title:<36} before: {leaves(before, r.m.states):<36} after: {leaves(after, r.m.states):<36} "
+              + ("restored" if same else "LOST"))
+sc = {"context": {"paymentMethod": "card"},
+      "events": BEFORE + [[6, "suspend"], [7, "acceptAssignment"], [9, "resume"]]}
 r = run(HERE / "order_states_suspend_deep.puml", sc, DeepRun)
-print("   курʼєр відповідає під час призупинення: "
-      + next(e for e in r.events_log if e["подія"] == "прийнятиПризначення")["результат"]
-      + "; після відновлення: " + leaves(r.events_log[-1], r.m.states))
-print("   дії під час призупинення й відновлення (перший випадок): ")
+print("   the courier replies during the suspension: "
+      + next(e for e in r.events_log if e["event"] == "acceptAssignment")["result"]
+      + "; after resuming: " + leaves(r.events_log[-1], r.m.states))
+print("   actions during suspension and resumption (first case): ")
 r = run(HERE / "order_states_suspend_deep.puml",
-        {"контекст": {"спосібОплати": "картка"},
-         "події": BEFORE + CASES["курʼєра призначено, ще готується"] + [[10, "призупинити"], [15, "відновити"]]}, DeepRun)
+        {"context": {"paymentMethod": "card"},
+         "events": BEFORE + CASES["courier assigned, still preparing"] + [[10, "suspend"], [15, "resume"]]}, DeepRun)
 for e in r.events_log[-2:]:
-    print(f"      {e['подія']}: {', '.join(e['дії']) or 'немає'}")
+    print(f"      {e['event']}: {', '.join(e['actions']) or 'none'}")
 
-# ---------------- завдання 4 ----------------
-print("===== Завдання 4. join замість умови oclIsInState")
-JOIN_A = sub(V6, "Виконання --> переданоКурʼєру : курʼєрЗабрав [oclIsInState(готово) and oclIsInState(курʼєрПризначений)]\n",
-             "Виконання --> переданоКурʼєру\n")
-JOIN_A = sub(JOIN_A, "  готується --> готово : продавецьПозначивГотовим\n",
-             "  готується --> [*] : продавецьПозначивГотовим\n")
-JOIN_A = sub(JOIN_A, "  пошукКурʼєра --> курʼєрПризначений : прийнятиПризначення / закріпитиКурʼєра\n",
-             "  пошукКурʼєра --> курʼєрПризначений : прийнятиПризначення / закріпитиКурʼєра\n"
-             "  курʼєрПризначений --> [*] : курʼєрЗабрав\n")
-JOIN_B = sub(JOIN_A, "  готується --> [*] : продавецьПозначивГотовим\n",
-             "  готується --> готово : продавецьПозначивГотовим\n  готово --> [*] : курʼєрЗабрав\n")
-for label, text in (("A: кухня завершується за «позначити готовим» (стану «готово» немає)", JOIN_A),
-                    ("B: обидва регіони завершуються за «курʼєрЗабрав»", JOIN_B)):
+# ---------------- exercise 4 ----------------
+print("===== Exercise 4. join instead of the oclIsInState guard")
+JOIN_A = sub(V6, "Execution --> handedToCourier : courierPickedUp [oclIsInState(ready) and oclIsInState(courierAssigned)]\n",
+             "Execution --> handedToCourier\n")
+JOIN_A = sub(JOIN_A, "  preparing --> ready : merchantMarkedReady\n",
+             "  preparing --> [*] : merchantMarkedReady\n")
+JOIN_A = sub(JOIN_A, "  courierSearch --> courierAssigned : acceptAssignment / bindCourier\n",
+             "  courierSearch --> courierAssigned : acceptAssignment / bindCourier\n"
+             "  courierAssigned --> [*] : courierPickedUp\n")
+JOIN_B = sub(JOIN_A, "  preparing --> [*] : merchantMarkedReady\n",
+             "  preparing --> ready : merchantMarkedReady\n  ready --> [*] : courierPickedUp\n")
+for label, text in (("A: the kitchen completes on markReady (there is no \"ready\" state)", JOIN_A),
+                    ("B: both regions complete on courierPickedUp", JOIN_B)):
     path = write(f"order_states_join_{label[0].lower()}.puml", text)
-    print(f"-- варіант {label}")
-    for command in (["check", path], ["diff", P63 / "order_states_v6.puml", path, *sorted(P63.glob("ш*.json"))]):
-        out = subprocess.run([sys.executable, str(ROOT / "tools/hsm_uk.py"), *map(str, command), "--model", str(DOMAIN)],
+    print(f"-- variant {label}")
+    for command in (["check", path], ["diff", P63 / "order_states_v6.puml", path, *sorted(P63.glob("w*.json"))]):
+        out = subprocess.run([sys.executable, str(ROOT / "tools/hsm.py"), *map(str, command), "--model", str(DOMAIN)],
                              capture_output=True, encoding="utf-8").stdout.strip().splitlines()
-        notes = [x.strip() for x in out if x.strip().startswith("[") or "розбіжн" in x.lower() or "ш" == x.strip()[:1]]
+        notes = [x.strip() for x in out if x.strip().startswith("[") or "diverg" in x.lower() or "w" == x.strip()[:1]]
         print(f"   hsm {command[0]}: {out[-1]}")
         for x in notes[:-1][:8]:
             print("      " + x[:170])
     machine = hsm.Machine(path)
-    print(f"   станів {len(machine.states)}, переходів {len(machine.trans)}")
-    for title, events in (("курʼєр забирає ДО готовності",
-                           [[6, "прийнятиПризначення"], [8, "курʼєрЗабрав"], [10, "продавецьПозначивГотовим"]]),
-                          ("готово, курʼєра ще немає, «забрав»",
-                           [[8, "продавецьПозначивГотовим"], [9, "курʼєрЗабрав"], [10, "прийнятиПризначення"],
-                            [11, "курʼєрЗабрав"]])):
-        r = run(path, {"контекст": {"спосібОплати": "картка"}, "події": BEFORE + events}, hsm.Run)
-        trail = "; ".join(f"{e['подія']}→{e['результат']}" for e in r.events_log
-                          if e["подія"] in ("курʼєрЗабрав", "продавецьПозначивГотовим") or "завершення" in e["подія"])
+    print(f"   states {len(machine.states)}, transitions {len(machine.trans)}")
+    for title, events in (("the courier picks up BEFORE it is ready",
+                           [[6, "acceptAssignment"], [8, "courierPickedUp"], [10, "merchantMarkedReady"]]),
+                          ("ready, no courier yet, \"picked up\"",
+                           [[8, "merchantMarkedReady"], [9, "courierPickedUp"], [10, "acceptAssignment"],
+                            [11, "courierPickedUp"]])):
+        r = run(path, {"context": {"paymentMethod": "card"}, "events": BEFORE + events}, hsm.Run)
+        trail = "; ".join(f"{e['event']}→{e['result']}" for e in r.events_log
+                          if e["event"] in ("courierPickedUp", "merchantMarkedReady") or "completion" in e["event"])
         print(f"   {title}: {trail}")
-        print(f"      кінцева конфігурація: {leaves(r.events_log[-1], r.m.states)}")
+        print(f"      final configuration: {leaves(r.events_log[-1], r.m.states)}")

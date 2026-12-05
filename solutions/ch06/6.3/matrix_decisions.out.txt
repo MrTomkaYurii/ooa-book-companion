@@ -1,8 +1,8 @@
-Відкинутих пар у матриці v6: 55; рішення мають: 55
-   ВІДПОВІДЬ       27
-   ІДЕМПОТЕНТНО    19
-   РЕГІОН          6
-   ЖУРНАЛ          2
-   ІНШИЙ КОНТЕКСТ  1
-переданоКурʼєру × скасувати: ВІДПОВІДЬ — відмова клієнту чи оператору: замовлення вже в дорозі; запропонувати звернення до підтримки
-скасовано × прийнятиПризначення: ВІДПОВІДЬ — відмова курʼєру: замовлення завершене
+Discarded pairs in the v6 matrix: 55; with a decision: 55
+   ANSWER          27
+   IDEMPOTENT      19
+   REGION          6
+   LOG             2
+   OTHER CONTEXT   1
+handedToCourier × cancel: ANSWER — refusal to the customer or operator: the order is already on its way; suggest contacting support
+cancelled × acceptAssignment: ANSWER — refusal to the courier: the order is closed

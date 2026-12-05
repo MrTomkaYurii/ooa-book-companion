@@ -1,46 +1,46 @@
-===== Завдання 3. Призупинення з історією
--- неглибока історія [H] (hsm.py без змін)
-   курʼєра призначено, страва готова    до: готово, курʼєрПризначений            після: готово                               ВТРАЧЕНО
-   курʼєра призначено, ще готується     до: готується, курʼєрПризначений         після: готується, пошукКурʼєра              ВТРАЧЕНО
-   страва готова, курʼєра ще шукають    до: готово, пошукКурʼєра                 після: готово                               ВТРАЧЕНО
--- глибока історія [H*] (DeepRun)
-   курʼєра призначено, страва готова    до: готово, курʼєрПризначений            після: готово, курʼєрПризначений            відновлено
-   курʼєра призначено, ще готується     до: готується, курʼєрПризначений         після: готується, курʼєрПризначений         відновлено
-   страва готова, курʼєра ще шукають    до: готово, пошукКурʼєра                 після: готово, пошукКурʼєра                 відновлено
-   курʼєр відповідає під час призупинення: відкинуто; після відновлення: готується, пошукКурʼєра
-   дії під час призупинення й відновлення (перший випадок): 
-      призупинити: exit готується/звільнитиКухню
-      відновити: немає
-===== Завдання 4. join замість умови oclIsInState
--- варіант A: кухня завершується за «позначити готовим» (стану «готово» немає)
-   hsm check: Підсумок: помилок 0, попереджень 0; зауважень немає
-   hsm diff: Підсумок: сценаріїв 9, розбіжностей 4
-      ш1_картка.json: Основний потік, оплата карткою — РОЗБІЖНІСТЬ
-      перша розбіжність: подія «продавецьПозначивГотовим»/«продавецьПозначивГотовим»: A → готово, B → готується
-      ш2_готівка.json: Оплата готівкою — РОЗБІЖНІСТЬ
-      перша розбіжність: подія «продавецьПозначивГотовим»/«продавецьПозначивГотовим»: A → готово, B → готується
-      ш3_таймаут.json: Тайм-аут онлайн-оплати (UC2 *а) — збігаються
-      ш4_скасКлієнт.json: Скасування клієнтом після оплати (UC5) — збігаються
-      ш5_скасОператор.json: Скасування під час приготування (UC5 2б) — збігаються
-      ш6_відкладення.json: Курʼєр прибув раніше, ніж замовлення готове (UC7 1а) — збігаються
-   станів 13, переходів 17
-   курʼєр забирає ДО готовності: курʼєрЗабрав→курʼєрПризначений→⊙Виконання2; продавецьПозначивГотовим→готується→⊙Виконання1; завершення(Виконання)→Виконання→переданоКурʼєру
-      кінцева конфігурація: переданоКурʼєру
-   готово, курʼєра ще немає, «забрав»: продавецьПозначивГотовим→готується→⊙Виконання1; курʼєрЗабрав→відкинуто; курʼєрЗабрав→курʼєрПризначений→⊙Виконання2; завершення(Виконання)→Виконання→переданоКурʼєру
-      кінцева конфігурація: переданоКурʼєру
--- варіант B: обидва регіони завершуються за «курʼєрЗабрав»
-   hsm check: Підсумок: помилок 0, попереджень 0; зауважень немає
-   hsm diff: Підсумок: сценаріїв 9, розбіжностей 1
-      ш1_картка.json: Основний потік, оплата карткою — збігаються
-      ш2_готівка.json: Оплата готівкою — збігаються
-      ш3_таймаут.json: Тайм-аут онлайн-оплати (UC2 *а) — збігаються
-      ш4_скасКлієнт.json: Скасування клієнтом після оплати (UC5) — збігаються
-      ш5_скасОператор.json: Скасування під час приготування (UC5 2б) — збігаються
-      ш6_відкладення.json: Курʼєр прибув раніше, ніж замовлення готове (UC7 1а) — РОЗБІЖНІСТЬ
-      перша розбіжність: подія «продавецьПозначивГотовим»/«продавецьПозначивГотовим»: A → переданоКурʼєру, B → готово
-      ш7_безКурʼєра.json: Замовлення готове, курʼєра не призначено, «курʼєр» намагається забрати — збігаються
-   станів 14, переходів 18
-   курʼєр забирає ДО готовності: курʼєрЗабрав→курʼєрПризначений→⊙Виконання2; продавецьПозначивГотовим→готується→готово
-      кінцева конфігурація: готово, ⊙Виконання2
-   готово, курʼєра ще немає, «забрав»: продавецьПозначивГотовим→готується→готово; курʼєрЗабрав→готово→⊙Виконання1; курʼєрЗабрав→курʼєрПризначений→⊙Виконання2; завершення(Виконання)→Виконання→переданоКурʼєру
-      кінцева конфігурація: переданоКурʼєру
+===== Exercise 3. Suspension with history
+-- shallow history [H] (hsm.py unchanged)
+   courier assigned, dish ready         before: courierAssigned, ready               after: ready                                LOST
+   courier assigned, still preparing    before: courierAssigned, preparing           after: courierSearch, preparing             LOST
+   dish ready, courier still sought     before: courierSearch, ready                 after: ready                                LOST
+-- deep history [H*] (DeepRun)
+   courier assigned, dish ready         before: courierAssigned, ready               after: courierAssigned, ready               restored
+   courier assigned, still preparing    before: courierAssigned, preparing           after: courierAssigned, preparing           restored
+   dish ready, courier still sought     before: courierSearch, ready                 after: courierSearch, ready                 restored
+   the courier replies during the suspension: discarded; after resuming: courierSearch, preparing
+   actions during suspension and resumption (first case): 
+      suspend: exit preparing/releaseKitchen
+      resume: none
+===== Exercise 4. join instead of the oclIsInState guard
+-- variant A: the kitchen completes on markReady (there is no "ready" state)
+   hsm check: Summary: errors 0, warnings 0; no findings
+   hsm diff: Summary: scenarios 9, divergences 4
+      w1_card.json: Main flow, card payment — DIVERGENCE
+      first divergence: event "merchantMarkedReady"/"merchantMarkedReady": A → ready, B → preparing
+      w2_cash.json: Cash payment — DIVERGENCE
+      first divergence: event "merchantMarkedReady"/"merchantMarkedReady": A → ready, B → preparing
+      w3_timeout.json: Time-out of the online payment (UC2 *a) — identical
+      w4_customerCancel.json: Cancellation by the customer after payment (UC5) — identical
+      w5_operatorCancel.json: Cancellation while cooking (UC5 2b) — identical
+      w6_deferral.json: The courier arrived before the order was ready (UC7 1a) — identical
+   states 13, transitions 17
+   the courier picks up BEFORE it is ready: courierPickedUp→courierAssigned→⊙Execution2; merchantMarkedReady→preparing→⊙Execution1; completion(Execution)→Execution→handedToCourier
+      final configuration: handedToCourier
+   ready, no courier yet, "picked up": merchantMarkedReady→preparing→⊙Execution1; courierPickedUp→discarded; courierPickedUp→courierAssigned→⊙Execution2; completion(Execution)→Execution→handedToCourier
+      final configuration: handedToCourier
+-- variant B: both regions complete on courierPickedUp
+   hsm check: Summary: errors 0, warnings 0; no findings
+   hsm diff: Summary: scenarios 9, divergences 1
+      w1_card.json: Main flow, card payment — identical
+      w2_cash.json: Cash payment — identical
+      w3_timeout.json: Time-out of the online payment (UC2 *a) — identical
+      w4_customerCancel.json: Cancellation by the customer after payment (UC5) — identical
+      w5_operatorCancel.json: Cancellation while cooking (UC5 2b) — identical
+      w6_deferral.json: The courier arrived before the order was ready (UC7 1a) — DIVERGENCE
+      first divergence: event "merchantMarkedReady"/"merchantMarkedReady": A → handedToCourier, B → ready
+      w7_noCourier.json: The order is ready, no courier assigned, a "courier" tries to pick it up — identical
+   states 14, transitions 18
+   the courier picks up BEFORE it is ready: courierPickedUp→courierAssigned→⊙Execution2; merchantMarkedReady→preparing→ready
+      final configuration: ready, ⊙Execution2
+   ready, no courier yet, "picked up": merchantMarkedReady→preparing→ready; courierPickedUp→ready→⊙Execution1; courierPickedUp→courierAssigned→⊙Execution2; completion(Execution)→Execution→handedToCourier
+      final configuration: handedToCourier

@@ -1,44 +1,44 @@
-== 1. v5 (A) і v6 (B) на 9 сценаріях книги
-      ш1_картка: продавецьПрийняв: лише A ['призначитиКурʼєра']; лише B ['запропонуватиНайближчому']
-      ш1_картка: прийнятиПризначення: лише A —; лише B ['закріпитиКурʼєра']
-      ш2_готівка: продавецьПрийняв: лише A ['призначитиКурʼєра']; лише B ['запропонуватиНайближчому']
-      ш2_готівка: прийнятиПризначення: лише A —; лише B ['закріпитиКурʼєра']
-      ш5_скасОператор: продавецьПрийняв: лише A ['призначитиКурʼєра']; лише B ['запропонуватиНайближчому']
-      ш5_скасОператор: прийнятиПризначення: лише A —; лише B ['закріпитиКурʼєра']
-      ш5_скасОператор: скасувати: лише A —; лише B ['повернутиКошти']
-      ш6_відкладення: продавецьПрийняв: лише A ['призначитиКурʼєра']; лише B ['запропонуватиНайближчому']
-      ш6_відкладення: прийнятиПризначення: лише A —; лише B ['закріпитиКурʼєра']
-      ш7_безКурʼєра: продавецьПрийняв: лише A ['призначитиКурʼєра']; лише B ['запропонуватиНайближчому']
-      ш7_безКурʼєра: курʼєрЗабрав: лише A ['повідомитиКлієнта']; лише B —
-      ш9_відмоваКурʼєра: продавецьПрийняв: лише A ['призначитиКурʼєра']; лише B ['запропонуватиНайближчому']
-      ш9_відмоваКурʼєра: відхилитиПризначення: лише A —; лише B ['запропонуватиНайближчому']
-      ш9_відмоваКурʼєра: прийнятиПризначення: лише A —; лише B ['закріпитиКурʼєра']
-   кроків з різними діями: 14
-== 2. Готівка + скасування під час виконання
-      с_готівка_скасування: продавецьПрийняв: лише A ['призначитиКурʼєра']; лише B ['запропонуватиНайближчому']
-      с_готівка_скасування: прийнятиПризначення: лише A —; лише B ['закріпитиКурʼєра']
-      с_готівка_скасування: скасувати: лише A —; лише B ['повернутиКошти']
-   кроків з різними діями: 3
-== 3. v6: прийнятиПризначення після скасування → відкинуто; статус «скасовано»; дій 0
-== 4. Виправлення: два переходи з умовами за способом оплати
-      ш1_картка: продавецьПрийняв: лише A ['призначитиКурʼєра']; лише B ['запропонуватиНайближчому']
-      ш1_картка: прийнятиПризначення: лише A —; лише B ['закріпитиКурʼєра']
-      ш2_готівка: продавецьПрийняв: лише A ['призначитиКурʼєра']; лише B ['запропонуватиНайближчому']
-      ш2_готівка: прийнятиПризначення: лише A —; лише B ['закріпитиКурʼєра']
-      ш5_скасОператор: продавецьПрийняв: лише A ['призначитиКурʼєра']; лише B ['запропонуватиНайближчому']
-      ш5_скасОператор: прийнятиПризначення: лише A —; лише B ['закріпитиКурʼєра']
-      ш5_скасОператор: скасувати: лише A —; лише B ['повернутиКошти']
-      ш6_відкладення: продавецьПрийняв: лише A ['призначитиКурʼєра']; лише B ['запропонуватиНайближчому']
-      ш6_відкладення: прийнятиПризначення: лише A —; лише B ['закріпитиКурʼєра']
-      ш7_безКурʼєра: продавецьПрийняв: лише A ['призначитиКурʼєра']; лише B ['запропонуватиНайближчому']
-      ш7_безКурʼєра: курʼєрЗабрав: лише A ['повідомитиКлієнта']; лише B —
-      ш9_відмоваКурʼєра: продавецьПрийняв: лише A ['призначитиКурʼєра']; лише B ['запропонуватиНайближчому']
-      ш9_відмоваКурʼєра: відхилитиПризначення: лише A —; лише B ['запропонуватиНайближчому']
-      ш9_відмоваКурʼєра: прийнятиПризначення: лише A —; лише B ['закріпитиКурʼєра']
-      с_готівка_скасування: продавецьПрийняв: лише A ['призначитиКурʼєра']; лише B ['запропонуватиНайближчому']
-      с_готівка_скасування: прийнятиПризначення: лише A —; лише B ['закріпитиКурʼєра']
-      с_пізнє_прийняття: продавецьПрийняв: лише A ['призначитиКурʼєра']; лише B ['запропонуватиНайближчому']
-      с_пізнє_прийняття: скасувати: лише A —; лише B ['повернутиКошти']
-   v5 ↔ v6fix на 11 сценаріях: кроків з різними діями 18
-   hsm check: Підсумок: помилок 0, попереджень 0; зауважень немає
-   hsm diff: Підсумок: сценаріїв 9, розбіжностей 0
+== 1. v5 (A) and v6 (B) on 9 scenarios of the book
+      w1_card: merchantAccepted: only A ['assignCourier']; only B ['offerToNearest']
+      w1_card: acceptAssignment: only A —; only B ['bindCourier']
+      w2_cash: merchantAccepted: only A ['assignCourier']; only B ['offerToNearest']
+      w2_cash: acceptAssignment: only A —; only B ['bindCourier']
+      w5_operatorCancel: merchantAccepted: only A ['assignCourier']; only B ['offerToNearest']
+      w5_operatorCancel: acceptAssignment: only A —; only B ['bindCourier']
+      w5_operatorCancel: cancel: only A —; only B ['refundMoney']
+      w6_deferral: merchantAccepted: only A ['assignCourier']; only B ['offerToNearest']
+      w6_deferral: acceptAssignment: only A —; only B ['bindCourier']
+      w7_noCourier: merchantAccepted: only A ['assignCourier']; only B ['offerToNearest']
+      w7_noCourier: courierPickedUp: only A ['notifyCustomer']; only B —
+      w9_courierDecline: merchantAccepted: only A ['assignCourier']; only B ['offerToNearest']
+      w9_courierDecline: rejectAssignment: only A —; only B ['offerToNearest']
+      w9_courierDecline: acceptAssignment: only A —; only B ['bindCourier']
+   steps with different actions: 14
+== 2. Cash + cancellation during execution
+      s_cash_cancel: merchantAccepted: only A ['assignCourier']; only B ['offerToNearest']
+      s_cash_cancel: acceptAssignment: only A —; only B ['bindCourier']
+      s_cash_cancel: cancel: only A —; only B ['refundMoney']
+   steps with different actions: 3
+== 3. v6: acceptAssignment after cancellation → discarded; status "cancelled"; actions 0
+== 4. Fix: two transitions guarded by the payment method
+      w1_card: merchantAccepted: only A ['assignCourier']; only B ['offerToNearest']
+      w1_card: acceptAssignment: only A —; only B ['bindCourier']
+      w2_cash: merchantAccepted: only A ['assignCourier']; only B ['offerToNearest']
+      w2_cash: acceptAssignment: only A —; only B ['bindCourier']
+      w5_operatorCancel: merchantAccepted: only A ['assignCourier']; only B ['offerToNearest']
+      w5_operatorCancel: acceptAssignment: only A —; only B ['bindCourier']
+      w5_operatorCancel: cancel: only A —; only B ['refundMoney']
+      w6_deferral: merchantAccepted: only A ['assignCourier']; only B ['offerToNearest']
+      w6_deferral: acceptAssignment: only A —; only B ['bindCourier']
+      w7_noCourier: merchantAccepted: only A ['assignCourier']; only B ['offerToNearest']
+      w7_noCourier: courierPickedUp: only A ['notifyCustomer']; only B —
+      w9_courierDecline: merchantAccepted: only A ['assignCourier']; only B ['offerToNearest']
+      w9_courierDecline: rejectAssignment: only A —; only B ['offerToNearest']
+      w9_courierDecline: acceptAssignment: only A —; only B ['bindCourier']
+      s_cash_cancel: merchantAccepted: only A ['assignCourier']; only B ['offerToNearest']
+      s_cash_cancel: acceptAssignment: only A —; only B ['bindCourier']
+      s_late_accept: merchantAccepted: only A ['assignCourier']; only B ['offerToNearest']
+      s_late_accept: cancel: only A —; only B ['refundMoney']
+   v5 ↔ v6fix on 11 scenarios: steps with different actions 18
+   hsm check: Summary: errors 0, warnings 0; no findings
+   hsm diff: Summary: scenarios 9, divergences 0
