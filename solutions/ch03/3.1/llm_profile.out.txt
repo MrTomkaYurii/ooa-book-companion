@@ -1,24 +1,21 @@
-[llm] profile_s1: 449 токенів, 20.4 с
-== прогін 1 (449 токенів)
-1. читання: так
-2. невідомих для UML конструкцій: 7
-3. uml:Profile; зауважень валідації: 1
+== run 1 (449 tokens)
+1. reading: yes
+2. constructs unknown to UML: 7
+3. uml:Profile; validation warnings: 1
      All elements imported via metaclass references or metamodel references owned by profile 'org.eclipse.uml2.uml.internal.impl.ProfileImplprofile_s1.prof
-4. стереотипів: 4; зі справним розширенням метакласу: 0
-5. визначення й застосування профілю: так; застосовні до класу Замовлення: []
-[llm] profile_s2: 665 токенів, 24.3 с
-== прогін 2 (665 токенів)
-1. читання: так
-2. невідомих для UML конструкцій: 11
-3. uml:Profile; зауважень валідації: 1
+4. stereotypes: 4; with a valid metaclass extension: 0
+5. defining and applying the profile: yes; applicable to class Замовлення (Order): []
+== run 2 (665 tokens)
+1. reading: yes
+2. constructs unknown to UML: 11
+3. uml:Profile; validation warnings: 1
      All elements imported via metaclass references or metamodel references owned by profile 'org.eclipse.uml2.uml.internal.impl.ProfileImplprofile_s2.prof
-4. стереотипів: 4; зі справним розширенням метакласу: 0
-5. визначення й застосування профілю: так; застосовні до класу Замовлення: []
-[llm] profile_s3: 445 токенів, 16.9 с
-== прогін 3 (445 токенів)
-1. читання: так
-2. невідомих для UML конструкцій: 7
-3. uml:Profile; зауважень валідації: 1
+4. stereotypes: 4; with a valid metaclass extension: 0
+5. defining and applying the profile: yes; applicable to class Замовлення (Order): []
+== run 3 (445 tokens)
+1. reading: yes
+2. constructs unknown to UML: 7
+3. uml:Profile; validation warnings: 1
      All elements imported via metaclass references or metamodel references owned by profile 'org.eclipse.uml2.uml.internal.impl.ProfileImplprofile_s3.prof
-4. стереотипів: 4; зі справним розширенням метакласу: 0
-5. визначення й застосування профілю: так; застосовні до класу Замовлення: []
+4. stereotypes: 4; with a valid metaclass extension: 0
+5. defining and applying the profile: yes; applicable to class Замовлення (Order): []

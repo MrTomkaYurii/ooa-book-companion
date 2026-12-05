@@ -1,5 +1,5 @@
-// Завдання 3.1-1, 3.1-2, 3.1-3.
-// Використання: java Task31 <domain_v2.uml> <ddd.profile.uml книги> <вихідна_тека>
+// Exercises 3.1-1, 3.1-2, 3.1-3.
+// Usage: java Task31 <domain_v2.uml> <the book's ddd.profile.uml> <output_dir>
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
@@ -71,7 +71,7 @@ public class Task31 {
 
     public static void main(String[] args) throws Exception {
         UMLPackage p = UMLPackage.eINSTANCE;
-        System.out.println("== Завдання 1. Предки метакласів");
+        System.out.println("== Exercise 1. Ancestors of metaclasses");
         Map<String, Set<String>> all = new LinkedHashMap<>();
         for (EClass c : List.of(p.getClass_(), p.getAssociation(), p.getStateMachine(), p.getUseCase()))
             all.put(c.getName(), ancestors(c));
@@ -79,83 +79,83 @@ public class Task31 {
         for (var e : all.entrySet()) if (!e.getKey().equals("Class")) {
             if (common == null) common = new LinkedHashSet<>(e.getValue()); else common.retainAll(e.getValue());
         }
-        System.out.println("   спільні для Association, StateMachine, UseCase (" + common.size() + "): " + common);
+        System.out.println("   common to Association, StateMachine, UseCase (" + common.size() + "): " + common);
         for (var e : all.entrySet()) {
             Set<String> own = new LinkedHashSet<>(e.getValue());
             own.removeAll(common);
-            System.out.println("   " + e.getKey() + ": предків " + e.getValue().size() + "; понад спільні: " + own);
+            System.out.println("   " + e.getKey() + ": ancestors " + e.getValue().size() + "; beyond the common ones: " + own);
         }
         for (EClass c : List.of(p.getAssociation(), p.getStateMachine(), p.getUseCase(), p.getBehavior(), p.getClass_()))
-            System.out.println("   прямі суперкласи " + c.getName() + ": "
+            System.out.println("   direct superclasses of " + c.getName() + ": "
                     + c.getESuperTypes().stream().map(EClass::getName).toList());
 
-        System.out.println("== Завдання 2. Стереотип «Репозиторій»");
+        System.out.println("== Exercise 2. The «Repository» stereotype");
         RS = fresh();
         Profile pr = (Profile) load(args[1]);
         Path outDir = Path.of(args[2]);
         int before = Files.readAllLines(Path.of(args[1])).size();
-        // профіль уже визначений у файлі: змінюємо й визначаємо повторно (нова версія визначення)
-        Stereotype repo = stereo(pr, "Репозиторій", "Interface");
-        repo.createOwnedAttribute("агрегат", meta("Class"));
+        // the profile in the file is already defined: change it and define again (a new version of the definition)
+        Stereotype repo = stereo(pr, "Repository", "Interface");
+        repo.createOwnedAttribute("aggregate", meta("Class"));
         pr.define();
-        System.out.println("   зауважень валідації профілю: " + problems(pr));
+        System.out.println("   profile validation warnings: " + problems(pr));
         Path prFile = outDir.resolve("ddd_repo.profile.uml");
         save(pr, prFile);
         Model model = (Model) load(args[0]);
-        Package dm = model.getNestedPackage("МодельПредметноїОбласті");
+        Package dm = model.getNestedPackage("DomainModel");
         model.applyProfile(pr);
-        Interface iface = dm.createOwnedInterface("РепозиторійЗамовлень");
-        Class order = (Class) dm.getOwnedType("Замовлення");
+        Interface iface = dm.createOwnedInterface("OrderRepository");
+        Class order = (Class) dm.getOwnedType("Order");
         iface.applyStereotype(repo);
-        // тег типу metaclass Class приймає елемент метакласу Class — клас моделі M1
-        iface.setValue(repo, "агрегат", order);
-        System.out.println("   застосовано; агрегат = " + ((Class) iface.getValue(repo, "агрегат")).getName());
-        System.out.println("   чи застосовний «Репозиторій» до класу Замовлення: " + order.isStereotypeApplicable(repo));
-        System.out.println("   зауважень валідації моделі: " + problems(model));
+        // a tag typed by the metaclass Class takes an instance of Class, i.e. a class of the M1 model
+        iface.setValue(repo, "aggregate", order);
+        System.out.println("   applied; aggregate = " + ((Class) iface.getValue(repo, "aggregate")).getName());
+        System.out.println("   is «Repository» applicable to class Order: " + order.isStereotypeApplicable(repo));
+        System.out.println("   model validation warnings: " + problems(model));
         Path mFile = outDir.resolve("domain_repo.uml");
         save(model, mFile);
-        System.out.println("   профіль: рядків " + before + " → " + Files.readAllLines(prFile).size()
-                + "; модель: рядків " + Files.readAllLines(mFile).size());
+        System.out.println("   profile: lines " + before + " → " + Files.readAllLines(prFile).size()
+                + "; model: lines " + Files.readAllLines(mFile).size());
         for (String line : Files.readAllLines(mFile))
-            if (line.contains(":Репозиторій") || line.contains("uml:Interface")) System.out.println("   XMI: " + line.trim());
+            if (line.contains(":Repository") || line.contains("uml:Interface")) System.out.println("   XMI: " + line.trim());
 
-        System.out.println("== Завдання 3. Застосовність «КоріньАгрегату»");
+        System.out.println("== Exercise 3. Applicability of «AggregateRoot»");
         RS = fresh();
         Profile pr1 = (Profile) load(args[1]);
         Model m1 = (Model) load(args[0]);
-        Package d1 = m1.getNestedPackage("МодельПредметноїОбласті");
+        Package d1 = m1.getNestedPackage("DomainModel");
         m1.applyProfile(pr1);
-        Stereotype root = pr1.getOwnedStereotype("КоріньАгрегату");
-        System.out.println(applicable(d1.getOwnedType("Замовлення"), "Замовлення", root));
-        System.out.println(applicable(d1.getOwnedType("СтатусЗамовлення"), "СтатусЗамовлення", root));
-        System.out.println(applicable(d1, "пакет МодельПредметноїОбласті", root));
+        Stereotype root = pr1.getOwnedStereotype("AggregateRoot");
+        System.out.println(applicable(d1.getOwnedType("Order"), "Order", root));
+        System.out.println(applicable(d1.getOwnedType("OrderStatus"), "OrderStatus", root));
+        System.out.println(applicable(d1, "package DomainModel", root));
 
-        // той самий стереотип, але розширює Classifier
+        // the same stereotype, but extending Classifier
         RS = fresh();
         Profile pr2 = UMLFactory.eINSTANCE.createProfile();
-        pr2.setName("ПрофільDDD2");
+        pr2.setName("DDDProfile2");
         pr2.setURI("http://lambert.book/profiles/ddd2");
-        Stereotype wide = stereo(pr2, "КоріньАгрегату", "Classifier");
+        Stereotype wide = stereo(pr2, "AggregateRoot", "Classifier");
         pr2.define();
         save(pr2, outDir.resolve("ddd_classifier.profile.uml"));
         Model m2 = (Model) load(args[0]);
-        Package d2 = m2.getNestedPackage("МодельПредметноїОбласті");
+        Package d2 = m2.getNestedPackage("DomainModel");
         m2.applyProfile(pr2);
-        Interface i2 = d2.createOwnedInterface("РепозиторійЗамовлень");
-        System.out.println("   — якщо стереотип розширює Classifier:");
-        for (String n : List.of("Замовлення", "СтатусЗамовлення", "Гроші"))
+        Interface i2 = d2.createOwnedInterface("OrderRepository");
+        System.out.println("   — if the stereotype extends Classifier:");
+        for (String n : List.of("Order", "OrderStatus", "Money"))
             System.out.println(applicable(d2.getOwnedType(n), n, wide));
-        System.out.println(applicable(i2, "РепозиторійЗамовлень", wide));
-        System.out.println(applicable(d2, "пакет", wide));
+        System.out.println(applicable(i2, "OrderRepository", wide));
+        System.out.println(applicable(d2, "package", wide));
         int yes = 0, total = 0;
         for (Type t : d2.getOwnedTypes()) if (t instanceof Association a) { total++; if (a.isStereotypeApplicable(wide)) yes++; }
-        System.out.println("   асоціації, до яких він став застосовним: " + yes + " з " + total);
+        System.out.println("   associations it became applicable to: " + yes + " of " + total);
         int concrete = 0, conc2 = 0;
         for (var c : UMLPackage.eINSTANCE.getEClassifiers())
             if (c instanceof EClass ec && !ec.isAbstract()) {
                 if (UMLPackage.Literals.CLASS.isSuperTypeOf(ec)) concrete++;
                 if (UMLPackage.Literals.CLASSIFIER.isSuperTypeOf(ec)) conc2++;
             }
-        System.out.println("   конкретних метакласів, охоплених розширенням: Class — " + concrete + ", Classifier — " + conc2);
+        System.out.println("   concrete metaclasses covered by the extension: Class — " + concrete + ", Classifier — " + conc2);
     }
 }

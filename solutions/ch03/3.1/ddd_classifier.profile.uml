@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<uml:Profile xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="_-sDXgOzUEfG90MAvlbjTKA" name="ПрофільDDD2" URI="http://lambert.book/profiles/ddd2" metaclassReference="_-sDXh-zUEfG90MAvlbjTKA">
-  <eAnnotations xmi:id="_-sDXgezUEfG90MAvlbjTKA" source="http://www.eclipse.org/uml2/2.0.0/UML">
-    <contents xmi:type="ecore:EPackage" xmi:id="_-sDXguzUEfG90MAvlbjTKA" name="ПрофільDDD2" nsURI="http://lambert.book/profiles/ddd2" nsPrefix="ПрофільDDD2">
-      <eClassifiers xmi:type="ecore:EClass" xmi:id="_-sDXg-zUEfG90MAvlbjTKA" name="КоріньАгрегату">
-        <eAnnotations xmi:id="_-sDXhOzUEfG90MAvlbjTKA" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_-sDXiOzUEfG90MAvlbjTKA"/>
-        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_-sDXhezUEfG90MAvlbjTKA" name="base_Classifier" ordered="false" lowerBound="1">
+<uml:Profile xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="_mUdbEPDFEfGQW7vv1cVSXA" name="DDDProfile2" URI="http://lambert.book/profiles/ddd2" metaclassReference="_mUdbF_DFEfGQW7vv1cVSXA">
+  <eAnnotations xmi:id="_mUdbEfDFEfGQW7vv1cVSXA" source="http://www.eclipse.org/uml2/2.0.0/UML">
+    <contents xmi:type="ecore:EPackage" xmi:id="_mUdbEvDFEfGQW7vv1cVSXA" name="DDDProfile2" nsURI="http://lambert.book/profiles/ddd2" nsPrefix="DDDProfile2">
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_mUdbE_DFEfGQW7vv1cVSXA" name="AggregateRoot">
+        <eAnnotations xmi:id="_mUdbFPDFEfGQW7vv1cVSXA" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_mUdbGPDFEfGQW7vv1cVSXA"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_mUdbFfDFEfGQW7vv1cVSXA" name="base_Classifier" ordered="false" lowerBound="1">
           <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/5.0.0/UML#//Classifier"/>
         </eStructuralFeatures>
       </eClassifiers>
     </contents>
   </eAnnotations>
-  <elementImport xmi:id="_-sDXh-zUEfG90MAvlbjTKA">
+  <elementImport xmi:id="_mUdbF_DFEfGQW7vv1cVSXA">
     <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Classifier"/>
   </elementImport>
-  <packagedElement xmi:type="uml:Stereotype" xmi:id="_-sDXiOzUEfG90MAvlbjTKA" name="КоріньАгрегату">
-    <ownedAttribute xmi:id="_-sDXiezUEfG90MAvlbjTKA" name="base_Classifier" association="_-sDXiuzUEfG90MAvlbjTKA">
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_mUdbGPDFEfGQW7vv1cVSXA" name="AggregateRoot">
+    <ownedAttribute xmi:id="_mUdbGfDFEfGQW7vv1cVSXA" name="base_Classifier" association="_mUdbGvDFEfGQW7vv1cVSXA">
       <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Classifier"/>
     </ownedAttribute>
   </packagedElement>
-  <packagedElement xmi:type="uml:Extension" xmi:id="_-sDXiuzUEfG90MAvlbjTKA" name="Classifier_КоріньАгрегату" memberEnd="_-sDXi-zUEfG90MAvlbjTKA _-sDXiezUEfG90MAvlbjTKA">
-    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_-sDXi-zUEfG90MAvlbjTKA" name="extension_КоріньАгрегату" type="_-sDXiOzUEfG90MAvlbjTKA" aggregation="composite" association="_-sDXiuzUEfG90MAvlbjTKA"/>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_mUdbGvDFEfGQW7vv1cVSXA" name="Classifier_AggregateRoot" memberEnd="_mUdbG_DFEfGQW7vv1cVSXA _mUdbGfDFEfGQW7vv1cVSXA">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_mUdbG_DFEfGQW7vv1cVSXA" name="extension_AggregateRoot" type="_mUdbGPDFEfGQW7vv1cVSXA" aggregation="composite" association="_mUdbGvDFEfGQW7vv1cVSXA"/>
   </packagedElement>
 </uml:Profile>
