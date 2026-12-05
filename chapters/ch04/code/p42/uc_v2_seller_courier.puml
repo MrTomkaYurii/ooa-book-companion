@@ -10,7 +10,7 @@ skinparam ranksep 45
 
 actor "Merchant" as Merchant
 actor "Courier" as Courier
-actor "Mapping\nservice" as Maps <<system>>
+actor "Map\nservice" as Maps <<system>>
 
 rectangle "Delivery platform" {
   usecase "UC10 Set\nminimum amount" as UC10
