@@ -1,2 +1,2 @@
-context Видача
-inv НеБільшеДвохПродовжень: self.продовжень <= 2
+context Loan
+inv NoMoreThanTwoRenewals: self.renewals <= 2

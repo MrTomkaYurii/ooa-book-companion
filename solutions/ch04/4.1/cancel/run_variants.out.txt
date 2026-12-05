@@ -1,8 +1,8 @@
-А. сторожова умова
-   клієнт    (скасувати): створено → скасовано; оплачено → скасовано; готується → —; готово → —; переданоКурʼєру → —
-   оператор  (скасувати): створено → скасовано; оплачено → скасовано; готується → скасовано; готово → скасовано; переданоКурʼєру → —
-Б. окрема подія
-   клієнт    (скасувати): створено → скасовано; оплачено → скасовано; готується → —; готово → —; переданоКурʼєру → —
-   оператор  (скасуватиОператором): створено → —; оплачено → —; готується → скасовано; готово → скасовано; переданоКурʼєру → —
-Б, помилка викликача: клієнтський код надсилає «скасуватиОператором» у стані готується → скасовано
-А, помилка викликача: ініціатора не передано → «ініціатор = оператор»: невідоме імʼя «ініціатор»
+A. guard
+   customer  (cancel): created → cancelled; paid → cancelled; preparing → —; ready → —; handedToCourier → —
+   operator  (cancel): created → cancelled; paid → cancelled; preparing → cancelled; ready → cancelled; handedToCourier → —
+B. separate event
+   customer  (cancel): created → cancelled; paid → cancelled; preparing → —; ready → —; handedToCourier → —
+   operator  (cancelByOperator): created → —; paid → —; preparing → cancelled; ready → cancelled; handedToCourier → —
+B, caller error: customer code sends «cancelByOperator» in state preparing → cancelled
+A, caller error: the initiator was not passed → «initiator = operator»: unknown name «initiator»

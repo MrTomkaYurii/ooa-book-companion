@@ -1,6 +1,6 @@
-1. Документ compensation.ocl: DOC ok 6
-2. Перевірка на об'єктах (замовлення на 389)
-   коректно: сума замовлення    інваріант: true    постумова «нараховано»: true
-   лише сума позиції            інваріант: false   постумова «нараховано»: true
-   компенсацію не нараховано    інваріант: true    постумова «нараховано»: false
-   чужому продавцю              інваріант: false   постумова «нараховано»: true
+1. Document compensation.ocl: DOC ok 6
+2. Check on objects (an order for 389)
+   correct: the order total     invariant: true    postcondition «recorded»: true
+   only one item's amount       invariant: false   postcondition «recorded»: true
+   compensation not recorded    invariant: true    postcondition «recorded»: false
+   to another merchant          invariant: false   postcondition «recorded»: true

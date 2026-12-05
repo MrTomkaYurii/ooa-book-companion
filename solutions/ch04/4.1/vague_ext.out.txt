@@ -1,14 +1,14 @@
-1. Нові основи: чи бачить їх словник книги і чи бачить розширений
-   надійн     книга: ні   розширений: так   «Система повинна надійно зберігати замовлення.»
-   якісн      книга: ні   розширений: так   «Система повинна забезпечувати якісний пошук товарів.»
-   легк       книга: ні   розширений: так   «Система повинна дозволяти продавцю легко змінювати меню.»
-   зрозуміл   книга: ні   розширений: так   «Система повинна показувати зрозумілі повідомлення про помилки.»
-   прийнятн   книга: ні   розширений: так   «Система повинна відповідати за прийнятний час.»
-2. Хибні спрацьовування нових основ на чистих наборах
+1. New stems: does the book's dictionary see them and does the extended one
+   reliabl        book: no   extended: yes   «The system shall reliably store orders.»
+   robust         book: no   extended: yes   «The system shall provide robust product search.»
+   easy           book: no   extended: yes   «The system shall allow the merchant to easily change the menu.»
+   understandabl  book: no   extended: yes   «The system shall show understandable error messages.»
+   acceptabl      book: no   extended: yes   «The system shall respond within an acceptable time.»
+2. False positives of the new stems on clean sets
    chapters/ch04/code/p41/requirements_v2.json: 0 
    chapters/ch04/code/p42/requirements_v3.json: 0 
    chapters/ch04/code/p43/requirements_v4.json: 0 
    solutions/ch04/4.1/library/requirements_v2.json: 0 
-3. Відхилені кандидати (спрацьовують на правильних вимогах)
-   мінімальн  спрацьовувань на requirements_v2: 4: СВ-02 «мінімальну»; СВ-19 «мінімальну»; СВ-19 «мінімальну»; СВ-16 «мінімальну»
-   доступн    спрацьовувань на requirements_v2: 1: СВ-13 «доступність»
+3. Rejected candidates (they fire on correct requirements)
+   minim      hits on requirements_v2: 4: SR-02 «minimum»; SR-19 «minimum»; SR-19 «minimum»; SR-16 «minimum»
+   availab    hits on requirements_v2: 1: SR-13 «available»

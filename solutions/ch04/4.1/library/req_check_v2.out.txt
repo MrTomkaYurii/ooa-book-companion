@@ -1,22 +1,22 @@
-Специфікація: Видача книг навчальної бібліотеки (приклад до завдання 4.1-1), версія 2 (після перевірки)
-Системних вимог 7, вимог зацікавлених сторін 5; елементів моделей: класифікаторів 4, атрибутів 7, станів 3, переходів 6, подій 3, обмежень OCL 1
-1. Атрибути вимог
-   [так] без зауважень 7 з 7
-2. Мовні критерії (нечіткі терміни)
-   [так] без зауважень 7 з 7
-3. Формулювання і шаблон
-   [так] без зауважень 7 з 7
-   розпізнані шаблони EARS: подієва (Коли…) — 3; небажана поведінка (Якщо…, то…) — 2; станова (Поки…) — 1; повсюдна — 1
-4. Одиничність
-   [так] без зауважень 7 з 7
-5. Вимірюваність вимог якості
-   [так] без зауважень 7 з 7
-6. Трасування до моделей ООА
-   [так] без зауважень 7 з 7
-7. Узгодженість з автоматом станів
-   [так] без зауважень 7 з 7
-8. Набір вимог
-   [так] прогалин і порушень набору: 0
-9. Зворотне трасування автомата станів (інформативно)
-   [інфо] переходів без жодної вимоги: 0 з 4
-Підсумок: вимог без зауважень 7 з 7; зауважень 0; 
+Specification: Book lending in a teaching library (example for exercise 4.1-1), version 2 (after checking)
+System requirements 7, stakeholder requirements 5; model elements: classifiers 4, attributes 7, states 3, transitions 6, events 3, OCL constraints 1
+1. Requirement attributes
+   [yes] without findings 7 of 7
+2. Language criteria (vague terms)
+   [yes] without findings 7 of 7
+3. Wording and template
+   [yes] without findings 7 of 7
+   recognised EARS patterns: event-driven (When…) — 3; unwanted behaviour (If…, then…) — 2; state-driven (While…) — 1; ubiquitous — 1
+4. Singularity
+   [yes] without findings 7 of 7
+5. Measurability of quality requirements
+   [yes] without findings 7 of 7
+6. Traceability to the OOA models
+   [yes] without findings 7 of 7
+7. Consistency with the state machine
+   [yes] without findings 7 of 7
+8. Requirement set
+   [yes] gaps and violations of the set: 0
+9. Backward traceability of the state machine (informative)
+   [info] transitions without any requirement: 0 of 4
+Summary: requirements without findings 7 of 7; findings 0; 

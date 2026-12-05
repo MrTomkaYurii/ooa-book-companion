@@ -1,27 +1,27 @@
-Специфікація: Видача книг навчальної бібліотеки (приклад до завдання 4.1-1), версія 1 (перше перетворення за EARS)
-Системних вимог 6, вимог зацікавлених сторін 5; елементів моделей: класифікаторів 4, атрибутів 7, станів 3, переходів 6, подій 3, обмежень OCL 1
-1. Атрибути вимог
-   [так] без зауважень 6 з 6
-2. Мовні критерії (нечіткі терміни)
-   [НІ ] без зауважень 4 з 6
-         СВ-02 ДВ1: нечіткі прислівники й прикметники: «своєчасно»
-         СВ-04 ДВ1: нечіткі прислівники й прикметники: «швидко»
-3. Формулювання і шаблон
-   [так] без зауважень 6 з 6
-   розпізнані шаблони EARS: подієва (Коли…) — 2; небажана поведінка (Якщо…, то…) — 2; станова (Поки…) — 1; повсюдна — 1
-4. Одиничність
-   [НІ ] без зауважень 5 з 6
-         СВ-03 ДВ3: кілька дій в одній вимозі: «заборонити видачу та показати»
-5. Вимірюваність вимог якості
-   [НІ ] без зауважень 5 з 6
-         СВ-04 ДВ6: вимога якості без числового критерію
-6. Трасування до моделей ООА
-   [так] без зауважень 6 з 6
-7. Узгодженість з автоматом станів
-   [НІ ] без зауважень 5 з 6
-         СВ-05 ДВ9: стан «боржник» відсутній в автоматі
-8. Набір вимог
-   [так] прогалин і порушень набору: 0
-9. Зворотне трасування автомата станів (інформативно)
-   [інфо] переходів без жодної вимоги: 2 з 4 (видано->повернено, прострочено->повернено)
-Підсумок: вимог без зауважень 2 з 6; зауважень 5; ДВ1 — 2, ДВ3 — 1, ДВ6 — 1, ДВ9 — 1
+Specification: Book lending in a teaching library (example for exercise 4.1-1), version 1 (first EARS transformation)
+System requirements 6, stakeholder requirements 5; model elements: classifiers 4, attributes 7, states 3, transitions 6, events 3, OCL constraints 1
+1. Requirement attributes
+   [yes] without findings 6 of 6
+2. Language criteria (vague terms)
+   [NO ] without findings 4 of 6
+         SR-02 RR1: vague adverbs and adjectives: "timely"
+         SR-04 RR1: vague adverbs and adjectives: "quickly"
+3. Wording and template
+   [yes] without findings 6 of 6
+   recognised EARS patterns: event-driven (When…) — 2; unwanted behaviour (If…, then…) — 2; state-driven (While…) — 1; ubiquitous — 1
+4. Singularity
+   [NO ] without findings 5 of 6
+         SR-03 RR3: several actions in one requirement: "reject the loan and show"
+5. Measurability of quality requirements
+   [NO ] without findings 5 of 6
+         SR-04 RR6: quality requirement without a numeric criterion
+6. Traceability to the OOA models
+   [yes] without findings 6 of 6
+7. Consistency with the state machine
+   [NO ] without findings 5 of 6
+         SR-05 RR9: state "debtor" is absent from the state machine
+8. Requirement set
+   [yes] gaps and violations of the set: 0
+9. Backward traceability of the state machine (informative)
+   [info] transitions without any requirement: 2 of 4 (issued->returned, overdue->returned)
+Summary: requirements without findings 2 of 6; findings 5; RR1 — 2, RR3 — 1, RR6 — 1, RR9 — 1

@@ -1,20 +1,20 @@
 @startuml library
-class Читач {
-  імʼя : String
-  заблокований : Boolean
+class Reader {
+  name : String
+  blocked : Boolean
 }
-class Видача {
-  датаВидачі : String
-  строкПовернення : String
-  продовжень : Integer
+class Loan {
+  loanDate : String
+  dueDate : String
+  renewals : Integer
 }
-class Примірник {
-  інвентарнийНомер : String
+class Copy {
+  inventoryNumber : String
 }
-class Видання {
-  назва : String
+class Edition {
+  title : String
 }
-Читач "1" -- "0..*" Видача : отримує
-Видача "0..*" -- "1" Примірник : стосується
-Примірник "0..*" -- "1" Видання : є копією
+Reader "1" -- "0..*" Loan : receives
+Loan "0..*" -- "1" Copy : refers to
+Copy "0..*" -- "1" Edition : is a copy of
 @enduml
