@@ -55,7 +55,7 @@ def description():
     for e in GOLD:
         if e[0] == "S":
             comp = " (composition, the whole is the first class)" if e[3].startswith("*") else ""
-            out.append(f"- "{e[6]}": {e[1]} [{e[2]}] - [{e[4]}] {e[5]}{comp}")
+            out.append(f'- "{e[6]}": {e[1]} [{e[2]}] - [{e[4]}] {e[5]}{comp}')
     return "\n".join(out)
 
 

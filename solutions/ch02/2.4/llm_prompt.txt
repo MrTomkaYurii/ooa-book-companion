@@ -1,26 +1,26 @@
-Запиши наведену модель предметної області у форматі: PlantUML (діаграма класів, від @startuml до @enduml). Перенеси всі елементи, нічого не додавай. Відповідь — лише код в одному блоці ```, без пояснень.
+Write the domain model below in the format: PlantUML (class diagram, from @startuml to @enduml). Carry over all elements, add nothing. Answer with code only in a single ``` block, without explanations.
 
-Класифікатори, атрибути (тип, кратність) і літерали:
-- клас Клієнт: імʼя : String [1..1]; телефон : String [1..1]
-- клас Замовлення: номер : String [1..1]; створено : ДатаЧас [1..1]; статус : СтатусЗамовлення [1..1]; сума : Гроші [1..1] (похідний)
-- клас ПозиціяЗамовлення: кількість : Integer [1..1]; ціна : Гроші [1..1]
-- клас Товар: назва : String [1..1]; ціна : Гроші [1..1]
-- клас Продавець: назва : String [1..1]; адреса : Адреса [1..1]; мінімальнаСума : Гроші [1..1]
-- клас Платіж: сума : Гроші [1..1]; час : ДатаЧас [1..1]; спосіб : СпосібОплати [1..1]
-- клас Доставка: адреса : Адреса [1..1]; плановийЧас : ДатаЧас [1..1]; фактичнийЧас : ДатаЧас [0..1]
-- клас Курʼєр: імʼя : String [1..1]; транспорт : Транспорт [1..1]
-- перелік СтатусЗамовлення: створено; оплачено; готується; переданоКурʼєру; доставлено; скасовано
-- перелік Транспорт: пішки; велосипед; автомобіль
-- перелік СпосібОплати: картка; готівка; гаманець
-- тип даних Адреса: місто : String [1..1]; вулиця : String [1..1]; будинок : String [1..1]
-- тип даних Гроші: сума : Real [1..1]; валюта : String [1..1]
-- тип даних ДатаЧас: значення : String [1..1]
-Асоціації (ліворуч — кратність біля першого класу, праворуч — біля другого):
-- «оформлює»: Клієнт [1] — [0..*] Замовлення
-- «розміщене в»: Замовлення [0..*] — [1] Продавець
-- «містить»: Замовлення [1] — [1..*] ПозиціяЗамовлення (композиція, ціле — перший клас)
-- «стосується»: ПозиціяЗамовлення [0..*] — [1] Товар
-- «пропонує»: Продавець [1] — [0..*] Товар (композиція, ціле — перший клас)
-- «оплачується»: Замовлення [1] — [0..*] Платіж
-- «доставляється»: Замовлення [1] — [0..1] Доставка
-- «виконується»: Доставка [0..*] — [0..1] Курʼєр
+Classifiers, attributes (type, multiplicity) and literals:
+- class Customer: name : String [1..1]; phone : String [1..1]
+- class Order: number : String [1..1]; created : DateTime [1..1]; status : OrderStatus [1..1]; total : Money [1..1] (derived)
+- class OrderItem: qty : Integer [1..1]; price : Money [1..1]
+- class Product: name : String [1..1]; price : Money [1..1]
+- class Merchant: name : String [1..1]; address : Address [1..1]; minOrder : Money [1..1]
+- class Payment: amount : Money [1..1]; time : DateTime [1..1]; method : PaymentMethod [1..1]
+- class Delivery: address : Address [1..1]; plannedTime : DateTime [1..1]; actualTime : DateTime [0..1]
+- class Courier: name : String [1..1]; transport : VehicleType [1..1]
+- enumeration OrderStatus: created; paid; preparing; handedToCourier; delivered; cancelled
+- enumeration VehicleType: foot; bicycle; car
+- enumeration PaymentMethod: card; cash; wallet
+- data type Address: city : String [1..1]; street : String [1..1]; building : String [1..1]
+- data type Money: total : Real [1..1]; currency : String [1..1]
+- data type DateTime: value : String [1..1]
+Associations (left: multiplicity at the first class, right: at the second):
+- "places": Customer [1] - [0..*] Order
+- "placed at": Order [0..*] - [1] Merchant
+- "contains": Order [1] - [1..*] OrderItem (composition, the whole is the first class)
+- "applies": OrderItem [0..*] - [1] Product
+- "offers": Merchant [1] - [0..*] Product (composition, the whole is the first class)
+- "paid by": Order [1] - [0..*] Payment
+- "delivered by": Order [1] - [0..1] Delivery
+- "performed by": Delivery [0..*] - [0..1] Courier
