@@ -1,6 +1,6 @@
 """Спільне для завдань 7.2: запуск перевірки з довільними моделлю й сценаріями та мутаційний аналіз.
 
-Мутанти й оператори беруться з chapters/ch07/code/p72/contract_strength.py без змін.
+Мутанти й оператори беруться з chapters/ch07/code/p72-uk/contract_strength.py без змін.
 """
 import json
 import subprocess
@@ -11,7 +11,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-P72 = ROOT / "chapters/ch07/code/p72"
+P72 = ROOT / "chapters/ch07/code/p72-uk"
 sys.path.insert(0, str(P72))
 import contract_strength as cs  # noqa: E402
 

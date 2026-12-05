@@ -44,7 +44,7 @@ import model_validate as mv  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 RUNS = HERE / "runs"
-DOMAIN = ROOT / "chapters/ch07/code/p72/domain_v6.puml"
+DOMAIN = ROOT / "chapters/ch07/code/p72-uk/domain_v6.puml"
 CT = ROOT / "chapters/ch07/code/p73/contracts_v6.ct"
 REF_OCL = ROOT / "chapters/ch07/code/p73/delivery_v7.ocl"
 ECORE = HERE / "domain_v6.ecore"

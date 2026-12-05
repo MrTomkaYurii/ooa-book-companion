@@ -27,7 +27,7 @@ from ocl_mini_uk import parse as ocl_parse  # noqa: E402
 HERE = Path(__file__).resolve().parent
 RUNS = HERE / "runs"
 RUNS.mkdir(exist_ok=True)
-DOMAIN = (ROOT / "chapters/ch07/code/p72/domain_v6.puml").read_text(encoding="utf-8")
+DOMAIN = (ROOT / "chapters/ch07/code/p72-uk/domain_v6.puml").read_text(encoding="utf-8")
 CT = (ROOT / "chapters/ch07/code/p73/contracts_v6.ct").read_text(encoding="utf-8")
 OP = CT[CT.index("операція оформитиЗамовлення"):]
 OP = OP[:OP.index("\nоперація ", 10)]
