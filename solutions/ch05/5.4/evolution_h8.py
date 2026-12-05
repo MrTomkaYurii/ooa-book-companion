@@ -1,11 +1,11 @@
-"""Завдання 5.4-5. model_evolution.py check + правило Н8: взаємовиключні сторожові умови.
+"""Exercise 5.4-5. model_evolution.py check + rule C8: mutually exclusive guards.
 
-  python solutions/ch05/5.4/evolution_h8.py <автомат.puml> [...]
+  python solutions/ch05/5.4/evolution_h8.py <machine.puml> [...]
 
-Н8: якщо зі стану за тією самою подією є кілька переходів, кожна пара має мати взаємовиключні умови.
-Підтримано умови виду «x = v» і «x <> v». Пара взаємовиключна, якщо обидві про той самий x і це
-(= v1, = v2) з v1 ≠ v2 або (= v, <> v). Перехід без умови поряд з іншим — порушення. Умову іншої форми
-правило не аналізує й повідомляє про це окремо (це не «усе гаразд»).
+C8: if there are several transitions from a state on the same event, every pair must have mutually exclusive guards.
+Guards of the form "x = v" and "x <> v" are supported. A pair is exclusive if both concern the same x and are
+(= v1, = v2) with v1 ≠ v2, or (= v, <> v). A transition without a guard next to another one is a violation. A guard of
+another form is not analysed and is reported separately (this is not "all is well").
 """
 import itertools
 import re
@@ -14,13 +14,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
-from model_evolution_uk import parse_sm  # noqa: E402
+from model_evolution import parse_sm  # noqa: E402
 
-SIMPLE = re.compile(r"^\s*([\wʼ.]+)\s*(=|<>)\s*([\wʼ]+)\s*$")
+SIMPLE = re.compile(r"^\s*([\w.]+)\s*(=|<>)\s*(\w+)\s*$")
 
 
 def exclusive(a, b):
-    """True — взаємовиключні; False — можуть бути істинні разом; None — форму не проаналізовано."""
+    """True — exclusive; False — may be true together; None — the form was not analysed."""
     if not a or not b:
         return False
     x, y = SIMPLE.match(a), SIMPLE.match(b)
@@ -32,7 +32,7 @@ def exclusive(a, b):
         return x.group(3) != y.group(3)
     if {x.group(2), y.group(2)} == {"=", "<>"}:
         return x.group(3) == y.group(3)
-    return False          # (<> v1, <> v2) істинні разом для третього значення
+    return False          # (<> v1, <> v2) are both true for a third value
 
 
 def check_h8(path):
@@ -44,8 +44,8 @@ def check_h8(path):
         for a, b in itertools.combinations(ts, 2):
             checked += 1
             verdict = exclusive(a["guard"], b["guard"])
-            text = (f"{src} за «{event or 'завершенням'}»: [{a['guard'] or 'без умови'}] → {a['dst']} і "
-                    f"[{b['guard'] or 'без умови'}] → {b['dst']}")
+            text = (f"{src} on «{event or 'completion'}»: [{a['guard'] or 'no guard'}] → {a['dst']} and "
+                    f"[{b['guard'] or 'no guard'}] → {b['dst']}")
             if verdict is False:
                 problems.append(text)
             elif verdict is None:
@@ -58,11 +58,11 @@ if __name__ == "__main__":
     failed = 0
     for path in map(Path, sys.argv[1:]):
         checked, problems, unknown = check_h8(path)
-        print(f"{path.name}: пар переходів за тією самою подією {checked}; "
-              f"[{'так' if not problems else 'НІ '}] Н8: зауважень {len(problems)}; не проаналізовано {len(unknown)}")
+        print(f"{path.name}: pairs of transitions on the same event {checked}; "
+              f"[{'yes' if not problems else 'no '}] C8: findings {len(problems)}; not analysed {len(unknown)}")
         for p in problems:
             print("      " + p)
         for u in unknown:
-            print("      [форма умови не підтримується] " + u)
+            print("      [guard form not supported] " + u)
         failed += len(problems)
     sys.exit(1 if failed else 0)

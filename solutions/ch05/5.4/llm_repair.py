@@ -1,4 +1,8 @@
-"""Завдання 5.4-6. LLM пропонує варіанти ремонту неузгодженості щодо готівки.
+"""Exercise 5.4-6. An LLM proposes repair variants for the cash inconsistency.
+
+FOR UKRAINIAN TEXT: the experiment was run for the Ukrainian models and description.
+
+Завдання 5.4-6. LLM пропонує варіанти ремонту неузгодженості щодо готівки.
 
   python solutions/ch05/5.4/llm_repair.py     — 3 прогони (кеш у runs/)
 

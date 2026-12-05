@@ -1,8 +1,8 @@
-order_states_v5.puml: пар переходів за тією самою подією 1; [так] Н8: зауважень 0; не проаналізовано 0
-bad_form.puml: пар переходів за тією самою подією 1; [так] Н8: зауважень 0; не проаналізовано 1
-      [форма умови не підтримується] переданоКурʼєру за «підтвердитиДоставку»: [спосібОплати = готівка] → доставлено і [сума > 0] → доставлено
-bad_no_guard.puml: пар переходів за тією самою подією 3; [НІ ] Н8: зауважень 2; не проаналізовано 0
-      переданоКурʼєру за «підтвердитиДоставку»: [без умови] → скасовано і [спосібОплати = готівка] → доставлено
-      переданоКурʼєру за «підтвердитиДоставку»: [без умови] → скасовано і [спосібОплати <> готівка] → доставлено
-bad_overlap.puml: пар переходів за тією самою подією 1; [НІ ] Н8: зауважень 1; не проаналізовано 0
-      переданоКурʼєру за «підтвердитиДоставку»: [спосібОплати = готівка] → доставлено і [спосібОплати <> картка] → доставлено
+order_states_v5.puml: pairs of transitions on the same event 1; [yes] C8: findings 0; not analysed 0
+bad_form.puml: pairs of transitions on the same event 1; [yes] C8: findings 0; not analysed 1
+      [guard form not supported] handedToCourier on «confirmDelivery»: [paymentMethod = cash] → delivered and [total > 0] → delivered
+bad_no_guard.puml: pairs of transitions on the same event 3; [no ] C8: findings 2; not analysed 0
+      handedToCourier on «confirmDelivery»: [no guard] → cancelled and [paymentMethod = cash] → delivered
+      handedToCourier on «confirmDelivery»: [no guard] → cancelled and [paymentMethod <> cash] → delivered
+bad_overlap.puml: pairs of transitions on the same event 1; [no ] C8: findings 1; not analysed 0
+      handedToCourier on «confirmDelivery»: [paymentMethod = cash] → delivered and [paymentMethod <> card] → delivered

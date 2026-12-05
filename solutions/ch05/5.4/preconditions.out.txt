@@ -1,4 +1,4 @@
-спосібОплати=картка   uc       не застосовних сценаріїв вилучено: 0; Виконання на автоматі станів (order_states_v5.puml): сценаріїв 18, успішних 18; поза автоматом 0; Підсумок: зауважень 0
-спосібОплати=картка   stories  не застосовних сценаріїв вилучено: 1; Виконання на автоматі станів (order_states_v5.puml): сценаріїв 8, успішних 8; поза автоматом 2; Підсумок: зауважень 0
-спосібОплати=готівка  uc       не застосовних сценаріїв вилучено: 1; Виконання на автоматі станів (order_states_v5.puml): сценаріїв 17, успішних 17; поза автоматом 0; Підсумок: зауважень 0
-спосібОплати=готівка  stories  не застосовних сценаріїв вилучено: 1; Виконання на автоматі станів (order_states_v5.puml): сценаріїв 8, успішних 8; поза автоматом 2; Підсумок: зауважень 0
+paymentMethod=card   uc       inapplicable scenarios removed: 0; Execution on the state machine (order_states_v5.puml): scenarios 18, successful 18; outside the state machine 0; Summary: findings 0
+paymentMethod=card   stories  inapplicable scenarios removed: 1; Execution on the state machine (order_states_v5.puml): scenarios 8, successful 8; outside the state machine 2; Summary: findings 0
+paymentMethod=cash   uc       inapplicable scenarios removed: 1; Execution on the state machine (order_states_v5.puml): scenarios 17, successful 17; outside the state machine 0; Summary: findings 0
+paymentMethod=cash   stories  inapplicable scenarios removed: 1; Execution on the state machine (order_states_v5.puml): scenarios 8, successful 8; outside the state machine 2; Summary: findings 0

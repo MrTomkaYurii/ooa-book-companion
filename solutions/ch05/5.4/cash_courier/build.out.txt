@@ -1,13 +1,13 @@
-===== В1_асоціація
-  [сумісна  ] додано асоціацію: Платіж — Курʼєр (отриманий готівкою)
-Підсумок: сумісна 1, міграція 0, несумісна 0
-Порушень перевірок А1–А5 не виявлено.
-===== В2_атрибут
-  [сумісна  ] додано атрибут: Платіж.отримувачГотівки : ІдентифікаторКурʼєра [0..1]
-  [сумісна  ] додано тип даних: ІдентифікаторКурʼєра
-Підсумок: сумісна 2, міграція 0, несумісна 0
-Порушень перевірок А1–А5 не виявлено.
-===== В3_обчислення
-  [сумісна  ] додано атрибут: Платіж.отримувачГотівки : String [0..1]
-Підсумок: сумісна 1, міграція 0, несумісна 0
-Порушень перевірок А1–А5 не виявлено.
+===== V1_association
+  [compatible  ] association added: Payment — Courier (received in cash)
+Summary: compatible 1, migration 0, incompatible 0
+No violations of checks A1–A5 found.
+===== V2_attribute
+  [compatible  ] attribute added: Payment.cashRecipient : CourierId [0..1]
+  [compatible  ] data type added: CourierId
+Summary: compatible 2, migration 0, incompatible 0
+No violations of checks A1–A5 found.
+===== V3_derivation
+  [compatible  ] attribute added: Payment.cashRecipient : String [0..1]
+Summary: compatible 1, migration 0, incompatible 0
+No violations of checks A1–A5 found.
