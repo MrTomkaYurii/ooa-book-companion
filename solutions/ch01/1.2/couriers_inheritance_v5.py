@@ -1,110 +1,110 @@
-"""Завдання 1.2-3: проєкт А після В5 (електросамокат + партнерська співпраця). Підрозділ 1.2. Курʼєри: варіація за двома вимірами через успадкування (вибух підкласів)."""
+"""Exercise 1.2-3: design A after requirement B5 (electric scooter + partner cooperation). Couriers: variation along two dimensions through inheritance (subclass explosion)."""
 from abc import ABC, abstractmethod
 from decimal import Decimal as D
 
 
-class Курʼєр(ABC):
-    def __init__(self, імʼя: str):
-        self.імʼя = імʼя
+class Courier(ABC):
+    def __init__(self, name: str):
+        self.name = name
 
     @abstractmethod
-    def максимальна_вага(self) -> D: ...
+    def max_weight(self) -> D: ...
 
     @abstractmethod
-    def базова_ставка(self) -> D: ...
+    def base_rate(self) -> D: ...
 
     @abstractmethod
-    def тариф_за_км(self) -> D: ...
+    def rate_per_km(self) -> D: ...
 
-    def може_взяти(self, вага: D) -> bool:
-        return вага <= self.максимальна_вага()
+    def can_carry(self, weight: D) -> bool:
+        return weight <= self.max_weight()
 
     @abstractmethod
-    def винагорода(self, відстань: D) -> D: ...
+    def payout(self, distance: D) -> D: ...
 
 
-# --- вимір 1: вид транспорту ---
-class ПішийКурʼєр(Курʼєр):
-    def максимальна_вага(self): return D("5")
-    def базова_ставка(self): return D("30")
-    def тариф_за_км(self): return D("12")
+# --- dimension 1: kind of vehicle ---
+class FootCourier(Courier):
+    def max_weight(self): return D("5")
+    def base_rate(self): return D("30")
+    def rate_per_km(self): return D("12")
 
 
-class ВелоКурʼєр(Курʼєр):
-    def максимальна_вага(self): return D("10")
-    def базова_ставка(self): return D("35")
-    def тариф_за_км(self): return D("10")
+class BikeCourier(Courier):
+    def max_weight(self): return D("10")
+    def base_rate(self): return D("35")
+    def rate_per_km(self): return D("10")
 
 
-class АвтоКурʼєр(Курʼєр):
-    def максимальна_вага(self): return D("40")
-    def базова_ставка(self): return D("50")
-    def тариф_за_км(self): return D("9")
+class CarCourier(Courier):
+    def max_weight(self): return D("40")
+    def base_rate(self): return D("50")
+    def rate_per_km(self): return D("9")
 
 
-class ЕлектросамокатКурʼєр(Курʼєр):                # В5: новий вид транспорту
-    def максимальна_вага(self): return D("8")
-    def базова_ставка(self): return D("35")
-    def тариф_за_км(self): return D("11")
+class ScooterCourier(Courier):                      # B5: a new kind of vehicle
+    def max_weight(self): return D("8")
+    def base_rate(self): return D("35")
+    def rate_per_km(self): return D("11")
 
 
-# --- вимір 2: умови співпраці (дублюються для кожного виду транспорту) ---
-class ШтатнийПішийКурʼєр(ПішийКурʼєр):
-    def винагорода(self, відстань):
-        return (self.базова_ставка() + self.тариф_за_км() * відстань).quantize(D("0.01"))
+# --- dimension 2: contract terms (duplicated for every kind of vehicle) ---
+class FullTimeFootCourier(FootCourier):
+    def payout(self, distance):
+        return (self.base_rate() + self.rate_per_km() * distance).quantize(D("0.01"))
 
 
-class ПозаштатнийПішийКурʼєр(ПішийКурʼєр):
-    def винагорода(self, відстань):
-        return ((self.базова_ставка() + self.тариф_за_км() * відстань) * D("1.15")).quantize(D("0.01"))
+class FreelanceFootCourier(FootCourier):
+    def payout(self, distance):
+        return ((self.base_rate() + self.rate_per_km() * distance) * D("1.15")).quantize(D("0.01"))
 
 
-class ШтатнийВелоКурʼєр(ВелоКурʼєр):
-    def винагорода(self, відстань):
-        return (self.базова_ставка() + self.тариф_за_км() * відстань).quantize(D("0.01"))
+class FullTimeBikeCourier(BikeCourier):
+    def payout(self, distance):
+        return (self.base_rate() + self.rate_per_km() * distance).quantize(D("0.01"))
 
 
-class ПозаштатнийВелоКурʼєр(ВелоКурʼєр):
-    def винагорода(self, відстань):
-        return ((self.базова_ставка() + self.тариф_за_км() * відстань) * D("1.15")).quantize(D("0.01"))
+class FreelanceBikeCourier(BikeCourier):
+    def payout(self, distance):
+        return ((self.base_rate() + self.rate_per_km() * distance) * D("1.15")).quantize(D("0.01"))
 
 
-class ШтатнийАвтоКурʼєр(АвтоКурʼєр):
-    def винагорода(self, відстань):
-        return (self.базова_ставка() + self.тариф_за_км() * відстань).quantize(D("0.01"))
+class FullTimeCarCourier(CarCourier):
+    def payout(self, distance):
+        return (self.base_rate() + self.rate_per_km() * distance).quantize(D("0.01"))
 
 
-class ПозаштатнийАвтоКурʼєр(АвтоКурʼєр):
-    def винагорода(self, відстань):
-        return ((self.базова_ставка() + self.тариф_за_км() * відстань) * D("1.15")).quantize(D("0.01"))
+class FreelanceCarCourier(CarCourier):
+    def payout(self, distance):
+        return ((self.base_rate() + self.rate_per_km() * distance) * D("1.15")).quantize(D("0.01"))
 
 
-class ШтатнийЕлектросамокатКурʼєр(ЕлектросамокатКурʼєр):          # В5: самокат × наявні умови
-    def винагорода(self, відстань):
-        return (self.базова_ставка() + self.тариф_за_км() * відстань).quantize(D("0.01"))
+class FullTimeScooterCourier(ScooterCourier):          # B5: scooter × existing terms
+    def payout(self, distance):
+        return (self.base_rate() + self.rate_per_km() * distance).quantize(D("0.01"))
 
 
-class ПозаштатнийЕлектросамокатКурʼєр(ЕлектросамокатКурʼєр):
-    def винагорода(self, відстань):
-        return ((self.базова_ставка() + self.тариф_за_км() * відстань) * D("1.15")).quantize(D("0.01"))
+class FreelanceScooterCourier(ScooterCourier):
+    def payout(self, distance):
+        return ((self.base_rate() + self.rate_per_km() * distance) * D("1.15")).quantize(D("0.01"))
 
 
-# В5: третій вид співпраці — по класу для КОЖНОГО транспорту, включно з новим самокатом
-class ПартнерськийПішийКурʼєр(ПішийКурʼєр):
-    def винагорода(self, відстань):
-        return max((self.базова_ставка() + self.тариф_за_км() * відстань) * D("0.9"), D("40")).quantize(D("0.01"))
+# B5: the third kind of cooperation — one class for EVERY vehicle, including the new scooter
+class PartnerFootCourier(FootCourier):
+    def payout(self, distance):
+        return max((self.base_rate() + self.rate_per_km() * distance) * D("0.9"), D("40")).quantize(D("0.01"))
 
 
-class ПартнерськийВелоКурʼєр(ВелоКурʼєр):
-    def винагорода(self, відстань):
-        return max((self.базова_ставка() + self.тариф_за_км() * відстань) * D("0.9"), D("40")).quantize(D("0.01"))
+class PartnerBikeCourier(BikeCourier):
+    def payout(self, distance):
+        return max((self.base_rate() + self.rate_per_km() * distance) * D("0.9"), D("40")).quantize(D("0.01"))
 
 
-class ПартнерськийАвтоКурʼєр(АвтоКурʼєр):
-    def винагорода(self, відстань):
-        return max((self.базова_ставка() + self.тариф_за_км() * відстань) * D("0.9"), D("40")).quantize(D("0.01"))
+class PartnerCarCourier(CarCourier):
+    def payout(self, distance):
+        return max((self.base_rate() + self.rate_per_km() * distance) * D("0.9"), D("40")).quantize(D("0.01"))
 
 
-class ПартнерськийЕлектросамокатКурʼєр(ЕлектросамокатКурʼєр):
-    def винагорода(self, відстань):
-        return max((self.базова_ставка() + self.тариф_за_км() * відстань) * D("0.9"), D("40")).quantize(D("0.01"))
+class PartnerScooterCourier(ScooterCourier):
+    def payout(self, distance):
+        return max((self.base_rate() + self.rate_per_km() * distance) * D("0.9"), D("40")).quantize(D("0.01"))

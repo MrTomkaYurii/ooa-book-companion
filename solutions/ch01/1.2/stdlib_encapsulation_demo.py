@@ -1,6 +1,6 @@
-"""Завдання 1.2-2. Три порушення інкапсуляції у відкритому проєкті — стандартній бібліотеці CPython.
+"""Exercise 1.2-2. Three encapsulation violations in an open project — the CPython standard library.
 
-Кожен приклад відтворює наслідок порушення, а не лише показує код.
+Every example reproduces the consequence of the violation instead of only showing the code.
 """
 import email.message
 import logging
@@ -10,31 +10,31 @@ import xml.dom.minidom as minidom
 sys.stdout.reconfigure(encoding="utf-8")
 print("Python", sys.version.split()[0])
 
-# 1. П2 «витік колекції»: get_payload() повертає посилання на внутрішній список частин листа.
-лист = email.message.EmailMessage()
-лист.set_content("текст")
-лист.add_attachment(b"x", maintype="application", subtype="octet-stream", filename="x.bin")
-частини = лист.get_payload()
-було = len(частини)
-частини.clear()                                        # зміна «копії» змінює сам лист
-print(f"1) email: частин у листі було {було}; після clear() повернутого списку — {len(лист.get_payload())}")
+# 1. P2 "leaked collection": get_payload() returns a reference to the internal list of message parts.
+mail = email.message.EmailMessage()
+mail.set_content("text")
+mail.add_attachment(b"x", maintype="application", subtype="octet-stream", filename="x.bin")
+parts = mail.get_payload()
+before = len(parts)
+parts.clear()                                        # changing the "copy" changes the message
+print(f"1) email: the message had {before} parts; after clear() of the returned list — {len(mail.get_payload())}")
 
-# 2. П2 відкрита змінна колекція: Logger.handlers — публічний список; addHandler() охороняє
-#    «без дублікатів» під блокуванням, а пряма зміна списку обходить і перевірку, і блокування.
-журнал = logging.getLogger("demo")
-обробник = logging.NullHandler()
-журнал.addHandler(обробник)
-журнал.addHandler(обробник)
-після_add = журнал.handlers.count(обробник)
-журнал.handlers.append(обробник)
-print(f"2) logging: після двох addHandler() — {після_add} обробник; після handlers.append() — "
-      f"{журнал.handlers.count(обробник)} однакові (кожен запис буде оброблено двічі)")
+# 2. P2 an open mutable collection: Logger.handlers is a public list; addHandler() guards "no duplicates"
+#    under a lock, while changing the list directly bypasses both the check and the lock.
+logger = logging.getLogger("demo")
+handler = logging.NullHandler()
+logger.addHandler(handler)
+logger.addHandler(handler)
+after_add = logger.handlers.count(handler)
+logger.handlers.append(handler)
+print(f"2) logging: after two addHandler() calls — {after_add} handler; after handlers.append() — "
+      f"{logger.handlers.count(handler)} identical ones (every record will be handled twice)")
 
-# 3. П2 з порушенням інваріанта дерева: childNodes — внутрішній список; appendChild() підтримує
-#    parentNode і зв'язки сусідів, а childNodes.append() — ні.
-док = minidom.parseString("<a><b/></a>")
-корінь = док.documentElement
-вузол = док.createElement("c")
-корінь.childNodes.append(вузол)
-print(f"3) minidom: після childNodes.append(c): c.parentNode={вузол.parentNode}, "
-      f"b.nextSibling={корінь.firstChild.nextSibling} — інваріант дерева порушено")
+# 3. P2 breaking a tree invariant: childNodes is the internal list; appendChild() maintains
+#    parentNode and sibling links, childNodes.append() does not.
+doc = minidom.parseString("<a><b/></a>")
+root = doc.documentElement
+node = doc.createElement("c")
+root.childNodes.append(node)
+print(f"3) minidom: after childNodes.append(c): c.parentNode={node.parentNode}, "
+      f"b.nextSibling={root.firstChild.nextSibling} — the tree invariant is broken")

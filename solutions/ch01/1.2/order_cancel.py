@@ -1,106 +1,104 @@
-"""Завдання 1.2-1. ЗамовленняБ (лістинг 1.7) з операцією скасувати() і новим інваріантом.
+"""Exercise 1.2-1. OrderB (listing 1.7) with a cancel() operation and a new invariant.
 
-Передумови скасувати() за статусами:
-  ЧЕРНЕТКА  — дозволено, повернення коштів не потрібне;
-  ОФОРМЛЕНО — дозволено, повернення коштів не потрібне (оплати ще не було);
-  ОПЛАЧЕНО  — дозволено, але створюється вимога на повернення коштів;
-  СКАСОВАНО — заборонено (повторне скасування).
-Новий інваріант І4: скасоване замовлення не змінює складу (наслідок І1) і, якщо його було оплачено,
-має вимогу на повернення коштів.
+Preconditions of cancel() by status:
+  DRAFT     — allowed, no refund needed;
+  PLACED    — allowed, no refund needed (nothing was paid yet);
+  PAID      — allowed, but a refund requirement arises;
+  CANCELLED — forbidden (cancelling again).
+New invariant I4: a cancelled order does not change its contents (follows from I1) and, if it was paid,
+has a refund requirement.
 """
 import sys
 from decimal import Decimal
 
 sys.path.insert(0, "chapters/ch01/code")
-from p12_encapsulation import Позиція, ПорушенняПравила, СтатусЗамовлення, ЗамовленняБ  # noqa: E402
+from p12_encapsulation import Item, RuleViolation, OrderStatus, OrderB  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 
 OCL = """
-context ЗамовленняБ
-inv І4: self.статус = СтатусЗамовлення::СКАСОВАНО and self.булоОплачено
-        implies self.поверненняПотрібне
+context OrderB
+inv I4: self.status = OrderStatus::CANCELLED and self.wasPaid
+        implies self.refundNeeded
 
-context ЗамовленняБ::додати(п : Позиція)
-pre  І1: self.статус = СтатусЗамовлення::ЧЕРНЕТКА      -- склад скасованого не змінюється
+context OrderB::add(i : Item)
+pre  I1: self.status = OrderStatus::DRAFT      -- the contents of a cancelled order do not change
 
-context ЗамовленняБ::оформити()
-pre:  self.статус = СтатусЗамовлення::ЧЕРНЕТКА and self.позиції->notEmpty()   -- статус бракує в лістингу 1.7
+context OrderB::place()
+pre:  self.status = OrderStatus::DRAFT and self.items->notEmpty()   -- the status is missing in listing 1.7
 
-context ЗамовленняБ::скасувати()
-pre:  self.статус <> СтатусЗамовлення::СКАСОВАНО
-post: self.статус = СтатусЗамовлення::СКАСОВАНО
-post: self.позиції = self.позиції@pre                    -- скасування не змінює складу
-post: self.поверненняПотрібне = (self.статус@pre = СтатусЗамовлення::ОПЛАЧЕНО)
+context OrderB::cancel()
+pre:  self.status <> OrderStatus::CANCELLED
+post: self.status = OrderStatus::CANCELLED
+post: self.items = self.items@pre                    -- cancelling does not change the contents
+post: self.refundNeeded = (self.status@pre = OrderStatus::PAID)
 """
 
 
-class ЗамовленняЗіСкасуванням(ЗамовленняБ):
-    def __init__(self, номер: str):
-        super().__init__(номер)
-        self._було_оплачено = False
-        self._повернення_потрібне = False
+class CancellableOrder(OrderB):
+    def __init__(self, number: str):
+        super().__init__(number)
+        self._was_paid = False
+        self._refund_needed = False
 
     @property
-    def повернення_потрібне(self) -> bool:
-        return self._повернення_потрібне
+    def refund_needed(self) -> bool:
+        return self._refund_needed
 
-    def оформити(self) -> None:
-        # Знахідка: у лістингу 1.7 оформити() не перевіряє статус, тож скасоване замовлення можна знову оформити.
-        if self._статус is not СтатусЗамовлення.ЧЕРНЕТКА:
-            raise ПорушенняПравила(f"Оформити можна лише чернетку, а не «{self._статус.value}»")
-        super().оформити()
+    def place(self) -> None:
+        # Finding: in listing 1.7 place() does not check the status, so a cancelled order can be placed again.
+        if self._status is not OrderStatus.DRAFT:
+            raise RuleViolation(f"Only a draft can be placed, not “{self._status.value}”")
+        super().place()
 
-    def позначити_оплаченим(self) -> None:
-        super().позначити_оплаченим()
-        self._було_оплачено = True
+    def mark_paid(self) -> None:
+        super().mark_paid()
+        self._was_paid = True
 
-    def скасувати(self) -> None:
-        if self._статус is СтатусЗамовлення.СКАСОВАНО:
-            raise ПорушенняПравила("Замовлення вже скасовано")
-        self._повернення_потрібне = self._статус is СтатусЗамовлення.ОПЛАЧЕНО
-        self._статус = СтатусЗамовлення.СКАСОВАНО
-        self._перевірити_інваріанти()
+    def cancel(self) -> None:
+        if self._status is OrderStatus.CANCELLED:
+            raise RuleViolation("The order is already cancelled")
+        self._refund_needed = self._status is OrderStatus.PAID
+        self._status = OrderStatus.CANCELLED
+        self._check_invariants()
 
-    def _перевірити_інваріанти(self) -> None:
-        if self._статус is СтатусЗамовлення.СКАСОВАНО and self._було_оплачено:      # І4
-            assert self._повернення_потрібне, "І4: оплачене скасоване замовлення без повернення"
+    def _check_invariants(self) -> None:
+        if self._status is OrderStatus.CANCELLED and self._was_paid:      # I4
+            assert self._refund_needed, "I4: a paid cancelled order without a refund"
 
 
-def сценарій(назва, дії):
-    з = ЗамовленняЗіСкасуванням("1024")
-    результат = []
-    for опис, дія in дії:
+def scenario(title, actions):
+    order = CancellableOrder("1024")
+    result = []
+    for text, action in actions:
         try:
-            дія(з)
-            результат.append(f"{опис}: так")
-        except ПорушенняПравила as e:
-            результат.append(f"{опис}: відхилено ({e})")
-    print(f"{назва}\n  " + "\n  ".join(результат) +
-          f"\n  → статус={з.статус.value}, позицій={len(з.позиції)}, сума={з.сума()}, повернення={з.повернення_потрібне}")
+            action(order)
+            result.append(f"{text}: yes")
+        except RuleViolation as e:
+            result.append(f"{text}: rejected ({e})")
+    print(f"{title}\n  " + "\n  ".join(result) +
+          f"\n  → status={order.status.value}, items={len(order.items)}, total={order.total()}, refund={order.refund_needed}")
 
 
 if __name__ == "__main__":
-    print("Інваріант і контракти (OCL):" + OCL)
-    борщ = Позиція("Борщ", Decimal("150"), 2)
-    сценарій("С1. Скасування чернетки", [("додати борщ", lambda з: з.додати(борщ)), ("скасувати", lambda з: з.скасувати())])
-    сценарій("С2. Скасування оформленого", [("додати борщ", lambda з: з.додати(борщ)), ("оформити", lambda з: з.оформити()),
-                                          ("скасувати", lambda з: з.скасувати())])
-    сценарій("С3. Скасування оплаченого", [("додати борщ", lambda з: з.додати(борщ)), ("оформити", lambda з: з.оформити()),
-                                         ("оплатити", lambda з: з.позначити_оплаченим()), ("скасувати", lambda з: з.скасувати())])
-    сценарій("С4. Зміни після скасування", [("додати борщ", lambda з: з.додати(борщ)), ("скасувати", lambda з: з.скасувати()),
-                                          ("додати ще", lambda з: з.додати(борщ)), ("оформити", lambda з: з.оформити()),
-                                          ("скасувати повторно", lambda з: з.скасувати())])
+    print("Invariant and contracts (OCL):" + OCL)
+    borshch = Item("Borshch", Decimal("150"), 2)
+    add, place, pay, cancel = (lambda o: o.add(borshch)), (lambda o: o.place()), (lambda o: o.mark_paid()), (lambda o: o.cancel())
+    scenario("S1. Cancelling a draft", [("add borshch", add), ("cancel", cancel)])
+    scenario("S2. Cancelling a placed order", [("add borshch", add), ("place", place), ("cancel", cancel)])
+    scenario("S3. Cancelling a paid order", [("add borshch", add), ("place", place), ("pay", pay), ("cancel", cancel)])
+    scenario("S4. Changes after cancelling", [("add borshch", add), ("cancel", cancel), ("add more", add), ("place", place),
+                                             ("cancel again", cancel)])
 
 
-def дефект_лістингу_17():
-    """Відтворення дефекту базового класу: скасоване замовлення знову оформлюється."""
-    з = ЗамовленняБ("1025")
-    з.додати(Позиція("Борщ", Decimal("150"), 1))
-    з._статус = СтатусЗамовлення.СКАСОВАНО          # стан після скасування (у лістингу 1.7 скасування немає)
-    з.оформити()
-    return з.статус.value
+def listing_17_defect():
+    """Reproduces the defect of the base class: a cancelled order is placed again."""
+    order = OrderB("1025")
+    order.add(Item("Borshch", Decimal("150"), 1))
+    order._status = OrderStatus.CANCELLED          # the state after cancelling (listing 1.7 has no cancellation)
+    order.place()
+    return order.status.value
 
 
 if __name__ == "__main__":
-    print(f"Дефект лістингу 1.7: ЗамовленняБ.оформити() зі статусу «скасовано» → «{дефект_лістингу_17()}»")
+    print(f"Defect of listing 1.7: OrderB.place() from the status \"cancelled\" → \"{listing_17_defect()}\"")
