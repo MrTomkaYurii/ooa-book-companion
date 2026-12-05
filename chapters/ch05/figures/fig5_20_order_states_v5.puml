@@ -1,9 +1,9 @@
 @startuml fig5_20_order_states_v5
-' Версія 4 автомата замовлення (підрозділ 4.3, ADR-0007): курʼєра призначають під час приготування
-' (entry-дія стану «готується»), щоб він міг прибути вчасно; відкладення події курʼєрЗабрав (ADR-0003)
-' стосується саме призначеного курʼєра. Перехід «готується → готово» — за подією продавця (версія 3, підрозділ 4.2).
-' Версія 5 (підрозділ 5.4): оплата готівкою (сторожові умови за Замовлення.спосібОплати, СВ-26, СВ-27),
-' звільнення призначеного курʼєра під час скасування в «готується» і «готово» (СВ-28).
+' Version 4 of the order state machine (section 4.3, ADR-0007): the courier is assigned during cooking
+' (entry action of state "preparing") so as to arrive in time; deferring courierPickedUp (ADR-0003)
+' applies to the assigned courier. The transition "preparing → ready" follows the merchant's event (version 3, section 4.2).
+' Version 5 (section 5.4): cash payment (guards on Order.paymentMethod, SR-26, SR-27),
+' releasing the assigned courier on cancellation in "preparing" and "ready" (SR-28).
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -11,27 +11,27 @@ skinparam defaultFontSize 13
 skinparam nodesep 25
 skinparam ranksep 35
 
-state створено : entry / зарезервуватиТовари
-state оплачено : entry / повідомитиПродавця
-state готується : entry / призначитиКурʼєра
-state готується : exit / звільнитиКухню
-state готується : defer / курʼєрЗабрав
-state переданоКурʼєру : entry / повідомитиКлієнта
-state скасовано : entry / зняттяРезерву
+state created : entry / reserveProducts
+state paid : entry / notifyMerchant
+state preparing : entry / assignCourier
+state preparing : exit / freeKitchen
+state preparing : defer / courierPickedUp
+state handedToCourier : entry / notifyCustomer
+state cancelled : entry / releaseReservation
 
-[*] --> створено : оформити
-створено --> оплачено : платіжПідтверджено
-створено --> скасовано : скасувати
-створено --> готується : продавецьПрийняв\n[спосібОплати = готівка]
-створено --> скасовано : after(15 хв)\n[спосібОплати <> готівка]
-оплачено --> готується : продавецьПрийняв
-оплачено --> скасовано : скасувати /\nповернутиКошти
-готується --> готово : продавецьПозначивГотовим
-готується --> скасовано : скасувати /\nкомпенсуватиПродавцю;\nзвільнитиКурʼєра
-готово --> переданоКурʼєру : курʼєрЗабрав
-готово --> скасовано : скасувати /\nкомпенсуватиПродавцю;\nзвільнитиКурʼєра
-переданоКурʼєру --> доставлено : підтвердитиДоставку\n[спосібОплати = готівка]\n/ зафіксуватиОплатуГотівкою
-переданоКурʼєру --> доставлено : підтвердитиДоставку\n[спосібОплати <> готівка]
-доставлено --> [*]
-скасовано --> [*]
+[*] --> created : place
+created --> paid : paymentConfirmed
+created --> cancelled : cancel
+created --> preparing : merchantAccepted\n[paymentMethod = cash]
+created --> cancelled : after(15 min)\n[paymentMethod <> cash]
+paid --> preparing : merchantAccepted
+paid --> cancelled : cancel /\nrefundMoney
+preparing --> ready : merchantMarkedReady
+preparing --> cancelled : cancel /\ncompensateMerchant;\nreleaseCourier
+ready --> handedToCourier : courierPickedUp
+ready --> cancelled : cancel /\ncompensateMerchant;\nreleaseCourier
+handedToCourier --> delivered : confirmDelivery\n[paymentMethod = cash]\n/ recordCashPayment
+handedToCourier --> delivered : confirmDelivery\n[paymentMethod <> cash]
+delivered --> [*]
+cancelled --> [*]
 @enduml

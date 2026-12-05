@@ -1,7 +1,7 @@
 @startuml fig5_3_object_diagram
-' Рис. 5.3 — Діаграма об'єктів: стан системи для одного замовлення
-' Нотація: UML 2.5.1, InstanceSpecification (ім'я : Класифікатор), слоти «атрибут = значення».
-' Значення DataType «Гроші» подано скорочено як «сума валюта».
+' Fig. 5.3 — Object diagram: the system state for one order
+' Notation: UML 2.5.1, InstanceSpecification (name : Classifier), slots "attribute = value".
+' Values of the DataType "Money" are abbreviated as "amount currency".
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -9,42 +9,42 @@ skinparam defaultFontSize 13
 skinparam nodesep 50
 skinparam ranksep 45
 
-object "олена : Клієнт" as k {
-  імʼя = "Олена"
+object "olena : Customer" as k {
+  name = "Olena"
 }
-object "з1024 : Замовлення" as z {
-  номер = "1024"
-  статус = оплачено
-  сума = 385.00 UAH
+object "o1024 : Order" as z {
+  number = "1024"
+  status = paid
+  total = 385.00 UAH
 }
-object "п1 : ПозиціяЗамовлення" as p1 {
-  кількість = 2
-  ціна = 150.00 UAH
+object "i1 : OrderItem" as p1 {
+  qty = 2
+  price = 150.00 UAH
 }
-object "п2 : ПозиціяЗамовлення" as p2 {
-  кількість = 1
-  ціна = 85.00 UAH
+object "i2 : OrderItem" as p2 {
+  qty = 1
+  price = 85.00 UAH
 }
-object "борщ : Товар" as t1 {
-  назва = "Борщ"
-  ціна = 160.00 UAH
+object "borshch : Product" as t1 {
+  name = "Borshch"
+  price = 160.00 UAH
 }
-object "пампушки : Товар" as t2 {
-  назва = "Пампушки"
-  ціна = 85.00 UAH
+object "pampushky : Product" as t2 {
+  name = "Pampushky"
+  price = 85.00 UAH
 }
-object "кухня : Продавець" as s {
-  назва = "Кухня на Подолі"
+object "kitchen : Merchant" as s {
+  name = "Kitchen in Podil"
 }
-object "пл1 : Платіж" as pay {
-  сума = 385.00 UAH
-  спосіб = картка
+object "pay1 : Payment" as pay {
+  total = 385.00 UAH
+  method = card
 }
-object "д1 : Доставка" as d {
-  плановийЧас = 2026-11-20T19:00
+object "d1 : Delivery" as d {
+  plannedTime = 2026-11-20T19:00
 }
-object "андрій : Курʼєр" as c {
-  транспорт = "велосипед"
+object "andrii : Courier" as c {
+  transport = "bicycle"
 }
 
 k -- z
@@ -60,8 +60,8 @@ z -- d
 d -- c
 
 note right of t1
-  Поточна ціна в каталозі (160)
-  відрізняється від ціни
-  на момент замовлення (150)
+  The current catalog price (160)
+  differs from the price
+  at the time of the order (150)
 end note
 @enduml

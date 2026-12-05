@@ -1,7 +1,7 @@
 @startuml fig5_9_delivery_context
-' context: Доставка
-' Рис. 5.9 — Модель предметної області контексту «Доставка».
-' Нотація: UML 2.5.1, рівень аналізу. Посилання на поняття інших контекстів — лише ідентифікатори-значення.
+' context: Delivery
+' Fig. 5.9 — Domain model of the "Delivery" context.
+' Notation: UML 2.5.1, analysis level. References to concepts of other contexts are identifier values only.
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -14,74 +14,74 @@ hide circle
 hide methods
 hide empty members
 
-class Відправлення {
-  номерЗамовлення : String {readOnly}
-  адресаОтримання : Адреса
-  одержувач : Одержувач
-  вікноДоставки : Інтервал
-  статус : СтатусВідправлення
+class Shipment {
+  orderNumber : String {readOnly}
+  deliveryAddress : Address
+  recipient : Recipient
+  deliveryWindow : Interval
+  status : ShipmentStatus
 }
-class Вантаж {
-  кількістьМісць : Integer
-  потребуєТермобокса : Boolean
+class Cargo {
+  packageCount : Integer
+  needsThermoBox : Boolean
 }
-class Курʼєр {
-  імʼя : String
-  транспорт : ВидТранспорту
+class Courier {
+  name : String
+  transport : VehicleType
 }
-class Зміна {
-  початок : ДатаЧас
-  кінець : ДатаЧас
+class Shift {
+  start : DateTime
+  end : DateTime
 }
-class Доставлення {
-  фактичнийЧас : ДатаЧас
-  підтвердження : ВидПідтвердження
-}
-
-package "Типи значень" {
-  class Адреса <<dataType>> {
-    місто : String
-    вулиця : String
-    будинок : String
-  }
-  class Одержувач <<dataType>> {
-    імʼя : String
-    телефон : String
-  }
-  class Інтервал <<dataType>> {
-    від : ДатаЧас
-    до : ДатаЧас
-  }
-  class ДатаЧас <<dataType>> {
-    значення : String
-  }
-  enum СтатусВідправлення <<enumeration>> {
-    очікуєКурʼєра
-    призначено
-    вДорозі
-    доставлено
-    невдалаСпроба
-  }
-  enum ВидТранспорту <<enumeration>> {
-    пішки
-    велосипед
-    автомобіль
-  }
-  enum ВидПідтвердження <<enumeration>> {
-    кодВідКлієнта
-    фото
-    підпис
-  }
+class DeliveryRecord {
+  actualTime : DateTime
+  confirmation : ConfirmationKind
 }
 
-Відправлення "1" *-- "1" Вантаж : містить >
-Відправлення "0..*" -- "0..1" Курʼєр : призначене >
-Курʼєр "1" *-- "0..*" Зміна : працює в >
-Відправлення "1" -- "0..1" Доставлення : завершується >
+package "Value types" {
+  class Address <<dataType>> {
+    city : String
+    street : String
+    building : String
+  }
+  class Recipient <<dataType>> {
+    name : String
+    phone : String
+  }
+  class Interval <<dataType>> {
+    from : DateTime
+    to : DateTime
+  }
+  class DateTime <<dataType>> {
+    value : String
+  }
+  enum ShipmentStatus <<enumeration>> {
+    awaitingCourier
+    assigned
+    enRoute
+    delivered
+    failedAttempt
+  }
+  enum VehicleType <<enumeration>> {
+    foot
+    bicycle
+    car
+  }
+  enum ConfirmationKind <<enumeration>> {
+    customerCode
+    photo
+    signature
+  }
+}
 
-Доставлення -[hidden]down- Адреса
-Зміна -[hidden]down- СтатусВідправлення
-Адреса -[hidden]right- Одержувач
-Одержувач -[hidden]right- Інтервал
-Інтервал -[hidden]right- ДатаЧас
+Shipment "1" *-- "1" Cargo : contains >
+Shipment "0..*" -- "0..1" Courier : assigned >
+Courier "1" *-- "0..*" Shift : works in >
+Shipment "1" -- "0..1" DeliveryRecord : is completed by >
+
+DeliveryRecord -[hidden]down- Address
+Shift -[hidden]down- ShipmentStatus
+Address -[hidden]right- Recipient
+Recipient -[hidden]right- Interval
+Interval -[hidden]right- DateTime
 @enduml

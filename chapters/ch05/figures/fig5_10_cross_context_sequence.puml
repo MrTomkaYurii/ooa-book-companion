@@ -1,45 +1,45 @@
 @startuml fig5_10_cross_context_sequence
-' Рис. 5.10 — Взаємодія обмежених контекстів у сценарії «оформлення — оплата — доставка».
-' Нотація: діаграма послідовності UML 2.5.1; синхронні повідомлення ->, асинхронні події ->>.
+' Fig. 5.10 — Interaction of bounded contexts in the "placement — payment — delivery" scenario.
+' Notation: UML 2.5.1 sequence diagram; synchronous messages ->, asynchronous events ->>.
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
 skinparam sequenceMessageAlign center
 
-actor Клієнт
-participant "Замовлення" as ORD
-participant "Каталог" as CAT
-participant "Платежі" as PAY
-participant "Платіжний\nпровайдер" as PSP
-participant "Доставка" as DEL
-actor "Курʼєр" as COU
+actor Customer
+participant "Order" as ORD
+participant "Catalog" as CAT
+participant "Payments" as PAY
+participant "Payment\nprovider" as PSP
+participant "Delivery" as DEL
+actor "Courier" as COU
 
-Клієнт -> ORD : оформити(товари, адреса)
+Customer -> ORD : place(products, address)
 activate ORD
-ORD -> CAT : отриматиПозиції(ідентифікатори)
-CAT --> ORD : назви, поточні ціни
-ORD -> ORD : зафіксувати історичні ціни
-ORD -> PAY : створитиПлатіж(номерЗамовлення, сума)
+ORD -> CAT : getItems(ids)
+CAT --> ORD : names, current prices
+ORD -> ORD : record historical prices
+ORD -> PAY : createPayment(orderNumber, total)
 deactivate ORD
 activate PAY
-PAY -> PSP : авторизувати(сума)
-alt оплату авторизовано
-  PSP --> PAY : успіх
-  PAY ->> ORD : ПлатіжПідтверджено
+PAY -> PSP : authorize(total)
+alt payment authorized
+  PSP --> PAY : success
+  PAY ->> ORD : PaymentConfirmed
   activate ORD
-  ORD ->> DEL : ЗамовленняОплачено(номер, адреса, вікно)
+  ORD ->> DEL : OrderPaid(number, address, window)
   deactivate ORD
   activate DEL
-  DEL -> DEL : створити Відправлення
-  DEL -> COU : пропозиція доставки
-  COU --> DEL : прийнято
-  DEL -> DEL : доставити, підтвердити кодом
-  DEL ->> ORD : ДоставкуЗавершено(номер, час)
+  DEL -> DEL : create Shipment
+  DEL -> COU : delivery offer
+  COU --> DEL : accepted
+  DEL -> DEL : deliver, confirm by code
+  DEL ->> ORD : DeliveryCompleted(number, time)
   deactivate DEL
-else відмова
-  PSP --> PAY : відмова
-  PAY ->> ORD : ПлатіжВідхилено
+else refusal
+  PSP --> PAY : refusal
+  PAY ->> ORD : PaymentRejected
 end
 deactivate PAY
 @enduml
