@@ -4,7 +4,7 @@ import org.eclipse.ocl.helper.OCLHelper;
 public class OclProbe {
     public static void main(String[] a) throws Exception {
         EcoreFactory f = EcoreFactory.eINSTANCE;
-        EPackage p = f.createEPackage(); p.setName("кейс"); p.setNsURI("http://x/кейс"); p.setNsPrefix("k");
+        EPackage p = f.createEPackage(); p.setName("case_"); p.setNsURI("http://x/case"); p.setNsPrefix("k");
         EClass c = f.createEClass(); c.setName("Позиція"); p.getEClassifiers().add(c);
         EAttribute q = f.createEAttribute(); q.setName("кількість"); q.setEType(EcorePackage.Literals.EINT); c.getEStructuralFeatures().add(q);
         OCL ocl = OCL.newInstance();
