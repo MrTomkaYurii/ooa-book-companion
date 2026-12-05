@@ -33,7 +33,7 @@ PROMPT = """Перепиши визначення термінів глосар�
 
 
 def check(path):
-    out = subprocess.run([sys.executable, str(ROOT / "tools/glossary_check.py"), str(path),
+    out = subprocess.run([sys.executable, str(ROOT / "tools/glossary_check_uk.py"), str(path),
                           str(P43 / "requirements_v4.json"), str(P43 / "uc_specs_v2.md"),
                           str(P43 / "stories_v2.feature"), "--models", str(P51 / "domain_v3.puml"),
                           str(P43 / "order_states_v4.puml")], capture_output=True, encoding="utf-8").stdout

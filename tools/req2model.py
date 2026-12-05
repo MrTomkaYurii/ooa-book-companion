@@ -4,7 +4,7 @@ reference models (section 4.4).
   python tools/req2model.py <input: I1|I2|I3> <requirements.json> <uc_specs.md> <stories.feature>
                             <domain.puml> <machine.puml> <use case diagram.puml>... [--json out] [--details]
 
-The experiment of the book is run on UKRAINIAN texts, so the language rules below (stop words, verb and adjective
+FOR UKRAINIAN TEXT. The experiment of the book is run on UKRAINIAN texts, so the language rules below (stop words, verb and adjective
 endings, trigger words) are deliberately Ukrainian, and so are the candidates it prints. Pass it the Ukrainian
 inputs (the *-uk and frozen-uk folders under chapters/).
 

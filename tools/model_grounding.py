@@ -9,7 +9,7 @@ texts of requirements, specifications, stories and the glossary:
   G2 — the attribute is not mentioned (possible hallucination or domain knowledge outside the requirements);
   G3 — two classes occur in one sentence at least twice but have no association (possible omission).
 The tool does not decide whether an element is wrong: it shows which elements have no support, for review.
-The experiment of the book is run on the Ukrainian model and texts, so names are split and stemmed as Ukrainian.
+FOR UKRAINIAN TEXT. The experiment of the book is run on the Ukrainian model and texts, so names are split and stemmed as Ukrainian.
 """
 import json
 import re

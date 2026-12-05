@@ -14,7 +14,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
 from activity_check import parse  # noqa: E402
-from glossary_check import parts  # noqa: E402
+from glossary_check_uk import parts  # noqa: E402
 
 terms = [r["термін"] for r in csv.DictReader((ROOT / "chapters/ch05/code/p54/glossary_v3.csv").open(encoding="utf-8"),
                                              delimiter=";")]

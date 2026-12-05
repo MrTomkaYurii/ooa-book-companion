@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
-from glossary_check import stems_of  # noqa: E402
+from glossary_check_uk import stems_of  # noqa: E402
 
 P43, P51 = ROOT / "chapters/ch04/code/p43-uk", ROOT / "chapters/ch05/code/p51"
 BOILERPLATE = [
@@ -43,7 +43,7 @@ def clean(path):
 
 
 def candidates(glossary, texts):
-    r = subprocess.run([sys.executable, str(ROOT / "tools/glossary_check.py"), str(glossary),
+    r = subprocess.run([sys.executable, str(ROOT / "tools/glossary_check_uk.py"), str(glossary),
                         str(P43 / "requirements_v4.json"), *map(str, texts), "--models",
                         str(P51 / "domain_v3.puml"), str(P43 / "order_states_v4.puml")],
                        capture_output=True, encoding="utf-8")
