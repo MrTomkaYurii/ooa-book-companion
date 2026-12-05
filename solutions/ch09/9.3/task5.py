@@ -13,8 +13,8 @@ import llm  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.stdout.reconfigure(encoding="utf-8")
-PROMPT = (ROOT / "chapters/ch09/code/p93/out/llm_prompt.txt").read_text(encoding="utf-8")
-RULE = (ROOT / "chapters/ch09/code/p93/out/domain_v6.sysml").read_text(encoding="utf-8")
+PROMPT = (ROOT / "chapters/ch09/code/p93-uk/out/llm_prompt.txt").read_text(encoding="utf-8")
+RULE = (ROOT / "chapters/ch09/code/p93-uk/out/domain_v6.sysml").read_text(encoding="utf-8")
 INVS = re.findall(r"^inv (\w+?)(?:_|:)", (ROOT / "chapters/ch07/code/p73-uk/delivery_v7.ocl").read_text(encoding="utf-8"), re.M)
 
 CHECKS = {

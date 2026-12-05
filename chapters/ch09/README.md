@@ -8,10 +8,14 @@ Artefacts of the running case (a food ordering and delivery platform) and the so
 - 9.2. Evaluating LLM modelling assistants: references, oracles, datasets
 - 9.3. Outlook: SysML v2, digital twins, MDE and low-code
 
+## Language of the files
+
+The code of `p93/` is in English. `p91/pipeline_demo.py` and `p92/eval_study.py` are recorded LLM experiments on the **Ukrainian** model and prompts; they stay **for Ukrainian text** and read the frozen `-uk` folders.
+
 ## Contents of `code/`
 
 - `p91/` — 29 files (section 9.1)
-  - `pipeline_demo.py` — Section 9.1. The end-to-end pipeline on the new requirement СВ-П1 (“promo code”).
+  - `pipeline_demo.py` — Section 9.1. The end-to-end pipeline on the new requirement СВ-П1 (“promo code”, Ukrainian data).
   - `refs.py` — Numbering of citations [@key] in the parts of 9.1 following the alphabetical reference list (DSTU 8302:2015).
 - `p92/` — 13 files (section 9.2)
   - `eval_study.py` — Section 9.2. How to evaluate an LLM modelling assistant: similarity metrics, LLM judge and oracle.

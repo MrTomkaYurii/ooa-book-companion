@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
-sys.path.insert(0, str(ROOT / "chapters/ch09/code/p91"))
+sys.path.insert(0, str(ROOT / "chapters/ch09/code/p91-uk"))
 import check_domain_model as C  # noqa: E402
 import pipeline_demo as P  # noqa: E402
 

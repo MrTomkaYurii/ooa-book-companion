@@ -1,25 +1,25 @@
-"""Підрозділ 9.3. Експеримент: модель аналізу кейсу (UML 2.5.1 + OCL 2.4) → SysML v2 textual.
+"""Section 9.3. Experiment: the case analysis model (UML 2.5.1 + OCL 2.4) → SysML v2 textual notation.
 
-Питання: що з domain_v6.puml і delivery_v7.ocl переноситься в SysML v2 детермінованим правилом,
-а що потребує рішення аналітика (табл. 9.18* — номер попередній).
+Question: what of domain_v6.puml and delivery_v7.ocl is carried over to SysML v2 by a deterministic rule,
+and what needs a decision of the analyst (the coverage table of 9.3).
 
-Правила (табл. 9.14*):
+Rules:
   class                → part def           («dataType» → attribute def; enumeration → enum def)
-  атрибут a : T [m]    → attribute a : T [m];   /a (похідний) → attribute a : T;  // derived — рішення
-  композиція A *-- B   → у A: part роль : B [кратність]
-  асоціація A -- B     → у A: ref part роль : B [кратність] (і навпаки) — двонапрямність = рішення
-  inv OCL простого виду → constraint def + assert constraint у part def (вираз — як є, позначка «перевірити»)
-  init                 → значення за замовчуванням атрибута
-  oclIsInState, @pre, часові оператори, def → «не перенесено автоматично»
-Автомат (order_states_v6.puml) і контракти (.ct) — у каркасі лише облік, переклад — TODO.
+  attribute a : T [m]  → attribute a : T [m];   /a (derived) → attribute a : T;  // derived — decision
+  composition A *-- B  → in A: part role : B [multiplicity]
+  association A -- B   → in A: ref part role : B [multiplicity] (and back) — bidirectionality is a decision
+  simple OCL inv       → constraint def + assert constraint in the part def (expression as is, marked "check")
+  init                 → default value of the attribute
+  oclIsInState, @pre, temporal operators, def → "not carried over automatically"
+The state machine (order_states_v6.puml) and the contracts (.ct) are translated only as a skeleton.
 
-Команди:
+Commands:
   python chapters/ch09/code/p93/uml2sysml.py translate   # out/domain_v6.sysml
-  python chapters/ch09/code/p93/uml2sysml.py report      # out/coverage.json + таблиця в консоль
-  python chapters/ch09/code/p93/uml2sysml.py llm --dry-run   # лише готує запит до qwen3:14b (Ollama), НЕ надсилає
+  python chapters/ch09/code/p93/uml2sysml.py report      # out/coverage.json + a table on the console
+  python chapters/ch09/code/p93/uml2sysml.py llm --dry-run   # only prepares the prompt for qwen3:14b (Ollama), does NOT send it
 
-Синтаксис SysML v2 скрипт не валідує; перевірка — локально в SysML v2 Pilot Implementation (якщо встановлено).
-Дані кейсу назовні не відправляються.
+The script does not validate SysML v2 syntax; check it locally with the SysML v2 Pilot Implementation (if installed).
+No case data is sent outside.
 """
 import collections
 import json
@@ -29,19 +29,19 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BOOK = HERE.parents[2]
-DOMAIN = BOOK / "ch07/code/p72-uk/domain_v6.puml"
-OCL = BOOK / "ch07/code/p73-uk/delivery_v7.ocl"
-STATES = BOOK / "ch06/code/p63-uk/order_states_v6.puml"
-CONTRACTS = BOOK / "ch07/code/p73-uk/contracts_v6.ct"
+DOMAIN = BOOK / "ch07/code/p72/domain_v6.puml"
+OCL = BOOK / "ch07/code/p73/delivery_v7.ocl"
+STATES = BOOK / "ch06/code/p63/order_states_v6.puml"
+CONTRACTS = BOOK / "ch07/code/p73/contracts_v6.ct"
 OUT = HERE / "out"
 
 PRIM = {"String": "ScalarValues::String", "Integer": "ScalarValues::Integer",
         "Real": "ScalarValues::Real", "Boolean": "ScalarValues::Boolean"}
 
 
-# ---------- розбір PlantUML ----------
+# ---------- PlantUML parsing ----------
 def parse_puml(text):
-    """Повертає {'classes': {ім'я: {'kind', 'attrs': [(ім'я, тип, крат, похідний)], 'literals'}}, 'assocs': [...]}."""
+    """Returns {'classes': {name: {'kind', 'attrs': [(name, type, mult, derived)], 'literals'}}, 'assocs': [...]}."""
     classes, assocs = {}, []
     cur = None
     for raw in text.splitlines():
@@ -72,9 +72,9 @@ def parse_puml(text):
 
 
 def parse_roles(ct_text):
-    """Ролі асоціацій з блоку 'ролі:' контрактів: (A, B) -> (рольA, рольB)."""
+    """Association roles from the 'roles:' block of the contracts: (A, B) -> (roleA, roleB)."""
     roles = {}
-    block = re.search(r"ролі:(.*?)кінець", ct_text, re.S)
+    block = re.search(r"roles:(.*?)\nend", ct_text, re.S)
     for line in (block.group(1).splitlines() if block else []):
         m = re.match(r"\s*(\S+)\s+--\s+(\S+)\s*:\s*(\S+)\s*/\s*(\S+)", line)
         if m:
@@ -82,11 +82,11 @@ def parse_roles(ct_text):
     return roles
 
 
-# ---------- розбір OCL ----------
-NOT_AUTO = [("oclIsInState", "стан автомата в OCL — відповідник через state у SysML v2, рішення"),
-            ("@pre", "значення до операції — лише в контрактах"),
-            ("allInstances", "квантор за екстенсіоналом класу — немає прямого відповідника"),
-            ("oclIsUndefined", "необовʼязковість [0..1] — перевірити семантику порожнього значення")]
+# ---------- OCL parsing ----------
+NOT_AUTO = [("oclIsInState", "state machine state in OCL — counterpart via state in SysML v2, a decision"),
+            ("@pre", "value before the operation — only in contracts"),
+            ("allInstances", "quantifier over the class extent — no direct counterpart"),
+            ("oclIsUndefined", "optionality [0..1] — check the semantics of the empty value")]
 
 
 def parse_ocl(text):
@@ -102,18 +102,18 @@ def parse_ocl(text):
             body = " ".join(body.split())
             status, why = "auto", ""
             if kind == "def":
-                status, why = "manual", "означення def — переносити як calc def / вираз атрибута"
+                status, why = "manual", "def definition — carry over as calc def / attribute expression"
             elif kind == "init":
-                status, why = "auto", "значення за замовчуванням"
+                status, why = "auto", "default value"
             for pat, reason in NOT_AUTO:
                 if pat in body:
                     status, why = "manual", reason
-            items.append({"context": ctx, "kind": kind, "name": name or "(без імені)", "body": body,
+            items.append({"context": ctx, "kind": kind, "name": name or "(unnamed)", "body": body,
                           "status": status, "why": why})
     return items
 
 
-# ---------- генерація SysML v2 ----------
+# ---------- SysML v2 generation ----------
 def mult(m):
     return "" if m == "1" else f"[{m.replace('..', '..').replace('*', '*')}]"
 
@@ -122,25 +122,25 @@ ITER = ("forAll", "exists", "select", "reject", "collect", "any", "isUnique", "o
 
 
 def ocl_to_sysml(body):
-    """Синтаксичне перенесення виразу OCL у вираз KerML/SysML v2.
+    """Syntactic transfer of an OCL expression into a KerML/SysML v2 expression.
 
-    Правила: self. прибирається (контекст — власник ознаки); = → ==, <> → !=;
-    кол->ітер(x | e) → кол->ітер {in x; e}; кол->size()/isEmpty()/notEmpty()/sum() лишаються викликами через ->;
-    Тип::літерал лишається. Результат не валідовано інструментом SysML v2 і позначається «перевірити».
+    Rules: self. is removed (the context is the owner of the feature); = → ==, <> → !=;
+    col->iter(x | e) → col->iter {in x; e}; col->size()/isEmpty()/notEmpty()/sum() stay calls through ->;
+    Type::literal stays. The result is not validated by a SysML v2 tool and is marked "check".
     """
     e = re.sub(r"\s*endpackage\s*$", "", body).replace("self.", "")
     e = re.sub(r"<>", " != ", e)
     e = re.sub(r"(?<![<>=!:])=(?!=)", " == ", e)
     e = re.sub(r"\s+", " ", e)
-    for _ in range(4):  # вкладені ітератори
+    for _ in range(4):  # nested iterators
         e = re.sub(r"->(%s)\((\w+)\s*\|\s*([^()]*(?:\([^()]*\)[^()]*)*)\)" % "|".join(ITER),
                    lambda m: "->%s {in %s; %s}" % (m.group(1), m.group(2), m.group(3).strip()), e)
     return e.strip()
 
 
-# ---------- автомат станів ----------
+# ---------- state machine ----------
 def parse_states(text):
-    """Переходи 'A --> B : подія [сторож] / ефект', дії станів і вкладеність (складені стани, регіони '--')."""
+    """Transitions 'A --> B : event [guard] / effect', state actions and nesting (composite states, regions '--')."""
     trans, acts, regions = [], {}, 0
     parent, stack, region_of = {}, [], {}
     for raw in text.splitlines():
@@ -180,23 +180,23 @@ def parse_states(text):
 
 
 def classify_transition(t):
-    """auto — переноситься правилом; auto* — правилом, але потрібна перевірка; manual — рішення аналітика."""
+    """auto — carried over by a rule; auto* — by a rule but needs a check; manual — a decision of the analyst."""
     if "oclIsInState" in t["guard"]:
-        return "manual", "сторож за конфігурацією ортогональних регіонів — у SysML v2 через стан частини/подію, рішення"
+        return "manual", "guard on the configuration of orthogonal regions — in SysML v2 via a part state/event, a decision"
     if t["event"].startswith("after("):
-        return "auto*", "часова подія after → accept after з одиницями ISQ; перевірити одиниці"
+        return "auto*", "time event after → accept after with ISQ units; check the units"
     if t["src"] == "[*]" or t["dst"] == "[*]":
-        return "auto", "початковий/кінцевий псевдостан → entry; then / done"
+        return "auto", "initial/final pseudostate → entry; then / done"
     if t["guard"]:
-        return "auto*", "сторож OCL → if <вираз>; вираз перенесено синтаксично"
+        return "auto*", "OCL guard → if <expression>; the expression is carried over syntactically"
     return "auto", ""
 
 
-REGION_NAMES = {("Виконання", 0): "Кухня", ("Виконання", 1): "Курʼєр"}
+REGION_NAMES = {("Execution", 0): "Kitchen", ("Execution", 1): "Courier"}
 
 
 def _qual(st, container, parent):
-    """Ім'я стану відносно контейнера: вкладені стани кваліфікуються (Зовнішній::внутрішній)."""
+    """State name relative to the container: nested states are qualified (Outer::inner)."""
     path, x = [st], st
     while parent.get(x, (None, 0))[0] not in (None, container):
         x = parent[x][0]
@@ -217,14 +217,14 @@ def _transition_line(i, t, container=None, parent=None):
     ev = t["event"]
     if ev.startswith("after("):
         v = re.match(r"after\((\d+)\s*(\S+)\)", ev)
-        acc = f"accept after {v.group(1)} [{'min' if v.group(2).startswith('хв') else v.group(2)}]" if v else "accept after ..."
+        acc = f"accept after {v.group(1)} [{v.group(2)}]" if v else "accept after ..."
     else:
         acc = f"accept {ev[0].upper() + ev[1:]}" if ev else ""
     guard = ""
     if t["guard"] and "oclIsInState" not in t["guard"]:
-        guard = " if " + ocl_to_sysml(re.sub(r"(?<!::)\bготівка\b", "СпосібОплати::готівка", t["guard"]))
+        guard = " if " + ocl_to_sysml(re.sub(r"(?<!::)\bcash\b", "PaymentMethod::cash", t["guard"]))
     elif t["guard"]:
-        guard = " /* сторож за станами регіонів — рішення аналітика */"
+        guard = " /* guard on region states — the analyst's decision */"
     eff = f" do action {t['effect'].split(';')[0].strip()}" if t["effect"] else ""
     src, dst = (_qual(t["src"], container, parent), _qual(t["dst"], container, parent)) if parent else (t["src"], t["dst"])
     return f"transition t{i} first {src} {acc}{guard}{eff} then {dst};"
@@ -247,7 +247,7 @@ def states_to_sysml(trans, acts, parent, region_of):
             body = []
             for kind, act in acts.get(st, []):
                 if kind == "defer":
-                    body.append(ind + "    " + f"// НЕ ПЕРЕНЕСЕНО: defer / {act} — у SysML v2 немає відкладених подій")
+                    body.append(ind + "    " + f"// NOT CARRIED OVER: defer / {act} — there are no deferred events")
                 else:
                     body.append(ind + "    " + f"{kind} action {act.split('(')[0].strip()};")
             nreg = region_of.get(st, 0) + 1 if st in region_of else 1
@@ -256,7 +256,7 @@ def states_to_sysml(trans, acts, parent, region_of):
                     out.append(ind + f"state {st} parallel {{")
                     out += body
                     for r in range(nreg):
-                        out.append(ind + f"    state {REGION_NAMES.get((st, r), f'регіон{r + 1}')} {{")
+                        out.append(ind + f"    state {REGION_NAMES.get((st, r), f'region{r + 1}')} {{")
                         out += emit(st, r, ind + "        ")
                         out.append(ind + "    }")
                 else:
@@ -279,18 +279,18 @@ def states_to_sysml(trans, acts, parent, region_of):
                 out.append(ind + _transition_line(i, t, container, parent))
         return out
 
-    return ["    state def ЖиттєвийЦиклЗамовлення {"] + emit(None, 0, "        ") + ["    }"]
+    return ["    state def OrderLifecycle {"] + emit(None, 0, "        ") + ["    }"]
 
 
-# ---------- контракти ----------
+# ---------- contracts ----------
 def parse_contracts(ct_text):
     ops = []
-    for m in re.finditer(r"^операція\s+(\w+)\((.*?)\)(?:\s*:\s*(\S+))?\n(.*?)^кінець", ct_text, re.S | re.M):
+    for m in re.finditer(r"^operation\s+(\w+)\((.*?)\)(?:\s*:\s*(\S+))?\n(.*?)^end", ct_text, re.S | re.M):
         body = m.group(4)
         pre = re.findall(r"^\s*pre\s+(\w+):\s*(.+)$", body, re.M)
         post = re.findall(r"^\s*post\s+(\w+):\s*(.+)$", body, re.M)
         ops.append({"name": m.group(1), "params": m.group(2), "result": m.group(3) or "",
-                    "pre": pre, "post": post, "effect": "ефект:" in body})
+                    "pre": pre, "post": post, "effect": "effect:" in body})
     return ops
 
 
@@ -299,23 +299,23 @@ def contract_to_sysml(op):
     for prm in re.split(r",\s*(?![^()]*\))", op["params"]):
         if ":" in prm:
             n, t = [x.strip() for x in prm.split(":", 1)]
-            t = "Позиція[1..*]" if t.startswith("Sequence(Tuple") else t
+            t = "OrderItem[1..*]" if t.startswith("Sequence(Tuple") else t
             out.append(f"        in {n} : {t};")
     if op["result"]:
         out.append(f"        out result : {op['result']};")
     for n, e in op["pre"]:
-        out.append(f"        assert constraint {n} {{ {ocl_to_sysml(e)} }}  // pre; перевірити")
+        out.append(f"        assert constraint {n} {{ {ocl_to_sysml(e)} }}  // pre; check")
     for n, e in op["post"]:
         if "@pre" in e or "oclIsNew" in e:
-            out.append(f"        // НЕ ПЕРЕНЕСЕНО post {n}: @pre/oclIsNew — немає прямого відповідника, рішення")
+            out.append(f"        // NOT CARRIED OVER post {n}: @pre/oclIsNew — no direct counterpart, a decision")
         else:
-            out.append(f"        // post {n}: {{ {ocl_to_sysml(e)} }} — місце (після дії) обирає аналітик")
+            out.append(f"        // post {n}: {{ {ocl_to_sysml(e)} }} — the analyst chooses the place (after the action)")
     out.append("    }")
     return out
 
 
 def to_sysml(model, roles, ocl):
-    C, out = model["classes"], ["package Доставка {", "    private import ScalarValues::*;", ""]
+    C, out = model["classes"], ["package Delivery {", "    private import ScalarValues::*;", ""]
     for name, c in C.items():
         if c["kind"] == "enum":
             out.append(f"    enum def {name} {{ " + " ".join(f"enum {l};" for l in c["literals"]) + " }")
@@ -333,7 +333,7 @@ def to_sysml(model, roles, ocl):
         for a, t, m, der in c["attrs"]:
             init = next((o for o in ocl if o["kind"] == "init" and o["context"] == f"{name}::{a}"), None)
             dflt = f" default {init['body'].split('::')[-1]}" if init else ""
-            note = "  // похідний (/): вираз — рішення аналітика" if der else ""
+            note = "  // derived (/): the expression is the analyst's decision" if der else ""
             out.append(f"        attribute {a} : {PRIM.get(t, t).split('::')[-1]}{mult(m)}{dflt};{note}")
         for s in model["assocs"]:
             for me, other, m_other, side in ((s["a"], s["b"], s["mb"], 1), (s["b"], s["a"], s["ma"], 0)):
@@ -342,15 +342,15 @@ def to_sysml(model, roles, ocl):
                 r = roles.get((s["a"], s["b"]))
                 role = r[side] if r else other[0].lower() + other[1:]
                 if s["kind"] == "comp" and side == 1:
-                    out.append(f"        part {role} : {other}{mult(m_other)};  // композиція «{s['name']}»")
+                    out.append(f"        part {role} : {other}{mult(m_other)};  // composition \"{s['name']}\"")
                 else:
-                    out.append(f"        ref part {role} : {other}{mult(m_other)};  // «{s['name']}»")
+                    out.append(f"        ref part {role} : {other}{mult(m_other)};  // \"{s['name']}\"")
         for o in ocl:
             if o["kind"] == "inv" and o["context"] == name:
                 if o["status"] == "auto":
-                    out.append(f"        assert constraint {o['name']} {{ {ocl_to_sysml(o['body'])} }}  // перевірити")
+                    out.append(f"        assert constraint {o['name']} {{ {ocl_to_sysml(o['body'])} }}  // check")
                 else:
-                    out.append(f"        // НЕ ПЕРЕНЕСЕНО {o['name']}: {o['why']}")
+                    out.append(f"        // NOT CARRIED OVER {o['name']}: {o['why']}")
         out.append("    }")
     trans, acts, _, parent, region_of = parse_states(STATES.read_text(encoding="utf-8"))
     out.append("")
@@ -362,39 +362,39 @@ def to_sysml(model, roles, ocl):
     return "\n".join(out) + "\n"
 
 
-# ---------- облік покриття ----------
+# ---------- coverage accounting ----------
 def coverage(model, ocl, states_text, ct_text):
     C = model["classes"]
     rows = [
-        ("класи → part def", sum(c["kind"] == "class" for c in C.values()), "auto"),
-        ("типи даних → attribute def", sum(c["kind"] == "datatype" for c in C.values()), "auto"),
-        ("переліки → enum def", sum(c["kind"] == "enum" for c in C.values()), "auto"),
-        ("атрибути", sum(not d for c in C.values() for *_, d in c["attrs"]), "auto"),
-        ("похідні атрибути", sum(d for c in C.values() for *_, d in c["attrs"]), "manual"),
-        ("композиції → part", sum(a["kind"] == "comp" for a in model["assocs"]), "auto"),
-        ("асоціації → ref part ×2", sum(a["kind"] == "assoc" for a in model["assocs"]), "auto*"),
+        ("classes → part def", sum(c["kind"] == "class" for c in C.values()), "auto"),
+        ("data types → attribute def", sum(c["kind"] == "datatype" for c in C.values()), "auto"),
+        ("enumerations → enum def", sum(c["kind"] == "enum" for c in C.values()), "auto"),
+        ("attributes", sum(not d for c in C.values() for *_, d in c["attrs"]), "auto"),
+        ("derived attributes", sum(d for c in C.values() for *_, d in c["attrs"]), "manual"),
+        ("compositions → part", sum(a["kind"] == "comp" for a in model["assocs"]), "auto"),
+        ("associations → ref part ×2", sum(a["kind"] == "assoc" for a in model["assocs"]), "auto*"),
         ("OCL init → default", sum(o["kind"] == "init" for o in ocl), "auto"),
-        ("OCL inv (синтаксично)", sum(o["kind"] == "inv" and o["status"] == "auto" for o in ocl), "auto*"),
-        ("OCL inv/def (рішення)", sum(o["status"] == "manual" for o in ocl), "manual"),
+        ("OCL inv (syntactically)", sum(o["kind"] == "inv" and o["status"] == "auto" for o in ocl), "auto*"),
+        ("OCL inv/def (decision)", sum(o["status"] == "manual" for o in ocl), "manual"),
     ]
     trans, acts, regions, _, _ = parse_states(states_text)
     cls = collections.Counter(classify_transition(t)[0] for t in trans)
     for st in ("auto", "auto*", "manual"):
-        rows.append((f"переходи автомата v6 ({st})", cls.get(st, 0), st))
+        rows.append((f"transitions of machine v6 ({st})", cls.get(st, 0), st))
     nact = sum(1 for L in acts.values() for k, _ in L if k != "defer")
     ndef = sum(1 for L in acts.values() for k, _ in L if k == "defer")
-    rows.append(("дії entry/exit станів", nact, "auto"))
-    rows.append(("відкладені події (defer)", ndef, "lost"))
-    rows.append(("ортогональні регіони → parallel", 1 if regions else 0, "auto*"))
+    rows.append(("entry/exit actions of states", nact, "auto"))
+    rows.append(("deferred events (defer)", ndef, "lost"))
+    rows.append(("orthogonal regions → parallel", 1 if regions else 0, "auto*"))
     ops = parse_contracts(ct_text)
-    rows.append(("операції контрактів → action def", len(ops), "auto"))
-    rows.append(("передумови pre → assert constraint", sum(len(o["pre"]) for o in ops), "auto*"))
+    rows.append(("contract operations → action def", len(ops), "auto"))
+    rows.append(("preconditions pre → assert constraint", sum(len(o["pre"]) for o in ops), "auto*"))
     npost = sum(len(o["post"]) for o in ops)
     nlost = sum(1 for o in ops for _, e in o["post"] if "@pre" in e or "oclIsNew" in e)
-    rows.append(("постумови post (без @pre)", npost - nlost, "manual"))
-    rows.append(("постумови з @pre / oclIsNew", nlost, "lost"))
-    rows.append(("ефекти операцій (мова ефектів)", sum(o["effect"] for o in ops), "manual"))
-    return [{"конструкція": r[0], "кількість": r[1], "статус": r[2]} for r in rows]
+    rows.append(("postconditions post (without @pre)", npost - nlost, "manual"))
+    rows.append(("postconditions with @pre / oclIsNew", nlost, "lost"))
+    rows.append(("operation effects (effect language)", sum(o["effect"] for o in ops), "manual"))
+    return [{"construct": r[0], "count": r[1], "status": r[2]} for r in rows]
 
 
 def load():
@@ -411,26 +411,26 @@ def main():
     model, roles, ocl, st, ct = load()
     if cmd == "translate":
         (OUT / "domain_v6.sysml").write_text(to_sysml(model, roles, ocl), encoding="utf-8")
-        print("записано", OUT / "domain_v6.sysml")
+        print("written", OUT / "domain_v6.sysml")
     elif cmd == "report":
         rows = coverage(model, ocl, st, ct)
         (OUT / "coverage.json").write_text(json.dumps({"rows": rows, "ocl": ocl}, ensure_ascii=False, indent=1),
                                            encoding="utf-8")
         for r in rows:
-            print(f"{r['конструкція']:<30} {r['кількість']:>4}  {r['статус']}")
+            print(f"{r['construct']:<36} {r['count']:>4}  {r['status']}")
         tot = collections.Counter()
         for r in rows:
-            tot[r["статус"]] += r["кількість"]
-        print("разом:", dict(tot), "усього", sum(tot.values()))
-        print("auto — правилом без рішень; auto* — правилом, семантику перевіряє аналітик; manual — рішення; lost — немає відповідника")
+            tot[r["status"]] += r["count"]
+        print("totals:", dict(tot), "all", sum(tot.values()))
+        print("auto — by a rule, no decisions; auto* — by a rule, the analyst checks the semantics; manual — a decision; lost — no counterpart")
     elif cmd == "llm":
-        # Каркас: запит готується, але не надсилається (див. p91/pipeline_demo.py: ask()).
-        prompt = ("Переклади модель предметної області (PlantUML, UML 2.5.1) і обмеження OCL у SysML v2 textual "
-                  "notation. Поверни один блок коду package.\n\n" + DOMAIN.read_text(encoding="utf-8")
+        # Skeleton: the prompt is prepared but not sent (see p91/pipeline_demo.py: ask()).
+        prompt = ("Translate the domain model (PlantUML, UML 2.5.1) and the OCL constraints into SysML v2 textual "
+                  "notation. Return one code block with a package.\n\n" + DOMAIN.read_text(encoding="utf-8")
                   + "\n\n" + OCL.read_text(encoding="utf-8"))
         (OUT / "llm_prompt.txt").write_text(prompt, encoding="utf-8")
-        print("запит записано в out/llm_prompt.txt;", "прогін LLM у каркасі не виконується"
-              if "--dry-run" in sys.argv else "TODO: виклик Ollama localhost:11434 (qwen3:14b), t=0 зерно 1; t=0.7 зерна 2,3")
+        print("prompt written to out/llm_prompt.txt;", "the skeleton does not run the LLM"
+              if "--dry-run" in sys.argv else "TODO: call Ollama localhost:11434 (qwen3:14b), t=0 seed 1; t=0.7 seeds 2, 3")
     else:
         print(__doc__)
 

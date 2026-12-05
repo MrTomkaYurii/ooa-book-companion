@@ -1,19 +1,19 @@
-"""Підрозділ 9.3.4. Монітор «двійника доставки»: модель аналізу (автомат v6) під час виконання.
+"""Section 9.3.4. The "delivery twin" monitor: the analysis model (state machine v6) at run time.
 
-Потік подій платформи (журнал кількох замовлень, перемежований у часі) подається в інтерпретатор
-ієрархічних автоматів tools/hsm.py (семантика PSSM, підрозділ 6.3). Для кожного замовлення монітор
-веде окремий екземпляр автомата й фіксує розбіжності моделі й реальності:
+A stream of platform events (a log of several orders, interleaved in time) is fed to the interpreter of
+hierarchical state machines tools/hsm.py (PSSM semantics, section 6.3). The monitor keeps a separate instance
+of the machine for every order and records the divergences between the model and reality:
 
-  Р1 — подія відкинута: у поточній конфігурації моделі вона неможлива (дефект системи або моделі);
-  Р2 — подія відкладена довше за поріг (очікування, яке модель дозволяє, але бізнес — ні);
-  Р3 — модель перейшла за подією часу (after), а реальна система далі надсилає події замовлення
-       («двійник розійшовся з оригіналом»);
-  Р4 — замовлення не завершене на кінець журналу довше за SLA.
+  D1 — the event is rejected: impossible in the current configuration of the model (a defect of the system or the model);
+  D2 — the event is deferred longer than the threshold (a wait the model allows but the business does not);
+  D3 — the model took a time event transition (after), while the real system keeps sending events of the order
+       (the twin has diverged from the original);
+  D4 — the order is not finished at the end of the log for longer than the SLA.
 
   python chapters/ch09/code/p93/twin_monitor.py            # out/twin_report.txt, out/twin_report.json
 
-Журнал подій — синтетичний (out/twin_events.json створюється скриптом), побудований так, щоб
-містити і нормальні потоки (ш1, ш2 з 6.3), і відхилення, характерні для експлуатації.
+The event log is synthetic (out/twin_events.json is created by the script), built so that it contains both
+normal flows (w1, w2 of 6.3) and deviations typical of operation.
 """
 import json
 import sys
@@ -22,60 +22,60 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 BOOK = HERE.parents[2]
 sys.path.insert(0, str(BOOK.parent / "tools"))
-from hsm_uk import Machine, Run  # noqa: E402
+from hsm import Machine, Run  # noqa: E402
 
-SM = BOOK / "ch06/code/p63-uk/order_states_v6.puml"
+SM = BOOK / "ch06/code/p63/order_states_v6.puml"
 OUT = HERE / "out"
-DEFER_LIMIT, SLA = 10, 90  # хв
+DEFER_LIMIT, SLA = 10, 90  # min
 
-# (час, замовлення, подія); контекст замовлень — спосіб оплати
-ORDERS = {"З-101": "картка", "З-102": "готівка", "З-103": "картка", "З-104": "готівка",
-          "З-105": "картка", "З-106": "картка"}
+# (time, order, event); the context of an order is its payment method
+ORDERS = {"O-101": "card", "O-102": "cash", "O-103": "card", "O-104": "cash",
+          "O-105": "card", "O-106": "card"}
 EVENTS = [
-    (0, "З-101", "оформити"), (1, "З-102", "оформити"), (2, "З-101", "платіжПідтверджено"),
-    (3, "З-103", "оформити"), (4, "З-102", "продавецьПрийняв"), (5, "З-101", "продавецьПрийняв"),
-    (6, "З-101", "прийнятиПризначення"), (7, "З-102", "прийнятиПризначення"),
-    (8, "З-104", "оформити"), (9, "З-104", "платіжПідтверджено"),        # готівка: платіж неможливий
-    (10, "З-105", "оформити"), (11, "З-105", "платіжПідтверджено"), (12, "З-105", "продавецьПрийняв"),
-    (14, "З-104", "продавецьПрийняв"),
-    (15, "З-105", "прийнятиПризначення"),
-    (16, "З-105", "курʼєрЗабрав"),                                         # раніше, ніж готово: відкладається
-    (20, "З-106", "оформити"),
-    (24, "З-103", "платіжПідтверджено"),                                   # після таймауту 15 хв: розбіжність
-    (25, "З-101", "продавецьПозначивГотовим"), (26, "З-102", "продавецьПозначивГотовим"),
-    (28, "З-103", "продавецьПрийняв"),
-    (30, "З-101", "курʼєрЗабрав"), (31, "З-102", "курʼєрЗабрав"),
-    (35, "З-104", "прийнятиПризначення"),
-    (38, "З-105", "продавецьПозначивГотовим"),
-    (40, "З-104", "підтвердитиДоставку"),                                  # курʼєр ще не забрав
-    (52, "З-102", "підтвердитиДоставку"), (55, "З-101", "підтвердитиДоставку"),
-    (61, "З-105", "підтвердитиДоставку"),
+    (0, "O-101", "place"), (1, "O-102", "place"), (2, "O-101", "paymentConfirmed"),
+    (3, "O-103", "place"), (4, "O-102", "merchantAccepted"), (5, "O-101", "merchantAccepted"),
+    (6, "O-101", "acceptAssignment"), (7, "O-102", "acceptAssignment"),
+    (8, "O-104", "place"), (9, "O-104", "paymentConfirmed"),        # cash: a payment is impossible
+    (10, "O-105", "place"), (11, "O-105", "paymentConfirmed"), (12, "O-105", "merchantAccepted"),
+    (14, "O-104", "merchantAccepted"),
+    (15, "O-105", "acceptAssignment"),
+    (16, "O-105", "courierPickedUp"),                                         # before it is ready: deferred
+    (20, "O-106", "place"),
+    (24, "O-103", "paymentConfirmed"),                                   # after the 15 min timeout: a divergence
+    (25, "O-101", "merchantMarkedReady"), (26, "O-102", "merchantMarkedReady"),
+    (28, "O-103", "merchantAccepted"),
+    (30, "O-101", "courierPickedUp"), (31, "O-102", "courierPickedUp"),
+    (35, "O-104", "acceptAssignment"),
+    (38, "O-105", "merchantMarkedReady"),
+    (40, "O-104", "confirmDelivery"),                                  # the courier has not picked it up yet
+    (52, "O-102", "confirmDelivery"), (55, "O-101", "confirmDelivery"),
+    (61, "O-105", "confirmDelivery"),
 ]
 END = 130
 
 
 def last_status(r):
-    """Останній стан моделі (листові стани) до завершення автомата."""
+    """The last state of the model (leaf states) before the machine completed."""
     for e in reversed(r.events_log):
-        if e["після"] and not e["після"].startswith("⊙"):
-            return e["після"]
-        if "→" in e["результат"]:
-            dsts = [x.split("→")[-1] for x in e["результат"].split("; ")]
+        if e["after"] and not e["after"].startswith("⊙"):
+            return e["after"]
+        if "→" in e["result"]:
+            dsts = [x.split("→")[-1] for x in e["result"].split("; ")]
             dsts = [d for d in dsts if d != "[*]" and not d.startswith("⊙")]
             if dsts:
-                return dsts[-1] + " (завершено)"
+                return dsts[-1] + " (completed)"
     return r.status()
 
 
 def main():
     OUT.mkdir(exist_ok=True)
-    (OUT / "twin_events.json").write_text(json.dumps({"замовлення": ORDERS, "події": EVENTS}, ensure_ascii=False,
+    (OUT / "twin_events.json").write_text(json.dumps({"orders": ORDERS, "events": EVENTS}, ensure_ascii=False,
                                                      indent=0), encoding="utf-8")
     m = Machine(str(SM))
     runs, findings, last_seen = {}, [], {}
     for tm, oid, ev in EVENTS:
         if oid not in runs:
-            runs[oid] = Run(m, {"спосібОплати": ORDERS[oid]})
+            runs[oid] = Run(m, {"paymentMethod": ORDERS[oid]})
         r = runs[oid]
         r.advance(tm)
         if not r.started:
@@ -85,39 +85,39 @@ def main():
         status_before = last_status(r)
         n0 = len(r.events_log)
         r.dispatch(ev)
-        res = r.events_log[n0]["результат"] if len(r.events_log) > n0 else "?"
-        timed_out = any(e["джерело"] == "час" and "скасовано" in e["результат"] for e in r.events_log[:n0])
-        if res == "відкинуто":
-            code = "Р3" if timed_out else "Р1"
-            findings.append({"код": code, "час": tm, "замовлення": oid, "подія": ev, "стан_моделі": status_before})
-        elif res == "відкладено":
+        res = r.events_log[n0]["result"] if len(r.events_log) > n0 else "?"
+        timed_out = any(e["source"] == "time" and "cancelled" in e["result"] for e in r.events_log[:n0])
+        if res == "discarded":
+            code = "D3" if timed_out else "D1"
+            findings.append({"code": code, "time": tm, "order": oid, "event": ev, "model_state": status_before})
+        elif res == "deferred":
             r._deferred_at = getattr(r, "_deferred_at", {}) | {ev: tm}
         else:
             for dev, t0 in list(getattr(r, "_deferred_at", {}).items()):
                 if dev not in r.deferred:
                     if tm - t0 > DEFER_LIMIT:
-                        findings.append({"код": "Р2", "час": tm, "замовлення": oid, "подія": dev,
-                                         "стан_моделі": f"відкладено {tm - t0} хв"})
+                        findings.append({"code": "D2", "time": tm, "order": oid, "event": dev,
+                                         "model_state": f"deferred for {tm - t0} min"})
                     del r._deferred_at[dev]
         last_seen[oid] = tm
     for oid, r in runs.items():
         r.advance(END)
         st = last_status(r)
-        if "(завершено)" not in st and st not in ("доставлено", "скасовано") and END - min(
+        if "(completed)" not in st and st not in ("delivered", "cancelled") and END - min(
                 t for t, o, _ in EVENTS if o == oid) > SLA:
-            findings.append({"код": "Р4", "час": END, "замовлення": oid, "подія": "—", "стан_моделі": st})
-    lines = ["Монітор двійника доставки: автомат order_states_v6.puml, журнал out/twin_events.json",
-             f"Замовлень {len(ORDERS)}, подій {len(EVENTS)}, кінець журналу {END} хв", "",
-             "Кінцевий стан моделі для кожного замовлення:"]
+            findings.append({"code": "D4", "time": END, "order": oid, "event": "—", "model_state": st})
+    lines = ["Delivery twin monitor: state machine order_states_v6.puml, log out/twin_events.json",
+             f"Orders {len(ORDERS)}, events {len(EVENTS)}, end of log {END} min", "",
+             "Final model state for each order:"]
     for oid, r in runs.items():
         lines.append(f"  {oid} ({ORDERS[oid]}): {last_status(r)}")
-    lines += ["", "Розбіжності моделі й реальності:"]
-    for f in sorted(findings, key=lambda f: (f["час"], f["замовлення"])):
-        lines.append(f"  {f['код']}  t={f['час']:>3}  {f['замовлення']}  подія «{f['подія']}»  модель: {f['стан_моделі']}")
+    lines += ["", "Divergences between model and reality:"]
+    for f in sorted(findings, key=lambda f: (f["time"], f["order"])):
+        lines.append(f"  {f['code']}  t={f['time']:>3}  {f['order']}  event \"{f['event']}\"  model: {f['model_state']}")
     cnt = {}
     for f in findings:
-        cnt[f["код"]] = cnt.get(f["код"], 0) + 1
-    lines.append(f"Разом: {cnt}")
+        cnt[f["code"]] = cnt.get(f["code"], 0) + 1
+    lines.append(f"Total: {cnt}")
     (OUT / "twin_report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     (OUT / "twin_report.json").write_text(json.dumps({"findings": findings, "final": {o: last_status(r) for o, r in runs.items()}},
                                                      ensure_ascii=False, indent=1), encoding="utf-8")

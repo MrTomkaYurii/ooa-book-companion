@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT / "chapters/ch07/code/p74"))
 import ocl_llm as O  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
-rows = json.loads((ROOT / "chapters/ch09/code/p92/metrics.json").read_text(encoding="utf-8"))["rows"]
+rows = json.loads((ROOT / "chapters/ch09/code/p92-uk/metrics.json").read_text(encoding="utf-8"))["rows"]
 refs, worlds = O.reference(), O.worlds()
 picked, seen = [], set()
 for r in sorted((r for r in rows if r["valid"] and not r["ok"]), key=lambda r: -r["тріграмна косинусна"]):

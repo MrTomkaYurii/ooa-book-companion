@@ -1,4 +1,7 @@
-"""Підрозділ 9.1. Наскрізний конвеєр на новій вимозі СВ-П1 («промокод»).
+"""FOR UKRAINIAN TEXT: a recorded experiment with Ukrainian prompts and the Ukrainian model (frozen -uk folders).
+Prompts, facts of the reference and messages are Ukrainian.
+
+Підрозділ 9.1. Наскрізний конвеєр на новій вимозі СВ-П1 («промокод»).
 
 Умови:
   Пс — послідовно: етап 1 (зміни моделі), етап 2 (OCL) за ПРИЙНЯТОЮ моделлю аналітика,
