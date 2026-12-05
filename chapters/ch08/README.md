@@ -11,7 +11,7 @@ Artefacts of the running case (a food ordering and delivery platform) and the so
 
 ## Language of the files
 
-The code is in English. `llm_design.py`, `llm_refactor.py` and their recorded runs (`p83/runs/`, `p83/refactor/`) are experiments on the **Ukrainian** model and prompts; they stay **for Ukrainian text** and read the frozen `-uk` folders.
+The code is in English. `llm_design.py` and `llm_refactor.py` are experiments with a language model. The scripts are in English but have not been run with a model in English yet (`tools/rerun_llm.py`); the recorded Ukrainian runs are on the `uk` branch.
 
 ## Contents of `code/`
 

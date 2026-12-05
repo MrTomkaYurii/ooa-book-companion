@@ -10,12 +10,12 @@ Artefacts of the running case (a food ordering and delivery platform) and the so
 
 ## Language of the files
 
-The code of `p93/` is in English. `p91/pipeline_demo.py` and `p92/eval_study.py` are recorded LLM experiments on the **Ukrainian** model and prompts; they stay **for Ukrainian text** and read the frozen `-uk` folders.
+The code is in English. `p91/pipeline_demo.py` and `p92/eval_study.py` are experiments with a language model. The scripts are in English but have not been run with a model in English yet (`tools/rerun_llm.py`); the recorded Ukrainian runs are on the `uk` branch.
 
 ## Contents of `code/`
 
 - `p91/` — 29 files (section 9.1)
-  - `pipeline_demo.py` — Section 9.1. The end-to-end pipeline on the new requirement СВ-П1 (“promo code”, Ukrainian data).
+  - `pipeline_demo.py` — Section 9.1. The end-to-end pipeline on the new requirement SR-P1 (“promo code”).
   - `refs.py` — Numbering of citations [@key] in the parts of 9.1 following the alphabetical reference list (DSTU 8302:2015).
 - `p92/` — 13 files (section 9.2)
   - `eval_study.py` — Section 9.2. How to evaluate an LLM modelling assistant: similarity metrics, LLM judge and oracle.

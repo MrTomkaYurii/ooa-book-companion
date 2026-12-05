@@ -12,7 +12,7 @@ Artefacts of the running case (a food ordering and delivery platform) and the so
 
 ## Language of the files
 
-`p71/`–`p73/` are in English. `p74/` is a recorded experiment with a language model on the **Ukrainian** model and specifications (its prompts and answers cannot be translated without re-running it), so it stays **for Ukrainian text** and reads the frozen copies `p71-uk/`–`p73-uk/`.
+`p71/`–`p74/` are in English. `p74/` is an experiment with a language model. The scripts are in English but have not been run with a model in English yet (`tools/rerun_llm.py`); the recorded Ukrainian runs are on the `uk` branch.
 
 ## Contents of `code/`
 

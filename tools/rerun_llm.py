@@ -1,11 +1,13 @@
-"""Reruns the LLM experiments that are already prepared in English (chapters 1-6 and exercises 7.1-7.2).
+"""Reruns the LLM experiments that are prepared in English (chapters 1-9).
 
   python tools/rerun_llm.py            - only shows what would be done
   python tools/rerun_llm.py --run      - removes the old cached answers and runs everything (needs Ollama, qwen3:14b)
-  python tools/rerun_llm.py --run 3.2  - only the steps whose path contains "3.2"
+  python tools/rerun_llm.py --run 3.2  - only the steps whose path contains "3.2" ("p74", "p83", "ch09" also work)
 
 Old answers stay in git history and on the branch with the Ukrainian edition.
-NOT included yet (still Ukrainian): section 7.4 and exercises 7.4, chapters 8 and 9.
+Several steps use the results of earlier ones, so run a whole section at a time. Exercise 9.1-1 only generates
+the raw answers: the accepted_* artefacts in solutions/ch09/9.1/task1/ have to be reviewed by hand afterwards.
+Java tools need OOA_TOOLCHAINS.
 """
 import os
 import shutil
@@ -43,6 +45,61 @@ STEPS = [
     ("ch06/6.4/llm_repair.py", [], "ch06/6.4/llm_repair.out.txt", []),
     ("ch07/7.1/llm_ocl.py", [], "ch07/7.1/llm_ocl.out.txt", ["ch07/7.1/runs"]),
     ("ch07/7.2/llm_contracts.py", [], "ch07/7.2/llm_contracts.out.txt", ["ch07/7.2/runs"]),
+    ("../chapters/ch07/code/p74/ocl_llm.py", ["prompts"], "../chapters/ch07/code/p74/prompts_output.txt", []),
+    ("../chapters/ch07/code/p74/ocl_llm.py", ["oracle"], "../chapters/ch07/code/p74/oracle_output.txt", []),
+    ("../chapters/ch07/code/p74/ocl_llm.py", ["run", "en-B", "en-S", "en-Sm", "en-M", "en-P", "en-R", "en-RA", "en-P-t0.7-s1", "en-P-t0.7-s2", "en-P-t0.7-s3"], "../chapters/ch07/code/p74/run_log.txt", ["../chapters/ch07/code/p74/runs"]),
+    ("../chapters/ch07/code/p74/ocl_llm.py", ["eval"], "../chapters/ch07/code/p74/eval_output.txt", []),
+    ("../chapters/ch07/code/p74/ocl_llm.py", ["depth", "en-RA"], "../chapters/ch07/code/p74/depth_output.txt", []),
+    ("../chapters/ch07/code/p74/ocl_llm.py", ["guard", "en-RA"], "../chapters/ch07/code/p74/guard_output.txt", []),
+    ("../chapters/ch07/code/p74/analyze.py", [], "../chapters/ch07/code/p74/analyze_output.txt", []),
+    ("ch07/7.4/task2.py", [], "ch07/7.4/task2.out.txt", ["ch07/7.4/runs"]),
+    ("ch07/7.4/task3.py", [], "ch07/7.4/task3.out.txt", []),
+    ("ch07/7.4/task4.py", [], "ch07/7.4/task4.out.txt", []),
+    ("ch07/7.4/task5.py", [], "ch07/7.4/task5.out.txt", []),
+    ("ch07/7.4/task6.py", [], "ch07/7.4/task6.out.txt", []),
+    ("../chapters/ch08/code/p83/llm_design.py", ["run", "A", "-t0.0", "-s1"], None, ["../chapters/ch08/code/p83/runs"]),
+    ("../chapters/ch08/code/p83/llm_design.py", ["run", "A", "-t0.7", "-s2"], None, []),
+    ("../chapters/ch08/code/p83/llm_design.py", ["run", "A", "-t0.7", "-s3"], None, []),
+    ("../chapters/ch08/code/p83/llm_design.py", ["run", "B", "-t0.0", "-s1"], None, []),
+    ("../chapters/ch08/code/p83/llm_design.py", ["run", "B", "-t0.7", "-s2"], None, []),
+    ("../chapters/ch08/code/p83/llm_design.py", ["run", "B", "-t0.7", "-s3"], None, []),
+    ("../chapters/ch08/code/p83/llm_design.py", ["run", "C", "-t0.0", "-s1"], None, []),
+    ("../chapters/ch08/code/p83/llm_design.py", ["run", "C", "-t0.7", "-s2"], None, []),
+    ("../chapters/ch08/code/p83/llm_design.py", ["run", "C", "-t0.7", "-s3"], None, []),
+    ("../chapters/ch08/code/p83/llm_design.py", ["run", "D", "-t0.0", "-s1"], None, []),
+    ("../chapters/ch08/code/p83/llm_design.py", ["run", "D", "-t0.7", "-s2"], None, []),
+    ("../chapters/ch08/code/p83/llm_design.py", ["run", "D", "-t0.7", "-s3"], None, []),
+    ("../chapters/ch08/code/p83/llm_design.py", ["eval"], "../chapters/ch08/code/p83/design_eval.txt", []),
+    ("../chapters/ch08/code/p83/llm_refactor.py", ["run", "R", "-t0.0", "-s1"], None, ["../chapters/ch08/code/p83/refactor"]),
+    ("../chapters/ch08/code/p83/llm_refactor.py", ["run", "R", "-t0.7", "-s2"], None, []),
+    ("../chapters/ch08/code/p83/llm_refactor.py", ["run", "S", "-t0.0", "-s1"], None, []),
+    ("../chapters/ch08/code/p83/llm_refactor.py", ["run", "S", "-t0.7", "-s2"], None, []),
+    ("../chapters/ch08/code/p83/llm_refactor.py", ["eval"], "../chapters/ch08/code/p83/refactor_eval.txt", []),
+    ("../chapters/ch08/code/p83/consistency.py", [], None, []),
+    ("ch08/8.3/llm_ch8.py", [], "ch08/8.3/llm_ch8.out.txt", ["ch08/8.3/runs"]),
+    ("ch08/8.3/analyze_ch8.py", [], "ch08/8.3/analyze_ch8.out.txt", []),
+    ("../chapters/ch09/code/p91/pipeline_demo.py", ["run"], None, ["../chapters/ch09/code/p91/runs"]),
+    ("../chapters/ch09/code/p91/pipeline_demo.py", ["eval"], None, []),
+    ("ch09/9.1/task1.py", ["glossary"], None, ["ch09/9.1/task1/runs"]),
+    ("ch09/9.1/task1.py", ["model"], None, []),
+    ("ch09/9.1/task1.py", ["ocl"], None, []),
+    ("ch09/9.1/task1.py", ["contract"], None, []),
+    ("ch09/9.1/task1.py", ["duties"], None, []),
+    ("ch09/9.1/task1.py", ["code"], None, []),
+    ("ch09/9.1/task2.py", [], "ch09/9.1/task2.out.txt", ["ch09/9.1/runs"]),
+    ("ch09/9.1/task3.py", [], "ch09/9.1/task3.out.txt", ["ch09/9.1/task3/runs"]),
+    ("ch09/9.1/task5.py", [], "ch09/9.1/task5.out.txt", []),
+    ("ch09/9.1/task6.py", [], "ch09/9.1/task6.out.txt", []),
+    ("../chapters/ch09/code/p92/eval_study.py", ["metrics"], None, []),
+    ("../chapters/ch09/code/p92/eval_study.py", ["judge", "J1", "0.0", "1"], None, ["../chapters/ch09/code/p92/judge"]),
+    ("../chapters/ch09/code/p92/eval_study.py", ["judge", "J2", "0.0", "1"], None, []),
+    ("../chapters/ch09/code/p92/eval_study.py", ["judge", "J1", "0.7", "2"], None, []),
+    ("../chapters/ch09/code/p92/eval_study.py", ["judge_eval"], None, []),
+    ("../chapters/ch09/code/p92/eval_study.py", ["spread"], None, []),
+    ("ch09/9.2/task1_5.py", [], "ch09/9.2/task1_5.out.txt", []),
+    ("ch09/9.2/task2.py", [], "ch09/9.2/task2.out.txt", []),
+    ("ch09/9.2/task3.py", [], "ch09/9.2/task3.out.txt", ["ch09/9.2/runs"]),
+    ("ch09/9.3/task5.py", [], "ch09/9.3/task5.out.txt", ["ch09/9.3/runs"]),
 ]
 
 
@@ -61,6 +118,7 @@ def main():
             continue
         for c in caches:
             shutil.rmtree(ROOT / S / c, ignore_errors=True)
+            (ROOT / S / c).mkdir(parents=True, exist_ok=True)
         r = subprocess.run([sys.executable, str(ROOT / S / script), *args], cwd=ROOT, env=env, capture_output=True,
                            encoding="utf-8", errors="replace")
         text = r.stdout + (r.stderr if r.returncode else "")
