@@ -19,7 +19,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ТУТ = Path(__file__).resolve().parent
 КОРІНЬ = ТУТ.parents[2]
 P24 = КОРІНЬ / "chapters/ch02/code/p24"
-MODELS = КОРІНЬ / "chapters/ch02/code/p23/models"
+MODELS = КОРІНЬ / "chapters/ch02/code/frozen-uk"
 sys.path.insert(0, str(КОРІНЬ / "tools"))
 from puml_convert import to_tsv  # noqa: E402
 

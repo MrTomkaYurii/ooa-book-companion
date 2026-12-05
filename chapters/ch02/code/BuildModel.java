@@ -1,7 +1,7 @@
-// Підрозділ 2.1. Модель предметної області як екземпляр метамоделі UML (Eclipse UML2 / EMF):
-// побудова, збереження у XMI, валідація обмежень метамоделі та перетворення «модель → текст».
+// Section 2.1. The domain model as an instance of the UML metamodel (Eclipse UML2 / EMF):
+// construction, saving to XMI, validation of metamodel constraints and a model-to-text transformation.
 //
-// Компіляція й запуск: див. run_model.py (класи Eclipse UML2 і EMF із дистрибутива Papyrus).
+// Compile and run: see run_model.py (Eclipse UML2 and EMF classes from the Papyrus distribution).
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -36,7 +36,7 @@ public class BuildModel {
 
     static Association assoc(String name, Type a, String roleA, int la, int ua, boolean composite,
                              Type b, String roleB, int lb, int ub) {
-        // кінець «roleB» належить асоціації і типізований b; composite — ціле на боці a
+        // the "roleB" end is owned by the association and typed by b; composite: the whole is on side a
         Association as = ((org.eclipse.uml2.uml.Class) a).createAssociation(
                 false, composite ? AggregationKind.COMPOSITE_LITERAL : AggregationKind.NONE_LITERAL, roleB, lb, ub, b,
                 false, AggregationKind.NONE_LITERAL, roleA, la, ua);
@@ -49,7 +49,7 @@ public class BuildModel {
         List<String> out = new ArrayList<>();
         for (Diagnostic c : d.getChildren()) {
             if (c.getSeverity() < Diagnostic.WARNING) continue;
-            // замінити внутрішні посилання на об'єкти кваліфікованими іменами елементів моделі
+            // replace internal object references with qualified names of model elements
             String msg = c.getMessage();
             for (Object o : c.getData())
                 if (o instanceof NamedElement ne)
@@ -77,105 +77,105 @@ public class BuildModel {
         INTEGER = (PrimitiveType) lib.getOwnedType("Integer");
         REAL = (PrimitiveType) lib.getOwnedType("Real");
 
-        // ---------- M1: модель предметної області (рівень аналізу) ----------
+        // ---------- M1: domain model (analysis level) ----------
         Model model = UMLFactory.eINSTANCE.createModel();
-        model.setName("ПлатформаДоставки");
+        model.setName("DeliveryPlatform");
         model.createElementImport(STRING);
-        Package dm = model.createNestedPackage("МодельПредметноїОбласті");
+        Package dm = model.createNestedPackage("DomainModel");
 
-        DataType гроші = (DataType) dm.createOwnedType("Гроші", UMLPackage.Literals.DATA_TYPE);
-        attr(гроші, "сума", REAL, 1, 1);
-        attr(гроші, "валюта", STRING, 1, 1);
+        DataType money = (DataType) dm.createOwnedType("Money", UMLPackage.Literals.DATA_TYPE);
+        attr(money, "amount", REAL, 1, 1);
+        attr(money, "currency", STRING, 1, 1);
 
-        Enumeration статус = dm.createOwnedEnumeration("СтатусЗамовлення");
-        for (String l : List.of("створено", "оплачено", "готується", "переданоКурʼєру", "доставлено", "скасовано"))
-            статус.createOwnedLiteral(l);
+        Enumeration status = dm.createOwnedEnumeration("OrderStatus");
+        for (String l : List.of("created", "paid", "preparing", "handedToCourier", "delivered", "cancelled"))
+            status.createOwnedLiteral(l);
 
-        org.eclipse.uml2.uml.Class клієнт = dm.createOwnedClass("Клієнт", false);
-        attr(клієнт, "імʼя", STRING, 1, 1);
-        attr(клієнт, "телефон", STRING, 1, 1);
-        org.eclipse.uml2.uml.Class замовлення = dm.createOwnedClass("Замовлення", false);
-        attr(замовлення, "номер", STRING, 1, 1);
-        attr(замовлення, "статус", статус, 1, 1);
-        Property сума = attr(замовлення, "сума", гроші, 1, 1);
-        сума.setIsDerived(true);
-        сума.setIsReadOnly(true);
-        org.eclipse.uml2.uml.Class позиція = dm.createOwnedClass("ПозиціяЗамовлення", false);
-        attr(позиція, "кількість", INTEGER, 1, 1);
-        attr(позиція, "ціна", гроші, 1, 1);
-        org.eclipse.uml2.uml.Class товар = dm.createOwnedClass("Товар", false);
-        attr(товар, "назва", STRING, 1, 1);
-        attr(товар, "ціна", гроші, 1, 1);
-        org.eclipse.uml2.uml.Class продавець = dm.createOwnedClass("Продавець", false);
-        attr(продавець, "назва", STRING, 1, 1);
-        attr(продавець, "мінімальнаСума", гроші, 0, 1);
+        org.eclipse.uml2.uml.Class customer = dm.createOwnedClass("Customer", false);
+        attr(customer, "name", STRING, 1, 1);
+        attr(customer, "phone", STRING, 1, 1);
+        org.eclipse.uml2.uml.Class order = dm.createOwnedClass("Order", false);
+        attr(order, "number", STRING, 1, 1);
+        attr(order, "status", status, 1, 1);
+        Property total = attr(order, "total", money, 1, 1);
+        total.setIsDerived(true);
+        total.setIsReadOnly(true);
+        org.eclipse.uml2.uml.Class item = dm.createOwnedClass("OrderItem", false);
+        attr(item, "qty", INTEGER, 1, 1);
+        attr(item, "price", money, 1, 1);
+        org.eclipse.uml2.uml.Class product = dm.createOwnedClass("Product", false);
+        attr(product, "name", STRING, 1, 1);
+        attr(product, "price", money, 1, 1);
+        org.eclipse.uml2.uml.Class merchant = dm.createOwnedClass("Merchant", false);
+        attr(merchant, "name", STRING, 1, 1);
+        attr(merchant, "minOrder", money, 0, 1);
 
-        assoc("оформлює", клієнт, "клієнт", 1, 1, false, замовлення, "замовлення", 0, LiteralUnlimitedNatural.UNLIMITED);
-        assoc("розміщене в", продавець, "продавець", 1, 1, false, замовлення, "замовлення", 0, LiteralUnlimitedNatural.UNLIMITED);
-        assoc("містить", замовлення, "замовлення", 1, 1, true, позиція, "позиції", 1, LiteralUnlimitedNatural.UNLIMITED);
-        assoc("стосується", товар, "товар", 1, 1, false, позиція, "позиції", 0, LiteralUnlimitedNatural.UNLIMITED);
-        assoc("пропонує", продавець, "продавець", 1, 1, true, товар, "товари", 0, LiteralUnlimitedNatural.UNLIMITED);
+        assoc("places", customer, "customer", 1, 1, false, order, "order", 0, LiteralUnlimitedNatural.UNLIMITED);
+        assoc("placed at", merchant, "merchant", 1, 1, false, order, "order", 0, LiteralUnlimitedNatural.UNLIMITED);
+        assoc("contains", order, "order", 1, 1, true, item, "items", 1, LiteralUnlimitedNatural.UNLIMITED);
+        assoc("applies", product, "product", 1, 1, false, item, "items", 0, LiteralUnlimitedNatural.UNLIMITED);
+        assoc("offers", merchant, "merchant", 1, 1, true, product, "products", 0, LiteralUnlimitedNatural.UNLIMITED);
 
-        // ---------- валідація коректної моделі ----------
+        // ---------- validation of the correct model ----------
         List<String> ok = validate(model);
-        System.out.println("1. Валідація моделі за обмеженнями метамоделі UML: зауважень " + ok.size());
+        System.out.println("1. Model validation against the UML metamodel constraints: issues " + ok.size());
         ok.forEach(m -> System.out.println("   " + m));
 
-        // ---------- збереження у XMI ----------
+        // ---------- saving to XMI ----------
         Resource res = rs.createResource(URI.createFileURI(outDir + "/platform.uml"));
         res.getContents().add(model);
         RES = res;
         res.save(Map.of(Resource.OPTION_SAVE_ONLY_IF_CHANGED, Resource.OPTION_SAVE_ONLY_IF_CHANGED_MEMORY_BUFFER));
         int count = 0;
         for (Iterator<EObject> it = model.eAllContents(); it.hasNext(); it.next()) count++;
-        System.out.println("2. Збережено XMI: platform.uml; елементів моделі: " + (count + 1));
+        System.out.println("2. XMI saved: platform.uml; model elements: " + (count + 1));
 
-        // ---------- рівні M1 → M2 → M3 ----------
-        System.out.println("3. Метарівні: елемент моделі (M1) → метаклас UML (M2) → метаклас метаметамоделі (M3)");
-        for (EObject e : List.of(замовлення, сума, статус, гроші, замовлення.getOwnedAttribute("номер", null).getType(),
-                (EObject) замовлення.getAssociations().stream().filter(a -> "містить".equals(a.getName())).findFirst().get())) {
+        // ---------- levels M1 → M2 → M3 ----------
+        System.out.println("3. Metalevels: model element (M1) → UML metaclass (M2) → metaclass of the meta-metamodel (M3)");
+        for (EObject e : List.of(order, total, status, money, order.getOwnedAttribute("number", null).getType(),
+                (EObject) order.getAssociations().stream().filter(a -> "contains".equals(a.getName())).findFirst().get())) {
             String n = e instanceof NamedElement ne ? ne.getName() : e.toString();
             System.out.printf("   %-22s → %-16s → %s%n", n, e.eClass().getName(), e.eClass().eClass().getName());
         }
 
-        // ---------- навмисні порушення обмежень метамоделі ----------
-        System.out.println("4. Навмисні порушення та відповідь валідатора:");
-        Property bad1 = attr(позиція, "знижка", INTEGER, 2, 1);                   // нижня межа > верхньої
-        report("кратність [2..1] атрибута ПозиціяЗамовлення.знижка", validate(model));
-        позиція.getOwnedAttributes().remove(bad1);
+        // ---------- deliberate violations of metamodel constraints ----------
+        System.out.println("4. Deliberate violations and the validator's response:");
+        Property bad1 = attr(item, "discount", INTEGER, 2, 1);                   // lower bound > upper
+        report("multiplicity [2..1] of attribute OrderItem.discount", validate(model));
+        item.getOwnedAttributes().remove(bad1);
 
-        Property whole = позиція.getAssociations().stream().filter(a -> "містить".equals(a.getName())).findFirst().get()
-                .getMemberEnd("замовлення", null);
-        whole.setUpper(LiteralUnlimitedNatural.UNLIMITED);                           // частина в кількох цілих
-        report("кінець композиції з боку цілого має кратність [1..*]", validate(model));
+        Property whole = item.getAssociations().stream().filter(a -> "contains".equals(a.getName())).findFirst().get()
+                .getMemberEnd("order", null);
+        whole.setUpper(LiteralUnlimitedNatural.UNLIMITED);                           // a part in several wholes
+        report("composite end on the whole side has multiplicity [1..*]", validate(model));
         whole.setUpper(1);
 
-        Generalization g1 = замовлення.createGeneralization(товар);
-        Generalization g2 = товар.createGeneralization(замовлення);                  // цикл узагальнень
-        report("цикл узагальнень Замовлення ↔ Товар", validate(model));
-        замовлення.getGeneralizations().remove(g1);
-        товар.getGeneralizations().remove(g2);
+        Generalization g1 = order.createGeneralization(product);
+        Generalization g2 = product.createGeneralization(order);                  // generalization cycle
+        report("generalization cycle Order ↔ Product", validate(model));
+        order.getGeneralizations().remove(g1);
+        product.getGeneralizations().remove(g2);
 
-        Property dup = attr(клієнт, "телефон", STRING, 1, 1);                       // дубль імені
-        report("два атрибути «телефон» у класі Клієнт", validate(model));
-        клієнт.getOwnedAttributes().remove(dup);
-        System.out.println("   після вилучення порушень зауважень: " + validate(model).size());
+        Property dup = attr(customer, "phone", STRING, 1, 1);                       // duplicate name
+        report("two attributes 'phone' in class Customer", validate(model));
+        customer.getOwnedAttributes().remove(dup);
+        System.out.println("   issues after removing the violations: " + validate(model).size());
 
-        // ---------- перетворення «модель → текст» ----------
+        // ---------- model-to-text transformation ----------
         String py = toPython(dm);
         try (FileWriter w = new FileWriter(outDir + "/generated_domain.py", StandardCharsets.UTF_8)) { w.write(py); }
-        System.out.println("5. Згенеровано generated_domain.py: рядків " + py.split("\n").length);
+        System.out.println("5. Generated generated_domain.py: lines " + py.split("\n").length);
     }
 
     static void report(String what, List<String> msgs) {
-        System.out.println("   • " + what + ": зауважень " + msgs.size());
+        System.out.println("   • " + what + ": issues " + msgs.size());
         msgs.forEach(m -> System.out.println("       " + m));
     }
 
-    // Перетворення M2T: DataType → frozen dataclass, Enumeration → Enum, Class → dataclass;
-    // кінці асоціацій, що належать асоціації, стають атрибутами на протилежному боці (навігованість — проєктне рішення).
+    // M2T transformation: DataType → frozen dataclass, Enumeration → Enum, Class → dataclass;
+    // association-owned ends become attributes on the opposite side (navigability is a design decision).
     static String toPython(Package p) {
-        StringBuilder sb = new StringBuilder("\"\"\"Згенеровано з platform.uml перетворенням «модель → текст» (підрозділ 2.1).\"\"\"\n"
+        StringBuilder sb = new StringBuilder("\"\"\"Generated from platform.uml by a model-to-text transformation (section 2.1).\"\"\"\n"
                 + "from __future__ import annotations\nfrom dataclasses import dataclass, field\nfrom enum import Enum\n");
         Map<String, String> prim = Map.of("String", "str", "Integer", "int", "Real", "float", "Boolean", "bool");
         for (Type t : p.getOwnedTypes()) {
@@ -192,7 +192,7 @@ public class BuildModel {
             List<String> req = new ArrayList<>(), opt = new ArrayList<>(), derived = new ArrayList<>();
             for (Property a : c.getAttributes()) {
                 String ty = prim.getOrDefault(a.getType().getName(), a.getType().getName());
-                if (a.isDerived()) { derived.add("    # /" + a.getName() + " : " + ty + " — похідний атрибут: реалізувати як метод\n"); continue; }
+                if (a.isDerived()) { derived.add("    # /" + a.getName() + " : " + ty + " — derived attribute: implement as a method\n"); continue; }
                 if (a.getUpper() == 1 && a.getLower() == 1) req.add("    " + a.getName() + ": " + ty + "\n");
                 else if (a.getUpper() == 1) opt.add("    " + a.getName() + ": " + ty + " | None = None\n");
                 else opt.add("    " + a.getName() + ": list[" + ty + "] = field(default_factory=list)\n");
@@ -202,11 +202,11 @@ public class BuildModel {
                     Property other = end.getOtherEnd();
                     if (other.getType() != c || end.getType() == c) continue;
                     String ty = end.getType().getName();
-                    String kind = end.isComposite() || other.isComposite() ? "композиція" : "асоціація";
+                    String kind = end.isComposite() || other.isComposite() ? "composition" : "association";
                     String line = end.getUpper() == 1
                             ? "    " + end.getName() + ": " + ty + (end.getLower() == 0 ? " | None = None" : "")
                             : "    " + end.getName() + ": list[" + ty + "] = field(default_factory=list)";
-                    String s = line + "  # " + kind + " «" + as.getName() + "» [" + end.getLower() + ".."
+                    String s = line + "  # " + kind + " \"" + as.getName() + "\" [" + end.getLower() + ".."
                             + (end.getUpper() < 0 ? "*" : end.getUpper()) + "]\n";
                     if (end.getUpper() == 1 && end.getLower() == 1) req.add(s); else opt.add(s);
                 }

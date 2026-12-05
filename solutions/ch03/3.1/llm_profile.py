@@ -25,5 +25,5 @@ for seed in (1, 2, 3):
     f = Path(tempfile.mkdtemp()) / f"profile_s{seed}.profile.uml"
     f.write_text(code_block(rec["content"]), encoding="utf-8")
     print(f"== прогін {seed} ({rec['eval_count']} токенів)")
-    code, out, err = run([ТУТ / "CheckProfile.java"], [f, ТУТ.parents[2] / "chapters/ch02/code/p24/out/domain_v2.uml"])
+    code, out, err = run([ТУТ / "CheckProfile.java"], [f, ТУТ.parents[2] / "chapters/ch02/code/frozen-uk/domain_v2.uml"])
     print(out if not code else err[-600:])

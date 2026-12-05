@@ -1,26 +1,41 @@
 diff --git a/models/domain.puml b/models/domain.puml
-index 0030202..ed24db2 100644
+index 89662cb..3fda7d2 100644
 --- a/models/domain.puml
 +++ b/models/domain.puml
-@@ -1,3 +1,3 @@
- @startuml domain_v1
--' Модель предметної області, версія 1 (канонічна модель рис. 5.2)
-+' Модель предметної області, версія 2 (вимога В6 і тип транспорту з підрозділу 1.2)
- ' Нотація: UML 2.5.1 (OMG formal/17-12-05), рівень аналізу:
-@@ -37,2 +37,3 @@ class Продавець {
-   адреса : Адреса
-+  мінімальнаСума : Гроші
+@@ -1,5 +1,5 @@
+-@startuml domain_v1
+-' Domain model, version 1 (canonical model of Fig. 5.2)
++@startuml domain_v2
++' Domain model, version 2 (requirement B6 and the transport type from section 1.2)
+ ' Notation: UML 2.5.1 (OMG formal/17-12-05), analysis level:
+ '   no operations or visibility are shown, navigability is not specified.
+ skinparam monochrome true
+@@ -35,6 +35,7 @@ class Product {
+ class Merchant {
+   name : String
+   address : Address
++  minOrder : Money
  }
-@@ -50,3 +51,3 @@ class Курʼєр {
-   імʼя : String
--  транспорт : String
-+  транспорт : Транспорт
+ class Payment {
+   total : Money
+@@ -48,7 +49,7 @@ class Delivery {
  }
-@@ -62,2 +63,7 @@ enum СтатусЗамовлення <<enumeration>> {
+ class Courier {
+   name : String
+-  transport : String
++  transport : VehicleType
  }
-+enum Транспорт <<enumeration>> {
-+  пішки
-+  велосипед
-+  автомобіль
+ 
+ package "Value types" {
+@@ -60,6 +61,11 @@ enum OrderStatus <<enumeration>> {
+   delivered
+   cancelled
+ }
++enum VehicleType <<enumeration>> {
++  foot
++  bicycle
++  car
 +}
- enum СпосібОплати <<enumeration>> {
+ enum PaymentMethod <<enumeration>> {
+   card
+   cash

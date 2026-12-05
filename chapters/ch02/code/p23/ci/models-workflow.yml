@@ -1,4 +1,4 @@
-# Шаблон робочого процесу GitHub Actions: .github/workflows/models.yml
+# GitHub Actions workflow template: .github/workflows/models.yml
 name: models
 on:
   pull_request:
@@ -12,11 +12,11 @@ jobs:
         with: {distribution: temurin, java-version: "21"}
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
-      - name: Тести коду
+      - name: Code tests
         run: python -m unittest -v test_order
-      - name: Перевірка моделей
+      - name: Model check
         run: python tools/model_ci.py .
-      - name: Звіт про зміни моделі
+      - name: Model change report
         if: always()
         run: python tools/model_diff.py models/domain_v1.puml models/domain_v2.puml >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4

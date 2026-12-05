@@ -1,41 +1,41 @@
 @startuml fig2_14_pipeline
-' Рис. 2.14 — Конвеєр перевірки моделей як коду (tools/model_ci.py)
+' Fig. 2.14 — Models-as-code verification pipeline (tools/model_ci.py)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
 
 start
-:Запит на злиття
-(зміни моделей і коду);
+:Merge request
+(model and code changes);
 fork
-  :1. Синтаксис діаграм
+  :1. Diagram syntax
   (PlantUML -checkonly);
 fork again
-  :2. Правила моделі аналізу
-  А1–А5;
+  :2. Analysis model rules
+  A1–A5;
 fork again
-  :3. Семантичні зміни моделі
-  відносно базової версії;
+  :3. Semantic model changes
+  relative to the baseline;
 fork again
-  :4. Автомати станів ↔
-  таблиці переходів у коді;
+  :4. State machines ↔
+  transition tables in code;
 fork again
-  :Модульні тести коду;
+  :Code unit tests;
 end fork
-if (Усі перевірки пройдено\nі немає несумісних змін?) then (так)
-  :5. Рендеринг SVG
-  і публікація документації;
-  :Рецензування людиною
-  (зміст моделі, звіт про зміни);
-  if (Рецензент схвалив?) then (так)
-    :Злиття в основну гілку;
+if (All checks passed\nand no breaking changes?) then (yes)
+  :5. SVG rendering
+  and documentation publishing;
+  :Human review
+  (model content, change report);
+  if (Reviewer approved?) then (yes)
+    :Merge into the main branch;
     stop
-  else (ні)
+  else (no)
   endif
-else (ні)
+else (no)
 endif
-:Злиття заблоковано:
-звіт автору;
+:Merge blocked:
+report to the author;
 stop
 @enduml

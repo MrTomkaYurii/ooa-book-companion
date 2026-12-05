@@ -1,7 +1,7 @@
-// Підрозділ 2.4. Семантичне порівняння двох XMI-моделей засобами EMF Compare (з дистрибутива Papyrus).
-// EMF Compare зіставляє елементи за ідентифікаторами xmi:id, а за їх відсутності чи розбіжності — за вмістом.
+// Section 2.4. Semantic comparison of two XMI models with EMF Compare (from the Papyrus distribution).
+// EMF Compare matches elements by xmi:id and, if absent or different, by content.
 //
-// Використання: java XmiCompare <стара.uml> <нова.uml>
+// Usage: java XmiCompare <old.uml> <new.uml>
 import java.nio.file.Path;
 import java.util.Map;
 import java.util.TreeMap;
@@ -29,7 +29,7 @@ public class XmiCompare {
         Map<String, Integer> kinds = new TreeMap<>();
         for (Diff d : c.getDifferences())
             kinds.merge(d.getKind().getName() + " " + d.eClass().getName(), 1, Integer::sum);
-        System.out.printf("EMF Compare: %s → %s: відмінностей %d%n", Path.of(args[0]).getFileName(),
+        System.out.printf("EMF Compare: %s → %s: differences %d%n", Path.of(args[0]).getFileName(),
                 Path.of(args[1]).getFileName(), c.getDifferences().size());
         kinds.forEach((k, v) -> System.out.printf("   %-34s %d%n", k, v));
     }

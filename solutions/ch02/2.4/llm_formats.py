@@ -27,7 +27,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 from puml_convert import elements  # noqa: E402
 
 RUNS = ТУТ / "runs"
-GOLD = elements(КОРІНЬ / "chapters/ch02/code/p23/models/domain_v2.puml")
+GOLD = elements(КОРІНЬ / "chapters/ch02/code/frozen-uk/domain_v2.puml")
 TOOLS = Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools" / "vendor"))
 LLM, OLLAMA = "qwen3:14b", "http://localhost:11434/api/chat"
 FORMATS = {

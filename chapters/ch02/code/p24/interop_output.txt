@@ -1,30 +1,30 @@
-== Версія v1: PlantUML → XMI (Eclipse UML2) → PlantUML
-1. Побудовано модель UML2: класифікаторів 13, атрибутів 26, літералів 9, асоціацій 8
-2. Валідація за обмеженнями метамоделі UML: зауважень 0
-3. Збережено XMI: domain_v1.uml, рядків 238
-4. Прочитано XMI: елементів моделі 158; зворотне перетворення → domain_v1_roundtrip.puml
-5. Семантичні відмінності «оригінал → зворотне перетворення»: 0
-== Версія v2: PlantUML → XMI (Eclipse UML2) → PlantUML
-1. Побудовано модель UML2: класифікаторів 14, атрибутів 27, літералів 12, асоціацій 8
-2. Валідація за обмеженнями метамоделі UML: зауважень 0
-3. Збережено XMI: domain_v2.uml, рядків 246
-4. Прочитано XMI: елементів моделі 165; зворотне перетворення → domain_v2_roundtrip.puml
-5. Семантичні відмінності «оригінал → зворотне перетворення»: 0
-== Інкрементне редагування XMI: 3 зміни; зауважень валідації 0
-== EMF Compare: domain_v1.uml → domain_v2_incremental.uml: відмінностей 12
+== Version v1: PlantUML → XMI (Eclipse UML2) → PlantUML
+1. UML2 model built: classifiers 13, attributes 26, literals 9, associations 8
+2. Validation against the UML metamodel constraints: issues 0
+3. XMI saved: domain_v1.uml, lines 238
+4. XMI read: model elements 158; reverse transformation → domain_v1_roundtrip.puml
+5. Semantic differences 'original → reverse transformation': 0
+== Version v2: PlantUML → XMI (Eclipse UML2) → PlantUML
+1. UML2 model built: classifiers 14, attributes 27, literals 12, associations 8
+2. Validation against the UML metamodel constraints: issues 0
+3. XMI saved: domain_v2.uml, lines 246
+4. XMI read: model elements 165; reverse transformation → domain_v2_roundtrip.puml
+5. Semantic differences 'original → reverse transformation': 0
+== Incremental XMI editing: 3 changes; validation issues 0
+== EMF Compare: domain_v1.uml → domain_v2_incremental.uml: differences 12
    ADD ReferenceChange                10
    CHANGE ReferenceChange             2
-== EMF Compare: domain_v1.uml → domain_v2.uml: відмінностей 493
+== EMF Compare: domain_v1.uml → domain_v2.uml: differences 493
    ADD ReferenceChange                192
    ADD ResourceAttachmentChange       1
    CHANGE ReferenceChange             117
    DELETE ReferenceChange             182
    DELETE ResourceAttachmentChange    1
-== Розмір форматів і локальність змін v1 → v2
-Формат         рядків v1  байтів v1 рядків v2  змінено рядків
-PlantUML              97       2958       103              12
-Mermaid               75       2218        82               9
-XMI (UML2)           238      20076       246             470
-XMI (редаг.)         238      20076       246              12
-== Рендеринг версії 2 (секунд, один запуск)
-PlantUML: 0.7; Mermaid CLI: 2.0
+== Format size and locality of changes v1 → v2
+Format          lines v1   bytes v1  lines v2   changed lines
+PlantUML              97       1977       103              12
+Mermaid               75       1483        82               9
+XMI (UML2)           238      19374       246             470
+XMI (edited)         238      19374       246              12
+== Rendering of version 2 (seconds, single run)
+PlantUML: 0.7; Mermaid CLI: 0.6

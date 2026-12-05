@@ -1,5 +1,5 @@
 """Завдання 2.1-4. Порівняння полів класів: generated_uc1.py (ToPythonIds) ↔ uc1.py (п. 1.4.4, версія v2)
-і, для контролю, вихідна трансформація toPython (chapters/ch02/code/generated_domain.py).
+і, для контролю, вихідна трансформація toPython (chapters/ch02/code/frozen-uk/generated_domain.py).
 
   python solutions/ch02/2.1/compare_uc1.py
 """
@@ -29,7 +29,7 @@ def поля(шлях: Path) -> dict[str, list[str]]:
 
 ген = поля(ТУТ / "generated_uc1.py")
 код = поля(КОРІНЬ / "chapters/ch01/code/p14/v2/uc1.py")
-стар = поля(КОРІНЬ / "chapters/ch02/code/generated_domain.py")
+стар = поля(КОРІНЬ / "chapters/ch02/code/frozen-uk/generated_domain.py")
 print(f"{'Клас':<20} {'ToPythonIds':<52} {'uc1.py':<52} збіг")
 for клас in ("Замовлення", "ПозиціяЗамовлення", "Товар", "Продавець", "Гроші", "Клієнт"):
     g, k = ген.get(клас, []), код.get(клас)

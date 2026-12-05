@@ -1,5 +1,5 @@
 @startuml fig2_2_metalevels
-' Рис. 2.2 — Чотирирівнева архітектура метамоделювання OMG на прикладі наскрізного кейсу.
+' Fig. 2.2 — OMG four-layer metamodeling architecture applied to the running case.
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -8,24 +8,24 @@ skinparam nodesep 30
 skinparam ranksep 45
 skinparam rectangleBorderThickness 1
 
-rectangle "**M3 — метаметамодель (MOF; в EMF — Ecore)**" as M3 {
+rectangle "**M3 — meta-metamodel (MOF; Ecore in EMF)**" as M3 {
   rectangle "Class (EClass)" as M3C
   rectangle "Property (EStructuralFeature)" as M3P
 }
-rectangle "**M2 — метамодель (UML 2.5.1)**" as M2 {
+rectangle "**M2 — metamodel (UML 2.5.1)**" as M2 {
   rectangle "Class" as M2C
   rectangle "Property" as M2P
   rectangle "Association" as M2A
   rectangle "DataType" as M2D
 }
-rectangle "**M1 — модель (модель предметної області)**" as M1 {
-  rectangle "Замовлення" as M1C
-  rectangle "Замовлення::номер : String" as M1P
-  rectangle "«містить»: Замовлення *— ПозиціяЗамовлення (композиція)" as M1A
-  rectangle "Гроші" as M1D
+rectangle "**M1 — model (domain model)**" as M1 {
+  rectangle "Order" as M1C
+  rectangle "Order::number : String" as M1P
+  rectangle "«contains»: Order *— OrderItem (composition)" as M1A
+  rectangle "Money" as M1D
 }
-rectangle "**M0 — обʼєкти реального світу / системи під час виконання**" as M0 {
-  rectangle "замовлення № 1024\n(борщ × 2, пампушки × 1)" as M0O
+rectangle "**M0 — real-world objects / the running system**" as M0 {
+  rectangle "order No. 1024\n(borshch × 2, pampushky × 1)" as M0O
 }
 
 M2C -up-> M3C : <<instanceOf>>

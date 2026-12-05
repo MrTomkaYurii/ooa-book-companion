@@ -1,5 +1,5 @@
 @startuml fig2_1_model_features
-' Рис. 2.1 — Три ознаки моделі за Г. Стаховяком на прикладі моделі предметної області.
+' Fig. 2.1 — H. Stachowiak's three features of a model, illustrated with a domain model.
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -7,12 +7,12 @@ skinparam defaultFontSize 14
 skinparam nodesep 50
 skinparam ranksep 50
 
-rectangle "**Оригінал**\nдіяльність платформи доставки:\nклієнти, кухні, курʼєри, гроші,\nдзвінки, адреси, затримки, погода…" as O
-rectangle "**Модель**\nдіаграма класів предметної області:\nКлієнт, Замовлення, ПозиціяЗамовлення,\nТовар, Продавець, Гроші, СтатусЗамовлення" as M
-rectangle "**Субʼєкт і мета (прагматика)**\nаналітик і експерт предметної області;\nузгодити поняття для прецедентів UC1–UC5;\nдіє до кінця ітерації" as P
-rectangle "**Відкинуті атрибути (редукція)**\nколір упаковки, погода, настрій курʼєра,\nідентифікатори бази даних, сервери" as R
+rectangle "**Original**\nthe delivery platform at work:\ncustomers, kitchens, couriers, money,\ncalls, addresses, delays, weather…" as O
+rectangle "**Model**\ndomain class diagram:\nCustomer, Order, OrderItem,\nProduct, Merchant, Money, OrderStatus" as M
+rectangle "**Subject and purpose (pragmatics)**\nanalyst and domain expert;\nagree on concepts for use cases UC1–UC5;\nvalid until the end of the iteration" as P
+rectangle "**Discarded attributes (reduction)**\npackaging colour, weather, courier's mood,\ndatabase identifiers, servers" as R
 
-O -right-> M : (1) відображення:\nкожен елемент моделі\nмає прообраз
-O -down-> R : (2) редукція:\nне все потрапляє в модель
-P -up-> M : (3) прагматика:\nдля кого, навіщо, на який час
+O -right-> M : (1) mapping:\nevery model element\nhas an original
+O -down-> R : (2) reduction:\nnot everything gets into the model
+P -up-> M : (3) pragmatics:\nfor whom, why, for how long
 @enduml

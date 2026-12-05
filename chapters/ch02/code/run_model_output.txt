@@ -1,25 +1,25 @@
-1. Валідація моделі за обмеженнями метамоделі UML: зауважень 0
-2. Збережено XMI: platform.uml; елементів моделі: 90
-3. Метарівні: елемент моделі (M1) → метаклас UML (M2) → метаклас метаметамоделі (M3)
-   Замовлення             → Class            → EClass
-   сума                   → Property         → EClass
-   СтатусЗамовлення       → Enumeration      → EClass
-   Гроші                  → DataType         → EClass
-   String                 → PrimitiveType    → EClass
-   містить                → Association      → EClass
-4. Навмисні порушення та відповідь валідатора:
-   • кратність [2..1] атрибута ПозиціяЗамовлення.знижка: зауважень 1
-       The upper bound of multiplicity element «ПлатформаДоставки::МодельПредметноїОбласті::ПозиціяЗамовлення::знижка» is not greater than or equal to its lower bound.
-   • кінець композиції з боку цілого має кратність [1..*]: зауважень 1
-       The multiplicity of composite aggregation «ПлатформаДоставки::МодельПредметноїОбласті::містить::замовлення» has an upper bound greater than 1.
-   • цикл узагальнень Замовлення ↔ Товар: зауважень 2
-       Classifier «ПлатформаДоставки::МодельПредметноїОбласті::Замовлення» is both a transitively general and transitively specific classifier of the same classifier.
-       Classifier «ПлатформаДоставки::МодельПредметноїОбласті::Товар» is both a transitively general and transitively specific classifier of the same classifier.
-   • два атрибути «телефон» у класі Клієнт: зауважень 3
-       Named element «ПлатформаДоставки::МодельПредметноїОбласті::Клієнт::телефон» is not distinguishable from all other members of namespace «ПлатформаДоставки::МодельПредметноїОбласті::Клієнт».
-       Named element «ПлатформаДоставки::МодельПредметноїОбласті::Клієнт::телефон» is not distinguishable from all other members of namespace «ПлатформаДоставки::МодельПредметноїОбласті::Клієнт».
-       Not all the members of namespace «ПлатформаДоставки::МодельПредметноїОбласті::Клієнт» are distinguishable within it.
-   після вилучення порушень зауважень: 0
-5. Згенеровано generated_domain.py: рядків 60
+1. Model validation against the UML metamodel constraints: issues 0
+2. XMI saved: platform.uml; model elements: 90
+3. Metalevels: model element (M1) → UML metaclass (M2) → metaclass of the meta-metamodel (M3)
+   Order                  → Class            → EClass
+   total                  → Property         → EClass
+   OrderStatus            → Enumeration      → EClass
+   Money                  → DataType         → EClass
+   String                 → PrimitiveType    → EClass
+   contains               → Association      → EClass
+4. Deliberate violations and the validator's response:
+   • multiplicity [2..1] of attribute OrderItem.discount: issues 1
+       The upper bound of multiplicity element «DeliveryPlatform::DomainModel::OrderItem::discount» is not greater than or equal to its lower bound.
+   • composite end on the whole side has multiplicity [1..*]: issues 1
+       The multiplicity of composite aggregation «DeliveryPlatform::DomainModel::contains::order» has an upper bound greater than 1.
+   • generalization cycle Order ↔ Product: issues 2
+       Classifier «DeliveryPlatform::DomainModel::Order» is both a transitively general and transitively specific classifier of the same classifier.
+       Classifier «DeliveryPlatform::DomainModel::Product» is both a transitively general and transitively specific classifier of the same classifier.
+   • two attributes 'phone' in class Customer: issues 3
+       Named element «DeliveryPlatform::DomainModel::Customer::phone» is not distinguishable from all other members of namespace «DeliveryPlatform::DomainModel::Customer».
+       Named element «DeliveryPlatform::DomainModel::Customer::phone» is not distinguishable from all other members of namespace «DeliveryPlatform::DomainModel::Customer».
+       Not all the members of namespace «DeliveryPlatform::DomainModel::Customer» are distinguishable within it.
+   issues after removing the violations: 0
+5. Generated generated_domain.py: lines 60
 
-6. M0: створено об'єкти за згенерованими класами: замовлення 1024, позицій 1, статус створено
+6. M0: objects created from the generated classes: order 1024, items 1, status created

@@ -16,7 +16,7 @@ The running case is a food ordering and delivery platform. Its domain model evol
 
 Identifiers in code and models (`Замовлення` = Order, `Гроші` = Money, `Оплата` = Payment, …) are kept in Ukrainian on both branches so that they match the listings in the book. The same applies to **code comments, tool output, scenario files, use case specifications, ADRs and other files that the tools read**: translating them would break the match with the book or the parsers.
 
-**Translation in progress.** The code is being translated into English; inputs of the LLM experiments stay Ukrainian so that the recorded runs (`runs/` folders) are scored as in the book: the runs themselves, the reference models and the checker variants used to score them. Frozen copies of checkers that have an English version are in `frozen-uk/` folders (so far `tools/frozen-uk/`).
+**Translation in progress.** The code is being translated into English; inputs of the LLM experiments stay Ukrainian so that the recorded runs (`runs/` folders) are scored as in the book: the runs themselves, the reference models and the checker variants used to score them. Frozen copies of checkers that have an English version are in `frozen-uk/` folders (`tools/frozen-uk/` and `chapters/ch02/code/frozen-uk/`, the Ukrainian chapter 2 models that later chapters and solutions still use). Chapter 2 code, models and figure sources are translated, except the corpus statistics, modeling profile and tool-criteria files read by shared tools that are not yet translated.
 
 ## Layout
 

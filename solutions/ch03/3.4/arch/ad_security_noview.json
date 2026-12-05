@@ -133,7 +133,7 @@
     {
       "назва": "В1 контейнери ↔ обмежені контексти",
       "вид": "елементи",
-      "джерело": "../../../../chapters/ch02/code/p23/models/contexts.puml",
+      "джерело": "../../../../chapters/ch02/code/frozen-uk/contexts.puml",
       "відбір": {
         "regex": "^component\\s+\"([^\"]+)\""
       },

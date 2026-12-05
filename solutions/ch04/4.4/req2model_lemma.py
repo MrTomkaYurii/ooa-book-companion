@@ -50,7 +50,7 @@ def run(kind, normalizer):
         r2m.stem = ORIGINAL_STEM
     P43 = ROOT / "chapters/ch04/code/p43"
     args = [kind, P43 / "requirements_v4.json", P43 / "uc_specs_v2.md", P43 / "stories_v2.feature",
-            ROOT / "chapters/ch02/code/p23/models/domain_v2.puml", P43 / "order_states_v4.puml",
+            ROOT / "chapters/ch02/code/frozen-uk/domain_v2.puml", P43 / "order_states_v4.puml",
             P43 / "uc_v3_client.puml", P43 / "uc_v3_seller_courier.puml"]
     old = sys.argv
     sys.argv = ["req2model.py", *map(str, args)]
