@@ -11,10 +11,10 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(HERE))
 sys.stdout.reconfigure(encoding="utf-8")
-import hsm  # noqa: E402
+import hsm_uk as hsm  # noqa: E402
 from pssm_run import PssmRun  # noqa: E402
 
-P63 = ROOT / "chapters/ch06/code/p63"
+P63 = ROOT / "chapters/ch06/code/p63-uk"
 MODELS = {"v6": P63 / "order_states_v6.puml", "варіант A": HERE / "order_states_join_a.puml",
           "варіант B": HERE / "order_states_join_b.puml"}
 
@@ -63,7 +63,7 @@ for label, path in MODELS.items():
 print("===== hsm diff v6 ↔ варіанти з виправленим вибором переходів")
 original, hsm.Run = hsm.Run, PssmRun
 for label in ("варіант A", "варіант B"):
-    sys.argv = ["hsm.py", "diff", str(MODELS["v6"]), str(MODELS[label]), *map(str, sorted(P63.glob("ш*.json"))),
+    sys.argv = ["hsm_uk.py", "diff", str(MODELS["v6"]), str(MODELS[label]), *map(str, sorted(P63.glob("ш*.json"))),
                 "--model", str(ROOT / "chapters/ch06/code/p62-uk/domain_v5.puml")]
     print(f"-- {label}")
     try:

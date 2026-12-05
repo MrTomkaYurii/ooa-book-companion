@@ -1,0 +1,28 @@
+{
+ "title": "Cancellation while cooking (UC5 2b)",
+ "context": {
+  "paymentMethod": "card"
+ },
+ "events": [
+  [
+   0,
+   "place"
+  ],
+  [
+   2,
+   "paymentConfirmed"
+  ],
+  [
+   5,
+   "merchantAccepted"
+  ],
+  [
+   6,
+   "acceptAssignment"
+  ],
+  [
+   12,
+   "cancel"
+  ]
+ ]
+}

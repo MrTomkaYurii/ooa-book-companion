@@ -1,0 +1,17 @@
+{
+ "title": "The merchant accepts an unpaid online order",
+ "context": {
+  "paymentMethod": "card"
+ },
+ "events": [
+  [
+   0,
+   "place"
+  ],
+  [
+   3,
+   "merchantAccepted"
+  ]
+ ],
+ "end": 20
+}

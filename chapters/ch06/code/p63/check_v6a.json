@@ -1,154 +1,154 @@
 {
- "помилок": 6,
- "попереджень": 3,
- "за_правилами": {
-  "СА1": 1,
-  "СА2": 3,
-  "СА4": 1,
-  "СА6": 1,
-  "СА7": 2,
-  "СА8": 1
+ "errors": 6,
+ "warnings": 3,
+ "by_rule": {
+  "SM1": 1,
+  "SM2": 3,
+  "SM4": 1,
+  "SM6": 1,
+  "SM7": 2,
+  "SM8": 1
  },
- "станів": 12,
- "переходів": 16,
- "матриця": {
-  "створено": {
-   "курʼєрЗабрав": "відкинуто",
-   "платіжПідтверджено": "перехід",
-   "прийнятиПризначення": "відкинуто",
-   "продавецьПрийняв": "перехід",
-   "підтвердитиДоставку": "відкинуто",
-   "скасувати": "перехід (ДоПриготування)"
+ "states": 12,
+ "transitions": 16,
+ "matrix": {
+  "created": {
+   "acceptAssignment": "discarded",
+   "cancel": "transition (BeforeCooking)",
+   "confirmDelivery": "discarded",
+   "courierPickedUp": "discarded",
+   "merchantAccepted": "transition",
+   "paymentConfirmed": "transition"
   },
-  "оплачено": {
-   "курʼєрЗабрав": "відкинуто",
-   "платіжПідтверджено": "відкинуто",
-   "прийнятиПризначення": "відкинуто",
-   "продавецьПрийняв": "перехід",
-   "підтвердитиДоставку": "відкинуто",
-   "скасувати": "перехід"
+  "paid": {
+   "acceptAssignment": "discarded",
+   "cancel": "transition",
+   "confirmDelivery": "discarded",
+   "courierPickedUp": "discarded",
+   "merchantAccepted": "transition",
+   "paymentConfirmed": "discarded"
   },
-  "очікуєОплати": {
-   "курʼєрЗабрав": "відкинуто",
-   "платіжПідтверджено": "відкинуто",
-   "прийнятиПризначення": "відкинуто",
-   "продавецьПрийняв": "відкинуто",
-   "підтвердитиДоставку": "відкинуто",
-   "скасувати": "перехід (ДоПриготування)"
+  "awaitingPayment": {
+   "acceptAssignment": "discarded",
+   "cancel": "transition (BeforeCooking)",
+   "confirmDelivery": "discarded",
+   "courierPickedUp": "discarded",
+   "merchantAccepted": "discarded",
+   "paymentConfirmed": "discarded"
   },
-  "скасовано": {
-   "курʼєрЗабрав": "відкинуто",
-   "платіжПідтверджено": "відкинуто",
-   "прийнятиПризначення": "відкинуто",
-   "продавецьПрийняв": "відкинуто",
-   "підтвердитиДоставку": "відкинуто",
-   "скасувати": "відкинуто"
+  "cancelled": {
+   "acceptAssignment": "discarded",
+   "cancel": "discarded",
+   "confirmDelivery": "discarded",
+   "courierPickedUp": "discarded",
+   "merchantAccepted": "discarded",
+   "paymentConfirmed": "discarded"
   },
-  "готується": {
-   "курʼєрЗабрав": "перехід",
-   "платіжПідтверджено": "відкинуто",
-   "прийнятиПризначення": "відкинуто",
-   "продавецьПрийняв": "відкинуто",
-   "підтвердитиДоставку": "відкинуто",
-   "скасувати": "перехід (Виконання)"
+  "preparing": {
+   "acceptAssignment": "discarded",
+   "cancel": "transition (Execution)",
+   "confirmDelivery": "discarded",
+   "courierPickedUp": "transition",
+   "merchantAccepted": "discarded",
+   "paymentConfirmed": "discarded"
   },
-  "готово": {
-   "курʼєрЗабрав": "перехід (Виконання)",
-   "платіжПідтверджено": "відкинуто",
-   "прийнятиПризначення": "відкинуто",
-   "продавецьПрийняв": "відкинуто",
-   "підтвердитиДоставку": "відкинуто",
-   "скасувати": "перехід (Виконання)"
+  "ready": {
+   "acceptAssignment": "discarded",
+   "cancel": "transition (Execution)",
+   "confirmDelivery": "discarded",
+   "courierPickedUp": "transition (Execution)",
+   "merchantAccepted": "discarded",
+   "paymentConfirmed": "discarded"
   },
-  "переданоКурʼєру": {
-   "курʼєрЗабрав": "перехід (Виконання)",
-   "платіжПідтверджено": "відкинуто",
-   "прийнятиПризначення": "відкинуто",
-   "продавецьПрийняв": "відкинуто",
-   "підтвердитиДоставку": "перехід",
-   "скасувати": "перехід (Виконання)"
+  "handedToCourier": {
+   "acceptAssignment": "discarded",
+   "cancel": "transition (Execution)",
+   "confirmDelivery": "transition",
+   "courierPickedUp": "transition (Execution)",
+   "merchantAccepted": "discarded",
+   "paymentConfirmed": "discarded"
   },
-  "пошукКурʼєра": {
-   "курʼєрЗабрав": "перехід (Виконання)",
-   "платіжПідтверджено": "відкинуто",
-   "прийнятиПризначення": "перехід",
-   "продавецьПрийняв": "відкинуто",
-   "підтвердитиДоставку": "відкинуто",
-   "скасувати": "перехід (Виконання)"
+  "courierSearch": {
+   "acceptAssignment": "transition",
+   "cancel": "transition (Execution)",
+   "confirmDelivery": "discarded",
+   "courierPickedUp": "transition (Execution)",
+   "merchantAccepted": "discarded",
+   "paymentConfirmed": "discarded"
   },
-  "курʼєрПризначений": {
-   "курʼєрЗабрав": "перехід (Виконання)",
-   "платіжПідтверджено": "відкинуто",
-   "прийнятиПризначення": "відкинуто",
-   "продавецьПрийняв": "відкинуто",
-   "підтвердитиДоставку": "відкинуто",
-   "скасувати": "перехід (Виконання)"
+  "courierAssigned": {
+   "acceptAssignment": "discarded",
+   "cancel": "transition (Execution)",
+   "confirmDelivery": "discarded",
+   "courierPickedUp": "transition (Execution)",
+   "merchantAccepted": "discarded",
+   "paymentConfirmed": "discarded"
   },
-  "доставлено": {
-   "курʼєрЗабрав": "відкинуто",
-   "платіжПідтверджено": "відкинуто",
-   "прийнятиПризначення": "відкинуто",
-   "продавецьПрийняв": "відкинуто",
-   "підтвердитиДоставку": "відкинуто",
-   "скасувати": "відкинуто"
+  "delivered": {
+   "acceptAssignment": "discarded",
+   "cancel": "discarded",
+   "confirmDelivery": "discarded",
+   "courierPickedUp": "discarded",
+   "merchantAccepted": "discarded",
+   "paymentConfirmed": "discarded"
   }
  },
- "зауваження": [
+ "findings": [
   {
-   "правило": "СА1",
-   "рядок": 30,
-   "серйозність": "помилка",
-   "опис": "регіон Виконання.2: немає початкового псевдостану — вхід у регіон за замовчуванням не визначений"
+   "rule": "SM1",
+   "line": 30,
+   "severity": "error",
+   "message": "region Execution.2: no initial pseudostate — default entry into the region is undefined"
   },
   {
-   "правило": "СА2",
-   "рядок": 12,
-   "серйозність": "помилка",
-   "опис": "стан «очікуєОплати» недосяжний з початкового стану"
+   "rule": "SM2",
+   "line": 12,
+   "severity": "error",
+   "message": "state \"awaitingPayment\" is unreachable from the initial state"
   },
   {
-   "правило": "СА2",
-   "рядок": 30,
-   "серйозність": "помилка",
-   "опис": "стан «пошукКурʼєра» недосяжний з початкового стану"
+   "rule": "SM2",
+   "line": 30,
+   "severity": "error",
+   "message": "state \"courierSearch\" is unreachable from the initial state"
   },
   {
-   "правило": "СА2",
-   "рядок": 31,
-   "серйозність": "помилка",
-   "опис": "стан «курʼєрПризначений» недосяжний з початкового стану"
+   "rule": "SM2",
+   "line": 31,
+   "severity": "error",
+   "message": "state \"courierAssigned\" is unreachable from the initial state"
   },
   {
-   "правило": "СА4",
-   "рядок": 18,
-   "серйозність": "помилка",
-   "опис": "переходи з «оплачено» за «скасувати» (рядки 17, 18) не мають взаємовиключних умов — недетермінованість"
+   "rule": "SM4",
+   "line": 18,
+   "severity": "error",
+   "message": "transitions from \"paid\" on \"cancel\" (lines 17, 18) have no mutually exclusive guards — non-determinism"
   },
   {
-   "правило": "СА6",
-   "рядок": 24,
-   "серйозність": "попередження",
-   "опис": "стан «готується» і відкладає «курʼєрЗабрав», і має перехід за нею — відкладення ніколи не застосується"
+   "rule": "SM6",
+   "line": 24,
+   "severity": "warning",
+   "message": "state \"preparing\" both defers \"courierPickedUp\" and has a transition on it — the deferral will never apply"
   },
   {
-   "правило": "СА7",
-   "рядок": 24,
-   "серйозність": "попередження",
-   "опис": "«готується»: do/приготування із переходом завершення — стан не завершиться, доки діяльність не закінчиться; зовнішні події не прискорять перехід"
+   "rule": "SM7",
+   "line": 24,
+   "severity": "warning",
+   "message": "\"preparing\": do/cooking with a completion transition — the state will not complete until the activity ends; external events will not speed up the transition"
   },
   {
-   "правило": "СА7",
-   "рядок": 24,
-   "серйозність": "попередження",
-   "опис": "«готується»: do/приготування переривається подіями курʼєрЗабрав — перевірте, чи допустиме переривання"
+   "rule": "SM7",
+   "line": 24,
+   "severity": "warning",
+   "message": "\"preparing\": do/cooking is interrupted by events courierPickedUp — check whether the interruption is acceptable"
   },
   {
-   "правило": "СА8",
-   "рядок": 0,
-   "серйозність": "помилка",
-   "опис": "контракт позначитиГотовим дозволяє «продавецьПозначивГотовим» у стані «готується», а автомат її відкидає"
+   "rule": "SM8",
+   "line": 0,
+   "severity": "error",
+   "message": "contract markReady allows \"merchantMarkedReady\" in state \"preparing\", but the state machine discards it"
   }
  ],
- "оброблено_пар": 18,
- "усього_пар": 60
+ "handled_pairs": 18,
+ "total_pairs": 60
 }

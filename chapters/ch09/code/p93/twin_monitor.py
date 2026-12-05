@@ -22,9 +22,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 BOOK = HERE.parents[2]
 sys.path.insert(0, str(BOOK.parent / "tools"))
-from hsm import Machine, Run  # noqa: E402
+from hsm_uk import Machine, Run  # noqa: E402
 
-SM = BOOK / "ch06/code/p63/order_states_v6.puml"
+SM = BOOK / "ch06/code/p63-uk/order_states_v6.puml"
 OUT = HERE / "out"
 DEFER_LIMIT, SLA = 10, 90  # хв
 

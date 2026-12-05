@@ -1,47 +1,47 @@
 @startuml order_states_v6
-' Автомат станів Замовлення, версія 6 (підрозділ 6.3): ієрархічна перебудова плоского автомата v5.
-' ДоПриготування — складений стан зі спільним переходом скасування клієнтом (UC5);
-' Виконання — складений стан з двома ортогональними регіонами: «Кухня» (UC6, UC7) і «Курʼєр» (UC3),
-'   бо призначення курʼєра — окрема подія від курʼєра (контракти прийнятиПризначення / відхилитиПризначення, 6.2);
-' курʼєрЗабрав дозволено лише в конфігурації {готово, курʼєрПризначений}; у «готується» подія відкладається (СВ-09).
+' Order state machine, version 6 (section 6.3): a hierarchical restructuring of the flat machine v5.
+' BeforeCooking is a composite state with a common cancellation transition of the customer (UC5);
+' Execution is a composite state with two orthogonal regions: "Kitchen" (UC6, UC7) and "Courier" (UC3),
+'   because the courier assignment is a separate event from the courier (contracts acceptAssignment / rejectAssignment, 6.2);
+' courierPickedUp is allowed only in the configuration {ready, courierAssigned}; in "preparing" the event is deferred (SR-09).
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
 
-[*] --> створено : оформити
+[*] --> created : place
 
-state ДоПриготування {
-  state створено : entry / зарезервуватиТовари
-  state оплачено : entry / повідомитиПродавця
-  [*] --> створено
-  створено --> оплачено : платіжПідтверджено
+state BeforeCooking {
+  state created : entry / reserveProducts
+  state paid : entry / notifyMerchant
+  [*] --> created
+  created --> paid : paymentConfirmed
 }
-ДоПриготування --> скасовано : скасувати
-оплачено --> скасовано : скасувати / повернутиКошти
-створено --> скасовано : after(15 хв) [спосібОплати <> готівка]
-створено --> Виконання : продавецьПрийняв [спосібОплати = готівка]
-оплачено --> Виконання : продавецьПрийняв
+BeforeCooking --> cancelled : cancel
+paid --> cancelled : cancel / refundMoney
+created --> cancelled : after(15 min) [paymentMethod <> cash]
+created --> Execution : merchantAccepted [paymentMethod = cash]
+paid --> Execution : merchantAccepted
 
-state Виконання {
-  [*] --> готується
-  state готується : exit / звільнитиКухню
-  state готується : defer / курʼєрЗабрав
-  готується --> готово : продавецьПозначивГотовим
+state Execution {
+  [*] --> preparing
+  state preparing : exit / releaseKitchen
+  state preparing : defer / courierPickedUp
+  preparing --> ready : merchantMarkedReady
   --
-  [*] --> пошукКурʼєра
-  state пошукКурʼєра : entry / запропонуватиНайближчому
-  пошукКурʼєра --> пошукКурʼєра : відхилитиПризначення
-  пошукКурʼєра --> пошукКурʼєра : after(2 хв)
-  пошукКурʼєра --> курʼєрПризначений : прийнятиПризначення / закріпитиКурʼєра
+  [*] --> courierSearch
+  state courierSearch : entry / offerToNearest
+  courierSearch --> courierSearch : rejectAssignment
+  courierSearch --> courierSearch : after(2 min)
+  courierSearch --> courierAssigned : acceptAssignment / bindCourier
 }
-Виконання --> переданоКурʼєру : курʼєрЗабрав [oclIsInState(готово) and oclIsInState(курʼєрПризначений)]
-Виконання --> скасовано : скасувати / компенсуватиПродавцю; звільнитиКурʼєра; повернутиКошти
+Execution --> handedToCourier : courierPickedUp [oclIsInState(ready) and oclIsInState(courierAssigned)]
+Execution --> cancelled : cancel / compensateMerchant; releaseCourier; refundMoney
 
-state переданоКурʼєру : entry / повідомитиКлієнта
-переданоКурʼєру --> доставлено : підтвердитиДоставку [спосібОплати = готівка] / зафіксуватиОплатуГотівкою
-переданоКурʼєру --> доставлено : підтвердитиДоставку [спосібОплати <> готівка]
-state скасовано : entry / зняттяРезерву
-доставлено --> [*]
-скасовано --> [*]
+state handedToCourier : entry / notifyCustomer
+handedToCourier --> delivered : confirmDelivery [paymentMethod = cash] / recordCashPayment
+handedToCourier --> delivered : confirmDelivery [paymentMethod <> cash]
+state cancelled : entry / releaseReservation
+delivered --> [*]
+cancelled --> [*]
 @enduml

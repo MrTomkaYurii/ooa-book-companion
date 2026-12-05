@@ -1,16 +1,16 @@
-Автомат order_states_v5.puml: станів 7 (складених 0, регіонів у них 0), переходів 14, подій 6, відкладень 1
+State machine order_states_v5.puml: states 7 (composite 0, with 0 regions), transitions 14, events 6, deferrals 1
 
-Матриця «стан × подія» (п — перехід, в — відкладено, · — відкинуто; у дужках — стан-власник):
-  стан | курʼєрЗабрав | платіжПідтверджено | продавецьПозначивГотовим | продавецьПрийняв | підтвердитиДоставку | скасувати
-  створено | · | п | · | п | · | п
-  оплачено | · | · | · | п | · | п
-  готується | в | · | п | · | · | п
-  переданоКурʼєру | · | · | · | · | п | ·
-  скасовано | · | · | · | · | · | ·
-  готово | п | · | · | · | · | п
-  доставлено | · | · | · | · | · | ·
-  оброблено або відкладено: 11 з 42 пар
+Matrix "state × event" (t — transition, d — deferred, · — discarded; in brackets — the owning state):
+  state | cancel | confirmDelivery | courierPickedUp | merchantAccepted | merchantMarkedReady | paymentConfirmed
+  created | t | · | · | t | · | t
+  paid | t | · | · | t | · | ·
+  preparing | t | · | d | · | t | ·
+  handedToCourier | · | t | · | · | · | ·
+  cancelled | · | · | · | · | · | ·
+  ready | t | · | t | · | · | ·
+  delivered | · | · | · | · | · | ·
+  handled or deferred: 11 of 42 pairs
 
-Зауваження:
+Findings:
 
-Підсумок: помилок 0, попереджень 0; зауважень немає
+Summary: errors 0, warnings 0; no findings

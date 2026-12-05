@@ -1,0 +1,28 @@
+{
+ "title": "The order is ready, no courier assigned, a \"courier\" tries to pick it up",
+ "context": {
+  "paymentMethod": "card"
+ },
+ "events": [
+  [
+   0,
+   "place"
+  ],
+  [
+   2,
+   "paymentConfirmed"
+  ],
+  [
+   5,
+   "merchantAccepted"
+  ],
+  [
+   20,
+   "merchantMarkedReady"
+  ],
+  [
+   25,
+   "courierPickedUp"
+  ]
+ ]
+}

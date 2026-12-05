@@ -1,0 +1,20 @@
+{
+ "title": "Cancellation by the customer after payment (UC5)",
+ "context": {
+  "paymentMethod": "card"
+ },
+ "events": [
+  [
+   0,
+   "place"
+  ],
+  [
+   2,
+   "paymentConfirmed"
+  ],
+  [
+   4,
+   "cancel"
+  ]
+ ]
+}

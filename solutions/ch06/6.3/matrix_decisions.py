@@ -18,8 +18,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.stdout.reconfigure(encoding="utf-8")
-out = subprocess.run([sys.executable, str(ROOT / "tools/hsm.py"), "check",
-                      str(ROOT / "chapters/ch06/code/p63/order_states_v6.puml"), "--model",
+out = subprocess.run([sys.executable, str(ROOT / "tools/hsm_uk.py"), "check",
+                      str(ROOT / "chapters/ch06/code/p63-uk/order_states_v6.puml"), "--model",
                       str(ROOT / "chapters/ch06/code/p62-uk/domain_v5.puml")], capture_output=True, encoding="utf-8").stdout
 lines = out.splitlines()
 head = next(i for i, x in enumerate(lines) if x.strip().startswith("стан |"))

@@ -1,0 +1,36 @@
+{
+ "title": "Main flow, card payment",
+ "context": {
+  "paymentMethod": "card"
+ },
+ "events": [
+  [
+   0,
+   "place"
+  ],
+  [
+   2,
+   "paymentConfirmed"
+  ],
+  [
+   5,
+   "merchantAccepted"
+  ],
+  [
+   6,
+   "acceptAssignment"
+  ],
+  [
+   25,
+   "merchantMarkedReady"
+  ],
+  [
+   30,
+   "courierPickedUp"
+  ],
+  [
+   55,
+   "confirmDelivery"
+  ]
+ ]
+}
