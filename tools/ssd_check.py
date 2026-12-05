@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from model_evolution import parse_domain, parse_sm  # noqa: E402
+from model_evolution_uk import parse_domain, parse_sm  # noqa: E402
 from ocl_mini import Evaluator, OclError, Ref, names_in, parse as ocl_parse  # noqa: E402
 
 W = r"[^\W\d][\wʼ]*"

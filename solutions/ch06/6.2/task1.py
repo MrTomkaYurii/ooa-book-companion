@@ -46,7 +46,7 @@ UC8 = """
 Вимоги: СВ-25, СВ-22, СВ-09
 """
 uc6 = (ROOT / "solutions/ch04/4.3/uc6.md").read_text(encoding="utf-8")
-specs = (ROOT / "chapters/ch05/code/p54/uc_specs_v3.md").read_text(encoding="utf-8").rstrip() + "\n\n" + uc6 + UC8
+specs = (ROOT / "chapters/ch05/code/p54-uk/uc_specs_v3.md").read_text(encoding="utf-8").rstrip() + "\n\n" + uc6 + UC8
 (HERE / "uc_specs_v4.md").write_text(specs, encoding="utf-8", newline="\n")
 
 s36 = (P62 / "ssd_uc3_6.puml").read_text(encoding="utf-8")
@@ -73,7 +73,7 @@ SCEN += [HERE / "с7_скасування_неоплаченого.json", HERE /
 
 def run(label, spec_file, changed):
     args = [sys.executable, "-I", ROOT / "tools/ssd_check.py", "--model", P62 / "domain_v5.puml", "--sm",
-            ROOT / "chapters/ch05/code/p54/order_states_v5.puml", "--ocl", P62 / "delivery_v3.ocl", "--uc",
+            ROOT / "chapters/ch05/code/p54-uk/order_states_v5.puml", "--ocl", P62 / "delivery_v3.ocl", "--uc",
             ROOT / "chapters/ch04/code/p43-uk/uc_v3_client.puml", ROOT / "chapters/ch04/code/p43-uk/uc_v3_seller_courier.puml",
             "--specs", spec_file, "--contracts", P62 / "contracts_v2.ct", "--ssd", *OTHER, *changed, "--scenario", *SCEN]
     out = subprocess.run([str(a) for a in args], capture_output=True, encoding="utf-8").stdout

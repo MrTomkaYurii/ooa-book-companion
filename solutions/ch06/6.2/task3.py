@@ -86,7 +86,7 @@ for label, broken_effect, navigation in (("0. правильна", False, False)
         o = write(f"{tag}.ocl", ocl)
         c = write(f"{tag}.ct", base_contracts + contract(broken_effect, with_checks))
         args = [sys.executable, "-I", ROOT / "tools/ssd_check.py", "--model", P62 / "domain_v5.puml", "--sm",
-                ROOT / "chapters/ch05/code/p54/order_states_v5.puml", "--ocl", o, "--uc",
+                ROOT / "chapters/ch05/code/p54-uk/order_states_v5.puml", "--ocl", o, "--uc",
                 ROOT / "chapters/ch04/code/p43-uk/uc_v3_client.puml", ROOT / "chapters/ch04/code/p43-uk/uc_v3_seller_courier.puml",
                 "--specs", HERE / "uc_specs_v4.md", "--contracts", c, "--ssd", *SSD, "--scenario", scenario]
         out = subprocess.run([str(a) for a in args], capture_output=True, encoding="utf-8").stdout

@@ -21,7 +21,7 @@ from pathlib import Path
 from xml.sax.saxutils import quoteattr
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from model_evolution import parse_domain  # noqa: E402
+from model_evolution_uk import parse_domain  # noqa: E402
 from ssd_check import parse_contracts  # noqa: E402
 
 W = r"[^\W\d][\wʼ]*"

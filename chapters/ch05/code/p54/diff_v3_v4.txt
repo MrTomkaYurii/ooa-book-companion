@@ -1,13 +1,13 @@
-Порівняння: domain_v3.puml → domain_v4.puml; змін 11
-  [міграція ] змінено тип: Замовлення.код: String → КодЗамовлення — перетворення значень
-  [міграція ] перейменовано атрибут: Замовлення.створено → часСтворення — перейменування стовпця й коду
-  [міграція ] переміщено атрибут: Платіж.спосіб → Замовлення.спосібОплати — перенесення значень між таблицями
-  [сумісна  ] автомат: додано перехід: створено->готується : продавецьПрийняв [спосібОплати = готівка] — новий шлях між станами
-  [сумісна  ] автомат: змінено перехід: готово->скасовано : скасувати / компенсуватиПродавцю; звільнитиКурʼєра — було «готово->скасовано : скасувати / компенсуватиПродавцю»; зміна поведінки — перевірити сценарії
-  [сумісна  ] автомат: змінено перехід: готується->скасовано : скасувати / компенсуватиПродавцю; звільнитиКурʼєра — було «готується->скасовано : скасувати / компенсуватиПродавцю»; зміна поведінки — перевірити сценарії
-  [сумісна  ] автомат: змінено перехід: переданоКурʼєру->доставлено : підтвердитиДоставку [спосібОплати <> готівка] — було «переданоКурʼєру->доставлено : підтвердитиДоставку»; зміна поведінки — перевірити сценарії
-  [сумісна  ] автомат: змінено перехід: переданоКурʼєру->доставлено : підтвердитиДоставку [спосібОплати = готівка] / зафіксуватиОплатуГотівкою — було «переданоКурʼєру->доставлено : підтвердитиДоставку»; зміна поведінки — перевірити сценарії
-  [сумісна  ] автомат: змінено перехід: створено->скасовано : after(15 хв) [спосібОплати <> готівка] — було «створено->скасовано : after(15 хв)»; зміна поведінки — перевірити сценарії
-  [сумісна  ] додано літерал: СтатусЗамовлення::готово — перевірити вичерпні розгалуження в коді
-  [сумісна  ] додано тип даних: КодЗамовлення
-Підсумок: сумісна 8, міграція 3, несумісна 0
+Comparison: domain_v3.puml → domain_v4.puml; changes 11
+  [migration   ] attribute moved: Payment.method → Order.paymentMethod — move values between tables
+  [migration   ] attribute renamed: Order.created → createdAt — rename the column and the code
+  [migration   ] type changed: Order.code: String → OrderCode — convert the values
+  [compatible  ] data type added: OrderCode
+  [compatible  ] literal added: OrderStatus::ready — check exhaustive branches in the code
+  [compatible  ] state machine: transition added: created->preparing : merchantAccepted [paymentMethod = cash] — a new path between states
+  [compatible  ] state machine: transition changed: created->cancelled : after(15 min) [paymentMethod <> cash] — was "created->cancelled : after(15 min)"; behavior changed — check the scenarios
+  [compatible  ] state machine: transition changed: handedToCourier->delivered : confirmDelivery [paymentMethod <> cash] — was "handedToCourier->delivered : confirmDelivery"; behavior changed — check the scenarios
+  [compatible  ] state machine: transition changed: handedToCourier->delivered : confirmDelivery [paymentMethod = cash] / recordCashPayment — was "handedToCourier->delivered : confirmDelivery"; behavior changed — check the scenarios
+  [compatible  ] state machine: transition changed: preparing->cancelled : cancel / compensateMerchant; releaseCourier — was "preparing->cancelled : cancel / compensateMerchant"; behavior changed — check the scenarios
+  [compatible  ] state machine: transition changed: ready->cancelled : cancel / compensateMerchant; releaseCourier — was "ready->cancelled : cancel / compensateMerchant"; behavior changed — check the scenarios
+Summary: compatible 8, migration 3, incompatible 0

@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
-from model_evolution import parse_sm  # noqa: E402
+from model_evolution_uk import parse_sm  # noqa: E402
 
 SIMPLE = re.compile(r"^\s*([\wʼ.]+)\s*(=|<>)\s*([\wʼ]+)\s*$")
 

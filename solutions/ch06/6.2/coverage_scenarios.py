@@ -16,7 +16,7 @@ ROOT = HERE.parents[2]
 P62 = ROOT / "chapters/ch06/code/p62"
 sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
-from model_evolution import parse_sm  # noqa: E402
+from model_evolution_uk import parse_sm  # noqa: E402
 
 load = lambda n: json.loads((P62 / n).read_text(encoding="utf-8"))
 base = load("с6_оператор.json")
@@ -47,14 +47,14 @@ for name, sc in (("с7_скасування_неоплаченого.json", s7),
 SSD = ["ssd_uc1.puml", "ssd_uc2.puml", "ssd_uc3_6.puml", "ssd_uc4.puml", "ssd_uc5.puml", "ssd_uc7_8.puml"]
 OLD = [P62 / f"с{x}.json" for x in ("1_картка", "2_готівка", "3_мінсума", "4_таймаут", "5_скасування", "6_оператор")]
 NEW = [HERE / "с7_скасування_неоплаченого.json", HERE / "с8_оператор_готово_готівка.json"]
-sm_path = ROOT / "chapters/ch05/code/p54/order_states_v5.puml"
+sm_path = ROOT / "chapters/ch05/code/p54-uk/order_states_v5.puml"
 
 
 def run(scenarios, out):
     args = [sys.executable, "-I", str(ROOT / "tools/ssd_check.py"), "--model", P62 / "domain_v5.puml", "--sm", sm_path,
             "--ocl", P62 / "delivery_v3.ocl", "--uc", ROOT / "chapters/ch04/code/p43-uk/uc_v3_client.puml",
             ROOT / "chapters/ch04/code/p43-uk/uc_v3_seller_courier.puml", "--specs",
-            ROOT / "chapters/ch05/code/p54/uc_specs_v3.md", "--contracts", P62 / "contracts_v2.ct", "--ssd",
+            ROOT / "chapters/ch05/code/p54-uk/uc_specs_v3.md", "--contracts", P62 / "contracts_v2.ct", "--ssd",
             *[P62 / s for s in SSD], "--scenario", *scenarios, "--json", out]
     r = subprocess.run([str(x) for x in args], capture_output=True, encoding="utf-8")
     if not Path(out).exists():

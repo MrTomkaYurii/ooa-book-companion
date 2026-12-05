@@ -1,0 +1,23 @@
+Stories: 10; acceptance criteria 10
+[yes] StoryR1: findings 0
+[yes] StoryR2: findings 0
+[yes] StoryR3: findings 0
+[yes] StoryR4: findings 0
+[yes] StoryR5: findings 0
+[yes] StoryR6: findings 0
+[yes] StoryR7: findings 0
+[NO ] StoryR8: findings 1
+      US-04: "the order is not paid in time": expected "cancelled" and actions ['releaseReservation'], the state machine gave "created", actions []
+[yes] StoryR9: findings 0
+Execution on the state machine (order_states_v5.puml): scenarios 8, successful 7; outside the state machine 2
+   [yes] US-01 the order is created and the products are reserved: place: [*] → created
+   [—  ] US-02 checkout is rejected because of the minimum amount: behavior outside the state machine — checked by code tests
+   [yes] US-03 the payment is confirmed: paymentConfirmed: created → paid
+   [NO ] US-04 the order is not paid in time: after(15 min): DISCARDED in "created"
+   [yes] US-05 the money is returned: cancel: paid → cancelled
+   [yes] US-06 the merchant receives compensation: cancel: preparing → cancelled
+   [yes] US-07 the courier is assigned on acceptance: merchantAccepted: paid → preparing
+   [yes] US-08 the deferred confirmation takes effect after the order is ready: courierPickedUp: deferred in "preparing" → merchantMarkedReady: preparing → ready → courierPickedUp: ready → handedToCourier
+   [yes] US-09 the delivery is confirmed: confirmDelivery: handedToCourier → delivered
+   [—  ] US-10 the status is shown: behavior outside the state machine — checked by code tests
+Summary: findings 1

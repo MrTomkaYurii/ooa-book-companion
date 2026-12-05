@@ -16,7 +16,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
 import hsm  # noqa: E402
-from model_evolution import parse_domain  # noqa: E402
+from model_evolution_uk import parse_domain  # noqa: E402
 
 P63 = ROOT / "chapters/ch06/code/p63"
 DOMAIN = ROOT / "chapters/ch06/code/p62/domain_v5.puml"

@@ -16,7 +16,7 @@ sys.path.insert(0, str(HERE.parents[1] / "common"))
 sys.stdout.reconfigure(encoding="utf-8")
 from llm import ask, code_block  # noqa: E402
 
-P54 = ROOT / "chapters/ch05/code/p54"
+P54 = ROOT / "chapters/ch05/code/p54-uk"
 FORMAT = """Формат .act (по одному оголошенню в рядку):
 діяльність <Назва>; контекст Замовлення
 вузол <id> <вид> "<мітка>"     вид: початковий | фінальний | фінальнийПотоку | дія | обʼєкт | рішення |

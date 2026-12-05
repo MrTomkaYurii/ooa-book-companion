@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-P43, P51, P54 = (ROOT / x for x in ("chapters/ch04/code/p43-uk", "chapters/ch05/code/p51", "chapters/ch05/code/p54"))
+P43, P51, P54 = (ROOT / x for x in ("chapters/ch04/code/p43-uk", "chapters/ch05/code/p51", "chapters/ch05/code/p54-uk"))
 sys.stdout.reconfigure(encoding="utf-8")
 
 

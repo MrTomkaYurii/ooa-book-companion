@@ -6,9 +6,9 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
 from activity_check import parse, state_pairs  # noqa: E402
-from model_evolution import parse_sm  # noqa: E402
+from model_evolution_uk import parse_sm  # noqa: E402
 
-sm = parse_sm(ROOT / "chapters/ch05/code/p54/order_states_v5.puml")
+sm = parse_sm(ROOT / "chapters/ch05/code/p54-uk/order_states_v5.puml")
 trans = {(t["src"], t["dst"]) for t in sm["transitions"] if "[*]" not in (t["src"], t["dst"])}
 total = set()
 for path in map(Path, sys.argv[1:]):

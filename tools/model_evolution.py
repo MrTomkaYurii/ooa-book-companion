@@ -1,23 +1,23 @@
-"""Еволюція моделі предметної області: перевірка узгодженості між моделями і порівняння версій (підрозділ 5.4).
+"""Evolution of the domain model: consistency check between models and comparison of versions (section 5.4).
 
-  python tools/model_evolution.py check --domain d.puml --sm automaton.puml [--context Замовлення]
+  python tools/model_evolution.py check --domain d.puml --sm machine.puml [--context Order]
                                         [--ocl f.ocl] [--req requirements.json] [--glossary g.csv]
-                                        [--accepted журнал.txt] [--summary out.json]
+                                        [--accepted log.txt] [--summary out.json]
   python tools/model_evolution.py diff <old_domain.puml> <new_domain.puml> [--sm-old a.puml --sm-new b.puml]
                                         [--summary out.json]
 
-Правила узгодженості (коди Н — табл. 5.36):
-  Н1 — літерали перелічення статусу контекстного класу збігаються зі станами автомата (в обидва боки);
-  Н2 — OCL: класи й атрибути контекстів існують, тип атрибута в OCL збігається з типом у моделі,
-       літерали «Перелічення::літерал» існують;
-  Н3 — посилання трасування вимог (клас:, атрибут:, стан:, подія:, перехід:, ocl:) ведуть до наявних елементів;
-  Н4 — посилання глосарію (поле елемент_моделі) ведуть до наявних елементів;
-  Н5 — ідентифікатори сторожових умов автомата — атрибути контекстного класу або літерали перелічень;
-  Н6 — типи атрибутів визначені в моделі (клас, тип даних, перелічення) або є примітивами UML;
-  Н7 — назва атрибута не збігається з назвою стану автомата (омонім у межах одного поняття).
-Журнал неузгодженостей (--accepted): рядки-фрагменти повідомлень, які свідомо прийнято (стратегія «терпіти»);
-такі зауваження показуються окремо й не враховуються в підсумку.
-Порівняння версій класифікує зміни за впливом на дані й код: сумісна / міграція / несумісна (табл. 5.35).
+Consistency rules (codes C — table 5.36):
+  C1 — literals of the status enumeration of the context class match the states of the machine (both ways);
+  C2 — OCL: classes and attributes of contexts exist, the attribute type in OCL matches the model,
+       literals "Enumeration::literal" exist;
+  C3 — tracing references of requirements (class:, attribute:, state:, event:, transition:, ocl:) lead to elements;
+  C4 — glossary references (field model_element) lead to existing elements;
+  C5 — identifiers in guards of the machine are attributes of the context class or enumeration literals;
+  C6 — attribute types are defined in the model (class, data type, enumeration) or are UML primitives;
+  C7 — an attribute name does not coincide with a state name (homonym within one concept).
+The log of accepted inconsistencies (--accepted): message fragments deliberately tolerated; such findings are shown
+separately and are not counted in the summary.
+The comparison of versions classifies changes by impact on data and code: compatible / migration / incompatible.
 """
 import csv
 import json
@@ -25,7 +25,7 @@ import re
 import sys
 from pathlib import Path
 
-W = r"[А-ЯІЇЄҐа-яіїєґʼ'A-Za-z_][А-ЯІЇЄҐа-яіїєґʼ'A-Za-z_0-9]*"
+W = r"[A-Za-z_'][A-Za-z_'0-9]*"
 PRIM = {"String", "Integer", "Boolean", "Real", "UnlimitedNatural"}
 
 
@@ -100,106 +100,106 @@ def resolver(dom, sm, invs):
     def ok(ref):
         k, _, v = ref.partition(":")
         v = v.strip()
-        if k == "клас":
+        if k == "class":
             return v in dom["classes"] or v in dom["enums"]
-        if k == "атрибут":
+        if k == "attribute":
             c, _, a = v.partition(".")
             return a in dom["classes"].get(c, {})
-        if k == "стан":
+        if k == "state":
             return v in sm["states"]
-        if k == "подія":
+        if k == "event":
             return v in sm["events"]
-        if k == "перехід":
+        if k == "transition":
             s, _, d = v.partition("->")
             return any(t["src"] == s and t["dst"] == d for t in sm["transitions"])
         if k == "ocl":
             return v in invs
-        return None  # інші види посилань (uc:, c4:, adr:) не перевіряються
+        return None  # other reference kinds (uc:, c4:, adr:) are not checked
     return ok
 
 
 def check(a):
     dom, sm = parse_domain(a["--domain"]), parse_sm(a["--sm"])
-    ctx_cls = a.get("--context", "Замовлення")
+    ctx_cls = a.get("--context", "Order")
     issues = []
 
     def bad(code, msg):
         issues.append((code, msg))
 
     status = [at["type"] for n, at in dom["classes"].get(ctx_cls, {}).items() if at["type"] in dom["enums"]
-              and n == "статус"]
+              and n == "status"]
     if status:
         lits = set(dom["enums"][status[0]])
         for s in sorted(sm["states"] - lits):
-            bad("Н1", f"стан автомата «{s}» відсутній серед літералів {status[0]}")
+            bad("C1", f"machine state \"{s}\" is absent from the literals of {status[0]}")
         for s in sorted(lits - sm["states"]):
-            bad("Н1", f"літерал {status[0]}::{s} не є станом автомата")
+            bad("C1", f"literal {status[0]}::{s} is not a state of the machine")
     invs = []
     if a.get("--ocl"):
         ctx, invs, lits = parse_ocl(a["--ocl"])
         for c in ctx:
             if c["cls"] not in dom["classes"]:
-                bad("Н2", f"OCL: контекст {c['cls']} — класу немає в моделі")
+                bad("C2", f"OCL: context {c['cls']} — no such class in the model")
             elif c["feat"] and not c["op"]:
                 at = dom["classes"][c["cls"]].get(c["feat"])
                 if not at:
-                    bad("Н2", f"OCL: атрибута {c['cls']}::{c['feat']} немає в моделі")
+                    bad("C2", f"OCL: attribute {c['cls']}::{c['feat']} is not in the model")
                 elif c["type"] and c["type"] != at["type"]:
-                    bad("Н2", f"OCL: тип {c['cls']}::{c['feat']} — {c['type']} в OCL, {at['type']} у моделі")
+                    bad("C2", f"OCL: the type of {c['cls']}::{c['feat']} is {c['type']} in OCL, {at['type']} in the model")
         for e, l in set(lits):
             if e in dom["enums"] and l not in dom["enums"][e]:
-                bad("Н2", f"OCL: літерала {e}::{l} немає в переліченні")
+                bad("C2", f"OCL: literal {e}::{l} is not in the enumeration")
     ok = resolver(dom, sm, invs)
     if a.get("--req"):
         req = json.loads(Path(a["--req"]).read_text(encoding="utf-8"))
-        for r in req["вимоги_зацікавлених_сторін"] + req["системні_вимоги"]:
-            for t in r.get("трасування", []):
+        for r in req["stakeholder_requirements"] + req["system_requirements"]:
+            for t in r.get("trace", []):
                 if ok(t) is False:
-                    bad("Н3", f"{r['id']}: посилання «{t}» не веде до елемента моделі")
+                    bad("C3", f"{r['id']}: reference \"{t}\" does not lead to a model element")
     if a.get("--glossary"):
         for r in csv.DictReader(open(a["--glossary"], encoding="utf-8"), delimiter=";"):
-            for t in filter(None, (x.strip() for x in r["елемент_моделі"].split(","))):
+            for t in filter(None, (x.strip() for x in r["model_element"].split(","))):
                 if ok(t) is False:
-                    bad("Н4", f"термін «{r['термін']}»: посилання «{t}» не веде до елемента моделі")
+                    bad("C4", f"term \"{r['term']}\": reference \"{t}\" does not lead to a model element")
     attrs = dom["classes"].get(ctx_cls, {})
     all_lits = {l for ls in dom["enums"].values() for l in ls}
     for t in sm["transitions"]:
         for ident in re.findall(W, t["guard"]):
             if ident not in attrs and ident not in all_lits and ident not in ("and", "or", "not", "null", "true",
                                                                                "false", "self"):
-                bad("Н5", f"перехід {t['src']}->{t['dst']}: «{ident}» у сторожовій умові не є атрибутом "
-                          f"{ctx_cls} чи літералом")
+                bad("C5", f"transition {t['src']}->{t['dst']}: \"{ident}\" in the guard is not an attribute of "
+                          f"{ctx_cls} or a literal")
     known = set(dom["classes"]) | set(dom["enums"]) | PRIM
     for c, ats in dom["classes"].items():
         for n, at in ats.items():
             if at["type"] not in known:
-                bad("Н6", f"{c}.{n}: тип {at['type']} не визначено")
+                bad("C6", f"{c}.{n}: type {at['type']} is not defined")
     for n in attrs:
         if n in sm["states"]:
-            bad("Н7", f"атрибут {ctx_cls}.{n} має ту саму назву, що й стан автомата «{n}»")
-    print(f"Модель: {Path(a['--domain']).name}; автомат: {Path(a['--sm']).name}; класів {len(dom['classes'])}, "
-          f"станів {len(sm['states'])}, переходів {len(sm['transitions'])}")
+            bad("C7", f"attribute {ctx_cls}.{n} has the same name as the machine state \"{n}\"")
+    print(f"Model: {Path(a['--domain']).name}; state machine: {Path(a['--sm']).name}; classes {len(dom['classes'])}, "
+          f"states {len(sm['states'])}, transitions {len(sm['transitions'])}")
     acc = []
     if a.get("--accepted"):
         acc = [x.strip() for x in Path(a["--accepted"]).read_text(encoding="utf-8").splitlines()
                if x.strip() and not x.startswith("#")]
     stats, n_acc = {}, 0
-    for code in [f"Н{k}" for k in range(1, 8)]:
+    for code in [f"C{k}" for k in range(1, 8)]:
         rs = [m for c, m in issues if c == code and not any(x in m for x in acc)]
         ra = [m for c, m in issues if c == code and any(x in m for x in acc)]
         n_acc += len(ra)
         stats[code] = len(rs)
-        print(f"[{'так' if not rs else 'НІ '}] {code}: зауважень {len(rs)}" + (f" (прийнято {len(ra)})" if ra else ""))
+        print(f"[{'yes' if not rs else 'NO '}] {code}: findings {len(rs)}" + (f" (accepted {len(ra)})" if ra else ""))
         for m in rs:
             print(f"      {m}")
         for m in ra:
-            print(f"      [прийнято, журнал неузгодженостей] {m}")
-    print(f"Підсумок: зауважень {len(issues) - n_acc}; прийнятих неузгодженостей {n_acc}")
+            print(f"      [accepted, inconsistency log] {m}")
+    print(f"Summary: findings {len(issues) - n_acc}; accepted inconsistencies {n_acc}")
     if a.get("--summary"):
         Path(a["--summary"]).write_text(json.dumps(stats, ensure_ascii=False), encoding="utf-8")
 
 
-IMPACT = {"сумісна": 0, "міграція": 1, "несумісна": 2}
+IMPACT = {"compatible": 0, "migration": 1, "incompatible": 2}
 
 
 def diff(old_p, new_p, a):
@@ -210,9 +210,9 @@ def diff(old_p, new_p, a):
         ch.append((kind, what, impact, note))
 
     for c in sorted(set(n["classes"]) - set(o["classes"])):
-        add("додано " + ("тип даних" if c in n["datatypes"] else "клас"), c, "сумісна")
+        add(("data type" if c in n["datatypes"] else "class") + " added", c, "compatible")
     for c in sorted(set(o["classes"]) - set(n["classes"])):
-        add("вилучено клас", c, "несумісна", "втрата даних")
+        add("class removed", c, "incompatible", "data loss")
     removed = [(c, at, v) for c in o["classes"] if c in n["classes"] for at, v in o["classes"][c].items()
                if at not in n["classes"][c]]
     added = [(c, at, v) for c in n["classes"] if c in o["classes"] for at, v in n["classes"][c].items()
@@ -224,45 +224,45 @@ def diff(old_p, new_p, a):
                  (ra.lower() in x[1].lower() or x[1].lower() in ra.lower())]
         if same:
             used.add((same[0][0], same[0][1]))
-            add("перейменовано атрибут", f"{rc}.{ra} → {same[0][1]}", "міграція", "перейменування стовпця й коду")
+            add("attribute renamed", f"{rc}.{ra} → {same[0][1]}", "migration", "rename the column and the code")
         elif moved:
             used.add((moved[0][0], moved[0][1]))
-            add("переміщено атрибут", f"{rc}.{ra} → {moved[0][0]}.{moved[0][1]}", "міграція",
-                "перенесення значень між таблицями")
+            add("attribute moved", f"{rc}.{ra} → {moved[0][0]}.{moved[0][1]}", "migration",
+                "move values between tables")
         else:
-            add("вилучено атрибут", f"{rc}.{ra}", "несумісна", "втрата даних")
+            add("attribute removed", f"{rc}.{ra}", "incompatible", "data loss")
     for c, at, v in added:
         if (c, at) in used:
             continue
         opt = v["mult"].startswith("0") or v["derived"]
-        add("додано атрибут", f"{c}.{at} : {v['type']} [{v['mult']}]", "сумісна" if opt else "міграція",
-            "" if opt else "потрібне значення для наявних обʼєктів")
+        add("attribute added", f"{c}.{at} : {v['type']} [{v['mult']}]", "compatible" if opt else "migration",
+            "" if opt else "a value is needed for existing objects")
     for c in o["classes"]:
         for at, v in o["classes"][c].items():
             nv = n["classes"].get(c, {}).get(at)
             if nv and nv["type"] != v["type"]:
-                add("змінено тип", f"{c}.{at}: {v['type']} → {nv['type']}", "міграція", "перетворення значень")
+                add("type changed", f"{c}.{at}: {v['type']} → {nv['type']}", "migration", "convert the values")
             if nv and nv["mult"] != v["mult"]:
                 narrower = v["mult"].startswith("0") and not nv["mult"].startswith("0")
-                add("змінено кратність", f"{c}.{at}: [{v['mult']}] → [{nv['mult']}]",
-                    "міграція" if narrower else "сумісна")
+                add("multiplicity changed", f"{c}.{at}: [{v['mult']}] → [{nv['mult']}]",
+                    "migration" if narrower else "compatible")
     for e in sorted(set(o["enums"]) | set(n["enums"])):
         ol, nl = o["enums"].get(e, []), n["enums"].get(e, [])
         for l in nl:
             if l not in ol:
-                add("додано літерал", f"{e}::{l}", "сумісна", "перевірити вичерпні розгалуження в коді")
+                add("literal added", f"{e}::{l}", "compatible", "check exhaustive branches in the code")
         for l in ol:
             if l not in nl:
-                add("вилучено літерал", f"{e}::{l}", "несумісна", "наявні значення втрачають сенс")
+                add("literal removed", f"{e}::{l}", "incompatible", "existing values lose their meaning")
     ka = {(x["a"], x["b"], x["name"]): x for x in o["assocs"]}
     kb = {(x["a"], x["b"], x["name"]): x for x in n["assocs"]}
     for k in kb.keys() - ka.keys():
-        add("додано асоціацію", f"{k[0]} — {k[1]} ({k[2]})", "сумісна")
+        add("association added", f"{k[0]} — {k[1]} ({k[2]})", "compatible")
     for k in ka.keys() - kb.keys():
-        add("вилучено асоціацію", f"{k[0]} — {k[1]} ({k[2]})", "несумісна")
+        add("association removed", f"{k[0]} — {k[1]} ({k[2]})", "incompatible")
     for k in ka.keys() & kb.keys():
         if (ka[k]["ma"], ka[k]["mb"]) != (kb[k]["ma"], kb[k]["mb"]):
-            add("змінено кратність асоціації", f"{k[0]} — {k[1]}", "міграція")
+            add("association multiplicity changed", f"{k[0]} — {k[1]}", "migration")
     if a.get("--sm-old") and a.get("--sm-new"):
         so, sn = parse_sm(a["--sm-old"]), parse_sm(a["--sm-new"])
         key = lambda t: (t["src"], t["dst"], t["event"], t["guard"], t["effect"])  # noqa: E731
@@ -274,20 +274,20 @@ def diff(old_p, new_p, a):
         for t in only_n:
             same = [x for x in only_o if x[:3] == t[:3]]
             if same:
-                add("автомат: змінено перехід", lab(t), "сумісна",
-                    f"було «{lab(same[0])}»; зміна поведінки — перевірити сценарії")
+                add("state machine: transition changed", lab(t), "compatible",
+                    f"was \"{lab(same[0])}\"; behavior changed — check the scenarios")
             elif any(x[:2] == t[:2] for x in to):
-                add("автомат: додано перехід", lab(t), "сумісна")
+                add("state machine: transition added", lab(t), "compatible")
             else:
-                add("автомат: додано перехід", lab(t), "сумісна", "новий шлях між станами")
+                add("state machine: transition added", lab(t), "compatible", "a new path between states")
         for t in only_o:
             if not any(x[:3] == t[:3] for x in only_n):
-                add("автомат: вилучено перехід", lab(t), "міграція", "обʼєкти, що чекають на цей перехід")
-    print(f"Порівняння: {Path(old_p).name} → {Path(new_p).name}; змін {len(ch)}")
+                add("state machine: transition removed", lab(t), "migration", "objects waiting for this transition")
+    print(f"Comparison: {Path(old_p).name} → {Path(new_p).name}; changes {len(ch)}")
     for k, w, imp, note in sorted(ch, key=lambda x: (-IMPACT[x[2]], x[0])):
-        print(f"  [{imp:9}] {k}: {w}" + (f" — {note}" if note else ""))
+        print(f"  [{imp:12}] {k}: {w}" + (f" — {note}" if note else ""))
     cnt = {i: sum(1 for x in ch if x[2] == i) for i in IMPACT}
-    print("Підсумок: " + ", ".join(f"{k} {v}" for k, v in cnt.items()))
+    print("Summary: " + ", ".join(f"{k} {v}" for k, v in cnt.items()))
     if a.get("--summary"):
         Path(a["--summary"]).write_text(json.dumps(cnt, ensure_ascii=False), encoding="utf-8")
 

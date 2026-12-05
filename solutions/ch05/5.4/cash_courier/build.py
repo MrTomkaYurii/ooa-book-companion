@@ -6,7 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 sys.stdout.reconfigure(encoding="utf-8")
-base = (ROOT / "chapters/ch05/code/p54/domain_v4.puml").read_text(encoding="utf-8")
+base = (ROOT / "chapters/ch05/code/p54-uk/domain_v4.puml").read_text(encoding="utf-8")
 
 
 def sub(text, old, new):
@@ -29,9 +29,9 @@ for name, text in variants.items():
     f = HERE / f"{name}.puml"
     f.write_text(text, encoding="utf-8", newline="\n")
     print(f"===== {name}")
-    for tool, args in (("model_evolution.py", ["diff", ROOT / "chapters/ch05/code/p54/domain_v4.puml", f]),
+    for tool, args in (("model_evolution_uk.py", ["diff", ROOT / "chapters/ch05/code/p54-uk/domain_v4.puml", f]),
                        ("check_domain_model.py", [f])):
         r = subprocess.run([sys.executable, str(ROOT / "tools" / tool), *map(str, args)], capture_output=True,
                            encoding="utf-8")
         lines = r.stdout.rstrip().splitlines()
-        print("\n".join(lines[1:] if tool == "model_evolution.py" else lines[-1:]))
+        print("\n".join(lines[1:] if tool == "model_evolution_uk.py" else lines[-1:]))

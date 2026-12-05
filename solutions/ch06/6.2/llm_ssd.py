@@ -22,7 +22,7 @@ sys.path.insert(0, str(HERE.parents[1] / "common"))
 sys.stdout.reconfigure(encoding="utf-8")
 from llm import ask  # noqa: E402
 
-P54, P62 = ROOT / "chapters/ch05/code/p54", ROOT / "chapters/ch06/code/p62"
+P54, P62 = ROOT / "chapters/ch05/code/p54-uk", ROOT / "chapters/ch06/code/p62"
 SPECS = (P54 / "uc_specs_v3.md").read_text(encoding="utf-8")
 UC5 = re.search(r"(?ms)^# UC5 .*?(?=^# UC\d|\Z)", SPECS).group(0).strip()
 DOMAIN = (P62 / "domain_v5.puml").read_text(encoding="utf-8")

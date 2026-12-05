@@ -1,0 +1,42 @@
+term;model_element
+Order;class:Order
+OrderItem;class:OrderItem
+Cart;
+Product;class:Product
+Merchant;class:Merchant
+Customer;class:Customer
+Courier;class:Courier
+Delivery;class:Delivery
+Payment;class:Payment
+Paying;
+Payment provider;
+Support operator;
+Compensation;
+Minimum amount;attribute:Merchant.minOrder
+Order status;attribute:Order.status
+Order total;attribute:Order.total
+Order number;attribute:Order.number
+Creation time;attribute:Order.createdAt
+Order code;attribute:Order.code
+Quantity;attribute:OrderItem.qty
+Historical price;attribute:OrderItem.price
+Current price;attribute:Product.price
+Name;attribute:Product.name, attribute:Merchant.name
+Personal name;attribute:Customer.name, attribute:Courier.name
+Customer phone;attribute:Customer.phone
+Address;attribute:Merchant.address, attribute:Delivery.address
+Payment amount;attribute:Payment.total
+Payment time;attribute:Payment.time
+Payment method;attribute:Order.paymentMethod
+Planned time;attribute:Delivery.plannedTime
+Actual time;attribute:Delivery.actualTime
+Vehicle type;attribute:Courier.transport
+Order placement;event:place, state:created
+Payment confirmation;event:paymentConfirmed, state:paid
+Acceptance by the merchant;event:merchantAccepted, state:preparing
+Marking ready;event:merchantMarkedReady, state:ready
+Handover to the courier;event:courierPickedUp, state:handedToCourier
+Handover;event:confirmDelivery, state:delivered
+Cancellation;event:cancel, state:cancelled
+Cash payment;
+Courier release;

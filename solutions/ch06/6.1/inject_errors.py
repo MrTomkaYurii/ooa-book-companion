@@ -42,8 +42,8 @@ def run(text):
     f = HERE / "_tmp.act"
     f.write_text(text, encoding="utf-8")
     out = subprocess.run([sys.executable, str(ROOT / "tools/activity_check.py"), str(f), "--domain",
-                          str(ROOT / "chapters/ch05/code/p54/domain_v4.puml"), "--sm",
-                          str(ROOT / "chapters/ch05/code/p54/order_states_v5.puml")], capture_output=True,
+                          str(ROOT / "chapters/ch05/code/p54-uk/domain_v4.puml"), "--sm",
+                          str(ROOT / "chapters/ch05/code/p54-uk/order_states_v5.puml")], capture_output=True,
                          encoding="utf-8").stdout
     f.unlink()
     stats = {m.group(1): int(m.group(2)) for m in re.finditer(r"\] (АД\d+): зауважень (\d+)", out)}

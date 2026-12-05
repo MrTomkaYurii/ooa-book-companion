@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-P43, P54 = ROOT / "chapters/ch04/code/p43-uk", ROOT / "chapters/ch05/code/p54"
+P43, P54 = ROOT / "chapters/ch04/code/p43-uk", ROOT / "chapters/ch05/code/p54-uk"
 OUT = HERE / "cart"
 OUT.mkdir(exist_ok=True)
 sys.stdout.reconfigure(encoding="utf-8")
@@ -79,7 +79,7 @@ inv К1_товариОдногоПродавця:
 
 paths = {k: write("before_" + k, v) for k, v in base.items()}
 UC = [P43 / "uc_v3_client.puml", P43 / "uc_v3_seller_courier.puml"]
-rel = "../../../../chapters/ch05/code/p54/"
+rel = "../../../../chapters/ch05/code/p54-uk/"
 
 
 def relocate(text):
@@ -101,7 +101,7 @@ def state(files, label):
     for k, v in files.items():
         (d / k).write_text(v, encoding="utf-8")
     (d / "req_abs.json").write_text(relocate(files["requirements.json"]), encoding="utf-8")
-    evo = tool("model_evolution.py", "check", "--domain", d / "domain.puml", "--sm", d / "order_states.puml", "--ocl",
+    evo = tool("model_evolution_uk.py", "check", "--domain", d / "domain.puml", "--sm", d / "order_states.puml", "--ocl",
                d / "rules.ocl", "--req", d / "req_abs.json", "--glossary", d / "glossary.csv",
                "--accepted", P54 / "inconsistency_log.txt")
     gl = tool("glossary_check_uk.py", d / "glossary.csv", d / "req_abs.json", d / "uc_specs.md", d / "stories.feature",
@@ -126,7 +126,7 @@ for p in paths.values():
     p.unlink()
 write("domain_v4_base.puml", base["domain.puml"])
 print("== порівняння версій")
-print(tool("model_evolution.py", "diff", OUT / "domain_v4_base.puml", OUT / "domain.puml").rstrip())
+print(tool("model_evolution_uk.py", "diff", OUT / "domain_v4_base.puml", OUT / "domain.puml").rstrip())
 print("== регресія сценаріїв для обох значень спосібОплати (з фільтром передумов із preconditions.py)")
 source = read(HERE / "preconditions.py")
 scope = {"re": __import__("re")}

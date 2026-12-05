@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
 from llm import ask, code_block  # noqa: E402
 
-P54, P62 = ROOT / "chapters/ch05/code/p54", ROOT / "chapters/ch06/code/p62"
+P54, P62 = ROOT / "chapters/ch05/code/p54-uk", ROOT / "chapters/ch06/code/p62"
 base_prompt = json.loads((BASE / "act_s1.json").read_text(encoding="utf-8"))["messages"][-1]["content"]
 CONTRACTS = (P62 / "contracts_v2.ct").read_text(encoding="utf-8")
 marker = "# UC"
