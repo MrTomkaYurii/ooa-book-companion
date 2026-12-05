@@ -1,41 +1,41 @@
-Знімків оракула: 1032 (простір 7.3 — 1008, збурення 7.3 — 11, граничні збурення 7.4 — 13)
-еталон допустимих недопустимих
-І1           1031            1
-І2           1031            1
-І3           1031            1
-В6           1030            2
-В7            863          169
-Д1а           695          337
-К1           1029            3
-Г1            672          360
-П1            863          169
-П2            934           98
-Ж1            816          216
-Ж2            984           48
-Ж3            456          576
-Ж4            960           72
-Ж5            852          180
-Ж6            993           39
-Кр1          1031            1
-Т1            527          505
-Т2           1031            1
-У1           1031            1
-У2           1031            1
-Ж7            816          216
-Ж8            912          120
-Ж9            960           72
-П3            744          288
+Oracle snapshots: 1032 (7.3 space - 1008, 7.3 perturbations - 11, 7.4 boundary perturbations - 13)
+ref    admissible inadmissible
+I1           1031            1
+I2           1031            1
+I3           1031            1
+B6           1030            2
+B7            863          169
+D1a           695          337
+K1           1029            3
+GE1           672          360
+P1            863          169
+P2            934           98
+G1            816          216
+G2            984           48
+G3            456          576
+G4            960           72
+G5            852          180
+G6            993           39
+Cr1          1031            1
+T1            527          505
+T2           1031            1
+U1           1031            1
+U2           1031            1
+G7            816          216
+G8            912          120
+G9            960           72
+P3            744          288
 
-Контрольні варіанти (очікується: розрізнено, крім еквівалентного запису У1):
-  І2   слабше         розбіжність: збурення: кількість 0 (друга позиція), перша ×2
-  І3   сильніше       розбіжність: збурення: ціна позиції 0 (перша ×2)
-  В6   сильніше       розбіжність: збурення: сума дорівнює мінімальній (200)
-  Д1а  інше           розбіжність: створено/картка/курʼєр —/фактЧас —/платежі «немає»/плановий 12:45
-  К1   слабше         розбіжність: збурення: код «62a0»
-  П2   інше           розбіжність: скасовано/картка/курʼєр —/фактЧас —/платежі «немає»/плановий 12:45
-  Кр1  сильніше       розбіжність: збурення: курʼєр має ще одну завершену доставку
-  Т1   слабше         розбіжність: збурення: плановий час = час створення
-  Т2   сильніше       розбіжність: збурення: платіж у момент створення
-  Ж5   інше           розбіжність: створено/картка/курʼєр —/фактЧас —/платежі «немає»/плановий 12:45
-  Ж9   сильніше       розбіжність: збурення: оплата гаманцем, оплачено
-  У1   еквівалентне   
+Control variants (expected: all distinguished except U1, an equivalent wording):
+  I2   weaker         divergence: perturbation: quantity 0 (second item), first ×2
+  I3   stronger       divergence: perturbation: item price 0 (first ×2)
+  B6   stronger       divergence: perturbation: total equals the minimum (200)
+  D1a  other          divergence: created/card/courier —/actTime —/payments "none"/planned 12:45
+  K1   weaker         divergence: perturbation: code "62a0"
+  P2   other          divergence: cancelled/card/courier —/actTime —/payments "none"/planned 12:45
+  Cr1  stronger       divergence: perturbation: the courier has one more finished delivery
+  T1   weaker         divergence: perturbation: planned time = creation time
+  T2   stronger       divergence: perturbation: payment at the moment of creation
+  G5   other          divergence: created/card/courier —/actTime —/payments "none"/planned 12:45
+  G9   stronger       divergence: perturbation: wallet payment, paid
+  U1   equivalent     

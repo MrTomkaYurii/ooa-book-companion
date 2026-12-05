@@ -1,27 +1,25 @@
-"""FOR UKRAINIAN TEXT: the recorded experiment works on the Ukrainian model, specifications and logs (runs/);
-it uses the frozen Ukrainian files of sections 7.1–7.3 (p71-uk, p72-uk, p73-uk). Messages are Ukrainian.
+"""Section 7.4. Generating OCL with a large language model and checking it.
 
-Підрозділ 7.4. Генерація OCL за допомогою великої мовної моделі та її перевірка.
+  python -I chapters/ch07/code/p74/ocl_llm.py prompts                  - prompt sizes and recall of context selection
+  python -I chapters/ch07/code/p74/ocl_llm.py run <configuration> [...] - requests to the LLM (Ollama), cache in runs/
+  python -I chapters/ch07/code/p74/ocl_llm.py eval [configuration ...]  - check: Eclipse OCL + snapshot oracle
+  python -I chapters/ch07/code/p74/ocl_llm.py show <configuration> <id> - prompt, answer and verdict of one task
+  python -I chapters/ch07/code/p74/ocl_llm.py oracle                    - self-check of the oracle (reference and mutants)
 
-  python -I chapters/ch07/code/p74/ocl_llm.py prompts                      — розміри запитів і повнота відбору контексту
-  python -I chapters/ch07/code/p74/ocl_llm.py run <конфігурація> [...]     — запити до LLM (Ollama), кеш у runs/
-  python -I chapters/ch07/code/p74/ocl_llm.py eval [конфігурація ...]      — перевірка: Eclipse OCL + оракул знімків
-  python -I chapters/ch07/code/p74/ocl_llm.py show <конфігурація> <id>     — запит, відповідь і вердикт одного завдання
-  python -I chapters/ch07/code/p74/ocl_llm.py oracle                       — самоперевірка оракула (еталон і мутанти)
-
-Конфігурація — «мова-стратегія[-tT-sS]»: мова uk | en; стратегія
-  Б  — базовий запит: лише специфікація (як «basic prompt» у [Abukhalaf et al. 2023]);
-  М  — повна модель класів у тексті PlantUML (UML-augmentation);
-  Ш  — шлях: підмножина класів уздовж найкращого простого шляху графа класів (ідея PathOCL, Jaccard за основами слів);
-  Шп — те саме, але шлях ранжується за покриттям слів специфікації (модифікація, запропонована в 7.4);
-  П  — повна модель + три приклади «специфікація → OCL» (few-shot) з тієї самої моделі, не з тестового набору;
-  Р  — П + до трьох ітерацій ремонту за діагностикою Eclipse OCL (генерація — перевірка — ремонт);
-  РА — Р + до двох ітерацій за відповіддю аналітика на контрприклад-знімок (людина в контурі; відповідь
-       імітує еталон, тому РА показує верхню межу, а не самостійну якість моделі).
-  -tT — температура (типово 0), -sS — зерно (типово 1).
-Перевірка: (1) розбір і типізація Eclipse OCL проти domain_v6.ecore (як у 7.1); (2) семантика — значення
-обмеження на кожному знімку простору 7.3 (1008), точкових і граничних збурень; кандидат еквівалентний еталону,
-якщо на всіх знімках обидва дають однакову відповідь «знімок допустимий / недопустимий».
+A configuration is "en-strategy[-tT-sS]"; the strategies are
+  B   - basic prompt: the specification only (the "basic prompt" of [Abukhalaf et al. 2023]);
+  M   - full class model as PlantUML text (UML augmentation);
+  S   - path: the subset of classes along the best simple path of the class graph (the idea of PathOCL,
+        Jaccard over word stems);
+  Sm  - the same, but the path is ranked by coverage of the specification words (modification of 7.4);
+  P   - full model + three examples "specification -> OCL" (few-shot) from the same model, outside the test set;
+  R   - P + up to three repair iterations driven by Eclipse OCL diagnostics (generate - check - repair);
+  RA  - R + up to two iterations driven by the analyst's answer about a counterexample snapshot (human in the
+        loop; the answer is simulated by the reference, so RA shows an upper bound, not the model's own quality).
+  -tT - temperature (default 0), -sS - seed (default 1).
+Check: (1) parsing and typing by Eclipse OCL against domain_v6.ecore (as in 7.1); (2) semantics - the value of
+the constraint on every snapshot of the 7.3 space (1008), point and boundary perturbations; a candidate is
+equivalent to the reference if on all snapshots both give the same answer "snapshot admissible / inadmissible".
 """
 import collections
 import copy
@@ -38,33 +36,33 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "tools"))
-sys.path.insert(0, str(ROOT / "chapters/ch07/code/p73-uk"))
+sys.path.insert(0, str(ROOT / "chapters/ch07/code/p73"))
 sys.stdout.reconfigure(encoding="utf-8")
-from ocl_mini_uk import Evaluator, OclError, Ref, parse as ocl_parse  # noqa: E402
-from ssd_check_uk import Model, World, check_multiplicities, load_ocl, parse_contracts  # noqa: E402
-from model_evolution_uk import parse_domain  # noqa: E402
+from ocl_mini import Evaluator, OclError, Ref, parse as ocl_parse  # noqa: E402
+from ssd_check import Model, World, check_multiplicities, load_ocl, parse_contracts  # noqa: E402
+from model_evolution import parse_domain  # noqa: E402
 import model_validate as mv  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 RUNS = HERE / "runs"
-DOMAIN = ROOT / "chapters/ch07/code/p72-uk/domain_v6.puml"
-CT = ROOT / "chapters/ch07/code/p73-uk/contracts_v6.ct"
-REF_OCL = ROOT / "chapters/ch07/code/p73-uk/delivery_v7.ocl"
+DOMAIN = ROOT / "chapters/ch07/code/p72/domain_v6.puml"
+CT = ROOT / "chapters/ch07/code/p73/contracts_v6.ct"
+REF_OCL = ROOT / "chapters/ch07/code/p73/delivery_v7.ocl"
 ECORE = HERE / "domain_v6.ecore"
 LLM = "qwen3:14b"
 OLLAMA = "http://localhost:11434/api/chat"
-W = r"[^\W\d][\wʼ]*"
-DATA = json.loads((HERE / "dataset.json").read_text(encoding="utf-8"))["завдання"]
+W = r"[^\W\d]\w*"
+DATA = json.loads((HERE / "dataset.json").read_text(encoding="utf-8"))["tasks"]
 
-# ------------------------------------------------------------------------------------------ модель
+# ------------------------------------------------------------------------------------------ model
 DOM = parse_domain(str(DOMAIN))
 ROLES = parse_contracts(str(CT))[0]
 MODEL = Model(DOM, ROLES)
 
 
 def model_text(classes=None):
-    """Модель класів у текстовому поданні PlantUML з іменами ролей на кінцях асоціацій.
-    classes — підмножина класів (стратегія Ш); типи даних і переліки атрибутів додаються автоматично."""
+    """Class model as PlantUML text with role names on association ends.
+    classes - a subset of classes (strategy S); data types and enumerations of attributes are added automatically."""
     cl = list(DOM["classes"]) if classes is None else list(classes)
     cl = [c for c in cl if c not in DOM["datatypes"]]
     need = set()
@@ -96,15 +94,15 @@ def model_text(classes=None):
     return "\n".join(out)
 
 
-# ---------------------------------------------------------------- відбір контексту (стратегія Ш)
+# ------------------------------------------------------------- context selection (strategy S)
 def stems(text):
-    """Основи слів: нижній регістр, розбиття camelCase, перші 5 літер (грубий стемінг для української)."""
-    text = re.sub(r"([a-zа-яіїєґʼ])([A-ZА-ЯІЇЄҐ])", r"\1 \2", text)
-    return {w[:5] for w in re.findall(r"[^\W\d_][\wʼ]*", text.lower()) if len(w) > 2}
+    """Word stems: lower case, camelCase split, first 5 letters (rough stemming)."""
+    text = re.sub(r"([a-z])([A-Z])", r"\1 \2", text)
+    return {w[:5] for w in re.findall(r"[^\W\d_]\w*", text.lower()) if len(w) > 2}
 
 
 def class_props(c):
-    """Слова класу для ранжування: імʼя класу, атрибути, ролі, літерали переліків атрибутів."""
+    """Words of a class used for ranking: class name, attributes, roles, literals of attribute enumerations."""
     words = [c] + list(DOM["classes"][c])
     for a in DOM["classes"][c].values():
         words += DOM["enums"].get(a["type"], [])
@@ -135,8 +133,8 @@ PATHS = simple_paths()
 
 
 def select_path(spec, metric="jaccard"):
-    """Найкращий простий шлях: jaccard — |E∩P|/|E∪P| (як у PathOCL); cover — частка слів специфікації,
-    покритих властивостями шляху |E∩P|/|E| (за рівності — вищий Jaccard, тобто коротший шлях)."""
+    """Best simple path: jaccard - |E&P|/|E+P| (as in PathOCL); cover - the share of specification words covered
+    by the properties of the path |E&P|/|E| (ties: higher Jaccard, that is, the shorter path)."""
     e = stems(spec)
     best = None
     for p in PATHS:
@@ -148,57 +146,44 @@ def select_path(spec, metric="jaccard"):
     return best[0][-1], best[1]
 
 
-# --------------------------------------------------------------------------------------- запити
-SYS = {
-    "uk": ("Ти — системний аналітик, експерт з UML 2.5.1 і OCL 2.4. Твоє завдання — записати бізнес-правило, "
-           "сформульоване природною мовою, як інваріант OCL для заданої моделі класів. Використовуй лише імена класів, "
-           "атрибутів і ролей асоціацій з моделі. Відповідь — лише одне обмеження у вигляді «context <Клас> inv: <вираз>» "
-           "між тегами <OCL> і </OCL>, без пояснень."),
-    "en": ("You are a systems analyst, an expert in UML 2.5.1 and OCL 2.4. Your task is to write a business rule stated in "
-           "natural language as an OCL invariant for the given class model. Use only the class, attribute and association "
-           "role names of the model. Answer with exactly one constraint of the form 'context <Class> inv: <expression>' "
-           "between the tags <OCL> and </OCL>, without explanations."),
-}
-SYS_BASIC = {
-    "uk": "Запиши бізнес-правило як інваріант OCL. Відповідь — лише обмеження між тегами <OCL> і </OCL>.",
-    "en": "Write the business rule as an OCL invariant. Answer only with the constraint between the tags <OCL> and </OCL>.",
-}
-LBL = {"uk": ("Модель класів (PlantUML)", "Специфікація", "Обмеження OCL", "Приклади"),
-       "en": ("Class model (PlantUML)", "Specification", "OCL constraint", "Examples")}
-SHOTS = [  # приклади для П: та сама модель, правила поза тестовим набором
-    {"uk": "Ціна кожного товару, який пропонує продавець, додатна.",
-     "en": "The price of every product offered by a seller is positive.",
-     "ocl": "context Продавець inv: self.товари->forAll(т | т.ціна.сума > 0)"},
-    {"uk": "Замовлення, оплачене карткою, яке вже готується, має хоча б один платіж.",
-     "en": "An order paid by card that is already being prepared has at least one payment.",
-     "ocl": ("context Замовлення inv: (self.спосібОплати = СпосібОплати::картка and "
-             "self.статус = СтатусЗамовлення::готується) implies self.платежі->notEmpty()")},
-    {"uk": "Час кожного платежу не пізніший за плановий час доставки його замовлення.",
-     "en": "The time of every payment is not later than the planned delivery time of its order.",
-     "ocl": "context Платіж inv: self.час.значення <= self.замовлення.доставка.плановийЧас.значення"},
+# --------------------------------------------------------------------------------------- prompts
+SYS = ("You are a systems analyst, an expert in UML 2.5.1 and OCL 2.4. Your task is to write a business rule stated in "
+       "natural language as an OCL invariant for the given class model. Use only the class, attribute and association "
+       "role names of the model. Answer with exactly one constraint of the form 'context <Class> inv: <expression>' "
+       "between the tags <OCL> and </OCL>, without explanations.")
+SYS_BASIC = "Write the business rule as an OCL invariant. Answer only with the constraint between the tags <OCL> and </OCL>."
+LBL = ("Class model (PlantUML)", "Specification", "OCL constraint", "Examples")
+SHOTS = [  # examples for P: the same model, rules outside the test set
+    {"en": "The price of every product offered by a merchant is positive.",
+     "ocl": "context Merchant inv: self.products->forAll(p | p.price.total > 0)"},
+    {"en": "An order paid by card that is already being prepared has at least one payment.",
+     "ocl": ("context Order inv: (self.paymentMethod = PaymentMethod::card and "
+             "self.status = OrderStatus::preparing) implies self.payments->notEmpty()")},
+    {"en": "The time of every payment is not later than the planned delivery time of its order.",
+     "ocl": "context Payment inv: self.time.value <= self.order.delivery.plannedTime.value"},
 ]
 
 
-def build_prompt(task, lang, strat):
-    spec = task[lang]
-    m, s, o, ex = LBL[lang]
-    if strat == "Б":
-        return SYS_BASIC[lang], f"-- {s}\n{spec}\n-- {o}"
-    if strat in ("Ш", "Шп"):
-        ctx = model_text(select_path(spec, "jaccard" if strat == "Ш" else "cover")[1])
+def build_prompt(task, strat):
+    spec = task["en"]
+    m, s, o, ex = LBL
+    if strat == "B":
+        return SYS_BASIC, f"-- {s}\n{spec}\n-- {o}"
+    if strat in ("S", "Sm"):
+        ctx = model_text(select_path(spec, "jaccard" if strat == "S" else "cover")[1])
     else:
         ctx = model_text()
     user = f"-- {m}\n{ctx}\n"
-    if strat in ("П", "Р", "РА"):
-        user += f"-- {ex}\n" + "\n".join(f"{s}: {x[lang]}\n<OCL>{x['ocl']}</OCL>" for x in SHOTS) + "\n"
+    if strat in ("P", "R", "RA"):
+        user += f"-- {ex}\n" + "\n".join(f"{s}: {x['en']}\n<OCL>{x['ocl']}</OCL>" for x in SHOTS) + "\n"
     user += f"-- {s}\n{spec}\n-- {o}"
-    return SYS[lang], user
+    return SYS, user
 
 
 def ollama(messages, temp, seed):
     body = json.dumps({"model": LLM, "think": False, "stream": False, "messages": messages,
                        "options": {"temperature": temp, "seed": seed, "num_predict": 512, "num_ctx": 8192}}).encode()
-    for attempt in range(6):                       # сервер Ollama інколи перезапускається — повтор із паузою
+    for attempt in range(6):                       # the Ollama server sometimes restarts - retry after a pause
         try:
             req = urllib.request.Request(OLLAMA, data=body, headers={"Content-Type": "application/json"})
             with urllib.request.urlopen(req, timeout=600) as r:
@@ -213,7 +198,7 @@ def ollama(messages, temp, seed):
 
 
 def extract(text):
-    """Текст обмеження з відповіді: тег <OCL>, інакше блок коду, інакше вся відповідь."""
+    """Constraint text from an answer: the <OCL> tag, otherwise a code block, otherwise the whole answer."""
     m = re.search(r"<OCL>(.*?)</OCL>", text, re.S | re.I) or re.search(r"<OCL>(.*)$", text, re.S | re.I)
     if not m:
         m = re.search(r"```(?:ocl)?\s*(.*?)```", text, re.S)
@@ -224,10 +209,10 @@ def extract(text):
 
 
 def parse_conf(conf):
-    m = re.fullmatch(r"(uk|en)-(Б|М|Шп|Ш|П|Р|РА)(?:-t([\d.]+))?(?:-s(\d+))?", conf)
+    m = re.fullmatch(r"en-(B|M|Sm|S|P|RA|R)(?:-t([\d.]+))?(?:-s(\d+))?", conf)
     if not m:
-        raise SystemExit(f"Невідома конфігурація «{conf}»")
-    return m.group(1), m.group(2), float(m.group(3) or 0), int(m.group(4) or 1)
+        raise SystemExit(f"Unknown configuration \"{conf}\"")
+    return m.group(1), float(m.group(2) or 0), int(m.group(3) or 1)
 
 
 def run_file(conf):
@@ -243,7 +228,7 @@ def load_run(conf):
 
 # ------------------------------------------------------------------------------- Eclipse OCL
 def split_constraints(text):
-    """[(контекст, вид, тіло)] з тексту кандидата; кілька inv одного контексту допускаються."""
+    """[(context, kind, body)] from the candidate text; several inv of one context are allowed."""
     t = "\n".join(re.sub(r"--.*", "", ln) for ln in text.splitlines())
     out = []
     for blk in re.split(r"\bcontext\b", t)[1:]:
@@ -258,14 +243,14 @@ def split_constraints(text):
 
 
 def typecheck(items):
-    """items: [(імʼя, текст)] → {імʼя: (True, тип) | (False, повідомлення)}. Один запуск JVM на весь набір."""
+    """items: [(name, text)] -> {name: (True, type) | (False, message)}. One JVM start for the whole set."""
     if not items:
         return {}
     blocks = []
     for name, text in items:
         cs = split_constraints(text)
         if not cs:
-            blocks.append(f"# {name}#0\n{text if text.strip() else '(порожньо)'}")
+            blocks.append(f"# {name}#0\n{text if text.strip() else '(empty)'}")
             continue
         defs = [f"context {h} {k} {b}" for h, k, b in cs if k.startswith("def")]
         for i, (h, k, b) in enumerate(cs):
@@ -274,85 +259,85 @@ def typecheck(items):
             blocks.append(f"# {name}#{i}\n" + "\n".join(defs + [f"context {h}\n{k} {b}"]))
     jobs = HERE / "_jobs.txt"
     jobs.write_text("\n====\n".join(blocks) + "\n", encoding="utf-8")
-    r = subprocess.run([sys.executable, "-I", str(ROOT / "chapters/ch07/code/p71-uk/run_ocl.py"), "OclTypeCheck.java",
+    r = subprocess.run([sys.executable, "-I", str(ROOT / "chapters/ch07/code/p71/run_ocl.py"), "OclTypeCheck.java",
                         str(ECORE), str(jobs)], capture_output=True, text=True, encoding="utf-8")
     res = {}
     lines = r.stdout.splitlines()
     for i, ln in enumerate(lines):
-        m = re.match(r"(ТАК|ПОМ)\s+(.+?)#\d+(?:\s+:\s+(\S+))?\s*$", ln)
+        m = re.match(r"(YES|ERR)\s+(.+?)#\d+(?:\s+:\s+(\S+))?\s*$", ln)
         if not m:
             continue
         name = m.group(2)
-        if m.group(1) == "ТАК":
+        if m.group(1) == "YES":
             ok = m.group(3) == "Boolean"
             prev = res.get(name, (True, ""))
             res[name] = (prev[0] and ok, prev[1] if not ok or not prev[0] else m.group(3)) if prev[0] else prev
             if not ok and prev[0]:
-                res[name] = (False, f"тип тіла {m.group(3)}, а не Boolean")
+                res[name] = (False, f"the body has type {m.group(3)}, not Boolean")
         else:
             msg = lines[i + 1].strip() if i + 1 < len(lines) else "?"
             if res.get(name, (True,))[0]:
                 res[name] = (False, msg)
     for name, text in items:
-        res.setdefault(name, (False, "обмеження не знайдено у відповіді"))
+        res.setdefault(name, (False, "no constraint found in the answer"))
         m = NONSTD.search(text)
-        if res[name][0] and m:          # рушій приймає, але типізує вираз як null (п. 7.4.6, Г10)
-            res[name] = (False, f"нестандартний ітератор ->{m.group(1)}(змінна | вираз): в OCL 2.4 немає; "
-                                f"Eclipse OCL типізує його як null і пропускає порівняння «=»")
+        if res[name][0] and m:          # the engine accepts it but types the expression as null (7.4.6, GE10)
+            res[name] = (False, f"non-standard iterator ->{m.group(1)}(variable | expression): not in OCL 2.4; "
+                                f"Eclipse OCL types it as null and lets the \"=\" comparison pass")
     return res
 
 
 NONSTD = re.compile(r"->\s*(sum|max|min|size|count)\s*\(\s*" + W + r"\s*(?::\s*" + W + r"\s*)?\|")
 
 
-# ----------------------------------------------------------------------------- оракул знімків
+# ----------------------------------------------------------------------------- snapshot oracle
 class OracleWorld(World):
-    """World з обчисленням похідного атрибута /сума : Гроші (сумаЗначення + валюта продавця, як С1 у 7.2)."""
+    """World that computes the derived attribute /total : Money (totalValue + currency of the merchant, as S1 in 7.2)."""
 
     def nav(self, r, name, pre):
-        if name == "сума" and r.oid in self.objs and self.cls_of(r) == "Замовлення":
-            items = self.targets(r, "позиції")
-            s = sum(self.objs[p.oid]["attrs"]["ціна"]["сума"] * self.objs[p.oid]["attrs"]["кількість"] for p in items)
-            sel = self.targets(r, "продавець")
-            cur = self.objs[sel[0].oid]["attrs"]["мінімальнаСума"]["валюта"] if sel else None
-            return {"сума": s, "валюта": cur}
+        if name == "total" and r.oid in self.objs and self.cls_of(r) == "Order":
+            items = self.targets(r, "items")
+            s = sum(self.objs[p.oid]["attrs"]["price"]["total"] * self.objs[p.oid]["attrs"]["qty"] for p in items)
+            sel = self.targets(r, "merchant")
+            cur = self.objs[sel[0].oid]["attrs"]["minOrder"]["currency"] if sel else None
+            return {"total": s, "currency": cur}
         return super().nav(r, name, pre)
 
 
 def boundary():
-    """Граничні збурення (підрозділ 7.4): значення на межі порівнянь, яких немає в просторі 7.3."""
+    """Boundary perturbations (7.4): values at the limits of comparisons that the 7.3 space does not contain."""
     B, P = mv.BASE, mv.PAID
     sa, both, t, money = mv.set_attr, mv.both, mv.t, mv.money
 
-    def other_done(o, links):          # курʼєр має ще одну, вже завершену доставку
+    def other_done(o, links):          # the courier has one more delivery, already finished
         mv.busy_courier(o, links)
-        o["дос9"]["фактичнийЧас"] = t("12:30")
-        o["з9"]["статус"] = "доставлено"
+        o["dlv9"]["actualTime"] = t("12:30")
+        o["o9"]["status"] = "delivered"
 
-    def partial_refund(o, links):       # скасоване: оплата 225, повернення 100
-        o["пл2"]["сума"] = money(100)
+    def partial_refund(o, links):       # cancelled: payment 225, refund 100
+        o["pay2"]["amount"] = money(100)
 
-    def over_refund(o, links):          # оплата 100 < повернення 225
-        o["пл1"]["сума"] = money(100)
+    def over_refund(o, links):          # payment 100 < refund 225
+        o["pay1"]["amount"] = money(100)
 
     def second_distinct(o, links):
-        mv.second_order("З-0002", "7300")(o, links)
+        mv.second_order("O-0002", "7300")(o, links)
 
-    can = dict(P, статус="скасовано", платежі="оплата+повернення")
+    can = dict(P, status="cancelled", payments="payment+refund")
     return {
-        "ціна позиції 0 (перша ×2)": (B, both(sa("пз1", "кількість", 2), sa("пз2", "ціна", money(0)))),
-        "сума дорівнює мінімальній (200)": (B, both(sa("пз1", "ціна", money(155)))),
-        "фактичний час = час створення": (dict(B, статус="доставлено", фактичнийЧас="12:00"), None),
-        "плановий час = час створення": (dict(B, плановийЧас="12:00"), None),
-        "платіж у момент створення": (P, sa("пл1", "час", t("12:00"))),
-        "код з трьох цифр": (B, sa("з1", "код", {"значення": "620"})),
-        "код з пʼяти цифр": (B, sa("з1", "код", {"значення": "62001"})),
-        "скасоване, часткове повернення": (can, partial_refund),
-        "повернення перевищує оплату (скасоване)": (can, over_refund),
-        "курʼєр має ще одну завершену доставку": (B, other_done),
-        "друге замовлення з іншими номером і кодом": (B, second_distinct),
-        "оплата гаманцем, оплачено": (dict(P, спосіб="гаманець"), None),
-        "готівка, доставлено, недоплата": (dict(B, статус="доставлено", фактичнийЧас="13:30", платежі="часткова"), None),
+        "item price 0 (first ×2)": (B, both(sa("oi1", "qty", 2), sa("oi2", "price", money(0)))),
+        "total equals the minimum (200)": (B, both(sa("oi1", "price", money(155)))),
+        "actual time = creation time": (dict(B, status="delivered", actualTime="12:00"), None),
+        "planned time = creation time": (dict(B, plannedTime="12:00"), None),
+        "payment at the moment of creation": (P, sa("pay1", "time", t("12:00"))),
+        "code of three digits": (B, sa("o1", "code", {"value": "620"})),
+        "code of five digits": (B, sa("o1", "code", {"value": "62001"})),
+        "cancelled, partial refund": (can, partial_refund),
+        "refund exceeds payment (cancelled)": (can, over_refund),
+        "the courier has one more finished delivery": (B, other_done),
+        "second order with a different number and code": (B, second_distinct),
+        "wallet payment, paid": (dict(P, method="wallet"), None),
+        "cash, delivered, underpaid": (dict(B, status="delivered", actualTime="13:30", payments="partial"), None),
     }
 
 
@@ -360,13 +345,13 @@ def snapshots():
     out = []
     for combo in itertools.product(*mv.DIMS.values()):
         p = dict(zip(mv.DIMS, combo))
-        out.append((f"{p['статус']}/{p['спосіб']}/курʼєр {p['курʼєр'] or '—'}/фактЧас {p['фактичнийЧас'] or '—'}/"
-                    f"платежі «{p['платежі']}»/плановий {p['плановийЧас']}",
-                    mv.order_snapshot(p["статус"], p["спосіб"], p["курʼєр"], p["фактичнийЧас"], p["платежі"],
-                                      p["плановийЧас"])))
+        out.append((f"{p['status']}/{p['method']}/courier {p['courier'] or '—'}/actTime {p['actualTime'] or '—'}/"
+                    f"payments \"{p['payments']}\"/planned {p['plannedTime']}",
+                    mv.order_snapshot(p["status"], p["method"], p["courier"], p["actualTime"], p["payments"],
+                                      p["plannedTime"])))
     for name, f in list(mv.PERTURB.items()) + list(boundary().items()):
         b, f = f if isinstance(f, tuple) else (mv.BASE, f)
-        out.append((f"збурення: {name}", mv.order_snapshot(*b.values(), extra=f)))
+        out.append((f"perturbation: {name}", mv.order_snapshot(*b.values(), extra=f)))
     return out
 
 
@@ -385,26 +370,26 @@ def worlds():
 
 
 def mask(ref_vec):
-    """Знімки для порівняння з еталоном: усі, що задовольняють кратності моделі, і ті з порушеною кратністю,
-    які забороняє сам еталон (І1 повторює кратність 1..*). Знімок «доставки немає» не є станом моделі,
-    і розбіжність на ньому не робить кандидата хибним (рішення п. 7.4.4)."""
+    """Snapshots compared with the reference: all that satisfy the model multiplicities, plus those with a broken
+    multiplicity that the reference itself forbids (I1 repeats the multiplicity 1..*). A snapshot "no delivery"
+    is not a state of the model, and a divergence on it does not make a candidate wrong (decision of 7.4.4)."""
     worlds()
     return [ok or v is False for ok, v in zip(STRUCT_OK, ref_vec)]
 
 
 def one(ev, ast, env):
-    """Значення на одному обʼєкті. За OCL 2.4 інваріант, що обчислюється в invalid (навігація від null,
-    порівняння з null), не виконується — тому помилки через null дають False, а інші — «E»."""
+    """Value on one object. By OCL 2.4 an invariant that evaluates to invalid (navigation from null, comparison
+    with null) does not hold, so errors caused by null give False and all others give "E"."""
     try:
         return bool(ev.ev(ast, env))
     except OclError as e:
-        if "null" in str(e) or "невизначен" in str(e):
+        if "null" in str(e) or "undefined" in str(e):
             return False
         raise
 
 
 def holds(cls, ast, w):
-    """Значення обмеження на знімку: True / False / 'E' (не обчислюється)."""
+    """Value of the constraint on a snapshot: True / False / 'E' (not evaluable)."""
     ev = Evaluator(w)
     try:
         if cls in DOM["datatypes"]:
@@ -415,18 +400,18 @@ def holds(cls, ast, w):
                         return False
             return True
         if cls not in DOM["classes"]:
-            raise OclError(f"клас {cls} відсутній")
+            raise OclError(f"class {cls} is missing")
         return all(one(ev, ast, {"self": r}) for r in w.all_instances(cls))
     except (OclError, KeyError, TypeError, ZeroDivisionError, RecursionError):
         return "E"
 
 
 def vector(text):
-    """Вектор значень кандидата на всіх знімках (кон'юнкція всіх inv); def враховуються."""
+    """Vector of candidate values on all snapshots (conjunction of all inv); def are taken into account."""
     cs = split_constraints(text)
     invs = [(h, b) for h, k, b in cs if k.startswith("inv")]
     if not invs:
-        raise OclError("немає інваріанта")
+        raise OclError("no invariant")
     saved = dict(MODEL.derive), set(MODEL.defs)
     try:
         for h, k, b in cs:
@@ -454,10 +439,12 @@ def reference():
     if not REF:
         m = Model(DOM, ROLES)
         load_ocl(str(REF_OCL), m)
-        defs = "context Замовлення def: сумаЗначення : Real = " \
-               "self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()\n"
+        defs = "context Order def: totalValue : Real = " \
+               "self.items->collect(i | i.price.total * i.qty)->sum()\n"
         for cls, name, _, body in m.invs:
-            REF[name.split("_")[0]] = {"name": name, "text": defs + f"context {cls} inv {name}: {body}"}
+            # two rules are numbered G1; the cash rule has the code GE1 in the dataset and the book
+            key = "GE1" if name == "G1_cashNoPaymentBeforeHandover" else name.split("_")[0]
+            REF[key] = {"name": name, "text": defs + f"context {cls} inv {name}: {body}"}
         for k, r in REF.items():
             r["vec"] = vector(r["text"])
     return REF
@@ -468,16 +455,16 @@ def verdict(cand_vec, ref_vec):
     cand_vec = [v for v, k in zip(cand_vec, m) if k]
     ref_vec = [v for v, k in zip(ref_vec, m) if k]
     if "E" in cand_vec:
-        return "не обчислюється"
+        return "not evaluable"
     if cand_vec == ref_vec:
-        return "еквівалентне"
+        return "equivalent"
     c = {i for i, v in enumerate(cand_vec) if v}
     r = {i for i, v in enumerate(ref_vec) if v}
     if c < r:
-        return "сильніше"
+        return "stronger"
     if c > r:
-        return "слабше"
-    return "інше"
+        return "weaker"
+    return "other"
 
 
 def counterexample(cand_vec, ref_vec):
@@ -487,7 +474,7 @@ def counterexample(cand_vec, ref_vec):
     return None
 
 
-# --------------------------------------------------------------------------- текстова схожість
+# --------------------------------------------------------------------------- text similarity
 def trigram_cos(a, b):
     def grams(s):
         s = re.sub(r"\s+", " ", s.strip())
@@ -503,86 +490,80 @@ def body_only(text):
     return " and ".join(b for _, k, b in cs if k.startswith("inv")) or text
 
 
-# --------------------------------------------------------------------------------- команди
+# --------------------------------------------------------------------------------- commands
 def cmd_prompts():
-    print(f"Простих шляхів у графі класів (довжина ≤ 4 вузлів): {len(PATHS)}")
+    print(f"Simple paths in the class graph (length <= 4 nodes): {len(PATHS)}")
     full = len(model_text())
-    print(f"Повна модель (М): {full} символів")
-    for metric, code in (("jaccard", "Ш"), ("cover", "Шп")):
-        print(f"\nСтратегія {code} ({metric}):")
-        print(f"{'id':5} {'символів':>8}  {'повнота':>7}  вибраний шлях (оцінка)")
+    print(f"Full model (M): {full} characters")
+    for metric, code in (("jaccard", "S"), ("cover", "Sm")):
+        print(f"\nStrategy {code} ({metric}):")
+        print(f"{'id':5} {'chars':>8}  {'recall':>7}  selected path (score)")
         rec, size = [], []
         for t in DATA:
-            j, p = select_path(t["uk"], metric)
-            need = set(t["класи"])
+            j, p = select_path(t["en"], metric)
+            need = set(t["classes"])
             r = len(need & set(p)) / len(need) if need else 1.0
             rec.append(r)
             size.append(len(model_text(p)))
             print(f"{t['id']:5} {size[-1]:8}  {r:7.2f}  {' – '.join(p)} ({j:.3f})")
-        print(f"Середня повнота відбору класів: {sum(rec) / len(rec):.2f}; повних відборів {sum(r == 1 for r in rec)} "
-              f"з {len(rec)}; середній розмір {sum(size) / len(size):.0f} символів ({100 * sum(size) / len(size) / full:.0f} % від М)")
+        print(f"Mean class selection recall: {sum(rec) / len(rec):.2f}; full selections {sum(r == 1 for r in rec)} "
+              f"of {len(rec)}; mean size {sum(size) / len(size):.0f} characters ({100 * sum(size) / len(size) / full:.0f} % of M)")
 
 
 def cmd_run(confs):
     RUNS.mkdir(exist_ok=True)
     for conf in confs:
-        lang, strat, temp, seed = parse_conf(conf)
+        strat, temp, seed = parse_conf(conf)
         done = load_run(conf)
         base = None
-        if strat == "Р":
-            base = load_run(f"{lang}-П" + conf[len(f"{lang}-Р"):])
-        if strat == "РА":
-            base = load_run(f"{lang}-Р" + conf[len(f"{lang}-РА"):])
+        if strat == "R":
+            base = load_run("en-P" + conf[len("en-R"):])
+        if strat == "RA":
+            base = load_run("en-R" + conf[len("en-RA"):])
         with run_file(conf).open("a", encoding="utf-8") as f:
             for t in DATA:
                 if t["id"] in done:
                     continue
-                rec = run_one(t, lang, strat, temp, seed, base)
+                rec = run_one(t, strat, temp, seed, base)
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
                 f.flush()
-                print(f"{conf} {t['id']:4} {rec['rounds']} раунд(и) {rec['sec']:6.1f} с  {rec['ocl'][:90]!r}")
+                print(f"{conf} {t['id']:4} {rec['rounds']} round(s) {rec['sec']:6.1f} s  {rec['ocl'][:90]!r}")
 
 
-def run_one(t, lang, strat, temp, seed, base):
-    sys_p, user = build_prompt(t, lang, "П" if strat in ("Р", "РА") else strat)
+def run_one(t, strat, temp, seed, base):
+    sys_p, user = build_prompt(t, "P" if strat in ("R", "RA") else strat)
     msgs = [{"role": "system", "content": sys_p}, {"role": "user", "content": user}]
     hist = []
-    if base and t["id"] in base:                      # продовжуємо з результату попередньої стратегії
+    if base and t["id"] in base:                      # continue from the result of the previous strategy
         prev = base[t["id"]]
         msgs, hist = prev["messages"], prev["history"]
     else:
         r = ollama(msgs, temp, seed)
         msgs = msgs + [{"role": "assistant", "content": r["text"]}]
-        hist = [dict(r, ocl=extract(r["text"]), kind="генерація")]
-    limit = {"Р": 3, "РА": 2}.get(strat, 0)
+        hist = [dict(r, ocl=extract(r["text"]), kind="generation")]
+    limit = {"R": 3, "RA": 2}.get(strat, 0)
     rounds = 0
     while rounds < limit:
         cur = hist[-1]["ocl"]
-        ok, msg = typecheck([("к", cur)])["к"]
+        ok, msg = typecheck([("k", cur)])["k"]
         if not ok:
-            fb = (f"Обмеження не проходить перевірку Eclipse OCL: {msg}\nВиправ обмеження. Відповідь — лише "
-                  f"<OCL>…</OCL>.") if lang == "uk" else (
-                  f"The constraint fails the Eclipse OCL check: {msg}\nFix the constraint. Answer only <OCL>…</OCL>.")
-            kind = "ремонт (Eclipse OCL)"
-        elif strat == "РА":
+            fb = f"The constraint fails the Eclipse OCL check: {msg}\nFix the constraint. Answer only <OCL>…</OCL>."
+            kind = "repair (Eclipse OCL)"
+        elif strat == "RA":
             ref = reference()[t["id"]]
             try:
                 cv = vector(cur)
-            except OclError as e:
+            except OclError:
                 break
             i = counterexample(cv, ref["vec"])
             if i is None:
                 break
             desc, want = SNAPS[i][0], ref["vec"][i]
             got = cv[i]
-            fb = (f"Аналітик перевірив обмеження на знімку обʼєктів: {desc}. Твоє обмеження дає "
-                  f"«{'допустимо' if got is True else 'недопустимо' if got is False else 'помилка обчислення'}», "
-                  f"а за правилом знімок {'допустимий' if want else 'недопустимий'}. Виправ обмеження. "
-                  f"Відповідь — лише <OCL>…</OCL>.") if lang == "uk" else (
-                  f"The analyst checked the constraint on an object snapshot: {desc}. Your constraint says "
+            fb = (f"The analyst checked the constraint on an object snapshot: {desc}. Your constraint says "
                   f"'{'valid' if got is True else 'invalid' if got is False else 'evaluation error'}', but by the rule "
                   f"the snapshot is {'valid' if want else 'invalid'}. Fix the constraint. Answer only <OCL>…</OCL>.")
-            kind = "ремонт (аналітик)"
+            kind = "repair (analyst)"
         else:
             break
         msgs = msgs + [{"role": "user", "content": fb}]
@@ -613,10 +594,10 @@ def evaluate(conf, verbose=False):
                 i = counterexample(v, ref[tid]["vec"])
                 row["witness"] = SNAPS[i][0] if i is not None else ""
             except OclError as e:
-                row["verdict"] = "не обчислюється"
+                row["verdict"] = "not evaluable"
                 row["witness"] = str(e)
         else:
-            row["verdict"] = "недійсне"
+            row["verdict"] = "invalid"
         rows.append(row)
     return rows
 
@@ -629,23 +610,23 @@ def cmd_eval(confs):
         rows = evaluate(conf)
         n = len(rows)
         v = sum(r["valid"] for r in rows)
-        c = sum(r["verdict"] == "еквівалентне" for r in rows)
+        c = sum(r["verdict"] == "equivalent" for r in rows)
         cnt = collections.Counter(r["verdict"] for r in rows)
         toks = [r["prompt_tokens"] for r in rows if r["prompt_tokens"]]
         summary[conf] = {"n": n, "valid": v, "correct": c, "verdicts": dict(cnt),
                          "prompt_tokens": round(sum(toks) / len(toks)) if toks else None,
                          "rounds": round(sum(r["rounds"] for r in rows) / n, 2) if n else 0, "rows": rows}
-        print(f"\n=== {conf}: дійсних {v}/{n} ({100 * v / n:.1f} %), еквівалентних еталону {c}/{n} "
-              f"({100 * c / n:.1f} %); точність серед дійсних {100 * c / v if v else 0:.1f} %; "
-              f"середній запит {summary[conf]['prompt_tokens']} лексем; раундів {summary[conf]['rounds']}")
-        print("    вердикти: " + ", ".join(f"{k} {x}" for k, x in cnt.most_common()))
+        print(f"\n=== {conf}: valid {v}/{n} ({100 * v / n:.1f} %), equivalent to the reference {c}/{n} "
+              f"({100 * c / n:.1f} %); accuracy among valid {100 * c / v if v else 0:.1f} %; "
+              f"mean prompt {summary[conf]['prompt_tokens']} tokens; rounds {summary[conf]['rounds']}")
+        print("    verdicts: " + ", ".join(f"{k} {x}" for k, x in cnt.most_common()))
         for r in rows:
-            mark = {"еквівалентне": "✓", "недійсне": "✗"}.get(r["verdict"], "≠")
-            print(f"  {mark} {r['id']:4} [{r['verdict']}] схожість {r['sim']:.2f}  {r['ocl'][:110]!r}")
+            mark = {"equivalent": "✓", "invalid": "✗"}.get(r["verdict"], "≠")
+            print(f"  {mark} {r['id']:4} [{r['verdict']}] similarity {r['sim']:.2f}  {r['ocl'][:110]!r}")
             if r["msg"]:
                 print(f"         Eclipse OCL: {r['msg'][:150]}")
             elif r.get("witness"):
-                print(f"         розбіжність: {r['witness'][:150]}")
+                print(f"         divergence: {r['witness'][:150]}")
     out = HERE / "eval_summary.json"
     old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
     old.update(summary)
@@ -653,7 +634,7 @@ def cmd_eval(confs):
 
 
 def nav_depth(n, env):
-    """(глибина, тип): кількість переходів асоціаціями від контекстного класу (як у [Attarwala et al. 2026])."""
+    """(depth, type): number of association traversals from the context class (as in [Attarwala et al. 2026])."""
     if not isinstance(n, tuple):
         return 0, None
     k = n[0]
@@ -664,7 +645,7 @@ def nav_depth(n, env):
         if (t, n[2]) in MODEL.roles:
             return d + 1, MODEL.roles[(t, n[2])][3]
         if (t, n[2]) in MODEL.defs:
-            return d + 1, None          # сумаЗначення: позиції — один перехід
+            return d + 1, None          # totalValue: items - one traversal
         a = MODEL.attrs(t).get(n[2]) if t else None
         return d, a["type"] if a else None
     if k == "call" and n[2] == "allInstances":
@@ -701,12 +682,12 @@ def cmd_depth(conf):
     for k, d in deps.items():
         a = agg.setdefault(str(d), {"n": 0, "ok": 0})
         a["n"] += 1
-        a["ok"] += rows[k]["verdict"] == "еквівалентне"
-    print("Глибина навігації еталонів: " + ", ".join(f"{k} {d}" for k, d in deps.items()))
+        a["ok"] += rows[k]["verdict"] == "equivalent"
+    print("Navigation depth of the references: " + ", ".join(f"{k} {d}" for k, d in deps.items()))
     for d in sorted(agg):
         a = agg[d]
         a["pct"] = round(100 * a["ok"] / a["n"], 1)
-        print(f"  глибина {d}: правильних {a['ok']}/{a['n']} ({a['pct']} %) у {conf}")
+        print(f"  depth {d}: correct {a['ok']}/{a['n']} ({a['pct']} %) in {conf}")
     agg["_conf"] = conf
     out = HERE / "eval_summary.json"
     old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
@@ -715,17 +696,17 @@ def cmd_depth(conf):
 
 
 def cmd_guard(conf):
-    """Вибір серед спроб діалогу РА з «фіксацією відповідей»: приймається остання дійсна спроба, яка
-    узгоджена з усіма знімками, про які аналітика вже запитали (без звернення до повного еталона)."""
+    """Choice among the attempts of an RA dialogue with "answer fixation": the last valid attempt that agrees with
+    all snapshots the analyst has already been asked about is accepted (without using the full reference)."""
     run, ref = load_run(conf), reference()
     hist_items = [(f"{tid}@{i}", h["ocl"]) for tid, r in run.items() for i, h in enumerate(r["history"])]
     tc = typecheck(hist_items)
     rows, last_ok = [], 0
     for t in DATA:
         r = run[t["id"]]
-        asked = []                    # індекси знімків, показаних аналітикові
+        asked = []                    # indices of the snapshots shown to the analyst
         for h in r["history"]:
-            m = re.search(r"знімку обʼєктів: (.*?)\. Твоє обмеження", h.get("feedback", ""), re.S) or                 re.search(r"object snapshot: (.*?)\. Your constraint", h.get("feedback", ""), re.S)
+            m = re.search(r"object snapshot: (.*?)\. Your constraint", h.get("feedback", ""), re.S)
             if m:
                 asked.append(next(i for i, (d, _) in enumerate(SNAPS or snapshots()) if d == m.group(1)))
         worlds()
@@ -740,32 +721,32 @@ def cmd_guard(conf):
                 continue
             if all(v[j] == ref[t["id"]]["vec"][j] for j in asked):
                 chosen = (i, v)
-        final = verdict(chosen[1], ref[t["id"]]["vec"]) if chosen else "недійсне"
+        final = verdict(chosen[1], ref[t["id"]]["vec"]) if chosen else "invalid"
         last = evaluate_one(r["ocl"], t["id"])
         rows.append((t["id"], last, final, chosen[0] if chosen else None, len(r["history"])))
-    c_last = sum(x[1] == "еквівалентне" for x in rows)
-    c_guard = sum(x[2] == "еквівалентне" for x in rows)
+    c_last = sum(x[1] == "equivalent" for x in rows)
+    c_guard = sum(x[2] == "equivalent" for x in rows)
     for tid, last, fin, i, n in rows:
         if last != fin:
-            print(f"  {tid:4} остання спроба: {last:15} → з фіксацією відповідей: {fin} (спроба {i} з {n})")
-    print(f"{conf}: еквівалентних — остання спроба {c_last}/25, з фіксацією відповідей {c_guard}/25")
+            print(f"  {tid:4} last attempt: {last:15} -> with answer fixation: {fin} (attempt {i} of {n})")
+    print(f"{conf}: equivalent - last attempt {c_last}/25, with answer fixation {c_guard}/25")
 
 
 def evaluate_one(text, tid):
     ok, msg = typecheck([("x", text)])["x"]
     if not ok:
-        return "недійсне"
+        return "invalid"
     try:
         return verdict(vector(text), reference()[tid]["vec"])
     except OclError:
-        return "не обчислюється"
+        return "not evaluable"
 
 
 def cmd_show(conf, tid):
     r = load_run(conf)[tid]
     for m in r["messages"]:
         print(f"--- {m['role']}\n{m['content']}")
-    print("--- вердикт")
+    print("--- verdict")
     for row in evaluate(conf):
         if row["id"] == tid:
             print(json.dumps(row, ensure_ascii=False, indent=1))
@@ -774,32 +755,32 @@ def cmd_show(conf, tid):
 def cmd_oracle():
     ref = reference()
     ws = worlds()
-    print(f"Знімків оракула: {len(ws)} (простір 7.3 — 1008, збурення 7.3 — {len(mv.PERTURB)}, "
-          f"граничні збурення 7.4 — {len(boundary())})")
-    print(f"{'еталон':6} {'допустимих':>10} {'недопустимих':>12}")
+    print(f"Oracle snapshots: {len(ws)} (7.3 space - 1008, 7.3 perturbations - {len(mv.PERTURB)}, "
+          f"7.4 boundary perturbations - {len(boundary())})")
+    print(f"{'ref':6} {'admissible':>10} {'inadmissible':>12}")
     for k, r in ref.items():
         v = r["vec"]
-        print(f"{k:6} {sum(x is True for x in v):10} {sum(x is False for x in v):12}" + ("  ПОМИЛКИ" if "E" in v else ""))
-    # мутанти-контрольні: оракул мусить розрізняти типові «майже правильні» варіанти
+        print(f"{k:6} {sum(x is True for x in v):10} {sum(x is False for x in v):12}" + ("  ERRORS" if "E" in v else ""))
+    # control mutants: the oracle must distinguish typical "almost correct" variants
     muts = {
-        "І2": "context Замовлення inv: self.позиції->forAll(п | п.кількість >= 0)",
-        "І3": "context Замовлення inv: self.позиції->forAll(п | п.ціна.сума > 0)",
-        "В6": "context Замовлення inv: self.сума.сума > self.продавець.мінімальнаСума.сума",
-        "Д1а": "context Доставка inv: self.фактичнийЧас.значення >= self.замовлення.часСтворення.значення",
-        "К1": "context КодЗамовлення inv: self.значення.size() = 4",
-        "П2": "context Замовлення inv: self.статус = СтатусЗамовлення::скасовано implies self.платежі->exists(п | п.вид = ВидПлатежу::повернення)",
-        "Кр1": "context Курʼєр inv: self.доставки->size() <= 1",
-        "Т1": "context Доставка inv: self.плановийЧас.значення >= self.замовлення.часСтворення.значення",
-        "Т2": "context Платіж inv: self.час.значення > self.замовлення.часСтворення.значення",
-        "Ж5": "context Замовлення inv: self.спосібОплати <> СпосібОплати::готівка implies self.платежі->notEmpty()",
-        "Ж9": "context Замовлення inv: self.статус = СтатусЗамовлення::оплачено implies self.спосібОплати = СпосібОплати::картка",
-        "У1": "context Замовлення inv: Замовлення.allInstances()->forAll(a, b | a <> b implies a.номер <> b.номер)",
+        "I2": "context Order inv: self.items->forAll(i | i.qty >= 0)",
+        "I3": "context Order inv: self.items->forAll(i | i.price.total > 0)",
+        "B6": "context Order inv: self.total.total > self.merchant.minOrder.total",
+        "D1a": "context Delivery inv: self.actualTime.value >= self.order.createdAt.value",
+        "K1": "context OrderCode inv: self.value.size() = 4",
+        "P2": "context Order inv: self.status = OrderStatus::cancelled implies self.payments->exists(p | p.kind = PaymentKind::refund)",
+        "Cr1": "context Courier inv: self.deliveries->size() <= 1",
+        "T1": "context Delivery inv: self.plannedTime.value >= self.order.createdAt.value",
+        "T2": "context Payment inv: self.time.value > self.order.createdAt.value",
+        "G5": "context Order inv: self.paymentMethod <> PaymentMethod::cash implies self.payments->notEmpty()",
+        "G9": "context Order inv: self.status = OrderStatus::paid implies self.paymentMethod = PaymentMethod::card",
+        "U1": "context Order inv: Order.allInstances()->forAll(a, b | a <> b implies a.number <> b.number)",
     }
-    print("\nКонтрольні варіанти (очікується: розрізнено, крім еквівалентного запису У1):")
+    print("\nControl variants (expected: all distinguished except U1, an equivalent wording):")
     for k, text in muts.items():
         v = vector(text)
         i = counterexample(v, ref[k]["vec"])
-        print(f"  {k:4} {verdict(v, ref[k]['vec']):14} {('розбіжність: ' + SNAPS[i][0]) if i is not None else ''}")
+        print(f"  {k:4} {verdict(v, ref[k]['vec']):14} {('divergence: ' + SNAPS[i][0]) if i is not None else ''}")
 
 
 def main():

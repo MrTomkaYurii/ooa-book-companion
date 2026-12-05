@@ -19,7 +19,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
-P74 = ROOT / "chapters/ch07/code/p74"
+P74 = ROOT / "chapters/ch07/code/p74-uk"
 sys.path.insert(0, str(P74))
 sys.stdout.reconfigure(encoding="utf-8")
 import ocl_llm as O  # noqa: E402
