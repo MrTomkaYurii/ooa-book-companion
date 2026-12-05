@@ -1,5 +1,5 @@
 @startuml fig3_3_profile_ddd
-' Рис. 3.3 — Профіль «ПрофільDDD» (діаграма профілів UML 2.5.1)
+' Fig. 3.3 — The "DDDProfile" profile (UML 2.5.1 profile diagram)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -10,16 +10,16 @@ hide circle
 skinparam nodesep 35
 skinparam ranksep 70
 
-package "<<profile>> ПрофільDDD" as P {
-  class "КоріньАгрегату" as SR <<stereotype>> {
-    межаТранзакції : Boolean = true
+package "<<profile>> DDDProfile" as P {
+  class "AggregateRoot" as SR <<stereotype>> {
+    transactionBoundary : Boolean = true
   }
-  class "ПодіяПредметноїОбласті" as SE <<stereotype>> {
-    джерело : String
+  class "DomainEvent" as SE <<stereotype>> {
+    source : String
   }
-  class "ОбʼєктЗначення" as SV <<stereotype>>
-  class "ОбмеженийКонтекст" as SC <<stereotype>> {
-    команда : String
+  class "ValueObject" as SV <<stereotype>>
+  class "BoundedContext" as SC <<stereotype>> {
+    team : String
   }
 }
 class "Class" as MC <<metaclass>>

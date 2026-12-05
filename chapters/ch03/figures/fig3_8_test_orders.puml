@@ -1,5 +1,5 @@
 @startuml fig3_8_test_orders
-' Рис. 3.8 — Тестові об'єкти для перевірки інваріантів (діаграма об'єктів UML 2.5.1)
+' Fig. 3.8 — Test objects for checking the invariants (UML 2.5.1 object diagram)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -7,55 +7,55 @@ skinparam defaultFontSize 12
 skinparam nodesep 25
 skinparam ranksep 45
 
-object "піца : Продавець" as P {
-  мінімальнаСума = 200.0
+object "pizza : Merchant" as P {
+  minOrder = 200.0
 }
-object "З-1 : Замовлення" as Z1 {
-  статус = створено
-  /сума = 389.0
+object "O-1 : Order" as Z1 {
+  status = created
+  /total = 389.0
 }
-object ": ПозиціяЗамовлення" as Z1a {
-  кількість = 2
-  ціна = 150.0
+object ": OrderItem" as Z1a {
+  qty = 2
+  price = 150.0
 }
-object ": ПозиціяЗамовлення" as Z1b {
-  кількість = 1
-  ціна = 89.0
+object ": OrderItem" as Z1b {
+  qty = 1
+  price = 89.0
 }
-object "З-2 : Замовлення" as Z2 {
-  статус = створено
-  /сума = 0.0
+object "O-2 : Order" as Z2 {
+  status = created
+  /total = 0.0
 }
-object "З-3 : Замовлення" as Z3 {
-  статус = створено
-  /сума = 200.0
+object "O-3 : Order" as Z3 {
+  status = created
+  /total = 200.0
 }
-object ": ПозиціяЗамовлення" as Z3a {
-  кількість = 0
-  ціна = 150.0
+object ": OrderItem" as Z3a {
+  qty = 0
+  price = 150.0
 }
-object ": ПозиціяЗамовлення" as Z3b {
-  кількість = 2
-  ціна = 100.0
+object ": OrderItem" as Z3b {
+  qty = 2
+  price = 100.0
 }
-object "З-4 : Замовлення" as Z4 {
-  статус = створено
-  /сума = 120.0
+object "O-4 : Order" as Z4 {
+  status = created
+  /total = 120.0
 }
-object ": ПозиціяЗамовлення" as Z4a {
-  кількість = 1
-  ціна = 120.0
+object ": OrderItem" as Z4a {
+  qty = 1
+  price = 120.0
 }
 Z1 *-- Z1a
 Z1 *-- Z1b
 Z3 *-- Z3a
 Z3 *-- Z3b
 Z4 *-- Z4a
-Z1 -up- P : розміщене в
-Z2 -up- P : розміщене в
-Z3 -up- P : розміщене в
-Z4 -up- P : розміщене в
-note bottom of Z2 : порушує І1, В6
-note bottom of Z3a : порушує І2
-note bottom of Z4a : порушує В6
+Z1 -up- P : placed at
+Z2 -up- P : placed at
+Z3 -up- P : placed at
+Z4 -up- P : placed at
+note bottom of Z2 : violates I1, B6
+note bottom of Z3a : violates I2
+note bottom of Z4a : violates B6
 @enduml
