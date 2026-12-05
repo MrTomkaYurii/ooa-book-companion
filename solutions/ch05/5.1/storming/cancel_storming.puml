@@ -6,7 +6,7 @@ skinparam defaultFontName "Arial"
 skinparam defaultFontSize 11
 left to right direction
 
-rectangle "a) customer: \"created\" or \"paid\"" {
+rectangle "a) customer: «created» or «paid»" {
   actor "Customer" as C1
   card "K1 Cancel order" as K1
   card "P1 Order is created\nor paid" as P1 #DDDDDD
@@ -15,7 +15,7 @@ rectangle "a) customer: \"created\" or \"paid\"" {
   card "H1 What about a payment\nthat is still in flight?" as H1
   card "H2 Does the customer see\nthe refund deadline?" as H2
 }
-rectangle "b) operator: \"preparing\" or \"ready\"" {
+rectangle "b) operator: «preparing» or «ready»" {
   actor "Customer " as C2
   actor "Support\noperator" as O
   card "K2 Contact\nsupport" as K2
