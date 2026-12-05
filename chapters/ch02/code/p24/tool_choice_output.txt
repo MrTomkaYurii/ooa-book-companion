@@ -1,24 +1,24 @@
-Профіль А. Гнучка команда, моделі як код
+Profile A. Agile team, models as code
   1. PlantUML               3.95
   2. Papyrus                3.65
   3. Structurizr            3.40
   4. Mermaid                3.35
   5. Enterprise Architect   3.20
   6. Cameo (CATIA Magic)    3.20
-  Відрив лідера: 0.30; зміна лідера при ±0,05: немає
-Профіль Б. Регульована галузь, MBSE
+  Lead of the leader: 0.30; change of leader at ±0.05: none
+Profile B. Regulated industry, MBSE
   1. Papyrus                4.30
   2. Cameo (CATIA Magic)    4.10
   3. Enterprise Architect   3.75
   4. PlantUML               3.10
   5. Structurizr            3.00
   6. Mermaid                2.20
-  Відрив лідера: 0.20; зміна лідера при ±0,05: немає
-Профіль В. Навчальний курс
+  Lead of the leader: 0.20; change of leader at ±0.05: none
+Profile C. University course
   1. Papyrus                4.00
   2. PlantUML               3.80
   3. Enterprise Architect   3.40
   4. Mermaid                3.35
   5. Cameo (CATIA Magic)    3.15
   6. Structurizr            2.80
-  Відрив лідера: 0.20; зміна лідера при ±0,05: немає
+  Lead of the leader: 0.20; change of leader at ±0.05: none

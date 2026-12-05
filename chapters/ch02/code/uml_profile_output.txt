@@ -1,9 +1,9 @@
-6. Відповідність профілю «Платформа доставки (репозиторій книги)»
-   [так] класів: 19 (потрібно ≥ 1) — модель предметної області і проєктні класи
-   [НІ ] компонентів/розгортання: 1 (потрібно ≥ 2) — архітектура: компоненти й розгортання
-   [так] послідовності: 5 (потрібно ≥ 2) — системні операції й взаємодії
-   [НІ ] станів: 0 (потрібно ≥ 1) — життєвий цикл замовлення й доставки
-   [так] модель (XMI, без діаграм): 1 (потрібно ≥ 1) — перевірка за метамоделлю UML
-   [так] формати лише дозволені
-   [так] частка неформальних схем 17% (допустимо ≤ 20%)
-   Невідповідностей: 2
+6. Conformance to the profile "Delivery platform (the book repository)"
+   [yes] class: 19 (required ≥ 1) — domain model and design classes
+   [NO ] component/deployment: 1 (required ≥ 2) — architecture: components and deployment
+   [yes] sequence: 5 (required ≥ 2) — system operations and interactions
+   [NO ] state: 0 (required ≥ 1) — life cycle of the order and delivery
+   [yes] model (XMI, no diagrams): 1 (required ≥ 1) — check against the UML metamodel
+   [yes] only allowed formats
+   [yes] share of informal drawings 17% (allowed ≤ 20%)
+   Nonconformities: 2

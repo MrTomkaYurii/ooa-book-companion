@@ -1,23 +1,23 @@
-1. Формати артефактів моделювання
+1. Formats of modelling artefacts
    PlantUML (.puml)             35
    UML XMI (.uml/.xmi)           1
-   усього                       36
-2. Види діаграм (за вмістом)
-   класів                       19
-   інше (rectangle, package)     6
-   послідовності                 5
-   діяльності                    2
-   mindmap (не UML)              1
-   обʼєктів                      1
-   компонентів/розгортання       1
-   модель (XMI, без діаграм)     1
-3. Код
+   total                        36
+2. Diagram kinds (by content)
+   class                       19
+   other (rectangle, package)     6
+   sequence                 5
+   activity                    2
+   mindmap (not UML)              1
+   object                      1
+   component/deployment       1
+   model (XMI, no diagrams)     1
+3. Code
    .py                          38
    .java                         3
    .rs                           2
    .cs                           1
    .kt                           1
    .ts                           1
-   усього файлів коду           46
-4. Зображення рисунків (fig*.png/.svg): 71
-5. Артефактів моделювання на 100 файлів коду: 78.3
+   total code files             46
+4. Figure images (fig*.png/.svg): 71
+5. Modelling artefacts per 100 code files: 78.3

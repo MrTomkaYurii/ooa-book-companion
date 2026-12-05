@@ -1,10 +1,10 @@
-"""Бібліометричний аналіз корпусу статей книги: види діаграм UML, нотації й частка LLM за роками.
+"""Bibliometric analysis of the book's article corpus: UML diagram kinds, notations and the share of LLMs by year.
 
-Використання:  python tools/corpus_stats.py [--json out.json]
+Usage:  python tools/corpus_stats.py [--json out.json]
 
-Джерела: articles/metadata.json (назва + анотація для всіх праць корпусу) і articles/_text/<код>.txt
-(повні тексти, де є). Праця «згадує» вид діаграми, якщо відповідний шаблон трапляється в назві
-чи анотації (рівень «фокус») або щонайменше 3 рази в повному тексті (рівень «використання»).
+Sources: articles/metadata.json (title + abstract of every paper of the corpus) and articles/_text/<code>.txt
+(full texts, where present). A paper "mentions" a diagram kind if the pattern occurs in the title
+or abstract (level "focus") or at least 3 times in the full text (level "use").
 """
 import json
 import re
@@ -13,21 +13,21 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-# Корпус статей не публікується разом з репозиторієм (авторські права на PDF): змінна OOA_ARTICLES,
-# інакше articles/ у репозиторії або поруч із ним (структура робочого проєкту книги).
+# The article corpus is not published with the repository (copyright of the PDFs): variable OOA_ARTICLES,
+# otherwise articles/ in the repository or next to it (the layout of the book's working project).
 import os  # noqa: E402
 ART = Path(os.environ.get("OOA_ARTICLES") or next((p for p in (ROOT / "articles", ROOT.parent / "articles")
                                                    if (p / "metadata.json").exists()), ROOT / "articles"))
 
 DIAGRAMS = {
-    "класів": r"class[- ]diagram|class model|domain model",
-    "послідовності": r"sequence[- ]diagram",
-    "прецедентів": r"use[- ]case[- ]diagram|use[- ]case model",
-    "станів (автомати)": r"state[- ]machine|statechart|state diagram",
-    "діяльності": r"activity[- ]diagram",
-    "компонентів/розгортання": r"component[- ]diagram|deployment[- ]diagram",
-    "обʼєктів": r"object[- ]diagram",
-    "пакетів": r"package[- ]diagram",
+    "class": r"class[- ]diagram|class model|domain model",
+    "sequence": r"sequence[- ]diagram",
+    "use case": r"use[- ]case[- ]diagram|use[- ]case model",
+    "state machine": r"state[- ]machine|statechart|state diagram",
+    "activity": r"activity[- ]diagram",
+    "component/deployment": r"component[- ]diagram|deployment[- ]diagram",
+    "object": r"object[- ]diagram",
+    "package": r"package[- ]diagram",
 }
 NOTATIONS = {
     "PlantUML": r"plantuml",
@@ -68,17 +68,17 @@ def main():
         by_year[y][0] += 1
         by_year[y][1] += count(LLM, head) > 0
 
-    print(f"Праць у корпусі: {n}; з повним текстом: {with_text}")
-    print("\n1. Види діаграм UML (кількість праць)")
-    print(f"{'Вид діаграми':<26}{'у назві/анотації':>18}{'у праці загалом':>17}")
+    print(f"Papers in the corpus: {n}; with full text: {with_text}")
+    print("\n1. UML diagram kinds (number of papers)")
+    print(f"{'Diagram kind':<26}{'in title/abstract':>18}{'in the paper':>17}")
     for k in DIAGRAMS:
         print(f"{k:<26}{focus[k]:>18}{use[k]:>17}")
-    print("\n2. Нотації й формати (кількість праць)")
-    print(f"{'Нотація':<26}{'у назві/анотації':>18}{'у праці загалом':>17}")
+    print("\n2. Notations and formats (number of papers)")
+    print(f"{'Notation':<26}{'in title/abstract':>18}{'in the paper':>17}")
     for k in NOTATIONS:
         print(f"{k:<26}{nfocus[k]:>18}{nuse[k]:>17}")
-    print("\n3. Праці про LLM за роками (за назвою й анотацією)")
-    print(f"{'Рік':<6}{'праць':>7}{'з LLM':>7}{'частка':>9}")
+    print("\n3. Papers about LLMs by year (by title and abstract)")
+    print(f"{'Year':<6}{'papers':>7}{'LLM':>7}{'share':>9}")
     for y in sorted(by_year):
         t, l = by_year[y]
         print(f"{y:<6}{t:>7}{l:>7}{l / t * 100:>8.0f} %")

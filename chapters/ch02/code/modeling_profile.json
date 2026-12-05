@@ -1,12 +1,12 @@
 {
-  "проєкт": "Платформа доставки (репозиторій книги)",
-  "вимоги": [
-    {"вид": "класів", "мінімум": 1, "мета": "модель предметної області і проєктні класи"},
-    {"вид": "компонентів/розгортання", "мінімум": 2, "мета": "архітектура: компоненти й розгортання"},
-    {"вид": "послідовності", "мінімум": 2, "мета": "системні операції й взаємодії"},
-    {"вид": "станів", "мінімум": 1, "мета": "життєвий цикл замовлення й доставки"},
-    {"вид": "модель (XMI, без діаграм)", "мінімум": 1, "мета": "перевірка за метамоделлю UML"}
+  "project": "Delivery platform (the book repository)",
+  "requirements": [
+    {"kind": "class", "minimum": 1, "goal": "domain model and design classes"},
+    {"kind": "component/deployment", "minimum": 2, "goal": "architecture: components and deployment"},
+    {"kind": "sequence", "minimum": 2, "goal": "system operations and interactions"},
+    {"kind": "state", "minimum": 1, "goal": "life cycle of the order and delivery"},
+    {"kind": "model (XMI, no diagrams)", "minimum": 1, "goal": "check against the UML metamodel"}
   ],
-  "формати_дозволені": ["PlantUML (.puml)", "UML XMI (.uml/.xmi)", "Mermaid (.mmd)"],
-  "максимум_неформальних_частка": 0.2
+  "formats_allowed": ["PlantUML (.puml)", "UML XMI (.uml/.xmi)", "Mermaid (.mmd)"],
+  "max_informal_share": 0.2
 }

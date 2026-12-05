@@ -1,10 +1,10 @@
-"""Структурні метрики Python-модулів для порівняння парадигм (підрозділ 1.1).
+"""Structural metrics of Python modules for comparing paradigms (section 1.1).
 
-  python -I tools/paradigm_metrics.py <файл.py> [...]
+  python -I tools/paradigm_metrics.py <file.py> [...]
 
-Для кожного модуля: логічні рядки коду (без коментарів, порожніх і рядків документації), функції верхнього
-рівня, класи, методи, присвоєння в елементи/атрибути (мутації спільних структур), лямбда-вирази,
-виклики поліморфних (абстрактних) методів не визначаються — лише структурні ознаки.
+For every module: logical lines of code (without comments, blank lines and docstrings), top-level functions,
+classes, methods, abstract classes, assignments to elements of structures (mutations of shared structures) and
+lambda expressions. Only structural features are measured.
 """
 import ast
 import io
@@ -34,12 +34,12 @@ def metrics(path: str) -> dict:
                     if isinstance(t, ast.Subscript))
     lambdas = sum(isinstance(n, ast.Lambda) for n in ast.walk(tree))
     abstract = sum(1 for c in classes for b in c.bases if isinstance(b, ast.Name) and b.id == "ABC")
-    return {"рядків коду": loc(src), "функцій": len(funcs), "класів": len(classes), "методів": methods,
-            "абстракцій (ABC)": abstract, "мутацій структур": mutations, "лямбд": lambdas}
+    return {"code lines": loc(src), "funcs": len(funcs), "classes": len(classes), "methods": methods,
+            "abstractions (ABC)": abstract, "struct mutations": mutations, "lambdas": lambdas}
 
 
 rows = [(p.split("/")[-1].split("\\")[-1], metrics(p)) for p in sys.argv[1:]]
 keys = list(rows[0][1])
-print(f"{'Модуль':<22}" + "".join(f"{k:>18}" for k in keys))
+print(f"{'Module':<22}" + "".join(f"{k:>20}" for k in keys))
 for name, m in rows:
-    print(f"{name:<22}" + "".join(f"{m[k]:>18}" for k in keys))
+    print(f"{name:<22}" + "".join(f"{m[k]:>20}" for k in keys))

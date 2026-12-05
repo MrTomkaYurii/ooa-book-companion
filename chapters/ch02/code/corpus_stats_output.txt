@@ -1,18 +1,18 @@
-Праць у корпусі: 104; з повним текстом: 86
+Papers in the corpus: 104; with full text: 86
 
-1. Види діаграм UML (кількість праць)
-Вид діаграми                у назві/анотації  у праці загалом
-класів                                    22               51
-послідовності                              9               21
-прецедентів                                4               12
-станів (автомати)                          8               18
-діяльності                                 2               10
-компонентів/розгортання                    2                4
-обʼєктів                                   0                1
-пакетів                                    0                0
+1. UML diagram kinds (number of papers)
+Diagram kind                in title/abstract       in the paper
+class                                    22               51
+sequence                              9               21
+use case                                4               12
+state machine                          8               18
+activity                                 2               10
+component/deployment                    2                4
+object                                   0                1
+package                                    0                0
 
-2. Нотації й формати (кількість праць)
-Нотація                     у назві/анотації  у праці загалом
+2. Notations and formats (number of papers)
+Notation                     in title/abstract       in the paper
 PlantUML                                   6               21
 Mermaid                                    2                4
 XMI                                        0                5
@@ -20,8 +20,8 @@ Ecore/EMF                                  4               16
 OCL                                        3               13
 SysML                                      9               24
 
-3. Праці про LLM за роками (за назвою й анотацією)
-Рік     праць  з LLM   частка
+3. Papers about LLMs by year (by title and abstract)
+Year   papers    LLM    share
 2022       13      1       8 %
 2023       21      4      19 %
 2024       29     12      41 %
