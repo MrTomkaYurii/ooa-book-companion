@@ -1,6 +1,6 @@
-| Подія | Видавець | Споживачі | Дані |
+| Event | Publisher | Consumers | Data |
 | --- | --- | --- | --- |
-| ЗамовленняОплачено | Замовлення | Доставка | номер, адреса, вікно |
-| ДоставкуЗавершено | Доставка | Замовлення | номер, час |
-| СпробаВрученняНевдала | Доставка | Клієнти (сповіщення) | номер, причина, № спроби |
-| ДоставкуНеВиконано | Доставка | Замовлення, Платежі | номер, причина, вартість доставки |
+| OrderPaid | Orders | Delivery | number, address, window |
+| DeliveryCompleted | Delivery | Orders | number, time |
+| DeliveryAttemptFailed | Delivery | Customers (notification) | number, reason, attempt No. |
+| DeliveryNotCompleted | Delivery | Orders, Payments | number, reason, delivery fee |

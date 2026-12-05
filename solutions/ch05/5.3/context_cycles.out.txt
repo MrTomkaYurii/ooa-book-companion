@@ -1,35 +1,35 @@
-fig5_8_context_map.puml: контекстів і систем 6, залежностей 7 (асинхронних 2), циклів 1
-   [подійний цикл: допустимий, перевірити ідемпотентність і завершення] Доставка → Замовлення → Доставка
-        Доставка ..> Замовлення: асинхронна: ЗамовленняОплачено
-        Замовлення ..> Доставка: асинхронна: ДоставкуЗавершено
+fig5_8_context_map.puml: contexts and systems 6, dependencies 7 (asynchronous 2), cycles 1
+   [event cycle: admissible, check idempotency and termination] Delivery → Order → Delivery
+        Delivery ..> Order: asynchronous: OrderPaid
+        Order ..> Delivery: asynchronous: DeliveryCompleted
 exit=0
-bad_label.puml: контекстів і систем 6, залежностей 7 (асинхронних 1), циклів 1
-   [підпис] DEL ..> ORD: «подія» без назви
-   [допустимий: синхронний цикл розірвано подією] Доставка → Замовлення → Доставка
-        Доставка ..> Замовлення: синхронна: D [ACL] ← U [PL]: подія
-        Замовлення ..> Доставка: асинхронна: ДоставкуЗавершено
+bad_label.puml: contexts and systems 6, dependencies 7 (asynchronous 1), cycles 1
+   [label] DEL ..> ORD: «event» without a name
+   [admissible: the synchronous cycle is broken by an event] Delivery → Order → Delivery
+        Delivery ..> Order: synchronous: D [ACL] ← U [PL]: event
+        Order ..> Delivery: asynchronous: DeliveryCompleted
 exit=1
-sync_cycle.puml: контекстів і систем 6, залежностей 8 (асинхронних 2), циклів 2
-   [подійний цикл: допустимий, перевірити ідемпотентність і завершення] Доставка → Замовлення → Доставка
-        Доставка ..> Замовлення: асинхронна: ЗамовленняОплачено
-        Замовлення ..> Доставка: асинхронна: ДоставкуЗавершено
-   [НЕПРИПУСТИМИЙ (синхронний)] Замовлення → Платежі → Замовлення
-        Замовлення ..> Платежі: синхронна: D (замовник) ← U (постачальник)
-        Платежі ..> Замовлення: синхронна: D ← U: отриматиСуму()
+sync_cycle.puml: contexts and systems 6, dependencies 8 (asynchronous 2), cycles 2
+   [event cycle: admissible, check idempotency and termination] Delivery → Order → Delivery
+        Delivery ..> Order: asynchronous: OrderPaid
+        Order ..> Delivery: asynchronous: DeliveryCompleted
+   [INADMISSIBLE (synchronous)] Order → Payments → Order
+        Order ..> Payments: synchronous: D (customer) ← U (supplier)
+        Payments ..> Order: synchronous: D ← U: getAmount()
 exit=1
-sync_long_cycle.puml: контекстів і систем 6, залежностей 9 (асинхронних 2), циклів 4
-   [допустимий: синхронний цикл розірвано подією] Каталог → Доставка → Замовлення → Каталог
-        Каталог ..> Доставка: синхронна: D ← U: перевіритиЗонуДоставки()
-        Доставка ..> Замовлення: асинхронна: ЗамовленняОплачено
-        Замовлення ..> Каталог: синхронна: D [ACL]  ←  U [OHS, PL]
-   [НЕПРИПУСТИМИЙ (синхронний)] Каталог → Доставка → Замовлення → Каталог
-        Каталог ..> Доставка: синхронна: D ← U: перевіритиЗонуДоставки()
-        Доставка ..> Замовлення: синхронна: D ← U: отриматиЗамовлення()
-        Замовлення ..> Каталог: синхронна: D [ACL]  ←  U [OHS, PL]
-   [подійний цикл: допустимий, перевірити ідемпотентність і завершення] Доставка → Замовлення → Доставка
-        Доставка ..> Замовлення: асинхронна: ЗамовленняОплачено
-        Замовлення ..> Доставка: асинхронна: ДоставкуЗавершено
-   [допустимий: синхронний цикл розірвано подією] Доставка → Замовлення → Доставка
-        Доставка ..> Замовлення: синхронна: D ← U: отриматиЗамовлення()
-        Замовлення ..> Доставка: асинхронна: ДоставкуЗавершено
+sync_long_cycle.puml: contexts and systems 6, dependencies 9 (asynchronous 2), cycles 4
+   [admissible: the synchronous cycle is broken by an event] Catalog → Delivery → Order → Catalog
+        Catalog ..> Delivery: synchronous: D ← U: checkDeliveryZone()
+        Delivery ..> Order: asynchronous: OrderPaid
+        Order ..> Catalog: synchronous: D [ACL]  ←  U [OHS, PL]
+   [INADMISSIBLE (synchronous)] Catalog → Delivery → Order → Catalog
+        Catalog ..> Delivery: synchronous: D ← U: checkDeliveryZone()
+        Delivery ..> Order: synchronous: D ← U: getOrder()
+        Order ..> Catalog: synchronous: D [ACL]  ←  U [OHS, PL]
+   [event cycle: admissible, check idempotency and termination] Delivery → Order → Delivery
+        Delivery ..> Order: asynchronous: OrderPaid
+        Order ..> Delivery: asynchronous: DeliveryCompleted
+   [admissible: the synchronous cycle is broken by an event] Delivery → Order → Delivery
+        Delivery ..> Order: synchronous: D ← U: getOrder()
+        Order ..> Delivery: asynchronous: DeliveryCompleted
 exit=1

@@ -1,30 +1,30 @@
-контекст;термін;вид;визначення;синоніми
-Доставка;Відправлення;клас;Доручення доставити вантаж одного оплаченого замовлення одержувачу в заданому вікні часу;посилка, доставка
-Доставка;Вантаж;клас;Фізичний вміст відправлення з характеристиками, важливими для перевезення;товар
-Доставка;Курʼєр;клас;Виконавець доставок, що працює змінами;кур'єр, водій
-Доставка;Зміна;клас;Інтервал роботи курʼєра;
-Доставка;Доставлення;клас;Факт успішного вручення відправлення з підтвердженням;вручення
-Доставка;Адреса;тип даних;Місце вручення;
-Доставка;Одержувач;тип даних;Контактні дані особи, яка приймає відправлення;клієнт, отримувач
-Доставка;Інтервал;тип даних;Проміжок часу від і до;вікно
-Доставка;ДатаЧас;тип даних;Момент часу у форматі ISO 8601;
-Доставка;СтатусВідправлення;перелічення;Етап життєвого циклу відправлення;
-Доставка;ВидТранспорту;перелічення;Спосіб пересування курʼєра;
-Доставка;ВидПідтвердження;перелічення;Спосіб підтвердження вручення;
-Замовлення;Замовлення;клас;Зобовʼязання клієнта купити товари одного продавця за зафіксованими цінами;кошик
-Замовлення;ПозиціяЗамовлення;клас;Рядок замовлення зі знімком назви та ціни товару;товар
-Каталог;Товар;клас;Позиція каталогу продавця з описом і поточною ціною;страва
-Замовлення;НомерЗамовлення;тип даних;Ідентифікатор замовлення, який бачить клієнт;
-Замовлення;ІдентифікаторКлієнта;тип даних;Посилання на клієнта в контексті «Клієнти»;
-Замовлення;ІдентифікаторПродавця;тип даних;Посилання на продавця в контексті «Каталог»;
-Замовлення;ІдентифікаторТовару;тип даних;Посилання на товар у контексті «Каталог»;
-Замовлення;Гроші;тип даних;Сума з валютою;
-Замовлення;Адреса;тип даних;Адреса, вказана під час оформлення;
-Замовлення;ДатаЧас;тип даних;Момент часу у форматі ISO 8601;
-Замовлення;СтатусЗамовлення;перелічення;Етап виконання замовлення;
-Операції продавця;КухоннеЗавдання;клас;Доручення кухні приготувати оплачене замовлення;замовлення, тікет
-Операції продавця;ПозиціяЗавдання;клас;Рядок завдання зі стравою та кількістю порцій;
-Операції продавця;РобочаЗміна;клас;Інтервал, у якому кухня закладу приймає завдання;
-Операції продавця;СтопПозиція;клас;Тимчасова заборона продавати страву через відсутність інгредієнтів;стоп-лист
-Операції продавця;ДатаЧас;тип даних;Момент часу у форматі ISO 8601;
-Операції продавця;СтанЗавдання;перелічення;Етап обробки кухонного завдання;
+context;term;kind;definition;synonyms
+Delivery;Shipment;class;An assignment to deliver the cargo of one paid order to a recipient in a given time window;parcel, delivery
+Delivery;Cargo;class;The physical content of a shipment with the characteristics important for carriage;product
+Delivery;Courier;class;A performer of deliveries who works in shifts;driver
+Delivery;Shift;class;An interval of a courier's work;
+Delivery;DeliveryRecord;class;The fact of a successful handover of a shipment with a confirmation;handover
+Delivery;Address;data type;The place of handover;
+Delivery;Recipient;data type;Contact data of the person who receives the shipment;customer, receiver
+Delivery;Interval;data type;A period of time from and to;window
+Delivery;DateTime;data type;A moment of time in ISO 8601 format;
+Delivery;ShipmentStatus;enumeration;A stage of the life cycle of a shipment;
+Delivery;VehicleType;enumeration;The way a courier moves;
+Delivery;ConfirmationKind;enumeration;The way a handover is confirmed;
+Orders;Order;class;A commitment of a customer to buy products of one merchant at fixed prices;cart
+Orders;OrderItem;class;A line of an order with a snapshot of the product name and price;product
+Catalog;Product;class;An item of a merchant's catalog with a description and a current price;dish
+Orders;OrderNumber;data type;The order identifier seen by the customer;
+Orders;CustomerId;data type;A reference to a customer in the "Customers" context;
+Orders;MerchantId;data type;A reference to a merchant in the "Catalog" context;
+Orders;ProductId;data type;A reference to a product in the "Catalog" context;
+Orders;Money;data type;An amount with a currency;
+Orders;Address;data type;The address given at checkout;
+Orders;DateTime;data type;A moment of time in ISO 8601 format;
+Orders;OrderStatus;enumeration;A stage of order fulfilment;
+Seller operations;KitchenTask;class;An assignment of the kitchen to cook a paid order;order, ticket
+Seller operations;TaskItem;class;A line of a task with a dish and the number of portions;
+Seller operations;WorkShift;class;An interval in which the kitchen of an outlet accepts tasks;
+Seller operations;StopListItem;class;A temporary ban on selling a dish because ingredients are missing;stop list
+Seller operations;DateTime;data type;A moment of time in ISO 8601 format;
+Seller operations;TaskStatus;enumeration;A stage of processing a kitchen task;

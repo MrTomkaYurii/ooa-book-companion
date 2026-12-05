@@ -1,9 +1,9 @@
 @startuml payment
-[*] --> ініційовано : створити
-ініційовано --> підтверджено : платіжПідтверджено
-ініційовано --> відхилено : платіжВідхилено
-підтверджено --> повернення : замовленняСкасовано / ініціюватиПовернення
-підтверджено --> частковеПовернення : доставкуНеВиконано / повернутиБезВартостіДоставки
-частковеПовернення --> повернено : коштиПовернено
-повернення --> повернено : коштиПовернено
+[*] --> initiated : create
+initiated --> confirmed : paymentConfirmed
+initiated --> declined : paymentDeclined
+confirmed --> refunding : orderCancelled / initiateRefund
+confirmed --> partialRefund : deliveryNotCompleted / refundWithoutDeliveryFee
+partialRefund --> refunded : moneyReturned
+refunding --> refunded : moneyReturned
 @enduml

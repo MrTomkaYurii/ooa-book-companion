@@ -1,9 +1,9 @@
 @startuml delivery
-[*] --> очікуєКурʼєра : відправленняСтворено
-очікуєКурʼєра --> призначено : курʼєраПризначено
-призначено --> вДорозі : забраноВПродавця
-вДорозі --> доставлено : врученняПідтверджено / опублікувати ДоставкуЗавершено
-вДорозі --> невдалаСпроба : спробаНевдала / опублікувати ДоставкуНеВиконано
-невдалаСпроба --> [*]
-доставлено --> [*]
+[*] --> awaitingCourier : shipmentCreated
+awaitingCourier --> assigned : courierAssigned
+assigned --> enRoute : pickedUpFromMerchant
+enRoute --> delivered : handoverConfirmed / publish DeliveryCompleted
+enRoute --> failedAttempt : attemptFailed / publish DeliveryNotCompleted
+failedAttempt --> [*]
+delivered --> [*]
 @enduml

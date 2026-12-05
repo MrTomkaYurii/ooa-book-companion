@@ -1,12 +1,12 @@
-"""Завдання 5.3-3. Два правила невдалого вручення: зміни моделей «Доставка», «Платежі» й мапи контекстів.
+"""Exercise 5.3-3. Two rules for a failed delivery: changes of the "Delivery" and "Payments" models and of the context map.
 
   python solutions/ch05/5.3/failed_delivery.py
 
-Правило А «повторна спроба»: одна повторна спроба; після другої невдачі відправлення повертається
-продавцю, клієнту повертають суму без вартості доставки.
-Правило Б «негайне повернення»: після першої невдачі замовлення закривається, клієнту повертають усю суму,
-доставку оплачує платформа.
-Скрипт будує обидва варіанти від спільної бази, рахує змінені рядки й виконує сценарії на автоматах.
+Rule A "repeated attempt": one repeated attempt; after the second failure the parcel is returned to the merchant
+and the customer gets back the amount without the delivery fee.
+Rule B "immediate return": after the first failure the order is closed, the customer gets back the whole amount
+and the platform pays for the delivery.
+The script builds both variants from a common base, counts the changed lines and runs scenarios on the machines.
 """
 import difflib
 import sys
@@ -17,32 +17,32 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(HERE))
 sys.stdout.reconfigure(encoding="utf-8")
-import sm_exec_uk as sm_exec  # noqa: E402
+import sm_exec  # noqa: E402
 from context_cycles import analyse  # noqa: E402
 
 BASE = {
     "delivery_states.puml": """@startuml delivery
-[*] --> очікуєКурʼєра : відправленняСтворено
-очікуєКурʼєра --> призначено : курʼєраПризначено
-призначено --> вДорозі : забраноВПродавця
-вДорозі --> доставлено : врученняПідтверджено / опублікувати ДоставкуЗавершено
-вДорозі --> невдалаСпроба : спробаНевдала
-доставлено --> [*]
+[*] --> awaitingCourier : shipmentCreated
+awaitingCourier --> assigned : courierAssigned
+assigned --> enRoute : pickedUpFromMerchant
+enRoute --> delivered : handoverConfirmed / publish DeliveryCompleted
+enRoute --> failedAttempt : attemptFailed
+delivered --> [*]
 @enduml
 """,
     "payment_states.puml": """@startuml payment
-[*] --> ініційовано : створити
-ініційовано --> підтверджено : платіжПідтверджено
-ініційовано --> відхилено : платіжВідхилено
-підтверджено --> повернення : замовленняСкасовано / ініціюватиПовернення
-повернення --> повернено : коштиПовернено
+[*] --> initiated : create
+initiated --> confirmed : paymentConfirmed
+initiated --> declined : paymentDeclined
+confirmed --> refunding : orderCancelled / initiateRefund
+refunding --> refunded : moneyReturned
 @enduml
 """,
     "context_map.puml": (ROOT / "chapters/ch05/figures/fig5_8_context_map.puml").read_text(encoding="utf-8"),
-    "events.md": """| Подія | Видавець | Споживачі | Дані |
+    "events.md": """| Event | Publisher | Consumers | Data |
 | --- | --- | --- | --- |
-| ЗамовленняОплачено | Замовлення | Доставка | номер, адреса, вікно |
-| ДоставкуЗавершено | Доставка | Замовлення | номер, час |
+| OrderPaid | Orders | Delivery | number, address, window |
+| DeliveryCompleted | Delivery | Orders | number, time |
 """,
 }
 
@@ -53,54 +53,54 @@ def sub(text, old, new):
 
 
 A = dict(BASE)
-A["delivery_states.puml"] = sub(BASE["delivery_states.puml"], "доставлено --> [*]\n",
-    "невдалаСпроба --> вДорозі : повторитиСпробу\n"
-    "невдалаСпроба --> повертаєтьсяПродавцю : другаСпробаНевдала\n"
-    "повертаєтьсяПродавцю --> повернутоПродавцю : продавецьПрийнявПовернення / опублікувати ДоставкуНеВиконано\n"
-    "повернутоПродавцю --> [*]\nдоставлено --> [*]\n")
-A["payment_states.puml"] = sub(BASE["payment_states.puml"], "повернення --> повернено",
-    "підтверджено --> частковеПовернення : доставкуНеВиконано / повернутиБезВартостіДоставки\n"
-    "частковеПовернення --> повернено : коштиПовернено\nповернення --> повернено")
+A["delivery_states.puml"] = sub(BASE["delivery_states.puml"], "delivered --> [*]\n",
+    "failedAttempt --> enRoute : retryAttempt\n"
+    "failedAttempt --> returningToMerchant : secondAttemptFailed\n"
+    "returningToMerchant --> returnedToMerchant : merchantAcceptedReturn / publish DeliveryNotCompleted\n"
+    "returnedToMerchant --> [*]\ndelivered --> [*]\n")
+A["payment_states.puml"] = sub(BASE["payment_states.puml"], "refunding --> refunded",
+    "confirmed --> partialRefund : deliveryNotCompleted / refundWithoutDeliveryFee\n"
+    "partialRefund --> refunded : moneyReturned\nrefunding --> refunded")
 A["context_map.puml"] = sub(BASE["context_map.puml"], "@enduml",
-    'ORD ..> DEL : "D ← U [PL]: подія ДоставкуНеВиконано"\nPAY ..> DEL : "D [ACL] ← U [PL]: подія ДоставкуНеВиконано"\n@enduml')
-A["events.md"] = BASE["events.md"] + ("| СпробаВрученняНевдала | Доставка | Клієнти (сповіщення) | номер, причина, № спроби |\n"
-    "| ДоставкуНеВиконано | Доставка | Замовлення, Платежі | номер, причина, вартість доставки |\n")
+    'ORD ..> DEL : "D ← U [PL]: event DeliveryNotCompleted"\nPAY ..> DEL : "D [ACL] ← U [PL]: event DeliveryNotCompleted"\n@enduml')
+A["events.md"] = BASE["events.md"] + ("| DeliveryAttemptFailed | Delivery | Customers (notification) | number, reason, attempt No. |\n"
+    "| DeliveryNotCompleted | Delivery | Orders, Payments | number, reason, delivery fee |\n")
 
 B = dict(BASE)
-B["delivery_states.puml"] = sub(BASE["delivery_states.puml"], "вДорозі --> невдалаСпроба : спробаНевдала\n",
-    "вДорозі --> невдалаСпроба : спробаНевдала / опублікувати ДоставкуНеВиконано\nневдалаСпроба --> [*]\n")
-B["payment_states.puml"] = sub(BASE["payment_states.puml"], "повернення --> повернено",
-    "підтверджено --> повернення : доставкуНеВиконано / ініціюватиПовернення\nповернення --> повернено")
+B["delivery_states.puml"] = sub(BASE["delivery_states.puml"], "enRoute --> failedAttempt : attemptFailed\n",
+    "enRoute --> failedAttempt : attemptFailed / publish DeliveryNotCompleted\nfailedAttempt --> [*]\n")
+B["payment_states.puml"] = sub(BASE["payment_states.puml"], "refunding --> refunded",
+    "confirmed --> refunding : deliveryNotCompleted / initiateRefund\nrefunding --> refunded")
 B["context_map.puml"] = A["context_map.puml"]
-B["events.md"] = BASE["events.md"] + "| ДоставкуНеВиконано | Доставка | Замовлення, Платежі | номер, причина |\n"
+B["events.md"] = BASE["events.md"] + "| DeliveryNotCompleted | Delivery | Orders, Payments | number, reason |\n"
 
 SCENARIOS = {
-    "А": [("delivery_states.puml", "друга спроба вдала",
-           ["курʼєраПризначено", "забраноВПродавця", "спробаНевдала", "повторитиСпробу", "врученняПідтверджено"]),
-          ("delivery_states.puml", "дві невдачі",
-           ["курʼєраПризначено", "забраноВПродавця", "спробаНевдала", "другаСпробаНевдала", "продавецьПрийнявПовернення"]),
-          ("payment_states.puml", "часткове повернення", ["платіжПідтверджено", "доставкуНеВиконано", "коштиПовернено"])],
-    "Б": [("delivery_states.puml", "одна невдача", ["курʼєраПризначено", "забраноВПродавця", "спробаНевдала"]),
-          ("payment_states.puml", "повне повернення", ["платіжПідтверджено", "доставкуНеВиконано", "коштиПовернено"])],
+    "A": [("delivery_states.puml", "second attempt succeeds",
+           ["courierAssigned", "pickedUpFromMerchant", "attemptFailed", "retryAttempt", "handoverConfirmed"]),
+          ("delivery_states.puml", "two failures",
+           ["courierAssigned", "pickedUpFromMerchant", "attemptFailed", "secondAttemptFailed", "merchantAcceptedReturn"]),
+          ("payment_states.puml", "partial refund", ["paymentConfirmed", "deliveryNotCompleted", "moneyReturned"])],
+    "B": [("delivery_states.puml", "one failure", ["courierAssigned", "pickedUpFromMerchant", "attemptFailed"]),
+          ("payment_states.puml", "full refund", ["paymentConfirmed", "deliveryNotCompleted", "moneyReturned"])],
 }
 
-for key, files in (("А", A), ("Б", B)):
-    d = HERE / ("rule_a" if key == "А" else "rule_b")
+for key, files in (("A", A), ("B", B)):
+    d = HERE / ("rule_a" if key == "A" else "rule_b")
     d.mkdir(exist_ok=True)
-    print(f"===== Правило {key}")
+    print(f"===== Rule {key}")
     total = {}
     for name, text in files.items():
         (d / name).write_text(text, encoding="utf-8", newline="\n")
         lines = [l for l in difflib.unified_diff(BASE[name].splitlines(), text.splitlines(), lineterm="", n=0)
                  if l[:1] in "+-" and not l.startswith(("+++", "---"))]
         total[name] = len(lines)
-    print("   змінених рядків: " + ", ".join(f"{k} {v}" for k, v in total.items()) + f"; разом {sum(total.values())}")
+    print("   changed lines: " + ", ".join(f"{k} {v}" for k, v in total.items()) + f"; total {sum(total.values())}")
     for model, title, events in SCENARIOS[key]:
         trans, behav = sm_exec.load(d / model)
         log = []
         m = sm_exec.Machine(trans, behav, lambda _t, s: log.append(s))
         m.run([(i, e) for i, e in enumerate(events, 1)])
-        final = (m.timeline[-2][1] + " → кінець") if m.done else m.state
-        dropped = sum("ВІДКИНУТО" in x for x in log)
-        print(f"   {title:<22} → {final}; відкинутих подій {dropped}")
+        final = (m.timeline[-2][1] + " → end") if m.done else m.state
+        dropped = sum("DISCARDED" in x for x in log)
+        print(f"   {title:<22} → {final}; discarded events {dropped}")
     analyse(d / "context_map.puml")

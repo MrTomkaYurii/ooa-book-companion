@@ -1,4 +1,8 @@
-"""Завдання 5.3-6. LLM шукає омоніми в текстах вимог двох служб; порівняння з табл. 5.23.
+"""Exercise 5.3-6. An LLM looks for homonyms in the requirement texts of two services.
+
+FOR UKRAINIAN TEXT: the experiment was run on Ukrainian requirement texts, so the inputs, prompt and output stay Ukrainian.
+
+Завдання 5.3-6. LLM шукає омоніми в текстах вимог двох служб; порівняння з табл. 5.23.
 
   python solutions/ch05/5.3/llm_homonyms.py     — 3 прогони (кеш у runs/)
 
