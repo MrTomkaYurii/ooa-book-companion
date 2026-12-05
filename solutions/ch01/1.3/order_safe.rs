@@ -1,127 +1,127 @@
-// Завдання 1.3-6. Два способи прибрати `.unwrap()` з `сума`/`до_сплати` реалізації order.rs (п. 1.3.5).
-//   Рішення А — передати помилку клієнтові: `Result<Гроші, ПомилкаГрошей>` і оператор `?`.
-//   Рішення Б — тип `Гривні`, у якому помилка «різні валюти» неможлива за побудовою: операції тотальні.
-// Обговорення — у solutions/ch01/1.3.md.
+// Exercise 1.3-6. Two ways to remove `.unwrap()` from `total`/`amount_due` of the order.rs implementation (1.3.5).
+//   Solution A — pass the error to the client: `Result<Money, MoneyError>` and the `?` operator.
+//   Solution B — a type `Hryvnia`, in which the "different currencies" error is impossible by construction: total operations.
+// The discussion is in solutions/ch01/1.3.md.
 #![allow(non_snake_case, mixed_script_confusables, uncommon_codepoints, dead_code)]
 
-// ---------- Рішення А: Result ----------
-mod рішення_а {
+// ---------- Solution A: Result ----------
+mod solution_a {
     use std::fmt;
 
     #[derive(Debug, Clone, PartialEq, Eq)]
-    pub enum ПомилкаГрошей { РізніВалюти { ліва: String, права: String } }
+    pub enum MoneyError { CurrencyMismatch { left: String, right: String } }
 
     #[derive(Debug, Clone, PartialEq, Eq)]
-    pub struct Гроші { копійки: i64, валюта: String }
+    pub struct Money { minor: i64, currency: String }
 
-    impl Гроші {
-        pub fn нові(копійки: i64, валюта: &str) -> Self { Гроші { копійки, валюта: валюта.into() } }
-        pub fn грн(копійки: i64) -> Self { Гроші::нові(копійки, "UAH") }
-        pub fn плюс(&self, інші: &Гроші) -> Result<Гроші, ПомилкаГрошей> {
-            if інші.валюта != self.валюта {
-                return Err(ПомилкаГрошей::РізніВалюти { ліва: self.валюта.clone(), права: інші.валюта.clone() });
+    impl Money {
+        pub fn of(minor: i64, currency: &str) -> Self { Money { minor, currency: currency.into() } }
+        pub fn uah(minor: i64) -> Self { Money::of(minor, "UAH") }
+        pub fn plus(&self, other: &Money) -> Result<Money, MoneyError> {
+            if other.currency != self.currency {
+                return Err(MoneyError::CurrencyMismatch { left: self.currency.clone(), right: other.currency.clone() });
             }
-            Ok(Гроші { копійки: self.копійки + інші.копійки, валюта: self.валюта.clone() })
+            Ok(Money { minor: self.minor + other.minor, currency: self.currency.clone() })
         }
-        pub fn мінус(&self, інші: &Гроші) -> Result<Гроші, ПомилкаГрошей> {
-            self.плюс(&Гроші { копійки: -інші.копійки, валюта: інші.валюта.clone() })
+        pub fn minus(&self, other: &Money) -> Result<Money, MoneyError> {
+            self.plus(&Money { minor: -other.minor, currency: other.currency.clone() })
         }
-        pub fn помножити(&self, n: i64) -> Гроші { Гроші { копійки: self.копійки * n, ..self.clone() } }
-        pub fn частка(&self, в: i64) -> Гроші { Гроші { копійки: self.копійки * в / 100, ..self.clone() } }
-        pub fn копійки(&self) -> i64 { self.копійки }
+        pub fn multiply(&self, n: i64) -> Money { Money { minor: self.minor * n, ..self.clone() } }
+        pub fn share(&self, pct: i64) -> Money { Money { minor: self.minor * pct / 100, ..self.clone() } }
+        pub fn minor(&self) -> i64 { self.minor }
     }
-    impl fmt::Display for Гроші {
+    impl fmt::Display for Money {
         fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-            write!(f, "{}.{:02} {}", self.копійки / 100, self.копійки % 100, self.валюта)
+            write!(f, "{}.{:02} {}", self.minor / 100, self.minor % 100, self.currency)
         }
     }
 
-    pub trait ПравилоЗнижки { fn знижка(&self, сума: &Гроші) -> Гроші; }
-    pub struct ЗнижкаВідСуми { pub поріг: Гроші, pub відсотки: i64 }
-    impl ПравилоЗнижки for ЗнижкаВідСуми {
-        fn знижка(&self, с: &Гроші) -> Гроші {
-            if с.копійки() >= self.поріг.копійки() { с.частка(self.відсотки) } else { Гроші::грн(0) }
+    pub trait DiscountRule { fn discount(&self, total: &Money) -> Money; }
+    pub struct ThresholdDiscount { pub threshold: Money, pub percent: i64 }
+    impl DiscountRule for ThresholdDiscount {
+        fn discount(&self, s: &Money) -> Money {
+            if s.minor() >= self.threshold.minor() { s.share(self.percent) } else { Money::uah(0) }
         }
     }
-    pub struct БезЗнижки;
-    impl ПравилоЗнижки for БезЗнижки { fn знижка(&self, _: &Гроші) -> Гроші { Гроші::грн(0) } }
+    pub struct NoDiscount;
+    impl DiscountRule for NoDiscount { fn discount(&self, _: &Money) -> Money { Money::uah(0) } }
 
-    pub struct Позиція { pub ціна: Гроші, pub кількість: i64 }
-    pub struct Замовлення { позиції: Vec<Позиція> }
-    impl Замовлення {
-        pub fn нове() -> Self { Замовлення { позиції: Vec::new() } }
-        pub fn додати(&mut self, п: Позиція) { self.позиції.push(п) }
-        // Сигнатура чесно каже: сума може не існувати (позиції в різних валютах).
-        pub fn сума(&self) -> Result<Гроші, ПомилкаГрошей> {
-            self.позиції.iter().try_fold(Гроші::грн(0), |с, п| с.плюс(&п.ціна.помножити(п.кількість)))
+    pub struct Item { pub price: Money, pub qty: i64 }
+    pub struct Order { items: Vec<Item> }
+    impl Order {
+        pub fn new() -> Self { Order { items: Vec::new() } }
+        pub fn add(&mut self, it: Item) { self.items.push(it) }
+        // The signature says honestly that the total may not exist (items in different currencies).
+        pub fn total(&self) -> Result<Money, MoneyError> {
+            self.items.iter().try_fold(Money::uah(0), |s, it| s.plus(&it.price.multiply(it.qty)))
         }
-        pub fn до_сплати(&self, правило: &dyn ПравилоЗнижки) -> Result<Гроші, ПомилкаГрошей> {
-            let с = self.сума()?;
-            с.мінус(&правило.знижка(&с))
+        pub fn amount_due(&self, rule: &dyn DiscountRule) -> Result<Money, MoneyError> {
+            let s = self.total()?;
+            s.minus(&rule.discount(&s))
         }
     }
 }
 
-// ---------- Рішення Б: окремий тип гривневих сум ----------
-mod рішення_б {
+// ---------- Solution B: a separate type for hryvnia amounts ----------
+mod solution_b {
     use std::fmt;
     use std::ops::{Add, Mul, Sub};
 
     #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Default)]
-    pub struct Гривні(i64);                         // копійки; валюта — частина ТИПУ, а не значення
+    pub struct Hryvnia(i64);                         // kopiykas; the currency is part of the TYPE, not of the value
 
-    impl Гривні {
-        pub const НУЛЬ: Гривні = Гривні(0);
-        pub fn з_копійок(к: i64) -> Self { Гривні(к) }
-        pub fn частка(self, відсотки: i64) -> Self { Гривні(self.0 * відсотки / 100) }
+    impl Hryvnia {
+        pub const ZERO: Hryvnia = Hryvnia(0);
+        pub fn from_minor(k: i64) -> Self { Hryvnia(k) }
+        pub fn share(self, percent: i64) -> Self { Hryvnia(self.0 * percent / 100) }
     }
-    impl Add for Гривні { type Output = Гривні; fn add(self, і: Гривні) -> Гривні { Гривні(self.0 + і.0) } }
-    impl Sub for Гривні { type Output = Гривні; fn sub(self, і: Гривні) -> Гривні { Гривні(self.0 - і.0) } }
-    impl Mul<i64> for Гривні { type Output = Гривні; fn mul(self, n: i64) -> Гривні { Гривні(self.0 * n) } }
-    impl fmt::Display for Гривні {
+    impl Add for Hryvnia { type Output = Hryvnia; fn add(self, i: Hryvnia) -> Hryvnia { Hryvnia(self.0 + i.0) } }
+    impl Sub for Hryvnia { type Output = Hryvnia; fn sub(self, i: Hryvnia) -> Hryvnia { Hryvnia(self.0 - i.0) } }
+    impl Mul<i64> for Hryvnia { type Output = Hryvnia; fn mul(self, n: i64) -> Hryvnia { Hryvnia(self.0 * n) } }
+    impl fmt::Display for Hryvnia {
         fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { write!(f, "{}.{:02} UAH", self.0 / 100, self.0 % 100) }
     }
 
-    pub trait ПравилоЗнижки { fn знижка(&self, сума: Гривні) -> Гривні; }
-    pub struct ЗнижкаВідСуми { pub поріг: Гривні, pub відсотки: i64 }
-    impl ПравилоЗнижки for ЗнижкаВідСуми {
-        fn знижка(&self, с: Гривні) -> Гривні { if с >= self.поріг { с.частка(self.відсотки) } else { Гривні::НУЛЬ } }
+    pub trait DiscountRule { fn discount(&self, total: Hryvnia) -> Hryvnia; }
+    pub struct ThresholdDiscount { pub threshold: Hryvnia, pub percent: i64 }
+    impl DiscountRule for ThresholdDiscount {
+        fn discount(&self, s: Hryvnia) -> Hryvnia { if s >= self.threshold { s.share(self.percent) } else { Hryvnia::ZERO } }
     }
-    pub struct БезЗнижки;
-    impl ПравилоЗнижки for БезЗнижки { fn знижка(&self, _: Гривні) -> Гривні { Гривні::НУЛЬ } }
+    pub struct NoDiscount;
+    impl DiscountRule for NoDiscount { fn discount(&self, _: Hryvnia) -> Hryvnia { Hryvnia::ZERO } }
 
-    pub struct Позиція { pub ціна: Гривні, pub кількість: i64 }
-    pub struct Замовлення { позиції: Vec<Позиція> }
-    impl Замовлення {
-        pub fn нове() -> Self { Замовлення { позиції: Vec::new() } }
-        pub fn додати(&mut self, п: Позиція) { self.позиції.push(п) }
-        // Тотальні операції: жодного Result і жодного unwrap.
-        pub fn сума(&self) -> Гривні { self.позиції.iter().map(|п| п.ціна * п.кількість).fold(Гривні::НУЛЬ, Add::add) }
-        pub fn до_сплати(&self, правило: &dyn ПравилоЗнижки) -> Гривні { let с = self.сума(); с - правило.знижка(с) }
+    pub struct Item { pub price: Hryvnia, pub qty: i64 }
+    pub struct Order { items: Vec<Item> }
+    impl Order {
+        pub fn new() -> Self { Order { items: Vec::new() } }
+        pub fn add(&mut self, it: Item) { self.items.push(it) }
+        // Total operations: no Result and no unwrap.
+        pub fn total(&self) -> Hryvnia { self.items.iter().map(|it| it.price * it.qty).fold(Hryvnia::ZERO, Add::add) }
+        pub fn amount_due(&self, rule: &dyn DiscountRule) -> Hryvnia { let s = self.total(); s - rule.discount(s) }
     }
 }
 
-fn main() -> Result<(), рішення_а::ПомилкаГрошей> {
-    use рішення_а as а;
-    let mut з = а::Замовлення::нове();
-    з.додати(а::Позиція { ціна: а::Гроші::грн(15000), кількість: 2 });
-    з.додати(а::Позиція { ціна: а::Гроші::грн(8500), кількість: 1 });
-    println!("А  Сума: {}", з.сума()?);
-    println!("А  До сплати (знижка від суми): {}", з.до_сплати(&а::ЗнижкаВідСуми { поріг: а::Гроші::грн(30000), відсотки: 10 })?);
-    println!("А  До сплати (без знижки): {}", з.до_сплати(&а::БезЗнижки)?);
-    з.додати(а::Позиція { ціна: а::Гроші::нові(500, "EUR"), кількість: 1 });
-    match з.до_сплати(&а::БезЗнижки) {
-        Ok(с) => println!("А  Змішані валюти: {с}"),
-        Err(е) => println!("А  Змішані валюти: помилку передано клієнтові без аварії: {е:?}"),
+fn main() -> Result<(), solution_a::MoneyError> {
+    use solution_a as a;
+    let mut o = a::Order::new();
+    o.add(a::Item { price: a::Money::uah(15000), qty: 2 });
+    o.add(a::Item { price: a::Money::uah(8500), qty: 1 });
+    println!("A  Total: {}", o.total()?);
+    println!("A  Amount due (threshold discount): {}", o.amount_due(&a::ThresholdDiscount { threshold: a::Money::uah(30000), percent: 10 })?);
+    println!("A  Amount due (no discount): {}", o.amount_due(&a::NoDiscount)?);
+    o.add(a::Item { price: a::Money::of(500, "EUR"), qty: 1 });
+    match o.amount_due(&a::NoDiscount) {
+        Ok(s) => println!("A  Mixed currencies: {s}"),
+        Err(e) => println!("A  Mixed currencies: the error is passed to the client without crashing: {e:?}"),
     }
 
-    use рішення_б as б;
-    let mut з = б::Замовлення::нове();
-    з.додати(б::Позиція { ціна: б::Гривні::з_копійок(15000), кількість: 2 });
-    з.додати(б::Позиція { ціна: б::Гривні::з_копійок(8500), кількість: 1 });
-    println!("Б  Сума: {}", з.сума());
-    println!("Б  До сплати (знижка від суми): {}", з.до_сплати(&б::ЗнижкаВідСуми { поріг: б::Гривні::з_копійок(30000), відсотки: 10 }));
-    println!("Б  До сплати (без знижки): {}", з.до_сплати(&б::БезЗнижки));
-    println!("Б  Змішані валюти: неможливо виразити — позиція в EUR не має типу Гривні (помилка компіляції E0308)");
+    use solution_b as b;
+    let mut o = b::Order::new();
+    o.add(b::Item { price: b::Hryvnia::from_minor(15000), qty: 2 });
+    o.add(b::Item { price: b::Hryvnia::from_minor(8500), qty: 1 });
+    println!("B  Total: {}", o.total());
+    println!("B  Amount due (threshold discount): {}", o.amount_due(&b::ThresholdDiscount { threshold: b::Hryvnia::from_minor(30000), percent: 10 }));
+    println!("B  Amount due (no discount): {}", o.amount_due(&b::NoDiscount));
+    println!("B  Mixed currencies: cannot be expressed — an item in EUR does not have the type Hryvnia (compile error E0308)");
     Ok(())
 }

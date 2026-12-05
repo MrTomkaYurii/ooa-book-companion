@@ -1,18 +1,18 @@
-// Синтетичний зразок для калібрування checklist_13.py (НЕ відповідь LLM): типові помилки М1, М3, М5, П1, М9.
+// A synthetic sample for calibrating checklist_13.py (NOT an LLM answer): typical mistakes M1, M3, M5, P1, M9.
 import java.util.*;
-class Гроші { public long копійки; public String валюта = "UAH"; Гроші(long к) { копійки = к; } }
-abstract class Оплата {}
-class Картка extends Оплата { String маска; }
-class Готівка extends Оплата {}
-class Бонуси extends Оплата { int кількість; }
-class Замовлення {
-    public String номер;
-    private List<Object> позиції = new ArrayList<>();
-    String опис(Оплата оплата) {
-        switch (оплата) {
-            case Картка к: return "картка";
-            default: return "інше";
+class Money { public long minor; public String currency = "UAH"; Money(long m) { minor = m; } }
+abstract class Payment {}
+class Card extends Payment { String mask; }
+class Cash extends Payment {}
+class LoyaltyPoints extends Payment { int qty; }
+class Order {
+    public String number;
+    private List<Object> items = new ArrayList<>();
+    String describe(Payment payment) {
+        switch (payment) {
+            case Card k: return "card";
+            default: return "other";
         }
     }
-    void зберегти() { try { Thread.sleep(1); } catch (InterruptedException e) {} }
+    void save() { try { Thread.sleep(1); } catch (InterruptedException e) {} }
 }

@@ -1,10 +1,10 @@
-"""Завдання 1.3-2. Сувора статична перевірка реалізацій TypeScript і Python, у тому числі з варіантом А завдання 1
-(новий спосіб оплати без гілки в `опис`), щоб побачити, чи вкаже аналізатор на неповний розбір.
+"""Exercise 1.3-2. Strict static check of the TypeScript and Python implementations, including variant A of exercise 1
+(a new payment method without a branch in `describe`), to see whether the analyser points at the incomplete case analysis.
 
   python solutions/ch01/1.3/strict_check.py
 
-Потрібні (не входять до стандартної бібліотеки):  npm i -D typescript   і   python -m pip install mypy
-Якщо засобу немає, скрипт повідомляє про це й не вважає перевірку пройденою.
+Required (not part of the standard library):  npm i -D typescript   and   python -m pip install mypy
+If a tool is missing, the script says so and does not count the check as passed.
 """
 import importlib.util
 import shutil
@@ -14,18 +14,18 @@ import tempfile
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
-ТУТ = Path(__file__).resolve().parent
-КОРІНЬ = ТУТ.parents[2]
-P13 = КОРІНЬ / "chapters/ch01/code/p13"
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+P13 = ROOT / "chapters/ch01/code/p13"
 
-spec = importlib.util.spec_from_file_location("installment", ТУТ / "installment.py")
+spec = importlib.util.spec_from_file_location("installment", HERE / "installment.py")
 inst = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(inst)
 
 
-def засіб(мова):
-    if мова == "TypeScript":
-        tsc = shutil.which("tsc") or (КОРІНЬ / "node_modules/.bin/tsc.cmd")
+def tool(lang):
+    if lang == "TypeScript":
+        tsc = shutil.which("tsc") or (ROOT / "node_modules/.bin/tsc.cmd")
         return [str(tsc), "--strict", "--noEmit", "--target", "es2022", "--lib", "es2022,dom"] if Path(str(tsc)).exists() or shutil.which("tsc") else None
     if importlib.util.find_spec("mypy"):
         return [sys.executable, "-m", "mypy", "--strict", "--python-version", "3.12"]
@@ -34,23 +34,23 @@ def засіб(мова):
     return None
 
 
-def перевірити(мова, варіант):
-    файл, _, правки_а, правка_б = inst.ПРАВКИ[мова]
-    команда = засіб(мова)
-    if not команда:
-        return "НЕ ПЕРЕВІРЕНО: засіб не встановлено"
-    тека = Path(tempfile.mkdtemp(prefix="strict_"))
-    текст = (P13 / файл).read_text(encoding="utf-8")
-    if варіант != "вихідний":
-        текст = inst.застосувати(текст, правки_а + ([правка_б] if варіант == "Б" else []))
-    (тека / файл).write_text(текст, encoding="utf-8")
-    r = subprocess.run(команда + [str(тека / файл)], capture_output=True, text=True, encoding="utf-8", errors="replace")
-    shutil.rmtree(тека, ignore_errors=True)
-    вихід = (r.stdout + r.stderr).strip().replace(str(тека), "")
-    return f"код {r.returncode}\n      " + "\n      ".join(вихід.splitlines()[:12])
+def check(lang, variant):
+    file, _, edits_a, edit_b = inst.EDITS[lang]
+    command = tool(lang)
+    if not command:
+        return "NOT CHECKED: the tool is not installed"
+    folder = Path(tempfile.mkdtemp(prefix="strict_"))
+    text = (P13 / file).read_text(encoding="utf-8")
+    if variant != "original":
+        text = inst.apply(text, edits_a + ([edit_b] if variant == "B" else []))
+    (folder / file).write_text(text, encoding="utf-8")
+    r = subprocess.run(command + [str(folder / file)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    shutil.rmtree(folder, ignore_errors=True)
+    output = (r.stdout + r.stderr).strip().replace(str(folder), "")
+    return f"code {r.returncode}\n      " + "\n      ".join(output.splitlines()[:12])
 
 
 if __name__ == "__main__":
-    for мова in ("TypeScript", "Python"):
-        for варіант in ("вихідний", "А", "Б"):
-            print(f"{мова:<11} {варіант:<9}: {перевірити(мова, варіант)}")
+    for lang in ("TypeScript", "Python"):
+        for variant in ("original", "A", "B"):
+            print(f"{lang:<11} {variant:<9}: {check(lang, variant)}")

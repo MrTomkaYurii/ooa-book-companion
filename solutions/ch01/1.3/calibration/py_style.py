@@ -1,28 +1,28 @@
-# Синтетичний зразок для калібрування checklist_13.py (НЕ відповідь LLM): типові помилки М1, М3, М5, М6, М9.
-class Гроші:
-    def __init__(self, копійки, валюта="UAH"):
-        self.копійки = копійки
-        self.валюта = валюта
+# A synthetic sample for calibrating checklist_13.py (NOT an LLM answer): typical mistakes M1, M3, M5, M6, M9.
+class Money:
+    def __init__(self, minor, currency="UAH"):
+        self.minor = minor
+        self.currency = currency
 
 
-class Оплата: ...
-class Картка(Оплата): ...
-class Готівка(Оплата): ...
+class Payment: ...
+class Card(Payment): ...
+class Cash(Payment): ...
 
 
-class Замовлення:
-    def __init__(self, номер):
-        self.номер = номер
-        self.позиції = []
+class Order:
+    def __init__(self, number):
+        self.number = number
+        self.items = []
 
-    def опис(self, оплата):
-        match оплата:
-            case Картка():
-                return "картка"
+    def describe(self, payment):
+        match payment:
+            case Card():
+                return "card"
             case _:
-                return "інше"
+                return "other"
 
-    def зберегти(self):
+    def save(self):
         try:
             open("x")
         except OSError:
