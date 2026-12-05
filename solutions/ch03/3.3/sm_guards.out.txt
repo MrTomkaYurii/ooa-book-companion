@@ -1,31 +1,31 @@
-Автомат з умовою [сума >= мінімальнаСума] на переході за платежем (мінімальна сума 200)
-== сума = 389: стан після платежу — оплачено → [*]
-   t= 5  умова [сума >= мінімальнаСума] = True
-   t= 5  умова [сума < мінімальнаСума] = False
-   t= 5  RTC-крок: подія «платіжПідтверджено»: створено → оплачено
-   t= 5  RTC-крок: подія завершення стану оплачено → [*]
-== сума = 200: стан після платежу — оплачено → [*]
-   t= 5  умова [сума >= мінімальнаСума] = True
-   t= 5  умова [сума < мінімальнаСума] = False
-   t= 5  RTC-крок: подія «платіжПідтверджено»: створено → оплачено
-   t= 5  RTC-крок: подія завершення стану оплачено → [*]
-== сума = 199.99: стан після платежу — скасовано → [*]
-   t= 5  умова [сума >= мінімальнаСума] = False
-   t= 5  умова [сума < мінімальнаСума] = True
-   t= 5  RTC-крок: подія «платіжПідтверджено»: створено → скасовано
-   t= 5  effect / повернутиКошти
-   t= 5  RTC-крок: подія завершення стану скасовано → [*]
-== сума = 120: стан після платежу — скасовано → [*]
-   t= 5  умова [сума >= мінімальнаСума] = False
-   t= 5  умова [сума < мінімальнаСума] = True
-   t= 5  RTC-крок: подія «платіжПідтверджено»: створено → скасовано
-   t= 5  effect / повернутиКошти
-   t= 5  RTC-крок: подія завершення стану скасовано → [*]
-== Автомат v5 (рис. 5.20): умови [спосібОплати = готівка] і [спосібОплати <> готівка]
-   готівка  продавець приймає одразу   → готується
-   готівка  ніхто нічого не робить     → створено
-   картка   продавець приймає одразу   → скасовано → [*]
-   картка   ніхто нічого не робить     → скасовано → [*]
-== Захист від описок
-   відхилено: «суми >= мінімальнаСума»: невідоме імʼя «суми»
-   відхилено: «__import__('os')»: конструкція Call не дозволена
+Machine with guard [total >= minOrder] on the payment transition (minimum order 200)
+== total = 389: state after payment — paid → [*]
+   t= 5  guard [total >= minOrder] = True
+   t= 5  guard [total < minOrder] = False
+   t= 5  RTC step: event «paymentConfirmed»: created → paid
+   t= 5  RTC step: completion event of state paid → [*]
+== total = 200: state after payment — paid → [*]
+   t= 5  guard [total >= minOrder] = True
+   t= 5  guard [total < minOrder] = False
+   t= 5  RTC step: event «paymentConfirmed»: created → paid
+   t= 5  RTC step: completion event of state paid → [*]
+== total = 199.99: state after payment — cancelled → [*]
+   t= 5  guard [total >= minOrder] = False
+   t= 5  guard [total < minOrder] = True
+   t= 5  RTC step: event «paymentConfirmed»: created → cancelled
+   t= 5  effect / refundMoney
+   t= 5  RTC step: completion event of state cancelled → [*]
+== total = 120: state after payment — cancelled → [*]
+   t= 5  guard [total >= minOrder] = False
+   t= 5  guard [total < minOrder] = True
+   t= 5  RTC step: event «paymentConfirmed»: created → cancelled
+   t= 5  effect / refundMoney
+   t= 5  RTC step: completion event of state cancelled → [*]
+== Machine v5 (figure 5.20): guards [paymentMethod = cash] and [paymentMethod <> cash]
+   cash     merchant accepts at once   → preparing
+   cash     nobody does anything       → created
+   card     merchant accepts at once   → cancelled → [*]
+   card     nobody does anything       → cancelled → [*]
+== Protection against typos
+   rejected: «totl >= minOrder»: unknown name «totl»
+   rejected: «__import__('os')»: construct Call is not allowed

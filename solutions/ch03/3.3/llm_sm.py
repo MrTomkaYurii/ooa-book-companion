@@ -14,10 +14,10 @@ from pathlib import Path
 КОРІНЬ = ТУТ.parents[2]
 sys.path.insert(0, str(КОРІНЬ / "tools"))
 sys.path.insert(0, str(ТУТ.parents[1] / "common"))
-sys.path.insert(0, str(ТУТ))
+sys.path.insert(0, str(ТУТ / "frozen-uk"))  # FOR UKRAINIAN TEXT
 sys.stdout.reconfigure(encoding="utf-8")
 import sm_exec_uk as sm_exec  # noqa: E402
-from conformance_v2 import model_cell  # noqa: E402
+from conformance_uk import model_cell  # noqa: E402
 from llm import ask, code_block  # noqa: E402
 
 STATES = ["створено", "оплачено", "готується", "готово", "переданоКурʼєру"]

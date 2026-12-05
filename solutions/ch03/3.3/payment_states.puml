@@ -1,13 +1,13 @@
 @startuml payment_states
-' Завдання 3.3-4. Платіж у контексті «Платежі» (рішення 3 табл. 3.20).
+' Exercise 3.3-4. Payment in the "Payments" context (decision 3 of table 3.20).
 hide empty description
 
-[*] --> очікується : створити
-очікується --> отримано : платіжПідтверджено / опублікувати ЗамовленняОплачено
-очікується --> анульовано : замовленняСкасовано
-отримано --> повернення : замовленняСкасовано / ініціюватиПовернення
-' пізня оплата: гроші надійшли за вже скасованим замовленням
-анульовано --> повернення : платіжПідтверджено / ініціюватиПовернення
-повернення --> повернено : коштиПовернено
-повернено --> [*]
+[*] --> awaiting : create
+awaiting --> received : paymentConfirmed / publish OrderPaid
+awaiting --> voided : orderCancelled
+received --> refunding : orderCancelled / initiateRefund
+' late payment: the money arrived for an already cancelled order
+voided --> refunding : paymentConfirmed / initiateRefund
+refunding --> refunded : fundsReturned
+refunded --> [*]
 @enduml

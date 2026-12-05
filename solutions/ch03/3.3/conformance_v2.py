@@ -1,26 +1,27 @@
-"""Завдання 3.3-2 і 3.3-3. Відповідність коду v2/order.py моделі order_states.puml.
+"""Exercises 3.3-2 and 3.3-3. Conformance of the code v2/order.py to the model order_states.puml.
 
   python solutions/ch03/3.3/conformance_v2.py
 
-1) Конвеєрна перевірка: переходи (разом з переходами без тригерів) і відкладені події моделі й коду.
-2) Поведінка: усі 30 клітинок матриці «стан × подія» (лістинг 3.15).
-3) Траса сценарію С4 з розрізненням команд і сигналів.
+1) Pipeline check: transitions (including those without triggers) and deferred events of model and code.
+2) Behaviour: all 30 cells of the state × event matrix (listing 3.15).
+3) Trace of scenario S4 distinguishing commands from signals.
 """
 import ast
 import re
 import sys
+import tempfile
 from pathlib import Path
 
-ТУТ = Path(__file__).resolve().parent
-КОРІНЬ = ТУТ.parents[2]
-sys.path.insert(0, str(КОРІНЬ / "tools"))
-sys.path.insert(0, str(ТУТ / "v2"))
-import sm_exec_uk as sm_exec  # noqa: E402
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(HERE / "v2"))
+import sm_exec  # noqa: E402
 from model_ci import code_transitions, puml_transitions  # noqa: E402
-import order as код  # noqa: E402
+import order as code  # noqa: E402
 
-МОДЕЛЬ = ТУТ / "v2/models/order_states.puml"
-КОД = ТУТ / "v2/order.py"
+MODEL = HERE / "v2/models/order_states.puml"
+CODE = HERE / "v2/order.py"
 
 
 def model_deferred(path):
@@ -28,7 +29,7 @@ def model_deferred(path):
             re.finditer(r"^\s*state\s+(\S+)\s*:\s*defer\s*/\s*(\S+)", path.read_text(encoding="utf-8"), re.M)}
 
 
-def code_deferred(path, table="ВІДКЛАДЕНІ"):
+def code_deferred(path, table="DEFERRED"):
     values = {}
     tree = ast.parse(path.read_text(encoding="utf-8"))
     for node in ast.walk(tree):
@@ -43,12 +44,12 @@ def code_deferred(path, table="ВІДКЛАДЕНІ"):
 
 def pipeline(model_path):
     problems = []
-    m, c = puml_transitions(model_path), code_transitions(КОД, "ПЕРЕХОДИ")
-    problems += [f"перехід лише в коді:   {s} --{e or '⟨завершення⟩'}--> {t}" for s, e, t in sorted(c - m)]
-    problems += [f"перехід лише в моделі: {s} --{e or '⟨завершення⟩'}--> {t}" for s, e, t in sorted(m - c)]
-    md, cd = model_deferred(model_path), code_deferred(КОД)
-    problems += [f"defer лише в коді:   {s}: {e}" for s, e in sorted(cd - md)]
-    problems += [f"defer лише в моделі: {s}: {e}" for s, e in sorted(md - cd)]
+    m, c = puml_transitions(model_path), code_transitions(CODE, "TRANSITIONS")
+    problems += [f"transition only in code:  {s} --{e or '⟨completion⟩'}--> {t}" for s, e, t in sorted(c - m)]
+    problems += [f"transition only in model: {s} --{e or '⟨completion⟩'}--> {t}" for s, e, t in sorted(m - c)]
+    md, cd = model_deferred(model_path), code_deferred(CODE)
+    problems += [f"defer only in code:  {s}: {e}" for s, e in sorted(cd - md)]
+    problems += [f"defer only in model: {s}: {e}" for s, e in sorted(md - cd)]
     return len(m), len(md), problems
 
 
@@ -58,21 +59,21 @@ def model_cell(trans, behav, state, event):
     m.state = state
     m.put(1, event)
     m.step()
-    if any("ВІДКЛАДЕНО" in x for x in log):
-        return "відкладено", state
-    if any("ВІДКИНУТО" in x for x in log):
-        return "відкинуто", state
-    return "перехід", m.state
+    if any("DEFERRED" in x for x in log):
+        return "deferred", state
+    if any("DISCARDED" in x for x in log):
+        return "discarded", state
+    return "transition", m.state
 
 
 def code_cell(state, event):
-    з = код.Замовлення("З")
-    з.статус = код.S(state)
+    o = code.Order("O")
+    o.status = code.S(state)
     try:
-        з.обробити(event)
-    except код.КомандуВідхилено:
+        o.handle(event)
+    except code.CommandRejected:
         pass
-    _ev, kind, new = з.журнал[0]
+    _ev, kind, new = o.log[0]
     return kind, new
 
 
@@ -80,22 +81,22 @@ def trace_model(trans, behav, external):
     result = []
 
     def log(t, s):
-        x = re.search(r"RTC-крок: подія «(.+?)»: \S+ → (\S+)", s)
+        x = re.search(r"RTC step: event «(.+?)»: \S+ → (\S+)", s)
         if x:
-            result.append((x.group(1), "перехід", x.group(2)))
-        x = re.search(r"RTC-крок: подія завершення стану (\S+) → (\S+)", s)
+            result.append((x.group(1), "transition", x.group(2)))
+        x = re.search(r"RTC step: completion event of state (\S+) → (\S+)", s)
         if x and x.group(2) != "[*]":
-            result.append(("", "перехід", x.group(2)))
-        x = re.search(r"подія «(.+?)» у стані ([^:]+):.*?(ВІДКЛАДЕНО|ВІДКИНУТО)", s)
+            result.append(("", "transition", x.group(2)))
+        x = re.search(r"event «(.+?)» in state ([^:]+):.*?(DEFERRED|DISCARDED)", s)
         if x:
-            result.append((x.group(1), "відкладено" if x.group(3) == "ВІДКЛАДЕНО" else "відкинуто", x.group(2)))
+            result.append((x.group(1), "deferred" if x.group(3) == "DEFERRED" else "discarded", x.group(2)))
 
     machine = sm_exec.Machine(trans, behav, log)
 
     def finished(t, s):
-        x = re.search(r"подію «(.+?)» відкинуто: автомат завершено", s)
+        x = re.search(r"event «(.+?)» discarded: machine terminated", s)
         if x:
-            result.append((x.group(1), "відкинуто", machine.timeline[-2][1]))
+            result.append((x.group(1), "discarded", machine.timeline[-2][1]))
         else:
             log(t, s)
 
@@ -105,71 +106,71 @@ def trace_model(trans, behav, external):
 
 
 def trace_code(external, cooking_done_at):
-    """Зовнішні події в порядку часу; завершення приготування настає в cooking_done_at."""
-    з = код.Замовлення("З-5")
+    """External events in time order; cooking completes at cooking_done_at."""
+    o = code.Order("O-5")
     replies = []
-    for _t, event in sorted(external + [(cooking_done_at, код.ЗАВЕРШЕННЯ)]):
-        if event == код.ЗАВЕРШЕННЯ and з.статус != код.S.ГОТУЄТЬСЯ:
-            continue   # приготування перервано виходом зі стану — події завершення не буде
+    for _t, event in sorted(external + [(cooking_done_at, code.COMPLETION)]):
+        if event == code.COMPLETION and o.status != code.S.PREPARING:
+            continue   # cooking was interrupted by leaving the state: there will be no completion event
         try:
-            з.обробити(event)
-        except код.КомандуВідхилено as e:
+            o.handle(event)
+        except code.CommandRejected as e:
             replies.append(str(e))
-    return з.журнал, replies
+    return o.log, replies
 
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    print("== 1. Конвеєрна перевірка модель ↔ код")
-    n, d, problems = pipeline(МОДЕЛЬ)
-    print(f"   переходів (з переходом без тригера): {n}; відкладених подій: {d}; розбіжностей: {len(problems)}")
+    print("== 1. Pipeline check model ↔ code")
+    n, d, problems = pipeline(MODEL)
+    print(f"   transitions (including the one without a trigger): {n}; deferred events: {d}; discrepancies: {len(problems)}")
     for p in problems:
         print("   " + p)
-    text = МОДЕЛЬ.read_text(encoding="utf-8")
-    for label, old, new in (("прибрано defer", "state готується : defer / курʼєрЗабрав\n", ""),
-                            ("прибрано перехід без тригера", "готується --> готово\n", "")):
-        f = ТУТ / "v2/ci/_mutant.puml"
+    text = MODEL.read_text(encoding="utf-8")
+    for label, old, new in (("defer removed", "state preparing : defer / courierPickedUp\n", ""),
+                            ("transition without a trigger removed", "preparing --> ready\n", "")):
+        f = Path(tempfile.mkdtemp()) / "_mutant.puml"
         f.write_text(text.replace(old, new), encoding="utf-8")
         found = pipeline(f)[2]
-        print(f"   негативна перевірка «{label}»: " + ("; ".join(found) or "НЕ ВИЯВЛЕНО"))
+        print(f"   negative check «{label}»: " + ("; ".join(found) or "NOT DETECTED"))
         f.unlink()
 
-    print("== 2. Матриця «стан × подія»: модель і код")
-    trans, behav = sm_exec.load(МОДЕЛЬ)
-    states = ["створено", "оплачено", "готується", "готово", "переданоКурʼєру"]
+    print("== 2. State × event matrix: model and code")
+    trans, behav = sm_exec.load(MODEL)
+    states = ["created", "paid", "preparing", "ready", "handedToCourier"]
     events = sorted({t["trigger"] for t in trans if t["trigger"] and t["src"] != "[*]"})
     same, diffs = 0, []
     for s in states:
         for e in events:
             mk, ms = model_cell(trans, behav, s, e)
             ck, cs = code_cell(s, e)
-            normal = "відкинуто" if ck == "відхилено" else ck
+            normal = "discarded" if ck == "rejected" else ck
             if (mk, ms) == (normal, cs):
                 same += 1
             else:
-                diffs.append(f"{s} × {e}: модель {mk} {ms}; код {ck} {cs}")
-    rejected = [(s, e) for s in states for e in events if code_cell(s, e)[0] == "відхилено"]
-    print(f"   клітинок {len(states) * len(events)}: однаковий стан і спосіб обробки — {same}; різних — {len(diffs)}")
+                diffs.append(f"{s} × {e}: model {mk} {ms}; code {ck} {cs}")
+    rejected = [(s, e) for s in states for e in events if code_cell(s, e)[0] == "rejected"]
+    print(f"   cells {len(states) * len(events)}: same state and way of handling — {same}; different — {len(diffs)}")
     for x in diffs:
         print("   " + x)
-    print(f"   з відкинутих у моделі код відхиляє як команди з відповіддю клієнту: {len(rejected)}")
+    print(f"   of those discarded in the model, the code rejects as commands with a reply to the client: {len(rejected)}")
 
-    c4 = [(5, "платіжПідтверджено"), (6, "продавецьПрийняв"), (20, "курʼєрЗабрав"), (25, "скасувати"),
-          (40, "підтвердитиДоставку")]
-    late = [(5, "платіжПідтверджено"), (6, "продавецьПрийняв"), (28, "курʼєрЗабрав"), (30, "скасувати"),
-            (40, "підтвердитиДоставку")]
-    for title, external in (("== 3а. Сценарій С4 з часами книги (приготування триває з 6 до 26 хв)", c4),
-                            ("== 3б. С4: курʼєр забирає після готовності, скасування — вже в дорозі", late)):
+    c4 = [(5, "paymentConfirmed"), (6, "merchantAccepted"), (20, "courierPickedUp"), (25, "cancel"),
+          (40, "confirmDelivery")]
+    late = [(5, "paymentConfirmed"), (6, "merchantAccepted"), (28, "courierPickedUp"), (30, "cancel"),
+            (40, "confirmDelivery")]
+    for title, external in (("== 3a. Scenario S4 with the book's times (cooking lasts from minute 6 to 26)", c4),
+                            ("== 3b. S4: the courier picks up after readiness, cancellation when already on the way", late)):
         print(title)
         tm = trace_model(trans, behav, external)
         tc, replies = trace_code(external, cooking_done_at=26)
-        print(f"   {'модель':<58}код")
-        show = lambda r: f"{r[0] or '⟨завершення⟩'} | {r[1]} | {r[2]}" if r else "—"
+        print(f"   {'model':<58}code")
+        show = lambda r: f"{r[0] or '⟨completion⟩'} | {r[1]} | {r[2]}" if r else "—"
         for i in range(max(len(tm), len(tc))):
             print(f"   {show(tm[i] if i < len(tm) else None):<58}{show(tc[i] if i < len(tc) else None)}")
-        norm = [(e, "відкинуто" if k == "відхилено" else k, st) for e, k, st in tc]
-        print(f"   траси збігаються (відхилення вважається відкиданням): {norm == tm}")
-        print("   відповіді клієнту: " + ("; ".join(replies) or "немає"))
+        norm = [(e, "discarded" if k == "rejected" else k, st) for e, k, st in tc]
+        print(f"   traces match (a rejection counts as a discard): {norm == tm}")
+        print("   replies to the client: " + ("; ".join(replies) or "none"))
 
 
 if __name__ == "__main__":

@@ -1,9 +1,9 @@
-"""Компіляція й запуск chapters/ch03/code/AlfCheck.java (парсер ALF з Papyrus).
+"""Compiles and runs chapters/ch03/code/AlfCheck.java (the ALF parser from Papyrus).
 
-  python solutions/ch03/3.3/run_alf.py <файл.alf> [...]
+  python solutions/ch03/3.3/run_alf.py <file.alf> [...]
 
-Парсеру потрібні Xtext, Guice і багато інших модулів, тому classpath — усі jar дистрибутива Papyrus
-(передається компілятору через файл аргументів, щоб не перевищити довжину командного рядка).
+The parser needs Xtext, Guice and many other modules, so the classpath is all the jars of the Papyrus distribution
+(passed to the compiler through an argument file so as not to exceed the command-line length).
 """
 import os
 import subprocess
@@ -11,9 +11,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-ТУТ = Path(__file__).resolve().parent
-sys.path.insert(0, str(ТУТ.parents[1] / "common"))
-from javarun import ENV, PLUG, ROOT as КОРІНЬ  # noqa: E402
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "common"))
+from javarun import ENV, PLUG, ROOT as ROOT  # noqa: E402
 
 
 def check(files):
@@ -23,7 +23,7 @@ def check(files):
     (work / "ecj.args").write_text(f'-cp "{os.pathsep.join(jars)}"\n', encoding="utf-8")
     r = subprocess.run(["java", "-jar", str(ecj), "@" + str(work / "ecj.args"), "--release", "21", "-encoding",
                         "UTF-8", "-nowarn", "-proc:none", "-d", str(work / "bin"),
-                        str(КОРІНЬ / "chapters/ch03/code/AlfCheck.java")], capture_output=True, env=ENV)
+                        str(ROOT / "chapters/ch03/code/AlfCheck.java")], capture_output=True, env=ENV)
     if r.returncode:
         sys.exit((r.stdout + r.stderr).decode("utf-8", "replace")[:3000])
     r = subprocess.run(["java", "-cp", str(PLUG) + os.sep + "*" + os.pathsep + str(work / "bin"), "AlfCheck",

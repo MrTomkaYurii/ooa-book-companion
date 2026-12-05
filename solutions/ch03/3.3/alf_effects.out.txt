@@ -1,7 +1,7 @@
-effects.alf: рядків 33; синтаксичних помилок 0
-bad_attribute.alf: рядків 33; синтаксичних помилок 0
-bad_operation.alf: рядків 33; синтаксичних помилок 0
-bad_type.alf: рядків 33; синтаксичних помилок 0
-bad_syntax.alf: рядків 33; синтаксичних помилок 2
-   рядок 30: no viable alternative at input '('
-   рядок 31: mismatched input '=' expecting ';'
+effects.alf: lines 33; syntax errors 0
+bad_attribute.alf: lines 33; syntax errors 0
+bad_operation.alf: lines 33; syntax errors 0
+bad_type.alf: lines 33; syntax errors 0
+bad_syntax.alf: lines 33; syntax errors 2
+   line 30: no viable alternative at input '('
+   line 31: mismatched input '=' expecting ';'

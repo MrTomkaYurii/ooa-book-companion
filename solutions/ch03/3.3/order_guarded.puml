@@ -1,11 +1,11 @@
 @startuml order_guarded
-state створено : entry / зарезервуватиТовари
-state скасовано : entry / зняттяРезерву
+state created : entry / reserveProducts
+state cancelled : entry / releaseReservation
 
-[*] --> створено : оформити
-створено --> оплачено : платіжПідтверджено [сума >= мінімальнаСума]
-створено --> скасовано : платіжПідтверджено [сума < мінімальнаСума] / повернутиКошти
-створено --> скасовано : скасувати
-оплачено --> [*]
-скасовано --> [*]
+[*] --> created : place
+created --> paid : paymentConfirmed [total >= minOrder]
+created --> cancelled : paymentConfirmed [total < minOrder] / refundMoney
+created --> cancelled : cancel
+paid --> [*]
+cancelled --> [*]
 @enduml

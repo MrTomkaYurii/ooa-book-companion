@@ -1,46 +1,46 @@
-===== повний автомат платежу (з рішенням 3)
-== С5: тайм-аут і підтвердження оплати одночасно: досяжних конфігурацій 19, кінцевих результатів 2
-   замовлення=оплачено   платіж=отримано    списано 1, повернень 0 → інваріант виконано
-        надійшло: платіжПідтверджено
-        Платіж: платіжПідтверджено → отримано
-        Замовлення: платіжПідтверджено → оплачено
-        надійшло: after(15 хв)
-        Замовлення: after(15 хв) → відкинуто
-   замовлення=скасовано  платіж=повернення  списано 1, повернень 1 → інваріант виконано
-        надійшло: платіжПідтверджено
-        надійшло: after(15 хв)
-        Замовлення: after(15 хв) → скасовано
-        Платіж: платіжПідтверджено → отримано
-        Замовлення: платіжПідтверджено → відкинуто
-        Платіж: замовленняСкасовано → повернення
-== клієнт скасовує, поки оплата в дорозі: досяжних конфігурацій 18, кінцевих результатів 1
-   замовлення=скасовано  платіж=повернення  списано 1, повернень 1 → інваріант виконано
-        надійшло: платіжПідтверджено
-        Платіж: платіжПідтверджено → отримано
-        Замовлення: платіжПідтверджено → оплачено
-        надійшло: скасувати
-        Замовлення: скасувати → скасовано
-        Платіж: замовленняСкасовано → повернення
-===== платіж не реагує на скасування (без рішення 3)
-== С5: тайм-аут і підтвердження оплати одночасно: досяжних конфігурацій 19, кінцевих результатів 2
-   замовлення=оплачено   платіж=отримано    списано 1, повернень 0 → інваріант виконано
-        надійшло: платіжПідтверджено
-        Платіж: платіжПідтверджено → отримано
-        Замовлення: платіжПідтверджено → оплачено
-        надійшло: after(15 хв)
-        Замовлення: after(15 хв) → відкинуто
-   замовлення=скасовано  платіж=отримано    списано 1, повернень 0 → інваріант ПОРУШЕНО
-        надійшло: платіжПідтверджено
-        надійшло: after(15 хв)
-        Замовлення: after(15 хв) → скасовано
-        Платіж: платіжПідтверджено → отримано
-        Замовлення: платіжПідтверджено → відкинуто
-        Платіж: замовленняСкасовано → відкинуто
-== клієнт скасовує, поки оплата в дорозі: досяжних конфігурацій 18, кінцевих результатів 1
-   замовлення=скасовано  платіж=отримано    списано 1, повернень 0 → інваріант ПОРУШЕНО
-        надійшло: платіжПідтверджено
-        Платіж: платіжПідтверджено → отримано
-        Замовлення: платіжПідтверджено → оплачено
-        надійшло: скасувати
-        Замовлення: скасувати → скасовано
-        Платіж: замовленняСкасовано → відкинуто
+===== full payment machine (with decision 3)
+== S5: time-out and payment confirmation at the same time: reachable configurations 19, final results 2
+   order=cancelled  payment=refunding   charged 1, refunds 1 → invariant holds
+        arrived: paymentConfirmed
+        arrived: after(15 min)
+        Order: after(15 min) → cancelled
+        Payment: paymentConfirmed → received
+        Order: paymentConfirmed → discarded
+        Payment: orderCancelled → refunding
+   order=paid       payment=received    charged 1, refunds 0 → invariant holds
+        arrived: paymentConfirmed
+        Payment: paymentConfirmed → received
+        Order: paymentConfirmed → paid
+        arrived: after(15 min)
+        Order: after(15 min) → discarded
+== the customer cancels while the payment is in flight: reachable configurations 18, final results 1
+   order=cancelled  payment=refunding   charged 1, refunds 1 → invariant holds
+        arrived: paymentConfirmed
+        Payment: paymentConfirmed → received
+        Order: paymentConfirmed → paid
+        arrived: cancel
+        Order: cancel → cancelled
+        Payment: orderCancelled → refunding
+===== the payment ignores cancellation (without decision 3)
+== S5: time-out and payment confirmation at the same time: reachable configurations 19, final results 2
+   order=cancelled  payment=received    charged 1, refunds 0 → invariant VIOLATED
+        arrived: paymentConfirmed
+        arrived: after(15 min)
+        Order: after(15 min) → cancelled
+        Payment: paymentConfirmed → received
+        Order: paymentConfirmed → discarded
+        Payment: orderCancelled → discarded
+   order=paid       payment=received    charged 1, refunds 0 → invariant holds
+        arrived: paymentConfirmed
+        Payment: paymentConfirmed → received
+        Order: paymentConfirmed → paid
+        arrived: after(15 min)
+        Order: after(15 min) → discarded
+== the customer cancels while the payment is in flight: reachable configurations 18, final results 1
+   order=cancelled  payment=received    charged 1, refunds 0 → invariant VIOLATED
+        arrived: paymentConfirmed
+        Payment: paymentConfirmed → received
+        Order: paymentConfirmed → paid
+        arrived: cancel
+        Order: cancel → cancelled
+        Payment: orderCancelled → discarded
