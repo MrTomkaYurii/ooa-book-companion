@@ -26,7 +26,7 @@ import model_validate as mv  # noqa: E402
 from ssd_check_uk import World, load_ocl  # noqa: E402
 from ocl_mini_uk import Evaluator, OclError  # noqa: E402
 
-P71 = ROOT / "chapters/ch07/code/p71"
+P71 = ROOT / "chapters/ch07/code/p71-uk"
 MODEL_TEXT = (ROOT / "chapters/ch07/code/p72/domain_v6.puml").read_text(encoding="utf-8")
 RULES = [
     ("Р1", "Усі ціни позицій замовлення й усі його платежі виражені у валюті мінімальної суми продавця.",

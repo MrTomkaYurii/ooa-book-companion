@@ -1,0 +1,28 @@
+ПОМ   Е1 невідома властивість (вигадане імʼя атрибута)
+      Unrecognized variable: (загальнаСума)
+ПОМ   Е2 хибне імʼя ролі (імʼя класу замість ролі)
+      Unrecognized variable: (ПозиціяЗамовлення)
+ПОМ   Е3 літерал переліку без кваліфікації
+      Unrecognized variable: (створено)
+ПОМ   Е4 порівняння Гроші з числом
+      Cannot find operation (>(Integer)) for the type (Гроші)
+ПОМ   Е5 сума колекції нечислових значень
+      Collection sum operation only applies to numeric types
+ПОМ   Е6 крапка замість стрілки: size() застосовано до кожного рядка
+      Cannot find operation (>(Integer)) for the type (Sequence(Integer))
+ТАК   Е7 стрілка до одиночного обʼєкта (неявне перетворення на Set)  : Boolean
+ТАК   Е8 @pre в інваріанті  : Boolean
+ТАК   Е9 oclIsNew() в інваріанті  : Boolean
+ТАК   Е10 порівняння різнотипних значень знаком =  : Boolean
+ПОМ   Е11 рядок плюс число
+      Cannot find operation (+(Integer)) for the type (String)
+ТАК   Е12 ітератор без змінної у вкладеному виразі (неоднозначна неявна змінна)  : Boolean
+ПОМ   Е13 незакрита дужка
+      3:10:3:49 missing ")" to complete scope
+ТАК   Е14 тип кортежу і вкладена колекція  : Boolean
+ТАК   Е15 вкладена колекція і flatten  : Boolean
+
+Підсумок: розібрано без помилок 7, з помилками 8 з 15
+  невідоме імʼя: 3
+  немає операції для типів: 3
+  інше: 2

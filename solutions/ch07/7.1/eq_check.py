@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "solutions/common"))
 sys.stdout.reconfigure(encoding="utf-8")
 from javarun import run  # noqa: E402
 
-P71 = ROOT / "chapters/ch07/code/p71"
+P71 = ROOT / "chapters/ch07/code/p71-uk"
 TYPES = "Адреса,Гроші,ДатаЧас,КодЗамовлення"     # класи «dataType» у domain_v5.puml
 for title, jobs in (("delivery_v3.ocl + contracts_v2.ocl (вирази без перетворень)", "jobs_r2_typed_old.txt"),
                     ("delivery_v4.ocl + contracts_v3.ocl (після виправлень книги)", "jobs_r3_typed_new.txt")):

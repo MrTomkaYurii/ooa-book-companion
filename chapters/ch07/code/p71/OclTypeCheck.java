@@ -1,9 +1,10 @@
-// Підрозділ 7.1. Перевірка типів OCL-виразів кейсу еталонним рушієм Eclipse OCL (з дистрибутива Papyrus).
+// Section 7.1. Type checking the case's OCL expressions with the reference engine Eclipse OCL (from Papyrus).
 //
-// Використання:
-//   java OclTypeCheck <модель.ecore> <завдання.txt>        — розбір кожного обмеження окремо, тип тіла або помилка;
-//   java OclTypeCheck <модель.ecore> --demo                — обчислення запитів про колекції на обʼєктах (рівень M0).
-// Файл завдань: блоки, розділені рядком «====»; перший рядок блоку «# назва», далі текст обмеження з «context ...».
+// Usage:
+//   java OclTypeCheck <model.ecore> <jobs.txt>   — parses every constraint separately: body type or error;
+//   java OclTypeCheck <model.ecore> --demo       — evaluates queries about collections on objects (level M0).
+// Jobs file: blocks divided by a line “====”; the first line of a block is “# name”, then the constraint text
+// starting with “context ...”.
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -54,25 +55,25 @@ public class OclTypeCheck {
                 List<Constraint> cs = ocl.parse(new OCLInput("package " + pk.getName() + "\n" + text + "\nendpackage\n"));
                 Constraint c = cs.get(cs.size() - 1);
                 EClassifier t = (EClassifier) c.getSpecification().getBodyExpression().getType();
-                System.out.println("ТАК   " + name + "  : " + typeName(t));
+                System.out.println("YES   " + name + "  : " + typeName(t));
                 ok++;
             } catch (ParserException ex) {
                 String m = ex.getMessage().replaceAll("\\s+", " ");
-                System.out.println("ПОМ   " + name + "\n      " + m);
-                String k = m.contains("Unrecognized variable") ? "невідоме імʼя"
-                        : m.contains("Cannot find operation") ? "немає операції для типів"
-                        : m.contains("must be a collection") || m.contains("collection") ? "колекція / одиночне значення"
-                        : m.contains("does not conform") || m.contains("conform") ? "невідповідність типів"
-                        : m.contains("Cannot find") ? "немає властивості" : "інше";
+                System.out.println("ERR   " + name + "\n      " + m);
+                String k = m.contains("Unrecognized variable") ? "unknown name"
+                        : m.contains("Cannot find operation") ? "no operation for the types"
+                        : m.contains("must be a collection") || m.contains("collection") ? "collection / single value"
+                        : m.contains("does not conform") || m.contains("conform") ? "type mismatch"
+                        : m.contains("Cannot find") ? "no property" : "other";
                 kinds.merge(k, 1, Integer::sum);
                 bad++;
             }
         }
-        System.out.println("\nПідсумок: розібрано без помилок " + ok + ", з помилками " + bad + " з " + (ok + bad));
+        System.out.println("\nSummary: parsed without errors " + ok + ", with errors " + bad + " of " + (ok + bad));
         for (var e : kinds.entrySet()) System.out.println("  " + e.getKey() + ": " + e.getValue());
     }
 
-    // ---------------------------------------------------------------- обчислення запитів на обʼєктах
+    // ---------------------------------------------------------------- evaluation of queries on objects
     static EObject make(EPackage pk, String cls) {
         return pk.getEFactoryInstance().create((EClass) pk.getEClassifier(cls));
     }
@@ -87,69 +88,69 @@ public class OclTypeCheck {
     }
 
     static EObject money(EPackage pk, double s) {
-        EObject g = make(pk, "Гроші");
-        set(g, "сума", s);
-        set(g, "валюта", "UAH");
+        EObject g = make(pk, "Money");
+        set(g, "total", s);
+        set(g, "currency", "UAH");
         return g;
     }
 
     static void demo(EPackage pk) throws Exception {
-        // Продавець пр1, два товари з однаковою ціною 45 грн; замовлення з двома позиціями цих товарів
-        EObject пр1 = make(pk, "Продавець");
-        set(пр1, "назва", "Піцерія «Тераса»");
-        set(пр1, "мінімальнаСума", money(pk, 200));
-        EObject т2 = make(pk, "Товар"); set(т2, "назва", "Лимонад"); set(т2, "ціна", money(pk, 45));
-        EObject т4 = make(pk, "Товар"); set(т4, "назва", "Морс"); set(т4, "ціна", money(pk, 45));
-        add(пр1, "товари", т2); add(пр1, "товари", т4);
-        EObject з = make(pk, "Замовлення");
-        set(з, "номер", "З-0007");
-        EObject д = make(pk, "Доставка");
-        set(з, "доставка", д);
-        set(з, "продавець", пр1);
-        for (EObject т : List.of(т2, т4)) {
-            EObject п = make(pk, "ПозиціяЗамовлення");
-            set(п, "кількість", 2);
-            set(п, "ціна", money(pk, 45));
-            set(п, "товар", т);
-            add(з, "позиції", п);
+        // Merchant m1, two products with the same price of 45 UAH; an order with two items of these products
+        EObject m1 = make(pk, "Merchant");
+        set(m1, "name", "Pizzeria \"Terasa\"");
+        set(m1, "minOrder", money(pk, 200));
+        EObject p2 = make(pk, "Product"); set(p2, "name", "Lemonade"); set(p2, "price", money(pk, 45));
+        EObject p4 = make(pk, "Product"); set(p4, "name", "Fruit drink"); set(p4, "price", money(pk, 45));
+        add(m1, "products", p2); add(m1, "products", p4);
+        EObject o = make(pk, "Order");
+        set(o, "number", "O-0007");
+        EObject d = make(pk, "Delivery");
+        set(o, "delivery", d);
+        set(o, "merchant", m1);
+        for (EObject p : List.of(p2, p4)) {
+            EObject i = make(pk, "OrderItem");
+            set(i, "qty", 2);
+            set(i, "price", money(pk, 45));
+            set(i, "product", p);
+            add(o, "items", i);
         }
         String[][] qs = {
-            {"Д1", "self.позиції.товар.продавець"},
-            {"Д2", "self.позиції.товар.продавець->size()"},
-            {"Д3", "self.позиції.товар.продавець->asSet()->size()"},
-            {"Д4", "self.позиції.ціна.сума->sum()"},
-            {"Д5", "self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()"},
-            {"Д6", "self.позиції->collect(п | п.ціна.сума)->asSet()->sum()"},
-            {"Д7", "self.позиції->collect(п | п.ціна.сума * п.кількість)->asSet()->sum()"},
-            {"Д8", "self.доставка.курʼєр"},
-            {"Д9", "self.доставка.курʼєр.імʼя"},
-            {"Д10", "self.доставка.курʼєр->isEmpty()"},
-            {"Д11", "self.доставка.курʼєр.імʼя.size() > 0"},
-            {"Д12", "self.доставка.курʼєр.імʼя.size() > 0 or true"},
-            {"Д13", "self.позиції->iterate(п; acc : Real = 0 | acc + п.ціна.сума * п.кількість)"},
-            {"Д14", "self.позиції->forAll(п1, п2 | п1 <> п2 implies п1.товар <> п2.товар)"},
-            {"Д15", "self.позиції->forAll(п | п.ціна = п.товар.ціна)"},
-            {"Д16", "self.позиції->forAll(п | п.ціна.сума = п.товар.ціна.сума and п.ціна.валюта = п.товар.ціна.валюта)"},
+            {"D1", "self.items.product.merchant"},
+            {"D2", "self.items.product.merchant->size()"},
+            {"D3", "self.items.product.merchant->asSet()->size()"},
+            {"D4", "self.items.price.total->sum()"},
+            {"D5", "self.items->collect(i | i.price.total * i.qty)->sum()"},
+            {"D6", "self.items->collect(i | i.price.total)->asSet()->sum()"},
+            {"D7", "self.items->collect(i | i.price.total * i.qty)->asSet()->sum()"},
+            {"D8", "self.delivery.courier"},
+            {"D9", "self.delivery.courier.name"},
+            {"D10", "self.delivery.courier->isEmpty()"},
+            {"D11", "self.delivery.courier.name.size() > 0"},
+            {"D12", "self.delivery.courier.name.size() > 0 or true"},
+            {"D13", "self.items->iterate(i; acc : Real = 0 | acc + i.price.total * i.qty)"},
+            {"D14", "self.items->forAll(i1, i2 | i1 <> i2 implies i1.product <> i2.product)"},
+            {"D15", "self.items->forAll(i | i.price = i.product.price)"},
+            {"D16", "self.items->forAll(i | i.price.total = i.product.price.total and i.price.currency = i.product.price.currency)"},
         };
         OCL ocl = OCL.newInstance();
         OCLHelper<EClassifier, EOperation, EStructuralFeature, Constraint> h = ocl.createOCLHelper();
-        h.setContext((EClass) pk.getEClassifier("Замовлення"));
-        System.out.println("Обʼєкти: замовлення З-0007, дві позиції (Лимонад і Морс, по 2 шт. × 45 грн), курʼєра не призначено");
+        h.setContext((EClass) pk.getEClassifier("Order"));
+        System.out.println("Objects: order O-0007, two items (Lemonade and Fruit drink, 2 pcs × 45 UAH each), no courier assigned");
         for (String[] q : qs) {
             try {
                 var expr = h.createQuery(q[1]);
-                Object v = ocl.evaluate(з, expr);
+                Object v = ocl.evaluate(o, expr);
                 String vs;
                 if (v instanceof java.util.Collection<?> col) {
                     List<String> xs = new ArrayList<>();
-                    for (Object x : col) xs.add(x instanceof EObject eo && eo.eClass().getEStructuralFeature("назва") != null
-                            ? String.valueOf(eo.eGet(eo.eClass().getEStructuralFeature("назва"))) : String.valueOf(x));
+                    for (Object x : col) xs.add(x instanceof EObject eo && eo.eClass().getEStructuralFeature("name") != null
+                            ? String.valueOf(eo.eGet(eo.eClass().getEStructuralFeature("name"))) : String.valueOf(x));
                     vs = col.getClass().getSimpleName().replace("Impl", "").replace("Hash", "").replace("Linked", "") + xs;
                 } else if (ocl.isInvalid(v)) vs = "invalid";
                 else vs = String.valueOf(v);
                 System.out.printf("%-4s %-75s : %-12s = %s%n", q[0], q[1], typeName((EClassifier) expr.getType()), vs);
             } catch (ParserException ex) {
-                System.out.printf("%-4s %-75s : ПОМИЛКА %s%n", q[0], q[1], ex.getMessage().replaceAll("\\s+", " "));
+                System.out.printf("%-4s %-75s : ERROR %s%n", q[0], q[1], ex.getMessage().replaceAll("\\s+", " "));
             }
         }
     }

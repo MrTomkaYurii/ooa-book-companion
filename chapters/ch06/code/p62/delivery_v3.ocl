@@ -40,7 +40,7 @@ inv G1_cashNoPaymentBeforeHandover:
 
 -- Section 6.2 (model v5): kind of payment
 context Order
-inv P1_refundNotAboveCharge:
+inv P1_refundNotAbovePayment:
     self.payments->select(p | p.kind = PaymentKind::refund)->collect(p | p.amount)->sum()
       <= self.payments->select(p | p.kind = PaymentKind::payment)->collect(p | p.amount)->sum()
 inv P2_cancelledWithoutCharge:

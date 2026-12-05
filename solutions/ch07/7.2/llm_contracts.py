@@ -22,7 +22,7 @@ from ocl_fix import fix  # noqa: E402
 
 CT, OCL = P72 / "contracts_v5.ct", P72 / "delivery_v6.ocl"
 REFERENCE = CT.read_text(encoding="utf-8")
-P71 = ROOT / "chapters/ch07/code/p71"
+P71 = ROOT / "chapters/ch07/code/p71-uk"
 OPS = {
     "платіжПідтверджено": ("платіжПідтверджено(замовлення : Замовлення, сума : Real)",
                            "платіжний провайдер підтверджує, що клієнт повністю оплатив замовлення онлайн"),
