@@ -1,19 +1,19 @@
-Історій: 5; критеріїв приймання 7
-[так] ДІ1: зауважень 0
-[так] ДІ2: зауважень 0
-[так] ДІ3: зауважень 0
-[так] ДІ4: зауважень 0
-[так] ДІ5: зауважень 0
-[так] ДІ6: зауважень 0
-[так] ДІ7: зауважень 0
-[так] ДІ8: зауважень 0
-[так] ДІ9: зауважень 0
-Виконання на автоматі станів (order_states_v4.puml): сценаріїв 4, успішних 4; поза автоматом 3
-   [так] US-21 платіж підтверджено: платіжПідтверджено: створено → оплачено
-   [—  ] US-22 у запиті платформи немає даних картки: поведінка поза автоматом — перевіряється тестами коду
-   [так] US-23 повторна спроба успішна: платіжПідтверджено: створено → оплачено
-   [—  ] US-23 причину відмови показано: поведінка поза автоматом — перевіряється тестами коду
-   [так] US-24 замовлення не оплачено вчасно: after(15 хв): створено → скасовано
-   [так] US-24 пізнє підтвердження не відновлює замовлення: after(15 хв): створено → скасовано → платіжПідтверджено: ВІДКИНУТО в «скасовано»
-   [—  ] US-25 час переходу: поведінка поза автоматом — перевіряється тестами коду
-Підсумок: зауважень 0
+Stories: 5; acceptance criteria 7
+[yes] StoryR1: findings 0
+[yes] StoryR2: findings 0
+[yes] StoryR3: findings 0
+[yes] StoryR4: findings 0
+[yes] StoryR5: findings 0
+[yes] StoryR6: findings 0
+[yes] StoryR7: findings 0
+[yes] StoryR8: findings 0
+[yes] StoryR9: findings 0
+Execution on the state machine (order_states_v4.puml): scenarios 4, successful 4; outside the state machine 3
+   [yes] US-21 the payment is confirmed: paymentConfirmed: created → paid
+   [—  ] US-22 the platform's request contains no card data: behavior outside the state machine — checked by code tests
+   [yes] US-23 the repeated attempt succeeds: paymentConfirmed: created → paid
+   [—  ] US-23 the reason for the refusal is shown: behavior outside the state machine — checked by code tests
+   [yes] US-24 the order is not paid in time: after(15 min): created → cancelled
+   [yes] US-24 a late confirmation does not restore the order: after(15 min): created → cancelled → paymentConfirmed: DISCARDED in "cancelled"
+   [—  ] US-25 transition time: behavior outside the state machine — checked by code tests
+Summary: findings 0

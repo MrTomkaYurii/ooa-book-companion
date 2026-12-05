@@ -1,4 +1,4 @@
-"""Завдання 4.3-2 і 4.3-3. Будує похідні моделі з артефактів книги і запускає всі перевірки розділу.
+"""Exercises 4.3-2 and 4.3-3. Builds derived models from the book's artefacts and runs all the checks of the section.
 
   python solutions/ch04/4.3/build.py
 """
@@ -9,7 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-P43 = ROOT / "chapters/ch04/code/p43-uk"
+P43 = ROOT / "chapters/ch04/code/p43"
 B = HERE / "v4b"
 B.mkdir(exist_ok=True)
 sys.stdout.reconfigure(encoding="utf-8")
@@ -25,38 +25,38 @@ def write(path, text):
 
 
 sm = (P43 / "order_states_v4.puml").read_text(encoding="utf-8")
-write(HERE / "order_states_uc4.puml", replace(sm, "доставлено --> [*]",
-      "переданоКурʼєру --> неДоставлено : клієнтВідмовився\nнеДоставлено --> [*]\nдоставлено --> [*]"))
+write(HERE / "order_states_uc4.puml", replace(sm, "delivered --> [*]",
+      "handedToCourier --> notDelivered : customerRefused\nnotDelivered --> [*]\ndelivered --> [*]"))
 b = sm.replace("order_states_v4", "order_states_v4b")
-write(B / "order_states_v4b.puml", replace(b, "скасувати / компенсуватиПродавцю\n",
-                                           "скасувати / компенсуватиПродавцю; звільнитиКурʼєра\n", 2))
+write(B / "order_states_v4b.puml", replace(b, "cancel / compensateMerchant\n",
+                                           "cancel / compensateMerchant; releaseCourier\n", 2))
 req = json.loads((P43 / "requirements_v4.json").read_text(encoding="utf-8"))
-req["версія"] += " + СВ-28 (завдання 4.3-3)"
-req["моделі"]["автомат"] = "order_states_v4b.puml"
-rel = "../../../../chapters/ch04/code/p43-uk/"
-for key in ("предметна_область", "ocl", "adr"):
-    req["моделі"][key] = rel + req["моделі"][key]
-req["моделі"]["c4"] = [rel + x for x in req["моделі"]["c4"]]
-req["системні_вимоги"].append({
-    "id": "СВ-28",
-    "текст": "Коли замовлення з призначеним курʼєром скасовано в стані «готується» або «готово», система повинна "
-             "звільнити призначеного курʼєра.",
-    "тип": "функціональна", "батьківська": "ВЗС-06", "пріоритет": "must",
-    "обґрунтування": "ADR-0007: інакше призначений курʼєр чекає на скасоване замовлення", "верифікація": "тест",
-    "трасування": ["uc:UC5", "перехід:готується->скасовано", "перехід:готово->скасовано", "клас:Курʼєр"]})
+req["version"] += " + SR-28 (exercise 4.3-3)"
+req["models"]["state_machine"] = "order_states_v4b.puml"
+rel = "../../../../chapters/ch04/code/p43/"
+for key in ("domain", "ocl", "adr"):
+    req["models"][key] = rel + req["models"][key]
+req["models"]["c4"] = [rel + x for x in req["models"]["c4"]]
+req["system_requirements"].append({
+    "id": "SR-28",
+    "text": "When an order with an assigned courier is cancelled in the \"preparing\" or \"ready\" state, the system "
+             "shall release the assigned courier.",
+    "type": "functional", "parent": "StR-06", "priority": "must",
+    "rationale": "ADR-0007: otherwise the assigned courier waits for a cancelled order", "verification": "test",
+    "trace": ["uc:UC5", "transition:preparing->cancelled", "transition:ready->cancelled", "class:Courier"]})
 write(B / "requirements_v4b.json", json.dumps(req, ensure_ascii=False, indent=1) + "\n")
 specs = (P43 / "uc_specs_v2.md").read_text(encoding="utf-8")
-write(B / "uc_specs_v3.md", replace(specs, "Вимоги: СВ-05, СВ-06, СВ-21", "Вимоги: СВ-05, СВ-06, СВ-21, СВ-28"))
+write(B / "uc_specs_v3.md", replace(specs, "Requirements: SR-05, SR-06, SR-21", "Requirements: SR-05, SR-06, SR-21, SR-28"))
 st = (P43 / "stories_v2.feature").read_text(encoding="utf-8")
-st = replace(st, "Прецедент: UC5, UC12; вимоги: СВ-21, СВ-07\n", "Прецедент: UC5, UC12; вимоги: СВ-21, СВ-07, СВ-28\n")
-st = replace(st, "    І виконано дію «компенсуватиПродавцю»\n", """    І виконано дію «компенсуватиПродавцю»
-    І виконано дію «звільнитиКурʼєра»
+st = replace(st, "Use case: UC5, UC12; requirements: SR-21, SR-07\n", "Use case: UC5, UC12; requirements: SR-21, SR-07, SR-28\n")
+st = replace(st, "    And the action \"compensateMerchant\" has been performed\n", """    And the action "compensateMerchant" has been performed
+    And the action "releaseCourier" has been performed
 
-  Сценарій: курʼєра звільнено і під час скасування готового замовлення
-    Дано замовлення в стані «готово»
-    Коли відбувається подія «скасувати»
-    Тоді замовлення в стані «скасовано»
-    І виконано дію «звільнитиКурʼєра»
+  Scenario: the courier is also released when a ready order is cancelled
+    Given an order in the "ready" state
+    When the event "cancel" occurs
+    Then the order is in the "cancelled" state
+    And the action "releaseCourier" has been performed
 """)
 write(B / "stories_v3.feature", st)
 
@@ -73,22 +73,22 @@ def tool(name, *args):
 def save(path, parts):
     text = "\n".join(parts) + "\n"
     write(path, text)
-    keep = [x for x in text.splitlines() if x.startswith(("==", "[НІ", "      ", "Підсумок", "Виконання"))]
+    keep = [x for x in text.splitlines() if x.startswith(("==", "[no", "      ", "Summary", "Execution"))]
     print(f"--- {path.name}")
     print("\n".join(keep))
 
 
-save(HERE / "uc6.out.txt", [tool("spec_check_uk.py", "uc", HERE / "uc6.md", REQ4, P43 / "order_states_v4.puml", *UC)])
+save(HERE / "uc6.out.txt", [tool("spec_check.py", "uc", HERE / "uc6.md", REQ4, P43 / "order_states_v4.puml", *UC)])
 save(HERE / "uc4.out.txt", [
-    "== UC4 з розширеннями на автоматі версії 4",
-    tool("spec_check_uk.py", "uc", HERE / "uc4_ext.md", REQ4, P43 / "order_states_v4.puml", *UC),
-    "== те саме з переходом переданоКурʼєру → неДоставлено",
-    tool("spec_check_uk.py", "uc", HERE / "uc4_ext.md", REQ4, HERE / "order_states_uc4.puml", *UC)])
+    "== UC4 with extensions on the version 4 machine",
+    tool("spec_check.py", "uc", HERE / "uc4_ext.md", REQ4, P43 / "order_states_v4.puml", *UC),
+    "== the same with the transition handedToCourier → notDelivered",
+    tool("spec_check.py", "uc", HERE / "uc4_ext.md", REQ4, HERE / "order_states_uc4.puml", *UC)])
 v4b = [B / "requirements_v4b.json", B / "order_states_v4b.puml"]
 save(B / "all.out.txt", [
-    "== req_check", tool("req_check_uk.py", v4b[0]),
-    "== uc_check", tool("uc_check_uk.py", v4b[0], *UC),
-    "== spec_check uc", tool("spec_check_uk.py", "uc", B / "uc_specs_v3.md", *v4b, *UC),
-    "== spec_check stories", tool("spec_check_uk.py", "stories", B / "stories_v3.feature", *v4b, *UC),
-    "== негативна перевірка: нові історії на старому автоматі версії 4",
-    tool("spec_check_uk.py", "stories", B / "stories_v3.feature", v4b[0], P43 / "order_states_v4.puml", *UC)])
+    "== req_check", tool("req_check.py", v4b[0]),
+    "== uc_check", tool("uc_check.py", v4b[0], *UC),
+    "== spec_check uc", tool("spec_check.py", "uc", B / "uc_specs_v3.md", *v4b, *UC),
+    "== spec_check stories", tool("spec_check.py", "stories", B / "stories_v3.feature", *v4b, *UC),
+    "== negative check: the new stories on the old version 4 machine",
+    tool("spec_check.py", "stories", B / "stories_v3.feature", v4b[0], P43 / "order_states_v4.puml", *UC)])

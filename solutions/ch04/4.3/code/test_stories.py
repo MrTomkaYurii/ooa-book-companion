@@ -1,4 +1,4 @@
-"""Критерії приймання US-03, US-05, US-08 як тести. Реалізацію задає змінна оточення IMPL (order_v4 | order_v4_full)."""
+"""Acceptance criteria of US-03, US-05, US-08 as tests. The IMPL environment variable selects the implementation (order_v4 | order_v4_full)."""
 import importlib
 import os
 import unittest
@@ -7,51 +7,51 @@ impl = importlib.import_module(os.environ.get("IMPL", "order_v4"))
 S = importlib.import_module("order_v4").S
 
 
-def замовлення(*події):
-    з = impl.Замовлення("З-1")
-    for п in події:
-        з.обробити(п)
-    if hasattr(з, "дії"):
-        з.дії.clear()   # «Дано»: дії передісторії не враховуються
-    return з
+def order(*events):
+    o = impl.Order("O-1")
+    for e in events:
+        o.handle(e)
+    if hasattr(o, "actions"):
+        o.actions.clear()   # "Given": actions of the history do not count
+    return o
 
 
-class US03_ОплатаЗамовлення(unittest.TestCase):
-    def test_стан_оплачено(self):
-        з = замовлення()
-        з.обробити("платіжПідтверджено")
-        self.assertEqual(з.статус, S.ОПЛАЧЕНО)
+class US03_PaymentOfOrder(unittest.TestCase):
+    def test_state_paid(self):
+        o = order()
+        o.handle("paymentConfirmed")
+        self.assertEqual(o.status, S.PAID)
 
-    def test_повідомлено_продавця(self):
-        з = замовлення()
-        з.обробити("платіжПідтверджено")
-        self.assertIn("повідомитиПродавця", getattr(з, "дії", []))
-
-
-class US05_СкасуванняОплаченого(unittest.TestCase):
-    def test_стан_скасовано(self):
-        з = замовлення("платіжПідтверджено")
-        з.обробити("скасувати")
-        self.assertEqual(з.статус, S.СКАСОВАНО)
-
-    def test_повернуто_кошти(self):
-        з = замовлення("платіжПідтверджено")
-        з.обробити("скасувати")
-        self.assertIn("повернутиКошти", getattr(з, "дії", []))
+    def test_merchant_notified(self):
+        o = order()
+        o.handle("paymentConfirmed")
+        self.assertIn("notifyMerchant", getattr(o, "actions", []))
 
 
-class US08_ПередачаКурʼєруЩоЧекає(unittest.TestCase):
-    def test_стан_переданоКурʼєру(self):
-        з = замовлення("платіжПідтверджено", "продавецьПрийняв")
-        з.обробити("курʼєрЗабрав")
-        з.обробити("продавецьПозначивГотовим")
-        self.assertEqual(з.статус, S.ПЕРЕДАНО_КУРʼЄРУ)
+class US05_CancellationOfPaidOrder(unittest.TestCase):
+    def test_state_cancelled(self):
+        o = order("paymentConfirmed")
+        o.handle("cancel")
+        self.assertEqual(o.status, S.CANCELLED)
 
-    def test_повідомлено_клієнта(self):
-        з = замовлення("платіжПідтверджено", "продавецьПрийняв")
-        з.обробити("курʼєрЗабрав")
-        з.обробити("продавецьПозначивГотовим")
-        self.assertIn("повідомитиКлієнта", getattr(з, "дії", []))
+    def test_money_refunded(self):
+        o = order("paymentConfirmed")
+        o.handle("cancel")
+        self.assertIn("refundMoney", getattr(o, "actions", []))
+
+
+class US08_HandoverToWaitingCourier(unittest.TestCase):
+    def test_state_handedToCourier(self):
+        o = order("paymentConfirmed", "merchantAccepted")
+        o.handle("courierPickedUp")
+        o.handle("merchantMarkedReady")
+        self.assertEqual(o.status, S.HANDED_TO_COURIER)
+
+    def test_customer_notified(self):
+        o = order("paymentConfirmed", "merchantAccepted")
+        o.handle("courierPickedUp")
+        o.handle("merchantMarkedReady")
+        self.assertIn("notifyCustomer", getattr(o, "actions", []))
 
 
 if __name__ == "__main__":

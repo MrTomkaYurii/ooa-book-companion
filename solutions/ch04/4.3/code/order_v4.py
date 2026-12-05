@@ -1,47 +1,47 @@
-"""Завдання 4.3-6, крок 1. order.py з п. 2.3, оновлений до таблиці переходів автомата версії 4.
+"""Exercise 4.3-6, step 1. order.py from section 2.3, updated to the transition table of the version 4 machine.
 
-Структура та сама, що в оригіналі: лише стани й таблиця переходів (без дій і відкладення).
+The structure is the same as in the original: only states and a transition table (no actions, no deferral).
 """
 from enum import Enum
 
 
-class СтатусЗамовлення(Enum):
-    СТВОРЕНО = "створено"
-    ОПЛАЧЕНО = "оплачено"
-    ГОТУЄТЬСЯ = "готується"
-    ГОТОВО = "готово"
-    ПЕРЕДАНО_КУРʼЄРУ = "переданоКурʼєру"
-    ДОСТАВЛЕНО = "доставлено"
-    СКАСОВАНО = "скасовано"
+class OrderStatus(Enum):
+    CREATED = "created"
+    PAID = "paid"
+    PREPARING = "preparing"
+    READY = "ready"
+    HANDED_TO_COURIER = "handedToCourier"
+    DELIVERED = "delivered"
+    CANCELLED = "cancelled"
 
 
-S = СтатусЗамовлення
-ПЕРЕХОДИ = {
-    (S.СТВОРЕНО, "платіжПідтверджено"): S.ОПЛАЧЕНО,
-    (S.СТВОРЕНО, "скасувати"): S.СКАСОВАНО,
-    (S.СТВОРЕНО, "after(15 хв)"): S.СКАСОВАНО,
-    (S.ОПЛАЧЕНО, "продавецьПрийняв"): S.ГОТУЄТЬСЯ,
-    (S.ОПЛАЧЕНО, "скасувати"): S.СКАСОВАНО,
-    (S.ГОТУЄТЬСЯ, "продавецьПозначивГотовим"): S.ГОТОВО,
-    (S.ГОТУЄТЬСЯ, "скасувати"): S.СКАСОВАНО,
-    (S.ГОТОВО, "курʼєрЗабрав"): S.ПЕРЕДАНО_КУРʼЄРУ,
-    (S.ГОТОВО, "скасувати"): S.СКАСОВАНО,
-    (S.ПЕРЕДАНО_КУРʼЄРУ, "підтвердитиДоставку"): S.ДОСТАВЛЕНО,
+S = OrderStatus
+TRANSITIONS = {
+    (S.CREATED, "paymentConfirmed"): S.PAID,
+    (S.CREATED, "cancel"): S.CANCELLED,
+    (S.CREATED, "after(15 min)"): S.CANCELLED,
+    (S.PAID, "merchantAccepted"): S.PREPARING,
+    (S.PAID, "cancel"): S.CANCELLED,
+    (S.PREPARING, "merchantMarkedReady"): S.READY,
+    (S.PREPARING, "cancel"): S.CANCELLED,
+    (S.READY, "courierPickedUp"): S.HANDED_TO_COURIER,
+    (S.READY, "cancel"): S.CANCELLED,
+    (S.HANDED_TO_COURIER, "confirmDelivery"): S.DELIVERED,
 }
 
 
-class НедопустимийПерехід(Exception):
+class InvalidTransition(Exception):
     pass
 
 
-class Замовлення:
-    def __init__(self, номер):
-        self.номер = номер
-        self.статус = S.СТВОРЕНО
+class Order:
+    def __init__(self, number):
+        self.number = number
+        self.status = S.CREATED
 
-    def обробити(self, подія):
-        новий = ПЕРЕХОДИ.get((self.статус, подія))
-        if новий is None:
-            raise НедопустимийПерехід(f"{self.статус.value} --{подія}-->?")
-        self.статус = новий
-        return новий
+    def handle(self, event):
+        new_status = TRANSITIONS.get((self.status, event))
+        if new_status is None:
+            raise InvalidTransition(f"{self.status.value} --{event}-->?")
+        self.status = new_status
+        return new_status

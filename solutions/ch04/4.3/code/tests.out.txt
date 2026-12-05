@@ -1,20 +1,20 @@
 == IMPL=order_v4
-test_повідомлено_продавця (__main__.US03_ОплатаЗамовлення.test_повідомлено_продавця) ... FAIL
-test_стан_оплачено (__main__.US03_ОплатаЗамовлення.test_стан_оплачено) ... ok
-test_повернуто_кошти (__main__.US05_СкасуванняОплаченого.test_повернуто_кошти) ... FAIL
-test_стан_скасовано (__main__.US05_СкасуванняОплаченого.test_стан_скасовано) ... ok
-test_повідомлено_клієнта (__main__.US08_ПередачаКурʼєруЩоЧекає.test_повідомлено_клієнта) ... ERROR
-test_стан_переданоКурʼєру (__main__.US08_ПередачаКурʼєруЩоЧекає.test_стан_переданоКурʼєру) ... ERROR
-AssertionError: 'повідомитиПродавця' not found
-AssertionError: 'повернутиКошти' not found
+test_merchant_notified (__main__.US03_PaymentOfOrder.test_merchant_notified) ... FAIL
+test_state_paid (__main__.US03_PaymentOfOrder.test_state_paid) ... ok
+test_money_refunded (__main__.US05_CancellationOfPaidOrder.test_money_refunded) ... FAIL
+test_state_cancelled (__main__.US05_CancellationOfPaidOrder.test_state_cancelled) ... ok
+test_customer_notified (__main__.US08_HandoverToWaitingCourier.test_customer_notified) ... ERROR
+test_state_handedToCourier (__main__.US08_HandoverToWaitingCourier.test_state_handedToCourier) ... ERROR
+AssertionError: 'notifyMerchant' not found
+AssertionError: 'refundMoney' not found
 Ran 6 tests
 FAILED (failures=2, errors=2)
 == IMPL=order_v4_full
-test_повідомлено_продавця (__main__.US03_ОплатаЗамовлення.test_повідомлено_продавця) ... ok
-test_стан_оплачено (__main__.US03_ОплатаЗамовлення.test_стан_оплачено) ... ok
-test_повернуто_кошти (__main__.US05_СкасуванняОплаченого.test_повернуто_кошти) ... ok
-test_стан_скасовано (__main__.US05_СкасуванняОплаченого.test_стан_скасовано) ... ok
-test_повідомлено_клієнта (__main__.US08_ПередачаКурʼєруЩоЧекає.test_повідомлено_клієнта) ... ok
-test_стан_переданоКурʼєру (__main__.US08_ПередачаКурʼєруЩоЧекає.test_стан_переданоКурʼєру) ... ok
+test_merchant_notified (__main__.US03_PaymentOfOrder.test_merchant_notified) ... ok
+test_state_paid (__main__.US03_PaymentOfOrder.test_state_paid) ... ok
+test_money_refunded (__main__.US05_CancellationOfPaidOrder.test_money_refunded) ... ok
+test_state_cancelled (__main__.US05_CancellationOfPaidOrder.test_state_cancelled) ... ok
+test_customer_notified (__main__.US08_HandoverToWaitingCourier.test_customer_notified) ... ok
+test_state_handedToCourier (__main__.US08_HandoverToWaitingCourier.test_state_handedToCourier) ... ok
 Ran 6 tests
 OK

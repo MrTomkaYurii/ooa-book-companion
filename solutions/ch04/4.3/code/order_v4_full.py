@@ -1,38 +1,38 @@
-"""Завдання 4.3-6, крок 2. Додано те, чого вимагають критерії приймання: дії станів і переходів та відкладення."""
-from order_v4 import S, НедопустимийПерехід
-from order_v4 import ПЕРЕХОДИ, Замовлення as Базове
+"""Exercise 4.3-6, step 2. Adds what the acceptance criteria require: state and transition actions, and deferral."""
+from order_v4 import S, InvalidTransition
+from order_v4 import TRANSITIONS, Order as BaseOrder
 
-ПРИ_ВХОДІ = {S.СТВОРЕНО: "зарезервуватиТовари", S.ОПЛАЧЕНО: "повідомитиПродавця", S.ГОТУЄТЬСЯ: "призначитиКурʼєра",
-             S.ПЕРЕДАНО_КУРʼЄРУ: "повідомитиКлієнта", S.СКАСОВАНО: "зняттяРезерву"}
-ПРИ_ВИХОДІ = {S.ГОТУЄТЬСЯ: "звільнитиКухню"}
-ЕФЕКТИ = {(S.ОПЛАЧЕНО, "скасувати"): ("повернутиКошти",),
-          (S.ГОТУЄТЬСЯ, "скасувати"): ("компенсуватиПродавцю",),
-          (S.ГОТОВО, "скасувати"): ("компенсуватиПродавцю",)}
-ВІДКЛАДЕНІ = {S.ГОТУЄТЬСЯ: ("курʼєрЗабрав",)}
+ON_ENTRY = {S.CREATED: "reserveProducts", S.PAID: "notifyMerchant", S.PREPARING: "assignCourier",
+            S.HANDED_TO_COURIER: "notifyCustomer", S.CANCELLED: "releaseReservation"}
+ON_EXIT = {S.PREPARING: "freeKitchen"}
+EFFECTS = {(S.PAID, "cancel"): ("refundMoney",),
+           (S.PREPARING, "cancel"): ("compensateMerchant",),
+           (S.READY, "cancel"): ("compensateMerchant",)}
+DEFERRED = {S.PREPARING: ("courierPickedUp",)}
 
 
-class Замовлення(Базове):
-    def __init__(self, номер, виконати=None):
-        super().__init__(номер)
-        self.дії = []
-        self._виконати = виконати or self.дії.append
-        self._відкладені = []
+class Order(BaseOrder):
+    def __init__(self, number, perform=None):
+        super().__init__(number)
+        self.actions = []
+        self._perform = perform or self.actions.append
+        self._deferred = []
 
-    def обробити(self, подія):
-        if (self.статус, подія) not in ПЕРЕХОДИ:
-            if подія in ВІДКЛАДЕНІ.get(self.статус, ()):
-                self._відкладені.append(подія)
-                return self.статус
-            raise НедопустимийПерехід(f"{self.статус.value} --{подія}-->?")
-        старий = self.статус
-        if старий in ПРИ_ВИХОДІ:
-            self._виконати(ПРИ_ВИХОДІ[старий])
-        for дія in ЕФЕКТИ.get((старий, подія), ()):
-            self._виконати(дія)
-        super().обробити(подія)
-        if self.статус in ПРИ_ВХОДІ:
-            self._виконати(ПРИ_ВХОДІ[self.статус])
-        черга, self._відкладені = self._відкладені, []
-        for відкладена in черга:
-            self.обробити(відкладена)
-        return self.статус
+    def handle(self, event):
+        if (self.status, event) not in TRANSITIONS:
+            if event in DEFERRED.get(self.status, ()):
+                self._deferred.append(event)
+                return self.status
+            raise InvalidTransition(f"{self.status.value} --{event}-->?")
+        old_status = self.status
+        if old_status in ON_EXIT:
+            self._perform(ON_EXIT[old_status])
+        for action in EFFECTS.get((old_status, event), ()):
+            self._perform(action)
+        super().handle(event)
+        if self.status in ON_ENTRY:
+            self._perform(ON_ENTRY[self.status])
+        queue, self._deferred = self._deferred, []
+        for deferred in queue:
+            self.handle(deferred)
+        return self.status

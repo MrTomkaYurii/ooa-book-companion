@@ -1,59 +1,59 @@
-# language: uk
-# Завдання 4.3-4. Зрізи прецедента UC2 «Оплатити замовлення» (Use-Case 2.0).
+# language: en
+# Exercise 4.3-4. Slices of the use case UC2 "Pay for order" (Use-Case 2.0).
 
-Функціонал: US-21 Зріз 1 — успішна оплата
-  Як клієнт, я хочу оплатити оформлене замовлення, щоб продавець почав його готувати.
-  Прецедент: UC2 (основний сценарій); вимоги: СВ-03
+Feature: US-21 Slice 1 — successful payment
+  As a customer, I want to pay for a placed order, so that the merchant starts cooking it.
+  Use case: UC2 (main scenario); requirements: SR-03
 
-  Сценарій: платіж підтверджено
-    Дано замовлення в стані «створено»
-    Коли відбувається подія «платіжПідтверджено»
-    Тоді замовлення в стані «оплачено»
-    І виконано дію «повідомитиПродавця»
+  Scenario: the payment is confirmed
+    Given an order in the "created" state
+    When the event "paymentConfirmed" occurs
+    Then the order is in the "paid" state
+    And the action "notifyMerchant" has been performed
 
-Функціонал: US-22 Зріз 2 — дані картки не потрапляють на платформу
-  Як клієнт, я хочу вводити дані картки лише у провайдера, щоб платформа їх не зберігала.
-  Прецедент: UC2 (крок 2); вимоги: СВ-15
+Feature: US-22 Slice 2 — card data do not reach the platform
+  As a customer, I want to enter card data only at the provider, so that the platform does not store them.
+  Use case: UC2 (step 2); requirements: SR-15
 
-  Сценарій: у запиті платформи немає даних картки
-    Дано замовлення на 389,00 грн
-    Коли система створює платіж у провайдера
-    Тоді запит містить лише номер замовлення, суму і токен
+  Scenario: the platform's request contains no card data
+    Given an order of UAH 389.00
+    When the system creates a payment at the provider
+    Then the request contains only the order number, the amount and a token
 
-Функціонал: US-23 Зріз 3 — відмова провайдера і повторна спроба
-  Як клієнт, я хочу повторити оплату після відмови провайдера, щоб не оформлювати замовлення заново.
-  Прецедент: UC2 (розширення 3а); вимоги: СВ-03
+Feature: US-23 Slice 3 — provider's refusal and a repeated attempt
+  As a customer, I want to repeat the payment after the provider's refusal, so that I do not have to place the order again.
+  Use case: UC2 (extension 3a); requirements: SR-03
 
-  Сценарій: повторна спроба успішна
-    Дано замовлення в стані «створено»
-    Коли відбувається подія «платіжПідтверджено»
-    Тоді замовлення в стані «оплачено»
+  Scenario: the repeated attempt succeeds
+    Given an order in the "created" state
+    When the event "paymentConfirmed" occurs
+    Then the order is in the "paid" state
 
-  Сценарій: причину відмови показано
-    Дано відмову провайдера з причиною недостатньо коштів
-    Коли клієнт повертається до оплати
-    Тоді показано причину відмови і доступні способи оплати
+  Scenario: the reason for the refusal is shown
+    Given a provider's refusal with the reason insufficient funds
+    When the customer returns to payment
+    Then the reason for the refusal and the available payment methods are shown
 
-Функціонал: US-24 Зріз 4 — тайм-аут оплати
-  Як продавець, я хочу, щоб неоплачене замовлення скасовувалося через 15 хв, щоб товари не лишалися зарезервованими.
-  Прецедент: UC2 (розширення *а); вимоги: СВ-04
+Feature: US-24 Slice 4 — payment time-out
+  As a merchant, I want an unpaid order to be cancelled after 15 min, so that products do not stay reserved.
+  Use case: UC2 (extension *a); requirements: SR-04
 
-  Сценарій: замовлення не оплачено вчасно
-    Дано замовлення в стані «створено»
-    Коли відбувається подія «after(15 хв)»
-    Тоді замовлення в стані «скасовано»
-    І виконано дію «зняттяРезерву»
+  Scenario: the order is not paid in time
+    Given an order in the "created" state
+    When the event "after(15 min)" occurs
+    Then the order is in the "cancelled" state
+    And the action "releaseReservation" has been performed
 
-  Сценарій: пізнє підтвердження не відновлює замовлення
-    Дано замовлення в стані «створено»
-    Коли відбуваються події «after(15 хв)» і «платіжПідтверджено»
-    Тоді замовлення в стані «скасовано»
+  Scenario: a late confirmation does not restore the order
+    Given an order in the "created" state
+    When the events "after(15 min)" and "paymentConfirmed" occur
+    Then the order is in the "cancelled" state
 
-Функціонал: US-25 Зріз 5 — швидкість переходу в «оплачено»
-  Як клієнт, я хочу бачити підтвердження оплати за кілька секунд, щоб не платити двічі.
-  Прецедент: UC2 (крок 4); вимоги: СВ-20
+Feature: US-25 Slice 5 — speed of the transition to "paid"
+  As a customer, I want to see the payment confirmation within a few seconds, so that I do not pay twice.
+  Use case: UC2 (step 4); requirements: SR-20
 
-  Сценарій: час переходу
-    Дано 1000 підтверджень платежу від провайдера
-    Коли система їх обробляє
-    Тоді щонайменше 95 % замовлень переходять у стан оплачено не пізніше ніж за 2 с
+  Scenario: transition time
+    Given 1000 payment confirmations from the provider
+    When the system processes them
+    Then at least 95 % of the orders move to the paid state within 2 s
