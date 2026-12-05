@@ -1,4 +1,8 @@
-"""Завдання 4.4-4. Автомат станів від LLM з вимог версії 4; виконання специфікацій та історій підрозділу 4.3.
+"""Exercise 4.4-4. A state machine from an LLM from the requirements.
+
+FOR UKRAINIAN TEXT: the experiment was run for the Ukrainian text, so the inputs, prompts, rules and output below stay Ukrainian.
+
+Завдання 4.4-4. Автомат станів від LLM з вимог версії 4; виконання специфікацій та історій підрозділу 4.3.
 
   python solutions/ch04/4.4/llm_sm_req.py     — 3 прогони (кеш у runs/)
 

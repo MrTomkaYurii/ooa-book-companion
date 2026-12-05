@@ -1,4 +1,8 @@
-"""Завдання 4.4-1. Модель предметної області від LLM за лістингом 4.14 з циклом ремонту за оракулами.
+"""Exercise 4.4-1. A domain model from an LLM with a repair loop driven by oracles.
+
+FOR UKRAINIAN TEXT: the experiment was run for the Ukrainian text, so the inputs, prompts, rules and output below stay Ukrainian.
+
+Завдання 4.4-1. Модель предметної області від LLM за лістингом 4.14 з циклом ремонту за оракулами.
 
   python solutions/ch04/4.4/llm_domain.py     — 3 прогони, до 3 ітерацій ремонту (кеш у runs/)
 
