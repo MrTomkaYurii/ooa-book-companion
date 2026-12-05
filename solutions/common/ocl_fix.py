@@ -1,11 +1,13 @@
-"""Механічне виправлення типових СИНТАКСИЧНИХ помилок OCL у відповідях LLM (без зміни змісту).
+"""Mechanical repair of typical SYNTAX errors in OCL from LLM answers (the meaning is not changed).
 
-Потрібне, щоб окремо виміряти зміст виразів, які рушій інакше відкидає цілком. Сирий результат
-завжди подається поруч.
-  exists(v : T | тіло)          -> T.allInstances()->exists(v | тіло)      (так само forAll)
-  X.всі.f(…)  (вигадане «всі»)  -> X.allInstances()->f(…)
-  .forall(, → , «. size()»      -> ->forAll(, implies, ->size()
-  if … then … endif без else    -> … else true endif
+Needed to measure separately the content of expressions that the engine would otherwise reject as a whole.
+The raw result is always reported next to it.
+  exists(v : T | body)          -> T.allInstances()->exists(v | body)      (forAll likewise)
+  X.всі.f(…)  (invented "всі" = all)  -> X.allInstances()->f(…)
+  .forall(, → , ". size()"      -> ->forAll(, implies, ->size()
+  if … then … endif without else    -> … else true endif
+
+The Ukrainian names in the patterns match the recorded LLM answers, which are kept as they were produced.
 """
 import re
 
@@ -32,7 +34,7 @@ def fix(expression):
     text = re.sub(r"(?<![>.\w])(exists|forAll)\(\s*([\wʼ]+)\s*:\s*([\wʼ]+)\s*\|", r"\3.allInstances()->\1(\2 |", text)
     text = re.sub(r"\.всі\s*\.\s*", ".allInstances().", text)
     names = "|".join(COLLECTION)
-    # крапка перед операцією колекції після allInstances(), дужки або множинної ролі
+    # a dot before a collection operation after allInstances(), a parenthesis or a many-valued role
     text = re.sub(r"(allInstances\(\)|\)|\.доставки|\.платежі|\.позиції)\s*\.\s*(" + names + r")\s*\(", r"\1->\2(", text)
     text = text.replace("->forall(", "->forAll(")
     return " ".join(add_else(text).split())
