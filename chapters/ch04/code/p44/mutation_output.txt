@@ -1,13 +1,13 @@
-Еталон domain_v2.puml: А1–А5 — 0; Г1/Г2/Г3 — (0, 3, 4)
-мутант помилка                                               А1–А5  Г1  Г2  Г3  виявлено
-М1    вигаданий клас ПрограмаЛояльності з асоціацією            0   1   4   4  обґрунтованість
-М2    вигаданий атрибут Курʼєр.рейтинг                          0   0   4   4  обґрунтованість
-М3    зовнішній ключ Замовлення.клієнтId                        1   0   3   4  структура
-М4    атрибут з типом-класом Замовлення.клієнт : Клієнт         1   0   3   4  структура
-М5    операція в моделі аналізу Замовлення.оформити()           1   0   3   4  структура
-М6    пропущена асоціація Замовлення — Платіж                   0   0   3   5  пропуск зв'язку
-М7    хибна кратність позицій 0..* замість 1..*                 0   0   3   4  НІ
-М8    кратність композита 1..* (Продавець — Товар)              1   0   3   4  структура
-М9    асоціація без назви (Замовлення — Доставка)               1   0   3   4  структура
-М10   синонім замість терміна: клас Водій замість Курʼєр        0   0   3   2  НІ
-Виявлено мутантів: 8 з 10
+Reference domain_v2.puml: A1–A5 — 0; G1/G2/G3 — (0, 3, 4)
+mutant error                                      A  G1  G2  G3  detected by
+M1     invented class                             0   1   4   4  grounding
+M2     invented attribute Courier.rating          0   0   4   4  grounding
+M3     foreign key customerId                     1   0   3   4  structure
+M4     attribute with a class type                1   0   3   4  structure
+M5     operation place()                          1   0   3   4  structure
+M6     missing association Order—Payment          0   0   3   5  missing link
+M7     multiplicity of items 0..*                 0   0   3   4  NO
+M8     composite multiplicity 1..*                1   0   3   4  structure
+M9     association without a name                 1   0   3   4  structure
+M10    synonym Driver instead of Courier          0   0   3   2  NO
+Mutants detected: 8 of 10

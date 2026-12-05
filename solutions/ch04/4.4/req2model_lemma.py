@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
-import req2model as r2m  # noqa: E402
+import req2model_uk as r2m  # noqa: E402
 
 try:
     import pymorphy3
@@ -48,7 +48,7 @@ def run(kind, normalizer):
         r2m.stem = lambda w, n=None: lemma(w)
     else:
         r2m.stem = ORIGINAL_STEM
-    P43 = ROOT / "chapters/ch04/code/p43"
+    P43 = ROOT / "chapters/ch04/code/p43-uk"
     args = [kind, P43 / "requirements_v4.json", P43 / "uc_specs_v2.md", P43 / "stories_v2.feature",
             ROOT / "chapters/ch02/code/frozen-uk/domain_v2.puml", P43 / "order_states_v4.puml",
             P43 / "uc_v3_client.puml", P43 / "uc_v3_seller_courier.puml"]

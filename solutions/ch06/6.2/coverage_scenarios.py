@@ -52,8 +52,8 @@ sm_path = ROOT / "chapters/ch05/code/p54/order_states_v5.puml"
 
 def run(scenarios, out):
     args = [sys.executable, "-I", str(ROOT / "tools/ssd_check.py"), "--model", P62 / "domain_v5.puml", "--sm", sm_path,
-            "--ocl", P62 / "delivery_v3.ocl", "--uc", ROOT / "chapters/ch04/code/p43/uc_v3_client.puml",
-            ROOT / "chapters/ch04/code/p43/uc_v3_seller_courier.puml", "--specs",
+            "--ocl", P62 / "delivery_v3.ocl", "--uc", ROOT / "chapters/ch04/code/p43-uk/uc_v3_client.puml",
+            ROOT / "chapters/ch04/code/p43-uk/uc_v3_seller_courier.puml", "--specs",
             ROOT / "chapters/ch05/code/p54/uc_specs_v3.md", "--contracts", P62 / "contracts_v2.ct", "--ssd",
             *[P62 / s for s in SSD], "--scenario", *scenarios, "--json", out]
     r = subprocess.run([str(x) for x in args], capture_output=True, encoding="utf-8")

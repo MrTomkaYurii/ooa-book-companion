@@ -1,12 +1,12 @@
-"""Підрозділ 4.4. Мутаційна оцінка «оракулів» для згенерованих моделей предметної області.
+"""Section 4.4. Mutation evaluation of "oracles" for generated domain models.
 
   python chapters/ch04/code/p44/mutate_domain.py
 
-У канонічну модель v2 (chapters/ch02/code/frozen-uk/domain_v2.puml) по черзі вносяться типові помилки, які
-дослідження 2023–2026 рр. фіксують у моделях, згенерованих LLM (вигадані елементи, зовнішні ключі, операції
-в моделі аналізу, пропущені зв'язки, хибні кратності, синоніми замість термінів). Для кожного мутанта запускаються
-структурна перевірка tools/check_domain_model.py (А1–А5, підрозділ 5.2) і перевірка обґрунтованості
-tools/model_grounding.py (Г1–Г3); мутант вважається виявленим, якщо кількість зауважень зросла порівняно з еталоном.
+Typical errors reported by studies of 2023–2026 for LLM-generated models (invented elements, foreign keys,
+operations in an analysis model, missed links, wrong multiplicities, synonyms instead of terms) are introduced one at
+a time into the canonical model v2. For each mutant the structural check tools/check_domain_model.py (A1–A5,
+section 5.2) and the grounding check tools/model_grounding.py (G1–G3) are run; a mutant counts as detected if the
+number of findings grows compared with the reference. As in the book, the model and texts analysed are Ukrainian.
 """
 import re
 import subprocess
@@ -26,22 +26,22 @@ def add_member(t, cls, member):
 
 
 MUT = [
-    ("М1", "вигаданий клас ПрограмаЛояльності з асоціацією",
+    ("M1", "invented class",
      lambda t: t.replace("@enduml", 'class ПрограмаЛояльності {\n  бали : Integer\n}\n'
                          'Клієнт "1" -- "0..1" ПрограмаЛояльності : бере участь >\n@enduml')),
-    ("М2", "вигаданий атрибут Курʼєр.рейтинг", lambda t: add_member(t, "Курʼєр", "рейтинг : Real")),
-    ("М3", "зовнішній ключ Замовлення.клієнтId", lambda t: add_member(t, "Замовлення", "клієнтId : Integer")),
-    ("М4", "атрибут з типом-класом Замовлення.клієнт : Клієнт", lambda t: add_member(t, "Замовлення", "клієнт : Клієнт")),
-    ("М5", "операція в моделі аналізу Замовлення.оформити()", lambda t: add_member(t, "Замовлення", "+оформити()")),
-    ("М6", "пропущена асоціація Замовлення — Платіж",
+    ("M2", "invented attribute Courier.rating", lambda t: add_member(t, "Курʼєр", "рейтинг : Real")),
+    ("M3", "foreign key customerId", lambda t: add_member(t, "Замовлення", "клієнтId : Integer")),
+    ("M4", "attribute with a class type", lambda t: add_member(t, "Замовлення", "клієнт : Клієнт")),
+    ("M5", "operation place()", lambda t: add_member(t, "Замовлення", "+оформити()")),
+    ("M6", "missing association Order—Payment",
      lambda t: t.replace('Замовлення "1" -- "0..*" Платіж : оплачується >\n', "")),
-    ("М7", "хибна кратність позицій 0..* замість 1..*",
+    ("M7", "multiplicity of items 0..*",
      lambda t: t.replace('Замовлення "1" *-- "1..*" ПозиціяЗамовлення', 'Замовлення "1" *-- "0..*" ПозиціяЗамовлення')),
-    ("М8", "кратність композита 1..* (Продавець — Товар)",
+    ("M8", "composite multiplicity 1..*",
      lambda t: t.replace('Продавець "1" *-- "0..*" Товар', 'Продавець "1..*" *-- "0..*" Товар')),
-    ("М9", "асоціація без назви (Замовлення — Доставка)",
+    ("M9", "association without a name",
      lambda t: t.replace('Доставка : доставляється >', 'Доставка')),
-    ("М10", "синонім замість терміна: клас Водій замість Курʼєр", lambda t: t.replace("Курʼєр", "Водій")),
+    ("M10", "synonym Driver instead of Courier", lambda t: t.replace("Курʼєр", "Водій")),
 ]
 
 
@@ -52,7 +52,7 @@ def counts(path):
                                                           len([l for l in a.stdout.splitlines() if "A" in l[:8]]))
     g = subprocess.run([sys.executable, str(ROOT / "tools/model_grounding.py"), str(path)] + TEXTS,
                        capture_output=True, text=True, encoding="utf-8")
-    m = re.search(r"Г1 — (\d+), Г2 — (\d+), Г3 — (\d+)", g.stdout)
+    m = re.search(r"G1 — (\d+), G2 — (\d+), G3 — (\d+)", g.stdout)
     return na, tuple(int(x) for x in m.groups()), a.stdout
 
 
@@ -60,8 +60,8 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     OUT.mkdir(exist_ok=True)
     base_a, base_g, _ = counts(SRC)
-    print(f"Еталон domain_v2.puml: А1–А5 — {base_a}; Г1/Г2/Г3 — {base_g}")
-    print(f"{'мутант':<5} {'помилка':<52} {'А1–А5':>6} {'Г1':>3} {'Г2':>3} {'Г3':>3}  виявлено")
+    print(f"Reference domain_v2.puml: A1–A5 — {base_a}; G1/G2/G3 — {base_g}")
+    print(f"{'mutant':<6} {'error':<40} {'A':>3} {'G1':>3} {'G2':>3} {'G3':>3}  detected by")
     src = SRC.read_text(encoding="utf-8")
     found = 0
     for code, name, f in MUT:
@@ -72,14 +72,14 @@ def main():
         na, g, out = counts(p)
         by = []
         if na > base_a:
-            by.append("структура")
+            by.append("structure")
         if g[0] > base_g[0] or g[1] > base_g[1]:
-            by.append("обґрунтованість")
+            by.append("grounding")
         if g[2] > base_g[2]:
-            by.append("пропуск зв'язку")
+            by.append("missing link")
         found += bool(by)
-        print(f"{code:<5} {name:<52} {na:>6} {g[0]:>3} {g[1]:>3} {g[2]:>3}  {', '.join(by) or 'НІ'}")
-    print(f"Виявлено мутантів: {found} з {len(MUT)}")
+        print(f"{code:<6} {name:<40} {na:>3} {g[0]:>3} {g[1]:>3} {g[2]:>3}  {', '.join(by) or 'NO'}")
+    print(f"Mutants detected: {found} of {len(MUT)}")
 
 
 if __name__ == "__main__":

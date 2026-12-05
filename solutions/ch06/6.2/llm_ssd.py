@@ -73,8 +73,8 @@ def blocks(text):
 def check(folder, ssd, contracts, scenarios):
     args = [sys.executable, "-I", ROOT / "tools/ssd_check.py", "--model", folder / "domain_v5.puml",
             "--sm", P54 / "order_states_v5.puml", "--ocl", folder / "delivery_v3.ocl",
-            "--uc", ROOT / "chapters/ch04/code/p43/uc_v3_client.puml",
-            ROOT / "chapters/ch04/code/p43/uc_v3_seller_courier.puml", "--specs", P54 / "uc_specs_v3.md",
+            "--uc", ROOT / "chapters/ch04/code/p43-uk/uc_v3_client.puml",
+            ROOT / "chapters/ch04/code/p43-uk/uc_v3_seller_courier.puml", "--specs", P54 / "uc_specs_v3.md",
             "--contracts", contracts, "--ssd", *ssd, "--json", folder / "report.json"]
     if scenarios:
         args += ["--scenario", *scenarios]

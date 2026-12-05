@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-P43, P54 = ROOT / "chapters/ch04/code/p43", ROOT / "chapters/ch05/code/p54"
+P43, P54 = ROOT / "chapters/ch04/code/p43-uk", ROOT / "chapters/ch05/code/p54"
 OUT = HERE / "cart"
 OUT.mkdir(exist_ok=True)
 sys.stdout.reconfigure(encoding="utf-8")

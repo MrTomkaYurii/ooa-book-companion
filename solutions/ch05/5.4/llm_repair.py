@@ -27,7 +27,7 @@ PROMPT = f"""У моделях платформи замовлення та до
 {clean(ROOT / "chapters/ch05/code/p51/domain_v3.puml")}
 
 == Автомат станів замовлення
-{clean(ROOT / "chapters/ch04/code/p43/order_states_v4.puml")}"""
+{clean(ROOT / "chapters/ch04/code/p43-uk/order_states_v4.puml")}"""
 
 for seed in (1, 2, 3):
     rec = ask(HERE, f"repair_s{seed}", PROMPT, seed=seed, num_predict=2500)

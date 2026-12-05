@@ -74,7 +74,7 @@ SCEN += [HERE / "с7_скасування_неоплаченого.json", HERE /
 def run(label, spec_file, changed):
     args = [sys.executable, "-I", ROOT / "tools/ssd_check.py", "--model", P62 / "domain_v5.puml", "--sm",
             ROOT / "chapters/ch05/code/p54/order_states_v5.puml", "--ocl", P62 / "delivery_v3.ocl", "--uc",
-            ROOT / "chapters/ch04/code/p43/uc_v3_client.puml", ROOT / "chapters/ch04/code/p43/uc_v3_seller_courier.puml",
+            ROOT / "chapters/ch04/code/p43-uk/uc_v3_client.puml", ROOT / "chapters/ch04/code/p43-uk/uc_v3_seller_courier.puml",
             "--specs", spec_file, "--contracts", P62 / "contracts_v2.ct", "--ssd", *OTHER, *changed, "--scenario", *SCEN]
     out = subprocess.run([str(a) for a in args], capture_output=True, encoding="utf-8").stdout
     tail = out[out.rindex("Зауваження:"):] if "Зауваження:" in out else "\n".join(out.splitlines()[-3:])

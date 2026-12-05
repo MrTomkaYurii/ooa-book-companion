@@ -23,7 +23,7 @@ from check_domain_model import check, parse  # noqa: E402
 from llm import ask, code_block  # noqa: E402
 from model_diff import ATTR_RE, bounds  # noqa: E402
 
-P43 = ROOT / "chapters/ch04/code/p43"
+P43 = ROOT / "chapters/ch04/code/p43-uk"
 GOLD = ROOT / "chapters/ch02/code/frozen-uk/domain_v2.puml"
 GLOSSARY = ROOT / "chapters/ch05/glossary_delivery_platform.csv"
 TEXTS = [P43 / "requirements_v4.json", P43 / "uc_specs_v2.md", P43 / "stories_v2.feature"]
@@ -53,7 +53,7 @@ BASE = f"""РОЛЬ: Ти — аналітик, що будує модель п�
 def oracles(path):
     a = subprocess.run([sys.executable, str(ROOT / "tools/frozen-uk/check_domain_model.py"), str(path)], capture_output=True,
                        encoding="utf-8").stdout
-    g = subprocess.run([sys.executable, str(ROOT / "tools/model_grounding.py"), str(path), *map(str, TEXTS),
+    g = subprocess.run([sys.executable, str(ROOT / "tools/model_grounding_uk.py"), str(path), *map(str, TEXTS),
                         "--glossary", str(GLOSSARY)], capture_output=True, encoding="utf-8").stdout
     structural = len(check(path)[2])
     m = re.search(r"Г1 — (\d+), Г2 — (\d+), Г3 — (\d+)", g)
