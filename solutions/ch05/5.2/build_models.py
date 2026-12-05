@@ -1,4 +1,4 @@
-"""Завдання 5.2-1 і 5.2-2. Похідні моделі від рис. 5.7 (chapters/ch05/figures/fig5_1_domain_model.puml)."""
+"""Exercises 5.2-1 and 5.2-2. Models derived from fig. 5.7 (chapters/ch05/figures/fig5_1_domain_model.puml)."""
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -11,33 +11,33 @@ def sub(text, old, new):
     return text.replace(old, new)
 
 
-m1 = sub(src, "  спосіб : СпосібОплати\n}", "  спосіб : СпосібОплати\n  вид : ВидПлатежу\n  результат : РезультатПлатежу\n}")
-m1 = sub(m1, "enum СпосібОплати <<enumeration>> {", "enum ВидПлатежу <<enumeration>> {\n  оплата\n  повернення\n}\n"
-         "enum РезультатПлатежу <<enumeration>> {\n  очікується\n  успішний\n  відхилений\n}\n"
-         "enum СпосібОплати <<enumeration>> {")
-m1 = sub(m1, "Замовлення \"1\" -- \"0..*\" Платіж : оплачується >\n",
-         "Замовлення \"1\" -- \"0..*\" Платіж : оплачується >\n")
+m1 = sub(src, "  method : PaymentMethod\n}", "  method : PaymentMethod\n  kind : PaymentKind\n  result : PaymentResult\n}")
+m1 = sub(m1, "enum PaymentMethod <<enumeration>> {", "enum PaymentKind <<enumeration>> {\n  payment\n  refund\n}\n"
+         "enum PaymentResult <<enumeration>> {\n  pending\n  successful\n  declined\n}\n"
+         "enum PaymentMethod <<enumeration>> {")
+m1 = sub(m1, "Order \"1\" -- \"0..*\" Payment : is paid by >\n",
+         "Order \"1\" -- \"0..*\" Payment : is paid by >\n")
 (HERE / "domain_payment.puml").write_text(m1, encoding="utf-8", newline="\n")
 
-m2 = sub(m1, "class Курʼєр {", """class Відгук {
-  оцінка : Integer
-  текст : String [0..1]
-  створено : ДатаЧас
+m2 = sub(m1, "class Courier {", """class Review {
+rating : Integer
+text : String [0..1]
+created : DateTime
 }
-class Промокод {
-  код : String
-  знижкаВідсотків : Integer
-  дійснийДо : ДатаЧас
-  лімітЗастосувань : Integer
+class PromoCode {
+code : String
+discountPercent : Integer
+validUntil : DateTime
+usageLimit : Integer
 }
-class ЗастосуванняПромокоду {
-  сумаЗнижки : Гроші
+class PromoApplication {
+discountAmount : Money
 }
-class Курʼєр {""")
-m2 = sub(m2, "Доставка \"0..*\" -- \"0..1\" Курʼєр : виконується >\n",
-         "Доставка \"0..*\" -- \"0..1\" Курʼєр : виконується >\n"
-         "Клієнт \"1\" -- \"0..*\" Відгук : пише >\n"
-         "Замовлення \"1\" -- \"0..1\" Відгук : оцінюється >\n"
-         "Замовлення \"1\" *-- \"0..1\" ЗастосуванняПромокоду : враховує >\n"
-         "ЗастосуванняПромокоду \"0..*\" -- \"1\" Промокод : використовує >\n")
+class Courier {""")
+m2 = sub(m2, "Delivery \"0..*\" -- \"0..1\" Courier : is performed by >\n",
+         "Delivery \"0..*\" -- \"0..1\" Courier : is performed by >\n"
+         "Customer \"1\" -- \"0..*\" Review : writes >\n"
+         "Order \"1\" -- \"0..1\" Review : is rated by >\n"
+         "Order \"1\" *-- \"0..1\" PromoApplication : takes into account >\n"
+         "PromoApplication \"0..*\" -- \"1\" PromoCode : uses >\n")
 (HERE / "domain_reviews.puml").write_text(m2, encoding="utf-8", newline="\n")

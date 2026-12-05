@@ -1,11 +1,11 @@
-"""Завдання 5.2-6. check_domain_model.py + перевірка Н100: ієрархії, підкласи яких не мають власних ознак.
+"""Exercise 5.2-6. check_domain_model.py + check W100: hierarchies whose subclasses have no features of their own.
 
-  python solutions/ch05/5.2/check_hierarchy.py <модель.puml> [...]
+  python solutions/ch05/5.2/check_hierarchy.py <model.puml> [...]
 
-Для кожного узагальнення (надклас <|-- підклас) підклас перевіряється: чи є власні атрибути або асоціації.
-  «порожній»        — ні атрибутів, ні асоціацій;
-  «порожня ієрархія» — порожні ВСІ підкласи надкласу: ймовірно, перелічення, змодельоване спадкуванням.
-Це попередження для рецензента: підклас законно може відрізнятися лише обмеженнями чи станом.
+For every generalisation (superclass <|-- subclass) the subclass is checked for own attributes or associations.
+  "empty"            — no attributes, no associations;
+  "empty hierarchy"  — ALL subclasses of a superclass are empty: probably an enumeration modelled by inheritance.
+This is a warning for the reviewer: a subclass may legitimately differ only by constraints or state.
 """
 import re
 import sys
@@ -35,9 +35,9 @@ def hierarchy(path):
         empty = [k for k in kids if not members.get(k) and k not in children
                  and not any(k in (a[0], a[4]) for a in assocs)]
         if empty and len(empty) == len(kids):
-            findings.append(f"[Н100] порожня ієрархія «{parent}» ← {', '.join(kids)}: ймовірно, перелічення")
+            findings.append(f"[W100] empty hierarchy «{parent}» ← {', '.join(kids)}: probably an enumeration")
         else:
-            findings += [f"[Н100] підклас «{k}» надкласу «{parent}» без власних атрибутів і асоціацій" for k in empty]
+            findings += [f"[W100] subclass «{k}» of «{parent}» has no attributes or associations of its own" for k in empty]
     return sum(map(len, children.values())), findings
 
 
@@ -46,6 +46,6 @@ if __name__ == "__main__":
     for path in sys.argv[1:]:
         classes, assocs, problems = check(path)
         generalizations, findings = hierarchy(path)
-        print(f"{Path(path).name}: А1–А5 — {len(problems)}; узагальнень {generalizations}; Н100 — {len(findings)}")
+        print(f"{Path(path).name}: A1–A5 — {len(problems)}; generalisations {generalizations}; W100 — {len(findings)}")
         for f in findings:
             print("   " + f)

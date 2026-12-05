@@ -1,4 +1,8 @@
-"""Завдання 5.2-4, друга оцінка тих самих відповідей: синтаксис і поблажливе зіставлення.
+"""Exercise 5.2-4. A second, lenient evaluation of the same answers.
+
+FOR UKRAINIAN TEXT: the experiment was run for a Ukrainian description, so the inputs, matching rules and output stay Ukrainian.
+
+Завдання 5.2-4, друга оцінка тих самих відповідей: синтаксис і поблажливе зіставлення.
 
   python solutions/ch05/5.2/llm_two_ways_relaxed.py
 

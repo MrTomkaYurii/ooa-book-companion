@@ -1,17 +1,17 @@
 @startuml legit
-' Законний підклас без власних ознак: відрізняється лише обмеженням (OCL), а інший має атрибут
-class Товар {
-  назва : String
-  ціна : Гроші
+' A legitimate subclass without features of its own: it differs only by a constraint (OCL), the other has an attribute
+class Product {
+  name : String
+  price : Money
 }
-class Страва {
-  вага : Integer
+class Dish {
+  weight : Integer
 }
-class АлкогольнийНапій
-class Гроші <<dataType>> {
-  сума : Real
+class AlcoholicDrink
+class Money <<dataType>> {
+  amount : Real
 }
-Товар <|-- Страва
-Товар <|-- АлкогольнийНапій
-' inv: продається лише повнолітнім — правило належить саме підкласу
+Product <|-- Dish
+Product <|-- AlcoholicDrink
+' inv: sold only to adults — the rule belongs to the subclass
 @enduml

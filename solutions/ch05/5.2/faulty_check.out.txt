@@ -1,21 +1,21 @@
-Модель: chapters/ch05/figures/fig5_4_llm_errors.puml
-Класифікаторів: 7; асоціацій і зв'язків: 4
-Виявлено порушень: 18
-  [А1] БазаДаних ..> Замовлення: залежність — елемент проєктної моделі
-  [А1] БазаДаних: операція «+зберегти(з : Замовлення)» на рівні аналізу
-  [А1] Замовлення --> Платіж: навігована асоціація
-  [А1] Замовлення: операція «+getTotal() : Real» на рівні аналізу
-  [А1] Замовлення: позначка видимості в «+клієнт : Клієнт»
-  [А1] Замовлення: позначка видимості в «+клієнтId : String»
-  [А1] Замовлення: позначка видимості в «+номер : String»
-  [А1] Замовлення: позначка видимості в «+статус : String»
-  [А1] Клієнт: позначка видимості в «+імʼя : String»
-  [А1] Платіж: позначка видимості в «+сума : Real»
-  [А1] Товар: позначка видимості в «+назва : String»
-  [А1] Товар: позначка видимості в «+ціна : Real»
-  [А2] Замовлення.клієнт: тип «Клієнт» — клас моделі (дублює асоціацію)
-  [А2] Замовлення.клієнтId: зовнішній ключ замість асоціації
-  [А4] Клієнт *-- Замовлення: кратність композита «0..*» > 1
-  [А5] Замовлення — Платіж: асоціація без назви
-  [А5] Замовлення — Платіж: не вказано кратність на одному з кінців
-  [А5] Замовлення — Товар: асоціація без назви
+Model: chapters/ch05/figures/fig5_4_llm_errors.puml
+Classifiers: 7; associations and links: 4
+Violations found: 18
+  [A1] Customer: visibility mark in '+name : String'
+  [A1] Database ..> Order: a dependency is a design model element
+  [A1] Database: operation '+save(o : Order)' at the analysis level
+  [A1] Order --> Payment: navigable association
+  [A1] Order: operation '+getTotal() : Real' at the analysis level
+  [A1] Order: visibility mark in '+customer : Customer'
+  [A1] Order: visibility mark in '+customerId : String'
+  [A1] Order: visibility mark in '+number : String'
+  [A1] Order: visibility mark in '+status : String'
+  [A1] Payment: visibility mark in '+total : Real'
+  [A1] Product: visibility mark in '+price : Real'
+  [A1] Product: visibility mark in '+title : String'
+  [A2] Order.customer: type 'Customer' is a model class (duplicates an association)
+  [A2] Order.customerId: foreign key instead of an association
+  [A4] Customer *-- Order: composite multiplicity '0..*' > 1
+  [A5] Order — Payment: association without a name
+  [A5] Order — Payment: multiplicity missing at one end
+  [A5] Order — Product: association without a name

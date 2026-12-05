@@ -1,44 +1,44 @@
 @startuml pickup_objects
-' Завдання 5.2-3. Самовивіз і дві спроби оплати (перша невдала); модель domain_payment.puml
+' Exercise 5.2-3. Pickup and two payment attempts (the first one fails); model domain_payment.puml
 skinparam monochrome true
 skinparam defaultFontName "Arial"
-object "клієнт : Клієнт" as c {
-  імʼя = "Олена"
+object "customer : Customer" as c {
+  name = "Olena"
 }
-object "з17 : Замовлення" as o {
-  номер = "17"
-  статус = оплачено
-  /сума = 300 грн
+object "o17 : Order" as o {
+  number = "17"
+  status = paid
+  /total = UAH 300
 }
-object "п1 : ПозиціяЗамовлення" as p {
-  кількість = 2
-  ціна = 150 грн
+object "i1 : OrderItem" as p {
+  qty = 2
+  price = UAH 150
 }
-object "піцерія : Продавець" as s {
-  адреса = "вул. Прикладна, 1"
+object "pizzeria : Merchant" as s {
+  address = "1 Sample St."
 }
-object "піца : Товар" as g
-object "пл1 : Платіж" as a1 {
-  сума = 300 грн
-  вид = оплата
-  результат = відхилений
-  спосіб = картка
+object "pizza : Product" as g
+object "pay1 : Payment" as a1 {
+  amount = UAH 300
+  kind = payment
+  result = declined
+  method = card
 }
-object "пл2 : Платіж" as a2 {
-  сума = 300 грн
-  вид = оплата
-  результат = успішний
-  спосіб = картка
+object "pay2 : Payment" as a2 {
+  amount = UAH 300
+  kind = payment
+  result = successful
+  method = card
 }
-c -- o : оформлює
-o -- s : розміщене в
-o *-- p : містить
-p -- g : стосується
-s *-- g : пропонує
-o -- a1 : оплачується
-o -- a2 : оплачується
+c -- o : places
+o -- s : placed at
+o *-- p : contains
+p -- g : refers to
+s *-- g : offers
+o -- a1 : is paid by
+o -- a2 : is paid by
 note bottom of o
-  Обʼєкта Доставка немає. Модель не дозволяє відрізнити самовивіз
-  від замовлення, доставку якого ще не створено.
+  There is no Delivery object. The model cannot tell pickup
+  from an order whose delivery has not been created yet.
 end note
 @enduml

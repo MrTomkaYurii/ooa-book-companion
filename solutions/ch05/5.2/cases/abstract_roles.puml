@@ -1,11 +1,11 @@
 @startuml roles
-class Спосіб {
-  назва : String
+class Method {
+  name : String
 }
-class Картка
-class Гаманець
-class Готівка
-Спосіб <|-- Картка
-Спосіб <|-- Гаманець
-Спосіб <|-- Готівка
+class Card
+class Wallet
+class Cash
+Method <|-- Card
+Method <|-- Wallet
+Method <|-- Cash
 @enduml
