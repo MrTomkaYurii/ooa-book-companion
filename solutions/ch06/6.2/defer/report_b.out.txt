@@ -1,18 +1,18 @@
-Модель: domain_b.puml (12 класів, 8 асоціацій, ролей 16); автомат: order_states_v5.puml (15 переходів); інваріантів OCL: 9, похідних: 1
-Контракти: contracts_b.ct — 13 операцій; SSD: 6; сценаріїв: 1
+Model: domain_b.puml (12 classes, 8 associations, 16 roles); state machine: order_states_v5.puml (15 transitions); OCL invariants: 9, derived: 1
+Contracts: contracts_b.ct — 13 operations; SSDs: 6; scenarios: 1
 
-Сценарій с10б_ранній_курʼєр_відмова.json: с10б_ранній_курʼєр_відмова
-  крок | операція | pre | ефект | post | інваріанти | автомат
-   1 | оформитиЗамовлення | істинна | +4 обʼєкт., звʼязків 3→10 | істинні | так | [*]→створено
-   2 | оплатитиЗамовлення | істинна | +0 обʼєкт., звʼязків 10→10 | без змін | так | —
-   3 | платіжПідтверджено | істинна | +1 обʼєкт., звʼязків 10→11 | істинні | так | створено→оплачено
-   4 | прийнятиЗамовлення | істинна | +0 обʼєкт., звʼязків 11→11 | істинні | так | оплачено→готується
-   5 | прийнятиПризначення | істинна | +0 обʼєкт., звʼязків 11→12 | істинні | так | —
-   6 | забратиЗамовлення | хибна: П1_готово |  |  |  | 
-   7 | позначитиГотовим | істинна | +0 обʼєкт., звʼязків 12→12 | істинні | так | готується→готово
-   8 | забратиЗамовлення | істинна | +0 обʼєкт., звʼязків 12→12 | істинні | так | готово→переданоКурʼєру
-   9 | підтвердитиДоставку | істинна | +0 обʼєкт., звʼязків 12→12 | істинні | так | переданоКурʼєру→доставлено
+Scenario s10b_early_courier_reject.json: s10b_early_courier_reject
+  step | operation | pre | effect | post | invariants | state machine
+   1 | placeOrder | true | +4 objects, links 3→10 | true | yes | [*]→created
+   2 | payOrder | true | +0 objects, links 10→10 | no changes | yes | —
+   3 | paymentConfirmed | true | +1 objects, links 10→11 | true | yes | created→paid
+   4 | acceptOrder | true | +0 objects, links 11→11 | true | yes | paid→preparing
+   5 | acceptAssignment | true | +0 objects, links 11→12 | true | yes | —
+   6 | pickUpOrder | false: R1_ready |  |  |  | 
+   7 | markReady | true | +0 objects, links 12→12 | true | yes | preparing→ready
+   8 | pickUpOrder | true | +0 objects, links 12→12 | true | yes | ready→handedToCourier
+   9 | confirmDelivery | true | +0 objects, links 12→12 | true | yes | handedToCourier→delivered
 
-Зауваження:
+Findings:
 
-Підсумок: помилок 0, попереджень 0; за правилами: немає
+Summary: errors 0, warnings 0; by rule: none

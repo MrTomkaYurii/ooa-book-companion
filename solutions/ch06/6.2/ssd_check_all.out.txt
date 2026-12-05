@@ -1,71 +1,71 @@
-Модель: domain_v5.puml (12 класів, 8 асоціацій, ролей 16); автомат: order_states_v5.puml (15 переходів); інваріантів OCL: 9, похідних: 1
-Контракти: contracts_v2.ct — 13 операцій; SSD: 6; сценаріїв: 8
+Model: domain_v5.puml (12 classes, 8 associations, 16 roles); state machine: order_states_v5.puml (15 transitions); OCL invariants: 9, derived: 1
+Contracts: contracts_v2.ct — 13 operations; SSDs: 6; scenarios: 8
 
-Сценарій с1_картка.json: Основний потік: UC1 → UC2 → UC6/UC3 → UC7 → UC8 → UC4, оплата карткою
-  крок | операція | pre | ефект | post | інваріанти | автомат
-   1 | оформитиЗамовлення | істинна | +4 обʼєкт., звʼязків 3→10 | істинні | так | [*]→створено
-   2 | оплатитиЗамовлення | істинна | +0 обʼєкт., звʼязків 10→10 | без змін | так | —
-   3 | платіжПідтверджено | істинна | +1 обʼєкт., звʼязків 10→11 | істинні | так | створено→оплачено
-   4 | прийнятиЗамовлення | істинна | +0 обʼєкт., звʼязків 11→11 | істинні | так | оплачено→готується
-   5 | прийнятиПризначення | істинна | +0 обʼєкт., звʼязків 11→12 | істинні | так | —
-   6 | позначитиГотовим | істинна | +0 обʼєкт., звʼязків 12→12 | істинні | так | готується→готово
-   7 | забратиЗамовлення | істинна | +0 обʼєкт., звʼязків 12→12 | істинні | так | готово→переданоКурʼєру
-   8 | підтвердитиДоставку | істинна | +0 обʼєкт., звʼязків 12→12 | істинні | так | переданоКурʼєру→доставлено
+Scenario s1_card.json: Main flow: UC1 → UC2 → UC6/UC3 → UC7 → UC8 → UC4, card payment
+  step | operation | pre | effect | post | invariants | state machine
+   1 | placeOrder | true | +4 objects, links 3→10 | true | yes | [*]→created
+   2 | payOrder | true | +0 objects, links 10→10 | no changes | yes | —
+   3 | paymentConfirmed | true | +1 objects, links 10→11 | true | yes | created→paid
+   4 | acceptOrder | true | +0 objects, links 11→11 | true | yes | paid→preparing
+   5 | acceptAssignment | true | +0 objects, links 11→12 | true | yes | —
+   6 | markReady | true | +0 objects, links 12→12 | true | yes | preparing→ready
+   7 | pickUpOrder | true | +0 objects, links 12→12 | true | yes | ready→handedToCourier
+   8 | confirmDelivery | true | +0 objects, links 12→12 | true | yes | handedToCourier→delivered
 
-Сценарій с2_готівка.json: Оплата готівкою: UC1 → UC6/UC3 → UC7 → UC8 → UC4 (5а)
-  крок | операція | pre | ефект | post | інваріанти | автомат
-   1 | оформитиЗамовлення | істинна | +4 обʼєкт., звʼязків 3→10 | істинні | так | [*]→створено
-   2 | прийнятиЗамовлення | істинна | +0 обʼєкт., звʼязків 10→10 | істинні | так | створено→готується
-   3 | прийнятиПризначення | істинна | +0 обʼєкт., звʼязків 10→11 | істинні | так | —
-   4 | позначитиГотовим | істинна | +0 обʼєкт., звʼязків 11→11 | істинні | так | готується→готово
-   5 | забратиЗамовлення | істинна | +0 обʼєкт., звʼязків 11→11 | істинні | так | готово→переданоКурʼєру
-   6 | підтвердитиДоставку | істинна | +1 обʼєкт., звʼязків 11→12 | істинні | так | переданоКурʼєру→доставлено
+Scenario s2_cash.json: Cash payment: UC1 → UC6/UC3 → UC7 → UC8 → UC4 (5a)
+  step | operation | pre | effect | post | invariants | state machine
+   1 | placeOrder | true | +4 objects, links 3→10 | true | yes | [*]→created
+   2 | acceptOrder | true | +0 objects, links 10→10 | true | yes | created→preparing
+   3 | acceptAssignment | true | +0 objects, links 10→11 | true | yes | —
+   4 | markReady | true | +0 objects, links 11→11 | true | yes | preparing→ready
+   5 | pickUpOrder | true | +0 objects, links 11→11 | true | yes | ready→handedToCourier
+   6 | confirmDelivery | true | +1 objects, links 11→12 | true | yes | handedToCourier→delivered
 
-Сценарій с3_мінсума.json: UC1, розширення 4а: сума 90 < мінімальної 200
-  крок | операція | pre | ефект | post | інваріанти | автомат
-   1 | оформитиЗамовлення | хибна: П4_мінімальнаСума |  |  |  | 
+Scenario s3_minorder.json: UC1, extension 4a: amount 90 < minimum 200
+  step | operation | pre | effect | post | invariants | state machine
+   1 | placeOrder | false: R4_minOrder |  |  |  | 
 
-Сценарій с4_таймаут.json: UC2, розширення 3а і *а: відмова провайдера, тайм-аут 15 хв
-  крок | операція | pre | ефект | post | інваріанти | автомат
-   1 | оформитиЗамовлення | істинна | +4 обʼєкт., звʼязків 3→10 | істинні | так | [*]→створено
-   2 | оплатитиЗамовлення | істинна | +0 обʼєкт., звʼязків 10→10 | без змін | так | —
-   3 | платіжВідхилено | істинна | +0 обʼєкт., звʼязків 10→10 | без змін | так | —
-   4 | скасуватиНеоплачене | істинна | +0 обʼєкт., звʼязків 10→10 | істинні | так | створено→скасовано
+Scenario s4_timeout.json: UC2, extensions 3a and *a: the provider declines, 15 min time-out
+  step | operation | pre | effect | post | invariants | state machine
+   1 | placeOrder | true | +4 objects, links 3→10 | true | yes | [*]→created
+   2 | payOrder | true | +0 objects, links 10→10 | no changes | yes | —
+   3 | paymentDeclined | true | +0 objects, links 10→10 | no changes | yes | —
+   4 | cancelUnpaid | true | +0 objects, links 10→10 | true | yes | created→cancelled
 
-Сценарій с5_скасування.json: UC5: скасування клієнтом після оплати (UC13 — повернення коштів)
-  крок | операція | pre | ефект | post | інваріанти | автомат
-   1 | оформитиЗамовлення | істинна | +4 обʼєкт., звʼязків 3→10 | істинні | так | [*]→створено
-   2 | оплатитиЗамовлення | істинна | +0 обʼєкт., звʼязків 10→10 | без змін | так | —
-   3 | платіжПідтверджено | істинна | +1 обʼєкт., звʼязків 10→11 | істинні | так | створено→оплачено
-   4 | скасуватиЗамовлення | істинна | +1 обʼєкт., звʼязків 11→12 | істинні | так | оплачено→скасовано
+Scenario s5_cancel.json: UC5: cancellation by the customer after payment (UC13 — refund)
+  step | operation | pre | effect | post | invariants | state machine
+   1 | placeOrder | true | +4 objects, links 3→10 | true | yes | [*]→created
+   2 | payOrder | true | +0 objects, links 10→10 | no changes | yes | —
+   3 | paymentConfirmed | true | +1 objects, links 10→11 | true | yes | created→paid
+   4 | cancelOrder | true | +1 objects, links 11→12 | true | yes | paid→cancelled
 
-Сценарій с6_оператор.json: UC5, розширення 2а і 2б: замовлення готується, скасування оператором
-  крок | операція | pre | ефект | post | інваріанти | автомат
-   1 | оформитиЗамовлення | істинна | +4 обʼєкт., звʼязків 3→10 | істинні | так | [*]→створено
-   2 | оплатитиЗамовлення | істинна | +0 обʼєкт., звʼязків 10→10 | без змін | так | —
-   3 | платіжПідтверджено | істинна | +1 обʼєкт., звʼязків 10→11 | істинні | так | створено→оплачено
-   4 | прийнятиЗамовлення | істинна | +0 обʼєкт., звʼязків 11→11 | істинні | так | оплачено→готується
-   5 | прийнятиПризначення | істинна | +0 обʼєкт., звʼязків 11→12 | істинні | так | —
-   6 | скасуватиЗамовлення | хибна: П1_клієнтМожеСкасувати |  |  |  | 
-   7 | скасуватиОператором | істинна | +1 обʼєкт., звʼязків 12→12 | істинні | так | готується→скасовано
+Scenario s6_operator.json: UC5, extensions 2a and 2b: order preparing, cancellation by operator
+  step | operation | pre | effect | post | invariants | state machine
+   1 | placeOrder | true | +4 objects, links 3→10 | true | yes | [*]→created
+   2 | payOrder | true | +0 objects, links 10→10 | no changes | yes | —
+   3 | paymentConfirmed | true | +1 objects, links 10→11 | true | yes | created→paid
+   4 | acceptOrder | true | +0 objects, links 11→11 | true | yes | paid→preparing
+   5 | acceptAssignment | true | +0 objects, links 11→12 | true | yes | —
+   6 | cancelOrder | false: R1_customerMayCancel |  |  |  | 
+   7 | cancelByOperator | true | +1 objects, links 12→12 | true | yes | preparing→cancelled
 
-Сценарій с7_скасування_неоплаченого.json: UC5: клієнт скасовує неоплачене замовлення
-  крок | операція | pre | ефект | post | інваріанти | автомат
-   1 | оформитиЗамовлення | істинна | +4 обʼєкт., звʼязків 3→10 | істинні | так | [*]→створено
-   2 | скасуватиЗамовлення | істинна | +0 обʼєкт., звʼязків 10→10 | істинні | так | створено→скасовано
+Scenario s7_cancel_unpaid.json: UC5: the customer cancels an unpaid order
+  step | operation | pre | effect | post | invariants | state machine
+   1 | placeOrder | true | +4 objects, links 3→10 | true | yes | [*]→created
+   2 | cancelOrder | true | +0 objects, links 10→10 | true | yes | created→cancelled
 
-Сценарій с8_оператор_готово_готівка.json: UC5 2б: готівкове замовлення скасовує оператор у стані «готово»
-  крок | операція | pre | ефект | post | інваріанти | автомат
-   1 | оформитиЗамовлення | істинна | +4 обʼєкт., звʼязків 3→10 | істинні | так | [*]→створено
-   2 | прийнятиЗамовлення | істинна | +0 обʼєкт., звʼязків 10→10 | істинні | так | створено→готується
-   3 | прийнятиПризначення | істинна | +0 обʼєкт., звʼязків 10→11 | істинні | так | —
-   4 | позначитиГотовим | істинна | +0 обʼєкт., звʼязків 11→11 | істинні | так | готується→готово
-   5 | скасуватиЗамовлення | хибна: П1_клієнтМожеСкасувати |  |  |  | 
-   6 | скасуватиОператором | істинна | +0 обʼєкт., звʼязків 11→10 | істинні | так | готово→скасовано
+Scenario s8_operator_ready_cash.json: UC5 2b: the operator cancels a cash order in the ready state
+  step | operation | pre | effect | post | invariants | state machine
+   1 | placeOrder | true | +4 objects, links 3→10 | true | yes | [*]→created
+   2 | acceptOrder | true | +0 objects, links 10→10 | true | yes | created→preparing
+   3 | acceptAssignment | true | +0 objects, links 10→11 | true | yes | —
+   4 | markReady | true | +0 objects, links 11→11 | true | yes | preparing→ready
+   5 | cancelOrder | false: R1_customerMayCancel |  |  |  | 
+   6 | cancelByOperator | true | +0 objects, links 11→10 | true | yes | ready→cancelled
 
-Зауваження:
-  [СП10] ssd_uc3_6.puml:1 попередження: прецедент UC6 не має специфікації — розширення неможливо звірити
-  [СП10] ssd_uc7_8.puml:1 попередження: прецедент UC8 не має специфікації — розширення неможливо звірити
-  [СП11] с8_оператор_готово_готівка.json:4 помилка: послідовність позначитиГотовим не є допустимою трасою ssd_uc7_8.puml
+Findings:
+  [SQ10] ssd_uc3_6.puml:1 warning: use case UC6 has no specification — extensions cannot be verified
+  [SQ10] ssd_uc7_8.puml:1 warning: use case UC8 has no specification — extensions cannot be verified
+  [SQ11] s8_operator_ready_cash.json:4 error: the sequence markReady is not an admissible trace of ssd_uc7_8.puml
 
-Підсумок: помилок 1, попереджень 2; за правилами: СП10 — 2, СП11 — 1
+Summary: errors 1, warnings 2; by rule: SQ10 — 2, SQ11 — 1

@@ -1,10 +1,10 @@
-"""Завдання 6.2-4. Курʼєр підтверджує отримання раніше за готовність: два способи в контрактах.
+"""Exercise 6.2-4. The courier confirms the pickup before readiness: two ways in the contracts.
 
   python solutions/ch06/6.2/task4.py
 
-(а) ознака Доставка.курʼєрПідтвердив і умовні ефекти (забратиЗамовлення приймається в «готується»,
-    позначитиГотовим переводить одразу в «переданоКурʼєру»);
-(б) відмова: контракти не змінюються, курʼєр повторює підтвердження після готовності.
+(a) a flag Delivery.courierConfirmed and conditional effects (pickUpOrder is accepted in "preparing",
+    markReady moves straight to "handedToCourier");
+(b) rejection: contracts do not change, the courier repeats the confirmation after readiness.
 """
 import difflib
 import json
@@ -14,7 +14,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-P62 = ROOT / "chapters/ch06/code/p62-uk"
+P62 = ROOT / "chapters/ch06/code/p62"
 OUT = HERE / "defer"
 OUT.mkdir(exist_ok=True)
 sys.stdout.reconfigure(encoding="utf-8")
@@ -33,69 +33,69 @@ def write(name, text):
 contracts = (P62 / "contracts_v2.ct").read_text(encoding="utf-8")
 domain = (P62 / "domain_v5.puml").read_text(encoding="utf-8")
 
-# ---------- (а) ----------
-domain_a = sub(domain, "  фактичнийЧас : ДатаЧас [0..1]\n}", "  фактичнийЧас : ДатаЧас [0..1]\n  курʼєрПідтвердив : Boolean\n}")
-a = sub(contracts, "    встановити д.плановийЧас := черезХв(45)\n",
-        "    встановити д.плановийЧас := черезХв(45)\n    встановити д.курʼєрПідтвердив := false\n")
-a = sub(a, """    встановити замовлення.статус := СтатусЗамовлення::готово
-  post Q1_готово: замовлення.статус = СтатусЗамовлення::готово
-""", """    якщо замовлення.доставка.курʼєрПідтвердив:
-      встановити замовлення.статус := СтатусЗамовлення::переданоКурʼєру
-    якщо not замовлення.доставка.курʼєрПідтвердив:
-      встановити замовлення.статус := СтатусЗамовлення::готово
-  post Q1_готовоАбоПередано: if замовлення.доставка.курʼєрПідтвердив then замовлення.статус = СтатусЗамовлення::переданоКурʼєру else замовлення.статус = СтатусЗамовлення::готово endif
+# ---------- (a) ----------
+domain_a = sub(domain, "  actualTime : DateTime [0..1]\n}", "  actualTime : DateTime [0..1]\n  courierConfirmed : Boolean\n}")
+a = sub(contracts, "    set d.plannedTime := inMinutes(45)\n",
+        "    set d.plannedTime := inMinutes(45)\n    set d.courierConfirmed := false\n")
+a = sub(a, """    set order.status := OrderStatus::ready
+  post Q1_ready: order.status = OrderStatus::ready
+""", """    if order.delivery.courierConfirmed:
+      set order.status := OrderStatus::handedToCourier
+    if not order.delivery.courierConfirmed:
+      set order.status := OrderStatus::ready
+  post Q1_readyOrHandedOver: if order.delivery.courierConfirmed then order.status = OrderStatus::handedToCourier else order.status = OrderStatus::ready endif
 """)
-a = sub(a, """  pre П1_готово: замовлення.статус = СтатусЗамовлення::готово
-  pre П2_свійКурʼєр""", """  pre П1_готовоАбоГотується: замовлення.статус = СтатусЗамовлення::готово or замовлення.статус = СтатусЗамовлення::готується
-  pre П2_свійКурʼєр""")
-a = sub(a, """    встановити замовлення.статус := СтатусЗамовлення::переданоКурʼєру
-  post Q1_передано: замовлення.статус = СтатусЗамовлення::переданоКурʼєру
-""", """    нехай д := замовлення.доставка
-    якщо замовлення.статус = СтатусЗамовлення::готується:
-      встановити д.курʼєрПідтвердив := true
-    якщо замовлення.статус = СтатусЗамовлення::готово:
-      встановити замовлення.статус := СтатусЗамовлення::переданоКурʼєру
-  post Q1_переданоАбоВідкладено: if замовлення.статус@pre = СтатусЗамовлення::готово then замовлення.статус = СтатусЗамовлення::переданоКурʼєру else замовлення.доставка.курʼєрПідтвердив endif
+a = sub(a, """  pre R1_ready: order.status = OrderStatus::ready
+  pre R2_ownCourier""", """  pre R1_readyOrPreparing: order.status = OrderStatus::ready or order.status = OrderStatus::preparing
+  pre R2_ownCourier""")
+a = sub(a, """    set order.status := OrderStatus::handedToCourier
+  post Q1_handedOver: order.status = OrderStatus::handedToCourier
+""", """    let d := order.delivery
+    if order.status = OrderStatus::preparing:
+      set d.courierConfirmed := true
+    if order.status = OrderStatus::ready:
+      set order.status := OrderStatus::handedToCourier
+  post Q1_handedOverOrDeferred: if order.status@pre = OrderStatus::ready then order.status = OrderStatus::handedToCourier else order.delivery.courierConfirmed endif
 """)
 
-card = json.loads((P62 / "с1_картка.json").read_text(encoding="utf-8"))
-pickup = next(s for s in card["сегменти"] if s["ssd"] == "ssd_uc7_8.puml")
-ready_step, take = pickup["кроки"]
+card = json.loads((P62 / "s1_card.json").read_text(encoding="utf-8"))
+pickup = next(s for s in card["segments"] if s["ssd"] == "ssd_uc7_8.puml")
+ready_step, take = pickup["steps"]
 
 
 def scenario(name, steps):
     sc = json.loads(json.dumps(card))
-    at = next(i for i, s in enumerate(sc["сегменти"]) if s["ssd"] == "ssd_uc7_8.puml")
-    sc["сегменти"][at]["кроки"] = steps
-    sc["назва"] = name
+    at = next(i for i, s in enumerate(sc["segments"]) if s["ssd"] == "ssd_uc7_8.puml")
+    sc["segments"][at]["steps"] = steps
+    sc["title"] = name
     return write(name + ".json", json.dumps(sc, ensure_ascii=False, indent=1) + "\n")
 
 
 early = dict(take)
-refused = dict(take, очікування="відмова: П1_готово")
-sc_a = scenario("с10а_ранній_курʼєр_ознака", [early, ready_step])
-sc_b = scenario("с10б_ранній_курʼєр_відмова", [refused, ready_step, take])
+refused = dict(take, expected="rejected: R1_ready")
+sc_a = scenario("s10a_early_courier_flag", [early, ready_step])
+sc_b = scenario("s10b_early_courier_reject", [refused, ready_step, take])
 write("snapshot0.json", (P62 / "snapshot0.json").read_text(encoding="utf-8"))
 
 ssd = (HERE / "ssd_uc7_8.puml").read_text(encoding="utf-8")
-ssd = sub(ssd, "Пр -> С : позначитиГотовим(замовлення)\n",
-          "opt UC7.1а: курʼєр підтверджує раніше готовності\n  Кр -> С : забратиЗамовлення(замовлення, курʼєр, код)\nend\n"
-          "Пр -> С : позначитиГотовим(замовлення)\n")
+ssd = sub(ssd, "M -> S : markReady(order)\n",
+          "opt UC7.1a: courier confirms before readiness\n  Cr -> S : pickUpOrder(order, courier, code)\nend\n"
+          "M -> S : markReady(order)\n")
 write("ssd_uc7_8.puml", ssd)
 
 
 def check(model_text, contract_text, sc, tag):
     d, c = write(f"domain_{tag}.puml", model_text), write(f"contracts_{tag}.ct", contract_text)
     SSD = [P62 / f"ssd_uc{x}.puml" for x in ("1", "2", "4", "5")] + [HERE / "ssd_uc3_6.puml", OUT / "ssd_uc7_8.puml"]
-    args = [sys.executable, "-I", ROOT / "tools/ssd_check_uk.py", "--model", d, "--sm",
-            ROOT / "chapters/ch05/code/p54-uk/order_states_v5.puml", "--ocl", P62 / "delivery_v3.ocl", "--uc",
-            ROOT / "chapters/ch04/code/p43-uk/uc_v3_client.puml", ROOT / "chapters/ch04/code/p43-uk/uc_v3_seller_courier.puml",
+    args = [sys.executable, "-I", ROOT / "tools/ssd_check.py", "--model", d, "--sm",
+            ROOT / "chapters/ch05/code/p54/order_states_v5.puml", "--ocl", P62 / "delivery_v3.ocl", "--uc",
+            ROOT / "chapters/ch04/code/p43/uc_v3_client.puml", ROOT / "chapters/ch04/code/p43/uc_v3_seller_courier.puml",
             "--specs", HERE / "uc_specs_v4.md", "--contracts", c, "--ssd", *SSD, "--scenario", sc]
     out = subprocess.run([str(x) for x in args], capture_output=True, encoding="utf-8").stdout
     write(f"report_{tag}.out.txt", out.replace(str(ROOT), "."))
-    table = out[out.index("Сценарій с10"):out.index("Зауваження:")]
-    print("\n".join(x for x in table.splitlines() if any(k in x for k in ("Сценарій", "забрати", "Готовим"))))
-    print(out[out.index("Зауваження:"):].rstrip())
+    table = out[out.index("Scenario s10"):out.index("Findings:")]
+    print("\n".join(x for x in table.splitlines() if any(k in x for k in ("Scenario", "pickUp", "markReady"))))
+    print(out[out.index("Findings:"):].rstrip())
 
 
 def changed(old, new):
@@ -103,9 +103,9 @@ def changed(old, new):
                if l[:1] in "+-" and not l.startswith(("+++", "---")))
 
 
-print("===== (а) ознака й умовні ефекти")
+print("===== (a) a flag and conditional effects")
 check(domain_a, a, sc_a, "a")
-print(f"змінених рядків: модель {changed(domain, domain_a)}, контракти {changed(contracts, a)}")
-print("===== (б) відмова й повторне підтвердження")
+print(f"changed lines: model {changed(domain, domain_a)}, contracts {changed(contracts, a)}")
+print("===== (b) rejection and repeated confirmation")
 check(domain, contracts, sc_b, "b")
-print("змінених рядків: модель 0, контракти 0")
+print("changed lines: model 0, contracts 0")

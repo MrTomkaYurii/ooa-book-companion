@@ -1,0 +1,90 @@
+{
+ "snapshot": "snapshot0.json",
+ "clock": "2026-11-28T12:00",
+ "step_min": 5,
+ "title": "UC5 2b: the operator cancels a cash order in the ready state",
+ "segments": [
+  {
+   "ssd": "ssd_uc1.puml",
+   "steps": [
+    {
+     "op": "placeOrder",
+     "args": {
+      "customer": "@c1",
+      "merchant": "@pr1",
+      "items": [
+       {
+        "product": "@prod1",
+        "qty": 1
+       },
+       {
+        "product": "@prod2",
+        "qty": 1
+       }
+      ],
+      "address": {
+       "city": "Kyiv",
+       "street": "Sichovykh Striltsiv",
+       "building": "21"
+      },
+      "paymentMethod": "PaymentMethod::cash"
+     },
+     "as": "o1",
+     "expected": "success"
+    }
+   ]
+  },
+  {
+   "ssd": "ssd_uc3_6.puml",
+   "steps": [
+    {
+     "op": "acceptOrder",
+     "args": {
+      "order": "@o1"
+     },
+     "expected": "success"
+    },
+    {
+     "op": "acceptAssignment",
+     "args": {
+      "order": "@o1",
+      "courier": "@cr1"
+     },
+     "expected": "success"
+    }
+   ]
+  },
+  {
+   "ssd": "ssd_uc7_8.puml",
+   "steps": [
+    {
+     "op": "markReady",
+     "args": {
+      "order": "@o1"
+     },
+     "expected": "success"
+    }
+   ]
+  },
+  {
+   "ssd": "ssd_uc5.puml",
+   "steps": [
+    {
+     "op": "cancelOrder",
+     "args": {
+      "order": "@o1"
+     },
+     "expected": "rejected: R1_customerMayCancel"
+    },
+    {
+     "op": "cancelByOperator",
+     "args": {
+      "order": "@o1",
+      "reason": "the merchant cannot hand over the order"
+     },
+     "expected": "success"
+    }
+   ]
+  }
+ ]
+}

@@ -1,20 +1,20 @@
-===== (а) ознака й умовні ефекти
-Сценарій с10а_ранній_курʼєр_ознака.json: с10а_ранній_курʼєр_ознака
-   6 | забратиЗамовлення | істинна | +0 обʼєкт., звʼязків 12→12 | істинні | так | —
-   7 | позначитиГотовим | істинна | +0 обʼєкт., звʼязків 12→12 | істинні | так | готується→переданоКурʼєру
-Зауваження:
-  [КО4] contracts_a.ct:147 помилка: позначитиГотовим: автомат не має переходу за подією «продавецьПозначивГотовим» у стан «переданоКурʼєру» (є: готово)
-  [КО4] contracts_a.ct:153 помилка: забратиЗамовлення: передумова дозволяє стани готується, з яких автомат не має переходу «курʼєрЗабрав» → «переданоКурʼєру»
-  [КО8] с10а_ранній_курʼєр_ознака.json:7 помилка: позначитиГотовим: зміна стану зам1: готується → переданоКурʼєру за подією «продавецьПозначивГотовим» не є переходом автомата
+===== (a) a flag and conditional effects
+Scenario s10a_early_courier_flag.json: s10a_early_courier_flag
+   6 | pickUpOrder | true | +0 objects, links 12→12 | true | yes | —
+   7 | markReady | true | +0 objects, links 12→12 | true | yes | preparing→handedToCourier
+Findings:
+  [CO4] contracts_a.ct:148 error: markReady: the state machine has no transition on "merchantMarkedReady" to the state "handedToCourier" (there are: ready)
+  [CO4] contracts_a.ct:154 error: pickUpOrder: a precondition allows states preparing, from which the state machine has no transition "courierPickedUp" → "handedToCourier"
+  [CO8] s10a_early_courier_flag.json:7 error: markReady: the change of state of ord1: preparing → handedToCourier on the event "merchantMarkedReady" is not a transition of the state machine
 
-Підсумок: помилок 3, попереджень 0; за правилами: КО4 — 2, КО8 — 1
-змінених рядків: модель 1, контракти 18
-===== (б) відмова й повторне підтвердження
-Сценарій с10б_ранній_курʼєр_відмова.json: с10б_ранній_курʼєр_відмова
-   6 | забратиЗамовлення | хибна: П1_готово |  |  |  | 
-   7 | позначитиГотовим | істинна | +0 обʼєкт., звʼязків 12→12 | істинні | так | готується→готово
-   8 | забратиЗамовлення | істинна | +0 обʼєкт., звʼязків 12→12 | істинні | так | готово→переданоКурʼєру
-Зауваження:
+Summary: errors 3, warnings 0; by rule: CO4 — 2, CO8 — 1
+changed lines: model 1, contracts 18
+===== (b) rejection and repeated confirmation
+Scenario s10b_early_courier_reject.json: s10b_early_courier_reject
+   6 | pickUpOrder | false: R1_ready |  |  |  | 
+   7 | markReady | true | +0 objects, links 12→12 | true | yes | preparing→ready
+   8 | pickUpOrder | true | +0 objects, links 12→12 | true | yes | ready→handedToCourier
+Findings:
 
-Підсумок: помилок 0, попереджень 0; за правилами: немає
-змінених рядків: модель 0, контракти 0
+Summary: errors 0, warnings 0; by rule: none
+changed lines: model 0, contracts 0

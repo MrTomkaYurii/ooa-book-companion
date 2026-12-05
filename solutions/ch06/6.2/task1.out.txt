@@ -1,14 +1,14 @@
-== лише нові специфікації, SSD без змін
-Зауваження:
-  [СП8] ssd_uc3_6.puml:1 помилка: розширення UC6 2а («Тим часом клієнт скасував замовлення: {скасувати}») не відображене фрагментом і не виключене явно
-  [СП8] ssd_uc3_6.puml:1 помилка: розширення UC6 4а («Вільних курʼєрів немає:») не відображене фрагментом і не виключене явно
-  [СП8] ssd_uc7_8.puml:1 помилка: розширення UC8 1а («Курʼєр прибув раніше, ніж замовлення готове:») не відображене фрагментом і не виключене явно
-  [СП8] ssd_uc7_8.puml:1 помилка: розширення UC8 3а («Код не збігається:») не відображене фрагментом і не виключене явно
-  [СП8] ssd_uc7_8.puml:1 помилка: розширення UC8 *а («Замовлення скасовано оператором, поки курʼєр не забрав його:») не відображене фрагментом і не виключене явно
-  [СП11] с8_оператор_готово_готівка.json:4 помилка: послідовність позначитиГотовим не є допустимою трасою ssd_uc7_8.puml
+== new specifications only, SSDs unchanged
+Findings:
+  [SQ8] ssd_uc3_6.puml:1 error: extension UC6 2a ("Meanwhile the customer has cancelled the order: {cancel}") is neither shown by a fragment nor explicitly excluded
+  [SQ8] ssd_uc3_6.puml:1 error: extension UC6 4a ("There are no free couriers:") is neither shown by a fragment nor explicitly excluded
+  [SQ8] ssd_uc7_8.puml:1 error: extension UC8 1a ("The courier arrived before the order was ready:") is neither shown by a fragment nor explicitly excluded
+  [SQ8] ssd_uc7_8.puml:1 error: extension UC8 3a ("The code does not match:") is neither shown by a fragment nor explicitly excluded
+  [SQ8] ssd_uc7_8.puml:1 error: extension UC8 *a ("The order is cancelled by the operator before the courier pi") is neither shown by a fragment nor explicitly excluded
+  [SQ11] s8_operator_ready_cash.json:4 error: the sequence markReady is not an admissible trace of ssd_uc7_8.puml
 
-Підсумок: помилок 6, попереджень 0; за правилами: СП8 — 5, СП11 — 1
-== нові специфікації й доповнені SSD
-Зауваження:
+Summary: errors 6, warnings 0; by rule: SQ8 — 5, SQ11 — 1
+== new specifications and extended SSDs
+Findings:
 
-Підсумок: помилок 0, попереджень 0; за правилами: немає
+Summary: errors 0, warnings 0; by rule: none
