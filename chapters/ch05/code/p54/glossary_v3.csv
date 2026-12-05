@@ -1,0 +1,42 @@
+term;kind;definition;synonyms;context;source;status;model_element
+Order;class;A commitment of a customer to buy products of one merchant at the prices fixed at the moment of placing;;Orders;document: product description, Event Storming (session 1);agreed;class:Order
+OrderItem;class;A line of an order with a product, quantity and historical price;;Orders;document: product description;agreed;class:OrderItem
+Cart;class;A temporary set of products of one merchant that a customer collects before buying and that becomes the basis of an order after confirmation;;Orders;interview: product owner (session 1);agreed;
+Product;class;A position of a merchant's catalog that a customer can choose;;Catalog;document: product description;agreed;class:Product
+Merchant;class;A food establishment that offers meals through the platform and cooks them;restaurant;Catalog;document: product description;agreed;class:Merchant
+Customer;class;A person who buys food through the platform;buyer;Customers;document: product description;agreed;class:Customer
+Courier;class;A person who carries orders from a merchant's establishment to a customer regardless of the payment method and works in shifts;driver;Delivery;interview: operations (session 2);agreed;class:Courier
+Delivery;class;An assignment to a courier to bring an order accepted by the merchant to a customer at a given address at a planned time;;Delivery;Event Storming (session 1);agreed;class:Delivery
+Payment;class;A record of charging money from a customer for a particular order;;Payments;document: product description;agreed;class:Payment
+Paying;process;The process of transferring money by a customer through the payment provider that ends with a payment record;;Payments;requirement: SR-03;agreed;event:paymentConfirmed
+Payment provider;role;An external system that charges money from a customer's card;;Payments;architecture description (C4);agreed;
+Support operator;role;An employee of the platform who handles complaints and stops orders after cooking has started;;Customers;interview: support operator (session 2);agreed;
+Compensation;process;A payment to a merchant of the amount of an order cancelled after cooking has started;;Payments;interview: merchant (session 3), requirement: SR-07;agreed;
+Minimum amount;attribute;The smallest amount from which a merchant accepts an order, 0.00 UAH by default;;Catalog;requirement: SR-16;agreed;attribute:Merchant.minOrder
+Order status;attribute;The current stage of the life cycle of an order, one of the states of the state machine;;Orders;requirement: SR-10;agreed;attribute:Order.status
+Order total;attribute;A derived value: the sum of products of historical price and quantity over all items;;Orders;model: domain_v2, OCL: derive;agreed;attribute:Order.total
+Order number;attribute;A unique identifier that a customer sees after placing;;Orders;requirement: SR-01;agreed;attribute:Order.number
+Creation time;attribute;The moment of placing from which the payment time-out is counted;;Orders;requirement: SR-04;agreed;attribute:Order.createdAt
+Order code;attribute;A short secret sequence of four digits that a customer and a merchant show to a courier for checking when the order is passed on;;Orders;interview: merchant (session 3), requirement: SR-25;agreed;attribute:Order.code
+Quantity;attribute;The number of units of a product in an item, greater than zero;;Orders;OCL: I2;agreed;attribute:OrderItem.qty
+Historical price;attribute;The price of a product fixed in an item at the moment of placing and unchanged afterwards;;Orders;document: product description;agreed;attribute:OrderItem.price
+Current price;attribute;The price of a product in the catalog, which a merchant may change;;Catalog;document: product description;agreed;attribute:Product.price
+Name;attribute;The designation of a product or merchant that is seen in the applications;;Catalog;document: product description;agreed;attribute:Product.name, attribute:Merchant.name
+Customer phone;attribute;A contact number by which a courier reaches a customer if the address cannot be found;;Customers;interview: support operator (session 2);agreed;attribute:Customer.phone
+Address;data type;The city, street and building where food is brought or where an establishment is located;;Delivery;document: product description;agreed;attribute:Merchant.address, attribute:Delivery.address
+Payment amount;attribute;The money value charged from a customer, in hryvnias;;Payments;requirement: SR-03;agreed;attribute:Payment.amount
+Payment time;attribute;The moment the provider confirms the charge;;Payments;requirement: SR-20;agreed;attribute:Payment.time
+Payment method;attribute;The means of settlement a customer chooses while placing an order: card, cash on handover or wallet;;Orders;document: product description;agreed;attribute:Order.paymentMethod
+Planned time;attribute;The expected moment of handover that a customer sees while tracking;;Delivery;Event Storming (session 1);agreed;attribute:Delivery.plannedTime
+Actual time;attribute;The moment of handover recorded by the courier's confirmation;;Delivery;requirement: SR-11;agreed;attribute:Delivery.actualTime
+Vehicle type;attribute;The means of movement of a courier: on foot, bicycle or car, taken into account at assignment;;Delivery;interview: operations (session 2);agreed;attribute:Courier.transport
+Order placement;event;Creation of an order from a cart by a customer after the minimum amount check, moves it to the state "created";;Orders;Event Storming (session 1);agreed;event:place, state:created
+Payment confirmation;event;A message of the payment provider about a successful charge, moves the order to the state "paid";;Payments;Event Storming (session 1);agreed;event:paymentConfirmed, state:paid
+Acceptance by the merchant;event;The decision of a merchant to start working on a paid order, moves it to the state "preparing" and starts the courier assignment;;Orders;Event Storming (session 1), ADR-0007;agreed;event:merchantAccepted, state:preparing
+Marking ready;event;A message of a merchant that the food is packed and can be handed over, moves the order to the state "ready";;Orders;requirement: SR-24;agreed;event:merchantMarkedReady, state:ready
+Handover to the courier;event;The receipt of a ready order by a courier after checking the code, moves it to the state "handedToCourier";;Delivery;Event Storming (session 1);agreed;event:courierPickedUp, state:handedToCourier
+Handover;event;The courier's confirmation after checking the code that the customer received the food, moves the order to the state "delivered";;Delivery;requirement: SR-11;agreed;event:confirmDelivery, state:delivered
+Cancellation;event;Stopping the processing of an order at the request of a customer or support operator or by the payment time-out, moves it to the state "cancelled", during cooking it releases the assigned courier;;Orders;requirements: SR-04, SR-05, SR-21;agreed;event:cancel, state:cancelled
+Cash payment;process;The settlement of a customer with a courier on handover, which the system records as a payment for the order total;;Payments;product owner's decision (section 5.4), requirement: SR-27;agreed;
+Courier release;process;Removing the assignment of a courier from the delivery of an order that will not be completed, after which the courier is available for new assignments;;Delivery;requirement: SR-28;agreed;
+Personal name;attribute;How a person is addressed in the applications and at handover;;Customers;document: product description;agreed;attribute:Customer.name, attribute:Courier.name

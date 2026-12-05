@@ -1,34 +1,34 @@
-== крок 0: базовий стан (v4)
-   check_domain_model: Порушень перевірок А1–А5 не виявлено.
-   model_evolution:    Підсумок: зауважень 0; прийнятих неузгодженостей 1
-   glossary_check:     Підсумок: зауважень 0
-== крок 1: змінено лише модель предметної області
-   check_domain_model: Порушень перевірок А1–А5 не виявлено.
-   model_evolution:    Підсумок: зауважень 0; прийнятих неузгодженостей 1
-   glossary_check:     Підсумок: зауважень 5
-      Кошик: клас моделі без терміна глосарію
-      Кошик.оновлено: атрибут моделі без терміна глосарію
-      Кошик.сума: атрибут моделі без терміна глосарію
-      ПозиціяКошика: клас моделі без терміна глосарію
-      ПозиціяКошика.кількість: атрибут моделі без терміна глосарію
-== крок 2: зміну поширено на глосарій, вимоги й OCL
-   check_domain_model: Порушень перевірок А1–А5 не виявлено.
-   model_evolution:    Підсумок: зауважень 0; прийнятих неузгодженостей 1
-   glossary_check:     Підсумок: зауважень 0
-== порівняння версій
-Порівняння: domain_v4_base.puml → domain.puml; змін 5
-  [сумісна  ] додано асоціацію: Кошик — ПозиціяКошика (містить в кошику)
-  [сумісна  ] додано асоціацію: ПозиціяКошика — Товар (обраний)
-  [сумісна  ] додано асоціацію: Клієнт — Кошик (збирає)
-  [сумісна  ] додано клас: Кошик
-  [сумісна  ] додано клас: ПозиціяКошика
-Підсумок: сумісна 5, міграція 0, несумісна 0
-== регресія сценаріїв для обох значень спосібОплати (з фільтром передумов із preconditions.py)
-   картка   uc: вилучено незастосовних 0; Виконання на автоматі станів (order_states.puml): сценаріїв 18, успішних 18; поза автоматом 0; Підсумок: зауважень 0
-   картка   stories: вилучено незастосовних 1; Виконання на автоматі станів (order_states.puml): сценаріїв 8, успішних 8; поза автоматом 2; Підсумок: зауважень 0
-   готівка  uc: вилучено незастосовних 1; Виконання на автоматі станів (order_states.puml): сценаріїв 17, успішних 17; поза автоматом 0; Підсумок: зауважень 0
-   готівка  stories: вилучено незастосовних 1; Виконання на автоматі станів (order_states.puml): сценаріїв 8, успішних 8; поза автоматом 2; Підсумок: зауважень 0
-== змінені артефакти (рядків: додано + вилучено)
+== step 0: base state (v4)
+   check_domain_model: No violations of checks A1–A5 found.
+   model_evolution:    Summary: findings 0; accepted inconsistencies 1
+   glossary_check:     Summary: findings 0
+== step 1: only the domain model changed
+   check_domain_model: No violations of checks A1–A5 found.
+   model_evolution:    Summary: findings 0; accepted inconsistencies 1
+   glossary_check:     Summary: findings 5
+      Cart: model class without a glossary term
+      Cart.updated: model attribute without a glossary term
+      Cart.total: model attribute without a glossary term
+      CartItem: model class without a glossary term
+      CartItem.qty: model attribute without a glossary term
+== step 2: the change propagated to the glossary, requirements and OCL
+   check_domain_model: No violations of checks A1–A5 found.
+   model_evolution:    Summary: findings 0; accepted inconsistencies 1
+   glossary_check:     Summary: findings 0
+== comparison of versions
+Comparison: domain_v4_base.puml → domain.puml; changes 5
+  [compatible  ] association added: Customer — Cart (collects)
+  [compatible  ] association added: CartItem — Product (selected)
+  [compatible  ] association added: Cart — CartItem (holds)
+  [compatible  ] class added: Cart
+  [compatible  ] class added: CartItem
+Summary: compatible 5, migration 0, incompatible 0
+== scenario regression for both values of paymentMethod (with the precondition filter of preconditions.py)
+   card     uc: inapplicable removed 0; Execution on the state machine (order_states.puml): scenarios 18, successful 18; outside the state machine 0; Summary: findings 0
+   card     stories: inapplicable removed 1; Execution on the state machine (order_states.puml): scenarios 8, successful 8; outside the state machine 2; Summary: findings 0
+   cash     uc: inapplicable removed 1; Execution on the state machine (order_states.puml): scenarios 17, successful 17; outside the state machine 0; Summary: findings 0
+   cash     stories: inapplicable removed 1; Execution on the state machine (order_states.puml): scenarios 8, successful 8; outside the state machine 2; Summary: findings 0
+== changed artefacts (lines: added + removed)
    domain.puml           10
    glossary.csv           4
    requirements.json      4
@@ -36,4 +36,4 @@
    uc_specs.md            0
    stories.feature        0
    order_states.puml      0
-   артефактів змінено 4 з 7
+   artefacts changed 4 of 7

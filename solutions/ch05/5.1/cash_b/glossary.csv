@@ -1,40 +1,39 @@
-термін;вид;визначення;синоніми;контекст;джерело;статус;елемент_моделі
-Замовлення;клас;Зобовʼязання клієнта купити товари одного продавця за зафіксованими на момент оформлення цінами;;Замовлення;документ: опис продукту, Event Storming (сесія 1);погоджено;клас:Замовлення
-ПозиціяЗамовлення;клас;Рядок замовлення з товаром, кількістю й історичною ціною;;Замовлення;документ: опис продукту;погоджено;клас:ПозиціяЗамовлення
-Кошик;клас;Тимчасовий набір товарів одного продавця, який клієнт збирає перед покупкою і який після підтвердження стає основою замовлення;;Замовлення;інтервʼю: власник продукту (сесія 1);погоджено;
-Товар;клас;Позиція каталогу продавця з назвою і поточною ціною;;Каталог;документ: опис продукту;погоджено;клас:Товар
-Продавець;клас;Заклад харчування, що пропонує їжу через платформу і готує її;ресторан;Каталог;документ: опис продукту;погоджено;клас:Продавець
-Клієнт;клас;Особа, яка купує їжу через платформу;покупець;Клієнти;документ: опис продукту;погоджено;клас:Клієнт
-Курʼєр;клас;Особа, що перевозить замовлення від продавця до клієнта і працює змінами;водій;Доставка;інтервʼю: експлуатація (сесія 2);погоджено;клас:Курʼєр
-Доставка;клас;Доручення курʼєру привезти прийняте замовлення клієнту за вказаною адресою в запланований час;;Доставка;Event Storming (сесія 1);погоджено;клас:Доставка
-Платіж;клас;Запис про отримання коштів від клієнта за конкретне замовлення — онлайн або готівкою під час вручення;;Платежі;документ: опис продукту;погоджено;клас:Платіж
-Оплата;процес;Процес передачі коштів клієнтом через платіжного провайдера, що завершується записом платежу;;Платежі;вимога: СВ-03;погоджено;
-Платіжний провайдер;роль;Зовнішня система, що проводить списання коштів з картки клієнта;;Платежі;опис архітектури (C4);погоджено;
-Оператор підтримки;роль;Співробітник платформи, що розглядає скарги і скасовує замовлення після початку приготування;;Клієнти;інтервʼю: оператор підтримки (сесія 2);погоджено;
-Компенсація;процес;Виплата продавцю суми замовлення, скасованого після початку приготування;;Платежі;інтервʼю: продавець (сесія 3), вимога: СВ-07;погоджено;
-Мінімальна сума;атрибут;Найменша сума, з якої продавець приймає замовлення, за замовчуванням 0,00 грн;;Каталог;вимога: СВ-16;погоджено;атрибут:Продавець.мінімальнаСума
-Статус замовлення;атрибут;Поточний етап життєвого циклу замовлення, один із станів автомата;;Замовлення;вимога: СВ-10;погоджено;атрибут:Замовлення.статус
-Сума замовлення;атрибут;Похідна величина: сума добутків історичної ціни на кількість для всіх позицій;;Замовлення;модель: domain_v2, OCL: derive;погоджено;атрибут:Замовлення.сума
-Номер замовлення;атрибут;Унікальний ідентифікатор, який клієнт бачить після оформлення;;Замовлення;вимога: СВ-01;погоджено;атрибут:Замовлення.номер
-Час створення;атрибут;Момент оформлення, від якого відлічується тайм-аут оплати;;Замовлення;вимога: СВ-04;погоджено;атрибут:Замовлення.створено
-Код замовлення;атрибут;Короткий секретний код, який клієнт і продавець показують курʼєру для звірки при передачі й врученні;;Замовлення;інтервʼю: продавець (сесія 3), вимога: СВ-25;погоджено;атрибут:Замовлення.код
-Кількість;атрибут;Число одиниць товару в позиції, більше нуля;;Замовлення;OCL: І2;погоджено;атрибут:ПозиціяЗамовлення.кількість
-Історична ціна;атрибут;Ціна товару, зафіксована в позиції на момент оформлення і незмінна після нього;;Замовлення;документ: опис продукту;погоджено;атрибут:ПозиціяЗамовлення.ціна
-Поточна ціна;атрибут;Ціна товару в каталозі, яку продавець може змінювати;;Каталог;документ: опис продукту;погоджено;атрибут:Товар.ціна
-Назва;атрибут;Найменування товару або продавця, яке бачить клієнт;;Каталог;документ: опис продукту;погоджено;атрибут:Товар.назва, атрибут:Продавець.назва
-Імʼя;атрибут;Найменування особи для звертання в застосунках;;Клієнти;документ: опис продукту;погоджено;атрибут:Клієнт.імʼя, атрибут:Курʼєр.імʼя
-Телефон клієнта;атрибут;Контактний номер, за яким курʼєр звʼязується з клієнтом, якщо не знаходить адресу;;Клієнти;інтервʼю: оператор підтримки (сесія 2);погоджено;атрибут:Клієнт.телефон
-Адреса;тип даних;Місто, вулиця й будинок, куди привозять їжу або де розташований заклад;;Доставка;документ: опис продукту;погоджено;атрибут:Продавець.адреса, атрибут:Доставка.адреса
-Сума платежу;атрибут;Грошова величина, списана з клієнта, у гривнях;;Платежі;вимога: СВ-03;погоджено;атрибут:Платіж.сума
-Час платежу;атрибут;Момент підтвердження списання провайдером;;Платежі;вимога: СВ-20;погоджено;атрибут:Платіж.час
-Спосіб оплати;атрибут;Засіб розрахунку, обраний клієнтом: картка, готівка чи гаманець;;Платежі;документ: опис продукту;погоджено;атрибут:Платіж.спосіб, атрибут:Замовлення.спосібОплати
-Плановий час;атрибут;Очікуваний момент вручення, який клієнт бачить під час відстеження;;Доставка;Event Storming (сесія 1);погоджено;атрибут:Доставка.плановийЧас
-Фактичний час;атрибут;Момент вручення, зафіксований підтвердженням курʼєра;;Доставка;вимога: СВ-11;погоджено;атрибут:Доставка.фактичнийЧас
-Вид транспорту;атрибут;Засіб пересування курʼєра: пішки, велосипед чи автомобіль — враховується під час призначення;;Доставка;інтервʼю: експлуатація (сесія 2);погоджено;атрибут:Курʼєр.транспорт
-Оформлення замовлення;подія;Створення замовлення з кошика клієнтом після перевірки мінімальної суми — переводить у стан «створено»;;Замовлення;Event Storming (сесія 1);погоджено;подія:оформити, стан:створено
-Підтвердження платежу;подія;Повідомлення платіжного провайдера про успішне списання — переводить у стан «оплачено»;;Платежі;Event Storming (сесія 1);погоджено;подія:платіжПідтверджено, стан:оплачено
-Прийняття продавцем;подія;Рішення продавця взяти оплачене замовлення в роботу — переводить у стан «готується» і запускає призначення курʼєра;;Замовлення;Event Storming (сесія 1), ADR-0007;погоджено;подія:продавецьПрийняв, стан:готується
-Позначення готовності;подія;Повідомлення продавця, що їжу спаковано й можна передавати — переводить у стан «готово»;;Замовлення;вимога: СВ-24;погоджено;подія:продавецьПозначивГотовим, стан:готово
-Передача курʼєру;подія;Отримання курʼєром готового замовлення після звірки коду — переводить у стан «переданоКурʼєру»;;Доставка;Event Storming (сесія 1);погоджено;подія:курʼєрЗабрав, стан:переданоКурʼєру
-Вручення;подія;Підтвердження курʼєром після звірки коду, що клієнт отримав їжу — переводить у стан «доставлено»;;Доставка;вимога: СВ-11;погоджено;подія:підтвердитиДоставку, стан:доставлено
-Скасування;подія;Припинення обробки замовлення на вимогу клієнта, оператора підтримки чи за тайм-аутом оплати — переводить у стан «скасовано»;;Замовлення;вимоги: СВ-04, СВ-05, СВ-21;погоджено;подія:скасувати, стан:скасовано
+term;kind;definition;synonyms;context;source;status;model_element
+Order;class;A commitment of a customer to buy products of one merchant at the prices fixed at the moment of placing;;Orders;document: product description, Event Storming (session 1);agreed;class:Order
+OrderItem;class;A line of an order with a product, quantity and historical price;;Orders;document: product description;agreed;class:OrderItem
+Cart;class;A temporary set of products of one merchant that a customer collects before buying and that becomes the basis of an order after confirmation;;Orders;interview: product owner (session 1);agreed;
+Product;class;A position of a merchant's catalog that a customer can choose;;Catalog;document: product description;agreed;class:Product
+Merchant;class;A food establishment that offers meals through the platform and cooks them;restaurant;Catalog;document: product description;agreed;class:Merchant
+Customer;class;A person who buys food through the platform;buyer;Customers;document: product description;agreed;class:Customer
+Courier;class;A person who carries orders from a merchant to a customer and works in shifts;driver;Delivery;interview: operations (session 2);agreed;class:Courier
+Delivery;class;An assignment to a courier to bring an accepted order to a customer at a given address at a planned time;;Delivery;Event Storming (session 1);agreed;class:Delivery
+Payment;class;A record of receiving money from a customer for a particular order, online or in cash on handover;;Payments;document: product description;agreed;class:Payment
+Paying;process;The process of transferring money by a customer through the payment provider that ends with a payment record;;Payments;requirement: SR-03;agreed;event:paymentConfirmed
+Payment provider;role;An external system that charges money from a customer's card;;Payments;architecture description (C4);agreed;
+Support operator;role;An employee of the platform who handles complaints and stops orders after cooking has started;;Customers;interview: support operator (session 2);agreed;
+Compensation;process;A payment to a merchant of the amount of an order cancelled after cooking has started;;Payments;interview: merchant (session 3), requirement: SR-07;agreed;
+Minimum amount;attribute;The smallest amount from which a merchant accepts an order, 0.00 UAH by default;;Catalog;requirement: SR-16;agreed;attribute:Merchant.minOrder
+Order status;attribute;The current stage of the life cycle of an order, one of the states of the state machine;;Orders;requirement: SR-10;agreed;attribute:Order.status
+Order total;attribute;A derived value: the sum of products of historical price and quantity over all items;;Orders;model: domain_v2, OCL: derive;agreed;attribute:Order.total
+Order number;attribute;A unique identifier that a customer sees after placing;;Orders;requirement: SR-01;agreed;attribute:Order.number
+Creation time;attribute;The moment of placing from which the payment time-out is counted;;Orders;requirement: SR-04;agreed;attribute:Order.created
+Order code;attribute;A short secret sequence of characters that a customer and a merchant show to a courier for checking when the order is passed on;;Orders;interview: merchant (session 3), requirement: SR-25;agreed;attribute:Order.code
+Quantity;attribute;The number of units of a product in an item, greater than zero;;Orders;OCL: I2;agreed;attribute:OrderItem.qty
+Historical price;attribute;The price of a product fixed in an item at the moment of placing and unchanged afterwards;;Orders;document: product description;agreed;attribute:OrderItem.price
+Current price;attribute;The price of a product in the catalog, which a merchant may change;;Catalog;document: product description;agreed;attribute:Product.price
+Name;attribute;The designation of a product, merchant or person that is seen in the applications;;Catalog;document: product description;agreed;attribute:Product.name, attribute:Merchant.name, attribute:Customer.name, attribute:Courier.name
+Customer phone;attribute;A contact number by which a courier reaches a customer if the address cannot be found;;Customers;interview: support operator (session 2);agreed;attribute:Customer.phone
+Address;data type;The city, street and building where food is brought or where an establishment is located;;Delivery;document: product description;agreed;attribute:Merchant.address, attribute:Delivery.address
+Payment amount;attribute;The money value charged from a customer, in hryvnias;;Payments;requirement: SR-03;agreed;attribute:Payment.amount
+Payment time;attribute;The moment the provider confirms the charge;;Payments;requirement: SR-20;agreed;attribute:Payment.time
+Payment method;attribute;The means of settlement chosen by a customer: card, cash or wallet;;Payments;document: product description;agreed;attribute:Payment.method, attribute:Order.paymentMethod
+Planned time;attribute;The expected moment of handover that a customer sees while tracking;;Delivery;Event Storming (session 1);agreed;attribute:Delivery.plannedTime
+Actual time;attribute;The moment of handover recorded by the courier's confirmation;;Delivery;requirement: SR-11;agreed;attribute:Delivery.actualTime
+Vehicle type;attribute;The means of movement of a courier: on foot, bicycle or car, taken into account at assignment;;Delivery;interview: operations (session 2);agreed;attribute:Courier.transport
+Placing an order;event;Creation of an order from a cart by a customer after the minimum amount check, moves it to the state "created";;Orders;Event Storming (session 1);agreed;event:place, state:created
+Payment confirmation;event;A message of the payment provider about a successful charge, moves the order to the state "paid";;Payments;Event Storming (session 1);agreed;event:paymentConfirmed, state:paid
+Merchant acceptance;event;The decision of a merchant to start working on a paid order, moves it to the state "preparing" and starts the courier assignment;;Orders;Event Storming (session 1), ADR-0007;agreed;event:merchantAccepted, state:preparing
+Readiness mark;event;A message of a merchant that the food is packed and can be handed over, moves the order to the state "ready";;Orders;requirement: SR-24;agreed;event:merchantMarkedReady, state:ready
+Courier handover;event;The receipt of a ready order by a courier after checking the code, moves it to the state "handedToCourier";;Delivery;Event Storming (session 1);agreed;event:courierPickedUp, state:handedToCourier
+Handing over;event;The courier's confirmation after checking the code that the customer received the food, moves the order to the state "delivered";;Delivery;requirement: SR-11;agreed;event:confirmDelivery, state:delivered
+Cancellation;event;Stopping the processing of an order at the request of a customer or support operator or by the payment time-out, moves it to the state "cancelled";;Orders;requirements: SR-04, SR-05, SR-21;agreed;event:cancel, state:cancelled

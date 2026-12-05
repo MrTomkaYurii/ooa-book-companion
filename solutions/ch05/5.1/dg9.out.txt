@@ -1,9 +1,9 @@
-Термінів, доданих у v2: 26
-== глосарій v1
-   оригінал                кандидатів 11: суму… (16), оформ… (11)*, перед… (9)*, підтв… (9)*, опера… (8)*, підтр… (7)*, подія… (7), приго… (6), прова… (6)*, сторо… (6), успіх… (6)
-                           корисних (*, стали термінами v2): 6 з 11 (55 %)
-   без розмітки шаблонів   кандидатів  9: суму… (16), оформ… (11)*, перед… (9)*, підтв… (9)*, опера… (8)*, підтр… (7)*, подія… (7), приго… (6), прова… (6)*
-                           корисних (*, стали термінами v2): 6 з 9 (67 %)
-== глосарій v2
-   оригінал                кандидатів  5: суму… (16), подія… (7), приго… (6), сторо… (6), успіх… (6)
-   без розмітки шаблонів   кандидатів  3: суму… (16), подія… (7), приго… (6)
+Terms added in v2: 25
+== glossary v1
+   original                candidates 15: confi… (20)*, paid… (16), place… (13)*, event… (12), code… (11)*, opera… (10)*, retur… (9), occur… (8), money… (7), suppo… (7)*, accep… (7)*, addre… (7)*, shows… (7), actio… (7), witho… (6)
+                           useful (*, became v2 terms): 7 of 15 (47 %)
+   without template markup candidates 15: confi… (19)*, paid… (16), event… (12), place… (12)*, code… (11)*, opera… (10)*, occur… (8), money… (7), suppo… (7)*, addre… (7)*, shows… (7), actio… (7), witho… (6), card… (6), provi… (6)*
+                           useful (*, became v2 terms): 7 of 15 (47 %)
+== glossary v2
+   original                candidates 14: paid… (16), event… (12), retur… (9), occur… (8), money… (7), shows… (7), actio… (7), witho… (6), card… (6), assig… (6), prima… (6), check… (6), reser… (6), moves… (6)
+   without template markup candidates 11: paid… (16), event… (12), occur… (8), money… (7), shows… (7), actio… (7), witho… (6), card… (6), check… (6), reser… (6), moves… (6)
