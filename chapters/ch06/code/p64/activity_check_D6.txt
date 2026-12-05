@@ -1,0 +1,16 @@
+Activity: OrderFulfilment (context Order); nodes 32, flows 33, lanes 5, interruptible regions 2
+Token game: reachable states 38
+[yes] AD1: findings 0
+[yes] AD2: findings 0
+[yes] AD3: findings 0
+[yes] AD4: findings 0
+[yes] AD5: findings 0
+[yes] AD6: findings 0
+[yes] AD7: findings 0
+[yes] AD8: findings 0
+[NO ] AD9: findings 2
+      decision d1: "byCash" is not a literal of enumeration PaymentMethod
+      decision d2: "byCash" is not a literal of enumeration PaymentMethod
+[yes] AD10: findings 0
+[info] state machine transitions covered by the activity: 8 of 10; not covered: preparing→cancelled, ready→cancelled
+Summary: findings 2

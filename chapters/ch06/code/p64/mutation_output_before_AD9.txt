@@ -1,37 +1,37 @@
-Еталони: діяльність v2 — 0 зауважень; SSD і контракти v2 — 0 помилок, 2 попередження (СП10); автомат v6 — 0 зауважень, розбіжність з v5 лише в ш7
-мутант модель           кат. виявлено   правила / опис
-Д1     діяльність       К1   статично   АД1, АД5 | пропущено область переривання R1 (тайм-аут онлайн-оплати)
-Д2     діяльність       К2   обидва     АД10, АД6, АД7 | зʼєднання гілок кухні й курʼєра замінено злиттям
-Д3     діяльність       К2   обидва     АД4, АД5 | злиття гілок оплати замінено зʼєднанням
-Д4     діяльність       К3   статично   АД10 | переплутано порядок станів «готово» і «переданоКурʼєру»
-Д5     діяльність       К6   статично   АД1, АД9 | пропущено гілку else рішення про спосіб оплати
-Д6     діяльність       К10  НІ         — | літерал умови не з переліку («готівкою»)
-Д7     діяльність       К9   статично   АД10 | вигаданий стан обʼєкта «очікуєКурʼєра»
-Д8     діяльність       К1   НІ         — | пропущено дію «Отримати готівку» (обидві гілки ведуть одразу до злиття)
-Д9     діяльність       К4   НІ         — | дію «Підтвердити платіж» віднесено до доріжки клієнта
-Д10    діяльність       К5   НІ         — | тайм-аут оплати 30 хв замість 15 хв
-С1     SSD і контракти  К4   статично   СП2 | внутрішня лінія життя БазаДаних у SSD UC1
-С2     SSD і контракти  К1   статично   СП8 | пропущено альтернативу 4а в SSD UC1
-С3     SSD і контракти  К2   НІ         — | break тайм-ауту замінено на opt (взаємодія не завершується)
-С4     SSD і контракти  К3   виконання  СП11 | відповідь провайдера раніше за запит клієнта
-С5     SSD і контракти  К7   обидва     КО3, КО5, КО6 | контракт оформлення не утворює звʼязку з продавцем
-С6     SSD і контракти  К6   статично   КО4 | передумова прийняття без умови оплати готівкою
-С7     SSD і контракти  К5   НІ         — | пропущено перевірку суми платежу (П3_повнаСума)
-С8     SSD і контракти  К9   обидва     КО1, КО5, КО7 | вигаданий атрибут Замовлення.пріоритет у контракті
-С9     SSD і контракти  К10  обидва     СП11, СП4 | синонім операції в SSD («створитиЗамовлення»)
-С10    SSD і контракти  К7   обидва     КО2, КО7, СП4 | контракт скасування клієнтом без повернення коштів
-А1     автомат          К8   виконання  Д1:ш6,ш7 | пропущено відкладення курʼєрЗабрав у «готується»
-А2     автомат          К8   обидва     Д1:ш1,ш2,ш6,ш7,ш9, СА1, СА2 | регіон «Курʼєр» без початкового псевдостану
-А3     автомат          К6   виконання  Д1:ш7,ш8 | загублено умову готівки на продавецьПрийняв зі «створено»
-А4     автомат          К6   виконання  Д1:ш6 | загублено умову на стани регіонів для курʼєрЗабрав
-А5     автомат          К7   НІ         — | пропущено дію повернутиКошти при скасуванні оплаченого
-А6     автомат          К2   статично   СА4 | другий перехід скасування з «оплачено» з іншою дією
-А7     автомат          К5   обидва     Д1:ш3,ш7,ш8, СА8 | тайм-аут оплати after(30 хв) замість after(15 хв)
-А8     автомат          К9   статично   СА2 | вигаданий недосяжний стан «очікуєКурʼєра»
-А9     автомат          К3   обидва     Д1:ш1,ш2,ш5,ш6,ш7,ш9, СА8 | хибний тригер: готово за подією прийнятиПризначення
-А10    автомат          К8   статично   СА7, СА8 | doActivity приготування з переходом завершення замість події продавця
+References: activity v2 — 0 findings; SSDs and contracts v2 — 0 errors, 2 warnings (SQ10); state machine v6 — 0 findings, divergence from v5 only in w7
+mutant model            cat. detected   rules / description
+D1     activity         K1   static     AD1, AD5 | interruptible region R1 omitted (online payment time-out)
+D2     activity         K2   both       AD10, AD6, AD7 | join of the kitchen and courier branches replaced by a merge
+D3     activity         K2   both       AD4, AD5 | merge of the payment branches replaced by a join
+D4     activity         K3   static     AD10 | order of the states "ready" and "handedToCourier" confused
+D5     activity         K6   static     AD1, AD9 | else branch of the payment method decision omitted
+D6     activity         K10  NO         — | guard literal not from the enumeration ("byCash")
+D7     activity         K9   static     AD10 | invented object state "awaitingCourier"
+D8     activity         K1   NO         — | action "Receive cash" omitted (both branches lead straight to the merge)
+D9     activity         K4   NO         — | action "Confirm payment" assigned to the customer lane
+D10    activity         K5   NO         — | payment time-out 30 min instead of 15 min
+S1     SSDs and contracts K4   static     SQ2 | internal lifeline Database in SSD UC1
+S2     SSDs and contracts K1   static     SQ8 | alternative 4a omitted in SSD UC1
+S3     SSDs and contracts K2   NO         — | time-out break replaced by opt (the interaction does not end)
+S4     SSDs and contracts K3   execution  SQ11 | provider response earlier than the customer request
+S5     SSDs and contracts K7   both       CO3, CO5, CO6 | the checkout contract forms no link with the merchant
+S6     SSDs and contracts K6   static     CO4 | acceptance precondition without the cash payment condition
+S7     SSDs and contracts K5   NO         — | payment amount check omitted (R3_fullAmount)
+S8     SSDs and contracts K9   both       CO1, CO5, CO7 | invented attribute Order.priority in a contract
+S9     SSDs and contracts K10  both       SQ11, SQ4 | operation synonym in an SSD ("createOrder")
+S10    SSDs and contracts K7   both       CO2, CO7, SQ4 | customer cancellation contract without a refund
+A1     state machine    K8   execution  D1:w6,w7 | deferral of courierPickedUp in "preparing" omitted
+A2     state machine    K8   both       D1:w1,w2,w6,w7,w9, SM1, SM2 | the "Courier" region without an initial pseudostate
+A3     state machine    K6   execution  D1:w7,w8 | cash guard lost on merchantAccepted from "created"
+A4     state machine    K6   execution  D1:w6 | guard on region states for courierPickedUp lost
+A5     state machine    K7   NO         — | action refundMoney omitted when cancelling a paid order
+A6     state machine    K2   static     SM4 | second cancel transition from "paid" with another action
+A7     state machine    K5   both       D1:w3,w7,w8, SM8 | payment time-out after(30 min) instead of after(15 min)
+A8     state machine    K9   static     SM2 | invented unreachable state "awaitingCourier"
+A9     state machine    K3   both       D1:w1,w2,w5,w6,w7,w9, SM8 | wrong trigger: "ready" on the event acceptAssignment
+A10    state machine    K8   static     SM7, SM8 | doActivity cooking with a completion transition instead of the merchant event
 
-Виявлено мутантів: 23 з 30
-  діяльність: 6 з 10; статично 4, лише виконанням 0, обома 2
-  SSD і контракти: 8 з 10; статично 3, лише виконанням 1, обома 4
-  автомат: 9 з 10; статично 3, лише виконанням 3, обома 3
+Mutants detected: 23 of 30
+  activity: 6 of 10; statically 4, only by execution 0, both 2
+  SSDs and contracts: 8 of 10; statically 3, only by execution 1, both 4
+  state machine: 9 of 10; statically 3, only by execution 3, both 3

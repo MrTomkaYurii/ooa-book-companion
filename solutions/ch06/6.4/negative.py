@@ -130,7 +130,7 @@ def variant(base, name, mutate=None, file=None, fix=False):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    sys.path.insert(0, str(ROOT / "chapters/ch06/code/p64"))
+    sys.path.insert(0, str(ROOT / "chapters/ch06/code/p64-uk"))
     import mutate_behavior as mb
 
     mutants = {m[0]: m[3] for m in mb.SSDM}

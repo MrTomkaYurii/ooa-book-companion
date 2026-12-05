@@ -1,4 +1,4 @@
-Мутантів другого порядку (пари з 10 операторів автомата): 43; виявлено 43
-Пари, де хоча б один мутант першого порядку виявлено, але пару — ні (маскування): 0
-Пари з двох невиявлених мутантів першого порядку: 0
-Пари, виявлені лише статично, хоча окремі мутанти давали розбіжності виконання: 0
+Second-order mutants (pairs of the 10 state machine operators): 43; detected 43
+Pairs where at least one first-order mutant is detected but the pair is not (masking): 0
+Pairs of two undetected first-order mutants: 0
+Pairs detected only statically although single mutants gave execution divergences: 0

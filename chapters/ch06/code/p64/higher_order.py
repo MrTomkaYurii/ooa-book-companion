@@ -1,8 +1,8 @@
-"""Підрозділ 6.4. Мутанти другого порядку для автомата v6: чи маскує одна вада іншу.
+"""Section 6.4. Second-order mutants of state machine v6: does one defect mask another?
 
   python -I chapters/ch06/code/p64/higher_order.py
-Пари операторів з mutate_behavior.SM застосовуються послідовно; мутант виявлено, якщо змінилися
-зауваження hsm.py check або множина сценаріїв, що розходяться з v5 (як у mutate_behavior.py).
+Pairs of operators of mutate_behavior.SM are applied one after the other; a mutant is detected if the findings of
+hsm.py check or the set of scenarios that diverge from v5 change (as in mutate_behavior.py).
 """
 import sys
 import tempfile
@@ -29,36 +29,35 @@ def main():
     for a, b in combinations(sorted(ops, key=lambda x: int(x[1:])), 2):
         t = ops[b][3](ops[a][3](src))
         if t == ops[a][3](src) or t == ops[b][3](src):
-            continue                       # оператори конфліктують (другий не застосувався)
+            continue                       # the operators conflict (the second was not applied)
         p = tmp / f"{a}_{b}.puml"
         p.write_text(t, encoding="utf-8")
         c, _ = mb.hsm_oracle(p)
         how, ch = mb.detect(base, c, dk)
-        sa = mb.detect(base, single[a], dk)[0] != "НІ"
-        sb = mb.detect(base, single[b], dk)[0] != "НІ"
-        masked = how != "НІ" and False
-        rows.append((a, b, sa, sb, how, c.get("розбіжності", ""), c))
+        sa = mb.detect(base, single[a], dk)[0] != "NO"
+        sb = mb.detect(base, single[b], dk)[0] != "NO"
+        rows.append((a, b, sa, sb, how, c.get("divergences", ""), c))
     n = len(rows)
-    det = sum(r[4] != "НІ" for r in rows)
+    det = sum(r[4] != "NO" for r in rows)
     both_alive = [r for r in rows if not r[2] and not r[3]]
-    lost = [r for r in rows if (r[2] or r[3]) and r[4] == "НІ"]
-    print(f"Мутантів другого порядку (пари з 10 операторів автомата): {n}; виявлено {det}")
-    print(f"Пари, де хоча б один мутант першого порядку виявлено, але пару — ні (маскування): {len(lost)}")
+    lost = [r for r in rows if (r[2] or r[3]) and r[4] == "NO"]
+    print(f"Second-order mutants (pairs of the 10 state machine operators): {n}; detected {det}")
+    print(f"Pairs where at least one first-order mutant is detected but the pair is not (masking): {len(lost)}")
     for r in lost:
-        print("  маскування:", r[0], "+", r[1])
-    print(f"Пари з двох невиявлених мутантів першого порядку: {len(both_alive)}")
-    # пари, де пара виявлена, але слабше (менше сценаріїв розбіжності, ніж у кожного окремо)
+        print("  masking:", r[0], "+", r[1])
+    print(f"Pairs of two undetected first-order mutants: {len(both_alive)}")
+    # pairs detected but more weakly (fewer divergence scenarios than for each mutant alone)
     weaker = []
     for a, b, sa, sb, how, dif, c in rows:
-        da = set(filter(None, single[a].get("розбіжності", "").split(",")))
-        db = set(filter(None, single[b].get("розбіжності", "").split(",")))
+        da = set(filter(None, single[a].get("divergences", "").split(",")))
+        db = set(filter(None, single[b].get("divergences", "").split(",")))
         dd = set(filter(None, dif.split(",")))
-        bd = set(filter(None, base.get("розбіжності", "").split(",")))
-        if (da ^ bd or db ^ bd) and not (dd ^ bd) and how != "НІ":
+        bd = set(filter(None, base.get("divergences", "").split(",")))
+        if (da ^ bd or db ^ bd) and not (dd ^ bd) and how != "NO":
             weaker.append((a, b))
-    print(f"Пари, виявлені лише статично, хоча окремі мутанти давали розбіжності виконання: {len(weaker)}")
+    print(f"Pairs detected only statically although single mutants gave execution divergences: {len(weaker)}")
     for a, b in weaker:
-        print("  часткове маскування виконання:", a, "+", b)
+        print("  partial masking of execution:", a, "+", b)
 
 
 if __name__ == "__main__":

@@ -339,7 +339,7 @@ def check(m, a):
                     var = x.group(1)
                     enum_t = dom["enums"].get(attrs[var]["type"])
                     if enum_t is not None and x.group(3) not in enum_t:
-                        bad("AD9", f"decision {label(m, n)}: \"{x.group(3)}\" is not a literal of the enumeration "
+                        bad("AD9", f"decision {label(m, n)}: \"{x.group(3)}\" is not a literal of enumeration "
                                    f"{attrs[var]['type']}")
                     if x.group(2) == "=":
                         lits.add(x.group(3))

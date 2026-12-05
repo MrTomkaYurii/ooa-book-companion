@@ -1,307 +1,307 @@
 [
  {
-  "мутант": "Д1",
-  "модель": "діяльність",
-  "категорія": "К1",
-  "опис": "пропущено область переривання R1 (тайм-аут онлайн-оплати)",
-  "виявлено": "статично",
-  "правила": [
-   "АД1",
-   "АД5"
+  "mutant": "D1",
+  "model": "activity",
+  "category": "K1",
+  "description": "interruptible region R1 omitted (online payment time-out)",
+  "detected": "static",
+  "rules": [
+   "AD1",
+   "AD5"
   ]
  },
  {
-  "мутант": "Д2",
-  "модель": "діяльність",
-  "категорія": "К2",
-  "опис": "зʼєднання гілок кухні й курʼєра замінено злиттям",
-  "виявлено": "обидва",
-  "правила": [
-   "АД10",
-   "АД6",
-   "АД7"
+  "mutant": "D2",
+  "model": "activity",
+  "category": "K2",
+  "description": "join of the kitchen and courier branches replaced by a merge",
+  "detected": "both",
+  "rules": [
+   "AD10",
+   "AD6",
+   "AD7"
   ]
  },
  {
-  "мутант": "Д3",
-  "модель": "діяльність",
-  "категорія": "К2",
-  "опис": "злиття гілок оплати замінено зʼєднанням",
-  "виявлено": "обидва",
-  "правила": [
-   "АД4",
-   "АД5"
+  "mutant": "D3",
+  "model": "activity",
+  "category": "K2",
+  "description": "merge of the payment branches replaced by a join",
+  "detected": "both",
+  "rules": [
+   "AD4",
+   "AD5"
   ]
  },
  {
-  "мутант": "Д4",
-  "модель": "діяльність",
-  "категорія": "К3",
-  "опис": "переплутано порядок станів «готово» і «переданоКурʼєру»",
-  "виявлено": "статично",
-  "правила": [
-   "АД10"
+  "mutant": "D4",
+  "model": "activity",
+  "category": "K3",
+  "description": "order of the states \"ready\" and \"handedToCourier\" confused",
+  "detected": "static",
+  "rules": [
+   "AD10"
   ]
  },
  {
-  "мутант": "Д5",
-  "модель": "діяльність",
-  "категорія": "К6",
-  "опис": "пропущено гілку else рішення про спосіб оплати",
-  "виявлено": "статично",
-  "правила": [
-   "АД1",
-   "АД9"
+  "mutant": "D5",
+  "model": "activity",
+  "category": "K6",
+  "description": "else branch of the payment method decision omitted",
+  "detected": "static",
+  "rules": [
+   "AD1",
+   "AD9"
   ]
  },
  {
-  "мутант": "Д6",
-  "модель": "діяльність",
-  "категорія": "К10",
-  "опис": "літерал умови не з переліку («готівкою»)",
-  "виявлено": "статично",
-  "правила": [
-   "АД9"
+  "mutant": "D6",
+  "model": "activity",
+  "category": "K10",
+  "description": "guard literal not from the enumeration (\"byCash\")",
+  "detected": "static",
+  "rules": [
+   "AD9"
   ]
  },
  {
-  "мутант": "Д7",
-  "модель": "діяльність",
-  "категорія": "К9",
-  "опис": "вигаданий стан обʼєкта «очікуєКурʼєра»",
-  "виявлено": "статично",
-  "правила": [
-   "АД10"
+  "mutant": "D7",
+  "model": "activity",
+  "category": "K9",
+  "description": "invented object state \"awaitingCourier\"",
+  "detected": "static",
+  "rules": [
+   "AD10"
   ]
  },
  {
-  "мутант": "Д8",
-  "модель": "діяльність",
-  "категорія": "К1",
-  "опис": "пропущено дію «Отримати готівку» (обидві гілки ведуть одразу до злиття)",
-  "виявлено": "НІ",
-  "правила": []
+  "mutant": "D8",
+  "model": "activity",
+  "category": "K1",
+  "description": "action \"Receive cash\" omitted (both branches lead straight to the merge)",
+  "detected": "NO",
+  "rules": []
  },
  {
-  "мутант": "Д9",
-  "модель": "діяльність",
-  "категорія": "К4",
-  "опис": "дію «Підтвердити платіж» віднесено до доріжки клієнта",
-  "виявлено": "НІ",
-  "правила": []
+  "mutant": "D9",
+  "model": "activity",
+  "category": "K4",
+  "description": "action \"Confirm payment\" assigned to the customer lane",
+  "detected": "NO",
+  "rules": []
  },
  {
-  "мутант": "Д10",
-  "модель": "діяльність",
-  "категорія": "К5",
-  "опис": "тайм-аут оплати 30 хв замість 15 хв",
-  "виявлено": "НІ",
-  "правила": []
+  "mutant": "D10",
+  "model": "activity",
+  "category": "K5",
+  "description": "payment time-out 30 min instead of 15 min",
+  "detected": "NO",
+  "rules": []
  },
  {
-  "мутант": "С1",
-  "модель": "SSD і контракти",
-  "категорія": "К4",
-  "опис": "внутрішня лінія життя БазаДаних у SSD UC1",
-  "виявлено": "статично",
-  "правила": [
-   "СП2"
+  "mutant": "S1",
+  "model": "SSDs and contracts",
+  "category": "K4",
+  "description": "internal lifeline Database in SSD UC1",
+  "detected": "static",
+  "rules": [
+   "SQ2"
   ]
  },
  {
-  "мутант": "С2",
-  "модель": "SSD і контракти",
-  "категорія": "К1",
-  "опис": "пропущено альтернативу 4а в SSD UC1",
-  "виявлено": "статично",
-  "правила": [
-   "СП8"
+  "mutant": "S2",
+  "model": "SSDs and contracts",
+  "category": "K1",
+  "description": "alternative 4a omitted in SSD UC1",
+  "detected": "static",
+  "rules": [
+   "SQ8"
   ]
  },
  {
-  "мутант": "С3",
-  "модель": "SSD і контракти",
-  "категорія": "К2",
-  "опис": "break тайм-ауту замінено на opt (взаємодія не завершується)",
-  "виявлено": "НІ",
-  "правила": []
+  "mutant": "S3",
+  "model": "SSDs and contracts",
+  "category": "K2",
+  "description": "time-out break replaced by opt (the interaction does not end)",
+  "detected": "NO",
+  "rules": []
  },
  {
-  "мутант": "С4",
-  "модель": "SSD і контракти",
-  "категорія": "К3",
-  "опис": "відповідь провайдера раніше за запит клієнта",
-  "виявлено": "виконання",
-  "правила": [
-   "СП11"
+  "mutant": "S4",
+  "model": "SSDs and contracts",
+  "category": "K3",
+  "description": "provider response earlier than the customer request",
+  "detected": "execution",
+  "rules": [
+   "SQ11"
   ]
  },
  {
-  "мутант": "С5",
-  "модель": "SSD і контракти",
-  "категорія": "К7",
-  "опис": "контракт оформлення не утворює звʼязку з продавцем",
-  "виявлено": "обидва",
-  "правила": [
-   "КО3",
-   "КО5",
-   "КО6"
+  "mutant": "S5",
+  "model": "SSDs and contracts",
+  "category": "K7",
+  "description": "the checkout contract forms no link with the merchant",
+  "detected": "both",
+  "rules": [
+   "CO3",
+   "CO5",
+   "CO6"
   ]
  },
  {
-  "мутант": "С6",
-  "модель": "SSD і контракти",
-  "категорія": "К6",
-  "опис": "передумова прийняття без умови оплати готівкою",
-  "виявлено": "статично",
-  "правила": [
-   "КО4"
+  "mutant": "S6",
+  "model": "SSDs and contracts",
+  "category": "K6",
+  "description": "acceptance precondition without the cash payment condition",
+  "detected": "static",
+  "rules": [
+   "CO4"
   ]
  },
  {
-  "мутант": "С7",
-  "модель": "SSD і контракти",
-  "категорія": "К5",
-  "опис": "пропущено перевірку суми платежу (П3_повнаСума)",
-  "виявлено": "НІ",
-  "правила": []
+  "mutant": "S7",
+  "model": "SSDs and contracts",
+  "category": "K5",
+  "description": "payment amount check omitted (R3_fullAmount)",
+  "detected": "NO",
+  "rules": []
  },
  {
-  "мутант": "С8",
-  "модель": "SSD і контракти",
-  "категорія": "К9",
-  "опис": "вигаданий атрибут Замовлення.пріоритет у контракті",
-  "виявлено": "обидва",
-  "правила": [
-   "КО1",
-   "КО5",
-   "КО7"
+  "mutant": "S8",
+  "model": "SSDs and contracts",
+  "category": "K9",
+  "description": "invented attribute Order.priority in a contract",
+  "detected": "both",
+  "rules": [
+   "CO1",
+   "CO5",
+   "CO7"
   ]
  },
  {
-  "мутант": "С9",
-  "модель": "SSD і контракти",
-  "категорія": "К10",
-  "опис": "синонім операції в SSD («створитиЗамовлення»)",
-  "виявлено": "обидва",
-  "правила": [
-   "СП11",
-   "СП4"
+  "mutant": "S9",
+  "model": "SSDs and contracts",
+  "category": "K10",
+  "description": "operation synonym in an SSD (\"createOrder\")",
+  "detected": "both",
+  "rules": [
+   "SQ11",
+   "SQ4"
   ]
  },
  {
-  "мутант": "С10",
-  "модель": "SSD і контракти",
-  "категорія": "К7",
-  "опис": "контракт скасування клієнтом без повернення коштів",
-  "виявлено": "обидва",
-  "правила": [
-   "КО2",
-   "КО7",
-   "СП4"
+  "mutant": "S10",
+  "model": "SSDs and contracts",
+  "category": "K7",
+  "description": "customer cancellation contract without a refund",
+  "detected": "both",
+  "rules": [
+   "CO2",
+   "CO7",
+   "SQ4"
   ]
  },
  {
-  "мутант": "А1",
-  "модель": "автомат",
-  "категорія": "К8",
-  "опис": "пропущено відкладення курʼєрЗабрав у «готується»",
-  "виявлено": "виконання",
-  "правила": [
-   "Д1:ш6,ш7"
+  "mutant": "A1",
+  "model": "state machine",
+  "category": "K8",
+  "description": "deferral of courierPickedUp in \"preparing\" omitted",
+  "detected": "execution",
+  "rules": [
+   "D1:w6,w7"
   ]
  },
  {
-  "мутант": "А2",
-  "модель": "автомат",
-  "категорія": "К8",
-  "опис": "регіон «Курʼєр» без початкового псевдостану",
-  "виявлено": "обидва",
-  "правила": [
-   "Д1:ш1,ш2,ш6,ш7,ш9",
-   "СА1",
-   "СА2"
+  "mutant": "A2",
+  "model": "state machine",
+  "category": "K8",
+  "description": "the \"Courier\" region without an initial pseudostate",
+  "detected": "both",
+  "rules": [
+   "D1:w1,w2,w6,w7,w9",
+   "SM1",
+   "SM2"
   ]
  },
  {
-  "мутант": "А3",
-  "модель": "автомат",
-  "категорія": "К6",
-  "опис": "загублено умову готівки на продавецьПрийняв зі «створено»",
-  "виявлено": "виконання",
-  "правила": [
-   "Д1:ш7,ш8"
+  "mutant": "A3",
+  "model": "state machine",
+  "category": "K6",
+  "description": "cash guard lost on merchantAccepted from \"created\"",
+  "detected": "execution",
+  "rules": [
+   "D1:w7,w8"
   ]
  },
  {
-  "мутант": "А4",
-  "модель": "автомат",
-  "категорія": "К6",
-  "опис": "загублено умову на стани регіонів для курʼєрЗабрав",
-  "виявлено": "виконання",
-  "правила": [
-   "Д1:ш6"
+  "mutant": "A4",
+  "model": "state machine",
+  "category": "K6",
+  "description": "guard on region states for courierPickedUp lost",
+  "detected": "execution",
+  "rules": [
+   "D1:w6"
   ]
  },
  {
-  "мутант": "А5",
-  "модель": "автомат",
-  "категорія": "К7",
-  "опис": "пропущено дію повернутиКошти при скасуванні оплаченого",
-  "виявлено": "НІ",
-  "правила": []
+  "mutant": "A5",
+  "model": "state machine",
+  "category": "K7",
+  "description": "action refundMoney omitted when cancelling a paid order",
+  "detected": "NO",
+  "rules": []
  },
  {
-  "мутант": "А6",
-  "модель": "автомат",
-  "категорія": "К2",
-  "опис": "другий перехід скасування з «оплачено» з іншою дією",
-  "виявлено": "статично",
-  "правила": [
-   "СА4"
+  "mutant": "A6",
+  "model": "state machine",
+  "category": "K2",
+  "description": "second cancel transition from \"paid\" with another action",
+  "detected": "static",
+  "rules": [
+   "SM4"
   ]
  },
  {
-  "мутант": "А7",
-  "модель": "автомат",
-  "категорія": "К5",
-  "опис": "тайм-аут оплати after(30 хв) замість after(15 хв)",
-  "виявлено": "обидва",
-  "правила": [
-   "Д1:ш3,ш7,ш8",
-   "СА8"
+  "mutant": "A7",
+  "model": "state machine",
+  "category": "K5",
+  "description": "payment time-out after(30 min) instead of after(15 min)",
+  "detected": "both",
+  "rules": [
+   "D1:w3,w7,w8",
+   "SM8"
   ]
  },
  {
-  "мутант": "А8",
-  "модель": "автомат",
-  "категорія": "К9",
-  "опис": "вигаданий недосяжний стан «очікуєКурʼєра»",
-  "виявлено": "статично",
-  "правила": [
-   "СА2"
+  "mutant": "A8",
+  "model": "state machine",
+  "category": "K9",
+  "description": "invented unreachable state \"awaitingCourier\"",
+  "detected": "static",
+  "rules": [
+   "SM2"
   ]
  },
  {
-  "мутант": "А9",
-  "модель": "автомат",
-  "категорія": "К3",
-  "опис": "хибний тригер: готово за подією прийнятиПризначення",
-  "виявлено": "обидва",
-  "правила": [
-   "Д1:ш1,ш2,ш5,ш6,ш7,ш9",
-   "СА8"
+  "mutant": "A9",
+  "model": "state machine",
+  "category": "K3",
+  "description": "wrong trigger: \"ready\" on the event acceptAssignment",
+  "detected": "both",
+  "rules": [
+   "D1:w1,w2,w5,w6,w7,w9",
+   "SM8"
   ]
  },
  {
-  "мутант": "А10",
-  "модель": "автомат",
-  "категорія": "К8",
-  "опис": "doActivity приготування з переходом завершення замість події продавця",
-  "виявлено": "статично",
-  "правила": [
-   "СА7",
-   "СА8"
+  "mutant": "A10",
+  "model": "state machine",
+  "category": "K8",
+  "description": "doActivity cooking with a completion transition instead of the merchant event",
+  "detected": "static",
+  "rules": [
+   "SM7",
+   "SM8"
   ]
  }
 ]

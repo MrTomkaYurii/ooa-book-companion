@@ -2,7 +2,7 @@
 
   python solutions/ch06/6.4/mutants_ext.py   (кілька хвилин)
 
-Старі оракули — функції з chapters/ch06/code/p64/mutate_behavior.py без змін. Нові:
+Старі оракули — функції з chapters/ch06/code/p64-uk/mutate_behavior.py без змін. Нові:
   АД11  — ad11.py (завдання 1);
   СП11н — негативні сценарії з negative.py (завдання 2);
   ДІЇ   — послідовності назв дій на кожному зовнішньому кроці 9 сценаріїв порівняно з v5; мутант виявлено,
@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-for p in (ROOT / "tools", ROOT / "chapters/ch06/code/p64", HERE):
+for p in (ROOT / "tools", ROOT / "chapters/ch06/code/p64-uk", HERE):
     sys.path.insert(0, str(p))
 import ad11  # noqa: E402
 import hsm_uk as hsm  # noqa: E402
