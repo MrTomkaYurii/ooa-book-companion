@@ -1,40 +1,40 @@
 @startuml fig7_13_method
-' Рис. 7.13 — Методика валідації моделі аналізу й генерації перевірок
+' Fig. 7.13 — Method for validating the analysis model and generating checks
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 12
 start
-:1. Обрати межу валідації: агрегат,
-абстракцію стану, обсяг простору;
-:2. Побудувати простір знімків
-(виміри + точкові збурення);
-:3. Несуперечність: свідок
-для кожного стану автомата;
-if (стан без свідка?) then (так)
-  :суперечливі обмеження —
-  послабити або виправити;
+:1. Choose the validation boundary: aggregate,
+state abstraction, size of the space;
+:2. Build the snapshot space
+(dimensions + point perturbations);
+:3. Consistency: a witness
+for each state of the machine;
+if (a state without a witness?) then (yes)
+  :contradictory constraints —
+  weaken or fix;
   detach
-else (ні)
+else (no)
 endif
-:4. Незалежність: для кожного інваріанта
-знімок, що порушує лише його;
-if (інваріант без свідка?) then (так)
-  :довести наслідок або розширити
-  простір; вилучити чи позначити;
+:4. Independence: for each invariant
+a snapshot violating only it;
+if (an invariant without a witness?) then (yes)
+  :prove it is implied or extend
+  the space; remove or mark;
 endif
-:5. Досяжність: пошук станів,
-досяжних за контрактами;
-:6. Порівняти допустимі й досяжні;
-if (допустимі, але недосяжні?) then (так)
-  :додати інваріант або
-  обґрунтувати свободу моделі;
+:5. Reachability: search for states
+reachable by the contracts;
+:6. Compare admissible and reachable;
+if (admissible but unreachable?) then (yes)
+  :add an invariant or
+  justify the model's freedom;
 endif
-:7. Покриття: переходи автомата,
-передумови як причини відмови;
-:8. Згенерувати перевірки: переходи,
-відмови, негативні знімки, твердження;
-:9. Оцінити перевірки мутантами
-(оракули А і Б);
+:7. Coverage: state machine transitions,
+preconditions as refusal reasons;
+:8. Generate checks: transitions,
+refusals, negative snapshots, assertions;
+:9. Evaluate the checks with mutants
+(oracles A and B);
 stop
 @enduml

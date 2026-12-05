@@ -8,93 +8,93 @@ hide circle
 hide empty members
 skinparam nodesep 50
 skinparam ranksep 60
-class ГенераторНомерів <<fabrication>> {
-  +новийКод()
-  +новийНомер()
+class NumberGenerator <<fabrication>> {
+  +newCode()
+  +newNumber()
 }
-class Годинник <<fabrication>> {
-  +тепер()
+class Clock <<fabrication>> {
+  +now()
 }
-class Доставка {
-  +завершити()
-  +звільнитиКурʼєра()
-  +призначити()
+class Delivery {
+  +complete()
+  +releaseCourier()
+  +assign()
 }
-class Замовлення {
-  +додатиПлатіж()
-  +додатиПозицію()
-  +зарахуватиОплату()
-  +перевіритиМожливістьОплати()
-  +перевіритиОчікуванняОплати()
-  +перевіритиПризначення()
-  +передатиКурʼєру()
-  +позначитиГотовим()
-  +призначитиДоставку()
-  +призначитиКурʼєра()
-  +прийняти()
-  +підтвердитиДоставку()
-  +скасувати()
-  +скасуватиЗаТаймаутом()
-  +скасуватиОператором()
-  +сумаЗначення()
-  +ініціалізувати()
+class Order {
+  +addPayment()
+  +addItem()
+  +registerPayment()
+  +checkPayable()
+  +checkAwaitingPayment()
+  +checkAssignment()
+  +handToCourier()
+  +markReady()
+  +assignDelivery()
+  +assignCourier()
+  +accept()
+  +confirmDelivery()
+  +cancel()
+  +cancelOnTimeout()
+  +cancelByOperator()
+  +totalValue()
+  +initialize()
 }
-class Клієнт {
-  +оформити()
+class Customer {
+  +place()
 }
-class КонтролерДоставки <<control>> {
-  +відхилитиПризначення()
-  +забратиЗамовлення()
-  +прийнятиПризначення()
-  +підтвердитиДоставку()
+class DeliveryController <<control>> {
+  +declineAssignment()
+  +pickUpOrder()
+  +acceptAssignment()
+  +confirmDelivery()
 }
-class КонтролерКухні <<control>> {
-  +позначитиГотовим()
-  +прийнятиЗамовлення()
+class KitchenController <<control>> {
+  +markReady()
+  +acceptOrder()
 }
-class КонтролерОплати <<control>> {
-  +платіжВідхилено()
-  +платіжПідтверджено()
-  +скасуватиНеоплачене()
+class PaymentController <<control>> {
+  +paymentRejected()
+  +paymentConfirmed()
+  +cancelUnpaid()
 }
-class КонтролерОформлення <<control>> {
-  +оплатитиЗамовлення()
-  +оформитиЗамовлення()
+class CheckoutController <<control>> {
+  +payOrder()
+  +placeOrder()
 }
-class КонтролерСкасування <<control>> {
-  +скасуватиЗамовлення()
-  +скасуватиОператором()
+class CancellationController <<control>> {
+  +cancelOrder()
+  +cancelByOperator()
 }
-class Платіж {
+class Payment {
 }
-class ПлатіжнийШлюз <<adapter>> {
-  +повернутиКошти()
-  +ініціюватиОплату()
+class PaymentGateway <<adapter>> {
+  +refund()
+  +initiatePayment()
 }
-class ПозиціяЗамовлення {
-  +зафіксуватиЦіну()
-  +підсумок()
+class OrderItem {
+  +fixPrice()
+  +subtotal()
 }
-class РепозиторійЗамовлень <<repository>> {
-  +зберегти()
+class OrderRepository <<repository>> {
+  +save()
 }
-class Товар {
-  +ціна()
+class Product {
+  +price()
 }
-Замовлення ..> ГенераторНомерів
-Замовлення ..> Годинник
-Замовлення --> Доставка
-Замовлення --> Платіж
-Замовлення --> ПозиціяЗамовлення
-Клієнт --> Замовлення
-КонтролерДоставки ..> Замовлення
-КонтролерКухні ..> Замовлення
-КонтролерОплати ..> Замовлення
-КонтролерОформлення ..> Замовлення
-КонтролерОформлення ..> Клієнт
-КонтролерОформлення ..> ПлатіжнийШлюз
-КонтролерОформлення ..> РепозиторійЗамовлень
-КонтролерСкасування ..> Замовлення
-КонтролерСкасування ..> ПлатіжнийШлюз
-ПозиціяЗамовлення --> Товар
+Order ..> NumberGenerator
+Order ..> Clock
+Order --> Delivery
+Order --> Payment
+Order --> OrderItem
+Customer --> Order
+DeliveryController ..> Order
+KitchenController ..> Order
+PaymentController ..> Order
+CheckoutController ..> Order
+CheckoutController ..> Customer
+CheckoutController ..> PaymentGateway
+CheckoutController ..> OrderRepository
+CancellationController ..> Order
+CancellationController ..> PaymentGateway
+OrderItem --> Product
 @enduml

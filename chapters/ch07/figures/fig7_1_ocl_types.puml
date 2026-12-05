@@ -1,5 +1,5 @@
 @startuml fig7_1_ocl_types
-' Рис. 7.1 — Система типів OCL 2.4 (спрощено) і типи моделі кейсу
+' Fig. 7.1 — The OCL 2.4 type system (simplified) and the types of the case model
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -17,9 +17,9 @@ class "String" as S
 class "Real" as R
 class "Integer" as I
 class "UnlimitedNatural" as UN
-class "Перелік\n(СтатусЗамовлення, …)" as E
-class "Клас моделі\n(Замовлення, Курʼєр, …)" as C
-class "Тип даних моделі\n(Гроші, Адреса, …)" as DT
+class "Enumeration\n(OrderStatus, …)" as E
+class "Model class\n(Order, Courier, …)" as C
+class "Model data type\n(Money, Address, …)" as DT
 class "Tuple(…)" as T
 class "Collection(T)" as Col
 class "Set(T)" as Set
@@ -46,7 +46,7 @@ C <|-- OclVoid
 OclVoid <|-- OclInvalid
 OclInvalid -[hidden]down- Col
 UN -[hidden]down- Seq
-note right of OclVoid : єдине значення null;\nвідповідає будь-якому типу
-note right of OclInvalid : єдине значення invalid;\nрезультат помилки обчислення
-note bottom of Col : Collection(T1) відповідає Collection(T2),\nякщо T1 відповідає T2
+note right of OclVoid : the single value null;\nconforms to any type
+note right of OclInvalid : the single value invalid;\nresult of an evaluation error
+note bottom of Col : Collection(T1) conforms to Collection(T2)\nif T1 conforms to T2
 @enduml

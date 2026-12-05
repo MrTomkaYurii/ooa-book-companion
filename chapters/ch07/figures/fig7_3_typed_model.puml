@@ -1,5 +1,5 @@
 @startuml fig7_3_typed_model
-' Рис. 7.3 — Фрагмент моделі v5, типізований для OCL: тип значення Гроші і означення сумаЗначення
+' Fig. 7.3 — Fragment of model v5 typed for OCL: value type Money and the definition totalValue
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -7,47 +7,47 @@ skinparam defaultFontSize 12
 skinparam classAttributeIconSize 0
 hide circle
 hide empty methods
-class Замовлення {
-  номер : String
-  спосібОплати : СпосібОплати
-  статус : СтатусЗамовлення
-  /сума : Гроші
+class Order {
+  number : String
+  paymentMethod : PaymentMethod
+  status : OrderStatus
+  /total : Money
   ..OCL..
-  def сумаЗначення : Real
+  def totalValue : Real
 }
-class ПозиціяЗамовлення {
-  кількість : Integer
-  ціна : Гроші
+class OrderItem {
+  qty : Integer
+  price : Money
 }
-class Товар {
-  назва : String
-  ціна : Гроші
+class Product {
+  name : String
+  price : Money
 }
-class Продавець {
-  назва : String
-  мінімальнаСума : Гроші
+class Merchant {
+  name : String
+  minOrder : Money
 }
-class Платіж {
-  вид : ВидПлатежу
-  сума : Гроші
+class Payment {
+  kind : PaymentKind
+  total : Money
 }
-class Гроші <<dataType>> {
-  сума : Real
-  валюта : String
+class Money <<dataType>> {
+  amount : Real
+  currency : String
 }
-Замовлення "1" *-- "1..*" ПозиціяЗамовлення : позиції
-ПозиціяЗамовлення "0..*" -- "1" Товар : товар
-Продавець "1" *-- "0..*" Товар : товари
-Замовлення "0..*" -- "1" Продавець : продавець
-Замовлення "1" -- "0..*" Платіж : платежі
-note right of Гроші
-  порівняння за значенням:
-  г1.сума = г2.сума and г1.валюта = г2.валюта
-  (у Ecore-поданні г1 = г2 — ідентичність)
+Order "1" *-- "1..*" OrderItem : items
+OrderItem "0..*" -- "1" Product : product
+Merchant "1" *-- "0..*" Product : products
+Order "0..*" -- "1" Merchant : merchant
+Order "1" -- "0..*" Payment : payments
+note right of Money
+  comparison by value:
+  m1.amount = m2.amount and m1.currency = m2.currency
+  (in the Ecore form m1 = m2 is identity)
 end note
-note bottom of Замовлення
-  def: сумаЗначення : Real =
-    self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-  inv С1: self.сума.сума = self.сумаЗначення
+note bottom of Order
+  def: totalValue : Real =
+    self.items->collect(i | i.price.amount * i.qty)->sum()
+  inv S1: self.total.amount = self.totalValue
 end note
 @enduml

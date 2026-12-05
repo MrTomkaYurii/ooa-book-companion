@@ -1,5 +1,5 @@
 @startuml fig7_8_constraints_model
-' Рис. 7.8 — Фрагмент моделі v6 з обмеженнями версії 6: кратність, означення, інваріанти, рамка
+' Fig. 7.8 — Fragment of model v6 with version 6 constraints: multiplicity, definitions, invariants, frame
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -9,55 +9,55 @@ skinparam nodesep 50
 skinparam ranksep 45
 hide circle
 hide empty methods
-class Замовлення {
-  код : КодЗамовлення
-  номер : String
-  часСтворення : ДатаЧас
-  спосібОплати : СпосібОплати
-  статус : СтатусЗамовлення
-  /сума : Гроші
+class Order {
+  code : OrderCode
+  number : String
+  createdAt : DateTime
+  paymentMethod : PaymentMethod
+  status : OrderStatus
+  /total : Money
   ..OCL..
-  def сумаЗначення : Real
+  def totalValue : Real
 }
-class Доставка {
-  адреса : Адреса
-  плановийЧас : ДатаЧас
-  фактичнийЧас : ДатаЧас [0..1]
+class Delivery {
+  address : Address
+  plannedTime : DateTime
+  actualTime : DateTime [0..1]
 }
-class Платіж {
-  вид : ВидПлатежу
-  сума : Гроші
-  час : ДатаЧас
+class Payment {
+  kind : PaymentKind
+  total : Money
+  time : DateTime
 }
-class Курʼєр {
-  імʼя : String
-  транспорт : Транспорт
+class Courier {
+  name : String
+  transport : VehicleType
 }
-Замовлення "1" -- "1" Доставка : доставляється >
-Замовлення "1" -- "0..*" Платіж : оплачується >
-Доставка "0..*" -- "0..1" Курʼєр : виконується >
+Order "1" -- "1" Delivery : is delivered by >
+Order "1" -- "0..*" Payment : is paid by >
+Delivery "0..*" -- "0..1" Courier : is performed by >
 
-note left of Замовлення
-  <b>життєвий цикл</b>
-  Ж1: готово, переданоКурʼєру,
-      доставлено implies курʼєр <> null
-  Ж2/Ж3: доставлено тоді й лише тоді,
-      коли фактичнийЧас <> null
-  Ж4: скасовано implies курʼєр = null
-  Ж5/Ж6: оплачено implies
-      Σ оплат = сумаЗначення
-  <b>унікальність</b> У1, У2: номер, код
+note left of Order
+  <b>life cycle</b>
+  L1: ready, handedToCourier,
+      delivered implies courier <> null
+  L2/L3: delivered if and only if
+      actualTime <> null
+  L4: cancelled implies courier = null
+  L5/L6: paid implies
+      Σ payments = totalValue
+  <b>uniqueness</b> U1, U2: number, code
 end note
-note bottom of Доставка
-  Т1: плановийЧас > часСтворення
-  Д1а: фактичнийЧас > часСтворення
-  <b>кратність «1»</b> (була 0..1)
+note bottom of Delivery
+  T1: plannedTime > createdAt
+  D1a: actualTime > createdAt
+  <b>multiplicity "1"</b> (was 0..1)
 end note
-note bottom of Платіж
-  Т2: час >= часСтворення
+note bottom of Payment
+  T2: time >= createdAt
 end note
-note right of Курʼєр
-  Кр1: не більше однієї
-  незавершеної доставки
+note right of Courier
+  Cr1: at most one
+  unfinished delivery
 end note
 @enduml

@@ -1,43 +1,43 @@
 @startuml fig8_9_chain
-' Рис. 8.9 — Ланцюг засобів «модель — тести — код — перевірки — мутації» (підрозділи 7.3, 8.1, 8.2)
+' Fig. 8.9 — Toolchain "model — tests — code — checks — mutations" (sections 7.3, 8.1, 8.2)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 12
 skinparam componentStyle rectangle
 left to right direction
-package "Модель аналізу (розділи 5–7)" {
+package "Analysis model (chapters 5–7)" {
   artifact "domain_v6.puml" as dom
   artifact "contracts_v6.ct" as ct
   artifact "delivery_v7.ocl" as ocl
 }
-package "Перевірки з моделі (7.3)" {
+package "Checks from the model (7.3)" {
   component "gen_checks.py" as gen
-  artifact "cases.json\n94 перевірки" as cases
+  artifact "cases.json\n94 checks" as cases
 }
-package "Проєкт (8.1)" {
+package "Design (8.1)" {
   artifact "design_v2_grasp.grasp" as des
 }
-package "Код (8.2)" {
-  component "delivery.py\nреалізація + передумови" as code
-  component "checks.py\nпостумови, інваріанти" as chk
-  component "run_cases.py\nадаптер модель → код" as ad
-  component "extra_tests.py\nД1–Д7" as ex
-  component "mutate.py\n172 мутанти, оракули А–Г" as mut
+package "Code (8.2)" {
+  component "delivery.py\nimplementation + preconditions" as code
+  component "checks.py\npostconditions, invariants" as chk
+  component "run_cases.py\nmodel → code adapter" as ad
+  component "extra_tests.py\nD1–D7" as ex
+  component "mutate.py\n172 mutants, oracles A–D" as mut
 }
 dom --> gen
 ct --> gen
 ocl --> gen
 gen --> cases
-ct --> des : обов'язки
-des --> code : розподіл
+ct --> des : responsibilities
+des --> code : assignment
 ct --> chk : Q…
-ocl --> chk : інваріанти
+ocl --> chk : invariants
 cases --> ad
 ad --> code
-chk --> code : перевіряє
-mut --> code : мутує
+chk --> code : checks
+mut --> code : mutates
 mut --> ad
 mut --> ex
-mut ..> ct : зміни до моделі\n(табл. 8.21)
+mut ..> ct : model changes\n(table 8.21)
 @enduml
