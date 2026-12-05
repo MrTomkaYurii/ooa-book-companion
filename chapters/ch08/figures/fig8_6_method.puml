@@ -1,37 +1,37 @@
 @startuml fig8_6_method
-' Рис. 8.6 — Перенесення контрактів і інваріантів у код та оцінювання оракулів мутаціями (підрозділ 8.2)
+' Fig. 8.6 — Carrying contracts and invariants into code and evaluating oracles with mutations (section 8.2)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 12
 start
-:1. Реалізувати проєкт v2 (8.1):
-методи класів-експертів, контролери;
-:2. Передумови → перевірки на вході
-методу експерта (ВідмоваОперації
-з іменами П…);
-:3. Постумови → перевірки в обгортці
-системної операції (знімок @pre);
-:4. Інваріанти → функція над станом,
-що викликається після операції;
-:5. Тести з моделі (7.3): переходи,
-відмови, негативні знімки;
-:6. Мутанти реалізації (ВІ, ЗЛ, ПО, ЛО, АК);
-:7. Оракули А → Б → В;
-while (є вцілілі мутанти?) is (так)
-  if (еквівалентний?) then (так)
-    :позначити й пояснити;
-  else (ні)
-    :класифікувати прогалину:
-    межа, кілька обʼєктів,
-    взаємодія поза моделлю, ...;
-    :додати перевірку Д
-    (або постумову / інваріант
-    у модель — зворотний звʼязок);
+:1. Implement design v2 (8.1):
+methods of expert classes, controllers;
+:2. Preconditions → checks at the entry
+of the expert method (OperationRefused
+with names P…);
+:3. Postconditions → checks in the wrapper
+of the system operation (@pre snapshot);
+:4. Invariants → a function over the state
+called after the operation;
+:5. Model-based tests (7.3): transitions,
+refusals, negative snapshots;
+:6. Implementation mutants (RS, EL, CR, LO, AC);
+:7. Oracles A → B → C;
+while (surviving mutants?) is (yes)
+  if (equivalent?) then (yes)
+    :mark and explain;
+  else (no)
+    :classify the gap:
+    boundary, several objects,
+    interaction outside the model, ...;
+    :add check D
+    (or a postcondition / invariant
+    to the model — feedback);
   endif
-  :повторити мутаційний аналіз;
-endwhile (ні)
-:8. Зафіксувати оракул і пороги
-для безперервної інтеграції;
+  :repeat mutation analysis;
+endwhile (no)
+:8. Record the oracle and thresholds
+for continuous integration;
 stop
 @enduml

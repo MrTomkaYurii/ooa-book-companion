@@ -1,40 +1,40 @@
 @startuml fig8_1_method
-' Рис. 8.1 — Методика розподілу обов’язків від контрактів до проєктних взаємодій (підрозділ 8.1)
+' Fig. 8.1 — Method of assigning responsibilities from contracts to design interactions (section 8.1)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 12
 start
-:1. Вивести обов’язки з контрактів:
-створити / встановити / звʼязати / знати
+:1. Derive responsibilities from contracts:
+create / set / link / know
 (grasp_check.py duties);
-:2. Обрати контролер для кожної
-системної операції (Controller);
-:3. Для кожного обовʼязку «створити X»
-обрати творця (Creator):
-містить → записує → має дані;
-:4. Для «встановити», «звʼязати», «знати»
-призначити власника даних (Information Expert);
-if (немає природного власника
-або зачеплення зростає?) then (так)
-  :5. Ввести штучний клас:
+:2. Choose a controller for each
+system operation (Controller);
+:3. For each "create X" responsibility
+choose a creator (Creator):
+contains → records → has the data;
+:4. For "set", "link", "know"
+assign the data owner (Information Expert);
+if (no natural owner
+or coupling grows?) then (yes)
+  :5. Introduce a fabricated class:
   Pure Fabrication, Indirection,
   Protected Variations;
-else (ні)
+else (no)
 endif
-:6. Записати взаємодії (.grasp)
-з анотаціями обов’язків;
-:7. Перевірити: К1, П1, Т1, Е1, З1
+:6. Write the interactions (.grasp)
+with responsibility annotations;
+:7. Check: K1, R1, C1, E1, V1
 (grasp_check.py check);
-if (є порушення?) then (так)
-  :переглянути рішення
-  кроків 2–5;
+if (violations?) then (yes)
+  :revise the decisions
+  of steps 2–5;
   detach
-else (ні)
+else (no)
 endif
-:8. Оцінити зачеплення й зв’язність
-(пари залежностей, обов’язки на клас);
-:9. Згенерувати діаграми послідовності
-й діаграму проєктних класів;
+:8. Assess coupling and cohesion
+(dependency pairs, responsibilities per class);
+:9. Generate sequence diagrams
+and the design class diagram;
 stop
 @enduml

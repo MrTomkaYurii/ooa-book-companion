@@ -1,39 +1,39 @@
 @startuml fig8_10_method
-' Рис. 8.10 — LLM у переході від аналізу до проєкту й коду під контролем трьох оракулів (підрозділ 8.3)
+' Fig. 8.10 — LLM in the transition from analysis to design and code under the control of three oracles (section 8.3)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 12
-|Аналітик / проєктувальник|
+|Analyst / designer|
 start
-:Модель аналізу, контракти,
-проєкт v2, код і перевірки (8.1–8.2);
-:Сформулювати завдання для LLM:
-розподіл обовʼязків або зміна коду;
+:Analysis model, contracts,
+design v2, code and checks (8.1–8.2);
+:Formulate the task for the LLM:
+responsibility assignment or code change;
 |LLM|
-:Згенерувати взаємодії (.grasp)
-або новий текст модуля;
-|Оракули|
-if (завдання — проєкт?) then (так)
+:Generate interactions (.grasp)
+or a new module text;
+|Oracles|
+if (task is design?) then (yes)
   :grasp_check.py:
-  К1, П1, Т1, Е1, З1 + зайві обовʼязки;
-else (код)
-  :101 перевірка з постумовами
-  й інваріантами (8.2);
-  :мутаційна оцінка (оракул Г);
+  K1, R1, C1, E1, V1 + extra responsibilities;
+else (code)
+  :101 checks with postconditions
+  and invariants (8.2);
+  :mutation score (oracle D);
 endif
-:consistency.py: М↔К, П↔К, С↔К;
-if (порушення чи регресія?) then (так)
+:consistency.py: M↔C, D↔C, S↔C;
+if (violation or regression?) then (yes)
   |LLM|
-  :ремонт за звітом оракула
-  (не більше 2 ітерацій);
-  |Оракули|
-  :повторна перевірка;
-else (ні)
+  :repair by the oracle report
+  (at most 2 iterations);
+  |Oracles|
+  :repeated check;
+else (no)
 endif
-|Аналітик / проєктувальник|
-:Рецензія рішень «сірих зон»
-і розбіжностей узгодженості;
-:Прийняти зміну або відхилити;
+|Analyst / designer|
+:Review of "grey zone" decisions
+and consistency discrepancies;
+:Accept or reject the change;
 stop
 @enduml

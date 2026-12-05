@@ -1,55 +1,55 @@
 @startuml fig7_18_method
-' Рис. 7.18 — Методика генерації обмежень OCL за допомогою LLM з двома оракулами (підрозділ 7.4)
+' Fig. 7.18 — Method for generating OCL constraints with an LLM using two oracles (section 7.4)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 12
-|Аналітик|
+|Analyst|
 start
-:1. Підготувати специфікацію:
-одне атомарне правило,
-терміни глосарію;
-|Засіб генерації|
-:2. Підготувати контекст:
-модель класів (повністю або
-відбір + сусіди), приклади;
-:3. Запит до LLM;
-:4. Виділити вираз
-з відповіді (<OCL>…</OCL>);
-:5. Перевірка Eclipse OCL
-(розбір, типи, імена);
-while (помилка і ітерацій < 3?) is (так)
-  :Ремонт: повідомлення
-  рушія → повторний запит;
-  :Перевірка Eclipse OCL;
-endwhile (ні)
-if (дійсне?) then (ні)
-  |Аналітик|
-  :Записати вручну;
+:1. Prepare the specification:
+one atomic rule,
+glossary terms;
+|Generation tool|
+:2. Prepare the context:
+class model (in full or
+selection + neighbors), examples;
+:3. Query the LLM;
+:4. Extract the expression
+from the response (<OCL>…</OCL>);
+:5. Eclipse OCL check
+(parsing, types, names);
+while (error and iterations < 3?) is (yes)
+  :Repair: engine message
+  → new query;
+  :Eclipse OCL check;
+endwhile (no)
+if (valid?) then (no)
+  |Analyst|
+  :Write by hand;
   stop
-else (так)
+else (yes)
 endif
-|Засіб генерації|
-:6. Обчислити на знімках
-(простір 7.3 + граничні збурення);
-:Вибрати знімки, що розрізняють
-кандидата й варіанти;
-|Аналітик|
-:7. Відповісти: допустимий
-чи недопустимий кожен знімок;
-if (є розбіжність із задумом?) then (так)
-  |Засіб генерації|
-  :Ремонт: контрприклад-знімок
-  → повторний запит;
-  note right: не більше 2 ітерацій,\nдалі — вручну
-  :Повернутися до кроку 5;
+|Generation tool|
+:6. Evaluate on snapshots
+(space of 7.3 + boundary perturbations);
+:Pick snapshots that distinguish
+the candidate from variants;
+|Analyst|
+:7. Answer: is each snapshot
+admissible or not;
+if (disagreement with intent?) then (yes)
+  |Generation tool|
+  :Repair: counterexample snapshot
+  → new query;
+  note right: at most 2 iterations,\nthen by hand
+  :Return to step 5;
   detach
-else (ні)
+else (no)
 endif
-|Аналітик|
-:8. Рецензія за переліком (А)/(Р),
-імʼя, трасування до вимоги;
-:9. Додати в delivery.ocl,
-перезапустити валідацію 7.3;
+|Analyst|
+:8. Review by checklist (A)/(P),
+name, tracing to the requirement;
+:9. Add to delivery.ocl,
+rerun validation 7.3;
 stop
 @enduml

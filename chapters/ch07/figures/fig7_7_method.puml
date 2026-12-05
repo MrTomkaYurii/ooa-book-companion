@@ -1,42 +1,42 @@
 @startuml fig7_7_method
-' Рис. 7.7 — Методика проєктування й перевірки інваріантів і контрактів системних операцій
+' Fig. 7.7 — Method for designing and checking invariants and contracts of system operations
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 12
 skinparam ActivityBorderThickness 1
 start
-:1. Інвентаризувати бізнес-правила
-(вимоги, глосарій, автомат станів);
-:2. Класифікувати правило:
-інваріант стану / передумова / постумова /
-похідне значення / кратність;
-:3. Записати інваріанти за видами
-(атрибутні, міжобʼєктні, життєвого циклу,
-часові, унікальності);
-:4. Записати контракт: передумови, ефект,
-постумови і рамку «зміни:»;
-:5. Визначити похідні значення:
+:1. Inventory the business rules
+(requirements, glossary, state machine);
+:2. Classify the rule:
+state invariant / precondition / postcondition /
+derived value / multiplicity;
+:3. Write the invariants by kind
+(attribute, inter-object, life cycle,
+temporal, uniqueness);
+:4. Write the contract: preconditions, effect,
+postconditions and the "modifies:" frame;
+:5. Define derived values:
 derive / def / body / init;
-:6. Побудувати матрицю
-«операція × інваріант»;
-:7. Виконати сценарії
+:6. Build the
+"operation × invariant" matrix;
+:7. Execute the scenarios
 (ssd_check.py);
-if (зауваження?) then (так)
-  :виправити модель,
-  контракт або сценарій;
+if (findings?) then (yes)
+  :fix the model,
+  contract or scenario;
   detach
-else (ні)
+else (no)
 endif
-:8. Мутаційний аналіз ефектів
+:8. Mutation analysis of effects
 (contract_strength.py);
-if (вижили мутанти?) then (так)
-  :9. Для кожного вцілілого: посилити
-  інваріант / постумову / рамку,
-  додати сценарій або обґрунтувати;
+if (mutants survived?) then (yes)
+  :9. For each survivor: strengthen the
+  invariant / postcondition / frame,
+  add a scenario or justify;
   detach
-else (ні)
+else (no)
 endif
-:10. Зафіксувати версію і журнал рішень;
+:10. Record the version and decision log;
 stop
 @enduml

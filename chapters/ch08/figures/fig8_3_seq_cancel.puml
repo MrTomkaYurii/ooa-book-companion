@@ -5,17 +5,17 @@ skinparam defaultFontName "Arial"
 skinparam defaultFontSize 12
 hide footbox
 skinparam sequenceMessageAlign center
-actor "Актор" as Система
-participant "КонтролерСкасування" as КонтролерСкасування <<control>>
-participant "Замовлення" as Замовлення
-participant "Доставка" as Доставка
-participant "Платіж" as Платіж
-participant "ПлатіжнийШлюз" as ПлатіжнийШлюз <<adapter>>
-Система -> КонтролерСкасування : скасуватиОператором(замовлення, причина)
-КонтролерСкасування -> Замовлення : скасуватиОператором(причина)\n<size:10>[встановити Замовлення.статус]</size>
-Замовлення -> Доставка : звільнитиКурʼєра()\n<size:10>[розірвати Доставка.курʼєр]</size>
-Замовлення -> Замовлення : сумаЗначення()\n<size:10>[знати Замовлення.сумаЗначення]</size>
-Замовлення -> Платіж : «create»(повернення, сума, час)\n<size:10>[створити Платіж]</size>\n<size:10>[встановити Платіж.вид]</size>\n<size:10>[встановити Платіж.сума]</size>\n<size:10>[встановити Платіж.час]</size>
-Замовлення -> Замовлення : додатиПлатіж(п)\n<size:10>[звʼязати Замовлення.платежі]</size>
-КонтролерСкасування -> ПлатіжнийШлюз : повернутиКошти(замовлення)
+actor "Actor" as System
+participant "CancellationController" as CancellationController <<control>>
+participant "Order" as Order
+participant "Delivery" as Delivery
+participant "Payment" as Payment
+participant "PaymentGateway" as PaymentGateway <<adapter>>
+System -> CancellationController : cancelByOperator(order, reason)
+CancellationController -> Order : cancelByOperator(reason)\n<size:10>[set Order.status]</size>
+Order -> Delivery : releaseCourier()\n<size:10>[unlink Delivery.courier]</size>
+Order -> Order : totalValue()\n<size:10>[know Order.totalValue]</size>
+Order -> Payment : «create»(refund, total, time)\n<size:10>[create Payment]</size>\n<size:10>[set Payment.kind]</size>\n<size:10>[set Payment.total]</size>\n<size:10>[set Payment.time]</size>
+Order -> Order : addPayment(p)\n<size:10>[link Order.payments]</size>
+CancellationController -> PaymentGateway : refund(order)
 @enduml
