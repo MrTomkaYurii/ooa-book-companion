@@ -1,4 +1,8 @@
-"""Завдання 4.4-3 і 4.4-5. Три нові мутанти, оракул синонімів (М10) і правила для невиявлених.
+"""Exercises 4.4-3 and 4.4-5. Three new mutants and a synonym oracle.
+
+FOR UKRAINIAN TEXT: the experiment was run for the Ukrainian text, so the inputs, prompts, rules and output below stay Ukrainian.
+
+Завдання 4.4-3 і 4.4-5. Три нові мутанти, оракул синонімів (М10) і правила для невиявлених.
 
   python solutions/ch04/4.4/mutants_extra.py
 

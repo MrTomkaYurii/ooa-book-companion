@@ -1,4 +1,8 @@
-"""Завдання 4.4-2. req2model.py з нормалізацією словоформ замість обрізання до основи.
+"""Exercise 4.4-2. req2model.py with word form normalisation instead of truncation.
+
+FOR UKRAINIAN TEXT: the experiment was run for the Ukrainian text, so the inputs, prompts, rules and output below stay Ukrainian.
+
+Завдання 4.4-2. req2model.py з нормалізацією словоформ замість обрізання до основи.
 
   python solutions/ch04/4.4/req2model_lemma.py
 
