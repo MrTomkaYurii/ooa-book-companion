@@ -1,26 +1,26 @@
 @startuml c4_dynamic_payment
-' Вид безпеки (завдання 3.4-1): сценарій оплати карткою. Тег pci — контейнер бачить платіжні дані або їхній токен.
+' Security view (exercise 3.4-1): the card payment scenario. Tag pci: the container sees payment data or their token.
 !include <C4/C4_Dynamic>
 skinparam defaultFontName "Arial"
-AddElementTag("pci", $bgColor="#7a1f1f", $legendText="обробляє платіжні дані (PCI DSS)")
-AddElementTag("token", $bgColor="#8a6d1d", $legendText="бачить лише токен і статус")
+AddElementTag("pci", $bgColor="#7a1f1f", $legendText="processes payment data (PCI DSS)")
+AddElementTag("token", $bgColor="#8a6d1d", $legendText="sees only the token and status")
 
-Person(client, "Клієнт")
-Container(clientApp, "Застосунок клієнта", "мобільний застосунок, SDK провайдера", "Картка вводиться у формі SDK провайдера", $tags="token")
-Container(gateway, "API-шлюз", "шлюз", "TLS, автентифікація", $tags="token")
-Container(orders, "Сервіс «Замовлення»", "Python", "Сума й номер замовлення")
-Container(payments, "Сервіс «Платежі»", "Python, ізольований простір імен", "Токен, статус, повернення", $tags="token")
-ContainerQueue(broker, "Брокер подій", "брокер повідомлень", "Події без платіжних даних")
-System_Ext(psp, "Платіжний провайдер", "Зберігає й обробляє дані картки", $tags="pci")
+Person(client, "Customer")
+Container(clientApp, "Customer app", "mobile app, provider SDK", "The card is entered into the provider SDK form", $tags="token")
+Container(gateway, "API gateway", "gateway", "TLS, authentication", $tags="token")
+Container(orders, "Order service", "Python", "Order total and number")
+Container(payments, "Payments service", "Python, isolated namespace", "Token, status, refunds", $tags="token")
+ContainerQueue(broker, "Event broker", "message broker", "Events without payment data")
+System_Ext(psp, "Payment provider", "Stores and processes card data", $tags="pci")
 
-Rel(client, clientApp, "Вводить дані картки", "форма SDK")
-Rel(clientApp, psp, "Дані картки → токен", "HTTPS")
-Rel(clientApp, gateway, "Оформити замовлення з токеном", "HTTPS")
-Rel(gateway, orders, "Команда оформити", "HTTP")
-Rel(orders, payments, "Створити платіж (номер, сума, токен)", "mTLS")
-Rel(payments, psp, "Списати за токеном", "HTTPS")
-Rel(psp, payments, "Вебхук з підписом: оплачено", "HTTPS")
-Rel(payments, broker, "ПлатіжПідтверджено (без даних картки)")
-Rel(broker, orders, "ПлатіжПідтверджено")
+Rel(client, clientApp, "Enters card data", "SDK form")
+Rel(clientApp, psp, "Card data → token", "HTTPS")
+Rel(clientApp, gateway, "Place the order with the token", "HTTPS")
+Rel(gateway, orders, "Command place", "HTTP")
+Rel(orders, payments, "Create payment (number, total, token)", "mTLS")
+Rel(payments, psp, "Charge by token", "HTTPS")
+Rel(psp, payments, "Signed webhook: paid", "HTTPS")
+Rel(payments, broker, "PaymentConfirmed (no card data)")
+Rel(broker, orders, "PaymentConfirmed")
 SHOW_LEGEND()
 @enduml

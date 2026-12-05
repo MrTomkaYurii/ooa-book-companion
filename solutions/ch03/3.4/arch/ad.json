@@ -1,156 +1,156 @@
 {
-  "предмет_опису": "Платформа замовлення та доставки їжі",
-  "зацікавлені_сторони": {
-    "Клієнт": [
-      "К1"
+  "entity_of_interest": "Food ordering and delivery platform",
+  "stakeholders": {
+    "Customer": [
+      "Q1"
     ],
-    "Продавець": [
-      "К2"
+    "Merchant": [
+      "Q2"
     ],
-    "Власник продукту": [
-      "К1",
-      "К3",
-      "К7"
+    "Product owner": [
+      "Q1",
+      "Q3",
+      "Q7"
     ],
-    "Розробники": [
-      "К4",
-      "К5",
-      "К6"
+    "Developers": [
+      "Q4",
+      "Q5",
+      "Q6"
     ],
-    "Експлуатація (DevOps)": [
-      "К6",
-      "К8"
+    "Operations (DevOps)": [
+      "Q6",
+      "Q8"
     ],
-    "Служба безпеки": [
-      "К9"
+    "Security team": [
+      "Q9"
     ],
-    "Аналітик предметної області": [
-      "К3",
-      "К5"
+    "Domain analyst": [
+      "Q3",
+      "Q5"
     ]
   },
-  "інтереси": {
-    "К1": "Чи можна замовити, оплатити й відстежити доставку?",
-    "К2": "Як продавець отримує й обробляє замовлення?",
-    "К3": "Як система поводиться в кожному стані замовлення, зокрема при скасуваннях і тайм-аутах?",
-    "К4": "Які сервіси існують і як вони взаємодіють?",
-    "К5": "Як модель предметної області відображається на компоненти?",
-    "К6": "Як сервіси розгортаються й масштабуються?",
-    "К7": "Які зовнішні системи потрібні і хто за них відповідає?",
-    "К8": "Як відстежувати збої й затримки подій?",
-    "К9": "Як захищено платіжні дані?"
+  "concerns": {
+    "Q1": "Can one order, pay and track the delivery?",
+    "Q2": "How does a merchant receive and process orders?",
+    "Q3": "How does the system behave in each order state, including cancellations and time-outs?",
+    "Q4": "Which services exist and how do they interact?",
+    "Q5": "How is the domain model mapped to components?",
+    "Q6": "How are the services deployed and scaled?",
+    "Q7": "Which external systems are needed and who is responsible for them?",
+    "Q8": "How are failures and event delays tracked?",
+    "Q9": "How is payment data protected?"
   },
-  "точки_зору": {
-    "Контекст": {
-      "інтереси": [
-        "К1",
-        "К2",
-        "К7"
+  "viewpoints": {
+    "Context": {
+      "concerns": [
+        "Q1",
+        "Q2",
+        "Q7"
       ],
-      "види_моделей": [
-        "C4: діаграма контексту системи"
+      "model_kinds": [
+        "C4: system context diagram"
       ]
     },
-    "Контейнери": {
-      "інтереси": [
-        "К4",
-        "К7",
-        "К9"
+    "Containers": {
+      "concerns": [
+        "Q4",
+        "Q7",
+        "Q9"
       ],
-      "види_моделей": [
-        "C4: діаграма контейнерів"
+      "model_kinds": [
+        "C4: container diagram"
       ]
     },
-    "Компоненти": {
-      "інтереси": [
-        "К4",
-        "К5"
+    "Components": {
+      "concerns": [
+        "Q4",
+        "Q5"
       ],
-      "види_моделей": [
-        "C4: діаграма компонентів",
-        "UML: діаграма компонентів"
+      "model_kinds": [
+        "C4: component diagram",
+        "UML: component diagram"
       ]
     },
-    "Поведінка": {
-      "інтереси": [
-        "К3"
+    "Behavior": {
+      "concerns": [
+        "Q3"
       ],
-      "види_моделей": [
-        "UML: автомат станів",
-        "траса виконання"
+      "model_kinds": [
+        "UML: state machine",
+        "execution trace"
       ]
     },
-    "Розгортання": {
-      "інтереси": [
-        "К6",
-        "К8"
+    "Deployment": {
+      "concerns": [
+        "Q6",
+        "Q8"
       ],
-      "види_моделей": [
-        "C4: діаграма розгортання"
+      "model_kinds": [
+        "C4: deployment diagram"
       ]
     }
   },
-  "види": {
-    "Вид контексту": {
-      "точка_зору": "Контекст",
-      "моделі": [
+  "views": {
+    "Context view": {
+      "viewpoint": "Context",
+      "models": [
         "c4_context.puml"
       ]
     },
-    "Вид контейнерів": {
-      "точка_зору": "Контейнери",
-      "моделі": [
+    "Container view": {
+      "viewpoint": "Containers",
+      "models": [
         "c4_container.puml"
       ]
     },
-    "Вид компонентів сервісу «Замовлення»": {
-      "точка_зору": "Компоненти",
-      "моделі": [
+    "Component view of the Order service": {
+      "viewpoint": "Components",
+      "models": [
         "c4_component.puml"
       ]
     },
-    "Вид поведінки замовлення": {
-      "точка_зору": "Поведінка",
-      "моделі": [
-        "../../../../chapters/ch03/code/frozen-uk/order_states_exec.puml"
+    "Order behavior view": {
+      "viewpoint": "Behavior",
+      "models": [
+        "../../../../chapters/ch03/code/order_states_exec.puml"
       ]
     },
-    "Вид розгортання": {
-      "точка_зору": "Розгортання",
-      "моделі": [
+    "Deployment view": {
+      "viewpoint": "Deployment",
+      "models": [
         "c4_deployment.puml"
       ]
     }
   },
-  "відповідності": [
+  "correspondences": [
     {
-      "назва": "В1 контейнери ↔ обмежені контексти",
-      "вид": "елементи",
-      "джерело": "../../../../chapters/ch02/code/frozen-uk/contexts.puml",
-      "відбір": {
+      "name": "C1 containers ↔ bounded contexts",
+      "kind": "elements",
+      "source": "../../../../chapters/ch02/code/p23/models/contexts.puml",
+      "select": {
         "regex": "^component\\s+\"([^\"]+)\""
       },
-      "ціль": "c4_container.puml",
-      "відбір_цілі": {
+      "target": "c4_container.puml",
+      "select_target": {
         "c4": [
           "Container"
         ]
       },
-      "шаблон": "Сервіс «{}»"
+      "template": "{} service"
     },
     {
-      "назва": "В2 рівні C4 узгоджені",
-      "вид": "елементи",
-      "джерело": "c4_component.puml",
-      "відбір": {
+      "name": "C2 C4 levels are consistent",
+      "kind": "elements",
+      "source": "c4_component.puml",
+      "select": {
         "c4": [
           "Container",
           "ContainerDb",
           "ContainerQueue"
         ]
       },
-      "ціль": "c4_container.puml",
-      "відбір_цілі": {
+      "target": "c4_container.puml",
+      "select_target": {
         "c4": [
           "Container",
           "ContainerDb",
@@ -159,31 +159,30 @@
       }
     },
     {
-      "назва": "В3 компоненти ↔ проєктні класи UC1",
-      "вид": "елементи",
-      "джерело": "../../../../chapters/ch01/code/frozen-uk/design_uc1_classes.puml",
-      "відбір": {
+      "name": "C3 components ↔ UC1 design classes",
+      "kind": "elements",
+      "source": "../../../../chapters/ch01/code/p14/design_uc1_classes.puml",
+      "select": {
         "regex": "^\\s*class\\s+(\\S+)\\s+<<(?:control|repository)>>"
       },
-      "ціль": "c4_component.puml",
-      "відбір_цілі": {
+      "target": "c4_component.puml",
+      "select_target": {
         "c4": [
           "Component"
         ]
       },
-      "заміни": {
-        "Каталог": "КлієнтКаталогу"
-      },
-      "обґрунтування": "ADR-0006"
+      "replacements": {
+        "Catalog": "CatalogClient"
+      }
     },
     {
-      "назва": "В4 події предметної області ↔ брокер",
-      "вид": "потік подій",
-      "джерело": "../../../../chapters/ch05/figures/fig5_8_context_map.puml",
-      "ціль": "c4_container.puml",
-      "брокер": "Брокер подій",
-      "шаблон": "Сервіс «{}»"
+      "name": "C4 domain events ↔ broker",
+      "kind": "event flow",
+      "source": "../../../../chapters/ch05/figures/fig5_8_context_map.puml",
+      "target": "c4_container.puml",
+      "broker": "Event broker",
+      "template": "{} service"
     }
   ],
-  "рішення": "adr"
+  "decisions": "adr"
 }

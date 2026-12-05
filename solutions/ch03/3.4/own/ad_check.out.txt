@@ -1,19 +1,19 @@
-Опис архітектури: Супровідний репозиторій книги
-1. Зацікавлені сторони й інтереси
-   [так] Читач книги: інтересів 1
-   [так] Автор: інтересів 2
-   [так] інтересів 2; не охоплено точками зору: немає
-2. Точки зору й види
-   [так] точка зору «Контейнери»: видів моделей 1; видів 1
-   [так] вид «Вид репозиторію» → «Контейнери», моделей 1
-   [так]    c4_container.puml: елементів 6, зв'язків 5, зв'язків з невідомими елементами 0
-3. Прогалини опису
-   [так] інтереси, охоплені лише точками зору без видів: немає
-4. Відповідності між видами
-5. Записи архітектурних рішень (ADR)
-   [так] 0001: статус «прийнято», розділи повні, елементів 3, невідомих 0
-   [так] 0002: статус «прийнято», розділи повні, елементів 2, невідомих 0
-Підсумок: перевірок з невідповідностями 0
-== негативна перевірка: посилання на неіснуючий елемент
-   [НІ ] 0001: статус «прийнято», розділи повні, елементів 3, невідомих 1: Спільні утиліти (utils)
-Підсумок: перевірок з невідповідностями 1
+Architecture description: The book's companion repository
+1. Stakeholders and concerns
+   [yes] Reader of the book: concerns 1
+   [yes] Author: concerns 2
+   [yes] concerns 2; not framed by viewpoints: none
+2. Viewpoints and views
+   [yes] viewpoint "Containers": model kinds 1; views 1
+   [yes] view "Repository view" → "Containers", models 1
+   [yes]    c4_container.puml: elements 6, relations 5, relations with unknown elements 0
+3. Gaps in the description
+   [yes] concerns framed only by viewpoints without views: none
+4. Correspondences between views
+5. Architecture decision records (ADR)
+   [yes] 0001: status "accepted", sections complete, elements 3, unknown 0
+   [yes] 0002: status "accepted", sections complete, elements 2, unknown 0
+Total: checks with nonconformities 0
+== negative check: a reference to a non-existent element
+   [NO ] 0001: status "accepted", sections complete, elements 3, unknown 1: Shared utilities (utils)
+Total: checks with nonconformities 1

@@ -1,16 +1,16 @@
 @startuml own_repo
-' Вид контейнерів супровідного репозиторію книги (приклад «власного проєкту» для завдання 3.4-6)
+' Container view of the book's companion repository (an example of "your own project" for exercise 3.4-6)
 !include <C4/C4_Container>
-Person(reader, "Читач книги")
-System_Boundary(repo, "Супровідний репозиторій") {
-  Container(chapters, "Код кейсу (chapters)", "PlantUML, Python, Java", "Моделі й засоби, на які посилаються лістинги")
-  Container(tools, "Спільні засоби (tools)", "Python", "Перевірки моделей")
-  Container(solutions, "Розвʼязки (solutions)", "Markdown, Python, Java", "Розвʼязки практичних завдань")
+Person(reader, "Reader of the book")
+System_Boundary(repo, "Companion repository") {
+  Container(chapters, "Case code (chapters)", "PlantUML, Python, Java", "Models and tools referred to by the listings")
+  Container(tools, "Shared tools (tools)", "Python", "Model checks")
+  Container(solutions, "Solutions", "Markdown, Python, Java", "Solutions of the practical exercises")
 }
-System_Ext(vendor, "Сторонні ланцюжки інструментів", "Papyrus, PlantUML, Ollama")
-Rel(reader, solutions, "Читає й запускає")
-Rel(solutions, chapters, "Читає моделі книги")
-Rel(solutions, tools, "Імпортує перевірки")
-Rel(chapters, tools, "Імпортує перевірки")
-Rel(tools, vendor, "Запускає через OOA_TOOLCHAINS")
+System_Ext(vendor, "Third-party toolchains", "Papyrus, PlantUML, Ollama")
+Rel(reader, solutions, "Reads and runs")
+Rel(solutions, chapters, "Reads the book's models")
+Rel(solutions, tools, "Imports checks")
+Rel(chapters, tools, "Imports checks")
+Rel(tools, vendor, "Runs through OOA_TOOLCHAINS")
 @enduml
