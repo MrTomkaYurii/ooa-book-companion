@@ -21,7 +21,7 @@ The code is in English. `llm_design.py`, `llm_refactor.py` and their recorded ru
 - `p82/` — 9 files (section 8.2)
   - `checks.py` — Section 8.2. Postconditions and invariants of the analysis model (contracts_v6.ct, delivery_v7.ocl) as code checks.
   - `delivery.py` — Section 8.2. Python implementation of design v2 (section 8.1) of the delivery platform.
-  - `extra_tests.py` — Section 8.2. Complementary checks added for surviving mutants (oracle Г = В + these checks).
+  - `extra_tests.py` — Section 8.2. Complementary checks added for surviving mutants (oracle D = C + these checks).
   - `mutate.py` — Section 8.2. Mutation analysis of delivery.py with three oracles.
   - `refs.py` — Numbering of citations [@key] in the parts of 8.2 following the alphabetical reference list (DSTU 8302:2015).
   - `run_cases.py` — Section 8.2. Runs the 94 checks generated from the analysis model (section 7.3) against delivery.py.
