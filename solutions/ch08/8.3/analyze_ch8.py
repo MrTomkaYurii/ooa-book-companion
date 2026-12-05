@@ -1,4 +1,6 @@
-"""Перевірка результатів llm_ch8.py за збереженими відповідями (модель не викликається).
+"""FOR UKRAINIAN TEXT: recorded experiment on the Ukrainian model, prompts and answers.
+
+Перевірка результатів llm_ch8.py за збереженими відповідями (модель не викликається).
 
   python solutions/ch08/8.3/analyze_ch8.py
 

@@ -1,4 +1,6 @@
-"""Завдання 9.3-5. Переклад моделі v6 у SysML v2 локальною LLM (запит готує uml2sysml.py llm).
+"""FOR UKRAINIAN TEXT: recorded experiment on the Ukrainian model, prompts and answers.
+
+Завдання 9.3-5. Переклад моделі v6 у SysML v2 локальною LLM (запит готує uml2sysml.py llm).
 
 3 прогони qwen3:14b; відповіді кешуються в runs/. Підраховується лише присутність конструкцій і деякі
 ознаки синтаксису UML/OCL, чужого SysML v2. Інструментальної перевірки синтаксису немає.

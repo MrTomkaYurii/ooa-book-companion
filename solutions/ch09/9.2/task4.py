@@ -1,7 +1,7 @@
-"""Завдання 9.2-4. Еталон власної предметної області (бібліотека): 10 інваріантів, знімки, мутанти.
+"""Exercise 9.2-4. A reference set for an own domain (library): 10 invariants, snapshots, mutants.
 
-Обчислювач — tools/ocl_mini через Model/World із tools/ssd_check. Мутант виявлений, якщо хоча б на одному
-знімку його значення відрізняється від еталонного. Знімки: базовий і точкові збурення.
+The evaluator is tools/ocl_mini through Model/World of tools/ssd_check. A mutant is detected if on at least one
+snapshot its value differs from the reference. Snapshots: the base one and point perturbations.
 """
 import copy
 import hashlib
@@ -12,110 +12,110 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
-from model_evolution_uk import parse_domain  # noqa: E402
-from ssd_check_uk import Model, World, Evaluator, Ref, ocl_parse  # noqa: E402
+from model_evolution import parse_domain  # noqa: E402
+from ssd_check import Model, World, Evaluator, Ref, ocl_parse  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.stdout.reconfigure(encoding="utf-8")
 
-PUML = """class Читач {
-  квиток : String
-  борг : Integer
-  заблокований : Boolean
+PUML = """class Reader {
+  card : String
+  debt : Integer
+  blocked : Boolean
 }
-class Книга {
-  інвентарний : String
-  рік : Integer
+class Book {
+  inventory : String
+  year : Integer
 }
-class Видача {
-  деньВидачі : Integer
-  строк : Integer
-  деньПовернення : Integer [0..1]
-  продовжень : Integer
+class Loan {
+  loanDay : Integer
+  term : Integer
+  returnDay : Integer [0..1]
+  extensions : Integer
 }
-Читач "1" -- "0..*" Видача : отримує >
-Книга "1" -- "0..*" Видача : видається >
+Reader "1" -- "0..*" Loan : receives >
+Book "1" -- "0..*" Loan : lent >
 """
-ROLES = ["Читач -- Видача : читач / видачі", "Книга -- Видача : книга / видачі"]
+ROLES = ["Reader -- Loan : reader / loans", "Book -- Loan : book / loans"]
 
-# (назва, клас, еталон, три мутанти)
+# (name, class, reference, three mutants)
 INV = [
-    ("Б1_строк", "Видача", "self.строк >= 1 and self.строк <= 30",
-     ["self.строк >= 0 and self.строк <= 30", "self.строк >= 1 and self.строк < 30", "self.строк >= 1"]),
-    ("Б2_поверненняПісляВидачі", "Видача", "self.деньПовернення <> null implies self.деньПовернення >= self.деньВидачі",
-     ["self.деньПовернення <> null implies self.деньПовернення > self.деньВидачі",
-      "self.деньПовернення >= self.деньВидачі", "self.деньПовернення <> null implies self.деньПовернення <= self.деньВидачі"]),
-    ("Б3_продовжень", "Видача", "self.продовжень >= 0 and self.продовжень <= 2",
-     ["self.продовжень <= 2", "self.продовжень >= 0 and self.продовжень <= 3", "self.продовжень >= 0 and self.продовжень < 2"]),
-    ("Б4_борг", "Читач", "self.борг >= 0", ["self.борг > 0", "self.борг >= -100", "self.борг <= 0"]),
-    ("Б5_блокування", "Читач", "self.борг > 100 implies self.заблокований",
-     ["self.борг >= 100 implies self.заблокований", "self.заблокований implies self.борг > 100",
-      "self.борг > 1000 implies self.заблокований"]),
-    ("Б6_ліміт", "Читач", "self.видачі->select(в | в.деньПовернення = null)->size() <= 5",
-     ["self.видачі->size() <= 5", "self.видачі->select(в | в.деньПовернення = null)->size() < 5",
-      "self.видачі->select(в | в.деньПовернення <> null)->size() <= 5"]),
-    ("Б7_заблокованийБезНових", "Читач",
-     "self.заблокований implies self.видачі->forAll(в | в.деньПовернення <> null)",
-     ["self.заблокований implies self.видачі->isEmpty()", "self.видачі->forAll(в | в.деньПовернення <> null)",
-      "self.заблокований implies self.видачі->exists(в | в.деньПовернення <> null)"]),
-    ("Б8_книгаОдному", "Книга", "self.видачі->select(в | в.деньПовернення = null)->size() <= 1",
-     ["self.видачі->size() <= 1", "self.видачі->select(в | в.деньПовернення = null)->size() <= 2",
-      "self.видачі->select(в | в.деньПовернення = null)->size() = 1"]),
-    ("Б9_унікальнийКвиток", "Читач", "Читач.allInstances()->isUnique(ч | ч.квиток)",
-     ["Читач.allInstances()->isUnique(ч | ч.борг)", "self.квиток <> null", "Читач.allInstances()->size() <= 1"]),
-    ("Б10_рікДоВидачі", "Книга", "self.рік >= 1450 and self.рік <= 2026",
-     ["self.рік > 1450 and self.рік <= 2026", "self.рік >= 1450", "self.рік <= 2026"]),
+    ("L1_term", "Loan", "self.term >= 1 and self.term <= 30",
+     ["self.term >= 0 and self.term <= 30", "self.term >= 1 and self.term < 30", "self.term >= 1"]),
+    ("L2_returnAfterLoan", "Loan", "self.returnDay <> null implies self.returnDay >= self.loanDay",
+     ["self.returnDay <> null implies self.returnDay > self.loanDay",
+      "self.returnDay >= self.loanDay", "self.returnDay <> null implies self.returnDay <= self.loanDay"]),
+    ("L3_extensions", "Loan", "self.extensions >= 0 and self.extensions <= 2",
+     ["self.extensions <= 2", "self.extensions >= 0 and self.extensions <= 3", "self.extensions >= 0 and self.extensions < 2"]),
+    ("L4_debt", "Reader", "self.debt >= 0", ["self.debt > 0", "self.debt >= -100", "self.debt <= 0"]),
+    ("L5_blocking", "Reader", "self.debt > 100 implies self.blocked",
+     ["self.debt >= 100 implies self.blocked", "self.blocked implies self.debt > 100",
+      "self.debt > 1000 implies self.blocked"]),
+    ("L6_limit", "Reader", "self.loans->select(v | v.returnDay = null)->size() <= 5",
+     ["self.loans->size() <= 5", "self.loans->select(v | v.returnDay = null)->size() < 5",
+      "self.loans->select(v | v.returnDay <> null)->size() <= 5"]),
+    ("L7_blockedWithoutOpen", "Reader",
+     "self.blocked implies self.loans->forAll(v | v.returnDay <> null)",
+     ["self.blocked implies self.loans->isEmpty()", "self.loans->forAll(v | v.returnDay <> null)",
+      "self.blocked implies self.loans->exists(v | v.returnDay <> null)"]),
+    ("L8_oneHolder", "Book", "self.loans->select(v | v.returnDay = null)->size() <= 1",
+     ["self.loans->size() <= 1", "self.loans->select(v | v.returnDay = null)->size() <= 2",
+      "self.loans->select(v | v.returnDay = null)->size() = 1"]),
+    ("L9_uniqueCard", "Reader", "Reader.allInstances()->isUnique(r | r.card)",
+     ["Reader.allInstances()->isUnique(r | r.debt)", "self.card <> null", "Reader.allInstances()->size() <= 1"]),
+    ("L10_publicationYear", "Book", "self.year >= 1450 and self.year <= 2026",
+     ["self.year > 1450 and self.year <= 2026", "self.year >= 1450", "self.year <= 2026"]),
 ]
 
 
 def base():
-    o = {"ч1": {"клас": "Читач", "квиток": "A1", "борг": 0, "заблокований": False},
-         "ч2": {"клас": "Читач", "квиток": "A2", "борг": 50, "заблокований": False},
-         "к1": {"клас": "Книга", "інвентарний": "И1", "рік": 2000},
-         "в1": {"клас": "Видача", "деньВидачі": 10, "строк": 14, "продовжень": 0}}
-    return {"обʼєкти": o, "звʼязки": [["в1", "читач", "ч1"], ["в1", "книга", "к1"]]}
+    o = {"r1": {"class": "Reader", "card": "A1", "debt": 0, "blocked": False},
+         "r2": {"class": "Reader", "card": "A2", "debt": 50, "blocked": False},
+         "b1": {"class": "Book", "inventory": "I1", "year": 2000},
+         "l1": {"class": "Loan", "loanDay": 10, "term": 14, "extensions": 0}}
+    return {"objects": o, "links": [["l1", "reader", "r1"], ["l1", "book", "b1"]]}
 
 
 def loans(s, n, returned=None, same_book=False):
     for i in range(2, n + 1):
-        s["обʼєкти"][f"в{i}"] = {"клас": "Видача", "деньВидачі": 10, "строк": 14, "продовжень": 0}
-        book = "к1" if same_book else f"к{i}"
+        s["objects"][f"l{i}"] = {"class": "Loan", "loanDay": 10, "term": 14, "extensions": 0}
+        book = "b1" if same_book else f"b{i}"
         if not same_book:
-            s["обʼєкти"][book] = {"клас": "Книга", "інвентарний": f"И{i}", "рік": 2000}
-        s["звʼязки"] += [[f"в{i}", "читач", "ч1"], [f"в{i}", "книга", book]]
+            s["objects"][book] = {"class": "Book", "inventory": f"I{i}", "year": 2000}
+        s["links"] += [[f"l{i}", "reader", "r1"], [f"l{i}", "book", book]]
     if returned:
         for i in range(1, returned + 1):
-            s["обʼєкти"][f"в{i}"]["деньПовернення"] = 20
+            s["objects"][f"l{i}"]["returnDay"] = 20
 
 
 def snapshots():
-    out = [("базовий", base())]
+    out = [("base", base())]
 
     def add(name, f):
         s = base()
         f(s)
         out.append((name, s))
 
-    for oid, attr, values in (("в1", "строк", (0, 1, 30, 31)), ("в1", "деньПовернення", (9, 10, 11)),
-                              ("в1", "продовжень", (-1, 2, 3)), ("ч1", "борг", (-1, 0, 100, 101, 2000)),
-                              ("к1", "рік", (1449, 1450, 2026, 2027))):
+    for oid, attr, values in (("l1", "term", (0, 1, 30, 31)), ("l1", "returnDay", (9, 10, 11)),
+                              ("l1", "extensions", (-1, 2, 3)), ("r1", "debt", (-1, 0, 100, 101, 2000)),
+                              ("b1", "year", (1449, 1450, 2026, 2027))):
         for v in values:
-            add(f"{oid}.{attr}={v}", lambda s, o=oid, a=attr, v=v: s["обʼєкти"][o].__setitem__(a, v))
+            add(f"{oid}.{attr}={v}", lambda s, o=oid, a=attr, v=v: s["objects"][o].__setitem__(a, v))
     for n in (5, 6):
-        add(f"{n} відкритих видач", lambda s, n=n: loans(s, n))
-        add(f"{n} видач, усі повернені", lambda s, n=n: loans(s, n, returned=n))
-    add("5 видач, 1 повернена", lambda s: loans(s, 5, returned=1))
-    add("6 видач, 1 повернена", lambda s: loans(s, 6, returned=1))
-    add("дві видачі однієї книги", lambda s: loans(s, 2, same_book=True))
-    add("три видачі однієї книги", lambda s: loans(s, 3, same_book=True))
-    add("заблокований з видачею", lambda s: s["обʼєкти"]["ч1"].update(заблокований=True, борг=200))
-    add("заблокований, усе повернено", lambda s: (s["обʼєкти"]["ч1"].update(заблокований=True), loans(s, 1, returned=1)))
-    add("борг 200 без блокування", lambda s: s["обʼєкти"]["ч1"].update(борг=200))
-    add("однакові квитки", lambda s: s["обʼєкти"]["ч2"].update(квиток="A1"))
-    add("однаковий борг", lambda s: s["обʼєкти"]["ч2"].update(борг=0))
-    # додано після першого запуску, щоб убити двох живих мутантів (Б7, Б8)
-    add("заблокований: 1 повернена, 1 відкрита", lambda s: (s["обʼєкти"]["ч1"].update(заблокований=True), loans(s, 2, returned=1)))
-    add("книгу повернули й видали знову", lambda s: loans(s, 2, returned=1, same_book=True))
+        add(f"{n} open loans", lambda s, n=n: loans(s, n))
+        add(f"{n} loans, all returned", lambda s, n=n: loans(s, n, returned=n))
+    add("5 loans, 1 returned", lambda s: loans(s, 5, returned=1))
+    add("6 loans, 1 returned", lambda s: loans(s, 6, returned=1))
+    add("two loans of one book", lambda s: loans(s, 2, same_book=True))
+    add("three loans of one book", lambda s: loans(s, 3, same_book=True))
+    add("blocked with a loan", lambda s: s["objects"]["r1"].update(blocked=True, debt=200))
+    add("blocked, everything returned", lambda s: (s["objects"]["r1"].update(blocked=True), loans(s, 1, returned=1)))
+    add("debt 200 without blocking", lambda s: s["objects"]["r1"].update(debt=200))
+    add("equal cards", lambda s: s["objects"]["r2"].update(card="A1"))
+    add("equal debt", lambda s: s["objects"]["r2"].update(debt=0))
+    # added after the first run to kill two surviving mutants (L7, L8)
+    add("blocked: 1 returned, 1 open", lambda s: (s["objects"]["r1"].update(blocked=True), loans(s, 2, returned=1)))
+    add("the book returned and lent again", lambda s: loans(s, 2, returned=1, same_book=True))
     return out
 
 
@@ -139,19 +139,19 @@ def main():
             vec.append("E" if "E" in vals else all(vals))
         return vec
 
-    manifest = {"еталон": "бібліотека-v1", "знімків": len(snaps), "завдання": []}
+    manifest = {"reference": "library-v1", "snapshots": len(snaps), "tasks": []}
     killed = total = 0
     for name, cls, ref, mutants in INV:
         rv = vector(cls, ref)
         alive = [m for m in mutants if vector(cls, m) == rv]
         killed += len(mutants) - len(alive)
         total += len(mutants)
-        print(f"{name:28} істинний на {rv.count(True):2}, хибний на {rv.count(False):2}, E {rv.count('E')}; "
-              f"мутантів виявлено {len(mutants) - len(alive)}/{len(mutants)}" + ("".join(f"\n      живий: {m}" for m in alive)))
-        manifest["завдання"].append({"назва": name, "контекст": cls, "еталон": ref, "мутанти": mutants, "живі": alive})
-    manifest["відбиток"] = hashlib.sha256(json.dumps([INV, snaps], ensure_ascii=False).encode()).hexdigest()[:16]
+        print(f"{name:28} true on {rv.count(True):2}, false on {rv.count(False):2}, E {rv.count('E')}; "
+              f"mutants detected {len(mutants) - len(alive)}/{len(mutants)}" + ("".join(f"\n      survived: {m}" for m in alive)))
+        manifest["tasks"].append({"name": name, "context": cls, "reference": ref, "mutants": mutants, "alive": alive})
+    manifest["fingerprint"] = hashlib.sha256(json.dumps([INV, snaps], ensure_ascii=False).encode()).hexdigest()[:16]
     (HERE / "task4_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
-    print(f"\nЗнімків {len(snaps)}; мутантів виявлено {killed} з {total}")
+    print(f"\nSnapshots {len(snaps)}; mutants detected {killed} of {total}")
 
 
 main()

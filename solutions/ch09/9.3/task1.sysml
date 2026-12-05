@@ -1,47 +1,47 @@
-// Завдання 9.3-1. Контракт оформитиЗамовлення (contracts_v6.ct) як action def. НЕ перевірено інструментом SysML v2.
-package ОформленняЗамовлення {
-    import Delivery::*;   // part def і attribute def з out/domain_v6.sysml (назву пакета узгодити)
+// Exercise 9.3-1. The contract of placeOrder (contracts_v6.ct) as an action def. NOT checked by a SysML v2 tool.
+package OrderPlacement {
+    import Delivery::*;   // part def and attribute def from out/domain_v6.sysml (align the package name)
 
-    item def РядокКошика {
-        ref part товар : Товар;
-        attribute кількість : Integer;
+    item def CartLine {
+        ref part product : Product;
+        attribute qty : Integer;
     }
-    part def РеєстрЗамовлень {
-        ref part усі : Замовлення[0..*];
+    part def OrderRegistry {
+        ref part all : Order[0..*];
     }
 
-    action def ОформитиЗамовлення {
-        in ref клієнт : Клієнт;
-        in ref продавець : Продавець;
-        in item позиції : РядокКошика[1..*] ordered;
-        in attribute адреса : Адреса;
-        in attribute спосібОплати : СпосібОплати;
-        inout ref реєстр : РеєстрЗамовлень;
-        out ref результат : Замовлення[1];
-        // знімок реєстру «до» (заміна @pre і oclIsNew)
-        in ref відоміДо : Замовлення[0..*];
+    action def PlaceOrder {
+        in ref customer : Customer;
+        in ref merchant : Merchant;
+        in item items : CartLine[1..*] ordered;
+        in attribute address : Address;
+        in attribute paymentMethod : PaymentMethod;
+        inout ref registry : OrderRegistry;
+        out ref result : Order[1];
+        // snapshot of the registry "before" (replaces @pre and oclIsNew)
+        in ref knownBefore : Order[0..*];
 
-        assert constraint П0_знімок { відоміДо == реєстр.усі }   // стан на початку дії
-        assert constraint П1_непорожнє { позиції->notEmpty() }
-        assert constraint П2_одинПродавець { позиції->forAll {in е; е.товар.продавець == продавець} }
-        assert constraint П3_кількістьДодатна { позиції->forAll {in е; е.кількість > 0} }
-        assert constraint П4_мінімальнаСума {
-            sum(позиції->collect {in е; е.товар.ціна.сума * е.кількість}) >= продавець.мінімальнаСума.сума }
+        assert constraint R0_snapshot { knownBefore == registry.all }   // the state at the start of the action
+        assert constraint R1_notEmpty { items->notEmpty() }
+        assert constraint R2_oneMerchant { items->forAll {in e; e.product.merchant == merchant} }
+        assert constraint R3_positiveQty { items->forAll {in e; e.qty > 0} }
+        assert constraint R4_minOrder {
+            sum(items->collect {in e; e.product.price.total * e.qty}) >= merchant.minOrder.total }
 
-        // Ефект: послідовність дій створення і зв'язування залишено як рішення реалізації;
-        // зафіксовано лише спостережуваний результат.
-        assert constraint Q1_новеЗамовлення {
-            not відоміДо->includes(результат) and реєстр.усі->includes(результат)
-            and результат.статус == СтатусЗамовлення::створено }
-        assert constraint Q2_позиціїЗкошика { size(результат.позиції) == size(позиції) }
-        assert constraint Q3_історичніЦіни {
-            результат.позиції->forAll {in п; п.ціна.сума == п.товар.ціна.сума and п.ціна.валюта == п.товар.ціна.валюта} }
-        assert constraint Q4_доставкаБезКурʼєра {
-            результат.доставка.адреса == адреса and результат.доставка.курʼєр == null }
-        assert constraint Q5_звʼязки {
-            результат.клієнт == клієнт and результат.продавець == продавець and клієнт.замовлення->includes(результат) }
-        // Ефект поза постумовами
-        assert constraint Е_поля {
-            результат.спосібОплати == спосібОплати and результат.доставка != null }
+        // Effect: the sequence of creating and linking actions is left as an implementation decision;
+        // only the observable result is fixed.
+        assert constraint Q1_newOrder {
+            not knownBefore->includes(result) and registry.all->includes(result)
+            and result.status == OrderStatus::created }
+        assert constraint Q2_itemsFromCart { size(result.items) == size(items) }
+        assert constraint Q3_historicalPrices {
+            result.items->forAll {in i; i.price.total == i.product.price.total and i.price.currency == i.product.price.currency} }
+        assert constraint Q4_deliveryWithoutCourier {
+            result.delivery.address == address and result.delivery.courier == null }
+        assert constraint Q5_links {
+            result.customer == customer and result.merchant == merchant and customer.order->includes(result) }
+        // Effect beyond the postconditions
+        assert constraint E_fields {
+            result.paymentMethod == paymentMethod and result.delivery != null }
     }
 }

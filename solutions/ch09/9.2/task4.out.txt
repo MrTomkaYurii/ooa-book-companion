@@ -1,12 +1,12 @@
-Б1_строк                     істинний на 33, хибний на  2, E 0; мутантів виявлено 3/3
-Б2_поверненняПісляВидачі     істинний на 34, хибний на  1, E 0; мутантів виявлено 3/3
-Б3_продовжень                істинний на 33, хибний на  2, E 0; мутантів виявлено 3/3
-Б4_борг                      істинний на 34, хибний на  1, E 0; мутантів виявлено 3/3
-Б5_блокування                істинний на 32, хибний на  3, E 0; мутантів виявлено 3/3
-Б6_ліміт                     істинний на 34, хибний на  1, E 0; мутантів виявлено 3/3
-Б7_заблокованийБезНових      істинний на 33, хибний на  2, E 0; мутантів виявлено 3/3
-Б8_книгаОдному               істинний на 33, хибний на  2, E 0; мутантів виявлено 3/3
-Б9_унікальнийКвиток          істинний на 34, хибний на  1, E 0; мутантів виявлено 3/3
-Б10_рікДоВидачі              істинний на 33, хибний на  2, E 0; мутантів виявлено 3/3
+L1_term                      true on 33, false on  2, E 0; mutants detected 3/3
+L2_returnAfterLoan           true on 34, false on  1, E 0; mutants detected 3/3
+L3_extensions                true on 33, false on  2, E 0; mutants detected 3/3
+L4_debt                      true on 34, false on  1, E 0; mutants detected 3/3
+L5_blocking                  true on 32, false on  3, E 0; mutants detected 3/3
+L6_limit                     true on 34, false on  1, E 0; mutants detected 3/3
+L7_blockedWithoutOpen        true on 33, false on  2, E 0; mutants detected 3/3
+L8_oneHolder                 true on 33, false on  2, E 0; mutants detected 3/3
+L9_uniqueCard                true on 34, false on  1, E 0; mutants detected 3/3
+L10_publicationYear          true on 33, false on  2, E 0; mutants detected 3/3
 
-Знімків 35; мутантів виявлено 30 з 30
+Snapshots 35; mutants detected 30 of 30

@@ -1,117 +1,117 @@
 {
- "еталон": "бібліотека-v1",
- "знімків": 35,
- "завдання": [
+ "reference": "library-v1",
+ "snapshots": 35,
+ "tasks": [
   {
-   "назва": "Б1_строк",
-   "контекст": "Видача",
-   "еталон": "self.строк >= 1 and self.строк <= 30",
-   "мутанти": [
-    "self.строк >= 0 and self.строк <= 30",
-    "self.строк >= 1 and self.строк < 30",
-    "self.строк >= 1"
+   "name": "L1_term",
+   "context": "Loan",
+   "reference": "self.term >= 1 and self.term <= 30",
+   "mutants": [
+    "self.term >= 0 and self.term <= 30",
+    "self.term >= 1 and self.term < 30",
+    "self.term >= 1"
    ],
-   "живі": []
+   "alive": []
   },
   {
-   "назва": "Б2_поверненняПісляВидачі",
-   "контекст": "Видача",
-   "еталон": "self.деньПовернення <> null implies self.деньПовернення >= self.деньВидачі",
-   "мутанти": [
-    "self.деньПовернення <> null implies self.деньПовернення > self.деньВидачі",
-    "self.деньПовернення >= self.деньВидачі",
-    "self.деньПовернення <> null implies self.деньПовернення <= self.деньВидачі"
+   "name": "L2_returnAfterLoan",
+   "context": "Loan",
+   "reference": "self.returnDay <> null implies self.returnDay >= self.loanDay",
+   "mutants": [
+    "self.returnDay <> null implies self.returnDay > self.loanDay",
+    "self.returnDay >= self.loanDay",
+    "self.returnDay <> null implies self.returnDay <= self.loanDay"
    ],
-   "живі": []
+   "alive": []
   },
   {
-   "назва": "Б3_продовжень",
-   "контекст": "Видача",
-   "еталон": "self.продовжень >= 0 and self.продовжень <= 2",
-   "мутанти": [
-    "self.продовжень <= 2",
-    "self.продовжень >= 0 and self.продовжень <= 3",
-    "self.продовжень >= 0 and self.продовжень < 2"
+   "name": "L3_extensions",
+   "context": "Loan",
+   "reference": "self.extensions >= 0 and self.extensions <= 2",
+   "mutants": [
+    "self.extensions <= 2",
+    "self.extensions >= 0 and self.extensions <= 3",
+    "self.extensions >= 0 and self.extensions < 2"
    ],
-   "живі": []
+   "alive": []
   },
   {
-   "назва": "Б4_борг",
-   "контекст": "Читач",
-   "еталон": "self.борг >= 0",
-   "мутанти": [
-    "self.борг > 0",
-    "self.борг >= -100",
-    "self.борг <= 0"
+   "name": "L4_debt",
+   "context": "Reader",
+   "reference": "self.debt >= 0",
+   "mutants": [
+    "self.debt > 0",
+    "self.debt >= -100",
+    "self.debt <= 0"
    ],
-   "живі": []
+   "alive": []
   },
   {
-   "назва": "Б5_блокування",
-   "контекст": "Читач",
-   "еталон": "self.борг > 100 implies self.заблокований",
-   "мутанти": [
-    "self.борг >= 100 implies self.заблокований",
-    "self.заблокований implies self.борг > 100",
-    "self.борг > 1000 implies self.заблокований"
+   "name": "L5_blocking",
+   "context": "Reader",
+   "reference": "self.debt > 100 implies self.blocked",
+   "mutants": [
+    "self.debt >= 100 implies self.blocked",
+    "self.blocked implies self.debt > 100",
+    "self.debt > 1000 implies self.blocked"
    ],
-   "живі": []
+   "alive": []
   },
   {
-   "назва": "Б6_ліміт",
-   "контекст": "Читач",
-   "еталон": "self.видачі->select(в | в.деньПовернення = null)->size() <= 5",
-   "мутанти": [
-    "self.видачі->size() <= 5",
-    "self.видачі->select(в | в.деньПовернення = null)->size() < 5",
-    "self.видачі->select(в | в.деньПовернення <> null)->size() <= 5"
+   "name": "L6_limit",
+   "context": "Reader",
+   "reference": "self.loans->select(v | v.returnDay = null)->size() <= 5",
+   "mutants": [
+    "self.loans->size() <= 5",
+    "self.loans->select(v | v.returnDay = null)->size() < 5",
+    "self.loans->select(v | v.returnDay <> null)->size() <= 5"
    ],
-   "живі": []
+   "alive": []
   },
   {
-   "назва": "Б7_заблокованийБезНових",
-   "контекст": "Читач",
-   "еталон": "self.заблокований implies self.видачі->forAll(в | в.деньПовернення <> null)",
-   "мутанти": [
-    "self.заблокований implies self.видачі->isEmpty()",
-    "self.видачі->forAll(в | в.деньПовернення <> null)",
-    "self.заблокований implies self.видачі->exists(в | в.деньПовернення <> null)"
+   "name": "L7_blockedWithoutOpen",
+   "context": "Reader",
+   "reference": "self.blocked implies self.loans->forAll(v | v.returnDay <> null)",
+   "mutants": [
+    "self.blocked implies self.loans->isEmpty()",
+    "self.loans->forAll(v | v.returnDay <> null)",
+    "self.blocked implies self.loans->exists(v | v.returnDay <> null)"
    ],
-   "живі": []
+   "alive": []
   },
   {
-   "назва": "Б8_книгаОдному",
-   "контекст": "Книга",
-   "еталон": "self.видачі->select(в | в.деньПовернення = null)->size() <= 1",
-   "мутанти": [
-    "self.видачі->size() <= 1",
-    "self.видачі->select(в | в.деньПовернення = null)->size() <= 2",
-    "self.видачі->select(в | в.деньПовернення = null)->size() = 1"
+   "name": "L8_oneHolder",
+   "context": "Book",
+   "reference": "self.loans->select(v | v.returnDay = null)->size() <= 1",
+   "mutants": [
+    "self.loans->size() <= 1",
+    "self.loans->select(v | v.returnDay = null)->size() <= 2",
+    "self.loans->select(v | v.returnDay = null)->size() = 1"
    ],
-   "живі": []
+   "alive": []
   },
   {
-   "назва": "Б9_унікальнийКвиток",
-   "контекст": "Читач",
-   "еталон": "Читач.allInstances()->isUnique(ч | ч.квиток)",
-   "мутанти": [
-    "Читач.allInstances()->isUnique(ч | ч.борг)",
-    "self.квиток <> null",
-    "Читач.allInstances()->size() <= 1"
+   "name": "L9_uniqueCard",
+   "context": "Reader",
+   "reference": "Reader.allInstances()->isUnique(r | r.card)",
+   "mutants": [
+    "Reader.allInstances()->isUnique(r | r.debt)",
+    "self.card <> null",
+    "Reader.allInstances()->size() <= 1"
    ],
-   "живі": []
+   "alive": []
   },
   {
-   "назва": "Б10_рікДоВидачі",
-   "контекст": "Книга",
-   "еталон": "self.рік >= 1450 and self.рік <= 2026",
-   "мутанти": [
-    "self.рік > 1450 and self.рік <= 2026",
-    "self.рік >= 1450",
-    "self.рік <= 2026"
+   "name": "L10_publicationYear",
+   "context": "Book",
+   "reference": "self.year >= 1450 and self.year <= 2026",
+   "mutants": [
+    "self.year > 1450 and self.year <= 2026",
+    "self.year >= 1450",
+    "self.year <= 2026"
    ],
-   "живі": []
+   "alive": []
   }
  ],
- "відбиток": "49d643c473f4ef21"
+ "fingerprint": "e534599b307677a8"
 }

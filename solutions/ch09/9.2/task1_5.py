@@ -1,4 +1,6 @@
-"""Завдання 9.2-1 (AUC з навігацією і без) та 9.2-5 (скільки завдань потрібно знаковому тесту).
+"""FOR UKRAINIAN TEXT: recorded experiment on the Ukrainian model, prompts and answers.
+
+Завдання 9.2-1 (AUC з навігацією і без) та 9.2-5 (скільки завдань потрібно знаковому тесту).
 
   python solutions/ch09/9.2/task1_5.py
 """
