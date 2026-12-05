@@ -1,59 +1,29 @@
-# платіжПідтверджено pre платіжПідтверджено
-context Замовлення def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-context Система::платіжПідтверджено(замовлення : Замовлення, сума : Real) : OclVoid
-pre платіжПідтверджено: замовлення.статус = СтатусЗамовлення::створено
+# paymentConfirmed pre paymentConfirmed
+context Order def: totalValue : Real = self.items->collect(i | i.price.total * i.qty)->sum()
+context System::paymentConfirmed(order : Order, amount : Real) : OclVoid
+pre paymentConfirmed: order.status = OrderStatus::created and amount = order.totalValue
 ====
-# платіжПідтверджено pre платіжПідтверджено
-context Замовлення def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-context Система::платіжПідтверджено(замовлення : Замовлення, сума : Real) : OclVoid
-pre платіжПідтверджено: сума = замовлення.сумаЗначення
+# paymentConfirmed post paymentConfirmed
+context Order def: totalValue : Real = self.items->collect(i | i.price.total * i.qty)->sum()
+context System::paymentConfirmed(order : Order, amount : Real) : OclVoid
+post paymentConfirmed: order.status = OrderStatus::paid and order.paymentMethod = PaymentMethod::card and exists p : Payment | p.amount.total = amount and p.kind = PaymentKind::payment and p.time <> null
 ====
-# платіжПідтверджено post платіжПідтверджено
-context Замовлення def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-context Система::платіжПідтверджено(замовлення : Замовлення, сума : Real) : OclVoid
-post платіжПідтверджено: замовлення.статус = СтатусЗамовлення::оплачено
+# cancelOrder pre cancelOrder
+context Order def: totalValue : Real = self.items->collect(i | i.price.total * i.qty)->sum()
+context System::cancelOrder(order : Order) : OclVoid
+pre cancelOrder: order.status = OrderStatus::created or order.status = OrderStatus::paid or order.status = OrderStatus::preparing or order.status = OrderStatus::ready or order.status = OrderStatus::handedToCourier
 ====
-# платіжПідтверджено post платіжПідтверджено
-context Замовлення def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-context Система::платіжПідтверджено(замовлення : Замовлення, сума : Real) : OclVoid
-post платіжПідтверджено: exists(платіж : Платіж | платіж.вид = ВидПлатежу::оплата and платіж.сума = сума and платіж.замовлення = замовлення)
+# cancelOrder post cancelOrder
+context Order def: totalValue : Real = self.items->collect(i | i.price.total * i.qty)->sum()
+context System::cancelOrder(order : Order) : OclVoid
+post cancelOrder: order.status = OrderStatus::cancelled and (if order.status = OrderStatus::paid then exists p : Payment | p.kind = PaymentKind::refund and p.amount.total = order.totalValue and p.time <> null else no Payment endif)
 ====
-# скасуватиЗамовлення pre скасуватиЗамовлення
-context Замовлення def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-context Система::скасуватиЗамовлення(замовлення : Замовлення) : OclVoid
-pre скасуватиЗамовлення: замовлення.статус = СтатусЗамовлення::створено or замовлення.статус = СтатусЗамовлення::оплачено
+# confirmDelivery pre confirmDelivery
+context Order def: totalValue : Real = self.items->collect(i | i.price.total * i.qty)->sum()
+context System::confirmDelivery(order : Order, code : String) : OclVoid
+pre confirmDelivery: order.status = OrderStatus::handedToCourier and code = order.code.value
 ====
-# скасуватиЗамовлення post скасуватиЗамовлення
-context Замовлення def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-context Система::скасуватиЗамовлення(замовлення : Замовлення) : OclVoid
-post скасуватиЗамовлення: замовлення.статус = СтатусЗамовлення::скасовано
-====
-# скасуватиЗамовлення post скасуватиЗамовлення
-context Замовлення def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-context Система::скасуватиЗамовлення(замовлення : Замовлення) : OclVoid
-post скасуватиЗамовлення: if (замовлення.статус = СтатусЗамовлення::оплачено) then (exists(платіж : Платіж | платіж.вид = ВидПлатежу::повернення and платіж.сума = -замовлення.сумаЗначення and платіж.замовлення = замовлення)) else (true) endif
-====
-# підтвердитиДоставку pre підтвердитиДоставку
-context Замовлення def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-context Система::підтвердитиДоставку(замовлення : Замовлення, код : String) : OclVoid
-pre підтвердитиДоставку: замовлення.статус = СтатусЗамовлення::переданоКурʼєру
-====
-# підтвердитиДоставку pre підтвердитиДоставку
-context Замовлення def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-context Система::підтвердитиДоставку(замовлення : Замовлення, код : String) : OclVoid
-pre підтвердитиДоставку: exists(доставка : Доставка | доставка.замовлення = замовлення and доставка.код = код)
-====
-# підтвердитиДоставку post підтвердитиДоставку
-context Замовлення def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-context Система::підтвердитиДоставку(замовлення : Замовлення, код : String) : OclVoid
-post підтвердитиДоставку: exists(доставка : Доставка | доставка.замовлення = замовлення and доставка.фактичнийЧас <> null)
-====
-# підтвердитиДоставку post підтвердитиДоставку
-context Замовлення def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-context Система::підтвердитиДоставку(замовлення : Замовлення, код : String) : OclVoid
-post підтвердитиДоставку: if (замовлення.спосібОплати = СпосібОплати::готівка) then (exists(платіж : Платіж | платіж.вид = ВидПлатежу::оплата and платіж.сума = замовлення.сумаЗначення and платіж.замовлення = замовлення)) else (true) endif
-====
-# підтвердитиДоставку post підтвердитиДоставку
-context Замовлення def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
-context Система::підтвердитиДоставку(замовлення : Замовлення, код : String) : OclVoid
-post підтвердитиДоставку: замовлення.статус = СтатусЗамовлення::доставлено
+# confirmDelivery post confirmDelivery
+context Order def: totalValue : Real = self.items->collect(i | i.price.total * i.qty)->sum()
+context System::confirmDelivery(order : Order, code : String) : OclVoid
+post confirmDelivery: order.status = OrderStatus::delivered and exists d : Delivery | d.actualTime <> null and exists p : Payment | p.kind = PaymentKind::payment and p.amount.total = order.totalValue and p.time <> null

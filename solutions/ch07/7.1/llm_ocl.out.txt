@@ -1,69 +1,42 @@
-== прогін 1 (230 токенів, stop): інваріантів 3
-   Р1 [context Замовлення] Платіж.всі.forall(p | p.сума.валюта = self.продавець.мінімальнаСума.валюта) and ПозиціяЗамовлення.всі.forall(pz | pz.ціна.валюта = self.продавець.мінімальнаСума.валюта)
-      типи (Eclipse OCL): ПОМИЛКА 3:29:3:29 "::" expected instead of "|"
-      зміст: ocl_mini не розібрав вираз (очікувалося «,», отримано «|»)
-   Р2 [context Доставка] Доставка.всі. forall(d | d.фактичнийЧас = null).size() <= 1
-      типи (Eclipse OCL): ПОМИЛКА 3:32:3:32 "::" expected instead of "|"
-      зміст: ocl_mini не розібрав вираз (очікувалося «,», отримано «|»)
-   Р3 [context Замовлення] if self.спосібОплати = СпосібОплати::готівка and self.статус <> СтатусЗамовлення::доставлено then Платіж.всі. size() = 0 endif
-      типи (Eclipse OCL): ПОМИЛКА 3:126:3:126 "else" expected instead of "="
-      зміст: ocl_mini не розібрав вираз (очікувалося «else», отримано «endif»)
-   -- після виправлення лише синтаксису
-   Р1 [context Замовлення] Платіж.allInstances()->forAll(p | p.сума.валюта = self.продавець.мінімальнаСума.валюта) and ПозиціяЗамовлення.allInstances()->forAll(pz | pz.ціна.валюта = self.продавець.мінімальнаСума.валюта)
-      типи (Eclipse OCL): без помилок
-      зміст на 1020 знімках: пропущено порушень 0, хибних порушень 0, не обчислено 0 → збігається з В7_однаВалюта (порушень за еталоном 169)
-      два незалежні замовлення (2 допустимі знімки): хибних порушень 1  ← простір знімків цього не бачив
-   Р2 [context Доставка] Доставка.allInstances()->forAll(d | d.фактичнийЧас = null)->size() <= 1
-      типи (Eclipse OCL): без помилок
-      зміст на 1020 знімках: пропущено порушень 1, хибних порушень 0, не обчислено 0 → РОЗХОДИТЬСЯ з Кр1_неБільшеОднієїАктивної (порушень за еталоном 1)
-      два незалежні замовлення (2 допустимі знімки): хибних порушень 0
-   Р3 [context Замовлення] if self.спосібОплати = СпосібОплати::готівка and self.статус <> СтатусЗамовлення::доставлено then Платіж.allInstances()->size() = 0 else true endif
-      типи (Eclipse OCL): без помилок
-      зміст на 1020 знімках: пропущено порушень 0, хибних порушень 0, не обчислено 0 → збігається з Г1_готівкаБезПлатежуДоВручення (порушень за еталоном 360)
-      два незалежні замовлення (2 допустимі знімки): хибних порушень 2  ← простір знімків цього не бачив
-== прогін 2 (249 токенів, stop): інваріантів 3
-   Р1 [context Замовлення] Платіж.всі.forall(p | p.сума.валюта = self.продавець.мінімальнаСума.валюта) and ПозиціяЗамовлення.всі.forall(pz | pz.ціна.валюта = self.продавець.мінімальнаСума.валюта)
-      типи (Eclipse OCL): ПОМИЛКА 3:29:3:29 "::" expected instead of "|"
-      зміст: ocl_mini не розібрав вираз (очікувалося «,», отримано «|»)
-   Р2 [context Доставка] Доставка.всі. forall(d | d.фактичнийЧас = null → d.курʼєр.доставки. forall(d2 | d2.фактичнийЧас = null → d2 = d))
-      типи (Eclipse OCL): ПОМИЛКА 3:32:3:32 "[" expected instead of "|"
-      зміст: ocl_mini не розібрав вираз (нерозпізнаний символ у « → d.курʼєр.дос»)
-   Р3 [context Замовлення] if self.спосібОплати = СпосібОплати::готівка and self.статус <> СтатусЗамовлення::доставлено then Платіж.всі.isEmpty() endif
-      типи (Eclipse OCL): ПОМИЛКА 3:107:3:125 missing ")" to complete scope
-      зміст: ocl_mini не розібрав вираз (очікувалося «else», отримано «endif»)
-   -- після виправлення лише синтаксису
-   Р1 [context Замовлення] Платіж.allInstances()->forAll(p | p.сума.валюта = self.продавець.мінімальнаСума.валюта) and ПозиціяЗамовлення.allInstances()->forAll(pz | pz.ціна.валюта = self.продавець.мінімальнаСума.валюта)
-      типи (Eclipse OCL): без помилок
-      зміст на 1020 знімках: пропущено порушень 0, хибних порушень 0, не обчислено 0 → збігається з В7_однаВалюта (порушень за еталоном 169)
-      два незалежні замовлення (2 допустимі знімки): хибних порушень 1  ← простір знімків цього не бачив
-   Р2 [context Доставка] Доставка.allInstances()->forAll(d | d.фактичнийЧас = null implies d.курʼєр.доставки->forAll(d2 | d2.фактичнийЧас = null implies d2 = d))
-      типи (Eclipse OCL): без помилок
-      зміст на 1020 знімках: пропущено порушень 0, хибних порушень 0, не обчислено 0 → збігається з Кр1_неБільшеОднієїАктивної (порушень за еталоном 1)
-      два незалежні замовлення (2 допустимі знімки): хибних порушень 0
-   Р3 [context Замовлення] if self.спосібОплати = СпосібОплати::готівка and self.статус <> СтатусЗамовлення::доставлено then Платіж.allInstances()->isEmpty() else true endif
-      типи (Eclipse OCL): без помилок
-      зміст на 1020 знімках: пропущено порушень 0, хибних порушень 0, не обчислено 0 → збігається з Г1_готівкаБезПлатежуДоВручення (порушень за еталоном 360)
-      два незалежні замовлення (2 допустимі знімки): хибних порушень 2  ← простір знімків цього не бачив
-== прогін 3 (249 токенів, stop): інваріантів 3
-   Р1 [context Замовлення] Платіж.всі.forall(p | p.сума.валюта = self.продавець.мінімальнаСума.валюта) and ПозиціяЗамовлення.всі.forall(pz | pz.ціна.валюта = self.продавець.мінімальнаСума.валюта)
-      типи (Eclipse OCL): ПОМИЛКА 3:29:3:29 "::" expected instead of "|"
-      зміст: ocl_mini не розібрав вираз (очікувалося «,», отримано «|»)
-   Р2 [context Доставка] Доставка.всі. forall(d | d.фактичнийЧас = null → d.курʼєр.доставки. forall(d2 | d2.фактичнийЧас = null → d2 = d))
-      типи (Eclipse OCL): ПОМИЛКА 3:32:3:32 "[" expected instead of "|"
-      зміст: ocl_mini не розібрав вираз (нерозпізнаний символ у « → d.курʼєр.дос»)
-   Р3 [context Замовлення] if self.спосібОплати = СпосібОплати::готівка and self.статус <> СтатусЗамовлення::доставлено then Платіж.всі.isEmpty() endif
-      типи (Eclipse OCL): ПОМИЛКА 3:107:3:125 missing ")" to complete scope
-      зміст: ocl_mini не розібрав вираз (очікувалося «else», отримано «endif»)
-   -- після виправлення лише синтаксису
-   Р1 [context Замовлення] Платіж.allInstances()->forAll(p | p.сума.валюта = self.продавець.мінімальнаСума.валюта) and ПозиціяЗамовлення.allInstances()->forAll(pz | pz.ціна.валюта = self.продавець.мінімальнаСума.валюта)
-      типи (Eclipse OCL): без помилок
-      зміст на 1020 знімках: пропущено порушень 0, хибних порушень 0, не обчислено 0 → збігається з В7_однаВалюта (порушень за еталоном 169)
-      два незалежні замовлення (2 допустимі знімки): хибних порушень 1  ← простір знімків цього не бачив
-   Р2 [context Доставка] Доставка.allInstances()->forAll(d | d.фактичнийЧас = null implies d.курʼєр.доставки->forAll(d2 | d2.фактичнийЧас = null implies d2 = d))
-      типи (Eclipse OCL): без помилок
-      зміст на 1020 знімках: пропущено порушень 0, хибних порушень 0, не обчислено 0 → збігається з Кр1_неБільшеОднієїАктивної (порушень за еталоном 1)
-      два незалежні замовлення (2 допустимі знімки): хибних порушень 0
-   Р3 [context Замовлення] if self.спосібОплати = СпосібОплати::готівка and self.статус <> СтатусЗамовлення::доставлено then Платіж.allInstances()->isEmpty() else true endif
-      типи (Eclipse OCL): без помилок
-      зміст на 1020 знімках: пропущено порушень 0, хибних порушень 0, не обчислено 0 → збігається з Г1_готівкаБезПлатежуДоВручення (порушень за еталоном 360)
-      два незалежні замовлення (2 допустимі знімки): хибних порушень 2  ← простір знімків цього не бачив
+[llm] ocl_s1: 124 tokens, 7.2 s
+== run 1 (124 tokens, stop): invariants 3
+   R1 [context Order] self.items->forAll(oi | oi.price.currency = self.merchant.minOrder.currency) and self.payments->forAll(p | p.amount.currency = self.merchant.minOrder.currency)
+      types (Eclipse OCL): no errors
+      content on 1020 snapshots: missed violations 0, false violations 0, not evaluated 0 -> matches B7_oneCurrency (violations by the reference 169)
+      two independent orders (2 valid snapshots): false violations 0
+   R2 [context Courier] self.deliveries->select(d | d.actualTime = null)->size() <= 1
+      types (Eclipse OCL): no errors
+      content on 1020 snapshots: missed violations 0, false violations 0, not evaluated 0 -> matches Cr1_atMostOneActive (violations by the reference 1)
+      two independent orders (2 valid snapshots): false violations 0
+   R3 [context Order] if self.paymentMethod = PaymentMethod::cash then self.payments->isEmpty() and (self.status = OrderStatus::delivered or self.status = OrderStatus::cancelled) else true endif
+      types (Eclipse OCL): no errors
+      content on 1020 snapshots: missed violations 0, false violations 131, not evaluated 0 -> DIFFERS from G1_cashNoPaymentBeforeHandover (violations by the reference 360)
+      two independent orders (2 valid snapshots): false violations 2
+[llm] ocl_s2: 128 tokens, 6.7 s
+== run 2 (128 tokens, stop): invariants 3
+   R1 [context Order] self.items->forAll(item | item.price.currency = self.merchant.minOrder.currency) and self.payments->forAll(payment | payment.amount.currency = self.merchant.minOrder.currency)
+      types (Eclipse OCL): no errors
+      content on 1020 snapshots: missed violations 0, false violations 0, not evaluated 0 -> matches B7_oneCurrency (violations by the reference 169)
+      two independent orders (2 valid snapshots): false violations 0
+   R2 [context Courier] self.deliveries->select(delivery | delivery.actualTime = null)->size() <= 1
+      types (Eclipse OCL): no errors
+      content on 1020 snapshots: missed violations 0, false violations 0, not evaluated 0 -> matches Cr1_atMostOneActive (violations by the reference 1)
+      two independent orders (2 valid snapshots): false violations 0
+   R3 [context Order] if self.paymentMethod = PaymentMethod::cash then self.payments->isEmpty() implies self.status = OrderStatus::delivered else self.status = OrderStatus::delivered implies self.payments->isEmpty() endif
+      types (Eclipse OCL): no errors
+      content on 1020 snapshots: missed violations 360, false violations 143, not evaluated 0 -> DIFFERS from G1_cashNoPaymentBeforeHandover (violations by the reference 360)
+      two independent orders (2 valid snapshots): false violations 2
+[llm] ocl_s3: 131 tokens, 7.1 s
+== run 3 (131 tokens, stop): invariants 3
+   R1 [context Order] self.items->forAll(oi: OrderItem | oi.price.currency = self.merchant.minOrder.currency) and self.payments->forAll(p: Payment | p.amount.currency = self.merchant.minOrder.currency)
+      types (Eclipse OCL): no errors
+      content on 1020 snapshots: missed violations 0, false violations 0, not evaluated 0 -> matches B7_oneCurrency (violations by the reference 169)
+      two independent orders (2 valid snapshots): false violations 0
+   R2 [context Courier] self.deliveries->select(d: Delivery | d.actualTime = null)->size() <= 1
+      types (Eclipse OCL): no errors
+      content on 1020 snapshots: missed violations 0, false violations 0, not evaluated 0 -> matches Cr1_atMostOneActive (violations by the reference 1)
+      two independent orders (2 valid snapshots): false violations 0
+   R3 [context Order] if self.paymentMethod = PaymentMethod::cash then self.payments->isEmpty() and (self.status = OrderStatus::delivered or self.status = OrderStatus::cancelled) else true endif
+      types (Eclipse OCL): no errors
+      content on 1020 snapshots: missed violations 0, false violations 131, not evaluated 0 -> DIFFERS from G1_cashNoPaymentBeforeHandover (violations by the reference 360)
+      two independent orders (2 valid snapshots): false violations 2

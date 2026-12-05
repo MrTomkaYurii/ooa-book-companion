@@ -1,150 +1,91 @@
-== Порівняльні точки
-   еталон v5: хибних зауважень на правильному ефекті 0; мутантів 53, виявлено 52, з них постумовами (КО5) 31
-   без передумов і постумов: хибних зауважень на правильному ефекті 11; мутантів 53, виявлено 52, з них постумовами (КО5) 4
-      [КО2] contracts.ct:66 платіжПідтверджено: контракт без постумов — зміну стану системи не визначено
-      [КО2] contracts.ct:166 підтвердитиДоставку: контракт без постумов — зміну стану системи не визначено
-      [КО2] contracts.ct:184 скасуватиЗамовлення: контракт без постумов — зміну стану системи не визначено
-      [КО4] contracts.ct:66 платіжПідтверджено: передумови не обмежують стан; автомат допускає «платіжПідтверджено» → «оплачено» лише зі станів створено
-      [КО4] contracts.ct:166 підтвердитиДоставку: передумови не обмежують стан; автомат допускає «підтвердитиДоставку» → «доставлено» лише зі станів переданоКурʼєру
-      [КО4] contracts.ct:184 скасуватиЗамовлення: передумови не обмежують стан; автомат допускає «скасувати» → «скасовано» лише зі станів готово, готується, оплачено, створено
-      [КО6] с6_оператор.json:6 після скасуватиЗамовлення: Ж4_скасованеБезКурʼєра порушено для @зам1
-      [КО6] с6_оператор.json:6 після скасуватиЗамовлення: П2_скасованеБезСписання порушено для @зам1
-== лише модель, прогін 1 (544 токенів, stop)
-   платіжПідтверджено: pre 1, post 1; скасуватиЗамовлення: pre 1, post 1; підтвердитиДоставку: pre 1, post 1
-   типи: без помилок 3, з помилками 3
-      платіжПідтверджено post платіжПідтверджено: Unrecognized variable: (вид)
-      скасуватиЗамовлення post скасуватиЗамовлення: 4:135:4:140 "let" expected instead of "exists"
-      підтвердитиДоставку post підтвердитиДоставку: 4:80:4:85 "pre" expected after "exists"
-   виконання й мутанти: хибних зауважень на правильному ефекті 18; мутантів 53, виявлено 40, з них постумовами (КО5) 0
-      [КО0] contracts.ct:185 синтаксис OCL: зайвий текст після виразу: «платіж»
-      [КО0] contracts.ct:203 синтаксис OCL: очікувалося «else», отримано «платіж»
-      [КО4] contracts.ct:168 підтвердитиДоставку: передумова дозволяє стани готово, з яких автомат не має переходу «підтвердитиДоставку» → «доставлено»
-      [КО5] с5_скасування.json:4 скасуватиЗамовлення: ефект не забезпечує постумов скасуватиЗамовлення
-      [КО5] с6_оператор.json:6 скасуватиЗамовлення: ефект не забезпечує постумов скасуватиЗамовлення
-      [КО7] с1_картка.json:3 платіжПідтверджено: не виконано передумови платіжПідтверджено в основному сценарії
-      [КО7] с1_картка.json:4 прийнятиЗамовлення: не виконано передумови П1_можнаГотувати в основному сценарії
-      [КО7] с1_картка.json:5 прийнятиПризначення: не виконано передумови П1_готується в основному сценарії
-== лише модель, прогін 2 (519 токенів, stop)
-   платіжПідтверджено: pre 1, post 1; скасуватиЗамовлення: pre 1, post 1; підтвердитиДоставку: pre 1, post 1
-   типи: без помилок 3, з помилками 3
-      платіжПідтверджено post платіжПідтверджено: Unrecognized variable: (вид)
-      скасуватиЗамовлення post скасуватиЗамовлення: 4:135:4:140 "let" expected instead of "exists"
-      підтвердитиДоставку post підтвердитиДоставку: 4:80:4:85 "pre" expected after "exists"
-   виконання й мутанти: хибних зауважень на правильному ефекті 18; мутантів 53, виявлено 40, з них постумовами (КО5) 0
-      [КО0] contracts.ct:185 синтаксис OCL: зайвий текст після виразу: «доставка»
-      [КО0] contracts.ct:203 синтаксис OCL: очікувалося «else», отримано «платіж»
-      [КО4] contracts.ct:168 підтвердитиДоставку: передумова дозволяє стани готово, з яких автомат не має переходу «підтвердитиДоставку» → «доставлено»
-      [КО5] с5_скасування.json:4 скасуватиЗамовлення: ефект не забезпечує постумов скасуватиЗамовлення
-      [КО5] с6_оператор.json:6 скасуватиЗамовлення: ефект не забезпечує постумов скасуватиЗамовлення
-      [КО7] с1_картка.json:3 платіжПідтверджено: не виконано передумови платіжПідтверджено в основному сценарії
-      [КО7] с1_картка.json:4 прийнятиЗамовлення: не виконано передумови П1_можнаГотувати в основному сценарії
-      [КО7] с1_картка.json:5 прийнятиПризначення: не виконано передумови П1_готується в основному сценарії
-== лише модель, прогін 3 (735 токенів, stop)
-   платіжПідтверджено: pre 2, post 2; скасуватиЗамовлення: pre 2, post 2; підтвердитиДоставку: pre 2, post 2
-   типи: без помилок 9, з помилками 3
-      платіжПідтверджено post платіжПідтверджено_створенийПлатіж: 4:40:4:54 ": exists(платіж" misplaced construct(s)
-      скасуватиЗамовлення post скасуватиЗамовлення_створенийПовернення: 4:45:4:59 ": exists(платіж" misplaced construct(s)
-      підтвердитиДоставку post підтвердитиДоставку_створенийПлатіж: 4:41:4:55 ": exists(платіж" misplaced construct(s)
-   виконання й мутанти: хибних зауважень на правильному ефекті 21; мутантів 53, виявлено 40, з них постумовами (КО5) 2
-      [КО0] contracts.ct:82 синтаксис OCL: очікувалося «,», отримано «:»
-      [КО0] contracts.ct:189 синтаксис OCL: очікувалося «,», отримано «:»
-      [КО0] contracts.ct:209 синтаксис OCL: очікувалося «,», отримано «:»
-      [КО4] contracts.ct:66 платіжПідтверджено: передумови не обмежують стан; автомат допускає «платіжПідтверджено» → «оплачено» лише зі станів створено
-      [КО4] contracts.ct:170 підтвердитиДоставку: передумова дозволяє стани оплачено, з яких автомат не має переходу «підтвердитиДоставку» → «доставлено»
-      [КО4] contracts.ct:192 скасуватиЗамовлення: передумови не обмежують стан; автомат допускає «скасувати» → «скасовано» лише зі станів готово, готується, оплачено, створено
-      [КО5] с5_скасування.json:4 скасуватиЗамовлення: ефект не забезпечує постумов скасуватиЗамовлення_створенийПовернення
-      [КО5] с6_оператор.json:6 скасуватиЗамовлення: ефект не забезпечує постумов скасуватиЗамовлення_створенийПовернення
-   після виправлення лише синтаксису: типи без помилок 12, з помилками 0
-   після виправлення синтаксису: виконання й мутанти: хибних зауважень на правильному ефекті 18; мутантів 53, виявлено 38, з них постумовами (КО5) 2
-      [КО4] contracts.ct:66 платіжПідтверджено: передумови не обмежують стан; автомат допускає «платіжПідтверджено» → «оплачено» лише зі станів створено
-      [КО4] contracts.ct:170 підтвердитиДоставку: передумова дозволяє стани оплачено, з яких автомат не має переходу «підтвердитиДоставку» → «доставлено»
-      [КО4] contracts.ct:192 скасуватиЗамовлення: передумови не обмежують стан; автомат допускає «скасувати» → «скасовано» лише зі станів готово, готується, оплачено, створено
-      [КО5] с5_скасування.json:4 скасуватиЗамовлення: ефект не забезпечує постумов скасуватиЗамовлення_створенийПовернення
-      [КО5] с6_оператор.json:6 скасуватиЗамовлення: ефект не забезпечує постумов скасуватиЗамовлення_створенийПовернення
-      [КО7] с1_картка.json:3 платіжПідтверджено: не виконано передумови платіжПідтверджено_сумаЗбігається в основному сценарії
-      [КО7] с1_картка.json:4 прийнятиЗамовлення: не виконано передумови П1_можнаГотувати в основному сценарії
-      [КО7] с1_картка.json:5 прийнятиПризначення: не виконано передумови П1_готується в основному сценарії
-== модель + автомат + рамки, прогін 1 (735 токенів, stop)
-   платіжПідтверджено: pre 2, post 2; скасуватиЗамовлення: pre 1, post 2; підтвердитиДоставку: pre 2, post 3
-   типи: без помилок 7, з помилками 5
-      платіжПідтверджено post платіжПідтверджено: 4:24:4:38 ": exists(платіж" misplaced construct(s)
-      скасуватиЗамовлення post скасуватиЗамовлення: 4:99:4:115 ": Платіж | платіж" unexpected token(s)
-      підтвердитиДоставку pre підтвердитиДоставку: 4:24:4:40 ": exists(доставка" misplaced construct(s)
-      підтвердитиДоставку post підтвердитиДоставку: 4:25:4:41 ": exists(доставка" misplaced construct(s)
-      підтвердитиДоставку post підтвердитиДоставку: 4:100:4:116 ": Платіж | платіж" unexpected token(s)
-   виконання й мутанти: хибних зауважень на правильному ефекті 12; мутантів 53, виявлено 48, з них постумовами (КО5) 6
-      [КО0] contracts.ct:82 синтаксис OCL: очікувалося «,», отримано «:»
-      [КО0] contracts.ct:177 синтаксис OCL: очікувалося «,», отримано «:»
-      [КО0] contracts.ct:188 синтаксис OCL: очікувалося «,», отримано «:»
-      [КО0] contracts.ct:189 синтаксис OCL: очікувалося «,», отримано «:»
-      [КО0] contracts.ct:209 синтаксис OCL: очікувалося «,», отримано «:»
-      [КО5] с1_картка.json:3 платіжПідтверджено: ефект не забезпечує постумов платіжПідтверджено
-      [КО5] с5_скасування.json:3 платіжПідтверджено: ефект не забезпечує постумов платіжПідтверджено
-      [КО5] с5_скасування.json:4 скасуватиЗамовлення: ефект не забезпечує постумов скасуватиЗамовлення
-   після виправлення лише синтаксису: типи без помилок 11, з помилками 1
-      підтвердитиДоставку pre підтвердитиДоставку: Cannot navigate to a variable in a navigation expression: (код)
-   після виправлення синтаксису: виконання й мутанти: хибних зауважень на правильному ефекті 8; мутантів 53, виявлено 38, з них постумовами (КО5) 6
-      [КО1] с1_картка.json:8 підтвердитиДоставку підтвердитиДоставку: клас Доставка не має атрибута або ролі «код»
-      [КО1] с2_готівка.json:6 підтвердитиДоставку підтвердитиДоставку: клас Доставка не має атрибута або ролі «код»
-      [КО5] с1_картка.json:3 платіжПідтверджено: ефект не забезпечує постумов платіжПідтверджено
-      [КО5] с5_скасування.json:3 платіжПідтверджено: ефект не забезпечує постумов платіжПідтверджено
-      [КО5] с6_оператор.json:3 платіжПідтверджено: ефект не забезпечує постумов платіжПідтверджено
-      [КО7] с1_картка.json:8 підтвердитиДоставку: не виконано передумови підтвердитиДоставку в основному сценарії
-      [КО7] с2_готівка.json:6 підтвердитиДоставку: не виконано передумови підтвердитиДоставку в основному сценарії
-      [КО7] с6_оператор.json:6 скасуватиЗамовлення: очікувалася відмова за П1_клієнтМожеСкасувати, хибні скасуватиЗамовлення
-== модель + автомат + рамки, прогін 2 (719 токенів, stop)
-   платіжПідтверджено: pre 2, post 2; скасуватиЗамовлення: pre 1, post 2; підтвердитиДоставку: pre 2, post 3
-   типи: без помилок 7, з помилками 5
-      платіжПідтверджено post платіжПідтверджено: 4:24:4:38 ": exists(платіж" misplaced construct(s)
-      скасуватиЗамовлення post скасуватиЗамовлення: 4:96:4:112 ": Платіж | платіж" unexpected token(s)
-      підтвердитиДоставку pre підтвердитиДоставку: 4:24:4:40 ": exists(доставка" misplaced construct(s)
-      підтвердитиДоставку post підтвердитиДоставку: 4:25:4:41 ": exists(доставка" misplaced construct(s)
-      підтвердитиДоставку post підтвердитиДоставку: 4:97:4:113 ": Платіж | платіж" unexpected token(s)
-   виконання й мутанти: хибних зауважень на правильному ефекті 12; мутантів 53, виявлено 48, з них постумовами (КО5) 6
-      [КО0] contracts.ct:82 синтаксис OCL: очікувалося «,», отримано «:»
-      [КО0] contracts.ct:177 синтаксис OCL: очікувалося «,», отримано «:»
-      [КО0] contracts.ct:188 синтаксис OCL: очікувалося «,», отримано «:»
-      [КО0] contracts.ct:189 синтаксис OCL: очікувалося «,», отримано «:»
-      [КО0] contracts.ct:209 синтаксис OCL: очікувалося «,», отримано «:»
-      [КО5] с1_картка.json:3 платіжПідтверджено: ефект не забезпечує постумов платіжПідтверджено
-      [КО5] с5_скасування.json:3 платіжПідтверджено: ефект не забезпечує постумов платіжПідтверджено
-      [КО5] с5_скасування.json:4 скасуватиЗамовлення: ефект не забезпечує постумов скасуватиЗамовлення
-   після виправлення лише синтаксису: типи без помилок 11, з помилками 1
-      підтвердитиДоставку pre підтвердитиДоставку: Cannot navigate to a variable in a navigation expression: (код)
-   після виправлення синтаксису: виконання й мутанти: хибних зауважень на правильному ефекті 8; мутантів 53, виявлено 38, з них постумовами (КО5) 6
-      [КО1] с1_картка.json:8 підтвердитиДоставку підтвердитиДоставку: клас Доставка не має атрибута або ролі «код»
-      [КО1] с2_готівка.json:6 підтвердитиДоставку підтвердитиДоставку: клас Доставка не має атрибута або ролі «код»
-      [КО5] с1_картка.json:3 платіжПідтверджено: ефект не забезпечує постумов платіжПідтверджено
-      [КО5] с5_скасування.json:3 платіжПідтверджено: ефект не забезпечує постумов платіжПідтверджено
-      [КО5] с6_оператор.json:3 платіжПідтверджено: ефект не забезпечує постумов платіжПідтверджено
-      [КО7] с1_картка.json:8 підтвердитиДоставку: не виконано передумови підтвердитиДоставку в основному сценарії
-      [КО7] с2_готівка.json:6 підтвердитиДоставку: не виконано передумови підтвердитиДоставку в основному сценарії
-      [КО7] с6_оператор.json:6 скасуватиЗамовлення: очікувалася відмова за П1_клієнтМожеСкасувати, хибні скасуватиЗамовлення
-== модель + автомат + рамки, прогін 3 (732 токенів, stop)
-   платіжПідтверджено: pre 2, post 2; скасуватиЗамовлення: pre 1, post 2; підтвердитиДоставку: pre 2, post 3
-   типи: без помилок 7, з помилками 5
-      платіжПідтверджено post платіжПідтверджено: 4:24:4:38 ": exists(платіж" misplaced construct(s)
-      скасуватиЗамовлення post скасуватиЗамовлення: 4:99:4:115 ": Платіж | платіж" unexpected token(s)
-      підтвердитиДоставку pre підтвердитиДоставку: 4:24:4:40 ": exists(доставка" misplaced construct(s)
-      підтвердитиДоставку post підтвердитиДоставку: 4:25:4:41 ": exists(доставка" misplaced construct(s)
-      підтвердитиДоставку post підтвердитиДоставку: 4:100:4:116 ": Платіж | платіж" unexpected token(s)
-   виконання й мутанти: хибних зауважень на правильному ефекті 12; мутантів 53, виявлено 48, з них постумовами (КО5) 6
-      [КО0] contracts.ct:82 синтаксис OCL: очікувалося «,», отримано «:»
-      [КО0] contracts.ct:177 синтаксис OCL: очікувалося «,», отримано «:»
-      [КО0] contracts.ct:188 синтаксис OCL: очікувалося «,», отримано «:»
-      [КО0] contracts.ct:189 синтаксис OCL: очікувалося «,», отримано «:»
-      [КО0] contracts.ct:209 синтаксис OCL: очікувалося «,», отримано «:»
-      [КО5] с1_картка.json:3 платіжПідтверджено: ефект не забезпечує постумов платіжПідтверджено
-      [КО5] с5_скасування.json:3 платіжПідтверджено: ефект не забезпечує постумов платіжПідтверджено
-      [КО5] с5_скасування.json:4 скасуватиЗамовлення: ефект не забезпечує постумов скасуватиЗамовлення
-   після виправлення лише синтаксису: типи без помилок 11, з помилками 1
-      підтвердитиДоставку pre підтвердитиДоставку: Cannot navigate to a variable in a navigation expression: (код)
-   після виправлення синтаксису: виконання й мутанти: хибних зауважень на правильному ефекті 8; мутантів 53, виявлено 38, з них постумовами (КО5) 6
-      [КО1] с1_картка.json:8 підтвердитиДоставку підтвердитиДоставку: клас Доставка не має атрибута або ролі «код»
-      [КО1] с2_готівка.json:6 підтвердитиДоставку підтвердитиДоставку: клас Доставка не має атрибута або ролі «код»
-      [КО5] с1_картка.json:3 платіжПідтверджено: ефект не забезпечує постумов платіжПідтверджено
-      [КО5] с5_скасування.json:3 платіжПідтверджено: ефект не забезпечує постумов платіжПідтверджено
-      [КО5] с6_оператор.json:3 платіжПідтверджено: ефект не забезпечує постумов платіжПідтверджено
-      [КО7] с1_картка.json:8 підтвердитиДоставку: не виконано передумови підтвердитиДоставку в основному сценарії
-      [КО7] с2_готівка.json:6 підтвердитиДоставку: не виконано передумови підтвердитиДоставку в основному сценарії
-      [КО7] с6_оператор.json:6 скасуватиЗамовлення: очікувалася відмова за П1_клієнтМожеСкасувати, хибні скасуватиЗамовлення
+== Reference points
+   reference v5: false findings on the correct effect 0; mutants 53, detected 52, of them by postconditions (CO5) 31
+   without pre and post: false findings on the correct effect 11; mutants 53, detected 52, of them by postconditions (CO5) 4
+      [CO2] contracts.ct:68 paymentConfirmed: a contract without postconditions — the change of the system state is not defined
+      [CO2] contracts.ct:168 confirmDelivery: a contract without postconditions — the change of the system state is not defined
+      [CO2] contracts.ct:186 cancelOrder: a contract without postconditions — the change of the system state is not defined
+      [CO4] contracts.ct:68 paymentConfirmed: the preconditions do not restrict the state; the state machine allows "paymentConfirmed" → "paid" only from states created
+      [CO4] contracts.ct:168 confirmDelivery: the preconditions do not restrict the state; the state machine allows "confirmDelivery" → "delivered" only from states handedToCourier
+      [CO4] contracts.ct:186 cancelOrder: the preconditions do not restrict the state; the state machine allows "cancel" → "cancelled" only from states created, paid, preparing, ready
+      [CO6] s6_operator.json:6 after cancelOrder: G4_cancelledWithoutCourier violated for @ord1
+      [CO6] s6_operator.json:6 after cancelOrder: P2_cancelledWithoutCharge violated for @ord1
+[llm] ct_plain_s1: 186 tokens, 9.4 s
+== model only, run 1 (186 tokens, stop)
+   paymentConfirmed: pre 1, post 1; cancelOrder: pre 1, post 1; confirmDelivery: pre 1, post 1
+   types: without errors 6, with errors 0
+   execution and mutants: false findings on the correct effect 5; mutants 53, detected 36, of them by postconditions (CO5) 4
+      [CO4] contracts.ct:170 confirmDelivery: a precondition allows states ready, from which the state machine has no transition "confirmDelivery" → "delivered"
+      [CO5] s5_cancel.json:4 cancelOrder: the effect does not establish the postconditions cancelOrder
+      [CO7] s1_card.json:8 confirmDelivery: preconditions confirmDelivery do not hold in the main scenario
+      [CO7] s2_cash.json:6 confirmDelivery: preconditions confirmDelivery do not hold in the main scenario
+      [CO7] s6_operator.json:6 cancelOrder: rejection by R1_customerMayCancel was expected, false are cancelOrder
+[llm] ct_plain_s2: 208 tokens, 9.6 s
+== model only, run 2 (208 tokens, stop)
+   paymentConfirmed: pre 1, post 1; cancelOrder: pre 1, post 1; confirmDelivery: pre 1, post 1
+   types: without errors 5, with errors 1
+      confirmDelivery pre confirmDelivery: Cannot navigate to a variable in a navigation expression: (code)
+   execution and mutants: false findings on the correct effect 4; mutants 53, detected 37, of them by postconditions (CO5) 13
+      [CO4] contracts.ct:170 confirmDelivery: a precondition allows states ready, from which the state machine has no transition "confirmDelivery" → "delivered"
+      [CO7] s1_card.json:8 confirmDelivery: preconditions confirmDelivery do not hold in the main scenario
+      [CO7] s2_cash.json:6 confirmDelivery: preconditions confirmDelivery do not hold in the main scenario
+      [CO7] s6_operator.json:6 cancelOrder: rejection by R1_customerMayCancel was expected, false are cancelOrder
+[llm] ct_plain_s3: 207 tokens, 9.6 s
+== model only, run 3 (207 tokens, stop)
+   paymentConfirmed: pre 1, post 1; cancelOrder: pre 1, post 1; confirmDelivery: pre 1, post 1
+   types: without errors 4, with errors 2
+      cancelOrder post cancelOrder: 4:154:4:159 "let" expected instead of "exists"
+      confirmDelivery post confirmDelivery: 4:65:4:70 "pre" expected after "exists"
+   execution and mutants: false findings on the correct effect 7; mutants 53, detected 48, of them by postconditions (CO5) 4
+      [CO0] contracts.ct:187 OCL syntax: extra text after the expression: "d"
+      [CO0] contracts.ct:205 OCL syntax: ")" expected, got "p"
+      [CO4] contracts.ct:170 confirmDelivery: a precondition allows states ready, from which the state machine has no transition "confirmDelivery" → "delivered"
+      [CO5] s5_cancel.json:4 cancelOrder: the effect does not establish the postconditions cancelOrder
+      [CO7] s1_card.json:8 confirmDelivery: preconditions confirmDelivery do not hold in the main scenario
+      [CO7] s2_cash.json:6 confirmDelivery: preconditions confirmDelivery do not hold in the main scenario
+      [CO7] s6_operator.json:6 cancelOrder: rejection by R1_customerMayCancel was expected, false are cancelOrder
+[llm] ct_rich_s1: 274 tokens, 12.4 s
+== model + state machine + frames, run 1 (274 tokens, stop)
+   paymentConfirmed: pre 1, post 1; cancelOrder: pre 1, post 1; confirmDelivery: pre 1, post 1
+   types: without errors 3, with errors 3
+      paymentConfirmed post paymentConfirmed: 4:114:4:114 "pre" expected instead of "p"
+      cancelOrder post cancelOrder: 4:103:4:108 "let" expected instead of "exists"
+      confirmDelivery post confirmDelivery: 4:65:4:70 "pre" expected after "exists"
+   execution and mutants: false findings on the correct effect 15; mutants 53, detected 53, of them by postconditions (CO5) 4
+      [CO0] contracts.ct:82 OCL syntax: extra text after the expression: "p"
+      [CO0] contracts.ct:187 OCL syntax: extra text after the expression: "d"
+      [CO0] contracts.ct:205 OCL syntax: "else" expected, got "p"
+      [CO4] contracts.ct:190 cancelOrder: a precondition allows states handedToCourier, from which the state machine has no transition "cancel" → "cancelled"
+      [CO5] s1_card.json:3 paymentConfirmed: the effect does not establish the postconditions paymentConfirmed
+      [CO5] s1_card.json:8 confirmDelivery: the effect does not establish the postconditions confirmDelivery
+      [CO5] s2_cash.json:6 confirmDelivery: the effect does not establish the postconditions confirmDelivery
+      [CO5] s5_cancel.json:3 paymentConfirmed: the effect does not establish the postconditions paymentConfirmed
+[llm] ct_rich_s2: 300 tokens, 13.2 s
+== model + state machine + frames, run 2 (300 tokens, stop)
+   paymentConfirmed: pre 1, post 1; cancelOrder: pre 1, post 1; confirmDelivery: pre 1, post 1
+   types: without errors 5, with errors 1
+      confirmDelivery pre confirmDelivery: Cannot navigate to a variable in a navigation expression: (code)
+   execution and mutants: false findings on the correct effect 10; mutants 53, detected 48, of them by postconditions (CO5) 15
+      [CO1] s1_card.json:8 confirmDelivery confirmDelivery: class Delivery has no attribute or role "code"
+      [CO1] s2_cash.json:6 confirmDelivery confirmDelivery: class Delivery has no attribute or role "code"
+      [CO4] contracts.ct:190 cancelOrder: a precondition allows states handedToCourier, from which the state machine has no transition "cancel" → "cancelled"
+      [CO5] s6_operator.json:6 cancelOrder: the effect does not establish the postconditions cancelOrder
+      [CO6] s6_operator.json:6 after cancelOrder: G4_cancelledWithoutCourier violated for @ord1
+      [CO6] s6_operator.json:6 after cancelOrder: P2_cancelledWithoutCharge violated for @ord1
+      [CO7] s1_card.json:8 confirmDelivery: preconditions confirmDelivery do not hold in the main scenario
+      [CO7] s2_cash.json:6 confirmDelivery: preconditions confirmDelivery do not hold in the main scenario
+[llm] ct_rich_s3: 318 tokens, 13.9 s
+== model + state machine + frames, run 3 (318 tokens, stop)
+   paymentConfirmed: pre 1, post 1; cancelOrder: pre 1, post 1; confirmDelivery: pre 1, post 1
+   types: without errors 3, with errors 3
+      paymentConfirmed post paymentConfirmed: 4:114:4:114 "pre" expected instead of "p"
+      cancelOrder post cancelOrder: 4:228:4:233 "let" expected instead of "exists"
+      confirmDelivery post confirmDelivery: 4:65:4:70 "pre" expected after "exists"
+   execution and mutants: false findings on the correct effect 15; mutants 53, detected 48, of them by postconditions (CO5) 2
+      [CO0] contracts.ct:82 OCL syntax: extra text after the expression: "p"
+      [CO0] contracts.ct:187 OCL syntax: extra text after the expression: "d"
+      [CO0] contracts.ct:205 OCL syntax: "else" expected, got "p"
+      [CO4] contracts.ct:190 cancelOrder: a precondition allows states handedToCourier, from which the state machine has no transition "cancel" → "cancelled"
+      [CO5] s1_card.json:3 paymentConfirmed: the effect does not establish the postconditions paymentConfirmed
+      [CO5] s5_cancel.json:3 paymentConfirmed: the effect does not establish the postconditions paymentConfirmed
+      [CO5] s5_cancel.json:4 cancelOrder: the effect does not establish the postconditions cancelOrder
+      [CO5] s6_operator.json:3 paymentConfirmed: the effect does not establish the postconditions paymentConfirmed

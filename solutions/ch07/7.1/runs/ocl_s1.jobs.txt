@@ -1,11 +1,11 @@
-# Р1
-context Замовлення
-inv Р1: Платіж.всі.forall(p | p.сума.валюта = self.продавець.мінімальнаСума.валюта) and ПозиціяЗамовлення.всі.forall(pz | pz.ціна.валюта = self.продавець.мінімальнаСума.валюта)
+# R1
+context Order
+inv R1: self.items->forAll(oi | oi.price.currency = self.merchant.minOrder.currency) and self.payments->forAll(p | p.amount.currency = self.merchant.minOrder.currency)
 ====
-# Р2
-context Доставка
-inv Р2: Доставка.всі. forall(d | d.фактичнийЧас = null).size() <= 1
+# R2
+context Courier
+inv R2: self.deliveries->select(d | d.actualTime = null)->size() <= 1
 ====
-# Р3
-context Замовлення
-inv Р3: if self.спосібОплати = СпосібОплати::готівка and self.статус <> СтатусЗамовлення::доставлено then Платіж.всі. size() = 0 endif
+# R3
+context Order
+inv R3: if self.paymentMethod = PaymentMethod::cash then self.payments->isEmpty() and (self.status = OrderStatus::delivered or self.status = OrderStatus::cancelled) else true endif
