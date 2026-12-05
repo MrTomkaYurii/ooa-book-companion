@@ -1,14 +1,14 @@
-"""Завдання 2.4-6. Який формат моделі LLM генерує найнадійніше: PlantUML, Mermaid чи XMI.
+"""Exercise 2.4-6. Which model format an LLM generates most reliably: PlantUML, Mermaid or XMI.
 
-  python solutions/ch02/2.4/llm_formats.py run     — 9 запитів до локальної qwen3:14b (3 формати × 3 seed), кеш у runs/
-  python solutions/ch02/2.4/llm_formats.py eval    — перевірка збережених відповідей (модель не потрібна)
+  python solutions/ch02/2.4/llm_formats.py run     - 9 requests to a local qwen3:14b (3 formats x 3 seeds), cache in runs/
+  python solutions/ch02/2.4/llm_formats.py eval    - check of the saved answers (the model is not needed)
 
-Усі формати отримують той самий текстовий опис, згенерований з еталона domain_v2.puml, тому відмінності
-пояснюються форматом, а не знанням предметної області. Перевірки:
-  синтаксис — PlantUML -checkonly; Mermaid CLI (рендеринг у SVG); читання XMI бібліотекою Eclipse UML2;
-  метамодель — для XMI: невідомі для UML конструкції (Eclipse UML2 мовчки відкладає їх), нерозвʼязані
-  посилання й зауваження Diagnostician; асоціація зараховується, лише якщо має щонайменше два кінці;
-  повнота — частка класифікаторів, атрибутів і літералів еталона та кількість асоціацій.
+All formats get the same textual description generated from the reference domain_v2.puml, so differences are explained
+by the format and not by knowledge of the domain. Checks:
+  syntax: PlantUML -checkonly; Mermaid CLI (rendering to SVG); reading XMI with the Eclipse UML2 library;
+  metamodel, for XMI: constructs unknown to UML (Eclipse UML2 silently postpones them), unresolved references and
+  Diagnostician remarks; an association counts only if it has at least two ends;
+  completeness: share of the classifiers, attributes and literals of the reference and the number of associations.
 """
 import json
 import os
@@ -20,54 +20,54 @@ import time
 import urllib.request
 from pathlib import Path
 
-ТУТ = Path(__file__).resolve().parent
-КОРІНЬ = ТУТ.parents[2]
-sys.path.insert(0, str(КОРІНЬ / "tools"))
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
 from puml_convert import elements  # noqa: E402
 
-RUNS = ТУТ / "runs"
-GOLD = elements(КОРІНЬ / "chapters/ch02/code/frozen-uk/domain_v2.puml")
-TOOLS = Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools" / "vendor"))
+RUNS = HERE / "runs"
+GOLD = elements(ROOT / "chapters/ch02/code/p23/models/domain_v2.puml")
+TOOLS = Path(os.environ.get("OOA_TOOLCHAINS", ROOT.parent / "tools" / "vendor"))
 LLM, OLLAMA = "qwen3:14b", "http://localhost:11434/api/chat"
 FORMATS = {
-    "plantuml": ("PlantUML (діаграма класів, від @startuml до @enduml)", "puml"),
+    "plantuml": ("PlantUML (class diagram, from @startuml to @enduml)", "puml"),
     "mermaid": ("Mermaid (classDiagram)", "mmd"),
-    "xmi": ("XMI 2.5.1 у форматі Eclipse UML2 (файл .uml для Papyrus, кореневий елемент uml:Model)", "uml"),
+    "xmi": ("XMI 2.5.1 in the Eclipse UML2 format (a .uml file for Papyrus, root element uml:Model)", "uml"),
 }
 SEEDS = (1, 2, 3)
 
 
 def description():
-    out = ["Класифікатори, атрибути (тип, кратність) і літерали:"]
+    out = ["Classifiers, attributes (type, multiplicity) and literals:"]
     for e in GOLD:
         if e[0] == "C":
-            kind = {"enum": "перелік", "dataType": "тип даних"}.get(e[2], "клас")
+            kind = {"enum": "enumeration", "dataType": "data type"}.get(e[2], "class")
             items = []
             for x in GOLD:
                 if x[0] == "A" and x[1] == e[1]:
                     up = "*" if x[5] == -1 else x[5]
-                    items.append(f"{x[2]} : {x[3]} [{x[4]}..{up}]" + (" (похідний)" if x[6] else ""))
+                    items.append(f"{x[2]} : {x[3]} [{x[4]}..{up}]" + (" (derived)" if x[6] else ""))
                 if x[0] == "L" and x[1] == e[1]:
                     items.append(x[2])
-            out.append(f"- {kind} {e[1]}: " + ("; ".join(items) or "без атрибутів"))
-    out.append("Асоціації (ліворуч — кратність біля першого класу, праворуч — біля другого):")
+            out.append(f"- {kind} {e[1]}: " + ("; ".join(items) or "no attributes"))
+    out.append("Associations (left: multiplicity at the first class, right: at the second):")
     for e in GOLD:
         if e[0] == "S":
-            comp = " (композиція, ціле — перший клас)" if e[3].startswith("*") else ""
-            out.append(f"- «{e[6]}»: {e[1]} [{e[2]}] — [{e[4]}] {e[5]}{comp}")
+            comp = " (composition, the whole is the first class)" if e[3].startswith("*") else ""
+            out.append(f"- "{e[6]}": {e[1]} [{e[2]}] - [{e[4]}] {e[5]}{comp}")
     return "\n".join(out)
 
 
 def prompt(fmt):
-    return (f"Запиши наведену модель предметної області у форматі: {FORMATS[fmt][0]}. "
-            "Перенеси всі елементи, нічого не додавай. Відповідь — лише код в одному блоці ```, без пояснень.\n\n"
+    return (f"Write the domain model below in the format: {FORMATS[fmt][0]}. "
+            "Carry over all elements, add nothing. Answer with code only in a single ``` block, without explanations.\n\n"
             + description())
 
 
 def run():
     RUNS.mkdir(exist_ok=True)
-    (ТУТ / "llm_prompt.txt").write_text(prompt("plantuml"), encoding="utf-8")
+    (HERE / "llm_prompt.txt").write_text(prompt("plantuml"), encoding="utf-8")
     for seed in SEEDS:
         for fmt in FORMATS:
             f = RUNS / f"{fmt}_s{seed}.json"
@@ -85,7 +85,7 @@ def run():
                    "content": a["message"]["content"], "done_reason": a.get("done_reason"),
                    "eval_count": a.get("eval_count"), "seconds": round(time.time() - t0, 1)}
             f.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
-            print(f"{f.name}: {rec['eval_count']} токенів, {rec['seconds']} с, {rec['done_reason']}", flush=True)
+            print(f"{f.name}: {rec['eval_count']} tokens, {rec['seconds']} s, {rec['done_reason']}", flush=True)
 
 
 def code_of(text):
@@ -94,7 +94,7 @@ def code_of(text):
 
 
 def parse_plantuml(path):
-    # позначки видимості (+імʼя) — не частина імені атрибута
+    # visibility marks (+name) are not part of the attribute name
     els = [(e[0], e[1], e[2].lstrip("+-#~"), *e[3:]) if e[0] == "A" else e for e in elements(path)]
     return ({e[1] for e in els if e[0] == "C"}, {(e[1], e[2]) for e in els if e[0] == "A"},
             {(e[1], e[2]) for e in els if e[0] == "L"}, sum(e[0] == "S" for e in els))
@@ -128,7 +128,7 @@ MERMAID_ASSOC = re.compile(r'^\s*(\S+)\s+"([^"]+)"\s+(\*--|--\*|--)\s+"([^"]+)"\
 
 
 def link(left, m1, arrow, m2, right):
-    """Асоціація без урахування порядку запису: кінці з кратностями й позначкою цілого в композиції."""
+    """An association regardless of writing order: ends with multiplicities and the mark of the whole in a composition."""
     return frozenset({(left, m1, arrow.startswith("*")), (right, m2, arrow.endswith("*"))})
 
 
@@ -160,17 +160,17 @@ def evaluate():
     ecj = next(plug.glob("org.eclipse.jdt.core.compiler.batch_*.jar"))
     env = dict(os.environ, JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8")
     r = subprocess.run(["java", "-jar", str(ecj), "--release", "21", "-encoding", "UTF-8", "-nowarn", "-cp", cp,
-                        "-d", str(work / "bin"), str(ТУТ / "ValidateXmi.java")], capture_output=True, env=env)
+                        "-d", str(work / "bin"), str(HERE / "ValidateXmi.java")], capture_output=True, env=env)
     if r.returncode:
         sys.exit(r.stdout.decode("utf-8", "replace") + r.stderr.decode("utf-8", "replace"))
-    print(f"{'прогін':<16}{'синтаксис':<11}{'XMI: нев./нерозв./зауваж.':<26}{'класиф.':>8}{'атриб.':>8}{'літер.':>8}{'асоц.':>7}")
+    print(f"{'run':<16}{'syntax':<11}{'XMI: unk./unres./remarks':<26}{'classif':>8}{'attr.':>8}{'liter.':>8}{'assoc.':>7}")
     notes = []
     for f in sorted(RUNS.glob("*.json")):
         rec = json.loads(f.read_text(encoding="utf-8"))
         fmt = rec["format"]
         src = work / f"{f.stem}.{FORMATS[fmt][1]}"
         src.write_text(code_of(rec["content"]), encoding="utf-8")
-        meta, parsed = "не перевірялась", None
+        meta, parsed = "not checked", None
         if fmt == "plantuml":
             r = subprocess.run(["java", "-jar", str(TOOLS / "plantuml.jar"), "-charset", "UTF-8", "-checkonly", str(src)],
                                capture_output=True)
@@ -203,17 +203,17 @@ def evaluate():
                           {(e[1], e[2]) for e in GOLD if e[0] == "L" and e[2] in lit_names}, parsed[3])
                 typed = sum(x[0] == "P" and x[3] == "typed" for x in rows)
                 total = sum(x[0] == "P" for x in rows)
-                notes.append(f"{f.stem}: атрибутів із розвʼязаним типом {typed}/{total}")
+                notes.append(f"{f.stem}: attributes with a resolved type {typed}/{total}")
             msgs = [x[-1] for x in rows if x[0] == "MSG" or (x[0] == "LOAD" and x[1] == "fail")]
             notes += [f"{f.stem}: {m}" for m in msgs[:3]]
         cols = completeness(*parsed) if parsed and ok else ("—",) * 4
-        cut = " (обрізано за лімітом токенів)" if rec.get("done_reason") == "length" else ""
+        cut = " (cut off by the token limit)" if rec.get("done_reason") == "length" else ""
         if fmt != "xmi" and ok:
-            notes.append(f"{f.stem}: асоціацій з правильними кінцями, кратностями й композицією {exact_links(fmt, src)}")
-        print(f"{f.stem:<16}{'так' if ok else 'НІ':<11}{meta:<26}{cols[0]:>8}{cols[1]:>8}{cols[2]:>8}{cols[3]:>7}{cut}")
-    print("\nПовідомлення перевірок:")
-    print("\n".join("  " + n for n in notes) or "  немає")
-    print("\nСередній обсяг відповіді, токенів:")
+            notes.append(f"{f.stem}: associations with correct ends, multiplicities and composition {exact_links(fmt, src)}")
+        print(f"{f.stem:<16}{'yes' if ok else 'NO':<11}{meta:<26}{cols[0]:>8}{cols[1]:>8}{cols[2]:>8}{cols[3]:>7}{cut}")
+    print("\nMessages of the checks:")
+    print("\n".join("  " + n for n in notes) or "  none")
+    print("\nMean answer size, tokens:")
     for fmt in FORMATS:
         n = [json.loads(f.read_text(encoding="utf-8"))["eval_count"] for f in RUNS.glob(fmt + "_*.json")]
         if n:
