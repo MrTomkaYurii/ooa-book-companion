@@ -1,27 +1,27 @@
-== 1. Конвеєрна перевірка модель ↔ код
-   переходів (з переходом без тригера): 10; відкладених подій: 1; розбіжностей: 0
-   негативна перевірка «прибрано defer»: defer лише в коді:   готується: курʼєрЗабрав
-   негативна перевірка «прибрано перехід без тригера»: перехід лише в коді:   готується --⟨завершення⟩--> готово
-== 2. Матриця «стан × подія»: модель і код
-   клітинок 30: однаковий стан і спосіб обробки — 30; різних — 0
-   з відкинутих у моделі код відхиляє як команди з відповіддю клієнту: 5
-== 3а. Сценарій С4 з часами книги (приготування триває з 6 до 26 хв)
-   модель                                                    код
-   платіжПідтверджено | перехід | оплачено                   платіжПідтверджено | перехід | оплачено
-   продавецьПрийняв | перехід | готується                    продавецьПрийняв | перехід | готується
-   курʼєрЗабрав | відкладено | готується                     курʼєрЗабрав | відкладено | готується
-   скасувати | перехід | скасовано                           скасувати | перехід | скасовано
-   курʼєрЗабрав | відкинуто | скасовано                      курʼєрЗабрав | відкинуто | скасовано
-   підтвердитиДоставку | відкинуто | скасовано               підтвердитиДоставку | відкинуто | скасовано
-   траси збігаються (відхилення вважається відкиданням): True
-   відповіді клієнту: немає
-== 3б. С4: курʼєр забирає після готовності, скасування — вже в дорозі
-   модель                                                    код
-   платіжПідтверджено | перехід | оплачено                   платіжПідтверджено | перехід | оплачено
-   продавецьПрийняв | перехід | готується                    продавецьПрийняв | перехід | готується
-   ⟨завершення⟩ | перехід | готово                           ⟨завершення⟩ | перехід | готово
-   курʼєрЗабрав | перехід | переданоКурʼєру                  курʼєрЗабрав | перехід | переданоКурʼєру
-   скасувати | відкинуто | переданоКурʼєру                   скасувати | відхилено | переданоКурʼєру
-   підтвердитиДоставку | перехід | доставлено                підтвердитиДоставку | перехід | доставлено
-   траси збігаються (відхилення вважається відкиданням): True
-   відповіді клієнту: команду «скасувати» не можна виконати: замовлення у стані «переданоКурʼєру»
+== 1. Pipeline check model ↔ code
+   transitions (including the one without a trigger): 10; deferred events: 1; discrepancies: 0
+   negative check «defer removed»: defer only in code:  preparing: courierPickedUp
+   negative check «transition without a trigger removed»: transition only in code:  preparing --⟨completion⟩--> ready
+== 2. State × event matrix: model and code
+   cells 30: same state and way of handling — 30; different — 0
+   of those discarded in the model, the code rejects as commands with a reply to the client: 5
+== 3a. Scenario S4 with the book's times (cooking lasts from minute 6 to 26)
+   model                                                     code
+   paymentConfirmed | transition | paid                      paymentConfirmed | transition | paid
+   merchantAccepted | transition | preparing                 merchantAccepted | transition | preparing
+   courierPickedUp | deferred | preparing                    courierPickedUp | deferred | preparing
+   cancel | transition | cancelled                           cancel | transition | cancelled
+   courierPickedUp | discarded | cancelled                   courierPickedUp | discarded | cancelled
+   confirmDelivery | discarded | cancelled                   confirmDelivery | discarded | cancelled
+   traces match (a rejection counts as a discard): True
+   replies to the client: none
+== 3b. S4: the courier picks up after readiness, cancellation when already on the way
+   model                                                     code
+   paymentConfirmed | transition | paid                      paymentConfirmed | transition | paid
+   merchantAccepted | transition | preparing                 merchantAccepted | transition | preparing
+   ⟨completion⟩ | transition | ready                         ⟨completion⟩ | transition | ready
+   courierPickedUp | transition | handedToCourier            courierPickedUp | transition | handedToCourier
+   cancel | discarded | handedToCourier                      cancel | rejected | handedToCourier
+   confirmDelivery | transition | delivered                  confirmDelivery | transition | delivered
+   traces match (a rejection counts as a discard): True
+   replies to the client: command «cancel» cannot be executed: the order is in state «handedToCourier»

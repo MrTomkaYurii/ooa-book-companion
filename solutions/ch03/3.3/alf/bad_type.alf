@@ -1,33 +1,33 @@
-package 'ЕфектиПереходів' {
+package 'TransitionEffects' {
 
-  public class 'Платіж' {
-    public 'сума': Integer;
-    public 'повернено': Boolean;
-    public 'ініціюватиПовернення'(in 'сумаПовернення': Integer) {
-      if ('сумаПовернення' > 0 && 'сумаПовернення' <= this.'сума') {
-        this.'повернено' = true;
+  public class 'Payment' {
+    public 'amount': Integer;
+    public 'refunded': Boolean;
+    public 'initiateRefund'(in 'refundAmount': Integer) {
+      if ('refundAmount' > 0 && 'refundAmount' <= this.'amount') {
+        this.'refunded' = true;
       }
     }
   }
 
-  public class 'Продавець' {
-    public 'доКомпенсації': String;
+  public class 'Merchant' {
+    public 'compensationDue': String;
   }
 
-  public class 'Замовлення' {
-    public 'сума': Integer;          // у копійках
-    public 'платіж': 'Платіж';
-    public 'продавець': 'Продавець';
+  public class 'Order' {
+    public 'total': Integer;          // in kopiykas
+    public 'payment': 'Payment';
+    public 'merchant': 'Merchant';
   }
 
-  // ефект переходу оплачено --> скасовано
-  public activity 'повернутиКошти'(in 'з': 'Замовлення') {
-    'з'.'платіж'.'ініціюватиПовернення'('з'.'сума');
+  // effect of the transition paid --> cancelled
+  public activity 'refundMoney'(in 'o': 'Order') {
+    'o'.'payment'.'initiateRefund'('o'.'total');
   }
 
-  // ефект переходу готується --> скасовано: клієнту — кошти, продавцю — компенсація
-  public activity 'компенсуватиПродавцю'(in 'з': 'Замовлення') {
-    'повернутиКошти'('з');
-    'з'.'продавець'.'доКомпенсації' = 'з'.'продавець'.'доКомпенсації' + 'з'.'сума';
+  // effect of the transition preparing --> cancelled: money to the customer, compensation to the merchant
+  public activity 'compensateMerchant'(in 'o': 'Order') {
+    'refundMoney'('o');
+    'o'.'merchant'.'compensationDue' = 'o'.'merchant'.'compensationDue' + 'o'.'total';
   }
 }
