@@ -1,26 +1,26 @@
-1. Класифікатори
-   у platform.uml: 7 (Гроші, Замовлення, Клієнт, ПозиціяЗамовлення, Продавець, СтатусЗамовлення, Товар)
-   на рис. 5.7:    13
-   лише на рис. 5.7: Адреса, ДатаЧас, Доставка, Курʼєр, Платіж, СпосібОплати
-   лише в platform.uml: —
+1. Classifiers
+   in platform.uml: 7 (Customer, Merchant, Money, Order, OrderItem, OrderStatus, Product)
+   in Fig. 5.7:    13
+   only in Fig. 5.7: Address, Courier, DateTime, Delivery, Payment, PaymentMethod
+   only in platform.uml: —
 
-2. Атрибути спільних класів (platform.uml ↔ рис. 5.7)
-   Гроші: збігаються (2)
-   Замовлення: лише XMI —; лише рис. 5.7 ['створено']
-   Клієнт: збігаються (2)
-   ПозиціяЗамовлення: збігаються (2)
-   Продавець: лише XMI ['мінімальнаСума']; лише рис. 5.7 ['адреса']
-   Товар: збігаються (2)
+2. Attributes of the common classes (platform.uml ↔ Fig. 5.7)
+   Customer: same (2)
+   Merchant: only XMI ['minOrder']; only Fig. 5.7 ['address']
+   Money: same (2)
+   Order: only XMI —; only Fig. 5.7 ['created']
+   OrderItem: same (2)
+   Product: same (2)
 
-3. Асоціації
-   у platform.uml: 5 (оформлює, розміщене в, містить, стосується, пропонує); на рис. 5.7: 8
+3. Associations
+   in platform.uml: 5 (places, placed at, contains, applies, offers); in Fig. 5.7: 8
 
-4. Що в XMI є окремими властивостями моделі (редагуються в Papyrus як поля), а в PlantUML — лише текстом або ніяк
-   xmi:id (ідентичність елемента): 90
-   кратність як елементи LiteralInteger/LiteralUnlimitedNatural: 46
-   кінці, якими володіє асоціація (ненавіговані): 10
-   aggregation (composite/shared) на кінці: 2
-   імпорт бібліотеки примітивних типів: 1
+4. Separate model properties in XMI (edited in Papyrus as fields) that are only text or nothing in PlantUML
+   xmi:id (element identity): 90
+   multiplicity as elements LiteralInteger/LiteralUnlimitedNatural: 46
+   ends owned by the association (non-navigable): 10
+   aggregation (composite/shared) on an end: 2
+   import of the primitive type library: 1
    isDerived: 1
 
-5. Типи packagedElement у XMI: {'uml:Package': 1, 'uml:DataType': 1, 'uml:Enumeration': 1, 'uml:Class': 5, 'uml:Association': 5}
+5. packagedElement types in XMI: {'uml:Package': 1, 'uml:DataType': 1, 'uml:Enumeration': 1, 'uml:Class': 5, 'uml:Association': 5}

@@ -1,12 +1,12 @@
-Клас                 ToPythonIds                                          uc1.py                                               збіг
-Замовлення           номер, клієнт_ід, продавець_ід, статус, позиції      номер, клієнт_ід, продавець_ід, статус, позиції      так
-ПозиціяЗамовлення    кількість, ціна, товар_ід                            товар_ід, кількість, ціна                            так
-Товар                ід, назва, ціна, продавець_ід                        ід, назва, ціна, продавець_ід                        так
-Продавець            ід, назва, мінімальна_сума                           ід, назва, мінімальна_сума                           так
-Гроші                копійки, валюта                                      копійки, валюта                                      так
-Клієнт               ід, імʼя                                             (класу немає)                                        —
+Class                ToPythonIds                                          uc1.py                                               match
+Order                number, customer_id, merchant_id, status, items      number, customer_id, merchant_id, status, items      yes
+OrderItem            qty, price, product_id                               product_id, qty, price                               yes
+Product              id, name, price, merchant_id                         id, name, price, merchant_id                         yes
+Merchant             id, name, min_order                                  id, name, min_order                                  yes
+Money                kopiykas, currency                                   kopiykas, currency                                   yes
+Customer             id, name                                             (no such class)                                      —
 
-Вихідна трансформація toPython (generated_domain.py) для порівняння:
-  Замовлення           номер, статус, клієнт, продавець, позиції
-  ПозиціяЗамовлення    кількість, ціна, замовлення, товар
-  Товар                назва, ціна, продавець, позиції
+The original toPython transformation (generated_domain.py) for comparison:
+  Order                number, status, customer, merchant, items
+  OrderItem            qty, price, order, product
+  Product              name, price, merchant, items

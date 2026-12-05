@@ -1,15 +1,15 @@
-0. Вихідна модель: зауважень 0
-1. Порушення, які API дозволяє створити:
-• перелічення без жодного літерала «ТипТранспорту»: зауважень 0
-• узагальнення: клас Курʼєр — підтип перелічення СтатусЗамовлення: зауважень 1
-    Classifier «ПлатформаДоставки::МодельПредметноїОбласті::Курʼєр» specializes classifier «ПлатформаДоставки::МодельПредметноїОбласті::СтатусЗамовлення» of invalid type.
-• асоціація «доставляє» лише з одним кінцем: зауважень 1
-    The feature 'memberEnd' of «ПлатформаДоставки::МодельПредметноїОбласті::доставляє» with 1 values must have at least 2 values
-• атрибут без типу Курʼєр.рейтинг (для порівняння): зауважень 0
-2. Порушення, які API не дозволяє навіть записати (система типів Java = метамодель):
-• кратність літерала перелічення: неможливо створити — у EnumerationLiteral немає методу setLower
-• літерал перелічення всередині класу: неможливо створити — у Class немає методу createOwnedLiteral
-• атрибут у перелічення-літерала: неможливо створити — у EnumerationLiteral немає методу createOwnedAttribute
-   EnumerationLiteral є MultiplicityElement? false
-   Enumeration є Classifier (тож узагальнення технічно можливе)? true
-3. Після відкату порушень: зауважень 0
+0. Initial model: issues 0
+1. Violations the API lets you create:
+• enumeration «TransportType» without any literal: issues 0
+• generalization: class Courier is a subtype of the enumeration OrderStatus: issues 1
+    Classifier «DeliveryPlatform::DomainModel::Courier» specializes classifier «DeliveryPlatform::DomainModel::OrderStatus» of invalid type.
+• association «delivers» with only one end: issues 1
+    The feature 'memberEnd' of «DeliveryPlatform::DomainModel::delivers» with 1 values must have at least 2 values
+• untyped attribute Courier.rating (for comparison): issues 0
+2. Violations the API does not even let you write (the Java type system = the metamodel):
+• multiplicity of an enumeration literal: cannot be created — EnumerationLiteral has no method setLower
+• an enumeration literal inside a class: cannot be created — Class has no method createOwnedLiteral
+• an attribute of an enumeration literal: cannot be created — EnumerationLiteral has no method createOwnedAttribute
+   Is EnumerationLiteral a MultiplicityElement? false
+   Is Enumeration a Classifier (so generalization is technically possible)? true
+3. After rolling back the violations: issues 0

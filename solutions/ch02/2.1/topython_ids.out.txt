@@ -1,2 +1,2 @@
-Валідація проєктної моделі UC1: зауважень 0
-Згенеровано generated_uc1.py: рядків 53
+Validation of the UC1 design model: issues 0
+Generated generated_uc1.py: lines 53
