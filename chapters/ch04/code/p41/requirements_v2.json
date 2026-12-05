@@ -3,7 +3,7 @@
   "версія": "2 (після перевірки і рецензування)",
   "моделі": {
     "предметна_область": "../../../ch02/code/frozen-uk/domain_v2.puml",
-    "автомат": "../../../ch03/code/order_states_exec_v2.puml",
+    "автомат": "../../../ch03/code/frozen-uk/order_states_exec_v2.puml",
     "ocl": "../../../ch03/code/delivery.ocl",
     "c4": ["../../../ch03/code/frozen-uk/arch/c4_context.puml", "../../../ch03/code/frozen-uk/arch/c4_container.puml", "../../../ch03/code/frozen-uk/arch/c4_deployment.puml"],
     "adr": "../../../ch03/code/frozen-uk/arch/adr",

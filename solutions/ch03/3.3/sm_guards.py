@@ -15,7 +15,7 @@ from pathlib import Path
 ТУТ = Path(__file__).resolve().parent
 КОРІНЬ = ТУТ.parents[2]
 sys.path.insert(0, str(КОРІНЬ / "tools"))
-import sm_exec  # noqa: E402
+import sm_exec_uk as sm_exec  # noqa: E402
 
 ДОЗВОЛЕНО = (ast.Expression, ast.BoolOp, ast.And, ast.Or, ast.UnaryOp, ast.Not, ast.USub, ast.Compare, ast.Eq,
              ast.NotEq, ast.Lt, ast.LtE, ast.Gt, ast.GtE, ast.BinOp, ast.Add, ast.Sub, ast.Mult, ast.Name,

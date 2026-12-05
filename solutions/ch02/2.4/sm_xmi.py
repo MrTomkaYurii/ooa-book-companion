@@ -19,7 +19,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ТУТ = Path(__file__).resolve().parent
 КОРІНЬ = ТУТ.parents[2]
 sys.path.insert(0, str(КОРІНЬ / "tools"))
-import sm_exec  # noqa: E402
+import sm_exec_uk as sm_exec  # noqa: E402
 
 PLUG = Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools" / "vendor")) / "papyrus/Papyrus/plugins"
 ПРЕФІКСИ = ["org.eclipse.uml2.uml_", "org.eclipse.uml2.uml.resources_", "org.eclipse.uml2.common_",

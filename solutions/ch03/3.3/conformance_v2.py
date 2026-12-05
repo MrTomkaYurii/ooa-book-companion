@@ -15,7 +15,7 @@ from pathlib import Path
 КОРІНЬ = ТУТ.parents[2]
 sys.path.insert(0, str(КОРІНЬ / "tools"))
 sys.path.insert(0, str(ТУТ / "v2"))
-import sm_exec  # noqa: E402
+import sm_exec_uk as sm_exec  # noqa: E402
 from model_ci import code_transitions, puml_transitions  # noqa: E402
 import order as код  # noqa: E402
 

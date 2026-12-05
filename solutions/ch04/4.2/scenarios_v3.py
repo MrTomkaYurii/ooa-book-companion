@@ -11,10 +11,10 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "solutions/ch03/3.3"))
 sys.stdout.reconfigure(encoding="utf-8")
-import sm_exec  # noqa: E402
+import sm_exec_uk as sm_exec  # noqa: E402
 from conformance_v2 import model_cell  # noqa: E402
 
-V2 = ROOT / "chapters/ch03/code/order_states_exec_v2.puml"
+V2 = ROOT / "chapters/ch03/code/frozen-uk/order_states_exec_v2.puml"
 V3 = ROOT / "chapters/ch04/code/p42/order_states_v3.puml"
 READY = "продавецьПозначивГотовим"
 SCENARIOS_V3 = {

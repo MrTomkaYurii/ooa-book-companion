@@ -3,7 +3,7 @@
  "версія": "1 (чернетка після нарад із зацікавленими сторонами)",
  "моделі": {
   "предметна_область": "../../../../chapters/ch04/code/p41/../../../ch02/code/p23/models/domain_v2.puml",
-  "автомат": "../../../../chapters/ch04/code/p41/../../../ch03/code/order_states_exec_v2.puml",
+  "автомат": "../../../../chapters/ch04/code/p41/../../../ch03/code/frozen-uk/order_states_exec_v2.puml",
   "ocl": "../../../../chapters/ch04/code/p41/../../../ch03/code/delivery.ocl",
   "c4": [
    "../../../../chapters/ch04/code/p41/../../../ch03/code/frozen-uk/arch/c4_context.puml",

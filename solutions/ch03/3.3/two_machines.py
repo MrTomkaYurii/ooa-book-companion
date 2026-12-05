@@ -16,7 +16,7 @@ from pathlib import Path
 КОРІНЬ = ТУТ.parents[2]
 sys.path.insert(0, str(КОРІНЬ / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
-import sm_exec  # noqa: E402
+import sm_exec_uk as sm_exec  # noqa: E402
 
 
 def table(path):
@@ -24,7 +24,7 @@ def table(path):
             if t["src"] != "[*]" and t["dst"] != "[*]"}
 
 
-ORDER = table(КОРІНЬ / "chapters/ch03/code/order_states_exec_v2.puml")
+ORDER = table(КОРІНЬ / "chapters/ch03/code/frozen-uk/order_states_exec_v2.puml")
 PAYMENT = table(ТУТ / "payment_states.puml")
 NAIVE = {k: v for k, v in PAYMENT.items() if k[1] != "замовленняСкасовано" and k[0] != "анульовано"}
 
