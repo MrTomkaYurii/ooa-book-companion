@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "solutions/common"))
 sys.stdout.reconfigure(encoding="utf-8")
 from javarun import run  # noqa: E402
 
-P71 = ROOT / "chapters/ch07/code/p71"
+P71 = ROOT / "chapters/ch07/code/p71-uk"
 E = "ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//"
 
 

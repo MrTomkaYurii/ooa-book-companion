@@ -1,47 +1,48 @@
--- Обмеження моделі предметної області, версія 4 (підрозділ 7.1): тип значення Гроші замість Real (закриває НЗ-1).
--- Модель: domain_v5.puml (Гроші «dataType» {сума : Real, валюта : String}).
--- Рішення (табл. 7.5): похідну суму подано означенням def сумаЗначення : Real, бо OCL не створює нових
--- значень типу даних з атрибутами; атрибут /сума : Гроші визначається парою «сумаЗначення + валюта продавця».
-package доставка
+-- Constraints of the domain model, version 4 (section 7.1): the value type Money instead of Real (closes NC-1).
+-- Model: domain_v5.puml (Money «dataType» {total : Real, currency : String}).
+-- Decision (table 7.5): the derived total is given by the definition def totalValue : Real, because OCL does not
+-- create new values of a data type with attributes; the attribute /total : Money is the pair
+-- “totalValue + currency of the merchant”.
+package delivery
 
-context Замовлення
-def: сумаЗначення : Real = self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()
+context Order
+def: totalValue : Real = self.items->collect(i | i.price.total * i.qty)->sum()
 
-context Замовлення
-inv І1_непорожнє:       self.позиції->notEmpty()
-inv І2_кількістьДодатна: self.позиції->forAll(п | п.кількість > 0)
-inv І3_ціниНевідʼємні:   self.позиції->forAll(п | п.ціна.сума >= 0)
-inv В6_мінімальнаСума:   self.сумаЗначення >= self.продавець.мінімальнаСума.сума
-inv В7_однаВалюта:
-    self.позиції->forAll(п | п.ціна.валюта = self.продавець.мінімальнаСума.валюта)
-      and self.платежі->forAll(п | п.сума.валюта = self.продавець.мінімальнаСума.валюта)
-inv С1_сумаЗамовлення:
-    self.сума.сума = self.сумаЗначення and self.сума.валюта = self.продавець.мінімальнаСума.валюта
+context Order
+inv I1_notEmpty:          self.items->notEmpty()
+inv I2_positiveQty:       self.items->forAll(i | i.qty > 0)
+inv I3_nonNegativePrices: self.items->forAll(i | i.price.total >= 0)
+inv B6_minOrder:          self.totalValue >= self.merchant.minOrder.total
+inv B7_oneCurrency:
+    self.items->forAll(i | i.price.currency = self.merchant.minOrder.currency)
+      and self.payments->forAll(p | p.amount.currency = self.merchant.minOrder.currency)
+inv S1_orderTotal:
+    self.total.total = self.totalValue and self.total.currency = self.merchant.minOrder.currency
 
-context Замовлення::статус : СтатусЗамовлення
-init: СтатусЗамовлення::створено
+context Order::status : OrderStatus
+init: OrderStatus::created
 
-context Доставка
-inv Д1а_фактичнийПісляОформлення:
-    self.фактичнийЧас <> null
-      implies self.фактичнийЧас.значення > self.замовлення.часСтворення.значення
+context Delivery
+inv D1a_actualAfterPlaced:
+    self.actualTime <> null
+      implies self.actualTime.value > self.order.createdAt.value
 
-context КодЗамовлення
-inv К1_чотириЦифри:
-    self.значення.size() = 4
-      and self.значення.characters()->forAll(c | '0123456789'.indexOf(c) > 0)
+context OrderCode
+inv K1_fourDigits:
+    self.value.size() = 4
+      and self.value.characters()->forAll(c | '0123456789'.indexOf(c) > 0)
 
-context Замовлення
-inv Г1_готівкаБезПлатежуДоВручення:
-    (self.спосібОплати = СпосібОплати::готівка
-      and self.статус <> СтатусЗамовлення::доставлено)
-      implies self.платежі->isEmpty()
-inv П1_поверненняНеБільшеОплати:
-    self.платежі->select(п | п.вид = ВидПлатежу::повернення)->collect(п | п.сума.сума)->sum()
-      <= self.платежі->select(п | п.вид = ВидПлатежу::оплата)->collect(п | п.сума.сума)->sum()
-inv П2_скасованеБезСписання:
-    self.статус = СтатусЗамовлення::скасовано
-      implies self.платежі->select(п | п.вид = ВидПлатежу::повернення)->collect(п | п.сума.сума)->sum()
-            = self.платежі->select(п | п.вид = ВидПлатежу::оплата)->collect(п | п.сума.сума)->sum()
+context Order
+inv G1_cashNoPaymentBeforeHandover:
+    (self.paymentMethod = PaymentMethod::cash
+      and self.status <> OrderStatus::delivered)
+      implies self.payments->isEmpty()
+inv P1_refundNotAbovePayment:
+    self.payments->select(p | p.kind = PaymentKind::refund)->collect(p | p.amount.total)->sum()
+      <= self.payments->select(p | p.kind = PaymentKind::payment)->collect(p | p.amount.total)->sum()
+inv P2_cancelledWithoutCharge:
+    self.status = OrderStatus::cancelled
+      implies self.payments->select(p | p.kind = PaymentKind::refund)->collect(p | p.amount.total)->sum()
+            = self.payments->select(p | p.kind = PaymentKind::payment)->collect(p | p.amount.total)->sum()
 
 endpackage

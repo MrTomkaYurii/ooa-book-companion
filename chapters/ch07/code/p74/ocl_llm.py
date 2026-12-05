@@ -271,7 +271,7 @@ def typecheck(items):
             blocks.append(f"# {name}#{i}\n" + "\n".join(defs + [f"context {h}\n{k} {b}"]))
     jobs = HERE / "_jobs.txt"
     jobs.write_text("\n====\n".join(blocks) + "\n", encoding="utf-8")
-    r = subprocess.run([sys.executable, "-I", str(ROOT / "chapters/ch07/code/p71/run_ocl.py"), "OclTypeCheck.java",
+    r = subprocess.run([sys.executable, "-I", str(ROOT / "chapters/ch07/code/p71-uk/run_ocl.py"), "OclTypeCheck.java",
                         str(ECORE), str(jobs)], capture_output=True, text=True, encoding="utf-8")
     res = {}
     lines = r.stdout.splitlines()

@@ -1,75 +1,75 @@
-ТАК   delivery_v3.ocl: Замовлення inv І1_непорожнє  : Boolean
-ТАК   delivery_v3.ocl: Замовлення inv І2_кількістьДодатна  : Boolean
-ПОМ   delivery_v3.ocl: Замовлення inv І3_ціниНевідʼємні
-      Cannot find operation (>=(Integer)) for the type (Гроші)
-ПОМ   delivery_v3.ocl: Замовлення inv В6_мінімальнаСума
-      Cannot find operation (*(Integer)) for the type (Гроші)
-ПОМ   delivery_v3.ocl: Замовлення::сума : Real derive
-      Unrecognized context: (Замовлення сума)
-ТАК   delivery_v3.ocl: Замовлення::статус : СтатусЗамовлення init  : СтатусЗамовлення
-ТАК   delivery_v3.ocl: Доставка inv Д1а_фактичнийПісляОформлення  : Boolean
-ТАК   delivery_v3.ocl: КодЗамовлення inv К1_чотириЦифри  : Boolean
-ТАК   delivery_v3.ocl: Замовлення inv Г1_готівкаБезПлатежуДоВручення  : Boolean
-ПОМ   delivery_v3.ocl: Замовлення inv П1_поверненняНеБільшеОплати
+YES   delivery_v3.ocl: Order inv I1_notEmpty  : Boolean
+YES   delivery_v3.ocl: Order inv I2_positiveQty  : Boolean
+ERR   delivery_v3.ocl: Order inv I3_nonNegativePrices
+      Cannot find operation (>=(Integer)) for the type (Money)
+ERR   delivery_v3.ocl: Order inv B6_minOrder
+      Cannot find operation (*(Integer)) for the type (Money)
+ERR   delivery_v3.ocl: Order::total : Real derive
+      Unrecognized context: (Order total)
+YES   delivery_v3.ocl: Order::status : OrderStatus init  : OrderStatus
+YES   delivery_v3.ocl: Delivery inv D1a_actualAfterPlaced  : Boolean
+YES   delivery_v3.ocl: OrderCode inv K1_fourDigits  : Boolean
+YES   delivery_v3.ocl: Order inv G1_cashNoPaymentBeforeHandover  : Boolean
+ERR   delivery_v3.ocl: Order inv P1_refundNotAbovePayment
       Collection sum operation only applies to numeric types
-ПОМ   delivery_v3.ocl: Замовлення inv П2_скасованеБезСписання
+ERR   delivery_v3.ocl: Order inv P2_cancelledWithoutCharge
       Collection sum operation only applies to numeric types
-ТАК   contracts_v2.ocl: Система::оформитиЗамовлення(клієнт : Клієнт, продавець : Продавець, позиції : Sequence(ПозиціяКошика), адреса : Адреса, спосібОплати : СпосібОплати) : Замовлення pre П1_непорожнє  : Boolean
-ТАК   contracts_v2.ocl: Система::оформитиЗамовлення(клієнт : Клієнт, продавець : Продавець, позиції : Sequence(ПозиціяКошика), адреса : Адреса, спосібОплати : СпосібОплати) : Замовлення pre П2_одинПродавець  : Boolean
-ТАК   contracts_v2.ocl: Система::оформитиЗамовлення(клієнт : Клієнт, продавець : Продавець, позиції : Sequence(ПозиціяКошика), адреса : Адреса, спосібОплати : СпосібОплати) : Замовлення pre П3_кількістьДодатна  : Boolean
-ПОМ   contracts_v2.ocl: Система::оформитиЗамовлення(клієнт : Клієнт, продавець : Продавець, позиції : Sequence(ПозиціяКошика), адреса : Адреса, спосібОплати : СпосібОплати) : Замовлення pre П4_мінімальнаСума
-      Cannot find operation (*(Integer)) for the type (Гроші)
-ТАК   contracts_v2.ocl: Система::оформитиЗамовлення(клієнт : Клієнт, продавець : Продавець, позиції : Sequence(ПозиціяКошика), адреса : Адреса, спосібОплати : СпосібОплати) : Замовлення post Q1_новеЗамовлення  : Boolean
-ТАК   contracts_v2.ocl: Система::оформитиЗамовлення(клієнт : Клієнт, продавець : Продавець, позиції : Sequence(ПозиціяКошика), адреса : Адреса, спосібОплати : СпосібОплати) : Замовлення post Q2_позиціїЗкошика  : Boolean
-ТАК   contracts_v2.ocl: Система::оформитиЗамовлення(клієнт : Клієнт, продавець : Продавець, позиції : Sequence(ПозиціяКошика), адреса : Адреса, спосібОплати : СпосібОплати) : Замовлення post Q3_історичніЦіни  : Boolean
-ТАК   contracts_v2.ocl: Система::оформитиЗамовлення(клієнт : Клієнт, продавець : Продавець, позиції : Sequence(ПозиціяКошика), адреса : Адреса, спосібОплати : СпосібОплати) : Замовлення post Q4_доставкаБезКурʼєра  : Boolean
-ТАК   contracts_v2.ocl: Система::оформитиЗамовлення(клієнт : Клієнт, продавець : Продавець, позиції : Sequence(ПозиціяКошика), адреса : Адреса, спосібОплати : СпосібОплати) : Замовлення post Q5_звʼязки  : Boolean
-ТАК   contracts_v2.ocl: Система::оплатитиЗамовлення(замовлення : Замовлення) : OclVoid pre П1_створено  : Boolean
-ТАК   contracts_v2.ocl: Система::оплатитиЗамовлення(замовлення : Замовлення) : OclVoid pre П2_онлайн  : Boolean
-ТАК   contracts_v2.ocl: Система::платіжПідтверджено(замовлення : Замовлення, сума : Real) : OclVoid pre П1_створено  : Boolean
-ТАК   contracts_v2.ocl: Система::платіжПідтверджено(замовлення : Замовлення, сума : Real) : OclVoid pre П2_онлайн  : Boolean
-ТАК   contracts_v2.ocl: Система::платіжПідтверджено(замовлення : Замовлення, сума : Real) : OclVoid pre П3_повнаСума  : Boolean
-ТАК   contracts_v2.ocl: Система::платіжПідтверджено(замовлення : Замовлення, сума : Real) : OclVoid post Q1_оплачено  : Boolean
-ТАК   contracts_v2.ocl: Система::платіжПідтверджено(замовлення : Замовлення, сума : Real) : OclVoid post Q2_платіж  : Boolean
-ПОМ   contracts_v2.ocl: Система::платіжПідтверджено(замовлення : Замовлення, сума : Real) : OclVoid post Q3_сума
+YES   contracts_v2.ocl: System::placeOrder(customer : Customer, merchant : Merchant, items : Sequence(CartItem), address : Address, paymentMethod : PaymentMethod) : Order pre R1_notEmpty  : Boolean
+YES   contracts_v2.ocl: System::placeOrder(customer : Customer, merchant : Merchant, items : Sequence(CartItem), address : Address, paymentMethod : PaymentMethod) : Order pre R2_oneMerchant  : Boolean
+YES   contracts_v2.ocl: System::placeOrder(customer : Customer, merchant : Merchant, items : Sequence(CartItem), address : Address, paymentMethod : PaymentMethod) : Order pre R3_positiveQty  : Boolean
+ERR   contracts_v2.ocl: System::placeOrder(customer : Customer, merchant : Merchant, items : Sequence(CartItem), address : Address, paymentMethod : PaymentMethod) : Order pre R4_minOrder
+      Cannot find operation (*(Integer)) for the type (Money)
+YES   contracts_v2.ocl: System::placeOrder(customer : Customer, merchant : Merchant, items : Sequence(CartItem), address : Address, paymentMethod : PaymentMethod) : Order post Q1_newOrder  : Boolean
+YES   contracts_v2.ocl: System::placeOrder(customer : Customer, merchant : Merchant, items : Sequence(CartItem), address : Address, paymentMethod : PaymentMethod) : Order post Q2_itemsFromCart  : Boolean
+YES   contracts_v2.ocl: System::placeOrder(customer : Customer, merchant : Merchant, items : Sequence(CartItem), address : Address, paymentMethod : PaymentMethod) : Order post Q3_historicalPrices  : Boolean
+YES   contracts_v2.ocl: System::placeOrder(customer : Customer, merchant : Merchant, items : Sequence(CartItem), address : Address, paymentMethod : PaymentMethod) : Order post Q4_deliveryWithoutCourier  : Boolean
+YES   contracts_v2.ocl: System::placeOrder(customer : Customer, merchant : Merchant, items : Sequence(CartItem), address : Address, paymentMethod : PaymentMethod) : Order post Q5_links  : Boolean
+YES   contracts_v2.ocl: System::payOrder(order : Order) : OclVoid pre R1_created  : Boolean
+YES   contracts_v2.ocl: System::payOrder(order : Order) : OclVoid pre R2_online  : Boolean
+YES   contracts_v2.ocl: System::paymentConfirmed(order : Order, amount : Real) : OclVoid pre R1_created  : Boolean
+YES   contracts_v2.ocl: System::paymentConfirmed(order : Order, amount : Real) : OclVoid pre R2_online  : Boolean
+YES   contracts_v2.ocl: System::paymentConfirmed(order : Order, amount : Real) : OclVoid pre R3_fullAmount  : Boolean
+YES   contracts_v2.ocl: System::paymentConfirmed(order : Order, amount : Real) : OclVoid post Q1_paid  : Boolean
+YES   contracts_v2.ocl: System::paymentConfirmed(order : Order, amount : Real) : OclVoid post Q2_payment  : Boolean
+ERR   contracts_v2.ocl: System::paymentConfirmed(order : Order, amount : Real) : OclVoid post Q3_amount
       Collection sum operation only applies to numeric types
-ТАК   contracts_v2.ocl: Система::платіжВідхилено(замовлення : Замовлення, причина : String) : OclVoid pre П1_створено  : Boolean
-ТАК   contracts_v2.ocl: Система::платіжВідхилено(замовлення : Замовлення, причина : String) : OclVoid pre П2_причина  : Boolean
-ТАК   contracts_v2.ocl: Система::скасуватиНеоплачене(замовлення : Замовлення) : OclVoid pre П1_створено  : Boolean
-ТАК   contracts_v2.ocl: Система::скасуватиНеоплачене(замовлення : Замовлення) : OclVoid pre П2_онлайн  : Boolean
-ТАК   contracts_v2.ocl: Система::скасуватиНеоплачене(замовлення : Замовлення) : OclVoid post Q1_скасовано  : Boolean
-ТАК   contracts_v2.ocl: Система::скасуватиНеоплачене(замовлення : Замовлення) : OclVoid post Q2_безПлатежів  : Boolean
-ТАК   contracts_v2.ocl: Система::прийнятиЗамовлення(замовлення : Замовлення) : OclVoid pre П1_можнаГотувати  : Boolean
-ТАК   contracts_v2.ocl: Система::прийнятиЗамовлення(замовлення : Замовлення) : OclVoid post Q1_готується  : Boolean
-ТАК   contracts_v2.ocl: Система::прийнятиЗамовлення(замовлення : Замовлення) : OclVoid post Q2_безКурʼєра  : Boolean
-ТАК   contracts_v2.ocl: Система::прийнятиПризначення(замовлення : Замовлення, курʼєр : Курʼєр) : OclVoid pre П1_готується  : Boolean
-ТАК   contracts_v2.ocl: Система::прийнятиПризначення(замовлення : Замовлення, курʼєр : Курʼєр) : OclVoid pre П2_неПризначено  : Boolean
-ТАК   contracts_v2.ocl: Система::прийнятиПризначення(замовлення : Замовлення, курʼєр : Курʼєр) : OclVoid pre П3_вільний  : Boolean
-ТАК   contracts_v2.ocl: Система::прийнятиПризначення(замовлення : Замовлення, курʼєр : Курʼєр) : OclVoid post Q1_призначено  : Boolean
-ТАК   contracts_v2.ocl: Система::прийнятиПризначення(замовлення : Замовлення, курʼєр : Курʼєр) : OclVoid post Q2_одинАктивний  : Boolean
-ТАК   contracts_v2.ocl: Система::відхилитиПризначення(замовлення : Замовлення, курʼєр : Курʼєр) : OclVoid pre П1_неПризначено  : Boolean
-ТАК   contracts_v2.ocl: Система::відхилитиПризначення(замовлення : Замовлення, курʼєр : Курʼєр) : OclVoid pre П2_відомийКурʼєр  : Boolean
-ТАК   contracts_v2.ocl: Система::позначитиГотовим(замовлення : Замовлення) : OclVoid pre П1_готується  : Boolean
-ТАК   contracts_v2.ocl: Система::позначитиГотовим(замовлення : Замовлення) : OclVoid pre П2_курʼєрПризначений  : Boolean
-ТАК   contracts_v2.ocl: Система::позначитиГотовим(замовлення : Замовлення) : OclVoid post Q1_готово  : Boolean
-ТАК   contracts_v2.ocl: Система::забратиЗамовлення(замовлення : Замовлення, курʼєр : Курʼєр, код : String) : OclVoid pre П1_готово  : Boolean
-ТАК   contracts_v2.ocl: Система::забратиЗамовлення(замовлення : Замовлення, курʼєр : Курʼєр, код : String) : OclVoid pre П2_свійКурʼєр  : Boolean
-ТАК   contracts_v2.ocl: Система::забратиЗамовлення(замовлення : Замовлення, курʼєр : Курʼєр, код : String) : OclVoid pre П3_код  : Boolean
-ТАК   contracts_v2.ocl: Система::забратиЗамовлення(замовлення : Замовлення, курʼєр : Курʼєр, код : String) : OclVoid post Q1_передано  : Boolean
-ТАК   contracts_v2.ocl: Система::підтвердитиДоставку(замовлення : Замовлення, код : String) : OclVoid pre П1_передано  : Boolean
-ТАК   contracts_v2.ocl: Система::підтвердитиДоставку(замовлення : Замовлення, код : String) : OclVoid pre П2_код  : Boolean
-ТАК   contracts_v2.ocl: Система::підтвердитиДоставку(замовлення : Замовлення, код : String) : OclVoid post Q1_доставлено  : Boolean
-ПОМ   contracts_v2.ocl: Система::підтвердитиДоставку(замовлення : Замовлення, код : String) : OclVoid post Q2_оплаченоПовністю
+YES   contracts_v2.ocl: System::paymentDeclined(order : Order, reason : String) : OclVoid pre R1_created  : Boolean
+YES   contracts_v2.ocl: System::paymentDeclined(order : Order, reason : String) : OclVoid pre R2_reason  : Boolean
+YES   contracts_v2.ocl: System::cancelUnpaid(order : Order) : OclVoid pre R1_created  : Boolean
+YES   contracts_v2.ocl: System::cancelUnpaid(order : Order) : OclVoid pre R2_online  : Boolean
+YES   contracts_v2.ocl: System::cancelUnpaid(order : Order) : OclVoid post Q1_cancelled  : Boolean
+YES   contracts_v2.ocl: System::cancelUnpaid(order : Order) : OclVoid post Q2_noPayments  : Boolean
+YES   contracts_v2.ocl: System::acceptOrder(order : Order) : OclVoid pre R1_canCook  : Boolean
+YES   contracts_v2.ocl: System::acceptOrder(order : Order) : OclVoid post Q1_preparing  : Boolean
+YES   contracts_v2.ocl: System::acceptOrder(order : Order) : OclVoid post Q2_noCourier  : Boolean
+YES   contracts_v2.ocl: System::acceptAssignment(order : Order, courier : Courier) : OclVoid pre R1_preparing  : Boolean
+YES   contracts_v2.ocl: System::acceptAssignment(order : Order, courier : Courier) : OclVoid pre R2_notAssigned  : Boolean
+YES   contracts_v2.ocl: System::acceptAssignment(order : Order, courier : Courier) : OclVoid pre R3_free  : Boolean
+YES   contracts_v2.ocl: System::acceptAssignment(order : Order, courier : Courier) : OclVoid post Q1_assigned  : Boolean
+YES   contracts_v2.ocl: System::acceptAssignment(order : Order, courier : Courier) : OclVoid post Q2_oneActive  : Boolean
+YES   contracts_v2.ocl: System::rejectAssignment(order : Order, courier : Courier) : OclVoid pre R1_notAssigned  : Boolean
+YES   contracts_v2.ocl: System::rejectAssignment(order : Order, courier : Courier) : OclVoid pre R2_knownCourier  : Boolean
+YES   contracts_v2.ocl: System::markReady(order : Order) : OclVoid pre R1_preparing  : Boolean
+YES   contracts_v2.ocl: System::markReady(order : Order) : OclVoid pre R2_courierAssigned  : Boolean
+YES   contracts_v2.ocl: System::markReady(order : Order) : OclVoid post Q1_ready  : Boolean
+YES   contracts_v2.ocl: System::pickUpOrder(order : Order, courier : Courier, code : String) : OclVoid pre R1_ready  : Boolean
+YES   contracts_v2.ocl: System::pickUpOrder(order : Order, courier : Courier, code : String) : OclVoid pre R2_ownCourier  : Boolean
+YES   contracts_v2.ocl: System::pickUpOrder(order : Order, courier : Courier, code : String) : OclVoid pre R3_code  : Boolean
+YES   contracts_v2.ocl: System::pickUpOrder(order : Order, courier : Courier, code : String) : OclVoid post Q1_handedOver  : Boolean
+YES   contracts_v2.ocl: System::confirmDelivery(order : Order, code : String) : OclVoid pre R1_handedOver  : Boolean
+YES   contracts_v2.ocl: System::confirmDelivery(order : Order, code : String) : OclVoid pre R2_code  : Boolean
+YES   contracts_v2.ocl: System::confirmDelivery(order : Order, code : String) : OclVoid post Q1_delivered  : Boolean
+ERR   contracts_v2.ocl: System::confirmDelivery(order : Order, code : String) : OclVoid post Q2_paidInFull
       Collection sum operation only applies to numeric types
-ТАК   contracts_v2.ocl: Система::підтвердитиДоставку(замовлення : Замовлення, код : String) : OclVoid post Q3_готівкаЗафіксована  : Boolean
-ТАК   contracts_v2.ocl: Система::скасуватиЗамовлення(замовлення : Замовлення) : OclVoid pre П1_клієнтМожеСкасувати  : Boolean
-ТАК   contracts_v2.ocl: Система::скасуватиЗамовлення(замовлення : Замовлення) : OclVoid post Q1_скасовано  : Boolean
-ТАК   contracts_v2.ocl: Система::скасуватиЗамовлення(замовлення : Замовлення) : OclVoid post Q2_повернення  : Boolean
-ТАК   contracts_v2.ocl: Система::скасуватиОператором(замовлення : Замовлення, причина : String) : OclVoid pre П1_готуєтьсяАбоГотово  : Boolean
-ТАК   contracts_v2.ocl: Система::скасуватиОператором(замовлення : Замовлення, причина : String) : OclVoid pre П2_причина  : Boolean
-ТАК   contracts_v2.ocl: Система::скасуватиОператором(замовлення : Замовлення, причина : String) : OclVoid post Q1_скасовано  : Boolean
-ТАК   contracts_v2.ocl: Система::скасуватиОператором(замовлення : Замовлення, причина : String) : OclVoid post Q2_курʼєраЗвільнено  : Boolean
+YES   contracts_v2.ocl: System::confirmDelivery(order : Order, code : String) : OclVoid post Q3_cashRecorded  : Boolean
+YES   contracts_v2.ocl: System::cancelOrder(order : Order) : OclVoid pre R1_customerMayCancel  : Boolean
+YES   contracts_v2.ocl: System::cancelOrder(order : Order) : OclVoid post Q1_cancelled  : Boolean
+YES   contracts_v2.ocl: System::cancelOrder(order : Order) : OclVoid post Q2_refund  : Boolean
+YES   contracts_v2.ocl: System::cancelByOperator(order : Order, reason : String) : OclVoid pre R1_preparingOrReady  : Boolean
+YES   contracts_v2.ocl: System::cancelByOperator(order : Order, reason : String) : OclVoid pre R2_reason  : Boolean
+YES   contracts_v2.ocl: System::cancelByOperator(order : Order, reason : String) : OclVoid post Q1_cancelled  : Boolean
+YES   contracts_v2.ocl: System::cancelByOperator(order : Order, reason : String) : OclVoid post Q2_courierReleased  : Boolean
 
-Підсумок: розібрано без помилок 55, з помилками 8 з 63
-  немає операції для типів: 3
-  інше: 5
+Summary: parsed without errors 55, with errors 8 of 63
+  no operation for the types: 3
+  other: 5

@@ -1,82 +1,82 @@
--- Пре- й постумови системних операцій (контракти 6.2) як OCL 2.4, Гроші як Real (версія 2, НЗ-1)
-package доставка
+-- Pre- and postconditions of the system operations (contracts 6.2) as OCL 2.4, Money as Real (version 2, NC-1)
+package delivery
 
-context Система::оформитиЗамовлення(клієнт : Клієнт, продавець : Продавець, позиції : Sequence(ПозиціяКошика), адреса : Адреса, спосібОплати : СпосібОплати) : Замовлення
-pre П1_непорожнє: позиції->notEmpty()
-pre П2_одинПродавець: позиції->forAll(е | е.товар.продавець = продавець)
-pre П3_кількістьДодатна: позиції->forAll(е | е.кількість > 0)
-pre П4_мінімальнаСума: позиції->collect(е | е.товар.ціна * е.кількість)->sum() >= продавець.мінімальнаСума
-post Q1_новеЗамовлення: result.oclIsNew() and result.статус = СтатусЗамовлення::створено
-post Q2_позиціїЗкошика: result.позиції->size() = позиції->size()
-post Q3_історичніЦіни: result.позиції->forAll(п | п.ціна = п.товар.ціна)
-post Q4_доставкаБезКурʼєра: result.доставка.адреса = адреса and result.доставка.курʼєр = null
-post Q5_звʼязки: result.клієнт = клієнт and result.продавець = продавець and клієнт.замовлення->includes(result)
+context System::placeOrder(customer : Customer, merchant : Merchant, items : Sequence(CartItem), address : Address, paymentMethod : PaymentMethod) : Order
+pre R1_notEmpty: items->notEmpty()
+pre R2_oneMerchant: items->forAll(e | e.product.merchant = merchant)
+pre R3_positiveQty: items->forAll(e | e.qty > 0)
+pre R4_minOrder: items->collect(e | e.product.price * e.qty)->sum() >= merchant.minOrder
+post Q1_newOrder: result.oclIsNew() and result.status = OrderStatus::created
+post Q2_itemsFromCart: result.items->size() = items->size()
+post Q3_historicalPrices: result.items->forAll(i | i.price = i.product.price)
+post Q4_deliveryWithoutCourier: result.delivery.address = address and result.delivery.courier = null
+post Q5_links: result.customer = customer and result.merchant = merchant and customer.order->includes(result)
 
-context Система::оплатитиЗамовлення(замовлення : Замовлення) : OclVoid
-pre П1_створено: замовлення.статус = СтатусЗамовлення::створено
-pre П2_онлайн: замовлення.спосібОплати <> СпосібОплати::готівка
+context System::payOrder(order : Order) : OclVoid
+pre R1_created: order.status = OrderStatus::created
+pre R2_online: order.paymentMethod <> PaymentMethod::cash
 
-context Система::платіжПідтверджено(замовлення : Замовлення, сума : Real) : OclVoid
-pre П1_створено: замовлення.статус = СтатусЗамовлення::створено
-pre П2_онлайн: замовлення.спосібОплати <> СпосібОплати::готівка
-pre П3_повнаСума: сума = замовлення.сума
-post Q1_оплачено: замовлення.статус = СтатусЗамовлення::оплачено
-post Q2_платіж: замовлення.платежі->size() = замовлення.платежі@pre->size() + 1
-post Q3_сума: замовлення.платежі->select(п | п.вид = ВидПлатежу::оплата)->collect(п | п.сума)->sum() = замовлення.сума
+context System::paymentConfirmed(order : Order, amount : Real) : OclVoid
+pre R1_created: order.status = OrderStatus::created
+pre R2_online: order.paymentMethod <> PaymentMethod::cash
+pre R3_fullAmount: amount = order.total
+post Q1_paid: order.status = OrderStatus::paid
+post Q2_payment: order.payments->size() = order.payments@pre->size() + 1
+post Q3_amount: order.payments->select(p | p.kind = PaymentKind::payment)->collect(p | p.amount)->sum() = order.total
 
-context Система::платіжВідхилено(замовлення : Замовлення, причина : String) : OclVoid
-pre П1_створено: замовлення.статус = СтатусЗамовлення::створено
-pre П2_причина: причина.size() > 0
+context System::paymentDeclined(order : Order, reason : String) : OclVoid
+pre R1_created: order.status = OrderStatus::created
+pre R2_reason: reason.size() > 0
 
-context Система::скасуватиНеоплачене(замовлення : Замовлення) : OclVoid
-pre П1_створено: замовлення.статус = СтатусЗамовлення::створено
-pre П2_онлайн: замовлення.спосібОплати <> СпосібОплати::готівка
-post Q1_скасовано: замовлення.статус = СтатусЗамовлення::скасовано
-post Q2_безПлатежів: замовлення.платежі->isEmpty()
+context System::cancelUnpaid(order : Order) : OclVoid
+pre R1_created: order.status = OrderStatus::created
+pre R2_online: order.paymentMethod <> PaymentMethod::cash
+post Q1_cancelled: order.status = OrderStatus::cancelled
+post Q2_noPayments: order.payments->isEmpty()
 
-context Система::прийнятиЗамовлення(замовлення : Замовлення) : OclVoid
-pre П1_можнаГотувати: замовлення.статус = СтатусЗамовлення::оплачено or (замовлення.статус = СтатусЗамовлення::створено and замовлення.спосібОплати = СпосібОплати::готівка)
-post Q1_готується: замовлення.статус = СтатусЗамовлення::готується
-post Q2_безКурʼєра: замовлення.доставка.курʼєр = null
+context System::acceptOrder(order : Order) : OclVoid
+pre R1_canCook: order.status = OrderStatus::paid or (order.status = OrderStatus::created and order.paymentMethod = PaymentMethod::cash)
+post Q1_preparing: order.status = OrderStatus::preparing
+post Q2_noCourier: order.delivery.courier = null
 
-context Система::прийнятиПризначення(замовлення : Замовлення, курʼєр : Курʼєр) : OclVoid
-pre П1_готується: замовлення.статус = СтатусЗамовлення::готується
-pre П2_неПризначено: замовлення.доставка.курʼєр = null
-pre П3_вільний: курʼєр.доставки->forAll(д | д.фактичнийЧас <> null)
-post Q1_призначено: замовлення.доставка.курʼєр = курʼєр
-post Q2_одинАктивний: курʼєр.доставки->select(д | д.фактичнийЧас = null)->size() = 1
+context System::acceptAssignment(order : Order, courier : Courier) : OclVoid
+pre R1_preparing: order.status = OrderStatus::preparing
+pre R2_notAssigned: order.delivery.courier = null
+pre R3_free: courier.deliveries->forAll(d | d.actualTime <> null)
+post Q1_assigned: order.delivery.courier = courier
+post Q2_oneActive: courier.deliveries->select(d | d.actualTime = null)->size() = 1
 
-context Система::відхилитиПризначення(замовлення : Замовлення, курʼєр : Курʼєр) : OclVoid
-pre П1_неПризначено: замовлення.доставка.курʼєр = null
-pre П2_відомийКурʼєр: Курʼєр.allInstances()->includes(курʼєр)
+context System::rejectAssignment(order : Order, courier : Courier) : OclVoid
+pre R1_notAssigned: order.delivery.courier = null
+pre R2_knownCourier: Courier.allInstances()->includes(courier)
 
-context Система::позначитиГотовим(замовлення : Замовлення) : OclVoid
-pre П1_готується: замовлення.статус = СтатусЗамовлення::готується
-pre П2_курʼєрПризначений: замовлення.доставка.курʼєр <> null
-post Q1_готово: замовлення.статус = СтатусЗамовлення::готово
+context System::markReady(order : Order) : OclVoid
+pre R1_preparing: order.status = OrderStatus::preparing
+pre R2_courierAssigned: order.delivery.courier <> null
+post Q1_ready: order.status = OrderStatus::ready
 
-context Система::забратиЗамовлення(замовлення : Замовлення, курʼєр : Курʼєр, код : String) : OclVoid
-pre П1_готово: замовлення.статус = СтатусЗамовлення::готово
-pre П2_свійКурʼєр: замовлення.доставка.курʼєр = курʼєр
-pre П3_код: замовлення.код.значення = код
-post Q1_передано: замовлення.статус = СтатусЗамовлення::переданоКурʼєру
+context System::pickUpOrder(order : Order, courier : Courier, code : String) : OclVoid
+pre R1_ready: order.status = OrderStatus::ready
+pre R2_ownCourier: order.delivery.courier = courier
+pre R3_code: order.code.value = code
+post Q1_handedOver: order.status = OrderStatus::handedToCourier
 
-context Система::підтвердитиДоставку(замовлення : Замовлення, код : String) : OclVoid
-pre П1_передано: замовлення.статус = СтатусЗамовлення::переданоКурʼєру
-pre П2_код: замовлення.код.значення = код
-post Q1_доставлено: замовлення.статус = СтатусЗамовлення::доставлено and замовлення.доставка.фактичнийЧас <> null
-post Q2_оплаченоПовністю: замовлення.платежі->select(п | п.вид = ВидПлатежу::оплата)->collect(п | п.сума)->sum() = замовлення.сума
-post Q3_готівкаЗафіксована: замовлення.спосібОплати = СпосібОплати::готівка implies замовлення.платежі->size() = замовлення.платежі@pre->size() + 1
+context System::confirmDelivery(order : Order, code : String) : OclVoid
+pre R1_handedOver: order.status = OrderStatus::handedToCourier
+pre R2_code: order.code.value = code
+post Q1_delivered: order.status = OrderStatus::delivered and order.delivery.actualTime <> null
+post Q2_paidInFull: order.payments->select(p | p.kind = PaymentKind::payment)->collect(p | p.amount)->sum() = order.total
+post Q3_cashRecorded: order.paymentMethod = PaymentMethod::cash implies order.payments->size() = order.payments@pre->size() + 1
 
-context Система::скасуватиЗамовлення(замовлення : Замовлення) : OclVoid
-pre П1_клієнтМожеСкасувати: замовлення.статус = СтатусЗамовлення::створено or замовлення.статус = СтатусЗамовлення::оплачено
-post Q1_скасовано: замовлення.статус = СтатусЗамовлення::скасовано
-post Q2_повернення: замовлення.статус@pre = СтатусЗамовлення::оплачено implies замовлення.платежі->exists(п | п.вид = ВидПлатежу::повернення and п.сума = замовлення.сума)
+context System::cancelOrder(order : Order) : OclVoid
+pre R1_customerMayCancel: order.status = OrderStatus::created or order.status = OrderStatus::paid
+post Q1_cancelled: order.status = OrderStatus::cancelled
+post Q2_refund: order.status@pre = OrderStatus::paid implies order.payments->exists(p | p.kind = PaymentKind::refund and p.amount = order.total)
 
-context Система::скасуватиОператором(замовлення : Замовлення, причина : String) : OclVoid
-pre П1_готуєтьсяАбоГотово: замовлення.статус = СтатусЗамовлення::готується or замовлення.статус = СтатусЗамовлення::готово
-pre П2_причина: причина.size() > 0
-post Q1_скасовано: замовлення.статус = СтатусЗамовлення::скасовано
-post Q2_курʼєраЗвільнено: замовлення.доставка.курʼєр = null
+context System::cancelByOperator(order : Order, reason : String) : OclVoid
+pre R1_preparingOrReady: order.status = OrderStatus::preparing or order.status = OrderStatus::ready
+pre R2_reason: reason.size() > 0
+post Q1_cancelled: order.status = OrderStatus::cancelled
+post Q2_courierReleased: order.delivery.courier = null
 
 endpackage

@@ -1,59 +1,59 @@
-# Е1 невідома властивість (вигадане імʼя атрибута)
-context Замовлення
-inv Е1: self.загальнаСума.сума > 0
+# E1 unknown property (invented attribute name)
+context Order
+inv E1: self.totalAmount.total > 0
 ====
-# Е2 хибне імʼя ролі (імʼя класу замість ролі)
-context Замовлення
-inv Е2: self.ПозиціяЗамовлення->notEmpty()
+# E2 wrong role name (class name instead of the role)
+context Order
+inv E2: self.OrderItem->notEmpty()
 ====
-# Е3 літерал переліку без кваліфікації
-context Замовлення
-inv Е3: self.статус = створено
+# E3 enumeration literal without qualification
+context Order
+inv E3: self.status = created
 ====
-# Е4 порівняння Гроші з числом
-context Замовлення
-inv Е4: self.продавець.мінімальнаСума > 0
+# E4 comparison of Money with a number
+context Order
+inv E4: self.merchant.minOrder > 0
 ====
-# Е5 сума колекції нечислових значень
-context Замовлення
-inv Е5: self.платежі.сума->sum() > 0
+# E5 sum of a collection of non-numeric values
+context Order
+inv E5: self.payments.amount->sum() > 0
 ====
-# Е6 крапка замість стрілки: size() застосовано до кожного рядка
-context Замовлення
-inv Е6: self.позиції.товар.назва.size() > 0
+# E6 dot instead of arrow: size() applied to every row
+context Order
+inv E6: self.items.product.name.size() > 0
 ====
-# Е7 стрілка до одиночного обʼєкта (неявне перетворення на Set)
-context Замовлення
-inv Е7: self.продавець->forAll(п | п.мінімальнаСума.сума >= 0)
+# E7 arrow on a single object (implicit conversion to Set)
+context Order
+inv E7: self.merchant->forAll(m | m.minOrder.total >= 0)
 ====
-# Е8 @pre в інваріанті
-context Замовлення
-inv Е8: self.статус@pre <> self.статус
+# E8 @pre in an invariant
+context Order
+inv E8: self.status@pre <> self.status
 ====
-# Е9 oclIsNew() в інваріанті
-context Замовлення
-inv Е9: self.oclIsNew() implies self.платежі->isEmpty()
+# E9 oclIsNew() in an invariant
+context Order
+inv E9: self.oclIsNew() implies self.payments->isEmpty()
 ====
-# Е10 порівняння різнотипних значень знаком =
-context Замовлення
-inv Е10: self.сума = self.позиції->size()
+# E10 comparison of values of different types with =
+context Order
+inv E10: self.total = self.items->size()
 ====
-# Е11 рядок плюс число
-context Замовлення
-inv Е11: (self.номер + 1).size() > 0
+# E11 string plus number
+context Order
+inv E11: (self.number + 1).size() > 0
 ====
-# Е12 ітератор без змінної у вкладеному виразі (неоднозначна неявна змінна)
-context Замовлення
-inv Е12: self.позиції->forAll(товар.продавець = продавець)
+# E12 iterator without a variable in a nested expression (ambiguous implicit variable)
+context Order
+inv E12: self.items->forAll(product.merchant = merchant)
 ====
-# Е13 незакрита дужка
-context Замовлення
-inv Е13: self.позиції->forAll(п | п.кількість > 0
+# E13 unclosed parenthesis
+context Order
+inv E13: self.items->forAll(i | i.qty > 0
 ====
-# Е14 тип кортежу і вкладена колекція
-context Замовлення
-inv Е14: self.позиції->collect(п | Tuple{т = п.товар, к = п.кількість})->forAll(t | t.к > 0)
+# E14 tuple type and nested collection
+context Order
+inv E14: self.items->collect(i | Tuple{p = i.product, q = i.qty})->forAll(t | t.q > 0)
 ====
-# Е15 вкладена колекція і flatten
-context Продавець
-inv Е15: self.товари->collect(т | т.позиції)->flatten()->size() >= 0
+# E15 nested collection and flatten
+context Merchant
+inv E15: self.products->collect(p | p.items)->flatten()->size() >= 0

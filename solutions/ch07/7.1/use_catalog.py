@@ -3,7 +3,7 @@
   python solutions/ch07/7.1/use_catalog.py [тека USE]
 
 USE не приймає кириличних ідентифікаторів, тому модель (use/case_uk.use) і вирази каталогу
-(chapters/ch07/code/p71/errors_catalog.txt) автоматично транслітеруються латиницею.
+(chapters/ch07/code/p71-uk/errors_catalog.txt) автоматично транслітеруються латиницею.
 USE типово шукається в ~/ooa_isolated/use/use-7.5.0 (офіційний випуск github.com/useocl/use).
 """
 import re
@@ -37,7 +37,7 @@ def latin(text):
 def check_names():
     """Транслітерація не повинна склеювати різні ідентифікатори."""
     words = set()
-    for source in (WORK / "case_uk.use", ROOT / "chapters/ch07/code/p71/errors_catalog.txt"):
+    for source in (WORK / "case_uk.use", ROOT / "chapters/ch07/code/p71-uk/errors_catalog.txt"):
         words |= set(re.findall(r"[А-ЯІЇЄҐа-яіїєґʼ_][А-ЯІЇЄҐа-яіїєґʼ_0-9]*", source.read_text(encoding="utf-8")))
     seen = {}
     for word in words:
@@ -65,7 +65,7 @@ def main():
     if code or "line " in out:
         sys.exit("Модель не компілюється:\n" + out)
     print("Модель (транслітерована) компілюється в USE без помилок")
-    catalog = (ROOT / "chapters/ch07/code/p71/errors_catalog.txt").read_text(encoding="utf-8")
+    catalog = (ROOT / "chapters/ch07/code/p71-uk/errors_catalog.txt").read_text(encoding="utf-8")
     print("== Каталог табл. 7.4: компіляція в USE")
     for block in catalog.split("\n====\n"):
         title, text = block.strip().split("\n", 1)

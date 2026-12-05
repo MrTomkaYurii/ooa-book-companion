@@ -1,17 +1,17 @@
-Обʼєкти: замовлення З-0007, дві позиції (Лимонад і Морс, по 2 шт. × 45 грн), курʼєра не призначено
-Д1   self.позиції.товар.продавець                                                : Sequence(Продавець) = ArrayList[Піцерія «Тераса», Піцерія «Тераса»]
-Д2   self.позиції.товар.продавець->size()                                        : Integer      = 2
-Д3   self.позиції.товар.продавець->asSet()->size()                               : Integer      = 1
-Д4   self.позиції.ціна.сума->sum()                                               : Real         = 90.0
-Д5   self.позиції->collect(п | п.ціна.сума * п.кількість)->sum()                 : Real         = 180.0
-Д6   self.позиції->collect(п | п.ціна.сума)->asSet()->sum()                      : Real         = 45.0
-Д7   self.позиції->collect(п | п.ціна.сума * п.кількість)->asSet()->sum()        : Real         = 90.0
-Д8   self.доставка.курʼєр                                                        : Курʼєр       = null
-Д9   self.доставка.курʼєр.імʼя                                                   : String       = invalid
-Д10  self.доставка.курʼєр->isEmpty()                                             : Boolean      = true
-Д11  self.доставка.курʼєр.імʼя.size() > 0                                        : Boolean      = invalid
-Д12  self.доставка.курʼєр.імʼя.size() > 0 or true                                : Boolean      = true
-Д13  self.позиції->iterate(п; acc : Real = 0 | acc + п.ціна.сума * п.кількість)  : Real         = 180.0
-Д14  self.позиції->forAll(п1, п2 | п1 <> п2 implies п1.товар <> п2.товар)        : Boolean      = true
-Д15  self.позиції->forAll(п | п.ціна = п.товар.ціна)                             : Boolean      = false
-Д16  self.позиції->forAll(п | п.ціна.сума = п.товар.ціна.сума and п.ціна.валюта = п.товар.ціна.валюта) : Boolean      = true
+Objects: order O-0007, two items (Lemonade and Fruit drink, 2 pcs × 45 UAH each), no courier assigned
+D1   self.items.product.merchant                                                 : Sequence(Merchant) = ArrayList[Pizzeria "Terasa", Pizzeria "Terasa"]
+D2   self.items.product.merchant->size()                                         : Integer      = 2
+D3   self.items.product.merchant->asSet()->size()                                : Integer      = 1
+D4   self.items.price.total->sum()                                               : Real         = 90.0
+D5   self.items->collect(i | i.price.total * i.qty)->sum()                       : Real         = 180.0
+D6   self.items->collect(i | i.price.total)->asSet()->sum()                      : Real         = 45.0
+D7   self.items->collect(i | i.price.total * i.qty)->asSet()->sum()              : Real         = 90.0
+D8   self.delivery.courier                                                       : Courier      = null
+D9   self.delivery.courier.name                                                  : String       = invalid
+D10  self.delivery.courier->isEmpty()                                            : Boolean      = true
+D11  self.delivery.courier.name.size() > 0                                       : Boolean      = invalid
+D12  self.delivery.courier.name.size() > 0 or true                               : Boolean      = true
+D13  self.items->iterate(i; acc : Real = 0 | acc + i.price.total * i.qty)        : Real         = 180.0
+D14  self.items->forAll(i1, i2 | i1 <> i2 implies i1.product <> i2.product)      : Boolean      = true
+D15  self.items->forAll(i | i.price = i.product.price)                           : Boolean      = false
+D16  self.items->forAll(i | i.price.total = i.product.price.total and i.price.currency = i.product.price.currency) : Boolean      = true
