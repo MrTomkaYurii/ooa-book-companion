@@ -1,8 +1,8 @@
-// Завдання 2.4-1. Плоский автомат станів: проміжний TSV (sm_xmi.py) → StateMachine Eclipse UML2 →
-// валідація метамоделі → XMI → повторне читання → TSV (для перевірки втрат).
+// Exercise 2.4-1. A flat state machine: intermediate TSV (sm_xmi.py) → Eclipse UML2 StateMachine →
+// metamodel validation → XMI → reading again → TSV (to check for losses).
 //
-// Використання: java SmToXmi <sm.tsv> <out.uml> <roundtrip.tsv>
-// Рядки TSV:  N <імʼя> | B <стан> <entry|exit|do|defer> <імʼя> | T <джерело> <ціль> <тригер> <умова> <ефект>
+// Usage: java SmToXmi <sm.tsv> <out.uml> <roundtrip.tsv>
+// TSV lines:  N <name> | B <state> <entry|exit|do|defer> <name> | T <source> <target> <trigger> <guard> <effect>
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -37,7 +37,7 @@ public class SmToXmi {
                 return te;
             }
             Signal s = (Signal) pkg.createOwnedType(t, UMLPackage.Literals.SIGNAL);
-            SignalEvent se = (SignalEvent) pkg.createPackagedElement("подія_" + t, UMLPackage.Literals.SIGNAL_EVENT);
+            SignalEvent se = (SignalEvent) pkg.createPackagedElement("event_" + t, UMLPackage.Literals.SIGNAL_EVENT);
             se.setSignal(s);
             return se;
         });
@@ -61,10 +61,10 @@ public class SmToXmi {
         ResourceSet rs = new ResourceSetImpl();
         UMLResourcesUtil.init(rs);
         Model model = UMLFactory.eINSTANCE.createModel();
-        model.setName("ПлатформаДоставки");
-        pkg = model.createNestedPackage("Поведінка");
+        model.setName("DeliveryPlatform");
+        pkg = model.createNestedPackage("Behavior");
         StateMachine sm = (StateMachine) pkg.createOwnedType(rows.get(0)[1], UMLPackage.Literals.STATE_MACHINE);
-        Region region = sm.createRegion("головний");
+        Region region = sm.createRegion("main");
 
         Map<String, State> states = new LinkedHashMap<>();
         Pseudostate initial = null;
@@ -90,13 +90,13 @@ public class SmToXmi {
                 Vertex src, dst;
                 if (r[1].equals("[*]")) {
                     if (initial == null) {
-                        initial = (Pseudostate) region.createSubvertex("початковий", UMLPackage.Literals.PSEUDOSTATE);
+                        initial = (Pseudostate) region.createSubvertex("initial", UMLPackage.Literals.PSEUDOSTATE);
                         initial.setKind(PseudostateKind.INITIAL_LITERAL);
                     }
                     src = initial;
                 } else src = state.apply(r[1]);
                 if (r[2].equals("[*]")) {
-                    if (fin == null) fin = (FinalState) region.createSubvertex("кінцевий", UMLPackage.Literals.FINAL_STATE);
+                    if (fin == null) fin = (FinalState) region.createSubvertex("final", UMLPackage.Literals.FINAL_STATE);
                     dst = fin;
                 } else dst = state.apply(r[2]);
                 Transition tr = region.createTransition("t" + (++transitions));
@@ -104,8 +104,8 @@ public class SmToXmi {
                 tr.setTarget(dst);
                 if (!r[3].isEmpty()) tr.createTrigger(r[3]).setEvent(event(r[3]));
                 if (!r[4].isEmpty()) {
-                    Constraint c = tr.createOwnedRule("умова");
-                    OpaqueExpression x = (OpaqueExpression) c.createSpecification("умова", null,
+                    Constraint c = tr.createOwnedRule("guard");
+                    OpaqueExpression x = (OpaqueExpression) c.createSpecification("guard", null,
                             UMLPackage.Literals.OPAQUE_EXPRESSION);
                     x.getBodies().add(r[4]);
                     tr.setGuard(c);
@@ -118,20 +118,20 @@ public class SmToXmi {
         }
         Diagnostic d = Diagnostician.INSTANCE.validate(model);
         List<Diagnostic> problems = d.getChildren().stream().filter(c -> c.getSeverity() >= Diagnostic.WARNING).toList();
-        System.out.printf("1. StateMachine: станів %d, переходів %d, подій %d%n", states.size(), transitions, EVENTS.size());
-        System.out.println("2. Валідація за обмеженнями метамоделі UML: зауважень " + problems.size());
+        System.out.printf("1. StateMachine: states %d, transitions %d, events %d%n", states.size(), transitions, EVENTS.size());
+        System.out.println("2. Validation against UML metamodel constraints: issues " + problems.size());
         problems.forEach(c -> System.out.println("   " + c.getMessage()));
 
         Resource res = rs.createResource(URI.createFileURI(Path.of(args[1]).toAbsolutePath().toString()));
         res.getContents().add(model);
         res.save(Map.of());
-        System.out.println("3. Збережено XMI: рядків " + Files.readAllLines(Path.of(args[1])).size());
+        System.out.println("3. XMI saved: lines " + Files.readAllLines(Path.of(args[1])).size());
 
         ResourceSet rs2 = new ResourceSetImpl();
         UMLResourcesUtil.init(rs2);
         Model back = (Model) rs2.getResource(URI.createFileURI(Path.of(args[1]).toAbsolutePath().toString()), true)
                 .getContents().get(0);
-        StateMachine sm2 = (StateMachine) back.getNestedPackage("Поведінка").getOwnedType(rows.get(0)[1]);
+        StateMachine sm2 = (StateMachine) back.getNestedPackage("Behavior").getOwnedType(rows.get(0)[1]);
         List<String> out = new ArrayList<>();
         out.add("N\t" + sm2.getName());
         Region r2 = sm2.getRegions().get(0);
@@ -153,6 +153,6 @@ public class SmToXmi {
             out.add(String.join("\t", "T", src, dst, trig, guard, effect));
         }
         Files.write(Path.of(args[2]), out, StandardCharsets.UTF_8);
-        System.out.println("4. XMI прочитано повторно, автомат відновлено");
+        System.out.println("4. XMI read again, state machine restored");
     }
 }

@@ -1,13 +1,13 @@
 @startuml c4_context
 skinparam monochrome true
 skinparam shadowing false
-actor "Клієнт" as client
-actor "Продавець" as seller
-actor "Курʼєр" as courier
-rectangle "Платіжний провайдер" as psp
-rectangle "Платформа доставки" as platform
-client --> platform : Оформлює замовлення
-seller --> platform : Приймає замовлення
-courier --> platform : Оновлює стан доставки
-platform --> psp : Проводить платіж
+actor "Customer" as client
+actor "Merchant" as seller
+actor "Courier" as courier
+rectangle "Payment provider" as psp
+rectangle "Delivery platform" as platform
+client --> platform : Places orders
+seller --> platform : Accepts orders
+courier --> platform : Updates delivery status
+platform --> psp : Processes the payment
 @enduml
