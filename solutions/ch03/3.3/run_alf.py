@@ -13,7 +13,7 @@ from pathlib import Path
 
 ТУТ = Path(__file__).resolve().parent
 sys.path.insert(0, str(ТУТ.parents[1] / "common"))
-from javarun import ENV, PLUG, КОРІНЬ  # noqa: E402
+from javarun import ENV, PLUG, ROOT as КОРІНЬ  # noqa: E402
 
 
 def check(files):

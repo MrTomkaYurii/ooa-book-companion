@@ -1,0 +1,7 @@
+order.alf: lines 39; syntax errors 0
+javaisms.alf: lines 8; syntax errors 5
+   line 3: mismatched input '=' expecting ':'
+   line 3: mismatched input '0' expecting ')'
+   line 3: no viable alternative at input '++'
+   line 3: no viable alternative at input ')'
+   line 3: missing ';' at '{'

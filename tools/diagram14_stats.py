@@ -1,9 +1,9 @@
-"""Згадки 14 видів діаграм UML 2.5.1 у корпусі статей книги (підрозділ 3.1).
+"""Mentions of the 14 UML 2.5.1 diagram kinds in the article corpus of the book (section 3.1).
 
   python tools/diagram14_stats.py [--json out.json]
 
-Методика та сама, що в corpus_stats.py (підрозділ 2.2): «фокус» — термін у назві чи анотації;
-«використання» — у назві чи анотації або щонайменше 3 рази в повному тексті.
+The method is that of corpus_stats.py (section 2.2): "focus" means the term is in the title or abstract;
+"use" means in the title or abstract, or at least 3 times in the full text.
 """
 import json
 import os
@@ -12,24 +12,24 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-# Корпус статей не публікується з репозиторієм: OOA_ARTICLES, інакше articles/ у репозиторії або поруч (як у corpus_stats.py)
+# The article corpus is not published with the repository: OOA_ARTICLES, else articles/ in or next to the repository
 ART = Path(os.environ.get("OOA_ARTICLES") or next((p for p in (ROOT / "articles", ROOT.parent / "articles")
                                                    if (p / "metadata.json").exists()), ROOT / "articles"))
-KINDS = [  # (вид, група, шаблон)
-    ("класів", "структури", r"class[- ]diagram|class model|domain model"),
-    ("обʼєктів", "структури", r"object[- ]diagram"),
-    ("пакетів", "структури", r"package[- ]diagram"),
-    ("компонентів", "структури", r"component[- ]diagram"),
-    ("композитної структури", "структури", r"composite[- ]structure"),
-    ("розгортання", "структури", r"deployment[- ]diagram"),
-    ("профілів", "структури", r"profile[- ]diagram|uml profile"),
-    ("прецедентів", "поведінки", r"use[- ]case[- ]diagram|use[- ]case model"),
-    ("діяльності", "поведінки", r"activity[- ]diagram"),
-    ("станів", "поведінки", r"state[- ]machine|statechart|state diagram"),
-    ("послідовності", "взаємодії", r"sequence[- ]diagram"),
-    ("комунікації", "взаємодії", r"communication[- ]diagram|collaboration[- ]diagram"),
-    ("огляду взаємодії", "взаємодії", r"interaction[- ]overview"),
-    ("часова", "взаємодії", r"timing[- ]diagram"),
+KINDS = [  # (kind, group, pattern)
+    ("class", "structure", r"class[- ]diagram|class model|domain model"),
+    ("object", "structure", r"object[- ]diagram"),
+    ("package", "structure", r"package[- ]diagram"),
+    ("component", "structure", r"component[- ]diagram"),
+    ("composite structure", "structure", r"composite[- ]structure"),
+    ("deployment", "structure", r"deployment[- ]diagram"),
+    ("profile", "structure", r"profile[- ]diagram|uml profile"),
+    ("use case", "behavior", r"use[- ]case[- ]diagram|use[- ]case model"),
+    ("activity", "behavior", r"activity[- ]diagram"),
+    ("state machine", "behavior", r"state[- ]machine|statechart|state diagram"),
+    ("sequence", "interaction", r"sequence[- ]diagram"),
+    ("communication", "interaction", r"communication[- ]diagram|collaboration[- ]diagram"),
+    ("interaction overview", "interaction", r"interaction[- ]overview"),
+    ("timing", "interaction", r"timing[- ]diagram"),
 ]
 
 
@@ -47,13 +47,13 @@ def main():
             full = len(re.findall(pat, txt.read_text(encoding="utf-8", errors="ignore"), re.I)) if txt.exists() else 0
             focus += f
             use += f or full >= 3
-        res.append({"вид": name, "група": group, "фокус": focus, "використання": use})
-    print(f"Праць у корпусі: {len(items)}")
-    print(f"{'Вид діаграми':<24}{'група':<12}{'у назві/анотації':>18}{'у праці загалом':>17}")
+        res.append({"kind": name, "group": group, "focus": focus, "use": use})
+    print(f"Works in the corpus: {len(items)}")
+    print(f"{'Diagram kind':<24}{'group':<12}{'in title/abstract':>18}{'in the work':>17}")
     for r in res:
-        print(f"{r['вид']:<24}{r['група']:<12}{r['фокус']:>18}{r['використання']:>17}")
-    zero = [r["вид"] for r in res if r["використання"] == 0]
-    print(f"Видів без жодної праці (рівень «використання»): {len(zero)}" + (f" — {', '.join(zero)}" if zero else ""))
+        print(f"{r['kind']:<24}{r['group']:<12}{r['focus']:>18}{r['use']:>17}")
+    zero = [r["kind"] for r in res if r["use"] == 0]
+    print(f"Kinds without a single work (level "use"): {len(zero)}" + (f" — {', '.join(zero)}" if zero else ""))
     if "--json" in sys.argv:
         json.dump(res, open(sys.argv[sys.argv.index("--json") + 1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 

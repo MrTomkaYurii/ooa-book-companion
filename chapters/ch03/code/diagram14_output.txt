@@ -1,17 +1,17 @@
-Праць у корпусі: 104
-Вид діаграми            група         у назві/анотації  у праці загалом
-класів                  структури                   22               51
-обʼєктів                структури                    0                1
-пакетів                 структури                    0                0
-компонентів             структури                    1                3
-композитної структури   структури                    0                0
-розгортання             структури                    1                2
-профілів                структури                    1                3
-прецедентів             поведінки                    4               12
-діяльності              поведінки                    2               10
-станів                  поведінки                    8               18
-послідовності           взаємодії                    9               21
-комунікації             взаємодії                    0                1
-огляду взаємодії        взаємодії                    0                0
-часова                  взаємодії                    0                0
-Видів без жодної праці (рівень «використання»): 4 — пакетів, композитної структури, огляду взаємодії, часова
+Works in the corpus: 104
+Diagram kind            group        in title/abstract      in the work
+class                   structure                   22               51
+object                  structure                    0                1
+package                 structure                    0                0
+component               structure                    1                3
+composite structure     structure                    0                0
+deployment              structure                    1                2
+profile                 structure                    1                3
+use case                behavior                     4               12
+activity                behavior                     2               10
+state machine           behavior                     8               18
+sequence                interaction                  9               21
+communication           interaction                  0                1
+interaction overview    interaction                  0                0
+timing                  interaction                  0                0
+Kinds without a single work (level "use"): 4 — package, composite structure, interaction overview, timing
