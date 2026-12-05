@@ -1,0 +1,21 @@
+@startuml confirmDelivery
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+actor "Actor" as System
+participant "DeliveryController" as DeliveryController <<control>>
+participant "Order" as Order
+participant "Delivery" as Delivery
+participant "OrderItem" as OrderItem
+participant "Payment" as Payment
+System -> DeliveryController : confirmDelivery(order, code)
+DeliveryController -> Order : confirmDelivery(code)\n<size:10>[set Order.status]</size>
+Order -> Delivery : complete(time)\n<size:10>[set Delivery.actualTime]</size>
+Order -> Order : totalValue()\n<size:10>[know Order.totalValue]</size>
+Order -> OrderItem : subtotal()
+Order -> Payment : «create»(payment, amount, time)\n<size:10>[create Payment]</size>\n<size:10>[set Payment.kind]</size>\n<size:10>[set Payment.amount]</size>\n<size:10>[set Payment.time]</size>
+Order -> Order : addPayment(p)\n<size:10>[link Order.payments]</size>
+@enduml

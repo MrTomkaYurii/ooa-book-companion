@@ -1,0 +1,13 @@
+@startuml pickUpOrder
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+actor "Actor" as System
+participant "DeliveryController" as DeliveryController <<control>>
+participant "Order" as Order
+System -> DeliveryController : pickUpOrder(order, courier, code)
+DeliveryController -> Order : handOver(courier, code)\n<size:10>[set Order.status]</size>
+@enduml

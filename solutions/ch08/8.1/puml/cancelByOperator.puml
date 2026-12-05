@@ -1,0 +1,21 @@
+@startuml cancelByOperator
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+hide footbox
+skinparam sequenceMessageAlign center
+actor "Actor" as System
+participant "CancellationController" as CancellationController <<control>>
+participant "Order" as Order
+participant "Delivery" as Delivery
+participant "Payment" as Payment
+participant "PaymentGateway" as PaymentGateway <<adapter>>
+System -> CancellationController : cancelByOperator(order, reason)
+CancellationController -> Order : cancelByOperator(reason)\n<size:10>[set Order.status]</size>
+Order -> Delivery : releaseCourier()\n<size:10>[unlink Delivery.courier]</size>
+Order -> Order : totalValue()\n<size:10>[know Order.totalValue]</size>
+Order -> Payment : «create»(refund, amount, time)\n<size:10>[create Payment]</size>\n<size:10>[set Payment.kind]</size>\n<size:10>[set Payment.amount]</size>\n<size:10>[set Payment.time]</size>
+Order -> Order : addPayment(p)\n<size:10>[link Order.payments]</size>
+CancellationController -> PaymentGateway : refundMoney(order)
+@enduml
