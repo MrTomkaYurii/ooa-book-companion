@@ -1,5 +1,5 @@
 @startuml fig9_6_sysml_stack
-' Рис. 9.6 — Архітектура мов: UML 2.5.1 / OCL 2.4 проти SysML v2 / KerML (підрозділ 9.3)
+' Fig. 9.6 — Language architecture: UML 2.5.1 / OCL 2.4 versus SysML v2 / KerML (section 9.3)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -7,31 +7,31 @@ skinparam defaultFontSize 13
 skinparam packageStyle rectangle
 top to bottom direction
 
-package "UML 2.5.1 + OCL 2.4 (книга, розділи 2–8)" as U {
-  rectangle "Графічна нотація\n(первинна)" as UG
-  rectangle "Текстові подання поза стандартом\n(PlantUML, Mermaid)" as UT
-  rectangle "Метамодель UML\n(семантика — природною мовою)" as UM
-  rectangle "OCL 2.4\n(окрема мова обмежень)" as UO
-  rectangle "fUML / PSSM\n(окремі специфікації виконання)" as UF
+package "UML 2.5.1 + OCL 2.4 (the book, chapters 2–8)" as U {
+  rectangle "Graphical notation\n(primary)" as UG
+  rectangle "Textual forms outside the standard\n(PlantUML, Mermaid)" as UT
+  rectangle "UML metamodel\n(semantics in natural language)" as UM
+  rectangle "OCL 2.4\n(separate constraint language)" as UO
+  rectangle "fUML / PSSM\n(separate execution specifications)" as UF
   rectangle "MOF" as UMOF
-  rectangle "Обмін: XMI-файли" as UX
+  rectangle "Interchange: XMI files" as UX
   UG --> UM
-  UT ..> UM : перетворення\nінструментом
-  UO --> UM : посилається на
-  UF --> UM : підмножина
+  UT ..> UM : transformation\nby a tool
+  UO --> UM : refers to
+  UF --> UM : subset
   UM --> UMOF
   UM --> UX
 }
 
 package "SysML v2 (OMG, 2025)" as S {
-  rectangle "Графічна нотація" as SG
-  rectangle "Текстова нотація\n(стандартна, рівноправна)" as ST
-  rectangle "Бібліотеки SysML v2:\npart, item, attribute, port,\naction, state, constraint, requirement" as SL
-  rectangle "KerML: ядро з формальною\nсемантикою; вирази й обмеження —\nчастина мови" as SK
-  rectangle "Systems Modeling API\n(REST / сервіси)" as SA
+  rectangle "Graphical notation" as SG
+  rectangle "Textual notation\n(standard, on equal footing)" as ST
+  rectangle "SysML v2 libraries:\npart, item, attribute, port,\naction, state, constraint, requirement" as SL
+  rectangle "KerML: kernel with formal\nsemantics; expressions and constraints\nare part of the language" as SK
+  rectangle "Systems Modeling API\n(REST / services)" as SA
   SG --> SL
   ST --> SL
-  SL --> SK : визначено\nмовою ядра
+  SL --> SK : defined in the\nkernel language
   SK --> SA
 }
 UX -[hidden]right-> SA

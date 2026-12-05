@@ -1,38 +1,38 @@
 @startuml fig6_20_pipeline
-' Рис. 6.20 — Конвеєр генерації поведінкової моделі з оракулами та зворотним зв'язком (підрозділ 6.4)
+' Fig. 6.20 — Pipeline for generating a behavioral model with oracles and feedback (section 6.4)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 12
 skinparam ActivityBorderThickness 1
-|Аналітик|
+|Analyst|
 start
-:Підготувати контекст:
-специфікації UC, модель предметної
-області, контракти, автомат;
+:Prepare the context:
+UC specifications, domain
+model, contracts, state machine;
 |LLM|
-:Згенерувати чернетку моделі
-за шаблоном запиту
-(лістинги 6.12, 6.18);
-|Оракули|
-:Статичні перевірки
-(АД1–АД10, СП1–СП10, КО1–КО4, СА1–СА10);
-:Виконання сценаріїв і гра токенів
-(СП11, КО5–КО8, АД4–АД8);
-:Звірка між моделями і диференційне
-виконання (АД10, КО4, СА8, Д1);
-while (є зауваження і не вичерпано ітерацій?) is (так)
+:Generate a draft model
+from a prompt template
+(listings 6.12, 6.18);
+|Oracles|
+:Static checks
+(AD1–AD10, SQ1–SQ10, CO1–CO4, SM1–SM10);
+:Scenario execution and token game
+(SQ11, CO5–CO8, AD4–AD8);
+:Cross-model reconciliation and differential
+execution (AD10, CO4, SM8, D1);
+while (findings remain and iterations not exhausted?) is (yes)
   |LLM|
-  :Виправити модель за переліком
-  зауважень (лістинг 6.22);
-  |Оракули|
-  :Повторити перевірки;
-endwhile (ні)
-|Аналітик|
-:Рецензія за контрольним переліком:
-числа й час, дії, доріжки,
-семантика фрагментів (табл. 6.38);
-:Включити до базової лінії
-з позначкою походження;
+  :Fix the model by the list
+  of findings (listing 6.22);
+  |Oracles|
+  :Repeat the checks;
+endwhile (no)
+|Analyst|
+:Review by checklist:
+numbers and time, actions, swimlanes,
+fragment semantics (table 6.38);
+:Include in the baseline
+with a provenance mark;
 stop
 @enduml

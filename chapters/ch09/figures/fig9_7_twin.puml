@@ -1,5 +1,5 @@
 @startuml fig9_7_twin
-' Рис. 9.7 — Модель аналізу кейсу в архітектурі цифрового двійника доставки (підрозділ 9.3)
+' Fig. 9.7 — The case analysis model in the architecture of a delivery digital twin (section 9.3)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -7,21 +7,21 @@ skinparam defaultFontSize 13
 skinparam componentStyle rectangle
 top to bottom direction
 
-node "Платформа доставки\n(оригінал)" as P {
-  component "Сервіс замовлень" as SZ
-  component "Платежі" as PL
-  component "Застосунок курʼєра" as KA
+node "Delivery platform\n(original)" as P {
+  component "Order service" as SZ
+  component "Payments" as PL
+  component "Courier app" as KA
 }
-queue "Потік подій\n(час, замовлення, подія)" as Q
+queue "Event stream\n(time, order, event)" as Q
 
-node "Цифровий двійник доставки" as DT {
-  component "Монітор автомата\n(order_states_v6, семантика PSSM;\nhsm.py)" as MA
-  component "Перевірка інваріантів\n(delivery_v7.ocl; знімок стану)" as OC
-  component "Сховище станів\nекземплярів замовлень" as ST
-  component "Правила розбіжностей\nР1 відкинута подія\nР2 довге відкладення\nР3 розходження після таймауту\nР4 порушення SLA" as RR
+node "Delivery digital twin" as DT {
+  component "State machine monitor\n(order_states_v6, PSSM semantics;\nhsm.py)" as MA
+  component "Invariant checking\n(delivery_v7.ocl; state snapshot)" as OC
+  component "Store of order instance\nstates" as ST
+  component "Divergence rules\nR1 discarded event\nR2 long deferral\nR3 mismatch after time-out\nR4 SLA violation" as RR
 }
-actor "Оператор /\nаналітик" as OP
-artifact "Модель аналізу\n(v6/v7, SysML v2 або UML)" as MOD
+actor "Operator /\nanalyst" as OP
+artifact "Analysis model\n(v6/v7, SysML v2 or UML)" as MOD
 
 SZ --> Q
 PL --> Q
@@ -31,8 +31,8 @@ MA --> ST
 ST --> OC
 MA --> RR
 OC --> RR
-RR --> OP : розбіжності
-OP ..> MOD : уточнення моделі
-MOD ..> MA : генерування /\nінтерпретація
+RR --> OP : divergences
+OP ..> MOD : model refinement
+MOD ..> MA : generation /\ninterpretation
 MOD ..> OC
 @enduml
