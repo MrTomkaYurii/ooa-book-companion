@@ -1,0 +1,58 @@
+{
+ "title": "a partial payment must be rejected",
+ "snapshot": "snapshot0.json",
+ "clock": "2026-11-28T12:00",
+ "step_min": 5,
+ "segments": [
+  {
+   "ssd": "ssd_uc1.puml",
+   "steps": [
+    {
+     "op": "placeOrder",
+     "args": {
+      "customer": "@c1",
+      "merchant": "@pr1",
+      "items": [
+       {
+        "product": "@prod1",
+        "qty": 1
+       },
+       {
+        "product": "@prod2",
+        "qty": 1
+       }
+      ],
+      "address": {
+       "city": "Kyiv",
+       "street": "Sichovykh Striltsiv",
+       "building": "21"
+      },
+      "paymentMethod": "PaymentMethod::card"
+     },
+     "as": "o1",
+     "expected": "success"
+    }
+   ]
+  },
+  {
+   "ssd": "ssd_uc2.puml",
+   "steps": [
+    {
+     "op": "payOrder",
+     "args": {
+      "order": "@o1"
+     },
+     "expected": "success"
+    },
+    {
+     "op": "paymentConfirmed",
+     "args": {
+      "order": "@o1",
+      "amount": 1
+     },
+     "expected": "rejected: R3_fullAmount"
+    }
+   ]
+  }
+ ]
+}

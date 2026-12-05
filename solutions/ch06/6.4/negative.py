@@ -1,11 +1,11 @@
-"""Завдання 6.4-2. Негативні сценарії для ssd_check.py і мутанти С3 та С7.
+"""Exercise 6.4-2. Negative scenarios for ssd_check.py and the mutants S3 and S7.
 
   python solutions/ch06/6.4/negative.py
 
-Розширення формату: сегмент сценарію з полем "траса": "недопустима" не виконується; перевіряється лише,
-що перелічена послідовність операцій НЕ входить у множину трас SSD (порушення — СП11н).
-Звичайні сегменти виконує tools/ssd_check.py без змін; негативні дані задаються наявним
-очікуванням «відмова: <передумова>».
+Format extension: a scenario segment with the field "trace": "inadmissible" is not executed; it is only checked
+that the listed sequence of operations is NOT in the set of traces of the SSD (a violation is SQ11n).
+Ordinary segments are executed by tools/ssd_check.py unchanged; negative data are given by the existing
+expectation "rejected: <precondition>".
 """
 import json
 import re
@@ -18,12 +18,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-import ssd_check_uk as ssd_check  # noqa: E402
+import ssd_check as ssd_check  # noqa: E402
 
-P54, P62 = ROOT / "chapters/ch05/code/p54-uk", ROOT / "chapters/ch06/code/p62-uk"
+P54, P62 = ROOT / "chapters/ch05/code/p54", ROOT / "chapters/ch06/code/p62"
 SSD = ["ssd_uc1.puml", "ssd_uc2.puml", "ssd_uc3_6.puml", "ssd_uc7_8.puml", "ssd_uc4.puml", "ssd_uc5.puml"]
-SCEN = ["с1_картка.json", "с2_готівка.json", "с3_мінсума.json", "с4_таймаут.json", "с5_скасування.json",
-        "с6_оператор.json"]
+SCEN = ["s1_card.json", "s2_cash.json", "s3_minorder.json", "s4_timeout.json", "s5_cancel.json",
+        "s6_operator.json"]
 
 
 def trace_set(path):
@@ -32,52 +32,52 @@ def trace_set(path):
 
 
 def oracle(folder, extra=()):
-    """Повертає список помилок: звичайні зауваження ssd_check і порушення негативних трас СП11н."""
+    """Returns the list of errors: ordinary ssd_check findings and violations of negative traces SQ11n."""
     errors, scenarios = [], [folder / s for s in SCEN]
     for source in extra:
         data = json.loads(Path(source).read_text(encoding="utf-8"))
         positive = []
-        for segment in data["сегменти"]:
-            if segment.get("траса") != "недопустима":
+        for segment in data["segments"]:
+            if segment.get("trace") != "inadmissible":
                 positive.append(segment)
                 continue
-            ops = tuple(step["оп"] for step in segment["кроки"])
+            ops = tuple(step["op"] for step in segment["steps"])
             if ops in trace_set(folder / segment["ssd"]):
-                errors.append(f"СП11н {Path(source).stem}: траса {' → '.join(ops)} мала бути недопустимою")
+                errors.append(f"SQ11n {Path(source).stem}: the trace {' → '.join(ops)} should have been inadmissible")
         if positive:
             target = folder / Path(source).name
-            target.write_text(json.dumps(dict(data, сегменти=positive), ensure_ascii=False), encoding="utf-8")
+            target.write_text(json.dumps(dict(data, segments=positive), ensure_ascii=False), encoding="utf-8")
             scenarios.append(target)
-    args = [sys.executable, "-I", ROOT / "tools/ssd_check_uk.py", "--model", folder / "domain_v5.puml",
+    args = [sys.executable, "-I", ROOT / "tools/ssd_check.py", "--model", folder / "domain_v5.puml",
             "--sm", P54 / "order_states_v5.puml", "--ocl", folder / "delivery_v3.ocl",
-            "--uc", ROOT / "chapters/ch04/code/p43-uk/uc_v3_client.puml",
-            ROOT / "chapters/ch04/code/p43-uk/uc_v3_seller_courier.puml", "--specs", P54 / "uc_specs_v3.md",
+            "--uc", ROOT / "chapters/ch04/code/p43/uc_v3_client.puml",
+            ROOT / "chapters/ch04/code/p43/uc_v3_seller_courier.puml", "--specs", P54 / "uc_specs_v3.md",
             "--contracts", folder / "contracts_v2.ct", "--ssd", *[folder / s for s in SSD],
             "--scenario", *scenarios]
     out = subprocess.run([str(a) for a in args], capture_output=True, encoding="utf-8").stdout
-    errors += [x.strip() for x in out.split("Зауваження:")[-1].splitlines() if "помилка:" in x]
+    errors += [x.strip() for x in out.split("Findings:")[-1].splitlines() if "error:" in x]
     return errors
 
 
-# виправлена SSD UC2: break стоїть ПЕРЕД успішною оплатою, тому перериває її
-FIXED_BODY = """loop 3а: доки провайдер відхиляє платіж
-  К -> С : оплатитиЗамовлення(замовлення)
-  П ->> С : платіжВідхилено(замовлення, причина)
-  С --> К : причинаВідмови
+# the corrected SSD of UC2: break stands BEFORE the successful payment, so it interrupts it
+FIXED_BODY = """loop 3a: while the provider declines the payment
+  C -> S : payOrder(order)
+  P ->> S : paymentDeclined(order, reason)
+  S --> C : declineReason
 end
-break *а: минуло 15 хв від часуСтворення без підтвердження
-  opt платіж запитано, відповіді немає
-    К -> С : оплатитиЗамовлення(замовлення)
+break *a: 15 min passed since createdAt without confirmation
+  opt the payment was requested, no response
+    C -> S : payOrder(order)
   end
-  [->> С : скасуватиНеоплачене(замовлення)
-  С --> К : повідомленняПроСкасування
+  [->> S : cancelUnpaid(order)
+  S --> C : cancellationNotice
 end
-К -> С : оплатитиЗамовлення(замовлення)
-activate С
-С ->> П : запитатиПлатіж(номер, сума)
-deactivate С
-П ->> С : платіжПідтверджено(замовлення, сума)
-С --> К : підтвердженняОплати
+C -> S : payOrder(order)
+activate S
+S ->> P : requestPayment(number, amount)
+deactivate S
+P ->> S : paymentConfirmed(order, amount)
+S --> C : paymentConfirmation
 """
 
 
@@ -86,27 +86,27 @@ def fixed_ssd(text):
     return text[:start] + FIXED_BODY + text[end:]
 
 
-NEG_C3 = {"назва": "після тайм-ауту оплата неможлива", "знімок": "snapshot0.json", "сегменти": [
-    {"ssd": "ssd_uc2.puml", "траса": "недопустима",
-     "кроки": [{"оп": o} for o in ("скасуватиНеоплачене", "оплатитиЗамовлення", "платіжПідтверджено")]},
-    {"ssd": "ssd_uc2.puml", "траса": "недопустима",
-     "кроки": [{"оп": o} for o in ("оплатитиЗамовлення", "платіжПідтверджено", "скасуватиНеоплачене")]}]}
+NEG_C3 = {"title": "no payment is possible after the time-out", "snapshot": "snapshot0.json", "segments": [
+    {"ssd": "ssd_uc2.puml", "trace": "inadmissible",
+     "steps": [{"op": o} for o in ("cancelUnpaid", "payOrder", "paymentConfirmed")]},
+    {"ssd": "ssd_uc2.puml", "trace": "inadmissible",
+     "steps": [{"op": o} for o in ("payOrder", "paymentConfirmed", "cancelUnpaid")]}]}
 
 
 def negative_c7():
-    data = json.loads((P62 / "с1_картка.json").read_text(encoding="utf-8"))
-    order_segment = data["сегменти"][0]
-    steps = [{"оп": "оплатитиЗамовлення", "арг": {"замовлення": "@з1"}, "очікування": "успіх"},
-             {"оп": "платіжПідтверджено", "арг": {"замовлення": "@з1", "сума": 1},
-              "очікування": "відмова: П3_повнаСума"}]
-    return {"назва": "часткова оплата має бути відхилена", "знімок": "snapshot0.json",
-            "годинник": data.get("годинник"), "крок_хв": data.get("крок_хв", 5),
-            "сегменти": [order_segment, {"ssd": "ssd_uc2.puml", "кроки": steps}]}
+    data = json.loads((P62 / "s1_card.json").read_text(encoding="utf-8"))
+    order_segment = data["segments"][0]
+    steps = [{"op": "payOrder", "args": {"order": "@o1"}, "expected": "success"},
+             {"op": "paymentConfirmed", "args": {"order": "@o1", "amount": 1},
+              "expected": "rejected: R3_fullAmount"}]
+    return {"title": "a partial payment must be rejected", "snapshot": "snapshot0.json",
+            "clock": data.get("clock"), "step_min": data.get("step_min", 5),
+            "segments": [order_segment, {"ssd": "ssd_uc2.puml", "steps": steps}]}
 
 
 def write_scenarios():
     paths = []
-    for name, data in (("н1_після_таймауту.json", NEG_C3), ("н2_часткова_оплата.json", negative_c7())):
+    for name, data in (("n1_after_timeout.json", NEG_C3), ("n2_partial_payment.json", negative_c7())):
         path = HERE / name
         path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         paths.append(path)
@@ -130,7 +130,7 @@ def variant(base, name, mutate=None, file=None, fix=False):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    sys.path.insert(0, str(ROOT / "chapters/ch06/code/p64-uk"))
+    sys.path.insert(0, str(ROOT / "chapters/ch06/code/p64"))
     import mutate_behavior as mb
 
     mutants = {m[0]: m[3] for m in mb.SSDM}
@@ -138,28 +138,28 @@ def main():
     base = Path(tempfile.mkdtemp(prefix="neg_"))
     (HERE / "ssd_uc2_fixed.puml").write_text(fixed_ssd((P62 / "ssd_uc2.puml").read_text(encoding="utf-8")),
                                              encoding="utf-8", newline="\n")
-    print("== 1. С3 на SSD книги: множини трас")
+    print("== 1. S3 on the SSD of the book: trace sets")
     original = trace_set(P62 / "ssd_uc2.puml")
-    folder = variant(base, "c3", mutants["С3"][1], mutants["С3"][0])
+    folder = variant(base, "c3", mutants["S3"][1], mutants["S3"][0])
     mutant = trace_set(folder / "ssd_uc2.puml")
-    print(f"   еталон {len(original)} трас, мутант {len(mutant)}; множини збігаються: {original == mutant}")
-    for ops in (("скасуватиНеоплачене", "оплатитиЗамовлення"),
-                ("оплатитиЗамовлення", "платіжПідтверджено", "скасуватиНеоплачене")):
-        print(f"   {' → '.join(ops)}: еталон {'допускає' if ops in original else 'не допускає'}")
+    print(f"   reference {len(original)} traces, mutant {len(mutant)}; the sets coincide: {original == mutant}")
+    for ops in (("cancelUnpaid", "payOrder"),
+                ("payOrder", "paymentConfirmed", "cancelUnpaid")):
+        print(f"   {' → '.join(ops)}: the reference {'admits it' if ops in original else 'does not admit it'}")
     fixed = trace_set(HERE / "ssd_uc2_fixed.puml")
-    opt = lambda t: t.replace("break *а:", "opt *а:")
+    opt = lambda t: t.replace("break *a:", "opt *a:")
     folder = variant(base, "c3fixed", opt, "ssd_uc2.puml", fix=True)
-    print("== 2. Виправлена SSD: break перед успішною оплатою")
-    print(f"   еталон {len(fixed)} трас, мутант break→opt {len(trace_set(folder / 'ssd_uc2.puml'))}; "
-          f"збігаються: {fixed == trace_set(folder / 'ssd_uc2.puml')}")
-    print("== 3. Повний прогін: старі сценарії та старі плюс два негативні")
-    rows = (("SSD книги", {}), ("SSD книги + С3", {"mutate": mutants["С3"][1], "file": mutants["С3"][0]}),
-            ("виправлена", {"fix": True}), ("виправлена + С3", {"fix": True, "mutate": opt, "file": "ssd_uc2.puml"}),
-            ("виправлена + С7", {"fix": True, "mutate": mutants["С7"][1], "file": mutants["С7"][0]}))
+    print("== 2. The corrected SSD: break before the successful payment")
+    print(f"   reference {len(fixed)} traces, mutant break→opt {len(trace_set(folder / 'ssd_uc2.puml'))}; "
+          f"coincide: {fixed == trace_set(folder / 'ssd_uc2.puml')}")
+    print("== 3. Full run: the old scenarios and the old ones plus two negative ones")
+    rows = (("book SSD", {}), ("book SSD + S3", {"mutate": mutants["S3"][1], "file": mutants["S3"][0]}),
+            ("corrected", {"fix": True}), ("corrected + S3", {"fix": True, "mutate": opt, "file": "ssd_uc2.puml"}),
+            ("corrected + S7", {"fix": True, "mutate": mutants["S7"][1], "file": mutants["S7"][0]}))
     for i, (label, kwargs) in enumerate(rows):
         old = oracle(variant(base, f"old{i}", **kwargs))
         new = oracle(variant(base, f"new{i}", **kwargs), scenarios)
-        print(f"   {label:<18} помилок: без негативних {len(old)}, з негативними {len(new)}")
+        print(f"   {label:<18} errors: without negative {len(old)}, with negative {len(new)}")
         for item in new:
             print("      " + item.replace(str(base), "")[:170])
     shutil.rmtree(base, ignore_errors=True)

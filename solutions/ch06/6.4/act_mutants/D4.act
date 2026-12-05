@@ -1,0 +1,78 @@
+# Order fulfilment process, version 2 (section 6.1): a UML 2.5.1 activity diagram in textual form.
+# Consistent with state machine v5 and domain model v4 (section 5.4).
+activity OrderFulfilment; context Order
+
+node start  initial
+node a1     action       "Place order"
+node o1     object       "Order [created]"
+node d1     decision
+node a2     action       "Pay online"
+node a3     action       "Confirm payment"
+node o2     object       "Order [paid]"
+node j1     merge
+node a4     action       "Accept order"
+node o3     object       "Order [preparing]"
+node f1     fork
+node a5     action       "Cook and pack"
+node a6     action       "Mark ready"
+node o4     object       "Order [handedToCourier]"
+node a7     action       "Assign courier"
+node a8     action       "Arrive at the venue"
+node jm1    join
+node a9     action       "Pick up order (code check)"
+node o5     object       "Order [ready]"
+node a10    action       "Deliver and check code"
+node d2     decision
+node a11    action       "Receive cash"
+node j2     merge
+node a12    action       "Confirm handover"
+node o6     object       "Order [delivered]"
+node fin    final
+node t1     timeEvent    "15 min"
+node s1     signalEvent  "cancel"
+node j3     merge
+node a13    action       "Cancel order"
+node o7     object       "Order [cancelled]"
+node fin2   final
+
+lane Customer: a1, a2, s1
+lane Platform: start, o1, d1, j1, j3, a13, o7, fin2, a7, t1
+lane Payment provider: a3, o2
+lane Merchant: a4, o3, f1, a5, a6, o4
+lane Courier: a8, jm1, a9, o5, a10, d2, a11, j2, a12, o6, fin
+
+flow start -> a1
+flow a1 -> o1
+flow o1 -> d1
+flow d1 -> j1 [paymentMethod = cash]
+flow d1 -> a2 [else]
+flow a2 -> a3
+flow a3 -> o2
+flow o2 -> j1
+flow j1 -> a4
+flow a4 -> o3
+flow o3 -> f1
+flow f1 -> a5
+flow a5 -> a6
+flow a6 -> o4
+flow o4 -> jm1
+flow f1 -> a7
+flow a7 -> a8
+flow a8 -> jm1
+flow jm1 -> a9
+flow a9 -> o5
+flow o5 -> a10
+flow a10 -> d2
+flow d2 -> a11 [paymentMethod = cash]
+flow d2 -> j2 [else]
+flow a11 -> j2
+flow j2 -> a12
+flow a12 -> o6
+flow o6 -> fin
+flow j3 -> a13
+flow a13 -> o7
+flow o7 -> fin2
+
+# Interruptions: time-out of the online payment (SR-04) and cancellation by the customer before the merchant accepts (SR-05)
+region R1: a2, a3; interrupted by t1 -> j3
+region R2: a4; interrupted by s1 -> j3

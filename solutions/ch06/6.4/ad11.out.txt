@@ -1,5 +1,5 @@
-Еталон v2: зауважень АД11 0
-Д9 (К4, дію «Підтвердити платіж» віднесено до доріжки клієнта):
-   [АД11] «Підтвердити платіж»: доріжка «Клієнт», а ініціатор платіжПідтверджено — «Платіжний провайдер»
-Д10 (К5, тайм-аут оплати 30 хв замість 15 хв):
-   [АД11] «30 хв»: немає запису про відповідність операції (попередження)
+Reference v2: AD11 findings 0
+D9 (K4, action "Confirm payment" assigned to the customer lane):
+   [AD11] "Confirm payment": lane "Customer", but the initiator of paymentConfirmed is "Payment provider"
+D10 (K5, payment time-out 30 min instead of 15 min):
+   [AD11] "30 min": no record of the corresponding operation (warning)
