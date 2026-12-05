@@ -1,11 +1,11 @@
-"""Завдання 4.2-4. uc_check.py з перевіркою точок розширення (мутація М4).
+"""Exercise 4.2-4. uc_check.py with a check of extension points (mutation M4).
 
-  python solutions/ch04/4.2/uc_check_ep.py <requirements.json> <діаграма.puml>...
+  python solutions/ch04/4.2/uc_check_ep.py <requirements.json> <diagram.puml>...
 
-Нотація лістингу 4.7 розширена назвою точки в кінці мітки extend:
-    UC13 ..> UC5 : <<extend>>\n[умова]\n{після скасування}
-Нова перевірка ДП11: кожен extend називає принаймні одну точку розширення, і кожна названа точка
-оголошена в РОЗШИРЮВАНОМУ прецеденті (а не деінде). Решту перевірок виконує tools/uc_check.py.
+The notation of listing 4.7 is extended with the point name at the end of the extend label:
+    UC13 ..> UC5 : <<extend>>\n[condition]\n{after cancellation}
+The new check UR11: every extend names at least one extension point, and every named point is declared in
+the EXTENDED use case (not elsewhere). The other checks are run by tools/uc_check.py.
 """
 import re
 import subprocess
@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
-from uc_check_uk import parse  # noqa: E402
+from uc_check import parse  # noqa: E402
 
 EXT_FULL = re.compile(r"^\s*(\S+)\s+\.\.>\s+(\S+)\s*:\s*<<extend>>(.*)$")
 
@@ -32,23 +32,23 @@ def check_points(files):
             names = [x.strip() for group in re.findall(r"\{([^}]*)\}", label) for x in group.split(",")]
             who = f"«{model['cases'][ext]}» → «{model['cases'][base]}»"
             if not names:
-                problems.append(f"extend {who}: не названо точку розширення")
+                problems.append(f"extend {who}: no extension point named")
             for n in names:
                 if n not in model["eps"].get(base, []):
                     owners = [model["cases"][a] for a, eps in model["eps"].items() if n in eps]
-                    problems.append(f"extend {who}: точка «{n}» не належить розширюваному прецеденту"
-                                    + (f" (вона належить «{owners[0]}»)" if owners else " і ніде не оголошена"))
+                    problems.append(f"extend {who}: point «{n}» does not belong to the extended use case"
+                                    + (f" (it belongs to «{owners[0]}»)" if owners else " and is declared nowhere"))
     return total, problems
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    base = subprocess.run([sys.executable, str(ROOT / "tools/uc_check_uk.py"), *sys.argv[1:]], capture_output=True,
+    base = subprocess.run([sys.executable, str(ROOT / "tools/uc_check.py"), *sys.argv[1:]], capture_output=True,
                           encoding="utf-8").stdout.rstrip().splitlines()
     print("\n".join(base[:-1]))
     total, problems = check_points(sys.argv[2:])
-    print(f"[{'так' if not problems else 'НІ '}] ДП11: звʼязків extend {total}, зауважень {len(problems)}")
+    print(f"[{'yes' if not problems else 'NO '}] UR11: extend relationships {total}, findings {len(problems)}")
     for p in problems:
         print("      " + p)
-    n = int(re.search(r"зауважень (\d+)", base[-1]).group(1)) + len(problems)
-    print(re.sub(r"зауважень \d+", f"зауважень {n}", base[-1]))
+    n = int(re.search(r"findings (\d+)", base[-1]).group(1)) + len(problems)
+    print(re.sub(r"findings \d+", f"findings {n}", base[-1]))

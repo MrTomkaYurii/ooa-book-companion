@@ -1,60 +1,60 @@
-== 1. Сценарії на версії 3
--- С1 успішна доставка: автомат завершено зі стану доставлено
-   t= 0 хв  початковий крок: [*] → створено (оформити)
-   t= 0 хв  entry створено / зарезервуватиТовари
-   t= 5 хв  RTC-крок: подія «платіжПідтверджено»: створено → оплачено
-   t= 5 хв  подію часу after(15 хв) скасовано
-   t= 5 хв  entry оплачено / повідомитиПродавця
-   t= 7 хв  RTC-крок: подія «продавецьПрийняв»: оплачено → готується
-   t=27 хв  RTC-крок: подія «продавецьПозначивГотовим»: готується → готово
-   t=27 хв  exit готується / звільнитиКухню
-   t=27 хв  entry готово / призначитиКурʼєра
-   t=30 хв  RTC-крок: подія «курʼєрЗабрав»: готово → переданоКурʼєру
-   t=30 хв  entry переданоКурʼєру / повідомитиКлієнта
-   t=55 хв  RTC-крок: подія «підтвердитиДоставку»: переданоКурʼєру → доставлено
-   t=55 хв  RTC-крок: подія завершення стану доставлено → [*]
-   t=55 хв  автомат завершено (кінцевий стан)
--- С3 скасування під час приготування: автомат завершено зі стану скасовано
-   t= 0 хв  початковий крок: [*] → створено (оформити)
-   t= 0 хв  entry створено / зарезервуватиТовари
-   t= 5 хв  RTC-крок: подія «платіжПідтверджено»: створено → оплачено
-   t= 5 хв  подію часу after(15 хв) скасовано
-   t= 5 хв  entry оплачено / повідомитиПродавця
-   t= 6 хв  RTC-крок: подія «продавецьПрийняв»: оплачено → готується
-   t=10 хв  RTC-крок: подія «скасувати»: готується → скасовано
-   t=10 хв  exit готується / звільнитиКухню
-   t=10 хв  effect / компенсуватиПродавцю
-   t=10 хв  entry скасовано / зняттяРезерву
-   t=10 хв  RTC-крок: подія завершення стану скасовано → [*]
-   t=10 хв  автомат завершено (кінцевий стан)
-   t=26 хв  подію «продавецьПозначивГотовим» відкинуто: автомат завершено
--- С6 курʼєр раніше за готовність: автомат завершено зі стану доставлено
-   t= 0 хв  початковий крок: [*] → створено (оформити)
-   t= 0 хв  entry створено / зарезервуватиТовари
-   t= 5 хв  RTC-крок: подія «платіжПідтверджено»: створено → оплачено
-   t= 5 хв  подію часу after(15 хв) скасовано
-   t= 5 хв  entry оплачено / повідомитиПродавця
-   t= 6 хв  RTC-крок: подія «продавецьПрийняв»: оплачено → готується
-   t=20 хв  подія «курʼєрЗабрав» у стані готується: ВІДКЛАДЕНО (defer)
-   t=26 хв  RTC-крок: подія «продавецьПозначивГотовим»: готується → готово
-   t=26 хв  exit готується / звільнитиКухню
-   t=26 хв  відкладену подію «курʼєрЗабрав» повернуто до пулу
-   t=26 хв  entry готово / призначитиКурʼєра
-   t=26 хв  RTC-крок: подія «курʼєрЗабрав»: готово → переданоКурʼєру
-   t=26 хв  entry переданоКурʼєру / повідомитиКлієнта
-   t=40 хв  RTC-крок: подія «підтвердитиДоставку»: переданоКурʼєру → доставлено
-   t=40 хв  RTC-крок: подія завершення стану доставлено → [*]
-   t=40 хв  автомат завершено (кінцевий стан)
-== Той самий С1 без події продавця (сценарій версії 2 на автоматі 3)
-   кінцевий стан: готується; завершено: False
-== 2. Матриці «стан × подія»
-   версія 2: подій 6, клітинок 30: перехід 9, відкинуто 20, відкладено 1
-   версія 3: подій 7, клітинок 35: перехід 10, відкинуто 24, відкладено 1
-   зі спільних 30 клітинок змінилося: 0
-   нові клітинки (стовпець продавецьПозначивГотовим):
-      створено         —
-      оплачено         —
-      готується        готово
-      готово           —
-      переданоКурʼєру  —
-   переходи за подією завершення: версія 2 — [('готується', 'готово')]; версія 3 — []
+== 1. Scenarios on version 3
+-- S1 successful delivery: machine terminated from state delivered
+   t= 0 min  initial step: [*] → created (place)
+   t= 0 min  entry created / reserveProducts
+   t= 5 min  RTC step: event «paymentConfirmed»: created → paid
+   t= 5 min  time event after(15 min) cancelled
+   t= 5 min  entry paid / notifyMerchant
+   t= 7 min  RTC step: event «merchantAccepted»: paid → preparing
+   t=27 min  RTC step: event «merchantMarkedReady»: preparing → ready
+   t=27 min  exit preparing / freeKitchen
+   t=27 min  entry ready / assignCourier
+   t=30 min  RTC step: event «courierPickedUp»: ready → handedToCourier
+   t=30 min  entry handedToCourier / notifyCustomer
+   t=55 min  RTC step: event «confirmDelivery»: handedToCourier → delivered
+   t=55 min  RTC step: completion event of state delivered → [*]
+   t=55 min  machine terminated (final state)
+-- S3 cancellation during cooking: machine terminated from state cancelled
+   t= 0 min  initial step: [*] → created (place)
+   t= 0 min  entry created / reserveProducts
+   t= 5 min  RTC step: event «paymentConfirmed»: created → paid
+   t= 5 min  time event after(15 min) cancelled
+   t= 5 min  entry paid / notifyMerchant
+   t= 6 min  RTC step: event «merchantAccepted»: paid → preparing
+   t=10 min  RTC step: event «cancel»: preparing → cancelled
+   t=10 min  exit preparing / freeKitchen
+   t=10 min  effect / compensateMerchant
+   t=10 min  entry cancelled / releaseReservation
+   t=10 min  RTC step: completion event of state cancelled → [*]
+   t=10 min  machine terminated (final state)
+   t=26 min  event «merchantMarkedReady» discarded: machine terminated
+-- S6 courier before readiness: machine terminated from state delivered
+   t= 0 min  initial step: [*] → created (place)
+   t= 0 min  entry created / reserveProducts
+   t= 5 min  RTC step: event «paymentConfirmed»: created → paid
+   t= 5 min  time event after(15 min) cancelled
+   t= 5 min  entry paid / notifyMerchant
+   t= 6 min  RTC step: event «merchantAccepted»: paid → preparing
+   t=20 min  event «courierPickedUp» in state preparing: DEFERRED (defer)
+   t=26 min  RTC step: event «merchantMarkedReady»: preparing → ready
+   t=26 min  exit preparing / freeKitchen
+   t=26 min  deferred event «courierPickedUp» returned to the pool
+   t=26 min  entry ready / assignCourier
+   t=26 min  RTC step: event «courierPickedUp»: ready → handedToCourier
+   t=26 min  entry handedToCourier / notifyCustomer
+   t=40 min  RTC step: event «confirmDelivery»: handedToCourier → delivered
+   t=40 min  RTC step: completion event of state delivered → [*]
+   t=40 min  machine terminated (final state)
+== The same S1 without the merchant event (a version 2 scenario on machine 3)
+   final state: preparing; terminated: False
+== 2. State × event matrices
+   version 2: events 6, cells 30: transition 9, discarded 20, deferred 1
+   version 3: events 7, cells 35: transition 10, discarded 24, deferred 1
+   of the 30 common cells changed: 0
+   new cells (column merchantMarkedReady):
+      created          —
+      paid             —
+      preparing        ready
+      ready            —
+      handedToCourier  —
+   completion transitions: version 2 — [('preparing', 'ready')]; version 3 — []

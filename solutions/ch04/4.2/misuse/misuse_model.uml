@@ -1,49 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmlns:ПрофільЗловживань="http://lambert.book/profiles/misuse/1.0" xsi:schemaLocation="http://lambert.book/profiles/misuse/1.0 misuse.profile.uml#_qfOVAuzYEfGPC8Maa7GFkg">
-  <uml:Model xmi:id="_qf7foOzYEfGPC8Maa7GFkg" name="БезпекаДоставки">
-    <packagedElement xmi:type="uml:Component" xmi:id="_qf_KAOzYEfGPC8Maa7GFkg" name="Платформа доставки" useCase="_qgAYIuzYEfGPC8Maa7GFkg _qgAYI-zYEfGPC8Maa7GFkg _qgAYJOzYEfGPC8Maa7GFkg _qgAYJezYEfGPC8Maa7GFkg">
-      <ownedUseCase xmi:id="_qgAYIuzYEfGPC8Maa7GFkg" name="UC8 Забрати замовлення" subject="_qf_KAOzYEfGPC8Maa7GFkg">
-        <include xmi:id="_qgC0YOzYEfGPC8Maa7GFkg" addition="_qgAYI-zYEfGPC8Maa7GFkg"/>
+<xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:MisuseProfile="http://lambert.book/profiles/misuse/1.0" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xsi:schemaLocation="http://lambert.book/profiles/misuse/1.0 misuse.profile.uml#_LxwGgvDHEfG3zMW1dBMq1g">
+  <uml:Model xmi:id="_LyrTkPDHEfG3zMW1dBMq1g" name="DeliverySecurity">
+    <packagedElement xmi:type="uml:Component" xmi:id="_Lyu98PDHEfG3zMW1dBMq1g" name="Delivery platform" useCase="_LyyBQPDHEfG3zMW1dBMq1g _LyyBQfDHEfG3zMW1dBMq1g _LyyBQvDHEfG3zMW1dBMq1g _LyyBQ_DHEfG3zMW1dBMq1g">
+      <ownedUseCase xmi:id="_LyyBQPDHEfG3zMW1dBMq1g" name="UC8 Pick up order" subject="_Lyu98PDHEfG3zMW1dBMq1g">
+        <include xmi:id="_Lyz2cPDHEfG3zMW1dBMq1g" addition="_LyyBQfDHEfG3zMW1dBMq1g"/>
       </ownedUseCase>
-      <ownedUseCase xmi:id="_qgAYI-zYEfGPC8Maa7GFkg" name="UC11 Ідентифікувати замовлення" subject="_qf_KAOzYEfGPC8Maa7GFkg"/>
-      <ownedUseCase xmi:id="_qgAYJOzYEfGPC8Maa7GFkg" name="UC14 Заблокувати перебір кодів" subject="_qf_KAOzYEfGPC8Maa7GFkg"/>
-      <ownedUseCase xmi:id="_qgAYJezYEfGPC8Maa7GFkg" name="MU1 Забрати чуже замовлення" subject="_qf_KAOzYEfGPC8Maa7GFkg"/>
+      <ownedUseCase xmi:id="_LyyBQfDHEfG3zMW1dBMq1g" name="UC11 Identify order" subject="_Lyu98PDHEfG3zMW1dBMq1g"/>
+      <ownedUseCase xmi:id="_LyyBQvDHEfG3zMW1dBMq1g" name="UC14 Block code guessing" subject="_Lyu98PDHEfG3zMW1dBMq1g"/>
+      <ownedUseCase xmi:id="_LyyBQ_DHEfG3zMW1dBMq1g" name="MU1 Pick up someone else's order" subject="_Lyu98PDHEfG3zMW1dBMq1g"/>
     </packagedElement>
-    <packagedElement xmi:type="uml:Actor" xmi:id="_qgAYIOzYEfGPC8Maa7GFkg" name="Курʼєр"/>
-    <packagedElement xmi:type="uml:Actor" xmi:id="_qgAYIezYEfGPC8Maa7GFkg" name="Зловмисник"/>
-    <packagedElement xmi:type="uml:Association" xmi:id="_qgAYJuzYEfGPC8Maa7GFkg" memberEnd="_qgAYJ-zYEfGPC8Maa7GFkg _qgAYKuzYEfGPC8Maa7GFkg" navigableOwnedEnd="_qgAYJ-zYEfGPC8Maa7GFkg _qgAYKuzYEfGPC8Maa7GFkg">
-      <ownedEnd xmi:id="_qgAYJ-zYEfGPC8Maa7GFkg" type="_qgAYIuzYEfGPC8Maa7GFkg" association="_qgAYJuzYEfGPC8Maa7GFkg">
-        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_qgAYKOzYEfGPC8Maa7GFkg"/>
-        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_qgAYKezYEfGPC8Maa7GFkg" value="1"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="_LyxaMPDHEfG3zMW1dBMq1g" name="Courier"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="_LyxaMfDHEfG3zMW1dBMq1g" name="Misuser"/>
+    <packagedElement xmi:type="uml:Association" xmi:id="_LyyoUPDHEfG3zMW1dBMq1g" memberEnd="_LyyoUfDHEfG3zMW1dBMq1g _LyyoVPDHEfG3zMW1dBMq1g" navigableOwnedEnd="_LyyoUfDHEfG3zMW1dBMq1g _LyyoVPDHEfG3zMW1dBMq1g">
+      <ownedEnd xmi:id="_LyyoUfDHEfG3zMW1dBMq1g" type="_LyyBQPDHEfG3zMW1dBMq1g" association="_LyyoUPDHEfG3zMW1dBMq1g">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_LyyoUvDHEfG3zMW1dBMq1g"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_LyyoU_DHEfG3zMW1dBMq1g" value="1"/>
       </ownedEnd>
-      <ownedEnd xmi:id="_qgAYKuzYEfGPC8Maa7GFkg" type="_qgAYIOzYEfGPC8Maa7GFkg" association="_qgAYJuzYEfGPC8Maa7GFkg">
-        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_qgAYK-zYEfGPC8Maa7GFkg"/>
-        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_qgAYLOzYEfGPC8Maa7GFkg" value="1"/>
-      </ownedEnd>
-    </packagedElement>
-    <packagedElement xmi:type="uml:Association" xmi:id="_qgAYLezYEfGPC8Maa7GFkg" memberEnd="_qgAYLuzYEfGPC8Maa7GFkg _qgAYMezYEfGPC8Maa7GFkg" navigableOwnedEnd="_qgAYLuzYEfGPC8Maa7GFkg _qgAYMezYEfGPC8Maa7GFkg">
-      <ownedEnd xmi:id="_qgAYLuzYEfGPC8Maa7GFkg" type="_qgAYJezYEfGPC8Maa7GFkg" association="_qgAYLezYEfGPC8Maa7GFkg">
-        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_qgAYL-zYEfGPC8Maa7GFkg"/>
-        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_qgAYMOzYEfGPC8Maa7GFkg" value="1"/>
-      </ownedEnd>
-      <ownedEnd xmi:id="_qgAYMezYEfGPC8Maa7GFkg" type="_qgAYIezYEfGPC8Maa7GFkg" association="_qgAYLezYEfGPC8Maa7GFkg">
-        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_qgAYMuzYEfGPC8Maa7GFkg"/>
-        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_qgAYM-zYEfGPC8Maa7GFkg" value="1"/>
+      <ownedEnd xmi:id="_LyyoVPDHEfG3zMW1dBMq1g" type="_LyxaMPDHEfG3zMW1dBMq1g" association="_LyyoUPDHEfG3zMW1dBMq1g">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_LyyoVfDHEfG3zMW1dBMq1g"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_LyyoVvDHEfG3zMW1dBMq1g" value="1"/>
       </ownedEnd>
     </packagedElement>
-    <packagedElement xmi:type="uml:Dependency" xmi:id="_qgDbcuzYEfGPC8Maa7GFkg" client="_qgAYJezYEfGPC8Maa7GFkg" supplier="_qgAYIuzYEfGPC8Maa7GFkg"/>
-    <packagedElement xmi:type="uml:Dependency" xmi:id="_qgDbdOzYEfGPC8Maa7GFkg" client="_qgAYI-zYEfGPC8Maa7GFkg" supplier="_qgAYJezYEfGPC8Maa7GFkg"/>
-    <packagedElement xmi:type="uml:Dependency" xmi:id="_qgDbduzYEfGPC8Maa7GFkg" client="_qgAYJOzYEfGPC8Maa7GFkg" supplier="_qgAYJezYEfGPC8Maa7GFkg"/>
-    <profileApplication xmi:id="_qf8GsOzYEfGPC8Maa7GFkg">
-      <eAnnotations xmi:id="_qf9U0OzYEfGPC8Maa7GFkg" source="http://www.eclipse.org/uml2/2.0.0/UML">
-        <references xmi:type="ecore:EPackage" href="misuse.profile.uml#_qfOVAuzYEfGPC8Maa7GFkg"/>
+    <packagedElement xmi:type="uml:Association" xmi:id="_LyyoV_DHEfG3zMW1dBMq1g" memberEnd="_LyyoWPDHEfG3zMW1dBMq1g _LyyoW_DHEfG3zMW1dBMq1g" navigableOwnedEnd="_LyyoWPDHEfG3zMW1dBMq1g _LyyoW_DHEfG3zMW1dBMq1g">
+      <ownedEnd xmi:id="_LyyoWPDHEfG3zMW1dBMq1g" type="_LyyBQ_DHEfG3zMW1dBMq1g" association="_LyyoV_DHEfG3zMW1dBMq1g">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_LyyoWfDHEfG3zMW1dBMq1g"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_LyyoWvDHEfG3zMW1dBMq1g" value="1"/>
+      </ownedEnd>
+      <ownedEnd xmi:id="_LyyoW_DHEfG3zMW1dBMq1g" type="_LyxaMfDHEfG3zMW1dBMq1g" association="_LyyoV_DHEfG3zMW1dBMq1g">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_LyzPYPDHEfG3zMW1dBMq1g"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_LyzPYfDHEfG3zMW1dBMq1g" value="1"/>
+      </ownedEnd>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="_Ly1EkPDHEfG3zMW1dBMq1g" client="_LyyBQ_DHEfG3zMW1dBMq1g" supplier="_LyyBQPDHEfG3zMW1dBMq1g"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="_Ly1EkvDHEfG3zMW1dBMq1g" client="_LyyBQfDHEfG3zMW1dBMq1g" supplier="_LyyBQ_DHEfG3zMW1dBMq1g"/>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="_Ly1ElPDHEfG3zMW1dBMq1g" client="_LyyBQvDHEfG3zMW1dBMq1g" supplier="_LyyBQ_DHEfG3zMW1dBMq1g"/>
+    <profileApplication xmi:id="_LyshsPDHEfG3zMW1dBMq1g">
+      <eAnnotations xmi:id="_Lytv0PDHEfG3zMW1dBMq1g" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="misuse.profile.uml#_LxwGgvDHEfG3zMW1dBMq1g"/>
       </eAnnotations>
-      <appliedProfile href="misuse.profile.uml#_qfOVAOzYEfGPC8Maa7GFkg"/>
+      <appliedProfile href="misuse.profile.uml#_LxwGgPDHEfG3zMW1dBMq1g"/>
     </profileApplication>
   </uml:Model>
-  <ПрофільЗловживань:зловмисник xmi:id="_qgDbcOzYEfGPC8Maa7GFkg" base_Actor="_qgAYIezYEfGPC8Maa7GFkg"/>
-  <ПрофільЗловживань:прецедентЗловживання xmi:id="_qgDbcezYEfGPC8Maa7GFkg" base_UseCase="_qgAYJezYEfGPC8Maa7GFkg"/>
-  <ПрофільЗловживань:загрожує xmi:id="_qgDbc-zYEfGPC8Maa7GFkg" base_Dependency="_qgDbcuzYEfGPC8Maa7GFkg"/>
-  <ПрофільЗловживань:помʼякшує xmi:id="_qgDbdezYEfGPC8Maa7GFkg" base_Dependency="_qgDbdOzYEfGPC8Maa7GFkg"/>
-  <ПрофільЗловживань:помʼякшує xmi:id="_qgDbd-zYEfGPC8Maa7GFkg" base_Dependency="_qgDbduzYEfGPC8Maa7GFkg"/>
+  <MisuseProfile:misuser xmi:id="_Ly0dgPDHEfG3zMW1dBMq1g" base_Actor="_LyxaMfDHEfG3zMW1dBMq1g"/>
+  <MisuseProfile:misuseCase xmi:id="_Ly0dgfDHEfG3zMW1dBMq1g" base_UseCase="_LyyBQ_DHEfG3zMW1dBMq1g"/>
+  <MisuseProfile:threatens xmi:id="_Ly1EkfDHEfG3zMW1dBMq1g" base_Dependency="_Ly1EkPDHEfG3zMW1dBMq1g"/>
+  <MisuseProfile:mitigates xmi:id="_Ly1Ek_DHEfG3zMW1dBMq1g" base_Dependency="_Ly1EkvDHEfG3zMW1dBMq1g"/>
+  <MisuseProfile:mitigates xmi:id="_Ly1ElfDHEfG3zMW1dBMq1g" base_Dependency="_Ly1ElPDHEfG3zMW1dBMq1g"/>
 </xmi:XMI>
