@@ -1,128 +1,128 @@
-"""Підрозділ 1.4. Перевірка контракту операції оформити_замовлення: післяумови й передумови.
-Завдання 1.4-4: версія 3 — кошик зберігається між сеансами (контракт contract_uc1.txt)."""
+"""Section 1.4. Check of the contract of place_order: postconditions and preconditions.
+Exercise 1.4-4: version 3 — the cart persists between sessions (contract contract_uc1.txt)."""
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-from uc1 import (Гроші, Каталог, КонтролерКошика, КонтролерОформлення, ПорушенняПередумови, Продавець,
-                 РепозиторійЗамовлень, РепозиторійКошиків, РепозиторійПродавців, СтатусЗамовлення, Товар)
+from uc1 import (Money, Catalog, CartController, CheckoutController, PreconditionViolation, Merchant,
+                 OrderRepository, CartRepository, MerchantRepository, OrderStatus, Product)
 
 
-class ТестКонтрактуUC1(unittest.TestCase):
+class UC1ContractTest(unittest.TestCase):
     def setUp(self):
-        self.борщ = Товар("t-1", "Борщ", Гроші(15000), "p-1")
-        self.пампушки = Товар("t-2", "Пампушки", Гроші(8500), "p-1")
-        self.піца = Товар("t-9", "Піца", Гроші(21000), "p-2")
-        self.репо = РепозиторійЗамовлень()
-        продавці = РепозиторійПродавців([Продавець("p-1", "Вареничка", Гроші(20000)),
-                                         Продавець("p-2", "Піцерія", Гроші(0))])
-        self.файл = Path(tempfile.mkdtemp()) / "кошики.json"
-        self.каталог = Каталог([self.борщ, self.пампушки, self.піца])
-        self.кошик = КонтролерКошика(self.каталог, РепозиторійКошиків(self.файл))
-        self.к = КонтролерОформлення(self.каталог, self.репо, продавці, РепозиторійКошиків(self.файл))
+        self.borshch = Product("t-1", "Borshch", Money(15000), "p-1")
+        self.pampushky = Product("t-2", "Pampushky", Money(8500), "p-1")
+        self.pizza = Product("t-9", "Pizza", Money(21000), "p-2")
+        self.repo = OrderRepository()
+        merchants = MerchantRepository([Merchant("p-1", "Varenychka", Money(20000)),
+                                         Merchant("p-2", "Pizzeria", Money(0))])
+        self.file = Path(tempfile.mkdtemp()) / "carts.json"
+        self.catalog = Catalog([self.borshch, self.pampushky, self.pizza])
+        self.cart = CartController(self.catalog, CartRepository(self.file))
+        self.checkout = CheckoutController(self.catalog, self.repo, merchants, CartRepository(self.file))
 
-    def покласти(self, *рядки):
-        for товар_ід, кількість in рядки:
-            self.кошик.додати_до_кошика("c-7", товар_ід, кількість)
+    def put(self, *lines):
+        for product_id, qty in lines:
+            self.cart.add_to_cart("c-7", product_id, qty)
 
-    # --- кошик: додати_до_кошика ---
-    def test_КП1_створено_кошик_для_продавця_товару(self):
-        к = self.кошик.додати_до_кошика("c-7", "t-1", 1)
-        self.assertEqual((к.клієнт_ід, к.продавець_ід), ("c-7", "p-1"))
+    # --- the cart: add_to_cart ---
+    def test_CP1_cart_created_for_the_product_merchant(self):
+        c = self.cart.add_to_cart("c-7", "t-1", 1)
+        self.assertEqual((c.customer_id, c.merchant_id), ("c-7", "p-1"))
 
-    def test_КП2_повторне_додавання_збільшує_кількість(self):
-        self.покласти(("t-1", 1), ("t-1", 2))
-        self.assertEqual([(п.товар_ід, п.кількість) for п in РепозиторійКошиків(self.файл).знайти("c-7").позиції],
+    def test_CP2_adding_again_increases_qty(self):
+        self.put(("t-1", 1), ("t-1", 2))
+        self.assertEqual([(it.product_id, it.qty) for it in CartRepository(self.file).find("c-7").items],
                          [("t-1", 3)])
 
-    def test_сума_кошика_за_поточними_цінами(self):
-        к = self.кошик.додати_до_кошика("c-7", "t-1", 2)
-        self.борщ.ціна = Гроші(16000)
-        self.assertEqual(к.сума(self.каталог), Гроші(32000))
+    def test_cart_total_at_current_prices(self):
+        c = self.cart.add_to_cart("c-7", "t-1", 2)
+        self.borshch.price = Money(16000)
+        self.assertEqual(c.total(self.catalog), Money(32000))
 
-    def test_К1_невідомий_товар_відхилено(self):
-        with self.assertRaises(ПорушенняПередумови):
-            self.кошик.додати_до_кошика("c-7", "t-404", 1)
+    def test_C1_unknown_product_rejected(self):
+        with self.assertRaises(PreconditionViolation):
+            self.cart.add_to_cart("c-7", "t-404", 1)
 
-    def test_К2_недодатна_кількість_відхилена(self):
-        with self.assertRaises(ПорушенняПередумови):
-            self.кошик.додати_до_кошика("c-7", "t-1", 0)
+    def test_C2_nonpositive_qty_rejected(self):
+        with self.assertRaises(PreconditionViolation):
+            self.cart.add_to_cart("c-7", "t-1", 0)
 
-    def test_К3_товар_іншого_продавця_відхилено_кошик_не_змінено(self):
-        self.покласти(("t-1", 1))
-        with self.assertRaises(ПорушенняПередумови):
-            self.кошик.додати_до_кошика("c-7", "t-9", 1)
-        self.assertEqual(len(РепозиторійКошиків(self.файл).знайти("c-7").позиції), 1)
+    def test_C3_other_merchant_rejected_cart_unchanged(self):
+        self.put(("t-1", 1))
+        with self.assertRaises(PreconditionViolation):
+            self.cart.add_to_cart("c-7", "t-9", 1)
+        self.assertEqual(len(CartRepository(self.file).find("c-7").items), 1)
 
-    def test_кошик_зберігається_між_сеансами(self):
-        self.покласти(("t-1", 2))
-        новий_сеанс = КонтролерОформлення(self.каталог, self.репо, self.к._продавці, РепозиторійКошиків(self.файл))
-        з = новий_сеанс.оформити_замовлення("c-7")
-        self.assertEqual(з.сума(), Гроші(30000))
+    def test_cart_persists_between_sessions(self):
+        self.put(("t-1", 2))
+        new_session = CheckoutController(self.catalog, self.repo, self.checkout._merchants, CartRepository(self.file))
+        o = new_session.place_order("c-7")
+        self.assertEqual(o.total(), Money(30000))
 
-    # --- післяумови ---
-    def test_П1_створено_замовлення_з_номером_і_звʼязками(self):
-        self.покласти(("t-1", 2), ("t-2", 1))
-        з = self.к.оформити_замовлення("c-7")
-        self.assertEqual((з.номер, з.клієнт_ід, з.продавець_ід), ("1024", "c-7", "p-1"))
+    # --- postconditions ---
+    def test_P1_order_created_with_number_and_links(self):
+        self.put(("t-1", 2), ("t-2", 1))
+        o = self.checkout.place_order("c-7")
+        self.assertEqual((o.number, o.customer_id, o.merchant_id), ("1024", "c-7", "p-1"))
 
-    def test_П2_створено_позицію_для_кожного_рядка(self):
-        self.покласти(("t-1", 2), ("t-2", 1))
-        з = self.к.оформити_замовлення("c-7")
-        self.assertEqual([(п.товар_ід, п.кількість) for п in з.позиції], [("t-1", 2), ("t-2", 1)])
+    def test_P2_item_created_for_each_line(self):
+        self.put(("t-1", 2), ("t-2", 1))
+        o = self.checkout.place_order("c-7")
+        self.assertEqual([(it.product_id, it.qty) for it in o.items], [("t-1", 2), ("t-2", 1)])
 
-    def test_П3_позиція_зберігає_історичну_ціну(self):
-        self.покласти(("t-1", 2))
-        з = self.к.оформити_замовлення("c-7")                                       # 300,00 ≥ 200,00
-        self.борщ.ціна = Гроші(17000)                    # продавець змінив ціну після замовлення
-        self.assertEqual(з.позиції[0].ціна, Гроші(15000))
-        self.assertEqual(з.сума(), Гроші(30000))
+    def test_P3_item_keeps_historical_price(self):
+        self.put(("t-1", 2))
+        o = self.checkout.place_order("c-7")                                       # 300.00 ≥ 200.00
+        self.borshch.price = Money(17000)                    # the merchant changed the price after the order
+        self.assertEqual(o.items[0].price, Money(15000))
+        self.assertEqual(o.total(), Money(30000))
 
-    def test_П3_ціна_береться_на_момент_оформлення_а_не_додавання(self):
-        self.покласти(("t-1", 2))
-        self.борщ.ціна = Гроші(16000)                    # ціна змінилася, поки товар лежав у кошику
-        self.assertEqual(self.к.оформити_замовлення("c-7").позиції[0].ціна, Гроші(16000))
+    def test_P3_price_taken_at_placing_not_at_adding(self):
+        self.put(("t-1", 2))
+        self.borshch.price = Money(16000)                    # the price changed while the product was in the cart
+        self.assertEqual(self.checkout.place_order("c-7").items[0].price, Money(16000))
 
-    def test_П4_статус_створено_і_замовлення_збережене(self):
-        self.покласти(("t-1", 2))
-        з = self.к.оформити_замовлення("c-7")
-        self.assertIs(з.статус, СтатусЗамовлення.СТВОРЕНО)
-        self.assertIs(self.репо._записи[з.номер], з)
+    def test_P4_status_created_and_order_saved(self):
+        self.put(("t-1", 2))
+        o = self.checkout.place_order("c-7")
+        self.assertIs(o.status, OrderStatus.CREATED)
+        self.assertIs(self.repo._records[o.number], o)
 
-    def test_П5_сума_дорівнює_сумі_вартостей(self):
-        self.покласти(("t-1", 2), ("t-2", 1))
-        з = self.к.оформити_замовлення("c-7")
-        self.assertEqual(з.сума(), Гроші(38500))
+    def test_P5_total_equals_sum_of_subtotals(self):
+        self.put(("t-1", 2), ("t-2", 1))
+        o = self.checkout.place_order("c-7")
+        self.assertEqual(o.total(), Money(38500))
 
-    def test_П6_кошик_видалено_після_оформлення(self):
-        self.покласти(("t-1", 2))
-        self.к.оформити_замовлення("c-7")
-        self.assertIsNone(РепозиторійКошиків(self.файл).знайти("c-7"))
+    def test_P6_cart_deleted_after_placing(self):
+        self.put(("t-1", 2))
+        self.checkout.place_order("c-7")
+        self.assertIsNone(CartRepository(self.file).find("c-7"))
 
-    # --- передумови ---
-    def test_Р1_порожній_кошик_відхилено(self):
-        with self.assertRaises(ПорушенняПередумови):
-            self.к.оформити_замовлення("c-7")
+    # --- preconditions ---
+    def test_R1_empty_cart_rejected(self):
+        with self.assertRaises(PreconditionViolation):
+            self.checkout.place_order("c-7")
 
-    def test_Р5_сума_менша_за_мінімальну_відхилена(self):                       # нова передумова
-        self.покласти(("t-2", 1))                                                # 85,00 < 200,00
-        with self.assertRaises(ПорушенняПередумови):
-            self.к.оформити_замовлення("c-7")
-        self.assertEqual(self.репо._записи, {})
+    def test_R5_total_below_minimum_rejected(self):                       # new precondition
+        self.put(("t-2", 1))                                                # 85.00 < 200.00
+        with self.assertRaises(PreconditionViolation):
+            self.checkout.place_order("c-7")
+        self.assertEqual(self.repo._records, {})
 
-    def test_Р5_межа_рівно_мінімальна_сума_прийнята(self):
-        self.к._продавці._продавці["p-1"].мінімальна_сума = Гроші(15000)
-        self.покласти(("t-1", 1))                                                # 150,00 = 150,00
-        з = self.к.оформити_замовлення("c-7")
-        self.assertIs(з.статус, СтатусЗамовлення.СТВОРЕНО)
+    def test_R5_boundary_exact_minimum_accepted(self):
+        self.checkout._merchants._merchants["p-1"].min_order = Money(15000)
+        self.put(("t-1", 1))                                                # 150.00 = 150.00
+        o = self.checkout.place_order("c-7")
+        self.assertIs(o.status, OrderStatus.CREATED)
 
-    def test_Р6_невдала_операція_нічого_не_зберігає_і_кошик_лишається(self):
-        self.покласти(("t-2", 1))
-        with self.assertRaises(ПорушенняПередумови):
-            self.к.оформити_замовлення("c-7")
-        self.assertEqual(self.репо._записи, {})
-        self.assertIsNotNone(РепозиторійКошиків(self.файл).знайти("c-7"))
+    def test_R6_failed_operation_saves_nothing_and_cart_stays(self):
+        self.put(("t-2", 1))
+        with self.assertRaises(PreconditionViolation):
+            self.checkout.place_order("c-7")
+        self.assertEqual(self.repo._records, {})
+        self.assertIsNotNone(CartRepository(self.file).find("c-7"))
 
 
 if __name__ == "__main__":

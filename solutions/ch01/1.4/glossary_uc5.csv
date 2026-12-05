@@ -1,7 +1,7 @@
-# Глосарій відповідностей «аналіз → проєкт/код» для UC1 + UC5 (завдання 1.4-6)
-аналіз;реалізація;обґрунтування
-Гроші.сума;Гроші.копійки;сума зберігається цілим числом копійок (точність, п. 1.3)
-Оплата.спосіб;<підкласи>ОплатаКарткою|ОплатаГотівкою;атрибут-перелік реалізовано узагальненням (GRASP Поліморфізм)
-СпосібОплати;<підкласи>ОплатаКарткою|ОплатаГотівкою;перелік замінено підкласами Оплата
-Курʼєр;<ідентифікатор>Замовлення.курʼєр_ід;поняття іншого агрегата — за ідентифікатором
-Курʼєр.імʼя;<поза межами>;курʼєр не потрібен UC1/UC5 понад ідентифікатор
+# Glossary of "analysis → design/code" correspondences for UC1 + UC5 (exercise 1.4-6)
+analysis;implementation;justification
+Money.total;Money.kopiykas;the amount is stored as a whole number of kopiykas (precision, 1.3)
+Payment.method;<subclasses>CardPayment|CashPayment;the enumeration attribute is implemented by generalisation (GRASP Polymorphism)
+PaymentMethod;<subclasses>CardPayment|CashPayment;the enumeration is replaced by the subclasses of Payment
+Courier;<identifier>Order.courier_id;a concept of another aggregate — by identifier
+Courier.name;<out of scope>;UC1/UC5 need nothing of the courier beyond the identifier

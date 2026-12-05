@@ -1,70 +1,70 @@
 @startuml analysis_uc5
-' Завдання 1.4-1. Модель аналізу для UC1 + UC5 «Скасувати замовлення».
-' Основа — chapters/ch01/code/p14/v2/analysis_uc1.puml; додано поняття, яких потребує контракт UC5
-' (евристика кроку 2 п. 1.4.3: кожне поняття контракту має бути в моделі предметної області).
-' Рівень аналізу: без операцій, видимості й навігованості.
+' Exercise 1.4-1. Analysis model of UC1 + UC5 "Cancel order".
+' Based on chapters/ch01/code/p14/v2/analysis_uc1.puml; adds the concepts the UC5 contract needs
+' (heuristic of step 2 of 1.4.3: every concept of the contract must be in the domain model).
+' Analysis level: no operations, visibility or navigability.
 hide circle
 hide methods
 hide empty members
 
-class Клієнт {
-  імʼя : String
-  телефон : String
-  бонуси : Integer
+class Customer {
+  name : String
+  phone : String
+  bonuses : Integer
 }
-class Замовлення {
-  номер : String
-  статус : СтатусЗамовлення
-  причинаСкасування : String [0..1]
-  /сума : Гроші
+class Order {
+  number : String
+  status : OrderStatus
+  cancellationReason : String [0..1]
+  /total : Money
 }
-class ПозиціяЗамовлення {
-  кількість : Integer
-  ціна : Гроші
+class OrderItem {
+  qty : Integer
+  price : Money
 }
-class Товар {
-  назва : String
-  ціна : Гроші
+class Product {
+  name : String
+  price : Money
 }
-class Продавець {
-  назва : String
-  мінімальнаСума : Гроші
+class Merchant {
+  name : String
+  minOrder : Money
 }
-class Курʼєр {
-  імʼя : String
+class Courier {
+  name : String
 }
-class Оплата {
-  спосіб : СпосібОплати
-  сума : Гроші
+class Payment {
+  method : PaymentMethod
+  amount : Money
 }
-class ПоверненняКоштів {
-  сума : Гроші
+class Refund {
+  amount : Money
 }
-class Компенсація {
-  бонуси : Integer
+class Compensation {
+  bonuses : Integer
 }
-enum СтатусЗамовлення <<enumeration>> {
-  створено
-  оплачено
-  скасовано
+enum OrderStatus <<enumeration>> {
+  created
+  paid
+  cancelled
 }
-enum СпосібОплати <<enumeration>> {
-  картка
-  готівка
+enum PaymentMethod <<enumeration>> {
+  card
+  cash
 }
-class Гроші <<dataType>> {
-  сума : Real
-  валюта : String
+class Money <<dataType>> {
+  total : Real
+  currency : String
 }
 
-Клієнт "1" -- "0..*" Замовлення : оформлює >
-Замовлення "0..*" -- "1" Продавець : розміщене в >
-Замовлення "1" *-- "1..*" ПозиціяЗамовлення : містить >
-ПозиціяЗамовлення "0..*" -- "1" Товар : стосується >
-Продавець "1" *-- "0..*" Товар : пропонує >
-Курʼєр "0..1" -- "0..*" Замовлення : доставляє >
-Замовлення "1" -- "0..1" Оплата : оплачене >
-Оплата "1" -- "0..1" ПоверненняКоштів : повертається >
-Замовлення "1" -- "0..1" Компенсація : компенсоване >
-Клієнт "1" -- "0..*" Компенсація : отримує >
+Customer "1" -- "0..*" Order : places >
+Order "0..*" -- "1" Merchant : placed at >
+Order "1" *-- "1..*" OrderItem : contains >
+OrderItem "0..*" -- "1" Product : applies >
+Merchant "1" *-- "0..*" Product : offers >
+Courier "0..1" -- "0..*" Order : delivers >
+Order "1" -- "0..1" Payment : paid by >
+Payment "1" -- "0..1" Refund : refunded by >
+Order "1" -- "0..1" Compensation : compensated by >
+Customer "1" -- "0..*" Compensation : receives >
 @enduml

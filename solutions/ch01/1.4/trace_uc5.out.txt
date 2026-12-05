@@ -1,62 +1,62 @@
-1. Поняття моделі аналізу
-  Клієнт: проєкт +, код +
-      атрибути: імʼя; телефон; бонуси
-  Замовлення: проєкт +, код +
-      атрибути: номер; статус; причинаСкасування; /сума (операція)
-  ПозиціяЗамовлення: проєкт +, код +
-      атрибути: кількість; ціна
-  Товар: проєкт +, код +
-      атрибути: назва; ціна
-  Продавець: проєкт +, код +
-      атрибути: назва; мінімальнаСума
-  Курʼєр: проєкт −, код −
-      атрибути: імʼя [проєкт −, код −]
-  Оплата: проєкт +, код +
-      атрибути: спосіб [проєкт −, код −]; сума
-  ПоверненняКоштів: проєкт +, код +
-      атрибути: сума
-  Компенсація: проєкт +, код +
-      атрибути: бонуси
-  СтатусЗамовлення: проєкт +, код +
-  СпосібОплати: проєкт −, код −
-  Гроші: проєкт +, код +
-      атрибути: сума [проєкт −, код −]; валюта
+1. Analysis model concepts
+  Customer: design +, code +
+      attributes: name; phone; bonuses
+  Order: design +, code +
+      attributes: number; status; cancellationReason; /total (operation)
+  OrderItem: design +, code +
+      attributes: qty; price
+  Product: design +, code +
+      attributes: name; price
+  Merchant: design +, code +
+      attributes: name; minOrder
+  Courier: design −, code −
+      attributes: name [design −, code −]
+  Payment: design +, code +
+      attributes: method [design −, code −]; amount
+  Refund: design +, code +
+      attributes: amount
+  Compensation: design +, code +
+      attributes: bonuses
+  OrderStatus: design +, code +
+  PaymentMethod: design −, code −
+  Money: design +, code +
+      attributes: total [design −, code −]; currency
 
-2. Асоціації моделі аналізу
-  Клієнт -- Замовлення «оформлює»:
-      за ідентифікатором Замовлення.клієнт_ід
-  Замовлення -- Продавець «розміщене в»:
-      за ідентифікатором Замовлення.продавець_ід
-  Замовлення *-- ПозиціяЗамовлення «містить»:
-      композиція у проєкті
-  ПозиціяЗамовлення -- Товар «стосується»:
-      за ідентифікатором ПозиціяЗамовлення.товар_ід
-  Продавець *-- Товар «пропонує»:
-      за ідентифікатором Товар.продавець_ід
-  Курʼєр -- Замовлення «доставляє»:
-      за ідентифікатором Замовлення.курєр_ід
-  Замовлення -- Оплата «оплачене»:
-      асоціація у проєкті
-  Оплата -- ПоверненняКоштів «повертається»:
-      не реалізовано в межах прецедента
-  Замовлення -- Компенсація «компенсоване»:
-      не реалізовано в межах прецедента
-  Клієнт -- Компенсація «отримує»:
-      за ідентифікатором Компенсація.клієнт_ід
+2. Analysis model associations
+  Customer -- Order «places»:
+      by identifier Order.customer_id
+  Order -- Merchant «placed at»:
+      by identifier Order.merchant_id
+  Order *-- OrderItem «contains»:
+      composition in the design
+  OrderItem -- Product «applies»:
+      by identifier OrderItem.product_id
+  Merchant *-- Product «offers»:
+      by identifier Product.merchant_id
+  Courier -- Order «delivers»:
+      by identifier Order.courier_id
+  Order -- Payment «paid by»:
+      association in the design
+  Payment -- Refund «refunded by»:
+      not realised within the use case
+  Order -- Compensation «compensated by»:
+      not realised within the use case
+  Customer -- Compensation «receives»:
+      by identifier Compensation.customer_id
 
-3. Проєктні класи без відповідника в аналізі (артефакти проєктування)
-  КонтролерОформлення «control» → код: КонтролерОформлення
-  КонтролерСкасування «control» → код: КонтролерСкасування
-  Каталог «repository» → код: Каталог
-  РепозиторійЗамовлень «repository» → код: РепозиторійЗамовлень
-  РепозиторійПродавців «repository» → код: РепозиторійПродавців
-  РепозиторійКлієнтів «repository» → код: РепозиторійКлієнтів
-  ОплатаКарткою «class» → код: ОплатаКарткою
-  ОплатаГотівкою «class» → код: ОплатаГотівкою
-  Відшкодування «interface» → код: Відшкодування
+3. Design classes with no analysis counterpart (design artefacts)
+  CheckoutController «control» → code: CheckoutController
+  CancellationController «control» → code: CancellationController
+  Catalog «repository» → code: Catalog
+  OrderRepository «repository» → code: OrderRepository
+  MerchantRepository «repository» → code: MerchantRepository
+  CustomerRepository «repository» → code: CustomerRepository
+  CardPayment «class» → code: CardPayment
+  CashPayment «class» → code: CashPayment
+  Reimbursement «interface» → code: Reimbursement
 
-4. Проєкт → код: операції й атрибути
-  Клас коду поза моделями: ПорушенняПередумови
+4. Design → code: operations and attributes
+  Code class outside the models: PreconditionViolation
 
-Підсумок: понять аналізу 12 (у проєкті 10, у коді 10);
-атрибутів аналізу 20 (простежено до коду 17); розбіжностей проєкт→код 1
+Summary: analysis concepts 12 (in design 10, in code 10);
+analysis attributes 20 (traced to code 17); design→code differences 1

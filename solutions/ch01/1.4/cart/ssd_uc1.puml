@@ -1,26 +1,26 @@
 @startuml ssd_uc1_cart
 
-' Завдання 1.4-4. SSD UC1 (рис. 1.17) після зміни «кошик зберігається між сеансами».
+' Exercise 1.4-4. SSD of UC1 (Fig. 1.17) after the change "the cart persists between sessions".
 hide footbox
 
-actor Клієнт as K
-participant ":Система" as S
+actor Customer as K
+participant ":System" as S
 
-K -> S : переглянути_меню(продавець_ід)
-S --> K : перелік товарів і цін
-loop поки клієнт додає товари
-  K -> S : додати_до_кошика(клієнт_ід, товар_ід, кількість)
-  S --> K : вміст кошика і проміжна сума
+K -> S : view_menu(merchant_id)
+S --> K : list of products and prices
+loop while the customer adds products
+  K -> S : add_to_cart(customer_id, product_id, qty)
+  S --> K : cart contents and subtotal
 end
-opt повернення в новому сеансі
-  K -> S : переглянути_кошик(клієнт_ід)
-  S --> K : збережений кошик і сума за поточними цінами
+opt return in a new session
+  K -> S : view_cart(customer_id)
+  S --> K : saved cart and total at current prices
 end
-K -> S : оформити_замовлення(клієнт_ід)
-S --> K : номер замовлення, сума
+K -> S : place_order(customer_id)
+S --> K : order number, total
 note over S
-  Контракти операцій
-  додати_до_кошика і
-  оформити_замовлення — contract_uc1.txt
+  Contracts of the operations
+  add_to_cart and
+  place_order — contract_uc1.txt
 end note
 @enduml

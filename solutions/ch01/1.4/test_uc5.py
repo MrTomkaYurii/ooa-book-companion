@@ -1,4 +1,4 @@
-"""Завдання 1.4-3. Тести контракту скасувати_замовлення (contract_uc5.txt): по тесту на кожен пункт.
+"""Exercise 1.4-3. Tests of the cancel_order contract (contract_uc5.txt): one test per item.
 
   python solutions/ch01/1.4/test_uc5.py
 """
@@ -7,86 +7,86 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from uc5 import (Гроші, Каталог, Клієнт, Компенсація, КонтролерОформлення, КонтролерСкасування,  # noqa: E402
-                 ОплатаГотівкою, ОплатаКарткою, ПоверненняКоштів, ПорушенняПередумови, Продавець,
-                 РепозиторійЗамовлень, РепозиторійКлієнтів, РепозиторійПродавців, СтатусЗамовлення, Товар)
+from uc5 import (Money, Catalog, Customer, Compensation, CheckoutController, CancellationController,  # noqa: E402
+                 CashPayment, CardPayment, Refund, PreconditionViolation, Merchant,
+                 OrderRepository, CustomerRepository, MerchantRepository, OrderStatus, Product)
 
 
-class ТестКонтрактуUC5(unittest.TestCase):
+class UC5ContractTest(unittest.TestCase):
     def setUp(self):
-        self.репо = РепозиторійЗамовлень()
-        self.оля = Клієнт("c-7", "Оля", бонуси=10)
-        self.петро = Клієнт("c-8", "Петро")
-        оформлення = КонтролерОформлення(
-            Каталог([Товар("t-1", "Борщ", Гроші(15000), "p-1"), Товар("t-2", "Пампушки", Гроші(8500), "p-1")]),
-            self.репо, РепозиторійПродавців([Продавець("p-1", "Вареничка", Гроші(20000))]))
-        self.к = КонтролерСкасування(self.репо, РепозиторійКлієнтів([self.оля, self.петро]))
-        self.з = оформлення.оформити_замовлення("c-7", "p-1", [("t-1", 2), ("t-2", 1)])     # 385,00
+        self.repo = OrderRepository()
+        self.olha = Customer("c-7", "Olha", bonuses=10)
+        self.petro = Customer("c-8", "Petro")
+        checkout = CheckoutController(
+            Catalog([Product("t-1", "Borshch", Money(15000), "p-1"), Product("t-2", "Pampushky", Money(8500), "p-1")]),
+            self.repo, MerchantRepository([Merchant("p-1", "Varenychka", Money(20000))]))
+        self.cancellation = CancellationController(self.repo, CustomerRepository([self.olha, self.petro]))
+        self.o = checkout.place_order("c-7", "p-1", [("t-1", 2), ("t-2", 1)])     # 385,00
 
-    def знімок(self):
-        з = self.з
-        return (з.статус, з.причина_скасування, з.позиції, з.курʼєр_ід, з.відшкодування, self.оля.бонуси)
+    def snapshot(self):
+        o = self.o
+        return (o.status, o.cancellation_reason, o.items, o.courier_id, o.reimbursement, self.olha.bonuses)
 
-    # --- передумови ---
-    def test_Р1_неіснуюче_замовлення_відхилено(self):
-        with self.assertRaises(ПорушенняПередумови):
-            self.к.скасувати_замовлення("c-7", "9999", "передумав")
+    # --- preconditions ---
+    def test_R1_missing_order_rejected(self):
+        with self.assertRaises(PreconditionViolation):
+            self.cancellation.cancel_order("c-7", "9999", "changed my mind")
 
-    def test_Р2_чуже_замовлення_відхилено_без_змін(self):
-        до = self.знімок()
-        with self.assertRaises(ПорушенняПередумови):
-            self.к.скасувати_замовлення("c-8", self.з.номер, "передумав")
-        self.assertEqual(self.знімок(), до)
+    def test_R2_foreign_order_rejected_unchanged(self):
+        before = self.snapshot()
+        with self.assertRaises(PreconditionViolation):
+            self.cancellation.cancel_order("c-8", self.o.number, "changed my mind")
+        self.assertEqual(self.snapshot(), before)
 
-    def test_Р3_повторне_скасування_відхилено_без_змін(self):
-        self.з.позначити_оплаченим(ОплатаГотівкою(Гроші(38500)))
-        self.к.скасувати_замовлення("c-7", self.з.номер, "передумав")
-        до = self.знімок()
-        with self.assertRaises(ПорушенняПередумови):
-            self.к.скасувати_замовлення("c-7", self.з.номер, "ще раз")
-        self.assertEqual(self.знімок(), до)                       # бонуси не нараховано вдруге
+    def test_R3_repeated_cancel_rejected_unchanged(self):
+        self.o.mark_paid(CashPayment(Money(38500)))
+        self.cancellation.cancel_order("c-7", self.o.number, "changed my mind")
+        before = self.snapshot()
+        with self.assertRaises(PreconditionViolation):
+            self.cancellation.cancel_order("c-7", self.o.number, "once more")
+        self.assertEqual(self.snapshot(), before)                       # bonuses not credited twice
 
-    def test_Р4_порожня_причина_відхилена_без_змін(self):
-        до = self.знімок()
-        with self.assertRaises(ПорушенняПередумови):
-            self.к.скасувати_замовлення("c-7", self.з.номер, "   ")
-        self.assertEqual(self.знімок(), до)
+    def test_R4_empty_reason_rejected_unchanged(self):
+        before = self.snapshot()
+        with self.assertRaises(PreconditionViolation):
+            self.cancellation.cancel_order("c-7", self.o.number, "   ")
+        self.assertEqual(self.snapshot(), before)
 
-    # --- післяумови ---
-    def test_П1_статус_і_причина(self):
-        self.к.скасувати_замовлення("c-7", self.з.номер, "довго чекати")
-        self.assertIs(self.з.статус, СтатусЗамовлення.СКАСОВАНО)
-        self.assertEqual(self.з.причина_скасування, "довго чекати")
+    # --- postconditions ---
+    def test_P1_status_and_reason(self):
+        self.cancellation.cancel_order("c-7", self.o.number, "too long to wait")
+        self.assertIs(self.o.status, OrderStatus.CANCELLED)
+        self.assertEqual(self.o.cancellation_reason, "too long to wait")
 
-    def test_П2_оплачене_карткою_створено_повернення_коштів(self):
-        self.з.позначити_оплаченим(ОплатаКарткою(Гроші(38500), "**** 4242"))
-        в = self.к.скасувати_замовлення("c-7", self.з.номер, "довго чекати")
-        self.assertEqual(в, ПоверненняКоштів(Гроші(38500), "**** 4242"))
-        self.assertIs(self.з.відшкодування, в)
-        self.assertEqual(self.оля.бонуси, 10)                    # бонусів не нараховано
+    def test_P2_card_paid_refund_created(self):
+        self.o.mark_paid(CardPayment(Money(38500), "**** 4242"))
+        r = self.cancellation.cancel_order("c-7", self.o.number, "too long to wait")
+        self.assertEqual(r, Refund(Money(38500), "**** 4242"))
+        self.assertIs(self.o.reimbursement, r)
+        self.assertEqual(self.olha.bonuses, 10)                    # no bonuses credited
 
-    def test_П3_оплачене_готівкою_компенсація_бонусами(self):
-        self.з.позначити_оплаченим(ОплатаГотівкою(Гроші(38550)))
-        в = self.к.скасувати_замовлення("c-7", self.з.номер, "холодний борщ")
-        self.assertEqual(в, Компенсація(385, "c-7"))             # ціла частина гривень
-        self.assertEqual(self.оля.бонуси, 10 + 385)
+    def test_P3_cash_paid_bonus_compensation(self):
+        self.o.mark_paid(CashPayment(Money(38550)))
+        r = self.cancellation.cancel_order("c-7", self.o.number, "cold borshch")
+        self.assertEqual(r, Compensation(385, "c-7"))             # whole hryvnias
+        self.assertEqual(self.olha.bonuses, 10 + 385)
 
-    def test_П4_асоціацію_з_курʼєром_розірвано(self):
-        self.з.призначити_курʼєра("k-3")
-        self.к.скасувати_замовлення("c-7", self.з.номер, "передумав")
-        self.assertIsNone(self.з.курʼєр_ід)
+    def test_P4_courier_link_broken(self):
+        self.o.assign_courier("k-3")
+        self.cancellation.cancel_order("c-7", self.o.number, "changed my mind")
+        self.assertIsNone(self.o.courier_id)
 
-    def test_П5_замовлення_і_позиції_збережено(self):
-        позиції_до = self.з.позиції
-        self.к.скасувати_замовлення("c-7", self.з.номер, "передумав")
-        self.assertIs(self.репо.знайти(self.з.номер), self.з)
-        self.assertEqual(self.з.позиції, позиції_до)
+    def test_P5_order_and_items_kept(self):
+        items_before = self.o.items
+        self.cancellation.cancel_order("c-7", self.o.number, "changed my mind")
+        self.assertIs(self.repo.find(self.o.number), self.o)
+        self.assertEqual(self.o.items, items_before)
 
-    # --- інваріант ---
-    def test_Інв_неоплачене_без_відшкодування(self):
-        в = self.к.скасувати_замовлення("c-7", self.з.номер, "передумав")
-        self.assertIsNone(в)
-        self.assertEqual(self.оля.бонуси, 10)
+    # --- invariant ---
+    def test_Inv_unpaid_no_reimbursement(self):
+        r = self.cancellation.cancel_order("c-7", self.o.number, "changed my mind")
+        self.assertIsNone(r)
+        self.assertEqual(self.olha.bonuses, 10)
 
 
 if __name__ == "__main__":

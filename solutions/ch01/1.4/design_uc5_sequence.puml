@@ -1,40 +1,40 @@
 @startuml design_uc5_sequence
-' Завдання 1.4-2. Проєктна діаграма послідовності системної операції скасувати_замовлення (UC5).
-' Коди пунктів контракту contract_uc5.txt — у примітках.
+' Exercise 1.4-2. Design sequence diagram of the system operation cancel_order (UC5).
+' Codes of the contract_uc5.txt items are in the notes.
 hide footbox
 
-participant ":КонтролерСкасування" as C <<control>>
-participant ":РепозиторійЗамовлень" as RZ <<repository>>
-participant ":РепозиторійКлієнтів" as RK <<repository>>
-participant "з:Замовлення" as Z
-participant "о:Оплата" as O
-participant "в:Відшкодування" as V
-participant "к:Клієнт" as K
+participant ":CancellationController" as C <<control>>
+participant ":OrderRepository" as RZ <<repository>>
+participant ":CustomerRepository" as RK <<repository>>
+participant "o:Order" as Z
+participant "p:Payment" as O
+participant "r:Reimbursement" as V
+participant "c:Customer" as K
 
-[-> C : скасувати_замовлення(клієнт_ід, номер, причина)
-C -> RZ : з := знайти(номер)
-note right : Р1
-C -> C : перевірити з.клієнт_ід = клієнт_ід
-note right : Р2
-C -> RK : к := знайти_клієнта(клієнт_ід)
-C -> Z : в := скасувати(причина)
+[-> C : cancel_order(customer_id, number, reason)
+C -> RZ : o := find(number)
+note right : R1
+C -> C : check o.customer_id = customer_id
+note right : R2
+C -> RK : c := find_customer(customer_id)
+C -> Z : r := cancel(reason)
 activate Z
-Z -> Z : перевірити статус ∈ {створено, оплачено}; причина непорожня
-note right : Р3, Р4 — до будь-яких змін
-opt статус = оплачено
-  Z -> O : в := відшкодувати(клієнт_ід)
+Z -> Z : check status ∈ {created, paid}; reason not empty
+note right : R3, R4 — before any changes
+opt status = paid
+  Z -> O : r := reimburse(customer_id)
   O -> V ** : create
-  note right : П2 (картка) / П3 (готівка)
+  note right : P2 (card) / P3 (cash)
 end
-Z -> Z : статус := скасовано; причина_скасування := причина
-note right : П1
-Z -> Z : курʼєр_ід := null
-note right : П4
+Z -> Z : status := cancelled; cancellation_reason := reason
+note right : P1
+Z -> Z : courier_id := null
+note right : P4
 deactivate Z
-opt в ≠ null
-  C -> V : застосувати(к)
-  V -> K : нарахувати_бонуси(бонуси)
-  note right : П3 (лише Компенсація)
+opt r ≠ null
+  C -> V : apply(c)
+  V -> K : add_bonuses(bonuses)
+  note right : P3 (Compensation only)
 end
-[<-- C : в
+[<-- C : r
 @enduml

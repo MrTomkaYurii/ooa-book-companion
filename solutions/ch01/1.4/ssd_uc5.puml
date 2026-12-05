@@ -1,22 +1,22 @@
 @startuml ssd_uc5
-' Завдання 1.4-1. Системна діаграма послідовності UC5 «Скасувати замовлення» (UML 2.5.1).
+' Exercise 1.4-1. System sequence diagram of UC5 "Cancel order" (UML 2.5.1).
 hide footbox
 
-actor Клієнт as K
-participant ":Система" as S
+actor Customer as K
+participant ":System" as S
 
-K -> S : переглянути_замовлення(клієнт_ід)
-S --> K : перелік замовлень зі статусами
-K -> S : скасувати_замовлення(\n  клієнт_ід, номер, причина)
-alt замовлення оплачено карткою
-  S --> K : підтвердження; повернення коштів на картку
-else замовлення оплачено готівкою (прогалина п. 1.2.3)
-  S --> K : підтвердження; нараховано компенсаційні бонуси
-else замовлення не оплачено
-  S --> K : підтвердження скасування
+K -> S : view_orders(customer_id)
+S --> K : list of orders with statuses
+K -> S : cancel_order(\n  customer_id, number, reason)
+alt order paid by card
+  S --> K : confirmation; refund to the card
+else order paid in cash (the gap of 1.2.3)
+  S --> K : confirmation; compensation bonuses credited
+else order not paid
+  S --> K : confirmation of cancellation
 end
 note over S
-  Контракт операції
-  скасувати_замовлення — contract_uc5.txt
+  Contract of the operation
+  cancel_order — contract_uc5.txt
 end note
 @enduml

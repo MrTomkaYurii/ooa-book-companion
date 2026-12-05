@@ -1,65 +1,65 @@
-1. Поняття моделі аналізу
-  Клієнт: проєкт +, код +
-      атрибути: імʼя; телефон; бонуси
-  Замовлення: проєкт +, код +
-      атрибути: номер; статус; причинаСкасування; /сума (операція)
-  ПозиціяЗамовлення: проєкт +, код +
-      атрибути: кількість; ціна
-  Товар: проєкт +, код +
-      атрибути: назва; ціна
-  Продавець: проєкт +, код +
-      атрибути: назва; мінімальнаСума
-  Курʼєр: проєкт −, код −  ↔ глосарій: Замовлення.курʼєр_ід [проєкт +, код +] (поняття іншого агрегата — за ідентифікатором)
-      атрибути: імʼя ↔ поза межами прецедента (глосарій: курʼєр не потрібен UC1/UC5 понад ідентифікатор)
-  Оплата: проєкт +, код +
-      атрибути: спосіб ↔ підкласи ОплатаКарткою, ОплатаГотівкою (глосарій: атрибут-перелік реалізовано узагальненням (GRASP Поліморфізм)); сума
-  ПоверненняКоштів: проєкт +, код +
-      атрибути: сума
-  Компенсація: проєкт +, код +
-      атрибути: бонуси
-  СтатусЗамовлення: проєкт +, код +
-  СпосібОплати: проєкт −, код −  ↔ глосарій: підкласи ОплатаКарткою, ОплатаГотівкою (перелік замінено підкласами Оплата)
-  Гроші: проєкт +, код +
-      атрибути: сума ↔ Гроші.копійки [проєкт +, код +] (глосарій: сума зберігається цілим числом копійок (точність, п. 1.3)); валюта
+1. Analysis model concepts
+  Customer: design +, code +
+      attributes: name; phone; bonuses
+  Order: design +, code +
+      attributes: number; status; cancellationReason; /total (operation)
+  OrderItem: design +, code +
+      attributes: qty; price
+  Product: design +, code +
+      attributes: name; price
+  Merchant: design +, code +
+      attributes: name; minOrder
+  Courier: design −, code −  ↔ glossary: Order.courier_id [design +, code +] (a concept of another aggregate — by identifier)
+      attributes: name ↔ outside the use case (glossary: UC1/UC5 need nothing of the courier beyond the identifier)
+  Payment: design +, code +
+      attributes: method ↔ subclasses CardPayment, CashPayment (glossary: the enumeration attribute is implemented by generalisation (GRASP Polymorphism)); amount
+  Refund: design +, code +
+      attributes: amount
+  Compensation: design +, code +
+      attributes: bonuses
+  OrderStatus: design +, code +
+  PaymentMethod: design −, code −  ↔ glossary: subclasses CardPayment, CashPayment (the enumeration is replaced by the subclasses of Payment)
+  Money: design +, code +
+      attributes: total ↔ Money.kopiykas [design +, code +] (glossary: the amount is stored as a whole number of kopiykas (precision, 1.3)); currency
 
-2. Асоціації моделі аналізу
-  Клієнт -- Замовлення «оформлює»:
-      за ідентифікатором Замовлення.клієнт_ід
-  Замовлення -- Продавець «розміщене в»:
-      за ідентифікатором Замовлення.продавець_ід
-  Замовлення *-- ПозиціяЗамовлення «містить»:
-      композиція у проєкті
-  ПозиціяЗамовлення -- Товар «стосується»:
-      за ідентифікатором ПозиціяЗамовлення.товар_ід
-  Продавець *-- Товар «пропонує»:
-      за ідентифікатором Товар.продавець_ід
-  Курʼєр -- Замовлення «доставляє»:
-      за ідентифікатором Замовлення.курʼєр_ід
-  Замовлення -- Оплата «оплачене»:
-      асоціація у проєкті
-  Оплата -- ПоверненняКоштів «повертається»:
-      не реалізовано в межах прецедента
-  Замовлення -- Компенсація «компенсоване»:
-      не реалізовано в межах прецедента
-  Клієнт -- Компенсація «отримує»:
-      за ідентифікатором Компенсація.клієнт_ід
+2. Analysis model associations
+  Customer -- Order «places»:
+      by identifier Order.customer_id
+  Order -- Merchant «placed at»:
+      by identifier Order.merchant_id
+  Order *-- OrderItem «contains»:
+      composition in the design
+  OrderItem -- Product «applies»:
+      by identifier OrderItem.product_id
+  Merchant *-- Product «offers»:
+      by identifier Product.merchant_id
+  Courier -- Order «delivers»:
+      by identifier Order.courier_id
+  Order -- Payment «paid by»:
+      association in the design
+  Payment -- Refund «refunded by»:
+      not realised within the use case
+  Order -- Compensation «compensated by»:
+      not realised within the use case
+  Customer -- Compensation «receives»:
+      by identifier Compensation.customer_id
 
-3. Проєктні класи без відповідника в аналізі (артефакти проєктування)
-  КонтролерОформлення «control» → код: КонтролерОформлення
-  КонтролерСкасування «control» → код: КонтролерСкасування
-  Каталог «repository» → код: Каталог
-  РепозиторійЗамовлень «repository» → код: РепозиторійЗамовлень
-  РепозиторійПродавців «repository» → код: РепозиторійПродавців
-  РепозиторійКлієнтів «repository» → код: РепозиторійКлієнтів
-  ОплатаКарткою «class» → код: ОплатаКарткою
-  ОплатаГотівкою «class» → код: ОплатаГотівкою
-  Відшкодування «interface» → код: Відшкодування
+3. Design classes with no analysis counterpart (design artefacts)
+  CheckoutController «control» → code: CheckoutController
+  CancellationController «control» → code: CancellationController
+  Catalog «repository» → code: Catalog
+  OrderRepository «repository» → code: OrderRepository
+  MerchantRepository «repository» → code: MerchantRepository
+  CustomerRepository «repository» → code: CustomerRepository
+  CardPayment «class» → code: CardPayment
+  CashPayment «class» → code: CashPayment
+  Reimbursement «interface» → code: Reimbursement
 
-4. Проєкт → код: операції й атрибути
-  Клас коду поза моделями: ПорушенняПередумови
+4. Design → code: operations and attributes
+  Code class outside the models: PreconditionViolation
 
-5. Глосарій відповідностей
-  рядків 5; застосовано 5; застарілих (ціль відсутня) 0
+5. Correspondence glossary
+  lines 5; applied 5; stale (target missing) 0
 
-Підсумок: понять аналізу 12 (у проєкті 10, у коді 10, ще 2 — за глосарієм);
-атрибутів аналізу 20 (простежено до коду 17, ще 3 — за глосарієм); розбіжностей проєкт→код 1; застарілих рядків глосарію 0
+Summary: analysis concepts 12 (in design 10, in code 10, 2 more by glossary);
+analysis attributes 20 (traced to code 17, 3 more by glossary); design→code differences 1; stale glossary lines 0
