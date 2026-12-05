@@ -6,7 +6,7 @@ Typical errors reported by studies of 2023–2026 for LLM-generated models (inve
 operations in an analysis model, missed links, wrong multiplicities, synonyms instead of terms) are introduced one at
 a time into the canonical model v2. For each mutant the structural check tools/check_domain_model.py (A1–A5,
 section 5.2) and the grounding check tools/model_grounding.py (G1–G3) are run; a mutant counts as detected if the
-number of findings grows compared with the reference. As in the book, the model and texts analysed are Ukrainian.
+number of findings grows compared with the reference.
 """
 import re
 import subprocess
@@ -14,11 +14,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
-SRC = ROOT / "chapters/ch02/code/frozen-uk/domain_v2.puml"
+SRC = ROOT / "chapters/ch02/code/p23/models/domain_v2.puml"
 OUT = Path(__file__).resolve().parent / "mutants"
-P43 = ROOT / "chapters/ch04/code/p43-uk"
+P43 = ROOT / "chapters/ch04/code/p43"
 TEXTS = [str(P43 / "requirements_v4.json"), str(P43 / "uc_specs_v2.md"), str(P43 / "stories_v2.feature"),
-         "--glossary", str(ROOT / "chapters/ch05/glossary_delivery_platform_uk.csv")]
+         "--glossary", str(ROOT / "chapters/ch05/glossary_delivery_platform.csv")]
 
 
 def add_member(t, cls, member):
@@ -27,21 +27,21 @@ def add_member(t, cls, member):
 
 MUT = [
     ("M1", "invented class",
-     lambda t: t.replace("@enduml", 'class ПрограмаЛояльності {\n  бали : Integer\n}\n'
-                         'Клієнт "1" -- "0..1" ПрограмаЛояльності : бере участь >\n@enduml')),
-    ("M2", "invented attribute Courier.rating", lambda t: add_member(t, "Курʼєр", "рейтинг : Real")),
-    ("M3", "foreign key customerId", lambda t: add_member(t, "Замовлення", "клієнтId : Integer")),
-    ("M4", "attribute with a class type", lambda t: add_member(t, "Замовлення", "клієнт : Клієнт")),
-    ("M5", "operation place()", lambda t: add_member(t, "Замовлення", "+оформити()")),
+     lambda t: t.replace("@enduml", 'class LoyaltyProgram {\n  points : Integer\n}\n'
+                         'Customer "1" -- "0..1" LoyaltyProgram : takes part >\n@enduml')),
+    ("M2", "invented attribute Courier.rating", lambda t: add_member(t, "Courier", "rating : Real")),
+    ("M3", "foreign key customerId", lambda t: add_member(t, "Order", "customerId : Integer")),
+    ("M4", "attribute with a class type", lambda t: add_member(t, "Order", "customer : Customer")),
+    ("M5", "operation place()", lambda t: add_member(t, "Order", "+place()")),
     ("M6", "missing association Order—Payment",
-     lambda t: t.replace('Замовлення "1" -- "0..*" Платіж : оплачується >\n', "")),
+     lambda t: t.replace('Order "1" -- "0..*" Payment : paid by >\n', "")),
     ("M7", "multiplicity of items 0..*",
-     lambda t: t.replace('Замовлення "1" *-- "1..*" ПозиціяЗамовлення', 'Замовлення "1" *-- "0..*" ПозиціяЗамовлення')),
+     lambda t: t.replace('Order "1" *-- "1..*" OrderItem', 'Order "1" *-- "0..*" OrderItem')),
     ("M8", "composite multiplicity 1..*",
-     lambda t: t.replace('Продавець "1" *-- "0..*" Товар', 'Продавець "1..*" *-- "0..*" Товар')),
+     lambda t: t.replace('Merchant "1" *-- "0..*" Product', 'Merchant "1..*" *-- "0..*" Product')),
     ("M9", "association without a name",
-     lambda t: t.replace('Доставка : доставляється >', 'Доставка')),
-    ("M10", "synonym Driver instead of Courier", lambda t: t.replace("Курʼєр", "Водій")),
+     lambda t: t.replace('Delivery : delivered by >', 'Delivery')),
+    ("M10", "synonym Driver instead of Courier", lambda t: t.replace("Courier", "Driver")),
 ]
 
 

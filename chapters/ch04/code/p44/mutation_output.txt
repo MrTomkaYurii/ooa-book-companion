@@ -1,11 +1,11 @@
 Reference domain_v2.puml: A1–A5 — 0; G1/G2/G3 — (0, 3, 4)
 mutant error                                      A  G1  G2  G3  detected by
-M1     invented class                             0   1   4   4  grounding
+M1     invented class                             0   1   3   4  grounding
 M2     invented attribute Courier.rating          0   0   4   4  grounding
-M3     foreign key customerId                     1   0   3   4  structure
+M3     foreign key customerId                     1   0   4   4  structure, grounding
 M4     attribute with a class type                1   0   3   4  structure
 M5     operation place()                          1   0   3   4  structure
-M6     missing association Order—Payment          0   0   3   5  missing link
+M6     missing association Order—Payment          0   0   3   6  missing link
 M7     multiplicity of items 0..*                 0   0   3   4  NO
 M8     composite multiplicity 1..*                1   0   3   4  structure
 M9     association without a name                 1   0   3   4  structure
