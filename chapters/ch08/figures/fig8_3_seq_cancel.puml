@@ -15,7 +15,7 @@ System -> CancellationController : cancelByOperator(order, reason)
 CancellationController -> Order : cancelByOperator(reason)\n<size:10>[set Order.status]</size>
 Order -> Delivery : releaseCourier()\n<size:10>[unlink Delivery.courier]</size>
 Order -> Order : totalValue()\n<size:10>[know Order.totalValue]</size>
-Order -> Payment : «create»(refund, total, time)\n<size:10>[create Payment]</size>\n<size:10>[set Payment.kind]</size>\n<size:10>[set Payment.total]</size>\n<size:10>[set Payment.time]</size>
+Order -> Payment : «create»(refund, amount, time)\n<size:10>[create Payment]</size>\n<size:10>[set Payment.kind]</size>\n<size:10>[set Payment.amount]</size>\n<size:10>[set Payment.time]</size>
 Order -> Order : addPayment(p)\n<size:10>[link Order.payments]</size>
 CancellationController -> PaymentGateway : refund(order)
 @enduml

@@ -25,7 +25,7 @@ Name;attribute:Product.name, attribute:Merchant.name
 Personal name;attribute:Customer.name, attribute:Courier.name
 Customer phone;attribute:Customer.phone
 Address;attribute:Merchant.address, attribute:Delivery.address
-Payment amount;attribute:Payment.total
+Payment amount;attribute:Payment.amount
 Payment time;attribute:Payment.time
 Payment method;attribute:Payment.method
 Planned time;attribute:Delivery.plannedTime

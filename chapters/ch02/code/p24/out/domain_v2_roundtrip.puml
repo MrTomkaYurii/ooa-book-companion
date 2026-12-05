@@ -26,7 +26,7 @@ class Merchant {
   minOrder : Money
 }
 class Payment {
-  total : Money
+  amount : Money
   time : DateTime
   method : PaymentMethod
 }
