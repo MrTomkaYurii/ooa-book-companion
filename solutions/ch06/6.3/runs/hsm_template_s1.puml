@@ -1,0 +1,115 @@
+@startuml order_states_v6
+' Version 6: hierarchical state machine with composite states for grouping common transitions
+' and handling guards based on Order.paymentMethod and OrderStatus
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+
+package "Order Status Machine" {
+  [OrderStatus] as status
+  enum OrderStatus: created, paid, preparing, ready, handedToCourier, delivered, cancelled
+}
+
+package "Payment Method" {
+  [PaymentMethod] as payment
+  enum PaymentMethod: card, cash, wallet
+}
+
+package "Order Lifecycle" {
+  [*] --> created
+  created --> paid : paymentConfirmed
+  created --> cancelled : cancel
+  created --> preparing : merchantAccepted [paymentMethod = cash]
+  created --> cancelled : after(15 min) [paymentMethod <> cash]
+  paid --> preparing : merchantAccepted
+  paid --> cancelled : cancel / refundMoney
+  preparing --> ready : merchantMarkedReady
+  preparing --> cancelled : cancel / compensateMerchant; releaseCourier
+  ready --> handedToCourier : courierPickedUp
+  ready --> cancelled : cancel / compensateMerchant; releaseCourier
+  handedToCourier --> delivered : confirmDelivery [paymentMethod = cash] / recordCashPayment
+  handedToCourier --> delivered : confirmDelivery [paymentMethod <> cash]
+  delivered --> [*]
+  cancelled --> [*]
+
+  state "Payment Method" {
+    [*] --> card
+    [*] --> cash
+    [*] --> wallet
+  }
+
+  state "Order Status" {
+    [*] --> created
+    created --> paid : paymentConfirmed
+    created --> cancelled : cancel
+    created --> preparing : merchantAccepted [paymentMethod = cash]
+    created --> cancelled : after(15 min) [paymentMethod <> cash]
+    paid --> preparing : merchantAccepted
+    paid --> cancelled : cancel / refundMoney
+    preparing --> ready : merchantMarkedReady
+    preparing --> cancelled : cancel / compensateMerchant; releaseCourier
+    ready --> handedToCourier : courierPickedUp
+    ready --> cancelled : cancel / compensateMerchant; releaseCourier
+    handedToCourier --> delivered : confirmDelivery [paymentMethod = cash] / recordCashPayment
+    handedToCourier --> delivered : confirmDelivery [paymentMethod <> cash]
+    delivered --> [*]
+    cancelled --> [*]
+  }
+
+  state "Order" as order {
+    [*] --> created
+    created --> paid : paymentConfirmed
+    created --> cancelled : cancel
+    created --> preparing : merchantAccepted [paymentMethod = cash]
+    created --> cancelled : after(15 min) [paymentMethod <> cash]
+    paid --> preparing : merchantAccepted
+    paid --> cancelled : cancel / refundMoney
+    preparing --> ready : merchantMarkedReady
+    preparing --> cancelled : cancel / compensateMerchant; releaseCourier
+    ready --> handedToCourier : courierPickedUp
+    ready --> cancelled : cancel / compensateMerchant; releaseCourier
+    handedToCourier --> delivered : confirmDelivery [paymentMethod = cash] / recordCashPayment
+    handedToCourier --> delivered : confirmDelivery [paymentMethod <> cash]
+    delivered --> [*]
+    cancelled --> [*]
+  }
+
+  state "Cash Payment" {
+    [*] --> paid
+    paid --> preparing : merchantAccepted
+    preparing --> ready : merchantMarkedReady
+    ready --> handedToCourier : courierPickedUp
+    handedToCourier --> delivered : confirmDelivery / recordCashPayment
+  }
+
+  state "Non-Cash Payment" {
+    [*] --> paid
+    paid --> preparing : merchantAccepted
+    preparing --> ready : merchantMarkedReady
+    ready --> handedToCourier : courierPickedUp
+    handedToCourier --> delivered : confirmDelivery
+  }
+
+  state "Order" {
+    [*] --> created
+    created --> paid : paymentConfirmed
+    created --> cancelled : cancel
+    created --> preparing : merchantAccepted [paymentMethod = cash]
+    created --> cancelled : after(15 min) [paymentMethod <> cash]
+    paid --> preparing : merchantAccepted
+    paid --> cancelled : cancel / refundMoney
+    preparing --> ready : merchantMarkedReady
+    preparing --> cancelled : cancel / compensateMerchant; releaseCourier
+    ready --> handedToCourier : courierPickedUp
+    ready --> cancelled : cancel / compensateMerchant; releaseCourier
+    handedToCourier --> delivered : confirmDelivery [paymentMethod = cash] / recordCashPayment
+    handedToCourier --> delivered : confirmDelivery [paymentMethod <> cash]
+    delivered --> [*]
+    cancelled --> [*]
+  }
+
+  order --> CashPayment [paymentMethod = cash]
+  order --> NonCashPayment [paymentMethod <> cash]
+}
+@enduml

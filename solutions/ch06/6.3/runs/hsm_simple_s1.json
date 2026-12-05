@@ -1,0 +1,19 @@
+{
+ "model": "qwen3:14b",
+ "options": {
+  "temperature": 0.4,
+  "seed": 1,
+  "num_predict": 6000,
+  "num_ctx": 16384
+ },
+ "messages": [
+  {
+   "role": "user",
+   "content": "Restructure this flat state machine into a hierarchical one. Answer with PlantUML in a single ``` block.\n\n@startuml order_states_v5\n' Version 5 (section 5.4): cash payment (guards on Order.paymentMethod, SR-26, SR-27),\n' release of the assigned courier on cancellation in \"preparing\" and \"ready\" (SR-28).\nskinparam monochrome true\nskinparam shadowing false\nskinparam defaultFontName \"Arial\"\nskinparam defaultFontSize 13\n\nstate created : entry / reserveProducts\nstate paid : entry / notifyMerchant\nstate preparing : exit / releaseKitchen\nstate preparing : entry / assignCourier\nstate preparing : defer / courierPickedUp\nstate handedToCourier : entry / notifyCustomer\nstate cancelled : entry / releaseReservation\n\n[*] --> created : place\ncreated --> paid : paymentConfirmed\ncreated --> cancelled : cancel\ncreated --> preparing : merchantAccepted [paymentMethod = cash]\ncreated --> cancelled : after(15 min) [paymentMethod <> cash]\npaid --> preparing : merchantAccepted\npaid --> cancelled : cancel / refundMoney\npreparing --> ready : merchantMarkedReady\npreparing --> cancelled : cancel / compensateMerchant; releaseCourier\nready --> handedToCourier : courierPickedUp\nready --> cancelled : cancel / compensateMerchant; releaseCourier\nhandedToCourier --> delivered : confirmDelivery [paymentMethod = cash] / recordCashPayment\nhandedToCourier --> delivered : confirmDelivery [paymentMethod <> cash]\ndelivered --> [*]\ncancelled --> [*]\n@enduml\n"
+  }
+ ],
+ "content": "```plantuml\n@startuml order_states_v6\n' Version 6: Hierarchical state machine based on order_states_v5\nskinparam monochrome true\nskinparam shadowing false\nskinparam defaultFontName \"Arial\"\nskinparam defaultFontSize 13\n\npackage \"Order State Machine\" {\n  state Order {\n    [*] --> created : place\n    created --> paid : paymentConfirmed\n    created --> cancelled : cancel\n    created --> preparing : merchantAccepted [paymentMethod = cash]\n    created --> cancelled : after(15 min) [paymentMethod <> cash]\n    paid --> preparing : merchantAccepted\n    paid --> cancelled : cancel / refundMoney\n    preparing --> ready : merchantMarkedReady\n    preparing --> cancelled : cancel / compensateMerchant; releaseCourier\n    ready --> handedToCourier : courierPickedUp\n    ready --> cancelled : cancel / compensateMerchant; releaseCourier\n    handedToCourier --> delivered : confirmDelivery [paymentMethod = cash] / recordCashPayment\n    handedToCourier --> delivered : confirmDelivery [paymentMethod <> cash]\n    delivered --> [*]\n    cancelled --> [*]\n\n    state created : entry / reserveProducts\n    state paid : entry / notifyMerchant\n    state preparing : exit / releaseKitchen\n    state preparing : entry / assignCourier\n    state preparing : defer / courierPickedUp\n    state handedToCourier : entry / notifyCustomer\n    state cancelled : entry / releaseReservation\n  }\n}\n@enduml\n```",
+ "done_reason": "stop",
+ "eval_count": 306,
+ "seconds": 13.6
+}

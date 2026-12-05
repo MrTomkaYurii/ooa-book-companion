@@ -1,135 +1,151 @@
-== простий, прогін 1 (934 токенів, stop): помилок 7, попереджень 0; розбіжностей з v5 1 з 9
-      [СА0] рядок 13 помилка: нерозпізнаний рядок: «package "Замовлення" {»
-      [СА0] рядок 14 помилка: нерозпізнаний рядок: «state "Створено" as створено : entry / зарезервуватиТовари»
-      [СА0] рядок 15 помилка: нерозпізнаний рядок: «state "Оплачене" as оплачено : entry / повідомитиПродавця»
-      [СА0] рядок 16 помилка: нерозпізнаний рядок: «state "Готується" as готується : entry / призначитиКурʼєра, exit / звільнитиКухню, defer / курʼєрЗабрав»
-      [СА0] рядок 18 помилка: нерозпізнаний рядок: «state "Передано кур'єру" as переданоКурʼєру : entry / повідомитиКлієнта»
-      [СА0] рядок 19 помилка: нерозпізнаний рядок: «state "Скасовано" as скасовано : entry / зняттяРезерву»
-      [СА0] рядок 37 помилка: нерозпізнаний рядок: «}»
+[llm] hsm_simple_s1: 306 tokens, 13.6 s
+== simple, run 1 (306 tokens, stop): errors 11, warnings 0; execution failed
+      [SM0] line 8 error: unrecognised line: "package "Order State Machine" {"
+      [SM0] line 34 error: unrecognised line: "}"
+      [SM1] line 9 error: region top: no initial pseudostate — default entry into the region is undefined
+      [SM2] line 9 error: state "Order" is unreachable from the initial state
+      [SM2] line 10 error: state "created" is unreachable from the initial state
+      [SM2] line 11 error: state "paid" is unreachable from the initial state
+      [SM2] line 12 error: state "cancelled" is unreachable from the initial state
+      [SM2] line 13 error: state "preparing" is unreachable from the initial state
+      [SM2] line 17 error: state "ready" is unreachable from the initial state
+      [SM2] line 19 error: state "handedToCourier" is unreachable from the initial state
+      [SM2] line 21 error: state "delivered" is unreachable from the initial state
       
-      Підсумок: помилок 7, попереджень 0; СА0 — 7
-      ш6_відкладення.json: Курʼєр прибув раніше, ніж замовлення готове (UC7 1а) — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → переданоКурʼєру → доставлено
-      складених станів 0, роздільників регіонів 0, умов oclIsInState 0
-      після нормалізації запису (без «package», дії в окремих рядках): помилок 0, попереджень 0; розбіжностей з v5 0 з 9
-         Підсумок: помилок 0, попереджень 0; зауважень немає
-== простий, прогін 2 (838 токенів, stop): помилок 14, попереджень 0; розбіжностей з v5 6 з 9
-      [СА0] рядок 5 помилка: нерозпізнаний рядок: «package "Замовлення" {»
-      [СА0] рядок 6 помилка: нерозпізнаний рядок: «state "Створено" as створено : entry / зарезервуватиТовари»
-      [СА0] рядок 7 помилка: нерозпізнаний рядок: «state "Оплачене" as оплачено : entry / повідомитиПродавця»
-      [СА0] рядок 8 помилка: нерозпізнаний рядок: «state "Готується" as готується : entry / призначитиКурʼєра, exit / звільнитиКухню, defer / курʼєрЗабрав»
-      [СА0] рядок 10 помилка: нерозпізнаний рядок: «state "Передано кур'єру" as переданоКурʼєру : entry / повідомитиКлієнта»
-      [СА0] рядок 11 помилка: нерозпізнаний рядок: «state "Скасовано" as скасовано : entry / зняттяРезерву»
-      [СА0] рядок 29 помилка: нерозпізнаний рядок: «}»
-      [СА1] рядок 33 помилка: регіон готується.1: немає початкового псевдостану — вхід у регіон за замовчуванням не визначений
-      [СА1] рядок 39 помилка: регіон переданоКурʼєру.1: немає початкового псевдостану — вхід у регіон за замовчуванням не визначений
-      [СА2] рядок 33 помилка: стан «готується_ієр» недосяжний з початкового стану
-      [СА2] рядок 34 помилка: стан «готово_ієр» недосяжний з початкового стану
-      [СА2] рядок 35 помилка: стан «скасовано_ієр» недосяжний з початкового стану
-      ш1_картка.json: Основний потік, оплата карткою — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → готово → переданоКурʼєру → доставлено
-      ш2_готівка.json: Оплата готівкою — РОЗБІЖНІСТЬ | A: створено → готується → готово → переданоКурʼєру → доставлено
-      ш5_скасОператор.json: Скасування під час приготування (UC5 2б) — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → скасовано
-      ш6_відкладення.json: Курʼєр прибув раніше, ніж замовлення готове (UC7 1а) — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → переданоКурʼєру → доставлено
-      ш7_безКурʼєра.json: Замовлення готове, курʼєра не призначено, «курʼєр» намагається забрати — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → готово → переданоКурʼєру
-      ш9_відмоваКурʼєра.json: Курʼєр відхиляє призначення, повторний пошук (UC3 4а, 2а) — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → готово → переданоКурʼєру
-      складених станів 2, роздільників регіонів 0, умов oclIsInState 0
-      після нормалізації запису (без «package», дії в окремих рядках): помилок 7, попереджень 0; розбіжностей з v5 6 з 9
-         [СА1] рядок 33 помилка: регіон готується.1: немає початкового псевдостану — вхід у регіон за замовчуванням не визначений
-         [СА1] рядок 39 помилка: регіон переданоКурʼєру.1: немає початкового псевдостану — вхід у регіон за замовчуванням не визначений
-         [СА2] рядок 33 помилка: стан «готується_ієр» недосяжний з початкового стану
-         [СА2] рядок 34 помилка: стан «готово_ієр» недосяжний з початкового стану
-         [СА2] рядок 35 помилка: стан «скасовано_ієр» недосяжний з початкового стану
-         [СА2] рядок 39 помилка: стан «переданоКурʼєру_ієр» недосяжний з початкового стану
-         [СА2] рядок 40 помилка: стан «доставлено_ієр» недосяжний з початкового стану
+      composite states 1, region separators 0, oclIsInState guards 0
+      after normalising the notation (no "package", actions on separate lines): errors 9, warnings 0; execution failed
+         [SM1] line 8 error: region top: no initial pseudostate — default entry into the region is undefined
+         [SM2] line 8 error: state "Order" is unreachable from the initial state
+         [SM2] line 9 error: state "created" is unreachable from the initial state
+         [SM2] line 10 error: state "paid" is unreachable from the initial state
+         [SM2] line 11 error: state "cancelled" is unreachable from the initial state
+         [SM2] line 12 error: state "preparing" is unreachable from the initial state
+         [SM2] line 16 error: state "ready" is unreachable from the initial state
+         [SM2] line 18 error: state "handedToCourier" is unreachable from the initial state
+[llm] hsm_simple_s2: 373 tokens, 16.0 s
+== simple, run 2 (373 tokens, stop): errors 9, warnings 0; divergences from v5 9 of 9
+      [SM0] line 9 error: unrecognised line: "package "Order States" {"
+      [SM0] line 22 error: unrecognised line: "}"
+      [SM0] line 24 error: unrecognised line: "package "Order Processing" {"
+      [SM0] line 32 error: unrecognised line: "state preparing --> ready : merchantMarkedReady"
+      [SM0] line 39 error: unrecognised line: "}"
+      [SM2] line 28 error: state "ready" is unreachable from the initial state
+      [SM2] line 29 error: state "handedToCourier" is unreachable from the initial state
+      [SM2] line 30 error: state "delivered" is unreachable from the initial state
+      [SM8] line 0 error: contract markReady allows "merchantMarkedReady" in state "preparing", but the state machine discards it
+      
+      Summary: errors 9, warnings 0; SM0 — 5, SM2 — 3, SM8 — 1
+      w1_card.json: Main flow, card payment — DIVERGENCE | A: created → paid → preparing → ready → handedToCourier → delivered
+      w2_cash.json: Cash payment — DIVERGENCE | A: created → preparing → ready → handedToCourier → delivered
+      w3_timeout.json: Time-out of the online payment (UC2 *a) — DIVERGENCE | A: created → cancelled
+      w4_customerCancel.json: Cancellation by the customer after payment (UC5) — DIVERGENCE | A: created → paid → cancelled
+      w5_operatorCancel.json: Cancellation while cooking (UC5 2b) — DIVERGENCE | A: created → paid → preparing → cancelled
+      w6_deferral.json: The courier arrived before the order was ready (UC7 1a) — DIVERGENCE | A: created → paid → preparing → handedToCourier → delivered
+      w7_noCourier.json: The order is ready, no courier assigned, a "courier" tries to pick it up — DIVERGENCE | A: created → paid → preparing → ready → handedToCourier
+      w8_unpaidAccepted.json: The merchant accepts an unpaid online order — DIVERGENCE | A: created → cancelled
+      w9_courierDecline.json: The courier declines the assignment, a repeated search (UC3 4a, 2a) — DIVERGENCE | A: created → paid → preparing → ready → handedToCourier
+      composite states 0, region separators 0, oclIsInState guards 0
+      after normalising the notation (no "package", actions on separate lines): errors 5, warnings 0; divergences from v5 9 of 9
+         [SM0] line 29 error: unrecognised line: "state preparing --> ready : merchantMarkedReady"
+         [SM2] line 25 error: state "ready" is unreachable from the initial state
+         [SM2] line 26 error: state "handedToCourier" is unreachable from the initial state
+         [SM2] line 27 error: state "delivered" is unreachable from the initial state
+         [SM8] line 0 error: contract markReady allows "merchantMarkedReady" in state "preparing", but the state machine discards it
          
-== простий, прогін 3 (934 токенів, stop): помилок 7, попереджень 0; розбіжностей з v5 1 з 9
-      [СА0] рядок 12 помилка: нерозпізнаний рядок: «package "Замовлення" {»
-      [СА0] рядок 13 помилка: нерозпізнаний рядок: «state "Створено" as створено : entry / зарезервуватиТовари»
-      [СА0] рядок 14 помилка: нерозпізнаний рядок: «state "Оплачене" as оплачено : entry / повідомитиПродавця»
-      [СА0] рядок 15 помилка: нерозпізнаний рядок: «state "Готується" as готується : entry / призначитиКурʼєра; exit / звільнитиКухню; defer / курʼєрЗабрав»
-      [СА0] рядок 17 помилка: нерозпізнаний рядок: «state "Передано кур'єру" as переданоКурʼєру : entry / повідомитиКлієнта»
-      [СА0] рядок 18 помилка: нерозпізнаний рядок: «state "Скасовано" as скасовано : entry / зняттяРезерву»
-      [СА0] рядок 36 помилка: нерозпізнаний рядок: «}»
+         Summary: errors 5, warnings 0; SM0 — 1, SM2 — 3, SM8 — 1
+[llm] hsm_simple_s3: 306 tokens, 13.5 s
+== simple, run 3 (306 tokens, stop): errors 11, warnings 0; execution failed
+      [SM0] line 8 error: unrecognised line: "package "Order State Machine" {"
+      [SM0] line 34 error: unrecognised line: "}"
+      [SM1] line 9 error: region top: no initial pseudostate — default entry into the region is undefined
+      [SM2] line 9 error: state "Order" is unreachable from the initial state
+      [SM2] line 10 error: state "created" is unreachable from the initial state
+      [SM2] line 11 error: state "paid" is unreachable from the initial state
+      [SM2] line 12 error: state "cancelled" is unreachable from the initial state
+      [SM2] line 13 error: state "preparing" is unreachable from the initial state
+      [SM2] line 17 error: state "ready" is unreachable from the initial state
+      [SM2] line 19 error: state "handedToCourier" is unreachable from the initial state
+      [SM2] line 21 error: state "delivered" is unreachable from the initial state
       
-      Підсумок: помилок 7, попереджень 0; СА0 — 7
-      ш6_відкладення.json: Курʼєр прибув раніше, ніж замовлення готове (UC7 1а) — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → переданоКурʼєру → доставлено
-      складених станів 0, роздільників регіонів 0, умов oclIsInState 0
-      після нормалізації запису (без «package», дії в окремих рядках): помилок 0, попереджень 0; розбіжностей з v5 0 з 9
-         Підсумок: помилок 0, попереджень 0; зауважень немає
-== шаблон, прогін 1 (2882 токенів, stop): помилок 19, попереджень 1; розбіжностей з v5 9 з 9
-      [СА0] рядок 14 помилка: нерозпізнаний рядок: «region СтатусЗамовлення»
-      [СА0] рядок 30 помилка: нерозпізнаний рядок: «end region»
-      [СА0] рядок 33 помилка: нерозпізнаний рядок: «region Кур'єр»
-      [СА0] рядок 38 помилка: нерозпізнаний рядок: «end region»
-      [СА0] рядок 44 помилка: нерозпізнаний рядок: «state Кур'єр {»
-      [СА0] рядок 46 помилка: нерозпізнаний рядок: «}»
-      [СА0] рядок 50 помилка: нерозпізнаний рядок: «when (oclIsInState(Кур'єр, зайнятий)) : призначитиКурʼєра»
-      [СА0] рядок 53 помилка: нерозпізнаний рядок: «when (oclIsInState(Кур'єр, вільний)) : звільнитиКухню»
-      [СА0] рядок 56 помилка: нерозпізнаний рядок: «when (oclIsInState(Кур'єр, зайнятий)) : defer / курʼєрЗабрав»
-      [СА2] рядок 16 помилка: стан «оплачено» недосяжний з початкового стану
-      [СА2] рядок 17 помилка: стан «скасовано» недосяжний з початкового стану
-      [СА2] рядок 18 помилка: стан «готується» недосяжний з початкового стану
-      ш1_картка.json: Основний потік, оплата карткою — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → готово → переданоКурʼєру → доставлено
-      ш2_готівка.json: Оплата готівкою — РОЗБІЖНІСТЬ | A: створено → готується → готово → переданоКурʼєру → доставлено
-      ш3_таймаут.json: Тайм-аут онлайн-оплати (UC2 *а) — РОЗБІЖНІСТЬ | A: створено → скасовано
-      ш4_скасКлієнт.json: Скасування клієнтом після оплати (UC5) — РОЗБІЖНІСТЬ | A: створено → оплачено → скасовано
-      ш5_скасОператор.json: Скасування під час приготування (UC5 2б) — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → скасовано
-      ш6_відкладення.json: Курʼєр прибув раніше, ніж замовлення готове (UC7 1а) — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → переданоКурʼєру → доставлено
-      ш7_безКурʼєра.json: Замовлення готове, курʼєра не призначено, «курʼєр» намагається забрати — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → готово → переданоКурʼєру
-      ш8_неоплаченеПрийняте.json: Продавець приймає неоплачене онлайн-замовлення — РОЗБІЖНІСТЬ | A: створено → скасовано
-      ш9_відмоваКурʼєра.json: Курʼєр відхиляє призначення, повторний пошук (UC3 4а, 2а) — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → готово → переданоКурʼєру
-      складених станів 5, роздільників регіонів 0, умов oclIsInState 4
-== шаблон, прогін 2 (3408 токенів, stop): помилок 35, попереджень 0; розбіжностей з v5 9 з 9
-      [СА0] рядок 13 помилка: нерозпізнаний рядок: «package "Замовлення" {»
-      [СА0] рядок 14 помилка: нерозпізнаний рядок: «state "Створено" : entry / зарезервуватиТовари»
-      [СА0] рядок 15 помилка: нерозпізнаний рядок: «state "Оплачене" : entry / повідомитиПродавця»
-      [СА0] рядок 16 помилка: нерозпізнаний рядок: «state "Готується" : entry / призначитиКурʼєра; exit / звільнитиКухню; defer / курʼєрЗабрав»
-      [СА0] рядок 17 помилка: нерозпізнаний рядок: «state "Готово" : exit / звільнитиКурʼєра»
-      [СА0] рядок 18 помилка: нерозпізнаний рядок: «state "Передано курʼєру" : entry / повідомитиКлієнта»
-      [СА0] рядок 19 помилка: нерозпізнаний рядок: «state "Скасовано" : entry / зняттяРезерву»
-      [СА0] рядок 20 помилка: нерозпізнаний рядок: «state "Доставлено" : entry / зафіксуватиОплатуГотівкою»
-      [СА0] рядок 31 помилка: нерозпізнаний рядок: «Готово --> Передано курʼєру : курʼєрЗабрав»
-      [СА0] рядок 33 помилка: нерозпізнаний рядок: «Передано курʼєру --> Доставлено : підтвердитиДоставку [спосібОплати = готівка]»
-      [СА0] рядок 34 помилка: нерозпізнаний рядок: «Передано курʼєру --> Доставлено : підтвердитиДоставку [спосібОплати <> готівка]»
-      [СА0] рядок 37 помилка: нерозпізнаний рядок: «}»
-      ш1_картка.json: Основний потік, оплата карткою — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → готово → переданоКурʼєру → доставлено
-      ш2_готівка.json: Оплата готівкою — РОЗБІЖНІСТЬ | A: створено → готується → готово → переданоКурʼєру → доставлено
-      ш3_таймаут.json: Тайм-аут онлайн-оплати (UC2 *а) — РОЗБІЖНІСТЬ | A: створено → скасовано
-      ш4_скасКлієнт.json: Скасування клієнтом після оплати (UC5) — РОЗБІЖНІСТЬ | A: створено → оплачено → скасовано
-      ш5_скасОператор.json: Скасування під час приготування (UC5 2б) — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → скасовано
-      ш6_відкладення.json: Курʼєр прибув раніше, ніж замовлення готове (UC7 1а) — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → переданоКурʼєру → доставлено
-      ш7_безКурʼєра.json: Замовлення готове, курʼєра не призначено, «курʼєр» намагається забрати — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → готово → переданоКурʼєру
-      ш8_неоплаченеПрийняте.json: Продавець приймає неоплачене онлайн-замовлення — РОЗБІЖНІСТЬ | A: створено → скасовано
-      ш9_відмоваКурʼєра.json: Курʼєр відхиляє призначення, повторний пошук (UC3 4а, 2а) — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → готово → переданоКурʼєру
-      складених станів 0, роздільників регіонів 0, умов oclIsInState 3
-      після нормалізації запису (без «package», дії в окремих рядках): помилок 31, попереджень 0; розбіжностей з v5 9 з 9
-         [СА0] рядок 13 помилка: нерозпізнаний рядок: «state "Створено" : entry / зарезервуватиТовари»
-         [СА0] рядок 14 помилка: нерозпізнаний рядок: «state "Оплачене" : entry / повідомитиПродавця»
-         [СА0] рядок 15 помилка: нерозпізнаний рядок: «state "Готується" : entry / призначитиКурʼєра; exit / звільнитиКухню; defer / курʼєрЗабрав»
-         [СА0] рядок 16 помилка: нерозпізнаний рядок: «state "Готово" : exit / звільнитиКурʼєра»
-         [СА0] рядок 17 помилка: нерозпізнаний рядок: «state "Передано курʼєру" : entry / повідомитиКлієнта»
-         [СА0] рядок 18 помилка: нерозпізнаний рядок: «state "Скасовано" : entry / зняттяРезерву»
-         [СА0] рядок 19 помилка: нерозпізнаний рядок: «state "Доставлено" : entry / зафіксуватиОплатуГотівкою»
-         [СА0] рядок 30 помилка: нерозпізнаний рядок: «Готово --> Передано курʼєру : курʼєрЗабрав»
-== шаблон, прогін 3 (2794 токенів, stop): помилок 14, попереджень 1; розбіжностей з v5 9 з 9
-      [СА0] рядок 12 помилка: нерозпізнаний рядок: «region Основний»
-      [СА0] рядок 17 помилка: нерозпізнаний рядок: «state готово : entry /»
-      [СА0] рядок 36 помилка: нерозпізнаний рядок: «end region»
-      [СА0] рядок 38 помилка: нерозпізнаний рядок: «region Курʼєр»
-      [СА0] рядок 47 помилка: нерозпізнаний рядок: «end region»
-      [СА2] рядок 13 помилка: стан «створено» недосяжний з початкового стану
-      [СА2] рядок 15 помилка: стан «оплачено» недосяжний з початкового стану
-      [СА2] рядок 16 помилка: стан «готується» недосяжний з початкового стану
-      [СА2] рядок 18 помилка: стан «переданоКурʼєру» недосяжний з початкового стану
-      [СА2] рядок 19 помилка: стан «скасовано» недосяжний з початкового стану
-      [СА2] рядок 20 помилка: стан «доставлено» недосяжний з початкового стану
-      [СА2] рядок 28 помилка: стан «готово» недосяжний з початкового стану
-      ш1_картка.json: Основний потік, оплата карткою — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → готово → переданоКурʼєру → доставлено
-      ш2_готівка.json: Оплата готівкою — РОЗБІЖНІСТЬ | A: створено → готується → готово → переданоКурʼєру → доставлено
-      ш3_таймаут.json: Тайм-аут онлайн-оплати (UC2 *а) — РОЗБІЖНІСТЬ | A: створено → скасовано
-      ш4_скасКлієнт.json: Скасування клієнтом після оплати (UC5) — РОЗБІЖНІСТЬ | A: створено → оплачено → скасовано
-      ш5_скасОператор.json: Скасування під час приготування (UC5 2б) — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → скасовано
-      ш6_відкладення.json: Курʼєр прибув раніше, ніж замовлення готове (UC7 1а) — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → переданоКурʼєру → доставлено
-      ш7_безКурʼєра.json: Замовлення готове, курʼєра не призначено, «курʼєр» намагається забрати — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → готово → переданоКурʼєру
-      ш8_неоплаченеПрийняте.json: Продавець приймає неоплачене онлайн-замовлення — РОЗБІЖНІСТЬ | A: створено → скасовано
-      ш9_відмоваКурʼєра.json: Курʼєр відхиляє призначення, повторний пошук (UC3 4а, 2а) — РОЗБІЖНІСТЬ | A: створено → оплачено → готується → готово → переданоКурʼєру
-      складених станів 0, роздільників регіонів 0, умов oclIsInState 3
+      composite states 1, region separators 0, oclIsInState guards 0
+      after normalising the notation (no "package", actions on separate lines): errors 9, warnings 0; execution failed
+         [SM1] line 8 error: region top: no initial pseudostate — default entry into the region is undefined
+         [SM2] line 8 error: state "Order" is unreachable from the initial state
+         [SM2] line 9 error: state "created" is unreachable from the initial state
+         [SM2] line 10 error: state "paid" is unreachable from the initial state
+         [SM2] line 11 error: state "cancelled" is unreachable from the initial state
+         [SM2] line 12 error: state "preparing" is unreachable from the initial state
+         [SM2] line 16 error: state "ready" is unreachable from the initial state
+         [SM2] line 18 error: state "handedToCourier" is unreachable from the initial state
+[llm] hsm_template_s1: 2437 tokens, 104.2 s
+== template, run 1 (2437 tokens, stop): errors 153, warnings 3; divergences from v5 1 of 9
+      [SM0] line 9 error: unrecognised line: "package "Order Status Machine" {"
+      [SM0] line 10 error: unrecognised line: "[OrderStatus] as status"
+      [SM0] line 11 error: unrecognised line: "enum OrderStatus: created, paid, preparing, ready, handedToCourier, delivered, cancelled"
+      [SM0] line 12 error: unrecognised line: "}"
+      [SM0] line 14 error: unrecognised line: "package "Payment Method" {"
+      [SM0] line 15 error: unrecognised line: "[PaymentMethod] as payment"
+      [SM0] line 16 error: unrecognised line: "enum PaymentMethod: card, cash, wallet"
+      [SM0] line 17 error: unrecognised line: "}"
+      [SM0] line 19 error: unrecognised line: "package "Order Lifecycle" {"
+      [SM0] line 36 error: unrecognised line: "state "Payment Method" {"
+      [SM0] line 40 error: unrecognised line: "}"
+      [SM0] line 42 error: unrecognised line: "state "Order Status" {"
+      w6_deferral.json: The courier arrived before the order was ready (UC7 1a) — DIVERGENCE | A: created → paid → preparing → handedToCourier → delivered
+      composite states 6, region separators 0, oclIsInState guards 0
+      after normalising the notation (no "package", actions on separate lines): errors 147, warnings 3; divergences from v5 1 of 9
+         [SM0] line 9 error: unrecognised line: "[OrderStatus] as status"
+         [SM0] line 10 error: unrecognised line: "enum OrderStatus: created, paid, preparing, ready, handedToCourier, delivered, cancelled"
+         [SM0] line 12 error: unrecognised line: "[PaymentMethod] as payment"
+         [SM0] line 13 error: unrecognised line: "enum PaymentMethod: card, cash, wallet"
+         [SM0] line 31 error: unrecognised line: "state "Payment Method" {"
+         [SM0] line 35 error: unrecognised line: "}"
+         [SM0] line 37 error: unrecognised line: "state "Order Status" {"
+         [SM0] line 53 error: unrecognised line: "}"
+[llm] hsm_template_s2: 1934 tokens, 81.4 s
+== template, run 2 (1934 tokens, stop): errors 11, warnings 0; divergences from v5 7 of 9
+      [SM0] line 10 error: unrecognised line: "region OrderStatusRegion"
+      [SM0] line 26 error: unrecognised line: "end region"
+      [SM0] line 30 error: unrecognised line: "entry / assignCourier"
+      [SM0] line 31 error: unrecognised line: "exit / releaseKitchen"
+      [SM0] line 32 error: unrecognised line: "defer / courierPickedUp"
+      [SM0] line 37 error: unrecognised line: "entry / notifyCustomer"
+      [SM0] line 42 error: unrecognised line: "entry / releaseReservation"
+      [SM0] line 47 error: unrecognised line: "entry / notifyCustomer"
+      [SM0] line 52 error: unrecognised line: "exit / completeOrder"
+      [SM0] line 57 error: unrecognised line: "entry / notifyMerchant"
+      [SM0] line 62 error: unrecognised line: "entry / reserveProducts"
+      
+      w1_card.json: Main flow, card payment — DIVERGENCE | A: created → paid → preparing → ready → handedToCourier → delivered
+      w2_cash.json: Cash payment — DIVERGENCE | A: created → preparing → ready → handedToCourier → delivered
+      w4_customerCancel.json: Cancellation by the customer after payment (UC5) — DIVERGENCE | A: created → paid → cancelled
+      w5_operatorCancel.json: Cancellation while cooking (UC5 2b) — DIVERGENCE | A: created → paid → preparing → cancelled
+      w6_deferral.json: The courier arrived before the order was ready (UC7 1a) — DIVERGENCE | A: created → paid → preparing → handedToCourier → delivered
+      w7_noCourier.json: The order is ready, no courier assigned, a "courier" tries to pick it up — DIVERGENCE | A: created → paid → preparing → ready → handedToCourier
+      w9_courierDecline.json: The courier declines the assignment, a repeated search (UC3 4a, 2a) — DIVERGENCE | A: created → paid → preparing → ready → handedToCourier
+      composite states 7, region separators 0, oclIsInState guards 0
+[llm] hsm_template_s3: 2330 tokens, 99.2 s
+== template, run 3 (2330 tokens, stop): errors 26, warnings 0; divergences from v5 1 of 9
+      [SM0] line 10 error: unrecognised line: "package "Order Lifecycle" {"
+      [SM0] line 11 error: unrecognised line: "[OrderStatus] <|-- "Order""
+      [SM0] line 12 error: unrecognised line: "enum OrderStatus: created, paid, preparing, ready, handedToCourier, delivered, cancelled"
+      [SM0] line 13 error: unrecognised line: "Order {"
+      [SM0] line 14 error: unrecognised line: "attribute paymentMethod : {card, cash, wallet}"
+      [SM0] line 15 error: unrecognised line: "}"
+      [SM0] line 16 error: unrecognised line: "}"
+      [SM0] line 19 error: unrecognised line: "region "Payment and Cancellation" {"
+      [SM0] line 27 error: unrecognised line: "}"
+      [SM0] line 30 error: unrecognised line: "region "Order Processing" {"
+      [SM0] line 39 error: unrecognised line: "}"
+      [SM0] line 42 error: unrecognised line: "region "Status Management" {"
+      w6_deferral.json: The courier arrived before the order was ready (UC7 1a) — DIVERGENCE | A: created → paid → preparing → handedToCourier → delivered
+      composite states 0, region separators 0, oclIsInState guards 0
+      after normalising the notation (no "package", actions on separate lines): errors 24, warnings 0; divergences from v5 1 of 9
+         [SM0] line 10 error: unrecognised line: "[OrderStatus] <|-- "Order""
+         [SM0] line 11 error: unrecognised line: "enum OrderStatus: created, paid, preparing, ready, handedToCourier, delivered, cancelled"
+         [SM0] line 12 error: unrecognised line: "Order {"
+         [SM0] line 13 error: unrecognised line: "attribute paymentMethod : {card, cash, wallet}"
+         [SM0] line 14 error: unrecognised line: "}"
+         [SM0] line 17 error: unrecognised line: "region "Payment and Cancellation" {"
+         [SM0] line 25 error: unrecognised line: "}"
+         [SM0] line 28 error: unrecognised line: "region "Order Processing" {"
