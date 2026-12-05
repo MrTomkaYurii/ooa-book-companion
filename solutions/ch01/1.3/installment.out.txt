@@ -1,34 +1,35 @@
-Python      А: компіляція OK; виконання OK
-      None | повернення: так
-Python      Б: компіляція OK; виконання OK
-      розстрочка на 3 платежі | повернення: так
-Java        А: ВІДМОВА
-      1. ERROR in <tmp>\p13_a_o29m7c8b\Order.java (at line 71)
-      return switch (������) {                        // ��������� �������� �������
-      ^^^^^^
+Python      A: compiles OK; runs OK
+      None | refund: yes
+Python      B: compiles OK; runs OK
+      installment in 3 payments | refund: yes
+Java        A: FAILED
+      1. ERROR in <tmp>\p13_a_bzwm__4z\OrderDemo.java (at line 71)
+      return switch (payment) {                        // the compiler checks exhaustiveness
+      ^^^^^^^
       A switch expression should have a default case
       1 problem (1 error)
-Java        Б: компіляція OK; виконання OK
-      розстрочка на 3 платежі | повернення: так
-C#          А: ВІДМОВА
-      Unhandled exception. System.ArgumentOutOfRangeException: Specified argument was out of the range of valid values. (Parameter 'оплата')
-C#          Б: компіляція OK; виконання OK
-      розстрочка на 3 платежі | повернення: так
-TypeScript  А: компіляція OK; виконання OK
-      [object Object] | повернення: так
-TypeScript  Б: компіляція OK; виконання OK
-      розстрочка на 3 платежі | повернення: так
-Kotlin      А: ВІДМОВА
-      <tmp>\p13_a_gxt8i42s\order.kt:34:36: error: 'when' expression must be exhaustive. Add the 'is ����������' branch or an 'else' branch.
+Java        B: compiles OK; runs OK
+      installment in 3 payments | refund: yes
+C#          A: FAILED
+      Unhandled exception. System.ArgumentOutOfRangeException: Specified argument was out of the range of valid values. (Parameter 'payment')
+C#          B: compiles OK; runs OK
+      installment in 3 payments | refund: yes
+TypeScript  A: compiles OK; runs OK
+      [object Object] | refund: yes
+TypeScript  B: compiles OK; runs OK
+      installment in 3 payments | refund: yes
+Kotlin      A: FAILED
+      <tmp>\p13_a_rhclmc1r\order.kt:34:42: error: 'when' expression must be exhaustive. Add the 'is Installment' branch or an 'else' branch.
+      fun describe(payment: Payment): String = when (payment) {                  // exhaustiveness is checked
       ^^^^
-Kotlin      Б: компіляція OK; виконання OK
-      розстрочка на 3 платежі | повернення: так
-Rust        А: ВІДМОВА
-      error[E0004]: non-exhaustive patterns: `&Оплата::Розстрочка { .. }` not covered
-      |               ^^^^ pattern `&Оплата::Розстрочка { .. }` not covered
-      |          ^^^^^^
-      52 |     Розстрочка { кількість_платежів: u32 },
-      |     ---------- not covered
-      61 ~             &Оплата::Розстрочка { .. } => todo!(),
-Rust        Б: компіляція OK; виконання OK
-      розстрочка на 3 платежі | повернення: так
+Kotlin      B: compiles OK; runs OK
+      installment in 3 payments | refund: yes
+Rust        A: FAILED
+      error[E0004]: non-exhaustive patterns: `&Payment::Installment { .. }` not covered
+      57 |         match self {                              // the compiler demands exhaustiveness
+      |               ^^^^ pattern `&Payment::Installment { .. }` not covered
+      |          ^^^^^^^
+      52 |     Installment { payments: u32 },
+      |     ----------- not covered
+Rust        B: compiles OK; runs OK
+      installment in 3 payments | refund: yes

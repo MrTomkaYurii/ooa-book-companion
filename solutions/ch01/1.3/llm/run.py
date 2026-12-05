@@ -9,7 +9,7 @@ ROOT = HERE.parents[3]
 sys.path.insert(0, str(ROOT / "solutions/common"))
 sys.path.insert(0, str(HERE.parent))
 import llm  # noqa: E402
-import checklist_13 as C  # noqa: E402
+import checklist_13_uk as C  # noqa: E402
 
 PROTO = (HERE / "protocol.md").read_text(encoding="utf-8")
 TEMPLATE = PROTO.split("```text\n")[1].split("```")[0]

@@ -1,11 +1,11 @@
-"""Завдання 1.3-1. Четвертий спосіб оплати `Розстрочка(кількість_платежів)` у шести реалізаціях p13.
+"""Exercise 1.3-1. A fourth payment method, `Installment(payments)`, in the six implementations of p13.
 
-Для кожної мови будуються два варіанти копії вихідного коду:
-  А — новий варіант оголошено й додано до закритої ієрархії та до сценарію, але функцію розбору `опис` НЕ змінено;
-  Б — повна зміна: у `опис` додано гілку для розстрочки.
-Варіант А показує, чи вкаже компілятор (аналізатор) на місце, що потребує зміни, або що станеться під час виконання.
+Two variants of a copy of the source are built for every language:
+  A — the new variant is declared and added to the closed hierarchy and the scenario, but the function `describe` is NOT changed;
+  B — the complete change: a branch for the installment is added to `describe`.
+Variant A shows whether the compiler (analyser) points at the place that needs a change, or what happens at run time.
 
-  python solutions/ch01/1.3/installment.py            (з кореня репозиторію; потрібні ті самі засоби, що й для run_all.py)
+  python solutions/ch01/1.3/installment.py            (from the repository root; the same tools as for run_all.py)
 """
 import importlib.util
 import shutil
@@ -14,91 +14,91 @@ import tempfile
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
-КОРІНЬ = Path(__file__).resolve().parents[3]
-P13 = КОРІНЬ / "chapters/ch01/code/p13"
+ROOT = Path(__file__).resolve().parents[3]
+P13 = ROOT / "chapters/ch01/code/p13"
 spec = importlib.util.spec_from_file_location("run_all", P13 / "run_all.py")
 ra = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ra)
 
-# (файл, функція запуску з run_all, правки варіанта А, додаткова правка варіанта Б)
-ПРАВКИ = {
+# (file, launcher from run_all, edits of variant A, the extra edit of variant B)
+EDITS = {
     "Python": ("order.py", ra.python, [
-        ("type Оплата = Картка | Готівка | Бонуси",
-         "@dataclass(frozen=True)\nclass Розстрочка:\n    кількість_платежів: int\n\n\n"
-         "type Оплата = Картка | Готівка | Бонуси | Розстрочка"),
-        ("(Картка(\"**** 4242\"), Готівка(), Бонуси(500))", "(Картка(\"**** 4242\"), Готівка(), Бонуси(500), Розстрочка(3))"),
-    ], ("        case Бонуси(кількість):\n            return f\"{кількість} бонусів\"",
-        "        case Бонуси(кількість):\n            return f\"{кількість} бонусів\"\n"
-        "        case Розстрочка(n):\n            return f\"розстрочка на {n} платежі\"")),
-    "Java": ("Order.java", ra.java, [
-        ("permits Картка, Готівка, Бонуси {}", "permits Картка, Готівка, Бонуси, Розстрочка {}\n"
-                                               "record Розстрочка(int кількістьПлатежів) implements Оплата {}"),
-        ("new Бонуси(500))", "new Бонуси(500), new Розстрочка(3))"),
-    ], ("case Бонуси б -> б.кількість() + \" бонусів\";",
-        "case Бонуси б -> б.кількість() + \" бонусів\";\n"
-        "            case Розстрочка р -> \"розстрочка на \" + р.кількістьПлатежів() + \" платежі\";")),
+        ("type Payment = Card | Cash | LoyaltyPoints",
+         "@dataclass(frozen=True)\nclass Installment:\n    payments: int\n\n\n"
+         "type Payment = Card | Cash | LoyaltyPoints | Installment"),
+        ("(Card(\"**** 4242\"), Cash(), LoyaltyPoints(500))", "(Card(\"**** 4242\"), Cash(), LoyaltyPoints(500), Installment(3))"),
+    ], ("        case LoyaltyPoints(qty):\n            return f\"{qty} points\"",
+        "        case LoyaltyPoints(qty):\n            return f\"{qty} points\"\n"
+        "        case Installment(n):\n            return f\"installment in {n} payments\"")),
+    "Java": ("OrderDemo.java", ra.java, [
+        ("permits Card, Cash, LoyaltyPoints {}", "permits Card, Cash, LoyaltyPoints, Installment {}\n"
+                                                 "record Installment(int payments) implements Payment {}"),
+        ("new LoyaltyPoints(500))", "new LoyaltyPoints(500), new Installment(3))"),
+    ], ("case LoyaltyPoints b -> b.qty() + \" points\";",
+        "case LoyaltyPoints b -> b.qty() + \" points\";\n"
+        "            case Installment r -> \"installment in \" + r.payments() + \" payments\";")),
     "C#": ("order.cs", ra.csharp, [
-        ("sealed record Бонуси(int Кількість) : Оплата;",
-         "sealed record Бонуси(int Кількість) : Оплата;\nsealed record Розстрочка(int КількістьПлатежів) : Оплата;"),
-        ("new Бонуси(500) }", "new Бонуси(500), new Розстрочка(3) }"),
-    ], ("Бонуси б => $\"{б.Кількість} бонусів\",",
-        "Бонуси б => $\"{б.Кількість} бонусів\",\n        Розстрочка р => $\"розстрочка на {р.КількістьПлатежів} платежі\",")),
+        ("sealed record LoyaltyPoints(int Qty) : Payment;",
+         "sealed record LoyaltyPoints(int Qty) : Payment;\nsealed record Installment(int Payments) : Payment;"),
+        ("new LoyaltyPoints(500) }", "new LoyaltyPoints(500), new Installment(3) }"),
+    ], ("LoyaltyPoints b => $\"{b.Qty} points\",",
+        "LoyaltyPoints b => $\"{b.Qty} points\",\n        Installment r => $\"installment in {r.Payments} payments\",")),
     "TypeScript": ("order.ts", ra.typescript, [
-        ("| { вид: \"бонуси\"; кількість: number };",
-         "| { вид: \"бонуси\"; кількість: number }\n  | { вид: \"розстрочка\"; кількістьПлатежів: number };"),
-        ("{ вид: \"бонуси\", кількість: 500 }]", "{ вид: \"бонуси\", кількість: 500 }, { вид: \"розстрочка\", кількістьПлатежів: 3 }]"),
-    ], ("case \"бонуси\": return `${оплата.кількість} бонусів`;",
-        "case \"бонуси\": return `${оплата.кількість} бонусів`;\n"
-        "    case \"розстрочка\": return `розстрочка на ${оплата.кількістьПлатежів} платежі`;")),
+        ("| { kind: \"points\"; qty: number };",
+         "| { kind: \"points\"; qty: number }\n  | { kind: \"installment\"; payments: number };"),
+        ("{ kind: \"points\", qty: 500 }]", "{ kind: \"points\", qty: 500 }, { kind: \"installment\", payments: 3 }]"),
+    ], ("case \"points\": return `${payment.qty} points`;",
+        "case \"points\": return `${payment.qty} points`;\n"
+        "    case \"installment\": return `installment in ${payment.payments} payments`;")),
     "Kotlin": ("order.kt", ra.kotlin, [
-        ("data class Бонуси(val кількість: Int) : Оплата",
-         "data class Бонуси(val кількість: Int) : Оплата\ndata class Розстрочка(val кількістьПлатежів: Int) : Оплата"),
-        ("Бонуси(500)))", "Бонуси(500), Розстрочка(3)))"),
-    ], ("is Бонуси -> \"${оплата.кількість} бонусів\"",
-        "is Бонуси -> \"${оплата.кількість} бонусів\"\n    is Розстрочка -> \"розстрочка на ${оплата.кількістьПлатежів} платежі\"")),
+        ("data class LoyaltyPoints(val qty: Int) : Payment",
+         "data class LoyaltyPoints(val qty: Int) : Payment\ndata class Installment(val payments: Int) : Payment"),
+        ("LoyaltyPoints(500)))", "LoyaltyPoints(500), Installment(3)))"),
+    ], ("is LoyaltyPoints -> \"${payment.qty} points\"",
+        "is LoyaltyPoints -> \"${payment.qty} points\"\n    is Installment -> \"installment in ${payment.payments} payments\"")),
     "Rust": ("order.rs", ra.rust, [
-        ("    Бонуси { кількість: u32 },\n}", "    Бонуси { кількість: u32 },\n    Розстрочка { кількість_платежів: u32 },\n}"),
-        ("Оплата::Бонуси { кількість: 500 }]", "Оплата::Бонуси { кількість: 500 }, Оплата::Розстрочка { кількість_платежів: 3 }]"),
-    ], ("Оплата::Бонуси { кількість } => format!(\"{кількість} бонусів\"),",
-        "Оплата::Бонуси { кількість } => format!(\"{кількість} бонусів\"),\n"
-        "            Оплата::Розстрочка { кількість_платежів } => format!(\"розстрочка на {кількість_платежів} платежі\"),")),
+        ("    LoyaltyPoints { qty: u32 },\n}", "    LoyaltyPoints { qty: u32 },\n    Installment { payments: u32 },\n}"),
+        ("Payment::LoyaltyPoints { qty: 500 }]", "Payment::LoyaltyPoints { qty: 500 }, Payment::Installment { payments: 3 }]"),
+    ], ("Payment::LoyaltyPoints { qty } => format!(\"{qty} points\"),",
+        "Payment::LoyaltyPoints { qty } => format!(\"{qty} points\"),\n"
+        "            Payment::Installment { payments } => format!(\"installment in {payments} payments\"),")),
 }
 
 
-def застосувати(текст, правки):
-    for було, стало in правки:
-        if було not in текст:
-            raise SystemExit(f"не знайдено фрагмент для правки: {було[:60]}")
-        текст = текст.replace(було, стало, 1)
-    return текст
+def apply(text, edits):
+    for old, new in edits:
+        if old not in text:
+            raise SystemExit(f"fragment to edit not found: {old[:60]}")
+        text = text.replace(old, new, 1)
+    return text
 
 
-def діагностика(текст: str) -> str:
-    рядки = [р for р in текст.splitlines() if any(к in р.lower() for к in
-             ("error", "warning", "помилка", "exhaust", "cs8509", "e0004", "non-exhaustive", "not covered",
+def diagnostics(text: str) -> str:
+    lines = [ln for ln in text.splitlines() if any(kw in ln.lower() for kw in
+             ("error", "warning", "exhaust", "cs8509", "e0004", "non-exhaustive", "not covered",
               "does not cover", "must be exhaustive", "switch", "^^^", "is not assignable", "matchexception", "outofrange",
-              "розстрочка", "exception"))]
-    return "\n      ".join(р.strip()[:200] for р in рядки[:6]) or текст.strip()[:300]
+              "installment", "exception"))]
+    return "\n      ".join(ln.strip()[:200] for ln in lines[:6]) or text.strip()[:300]
 
 
-def прогнати(мова, варіант):
-    файл, запуск, правки_а, правка_б = ПРАВКИ[мова]
-    тека = Path(tempfile.mkdtemp(prefix=f"p13_{'a' if варіант == 'А' else 'b'}_"))
-    текст = застосувати((P13 / файл).read_text(encoding="utf-8"), правки_а + ([правка_б] if варіант == "Б" else []))
-    (тека / файл).write_text(текст, encoding="utf-8")
-    ra.ТУТ = тека
+def trial(lang, variant):
+    file, launch, edits_a, edit_b = EDITS[lang]
+    folder = Path(tempfile.mkdtemp(prefix=f"p13_{'a' if variant == "A" else 'b'}_"))
+    text = apply((P13 / file).read_text(encoding="utf-8"), edits_a + ([edit_b] if variant == "B" else []))
+    (folder / file).write_text(text, encoding="utf-8")
+    ra.HERE = folder
     try:
-        вихід = запуск()
-        рядок = [р for р in вихід.splitlines() if "повернення:" in р][-1]
-        return "компіляція OK; виконання OK", рядок.strip()
+        output = launch()
+        line = [ln for ln in output.splitlines() if "refund:" in ln][-1]
+        return "compiles OK; runs OK", line.strip()
     except Exception as e:  # noqa: BLE001
-        return "ВІДМОВА", діагностика(str(e))
+        return "FAILED", diagnostics(str(e))
     finally:
-        shutil.rmtree(тека, ignore_errors=True)
+        shutil.rmtree(folder, ignore_errors=True)
 
 
 if __name__ == "__main__":
-    for мова in ПРАВКИ:
-        for варіант in ("А", "Б"):
-            стан, деталі = прогнати(мова, варіант)
-            print(f"{мова:<11} {варіант}: {стан}\n      {деталі}")
+    for lang in EDITS:
+        for variant in ("A", "B"):
+            state, details = trial(lang, variant)
+            print(f"{lang:<11} {variant}: {state}\n      {details}")

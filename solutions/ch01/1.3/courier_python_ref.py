@@ -1,7 +1,7 @@
-"""Завдання 1.3-4. Еталон Python для порівняння з courier.kt.
+"""Exercise 1.3-4. The Python reference for comparison with courier.kt.
 
-Клас Курʼєр з p12_couriers_composition.py не реалізує інтерфейс Транспорт: щоб курʼєр «був» транспортом
-(мав назва, максимальна_вага, тариф()), у Python потрібні методи-посередники — їх тут три, написані вручну.
+The Courier class of p12_couriers_composition.py does not realise the transport interface: for a courier to "be" a
+transport (to have vehicle_name, max_weight, fare()), Python needs forwarding methods — three of them, written by hand.
 """
 import sys
 from decimal import Decimal as D
@@ -12,22 +12,22 @@ import p12_couriers_composition as c  # noqa: E402
 sys.stdout.reconfigure(encoding="utf-8")
 
 
-class КурʼєрЯкТранспорт(c.Курʼєр):
+class TransportCourier(c.Courier):
     @property
-    def назва(self):                       # посередник 1
-        return self.транспорт.назва
+    def vehicle_name(self):                       # forwarder 1
+        return self.vehicle.name
 
     @property
-    def максимальна_вага(self):            # посередник 2
-        return self.транспорт.максимальна_вага
+    def max_weight(self):            # forwarder 2
+        return self.vehicle.max_weight
 
-    def тариф(self, відстань):             # посередник 3
-        return self.транспорт.тариф(відстань)
+    def fare(self, distance):             # forwarder 3
+        return self.vehicle.fare(distance)
 
 
-а = КурʼєрЯкТранспорт("Оля", c.ВЕЛОСИПЕД, c.Позаштатна())
-print(f"python:  {а.імʼя}, {а.назва}, 3 км → {а.винагорода(D('3'))}; 12 кг: {а.може_взяти(D('12'))}")
-а.пересісти(c.АВТОМОБІЛЬ)
-print(f"python:  після пересісти(АВТОМОБІЛЬ): {а.назва}, 3 км → {а.винагорода(D('3'))}; 12 кг: {а.може_взяти(D('12'))}")
-в = КурʼєрЯкТранспорт("Петро", c.ПІШКИ, c.Штатна())
-print(f"штатний: {в.імʼя}, {в.назва}, 3 км → {в.винагорода(D('3'))}")
+a = TransportCourier("Olia", c.BICYCLE, c.Freelance())
+print(f"python:  {a.name}, {a.vehicle_name}, 3 km → {a.payout(D('3'))}; 12 kg: {a.can_carry(D('12'))}")
+a.switch_vehicle(c.CAR)
+print(f"python:  after switchVehicle(CAR): {a.vehicle_name}, 3 km → {a.payout(D('3'))}; 12 kg: {a.can_carry(D('12'))}")
+p = TransportCourier("Petro", c.FOOT, c.FullTime())
+print(f"full-time: {p.name}, {p.vehicle_name}, 3 km → {p.payout(D('3'))}")

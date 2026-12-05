@@ -1,5 +1,8 @@
-by:      Оля, велосипед, 3 км → 74.75; 12 кг: false
-by:      після пересісти(АВТОМОБІЛЬ): поле=автомобіль, делегат=велосипед, 3 км → 74.75; 12 кг: false  ← ДЕФЕКТ
-тримач:  Оля, велосипед, 3 км → 74.75; 12 кг: false
-тримач:  після пересісти(АВТОМОБІЛЬ): автомобіль, 3 км → 88.55; 12 кг: true
-штатний: Петро, пішки, 3 км → 66.00
+by:      Olia, bicycle, 3 km → 74.75; 12 kg: false
+by:      after switchVehicle(CAR): field=car, delegate=bicycle, 3 km → 74.75; 12 kg: false  ← DEFECT
+holder:  Olia, bicycle, 3 km → 74.75; 12 kg: false
+holder:  after switchVehicle(CAR): car, 3 km → 88.55; 12 kg: true
+full-time: Petro, foot, 3 km → 66.00
+python:  Olia, bicycle, 3 km → 74.75; 12 kg: False
+python:  after switchVehicle(CAR): car, 3 km → 88.55; 12 kg: True
+full-time: Petro, foot, 3 km → 66.00

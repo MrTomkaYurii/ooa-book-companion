@@ -1,8 +1,8 @@
-// Завдання 1.3-3. Фрагмент кейсу (рис. 1.13) мовою Go 1.22+ за стовпцем «Go» табл. 1.22 (див. 1.3.md).
+// Exercise 1.3-3. The case fragment (figure 1.13) in Go 1.22+ following the "Go" column of table 1.22 (see 1.3.md).
 //
 //	go run solutions/ch01/1.3/order.go
 //
-// Вивід має збігатися з еталоном run_all.py для шести мов.
+// The output must match the reference of run_all.py for the six languages.
 package main
 
 import (
@@ -11,180 +11,180 @@ import (
 	"slices"
 )
 
-// Гроші — тип даних (DataType): структура з неекспортованими полями, передається за значенням,
-// оператор == порівнює поля, тож рівність за значенням дана мовою.
-type Гроші struct {
-	копійки int64
-	валюта  string
+// Money is a data type (DataType): a struct with unexported fields, passed by value;
+// == compares the fields, so equality by value is given by the language.
+type Money struct {
+	minor int64
+	currency  string
 }
 
-func Грн(копійки int64) Гроші { return Гроші{копійки, "UAH"} }
+func UAH(minor int64) Money { return Money{minor, "UAH"} }
 
-var НУЛЬ = Грн(0)
+var ZERO = UAH(0)
 
-var ErrРізніВалюти = errors.New("різні валюти")
+var ErrCurrencies = errors.New("different currencies")
 
-// Порушення передумови — друге значення-помилка (ідіома Go замість винятку).
-func (г Гроші) Плюс(інші Гроші) (Гроші, error) {
-	if г.валюта != інші.валюта {
-		return Гроші{}, ErrРізніВалюти
+// A broken precondition is a second, error value (the Go idiom instead of an exception).
+func (m Money) Plus(other Money) (Money, error) {
+	if m.currency != other.currency {
+		return Money{}, ErrCurrencies
 	}
-	return Гроші{г.копійки + інші.копійки, г.валюта}, nil
+	return Money{m.minor + other.minor, m.currency}, nil
 }
 
-func (г Гроші) Мінус(інші Гроші) (Гроші, error) {
-	return г.Плюс(Гроші{-інші.копійки, інші.валюта})
+func (m Money) Minus(other Money) (Money, error) {
+	return m.Plus(Money{-other.minor, other.currency})
 }
 
-func (г Гроші) Помножити(n int64) Гроші   { return Гроші{г.копійки * n, г.валюта} }
-func (г Гроші) Частка(відсотки int64) Гроші { return Гроші{г.копійки * відсотки / 100, г.валюта} }
-func (г Гроші) String() string {
-	return fmt.Sprintf("%d.%02d %s", г.копійки/100, г.копійки%100, г.валюта)
+func (m Money) Multiply(n int64) Money   { return Money{m.minor * n, m.currency} }
+func (m Money) Share(percent int64) Money { return Money{m.minor * percent / 100, m.currency} }
+func (m Money) String() string {
+	return fmt.Sprintf("%d.%02d %s", m.minor/100, m.minor%100, m.currency)
 }
 
-// Перелічення — іменований цілий тип і константи iota.
-type СтатусЗамовлення int
+// Enumeration: a named integer type and iota constants.
+type OrderStatus int
 
 const (
-	Чернетка СтатусЗамовлення = iota
-	Оформлено
-	Оплачено
+	Draft OrderStatus = iota
+	Placed
+	Paid
 )
 
-// Відкрита ієрархія {incomplete}: інтерфейс, реалізація без оголошення (структурна підтипізація).
-type ПравилоЗнижки interface {
-	Знижка(сума Гроші) Гроші
+// Open hierarchy {incomplete}: an interface, realised without declaration (structural subtyping).
+type DiscountRule interface {
+	Discount(total Money) Money
 }
 
-type ЗнижкаВідСуми struct {
-	поріг    Гроші
-	відсотки int64
+type ThresholdDiscount struct {
+	threshold    Money
+	percent int64
 }
 
-func (з ЗнижкаВідСуми) Знижка(сума Гроші) Гроші {
-	if сума.копійки >= з.поріг.копійки {
-		return сума.Частка(з.відсотки)
+func (o ThresholdDiscount) Discount(total Money) Money {
+	if total.minor >= o.threshold.minor {
+		return total.Share(o.percent)
 	}
-	return НУЛЬ
+	return ZERO
 }
 
-type БезЗнижки struct{}
+type NoDiscount struct{}
 
-func (БезЗнижки) Знижка(Гроші) Гроші { return НУЛЬ }
+func (NoDiscount) Discount(Money) Money { return ZERO }
 
-// Закрита ієрархія {complete, disjoint}: інтерфейс з неекспортованим методом-маркером.
-// Реалізувати його можна лише в цьому пакеті, тож набір варіантів закритий,
-// але повноту type switch компілятор НЕ перевіряє (потрібен лінтер go-check-sumtype).
+// Closed hierarchy {complete, disjoint}: an interface with an unexported marker method.
+// It can be implemented only in this package, so the set of variants is closed,
+// but the compiler does NOT check the exhaustiveness of a type switch (the go-check-sumtype linter is needed).
 //
 //sumtype:decl
-type Оплата interface{ оплата() }
+type Payment interface{ payment() }
 
-type Картка struct{ Маска string }
-type Готівка struct{}
-type Бонуси struct{ Кількість int }
+type Card struct{ Mask string }
+type Cash struct{}
+type LoyaltyPoints struct{ Qty int }
 
-func (Картка) оплата()  {}
-func (Готівка) оплата() {}
-func (Бонуси) оплата()  {}
+func (Card) payment()  {}
+func (Cash) payment() {}
+func (LoyaltyPoints) payment()  {}
 
-func Опис(о Оплата) string {
-	switch в := о.(type) {
-	case Картка:
-		return "картка " + в.Маска
-	case Готівка:
-		return "готівка курʼєру"
-	case Бонуси:
-		return fmt.Sprintf("%d бонусів", в.Кількість)
+func Describe(p Payment) string {
+	switch v := p.(type) {
+	case Card:
+		return "card " + v.Mask
+	case Cash:
+		return "cash to the courier"
+	case LoyaltyPoints:
+		return fmt.Sprintf("%d points", v.Qty)
 	}
-	panic(fmt.Sprintf("невідомий спосіб оплати %T", о)) // повнота — лише під час виконання
+	panic(fmt.Sprintf("unknown payment method %T", p)) // exhaustiveness only at run time
 }
 
-func МожнаПовернути(о Оплата) bool { _, готівка := о.(Готівка); return !готівка }
+func CanRefund(p Payment) bool { _, cash := p.(Cash); return !cash }
 
-type Позиція struct {
-	Назва     string
-	Ціна      Гроші
-	Кількість int64
+type Item struct {
+	Name     string
+	Price      Money
+	Qty int64
 }
 
-// Замовлення — клас з ідентичністю: поля неекспортовані (приватність на рівні пакета),
-// композиція — зріз, яким володіє замовлення; назовні віддається копія.
-type Замовлення struct {
-	номер   string
-	позиції []Позиція
-	статус  СтатусЗамовлення
+// Order is a class with identity: unexported fields (package-level privacy);
+// composition is a slice owned by the order; a copy is given outwards.
+type Order struct {
+	number   string
+	items []Item
+	status  OrderStatus
 }
 
-func НовеЗамовлення(номер string) *Замовлення {
-	return &Замовлення{номер: номер, статус: Чернетка}
+func NewOrder(number string) *Order {
+	return &Order{number: number, status: Draft}
 }
 
-func (з *Замовлення) Додати(п Позиція) error {
-	if з.статус != Чернетка {
-		return errors.New("замовлення вже оформлено")
+func (o *Order) Add(it Item) error {
+	if o.status != Draft {
+		return errors.New("the order has already been placed")
 	}
-	з.позиції = append(з.позиції, п)
+	o.items = append(o.items, it)
 	return nil
 }
 
-func (з *Замовлення) Оформити() error {
-	if len(з.позиції) == 0 {
-		return errors.New("порожнє замовлення")
+func (o *Order) Place() error {
+	if len(o.items) == 0 {
+		return errors.New("empty order")
 	}
-	з.статус = Оформлено
+	o.status = Placed
 	return nil
 }
 
-func (з *Замовлення) Позиції() []Позиція { return slices.Clone(з.позиції) }
+func (o *Order) Items() []Item { return slices.Clone(o.items) }
 
-func (з *Замовлення) Сума() (Гроші, error) {
-	с := НУЛЬ
-	for _, п := range з.позиції {
+func (o *Order) Total() (Money, error) {
+	s := ZERO
+	for _, it := range o.items {
 		var err error
-		if с, err = с.Плюс(п.Ціна.Помножити(п.Кількість)); err != nil {
-			return Гроші{}, err
+		if s, err = s.Plus(it.Price.Multiply(it.Qty)); err != nil {
+			return Money{}, err
 		}
 	}
-	return с, nil
+	return s, nil
 }
 
-func (з *Замовлення) ДоСплати(правило ПравилоЗнижки) (Гроші, error) {
-	с, err := з.Сума()
+func (o *Order) AmountDue(rule DiscountRule) (Money, error) {
+	s, err := o.Total()
 	if err != nil {
-		return Гроші{}, err
+		return Money{}, err
 	}
-	return с.Мінус(правило.Знижка(с))
+	return s.Minus(rule.Discount(s))
 }
 
-func такНі(b bool) string {
+func yesNo(b bool) string {
 	if b {
-		return "так"
+		return "yes"
 	}
-	return "ні"
+	return "no"
 }
 
-func обовʼязково(г Гроші, err error) Гроші { // лише для демонстраційного сценарію
+func must(m Money, err error) Money { // for the demonstration scenario only
 	if err != nil {
 		panic(err)
 	}
-	return г
+	return m
 }
 
 func main() {
-	з := НовеЗамовлення("1024")
-	_ = з.Додати(Позиція{"Борщ", Грн(15000), 2})
-	_ = з.Додати(Позиція{"Пампушки", Грн(8500), 1})
-	_ = з.Оформити()
-	fmt.Println("Сума:", обовʼязково(з.Сума()))
-	fmt.Println("До сплати (знижка від суми):", обовʼязково(з.ДоСплати(ЗнижкаВідСуми{Грн(30000), 10})))
-	fmt.Println("До сплати (без знижки):", обовʼязково(з.ДоСплати(БезЗнижки{})))
-	if з.Додати(Позиція{"Узвар", Грн(4000), 1}) != nil {
-		fmt.Println("Зміна після оформлення: відхилено")
+	o := NewOrder("1024")
+	_ = o.Add(Item{"Borshch", UAH(15000), 2})
+	_ = o.Add(Item{"Pampushky", UAH(8500), 1})
+	_ = o.Place()
+	fmt.Println("Total:", must(o.Total()))
+	fmt.Println("Amount due (threshold discount):", must(o.AmountDue(ThresholdDiscount{UAH(30000), 10})))
+	fmt.Println("Amount due (no discount):", must(o.AmountDue(NoDiscount{})))
+	if o.Add(Item{"Uzvar", UAH(4000), 1}) != nil {
+		fmt.Println("Change after placing: rejected")
 	} else {
-		fmt.Println("Зміна після оформлення: дозволено")
+		fmt.Println("Change after placing: allowed")
 	}
-	for _, о := range []Оплата{Картка{"**** 4242"}, Готівка{}, Бонуси{500}} {
-		fmt.Printf("%s | повернення: %s\n", Опис(о), такНі(МожнаПовернути(о)))
+	for _, p := range []Payment{Card{"**** 4242"}, Cash{}, LoyaltyPoints{500}} {
+		fmt.Printf("%s | refund: %s\n", Describe(p), yesNo(CanRefund(p)))
 	}
-	fmt.Println("Гроші рівні за значенням:", такНі(Грн(100) == Грн(100)))
+	fmt.Println("Money equal by value:", yesNo(UAH(100) == UAH(100)))
 }
