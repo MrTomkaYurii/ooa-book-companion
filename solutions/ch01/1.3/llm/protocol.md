@@ -1,66 +1,61 @@
-# Завдання 1.3-5. Протокол експерименту «модель рис. 1.13 → код Java і Python за допомогою LLM»
+# Exercise 1.3-5. Protocol of the experiment "model of figure 1.13 → Java and Python code with an LLM"
 
-## Вхід
+## Input
 
-- Модель: [`model_1_13.puml`](model_1_13.puml) — рис. 1.13 без параметрів оформлення (синтаксис перевірено PlantUML).
-- Сценарій для порівняння виводу — той самий, що в `chapters/ch01/code/p13` (еталонний вивід — `run_all.py`).
+- Model: [`model_1_13.puml`](model_1_13.puml), figure 1.13 without the layout parameters.
+- The scenario used to compare the output is that of `chapters/ch01/code/p13` (reference output: `run_all.py`).
 
-## Запит (однаковий для обох мов; `<МОВА>` = Java 21 або Python 3.12)
+## Prompt (the same for both languages; `<LANGUAGE>` = Java 21 or Python 3.12)
 
 ```text
-Ось проєктна модель класів UML 2.5.1 у PlantUML:
-<вміст model_1_13.puml>
+Here is a UML 2.5.1 design class model in PlantUML:
+<contents of model_1_13.puml>
 
-Реалізуй її мовою <МОВА> одним файлом. Вимоги:
-1) зберегти назви класів, атрибутів і операцій з моделі;
-2) стереотип <<dataType>> — незмінний тип з рівністю за значенням;
-3) {complete, disjoint} для Оплата — закрита ієрархія; напиши функцію опис(оплата) з розбором усіх варіантів
-   і функцію можна_повернути(оплата) (готівку повернути не можна);
-4) у main виконай сценарій: замовлення №1024 з позицій «Борщ» 150.00×2 і «Пампушки» 85.00×1, оформити,
-   вивести суму, до сплати зі знижкою 10% від 300.00 і без знижки, спробувати додати позицію після
-   оформлення, вивести опис і можливість повернення для картки **** 4242, готівки і 500 бонусів,
-   перевірити рівність Гроші(100) == Гроші(100).
-Поверни лише код.
+Implement it in <LANGUAGE> as a single file. Requirements:
+1) keep the names of classes, attributes and operations from the model;
+2) the stereotype <<dataType>> means an immutable type with equality by value;
+3) {complete, disjoint} on Payment means a closed hierarchy; write a function describe(payment) that handles all variants
+   and a function can_refund(payment) (cash cannot be refunded);
+4) in main run the scenario: order No. 1024 with the lines "Borshch" 150.00 x 2 and "Pampushky" 85.00 x 1, place it,
+   print the total, the amount due with a 10% discount from 300.00 and without a discount, try to add a line after
+   placing, print the description and the refund possibility for the card **** 4242, cash and 500 loyalty points,
+   check the equality Money(100) == Money(100).
+Return only the code.
 ```
 
-Свідомо **не** згадано назв мовних конструкцій (`sealed`, `record`, `match`): експеримент перевіряє, чи обере
-модель ідіоматичне відображення самостійно (п. 1.3.5).
+The names of language constructs (`sealed`, `record`, `match`) are deliberately **not** mentioned: the experiment checks
+whether the model chooses the idiomatic mapping by itself (subsection 1.3.5).
 
-## Процедура
+## Procedure
 
-1. Для кожної мови — 5 незалежних запитів (нова сесія, температура за замовчуванням); записати назву і версію моделі, дату.
-2. Кожну відповідь зберегти як `runs/<модель>/<мова>_<i>.java|py` без правок.
-3. Компіляція/запуск: `java Order.java` (Java 21, режим одного файла) і `python <файл>`; вивід порівняти з еталоном.
-4. Автоматизовані пункти (А) переліку п. 1.3.6:
-   `python solutions/ch01/1.3/checklist_13.py runs/<модель>/*` (пункти 2, 5, 6, 9);
-   пункт 7 — `strict_check.py`-подібний виклик mypy --strict для Python.
-5. Пункти (Р) 1, 3, 4, 8, 10 — рецензент за таблицею нижче.
-6. Тест на гарантію повноти: застосувати до кожної відповіді правку варіанта А з `installment.py`
-   (додати `Розстрочка`, не змінюючи `опис`) і записати, чи відмовив компілятор (Java) / аналізатор (Python).
+1. 5 independent requests per language (new session, temperature 0.7, seeds 1-5); record the model name and version and the date.
+2. Save every answer as `runs/<model>/<language>_<i>.java|py` without edits.
+3. Compile and run Java with ECJ (`--release 21`, [`compile_java.py`](compile_java.py)) and Python with `python <file>`; compare the output with the reference.
+4. Automated items (A) of the checklist of subsection 1.3.6:
+   `python solutions/ch01/1.3/checklist_13.py runs/<model>/*` (items 2, 5, 6, 9);
+   item 7: `mypy --strict` for Python.
+5. Items (R) 1, 3, 4, 8, 10: a reviewer.
+6. Exhaustiveness test: apply to every working answer the variant A edit of `installment.py`
+   (add `Installment` without changing `describe`) and record whether the compiler (Java) / analyser (Python) refused.
 
-## Таблиця результатів (заповнити)
+Results of the runs: [`../../1.3.md`](../../1.3.md), exercise 5.
 
-| Відповідь | Компілюється / запускається | Вивід = еталон | П.2 | П.5 | П.6 | П.9 | П.7 (mypy) | «Розстрочка» виявлено до виконання | Типи помилок табл. 1.24 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-Результати прогонів — у [`../../1.3.md`](../../1.3.md), завдання 5.
+## Criteria for the conclusion
 
-## Критерії висновку
+The difference between the languages of subsection 1.3.5 is **confirmed** if the share of answers in which the missing
+`Installment` branch is detected **before execution** is substantially higher for Java than for Python without an analyser.
+It is recorded separately whether the model reproduces "Java 8 habits" (`abstract class Payment` with `instanceof` or
+`default` in Java, ordinary subclasses and `case _` in Python).
 
-Різницю між мовами з п. 1.3.5 **підтверджено**, якщо частка відповідей, у яких пропущену гілку `Розстрочка`
-виявлено **до виконання**, для Java суттєво вища, ніж для Python без аналізатора (очікування: Java — у всіх
-відповідях із `sealed` і `switch` без `default`; Python — лише з `assert_never` або під mypy).
-Окремо фіксується, чи відтворює LLM «звички Java 8» (М1, М3, М5): для Java це `abstract class Оплата` + `instanceof`
-або `default`, для Python — звичайні класи-нащадки `Оплата` і `case _`.
+## Calibration of the checker
 
-## Калібрування перевіряльника
+Before the run make sure that `checklist_13.py` tells correct code from incorrect code:
 
-Перед прогоном переконатися, що `checklist_13.py` розрізняє правильний і хибний код:
-
-| Файл | Очікування | Результат |
+| File | Expected | Result |
 | --- | --- | --- |
-| `chapters/ch01/code/p13/Order.java` (еталон) | 4/4 | 4/4 |
-| `chapters/ch01/code/p13/order.py` (еталон) | 4/4 | 4/4 |
-| `calibration/Java8Style.java` (синтетичні помилки М1, М3, М5, П1, М9) | 0/4 | 0/4 |
-| `calibration/py_style.py` (синтетичні помилки М1, М3, М5, М6, М9) | 0/4 | 0/4 |
+| `chapters/ch01/code/p13/OrderDemo.java` (reference) | 4/4 | 4/4 |
+| `chapters/ch01/code/p13/order.py` (reference) | 4/4 | 4/4 |
+| `calibration/Java8Style.java` (synthetic errors) | 0/4 | 0/4 |
+| `calibration/py_style.py` (synthetic errors) | 0/4 | 0/4 |
 
-Зразки в `calibration/` написано вручну для перевірки інструмента; це не відповіді LLM.
+The samples in `calibration/` were written by hand to check the tool; they are not LLM answers.

@@ -1,4 +1,4 @@
-"""Компіляція й запуск відповідей Java компілятором ECJ (як у chapters/ch01/code/p13/run_all.py)."""
+"""Compiles and runs the Java answers with ECJ (as in chapters/ch01/code/p13/run_all.py)."""
 import re
 import subprocess
 import sys
@@ -23,7 +23,7 @@ for i in range(1, 6):
                             "-nowarn", "-d", d, str(f)], capture_output=True, text=True, encoding="utf-8", errors="replace")
         errs = re.findall(r"ERROR in .*?line (\d+)\)\s*\n.*?\n.*?\n(.*?)\n", c.stdout + c.stderr)
         if c.returncode:
-            print(f"java_{i}: не компілюється, помилок {len(errs)}: " + "; ".join(f"р.{l}: {m}" for l, m in errs[:3]))
+            print(f"java_{i}: does not compile, errors: {len(errs)}: " + "; ".join(f"line {l}: {m}" for l, m in errs[:3]))
             continue
         main = None
         for cls in re.findall(r"\b(?:class|record|interface)\s+([^\s<({]+)", code):
@@ -34,8 +34,8 @@ for i in range(1, 6):
                     main = (cls, r)
                     break
         if not main:
-            print(f"java_{i}: компілюється, main не знайдено")
+            print(f"java_{i}: compiles, no main found")
             continue
         out = main[1].stdout + main[1].stderr
         (HERE / "runs/qwen3-14b" / f"java_{i}.out.txt").write_text(out, encoding="utf-8", newline="\n")
-        print(f"java_{i}: компілюється, код повернення {main[1].returncode}")
+        print(f"java_{i}: compiles, exit code {main[1].returncode}")
