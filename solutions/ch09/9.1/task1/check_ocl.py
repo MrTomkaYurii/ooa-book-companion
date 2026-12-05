@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "tools"))
-from model_evolution import parse_domain  # noqa: E402
+from model_evolution_uk import parse_domain  # noqa: E402
 from ssd_check import Model, World, Evaluator, ocl_parse  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")

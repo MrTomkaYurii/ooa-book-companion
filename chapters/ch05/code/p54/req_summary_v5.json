@@ -1,6 +1,6 @@
 {
- "версія": "5 (підрозділ 5.4: оплата готівкою, звільнення курʼєра під час скасування; моделі domain_v4, автомат v5)",
- "вимог": 27,
- "без_зауважень": 27,
- "дефекти": {}
+ "version": "5 (section 5.4: cash payment, releasing the courier on cancellation; domain_v4, state machine v5)",
+ "requirements": 27,
+ "without_findings": 27,
+ "defects": {}
 }

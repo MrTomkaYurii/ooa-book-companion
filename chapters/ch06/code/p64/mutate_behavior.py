@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 T = ROOT / "tools"
-P54, P61, P62, P63 = (ROOT / "chapters/ch05/code/p54", ROOT / "chapters/ch06/code/p61", ROOT / "chapters/ch06/code/p62",
+P54, P61, P62, P63 = (ROOT / "chapters/ch05/code/p54-uk", ROOT / "chapters/ch06/code/p61", ROOT / "chapters/ch06/code/p62",
                       ROOT / "chapters/ch06/code/p63")
 STATIC_SSD = re.compile(r"^(СП([1-9]|10)|КО[012349])$")
 

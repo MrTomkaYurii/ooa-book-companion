@@ -1,12 +1,12 @@
-Модель: domain_v3.puml; автомат: order_states_v4.puml; класів 11, станів 7, переходів 13
-[НІ ] Н1: зауважень 1
-      стан автомата «готово» відсутній серед літералів СтатусЗамовлення
-[НІ ] Н2: зауважень 1
-      OCL: тип Замовлення::сума — Real в OCL, Гроші у моделі
-[так] Н3: зауважень 0
-[так] Н4: зауважень 0
-[так] Н5: зауважень 0
-[так] Н6: зауважень 0
-[НІ ] Н7: зауважень 1
-      атрибут Замовлення.створено має ту саму назву, що й стан автомата «створено»
-Підсумок: зауважень 3
+Model: domain_v3.puml; state machine: order_states_v4.puml; classes 11, states 7, transitions 13
+[NO ] C1: findings 1
+      machine state "ready" is absent from the literals of OrderStatus
+[NO ] C2: findings 1
+      OCL: the type of Order::total is Real in OCL, Money in the model
+[yes] C3: findings 0
+[yes] C4: findings 0
+[yes] C5: findings 0
+[yes] C6: findings 0
+[NO ] C7: findings 1
+      attribute Order.created has the same name as the machine state "created"
+Summary: findings 3; accepted inconsistencies 0

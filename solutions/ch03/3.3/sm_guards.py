@@ -89,7 +89,7 @@ def main():
             if "умова" in line or "RTC" in line or "effect" in line:
                 print(line)
     print("== Автомат v5 (рис. 5.20): умови [спосібОплати = готівка] і [спосібОплати <> готівка]")
-    v5 = КОРІНЬ / "chapters/ch05/code/p54/order_states_v5.puml"
+    v5 = КОРІНЬ / "chapters/ch05/code/p54-uk/order_states_v5.puml"
     for спосіб in ("готівка", "картка"):
         for назва, events in (("продавець приймає одразу", [(3, "продавецьПрийняв")]), ("ніхто нічого не робить", [])):
             final, _ = прогін(v5, {"спосібОплати": спосіб}, events)

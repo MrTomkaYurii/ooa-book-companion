@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 P72 = Path(__file__).resolve().parent
-SM = ROOT / "chapters/ch05/code/p54/order_states_v5.puml"
+SM = ROOT / "chapters/ch05/code/p54-uk/order_states_v5.puml"
 SSD = sorted((ROOT / "chapters/ch06/code/p62").glob("ssd_uc*.puml"))
 SCEN = sorted(P72.glob("с[0-9]_*.json"))
 MODEL = P72 / "domain_v6.puml"

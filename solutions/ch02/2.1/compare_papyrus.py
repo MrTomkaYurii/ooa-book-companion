@@ -16,7 +16,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ТУТ = Path(__file__).resolve().parent
 КОРІНЬ = ТУТ.parents[2]
 sys.path.insert(0, str(КОРІНЬ / "tools"))
-from model_evolution import parse_domain  # noqa: E402
+from model_evolution_uk import parse_domain  # noqa: E402
 
 XMI = "{http://www.omg.org/spec/XMI/20131001}"
 UML = КОРІНЬ / "chapters/ch02/code/frozen-uk/platform.uml"

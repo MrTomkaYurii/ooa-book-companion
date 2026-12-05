@@ -22,9 +22,9 @@ import ad11  # noqa: E402
 import hsm  # noqa: E402
 import mutate_behavior as mb  # noqa: E402
 import negative  # noqa: E402
-from model_evolution import parse_domain  # noqa: E402
+from model_evolution_uk import parse_domain  # noqa: E402
 
-V5 = ROOT / "chapters/ch05/code/p54/order_states_v5.puml"
+V5 = ROOT / "chapters/ch05/code/p54-uk/order_states_v5.puml"
 V6 = mb.P63 / "order_states_v6.puml"
 STATUSES = set(parse_domain(mb.P62 / "domain_v5.puml")["enums"]["СтатусЗамовлення"])
 SCENARIOS = sorted(mb.P63.glob("ш*.json"))

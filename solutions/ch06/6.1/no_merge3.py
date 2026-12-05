@@ -13,7 +13,7 @@ for old, new in (("вузол з3   злиття\n", ""), ("з1, з3, а13", "з
     text = text.replace(old, new)
 (HERE / "order_process_no_merge3.act").write_text(text, encoding="utf-8", newline="\n")
 out = subprocess.run([sys.executable, str(ROOT / "tools/activity_check.py"), str(HERE / "order_process_no_merge3.act"),
-                      "--sm", str(ROOT / "chapters/ch05/code/p54/order_states_v5.puml")], capture_output=True,
+                      "--sm", str(ROOT / "chapters/ch05/code/p54-uk/order_states_v5.puml")], capture_output=True,
                      encoding="utf-8").stdout
 print("Семантика UML (activity_check.py), модель без з3:")
 for line in out.splitlines():

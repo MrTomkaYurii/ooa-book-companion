@@ -1,12 +1,12 @@
-Модель: domain_v4.puml; автомат: order_states_v5.puml; класів 12, станів 7, переходів 15
-[так] Н1: зауважень 0
-[НІ ] Н2: зауважень 1
-      OCL: тип Замовлення::сума — Real в OCL, Гроші у моделі
-[так] Н3: зауважень 0
-[НІ ] Н4: зауважень 2
-      термін «Час створення»: посилання «атрибут:Замовлення.створено» не веде до елемента моделі
-      термін «Спосіб оплати»: посилання «атрибут:Платіж.спосіб» не веде до елемента моделі
-[так] Н5: зауважень 0
-[так] Н6: зауважень 0
-[так] Н7: зауважень 0
-Підсумок: зауважень 3
+Model: domain_v4.puml; state machine: order_states_v5.puml; classes 12, states 7, transitions 15
+[yes] C1: findings 0
+[NO ] C2: findings 1
+      OCL: the type of Order::total is Real in OCL, Money in the model
+[yes] C3: findings 0
+[NO ] C4: findings 2
+      term "Creation time": reference "attribute:Order.created" does not lead to a model element
+      term "Payment method": reference "attribute:Payment.method" does not lead to a model element
+[yes] C5: findings 0
+[yes] C6: findings 0
+[yes] C7: findings 0
+Summary: findings 3; accepted inconsistencies 0

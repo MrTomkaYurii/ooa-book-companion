@@ -36,7 +36,7 @@ from collections import deque
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from model_evolution import parse_domain, parse_sm  # noqa: E402
+from model_evolution_uk import parse_domain, parse_sm  # noqa: E402
 
 W = r"[А-ЯІЇЄҐа-яіїєґʼ'A-Za-z_0-9]+"
 CTRL = {"початковий", "фінальний", "фінальнийПотоку", "рішення", "злиття", "розгалуження", "зʼєднання"}

@@ -20,3 +20,5 @@ Other files (`.puml`, `.ocl`, `.uml`, `.json`, `.csv`, `*_output.txt`) are the c
 ## Experiments on Ukrainian text
 
 The experiments of sections 5.1 analyse **Ukrainian** text: their language rules work with Ukrainian morphology, and the numbers in the book come from these runs. Their input data therefore stays in Ukrainian (`code/p51/`, the inputs of section 4.4); program messages are in English.
+
+`code/p54/` (section 5.4) is English; its `glossary_links_*.csv` hold only terms and model elements. The full glossary check of version 3 and the grounding of model v4 are experiments on Ukrainian text and stay in `code/p54-uk/`.

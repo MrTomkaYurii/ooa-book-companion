@@ -137,7 +137,7 @@ for code, title, mutate in MUTANTS:
         print("   нові правила: не спрацювали")
 
 print("Г4 на інших моделях кейсу:")
-for p in (ROOT / "chapters/ch05/code/p51/domain_v3.puml", ROOT / "chapters/ch05/code/p54/domain_v4.puml",
+for p in (ROOT / "chapters/ch05/code/p51/domain_v3.puml", ROOT / "chapters/ch05/code/p54-uk/domain_v4.puml",
           ROOT / "chapters/ch02/code/frozen-uk/platform.uml"):
     if p.suffix == ".puml" and p.exists():
         print(f"   {p.name}: Г4 — {len(rule_synonyms(p))}, Г4у — {len(rule_synonyms_refined(p))}")

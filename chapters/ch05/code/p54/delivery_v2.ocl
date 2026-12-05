@@ -1,38 +1,38 @@
-package доставка
+package delivery
 
-context Замовлення
-inv І1_непорожнє:       self.позиції->notEmpty()
-inv І2_кількістьДодатна: self.позиції->forAll(п | п.кількість > 0)
-inv І3_ціниНевідʼємні:   self.позиції->forAll(п | п.ціна >= 0)
-inv В6_мінімальнаСума:
-    self.позиції->collect(п | п.ціна * п.кількість)->sum()
-      >= self.продавець.мінімальнаСума
+context Order
+inv I1_notEmpty:          self.items->notEmpty()
+inv I2_positiveQty:       self.items->forAll(i | i.qty > 0)
+inv I3_nonNegativePrices: self.items->forAll(i | i.price >= 0)
+inv B6_minOrder:
+    self.items->collect(i | i.price * i.qty)->sum()
+      >= self.merchant.minOrder
 
-context Замовлення::сума : Real
-derive: self.позиції->collect(п | п.ціна * п.кількість)->sum()
+context Order::total : Real
+derive: self.items->collect(i | i.price * i.qty)->sum()
 
-context Замовлення::статус : СтатусЗамовлення
-init: СтатусЗамовлення::створено
+context Order::status : OrderStatus
+init: OrderStatus::created
 
-context Замовлення::додатиПозицію(кількість : Integer, ціна : Real) : OclVoid
-pre:  кількість > 0 and ціна >= 0
-      and self.статус = СтатусЗамовлення::створено
-post: self.позиції->size() = self.позиції@pre->size() + 1
+context Order::addItem(qty : Integer, price : Real) : OclVoid
+pre:  qty > 0 and price >= 0
+      and self.status = OrderStatus::created
+post: self.items->size() = self.items@pre->size() + 1
 
-context Доставка
-inv Д1_фактичнийПіслязапланованого:
-    self.фактичнийЧас <> null implies self.фактичнийЧас.значення > self.плановийЧас.значення
+context Delivery
+inv D1_actualAfterPlanned:
+    self.actualTime <> null implies self.actualTime.value > self.plannedTime.value
 
--- Підрозділ 5.4 (модель v4): тип даних КодЗамовлення і оплата готівкою
-context КодЗамовлення
-inv К1_чотириЦифри:
-    self.значення.size() = 4
-      and self.значення.characters()->forAll(c | '0123456789'.indexOf(c) > 0)
+-- Section 5.4 (model v4): data type OrderCode and cash payment
+context OrderCode
+inv K1_fourDigits:
+    self.value.size() = 4
+      and self.value.characters()->forAll(c | '0123456789'.indexOf(c) > 0)
 
-context Замовлення
-inv Г1_готівкаБезПлатежуДоВручення:
-    (self.спосібОплати = СпосібОплати::готівка
-      and self.статус <> СтатусЗамовлення::доставлено)
-      implies self.платежі->isEmpty()
+context Order
+inv G1_cashNoPaymentBeforeHandover:
+    (self.paymentMethod = PaymentMethod::cash
+      and self.status <> OrderStatus::delivered)
+      implies self.payments->isEmpty()
 
 endpackage

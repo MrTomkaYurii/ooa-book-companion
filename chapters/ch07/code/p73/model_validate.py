@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "tools"))
-from model_evolution import parse_domain, parse_sm  # noqa: E402
+from model_evolution_uk import parse_domain, parse_sm  # noqa: E402
 from ocl_mini import Evaluator, OclError, Ref  # noqa: E402
 from ssd_check import (Model, World, check_invariants, check_multiplicities, frame_violations,  # noqa: E402
                        load_ocl, parse_contracts, run_effect)
@@ -35,7 +35,7 @@ P73 = Path(__file__).resolve().parent
 VERSIONS = {"v6": (P72 / "delivery_v6.ocl", P72 / "contracts_v5.ct"), "v7": (P73 / "delivery_v7.ocl", P73 / "contracts_v6.ct")}
 DOMAIN = P72 / "domain_v6.puml"
 OCL, CT = VERSIONS["v6"]
-SM = ROOT / "chapters/ch05/code/p54/order_states_v5.puml"
+SM = ROOT / "chapters/ch05/code/p54-uk/order_states_v5.puml"
 SNAP0 = json.loads((P72 / "snapshot_typed.json").read_text(encoding="utf-8"))
 STATUSES = ["створено", "оплачено", "готується", "готово", "переданоКурʼєру", "доставлено", "скасовано"]
 CLOCK0 = "2026-11-28T12:00"

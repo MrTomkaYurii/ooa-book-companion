@@ -686,7 +686,7 @@ def main():
 
     statuses = None
     if getattr(a, "model", None):
-        from model_evolution import parse_domain
+        from model_evolution_uk import parse_domain
         statuses = set(parse_domain(a.model)["enums"].get(a.statuses, []))
 
     if a.cmd == "check":

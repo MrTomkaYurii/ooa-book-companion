@@ -1,0 +1,29 @@
+Use case specifications: 6; main scenario steps 31; extensions 12
+[yes] SpR1: findings 0
+[yes] SpR2: findings 0
+[yes] SpR3: findings 0
+[yes] SpR4: findings 0
+[yes] SpR5: findings 0
+[yes] SpR6: findings 0
+[yes] SpR7: findings 0
+[yes] SpR8: findings 0
+Execution on the state machine (order_states_v5.puml): scenarios 18, successful 18; outside the state machine 0
+   [yes] UC1 main: (no events)
+   [yes] UC1 3a: (no events)
+   [yes] UC1 4a: (no events)
+   [yes] UC2 main: paymentConfirmed: created → paid
+   [yes] UC2 3a: paymentConfirmed: created → paid
+   [yes] UC2 *a: after(15 min): created → cancelled
+   [yes] UC3 main: (no events)
+   [yes] UC3 2a: (no events)
+   [yes] UC3 4a: (no events)
+   [yes] UC4 main: confirmDelivery: handedToCourier → delivered
+   [yes] UC4 4a: confirmDelivery: handedToCourier → delivered
+   [yes] UC4 2a: (no events)
+   [yes] UC4 5a: confirmDelivery: handedToCourier → delivered
+   [yes] UC5 main: cancel: paid → cancelled
+   [yes] UC5 2a: merchantAccepted: paid → preparing
+   [yes] UC5 2b: merchantAccepted: paid → preparing → cancel: preparing → cancelled
+   [yes] UC7 main: merchantMarkedReady: preparing → ready
+   [yes] UC7 1a: courierPickedUp: deferred in "preparing" → merchantMarkedReady: preparing → ready → courierPickedUp: ready → handedToCourier
+Summary: findings 0

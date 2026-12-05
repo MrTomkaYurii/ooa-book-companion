@@ -31,7 +31,7 @@ ENV = dict(os.environ, JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8 -Dstdout.encodin
 OUT = ТУТ / "sm_out"
 OUT.mkdir(exist_ok=True)
 МОДЕЛІ = {"order_states": КОРІНЬ / "chapters/ch02/code/p23/models/order_states.puml",
-          "order_states_v5": КОРІНЬ / "chapters/ch05/code/p54/order_states_v5.puml"}
+          "order_states_v5": КОРІНЬ / "chapters/ch05/code/p54-uk/order_states_v5.puml"}
 
 
 def to_tsv(name, trans, behav):

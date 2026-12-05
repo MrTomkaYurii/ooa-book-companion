@@ -1,22 +1,22 @@
-Специфікація: Вимоги до платформи замовлення та доставки їжі (ітерація 1), версія 5 (підрозділ 5.4: оплата готівкою, звільнення курʼєра під час скасування; моделі domain_v4, автомат v5)
-Системних вимог 27, вимог зацікавлених сторін 12; елементів моделей: класифікаторів 15, атрибутів 29, станів 7, переходів 13, подій 9, обмежень OCL 7
-1. Атрибути вимог
-   [так] без зауважень 27 з 27
-2. Мовні критерії (нечіткі терміни)
-   [так] без зауважень 27 з 27
-3. Формулювання і шаблон
-   [так] без зауважень 27 з 27
-   розпізнані шаблони EARS: подієва (Коли…) — 14; повсюдна — 8; станова (Поки…) — 3; небажана поведінка (Якщо…, то…) — 2
-4. Одиничність
-   [так] без зауважень 27 з 27
-5. Вимірюваність вимог якості
-   [так] без зауважень 27 з 27
-6. Трасування до моделей ООА
-   [так] без зауважень 27 з 27
-7. Узгодженість з автоматом станів
-   [так] без зауважень 27 з 27
-8. Набір вимог
-   [так] прогалин і порушень набору: 0
-9. Зворотне трасування автомата станів (інформативно)
-   [інфо] переходів без жодної вимоги: 0 з 10
-Підсумок: вимог без зауважень 27 з 27; зауважень 0; 
+Specification: Requirements for the food ordering and delivery platform (iteration 1), version 5 (section 5.4: cash payment, releasing the courier on cancellation; domain_v4, state machine v5)
+System requirements 27, stakeholder requirements 12; model elements: classifiers 15, attributes 29, states 7, transitions 13, events 9, OCL constraints 7
+1. Requirement attributes
+   [yes] without findings 27 of 27
+2. Language criteria (vague terms)
+   [yes] without findings 27 of 27
+3. Wording and template
+   [yes] without findings 27 of 27
+   recognised EARS patterns: event-driven (When…) — 14; ubiquitous — 8; state-driven (While…) — 3; unwanted behaviour (If…, then…) — 2
+4. Singularity
+   [yes] without findings 27 of 27
+5. Measurability of quality requirements
+   [yes] without findings 27 of 27
+6. Traceability to the OOA models
+   [yes] without findings 27 of 27
+7. Consistency with the state machine
+   [yes] without findings 27 of 27
+8. Requirement set
+   [yes] gaps and violations of the set: 0
+9. Backward traceability of the state machine (informative)
+   [info] transitions without any requirement: 0 of 10
+Summary: requirements without findings 27 of 27; findings 0; 

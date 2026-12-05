@@ -15,7 +15,7 @@ import llm  # noqa: E402
 
 PROTO = (HERE / "protocol.md").read_text(encoding="utf-8")
 IFACE = PROTO.split("```text\n")[1].split("```")[0]
-SPEC = (ROOT / "chapters/ch05/code/p54/uc_specs_v3.md").read_text(encoding="utf-8")
+SPEC = (ROOT / "chapters/ch05/code/p54-uk/uc_specs_v3.md").read_text(encoding="utf-8")
 UC1 = SPEC[SPEC.index("# UC1"):SPEC.index("# UC2")]
 SYS = "Ти — інженер-програміст. Відповідай одним блоком коду, без пояснень."
 
