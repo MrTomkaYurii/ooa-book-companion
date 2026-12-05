@@ -97,7 +97,7 @@ def main(path):
     stripped = base / "_no_rules.json"
     stripped.write_text(json.dumps(dict(ad, відповідності=[]), ensure_ascii=False), encoding="utf-8")
     try:
-        out = subprocess.run([sys.executable, str(КОРІНЬ / "tools/ad_check.py"), str(stripped)],
+        out = subprocess.run([sys.executable, str(КОРІНЬ / "tools/frozen-uk/ad_check.py"), str(stripped)],
                              capture_output=True, encoding="utf-8").stdout.rstrip().splitlines()
     finally:
         stripped.unlink()

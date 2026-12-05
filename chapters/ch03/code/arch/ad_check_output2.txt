@@ -1,39 +1,40 @@
-Опис архітектури: Платформа замовлення та доставки їжі
-1. Зацікавлені сторони й інтереси
-   [так] Клієнт: інтересів 1
-   [так] Продавець: інтересів 1
-   [так] Власник продукту: інтересів 3
-   [так] Розробники: інтересів 3
-   [так] Експлуатація (DevOps): інтересів 2
-   [так] Служба безпеки: інтересів 1
-   [так] Аналітик предметної області: інтересів 2
-   [так] інтересів 9; не охоплено точками зору: немає
-2. Точки зору й види
-   [так] точка зору «Контекст»: видів моделей 1; видів 1
-   [так] точка зору «Контейнери»: видів моделей 1; видів 1
-   [так] точка зору «Компоненти»: видів моделей 2; видів 1
-   [так] точка зору «Поведінка»: видів моделей 2; видів 1
-   [так] точка зору «Розгортання»: видів моделей 1; видів 1
-   [так] вид «Вид контексту» → «Контекст», моделей 1
-   [так]    c4_context.puml: елементів 8, зв'язків 8, зв'язків з невідомими елементами 0
-   [так] вид «Вид контейнерів» → «Контейнери», моделей 1
-   [так]    c4_container.puml: елементів 16, зв'язків 17, зв'язків з невідомими елементами 0
-   [так] вид «Вид компонентів сервісу «Замовлення»» → «Компоненти», моделей 1
-   [так]    c4_component.puml: елементів 11, зв'язків 10, зв'язків з невідомими елементами 0
-   [так] вид «Вид поведінки замовлення» → «Поведінка», моделей 1
-   [так] вид «Вид розгортання» → «Розгортання», моделей 1
-   [так]    c4_deployment.puml: елементів 10, зв'язків 7, зв'язків з невідомими елементами 0
-3. Прогалини опису
-   [так] інтереси, охоплені лише точками зору без видів: немає
-4. Відповідності між видами
-   [так] В1 контейнери ↔ обмежені контексти: контекстів 5, без сервісу: немає
-   [так] В2 рівні C4 узгоджені: зовнішніх контейнерів 5, відсутніх на рівні 2: немає
-   [так] В3 компоненти ↔ проєктні класи UC1: проєктних класів «control»/«repository» 3, без компонента: немає; заміни {'Каталог': 'КлієнтКаталогу'} (ADR-0006)
-5. Записи архітектурних рішень (ADR)
-   [так] 0001: статус «прийнято», розділи повні, елементів 2, невідомих 0
-   [так] 0002: статус «прийнято», розділи повні, елементів 2, невідомих 0
-   [так] 0003: статус «запропоновано», розділи повні, елементів 2, невідомих 0
-   [так] 0004: статус «прийнято», розділи повні, елементів 3, невідомих 0
-   [так] 0005: статус «прийнято», розділи повні, елементів 4, невідомих 0
-   [так] 0006: статус «прийнято», розділи повні, елементів 3, невідомих 0
-Підсумок: перевірок з невідповідностями 0
+Architecture description: Food ordering and delivery platform
+1. Stakeholders and concerns
+   [yes] Customer: concerns 1
+   [yes] Merchant: concerns 1
+   [yes] Product owner: concerns 3
+   [yes] Developers: concerns 3
+   [yes] Operations (DevOps): concerns 2
+   [yes] Security team: concerns 1
+   [yes] Domain analyst: concerns 2
+   [yes] concerns 9; not framed by viewpoints: none
+2. Viewpoints and views
+   [yes] viewpoint "Context": model kinds 1; views 1
+   [yes] viewpoint "Containers": model kinds 1; views 1
+   [yes] viewpoint "Components": model kinds 2; views 1
+   [yes] viewpoint "Behavior": model kinds 2; views 1
+   [yes] viewpoint "Deployment": model kinds 1; views 1
+   [yes] view "Context view" → "Context", models 1
+   [yes]    c4_context.puml: elements 8, relations 8, relations with unknown elements 0
+   [yes] view "Container view" → "Containers", models 1
+   [yes]    c4_container.puml: elements 16, relations 17, relations with unknown elements 0
+   [yes] view "Component view of the Order service" → "Components", models 1
+   [yes]    c4_component.puml: elements 11, relations 10, relations with unknown elements 0
+   [yes] view "Order behavior view" → "Behavior", models 1
+   [yes] view "Deployment view" → "Deployment", models 1
+   [yes]    c4_deployment.puml: elements 10, relations 7, relations with unknown elements 0
+3. Gaps in the description
+   [yes] concerns framed only by viewpoints without views: none
+4. Correspondences between views
+   [yes] C1 containers ↔ bounded contexts: contexts 5, without a service: none
+   [yes] C2 C4 levels are consistent: external containers 5, missing at level 2: none
+   [yes] C3 components ↔ UC1 design classes: «control»/«repository» design classes 3, without a component: none; replacements {'Catalog': 'CatalogClient'} (ADR-0006)
+5. Architecture decision records (ADR)
+   [yes] 0001: status "accepted", sections complete, elements 2, unknown 0
+   [yes] 0002: status "accepted", sections complete, elements 2, unknown 0
+   [yes] 0003: status "proposed", sections complete, elements 2, unknown 0
+   [yes] 0004: status "accepted", sections complete, elements 3, unknown 0
+   [yes] 0005: status "accepted", sections complete, elements 4, unknown 0
+   [yes] 0006: status "accepted", sections complete, elements 3, unknown 0
+   [yes] 0007: status "accepted", sections complete, elements 3, unknown 0
+Total: checks with nonconformities 0
