@@ -43,7 +43,7 @@ for i in (1, 2, 3):
     mf = HERE / "answers" / f"B{i}_model.puml"
     mf.parent.mkdir(exist_ok=True)
     mf.write_text(m, encoding="utf-8", newline="\n")
-    r = subprocess.run([sys.executable, str(ROOT / "tools/check_domain_model.py"), str(mf)], capture_output=True,
+    r = subprocess.run([sys.executable, str(ROOT / "tools/frozen-uk/check_domain_model.py"), str(mf)], capture_output=True,
                        text=True, encoding="utf-8")
     print(f"B{i} модель: check_domain_model код {r.returncode}")
     if r.returncode:

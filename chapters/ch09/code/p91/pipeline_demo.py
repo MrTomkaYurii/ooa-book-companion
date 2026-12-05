@@ -209,7 +209,7 @@ def check_model(code):
     p.write_text(merged, encoding="utf-8")
     r = subprocess.run([sys.executable, str(ROOT / "tools/check_domain_model.py"), str(p)],
                        capture_output=True, text=True, encoding="utf-8")
-    viol = [ln.strip() for ln in r.stdout.splitlines() if re.match(r"\s*А\d", ln.strip())]
+    viol = [ln.strip() for ln in r.stdout.splitlines() if re.match(r"\s*A\d", ln.strip())]
     return r.returncode, viol, r.stdout
 
 
