@@ -1,11 +1,11 @@
-"""Підрозділ 7.2. Матриця збереження інваріантів «операція × інваріант».
+"""Section 7.2. The “operation × invariant” preservation matrix.
 
   python -I chapters/ch07/code/p72/inv_matrix.py <domain.puml> <contracts.ct> <delivery.ocl> [--json out.json]
 
-Інваріант I зачіпає операцію O (зобовʼязання «O зберігає I»), якщо рамка O («зміни:») містить
-  * властивість Клас.ф, яку I читає (навігацією чи через означення def), або
-  * клас X, екземпляри якого O створює, а I має контекст X або читає властивість класу X чи роль, що веде до X.
-Решта пар не потребує перевірки: операція не змінює нічого, від чого залежить інваріант (принцип рамки).
+Invariant I touches operation O (obligation “O preserves I”) if the frame of O (“changes:”) contains
+  * a property Class.f that I reads (by navigation or through a def definition), or
+  * a class X whose instances O creates, and I has context X or reads a property of X or a role leading to X.
+The other pairs need no check: the operation changes nothing the invariant depends on (the frame principle).
 """
 import json
 import sys
@@ -13,13 +13,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "tools"))
-from ssd_check_uk import Model, load_ocl, parse_contracts, parse_domain  # noqa: E402
-from ocl_mini_uk import names_in  # noqa: E402
+from ssd_check import Model, load_ocl, parse_contracts, parse_domain  # noqa: E402
+from ocl_mini import names_in  # noqa: E402
 
 
 def reads(model, cls, ast):
-    """Множина «Клас.властивість», які читає вираз. Тип кожного підвиразу виводиться з моделі,
-    тому однакові імена властивостей різних класів (Платіж.сума і Гроші.сума) не змішуються."""
+    """The set of “Class.property” an expression reads. The type of every subexpression is inferred from the model,
+    so identical property names of different classes (Payment.amount and Money.total) are not mixed."""
     out = set()
 
     def typ(c, n):
@@ -72,7 +72,7 @@ def main():
     load_ocl(sys.argv[3], model)
     invs = [(cls, name, reads(model, cls, ast)) for cls, name, ast, _ in model.invs if cls not in dom["datatypes"]]
     target = {f"{c}.{r}": t for (c, r), (_, _, _, t) in model.roles.items()}
-    ops = [c for c in contracts if c.changes and c.changes != "немає"]
+    ops = [c for c in contracts if c.changes and c.changes != "none"]
     rows, total = [], 0
     for c in ops:
         frame = {s.strip() for s in c.changes.split(",")}
@@ -87,17 +87,17 @@ def main():
             total += bool(hit)
         rows.append((c.name, row))
     short = [n.split("_")[0] for _, n, _ in invs]
-    print("операція".ljust(22), " ".join(s.rjust(3) for s in short), " Σ")
+    print("operation".ljust(22), " ".join(s.rjust(3) for s in short), " Σ")
     for op, row in rows:
         print(op.ljust(22), " ".join(("■" if h else "·").rjust(3) for h in row), f"{sum(bool(h) for h in row):2}")
     print("Σ".ljust(22), " ".join(str(sum(bool(r[i]) for _, r in rows)).rjust(3) for i in range(len(invs))))
     n = len(ops) * len(invs)
-    print(f"\nОперацій з рамкою: {len(ops)}; інваріантів: {len(invs)}; пар: {n}; зобовʼязань: {total} "
-          f"({100 * total / n:.1f} %); не потребують перевірки: {n - total}")
+    print(f"\nOperations with a frame: {len(ops)}; invariants: {len(invs)}; pairs: {n}; obligations: {total} "
+          f"({100 * total / n:.1f} %); need no check: {n - total}")
     if "--json" in sys.argv:
         Path(sys.argv[sys.argv.index("--json") + 1]).write_text(json.dumps(
-            {"інваріанти": [n for _, n, _ in invs], "контексти": [c for c, _, _ in invs],
-             "операції": [op for op, _ in rows], "матриця": [row for _, row in rows]}, ensure_ascii=False, indent=1),
+            {"invariants": [n for _, n, _ in invs], "contexts": [c for c, _, _ in invs],
+             "operations": [op for op, _ in rows], "matrix": [row for _, row in rows]}, ensure_ascii=False, indent=1),
             encoding="utf-8")
 
 

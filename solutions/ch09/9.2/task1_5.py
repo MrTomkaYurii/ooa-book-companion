@@ -16,7 +16,7 @@ from ocl_mini_uk import names_in, parse  # noqa: E402
 from ssd_check_uk import Model, parse_contracts, parse_domain  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
-P72 = ROOT / "chapters/ch07/code/p72"
+P72 = ROOT / "chapters/ch07/code/p72-uk"
 domain = parse_domain(P72 / "domain_v6.puml")
 roles, _, _ = parse_contracts(P72 / "contracts_v5.ct")
 ROLE_NAMES = {role for _, role in Model(domain, roles).roles}

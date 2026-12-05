@@ -2,7 +2,7 @@
 
   python solutions/ch07/7.2/task4_5.py   (після task2_3.py)
 
-Матриця: reads() беруться з chapters/ch07/code/p72/inv_matrix.py без змін.
+Матриця: reads() беруться з chapters/ch07/code/p72-uk/inv_matrix.py без змін.
 """
 import json
 import sys

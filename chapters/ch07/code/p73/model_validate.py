@@ -13,7 +13,7 @@ explore — пошук у ширину станів, досяжних з поч�
           фактичний час, платежі). Порівнюється з допустимими станами простору і з переходами автомата.
 gen     — генерація перевірок: сценарії-тести Gherkin для кожного досяжного переходу, тести відмови для
           кожного вимкненого виклику з назвою хибної передумови, негативні знімки для кожного інваріанта.
-Модель, обмеження й контракти — кінцеві версії підрозділу 7.2 (ch07/code/p72).
+Модель, обмеження й контракти — кінцеві версії підрозділу 7.2 (ch07/code/p72-uk).
 """
 import collections
 import copy
@@ -30,7 +30,7 @@ from ocl_mini_uk import Evaluator, OclError, Ref  # noqa: E402
 from ssd_check_uk import (Model, World, check_invariants, check_multiplicities, frame_violations,  # noqa: E402
                        load_ocl, parse_contracts, run_effect)
 
-P72 = ROOT / "chapters/ch07/code/p72"
+P72 = ROOT / "chapters/ch07/code/p72-uk"
 P73 = Path(__file__).resolve().parent
 VERSIONS = {"v6": (P72 / "delivery_v6.ocl", P72 / "contracts_v5.ct"), "v7": (P73 / "delivery_v7.ocl", P73 / "contracts_v6.ct")}
 DOMAIN = P72 / "domain_v6.puml"

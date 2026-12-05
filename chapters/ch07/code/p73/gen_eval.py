@@ -19,7 +19,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent / "p72"))
+sys.path.insert(0, str(HERE.parent / "p72-uk"))
 import model_validate as mv  # noqa: E402
 from contract_strength import mutants  # noqa: E402
 from ssd_check_uk import World, parse_contracts  # noqa: E402
