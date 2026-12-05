@@ -18,7 +18,7 @@ SRC = ROOT / "chapters/ch02/code/frozen-uk/domain_v2.puml"
 OUT = Path(__file__).resolve().parent / "mutants"
 P43 = ROOT / "chapters/ch04/code/p43-uk"
 TEXTS = [str(P43 / "requirements_v4.json"), str(P43 / "uc_specs_v2.md"), str(P43 / "stories_v2.feature"),
-         "--glossary", str(ROOT / "chapters/ch05/glossary_delivery_platform.csv")]
+         "--glossary", str(ROOT / "chapters/ch05/glossary_delivery_platform_uk.csv")]
 
 
 def add_member(t, cls, member):

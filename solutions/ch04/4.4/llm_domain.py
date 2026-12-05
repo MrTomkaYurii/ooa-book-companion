@@ -25,7 +25,7 @@ from model_diff import ATTR_RE, bounds  # noqa: E402
 
 P43 = ROOT / "chapters/ch04/code/p43-uk"
 GOLD = ROOT / "chapters/ch02/code/frozen-uk/domain_v2.puml"
-GLOSSARY = ROOT / "chapters/ch05/glossary_delivery_platform.csv"
+GLOSSARY = ROOT / "chapters/ch05/glossary_delivery_platform_uk.csv"
 TEXTS = [P43 / "requirements_v4.json", P43 / "uc_specs_v2.md", P43 / "stories_v2.feature"]
 req = json.loads(TEXTS[0].read_text(encoding="utf-8"))
 

@@ -1,16 +1,16 @@
-контекст;термін;вид;визначення;синоніми
-Доставка;Відправлення;клас;Доручення доставити вантаж одного оплаченого замовлення одержувачу в заданому вікні часу;посилка, доставка
-Доставка;Вантаж;клас;Фізичний вміст відправлення з характеристиками, важливими для перевезення;товар
-Доставка;Курʼєр;клас;Виконавець доставок, що працює змінами;кур'єр, водій
-Доставка;Зміна;клас;Інтервал роботи курʼєра;
-Доставка;Доставлення;клас;Факт успішного вручення відправлення з підтвердженням;вручення
-Доставка;Адреса;тип даних;Місце вручення;
-Доставка;Одержувач;тип даних;Контактні дані особи, яка приймає відправлення;клієнт, отримувач
-Доставка;Інтервал;тип даних;Проміжок часу від і до;вікно
-Доставка;ДатаЧас;тип даних;Момент часу у форматі ISO 8601;
-Доставка;СтатусВідправлення;перелічення;Етап життєвого циклу відправлення;
-Доставка;ВидТранспорту;перелічення;Спосіб пересування курʼєра;
-Доставка;ВидПідтвердження;перелічення;Спосіб підтвердження вручення;
-Замовлення;Замовлення;клас;Зобовʼязання клієнта купити товари одного продавця за зафіксованими цінами;кошик
-Замовлення;ПозиціяЗамовлення;клас;Рядок замовлення зі знімком назви та ціни товару;товар
-Каталог;Товар;клас;Позиція каталогу продавця з описом і поточною ціною;страва
+context;term;kind;definition;synonyms
+Delivery;Shipment;class;An assignment to deliver the cargo of one paid order to a recipient in a given time window;parcel, delivery
+Delivery;Cargo;class;The physical content of a shipment with the characteristics important for carriage;product
+Delivery;Courier;class;A performer of deliveries who works in shifts;driver
+Delivery;Shift;class;An interval of a courier's work;
+Delivery;DeliveryRecord;class;The fact of a successful handover of a shipment with a confirmation;handover
+Delivery;Address;data type;The place of handover;
+Delivery;Recipient;data type;Contact data of the person who receives the shipment;customer, receiver
+Delivery;Interval;data type;A period of time from and to;window
+Delivery;DateTime;data type;A moment of time in ISO 8601 format;
+Delivery;ShipmentStatus;enumeration;A stage of the life cycle of a shipment;
+Delivery;VehicleType;enumeration;The way a courier moves;
+Delivery;ConfirmationKind;enumeration;The way a handover is confirmed;
+Orders;Order;class;A commitment of a customer to buy products of one merchant at fixed prices;cart
+Orders;OrderItem;class;A line of an order with a snapshot of the product name and price;product
+Catalog;Product;class;An item of a merchant's catalog with a description and a current price;dish
