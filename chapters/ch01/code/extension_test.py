@@ -10,11 +10,11 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 class DailyProductDiscount(o.DiscountRule):
     def __init__(self, order, product_name, share):
-        self._з, self._name, self._share = order, product_name, share
+        self._order, self._name, self._share = order, product_name, share
 
     def discount(self, total):
         subtotal = o.ZERO
-        for it in self._з.items:
+        for it in self._order.items:
             if it.name == self._name:
                 subtotal = subtotal + it.subtotal()
         return subtotal.multiply(self._share)
