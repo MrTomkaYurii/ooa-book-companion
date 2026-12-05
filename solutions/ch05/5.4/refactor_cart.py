@@ -136,7 +136,7 @@ for value in ("картка", "готівка"):
         text, dropped = scope["applicable"](new[f], value)
         target = Path(__import__("tempfile").mkdtemp()) / f
         target.write_text(text, encoding="utf-8")
-        out = tool("spec_check.py", kind, target, P54 / "requirements_v5.json", OUT / "order_states.puml", *UC,
+        out = tool("spec_check_uk.py", kind, target, P54 / "requirements_v5.json", OUT / "order_states.puml", *UC,
                    "--var", f"спосібОплати={value}")
         print(f"   {value:<8} {kind}: вилучено незастосовних {dropped}; " + "; ".join(x for x in out.splitlines() if x.startswith(("Виконання", "Підсумок"))))
 print("== змінені артефакти (рядків: додано + вилучено)")

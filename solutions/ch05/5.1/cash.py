@@ -110,7 +110,7 @@ for code, title, files in (("a", "(а) готівку вилучено", a), ("b
     for value in values:
         for kind, f in (("uc", "uc_specs.md"), ("stories", "stories.feature")):
             report.append(f"== spec_check {kind}, спосібОплати={value}\n" + tool(
-                "spec_check.py", kind, d / f, d / "requirements.json", d / "order_states.puml", *UC,
+                "spec_check_uk.py", kind, d / f, d / "requirements.json", d / "order_states.puml", *UC,
                 "--var", f"спосібОплати={value}"))
     (d / "report.out.txt").write_text("\n".join(report), encoding="utf-8", newline="\n")
     print(f"===== {title}")

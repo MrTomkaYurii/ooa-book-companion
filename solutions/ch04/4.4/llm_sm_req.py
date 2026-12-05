@@ -41,7 +41,7 @@ PROMPT = """Побудуй автомат станів UML замовлення 
 
 
 def spec_check(kind, text_file, sm):
-    out = subprocess.run([sys.executable, str(ROOT / "tools/spec_check.py"), kind, str(text_file), str(REQ), str(sm),
+    out = subprocess.run([sys.executable, str(ROOT / "tools/spec_check_uk.py"), kind, str(text_file), str(REQ), str(sm),
                           str(P43 / "uc_v3_client.puml"), str(P43 / "uc_v3_seller_courier.puml")],
                          capture_output=True, encoding="utf-8")
     if out.returncode and not out.stdout:
