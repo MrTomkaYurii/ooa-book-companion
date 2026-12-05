@@ -1,25 +1,25 @@
 @startuml c4_context
-' Вид контексту (C4, рівень 1) платформи замовлення та доставки їжі
+' Context view (C4, level 1) of the food ordering and delivery platform
 !include <C4/C4_Context>
 skinparam defaultFontName "Arial"
 
-Person(client, "Клієнт", "Замовляє й оплачує їжу, стежить за доставкою")
-Person(seller, "Продавець", "Веде меню, приймає й готує замовлення")
-Person(courier, "Курʼєр", "Забирає й доставляє замовлення")
-Person(support, "Оператор підтримки", "Розв'язує проблемні замовлення")
+Person(client, "Customer", "Orders and pays for food, tracks delivery")
+Person(seller, "Merchant", "Maintains the menu, accepts and cooks orders")
+Person(courier, "Courier", "Picks up and delivers orders")
+Person(support, "Support operator", "Resolves problem orders")
 
-System(platform, "Платформа доставки", "Приймає замовлення, координує оплату, приготування й доставку")
+System(platform, "Delivery platform", "Takes orders, coordinates payment, cooking and delivery")
 
-System_Ext(psp, "Платіжний провайдер", "Обробляє платежі карткою й гаманцем")
-System_Ext(maps, "Картографічний сервіс", "Геокодування адрес і маршрути")
-System_Ext(notify, "Сервіс сповіщень", "Надсилає SMS і push-повідомлення")
+System_Ext(psp, "Payment provider", "Processes card and wallet payments")
+System_Ext(maps, "Map service", "Address geocoding and routes")
+System_Ext(notify, "Notification service", "Sends SMS and push notifications")
 
-Rel(client, platform, "Оформлює замовлення, оплачує, стежить")
-Rel(seller, platform, "Веде меню, приймає замовлення")
-Rel(courier, platform, "Отримує призначення, підтверджує доставку")
-Rel(support, platform, "Переглядає й скасовує замовлення")
-Rel(platform, psp, "Ініціює платежі й повернення", "HTTPS")
-Rel(psp, platform, "Підтверджує оплату", "вебхук")
-Rel(platform, maps, "Будує маршрути", "HTTPS")
-Rel(platform, notify, "Надсилає сповіщення", "HTTPS")
+Rel(client, platform, "Places an order, pays, tracks")
+Rel(seller, platform, "Maintains the menu, accepts orders")
+Rel(courier, platform, "Receives assignments, confirms delivery")
+Rel(support, platform, "Views and cancels orders")
+Rel(platform, psp, "Initiates payments and refunds", "HTTPS")
+Rel(psp, platform, "Confirms payment", "webhook")
+Rel(platform, maps, "Builds routes", "HTTPS")
+Rel(platform, notify, "Sends notifications", "HTTPS")
 @enduml
