@@ -1,8 +1,7 @@
 {
-  "roles": {"Замовлення.ПозиціяЗамовлення": "позиції", "ПозиціяЗамовлення.Замовлення": "замовлення",
-            "Клієнт.Замовлення": "замовлення", "Продавець.Замовлення": "замовлення", "Продавець.Товар": "товари",
-            "Замовлення.Платіж": "платежі", "Курʼєр.Доставка": "доставки"},
-  "types": {"Гроші": "Real"},
-  "extra_attributes": [["ДатаЧас", "значення", "String"]],
-  "operations": [["Замовлення", "додатиПозицію", "кількість:Integer,ціна:Real"]]
+  "roles": {"Order.OrderItem": "items", "OrderItem.Order": "order",
+            "Customer.Order": "orders", "Merchant.Order": "orders", "Merchant.Product": "products",
+            "Order.Payment": "payments", "Courier.Delivery": "deliveries"},
+  "types": {"Money": "Real"},
+  "operations": [["Order", "addItem", "qty:Integer,price:Real"]]
 }

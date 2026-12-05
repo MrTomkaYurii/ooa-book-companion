@@ -1,21 +1,21 @@
-== Завдання 3. А1–А5 мовою OCL: розібрано виразів 10
- а) domain_ddd.uml
-   перевірок: 217; порушень: 0
- б) модель із 9 внесеними порушеннями
-   перевірок: 229; порушень: 9
-   [А1 видимість] Клієнт.телефон
-   [А1 навігованість] асоціація «оплачується» [Платіж, Замовлення]
-   [А1 операції] Замовлення
-   [А2 зовнішній ключ] Замовлення.клієнтId
-   [А2 тип-клас] Замовлення.покупець
-   [А3 тип] Товар.вага
-   [А4 композит] асоціація «містить» [ПозиціяЗамовлення, Замовлення]
-   [А5 кратності] асоціація «оплачується» [Платіж, Замовлення]
-   [А5 назва] асоціація «» [Товар, ПозиціяЗамовлення]
-== Завдання 4. Обмеження меж обмежених контекстів у профілі
-   обмеження збережено в профілі: ddd_ctx.profile.uml (стереотип.ownedRule, мова OCL)
- а) дозволені асоціації
-   перевірок: 4; порушень: 0
- б) додано дві асоціації між контекстами
-   перевірок: 6; порушень: 2
-   [МК1] асоціація «отримуєГотівку — ЗАБОРОНЕНА з вкладеного пакета» [Курʼєр, Платіж]; асоціація «доставляється — ЗАБОРОНЕНА» [Доставка, Замовлення]
+== Exercise 3. A1–A5 in OCL: expressions parsed: 10
+ a) domain_ddd.uml
+   checks: 217; violations: 0
+ b) model with 9 injected violations
+   checks: 229; violations: 9
+   [A1 navigability] association «paid by» [Payment, Order]
+   [A1 operations] Order
+   [A1 visibility] Customer.phone
+   [A2 class type] Order.buyer
+   [A2 foreign key] Order.customerId
+   [A3 type] Product.weight
+   [A4 composite] association «contains» [OrderItem, Order]
+   [A5 multiplicities] association «paid by» [Payment, Order]
+   [A5 name] association «» [Product, OrderItem]
+== Exercise 4. Bounded context boundary constraint in the profile
+   constraint saved in the profile: ddd_ctx.profile.uml (stereotype.ownedRule, OCL language)
+ a) allowed associations
+   checks: 4; violations: 0
+ b) two associations between contexts added
+   checks: 6; violations: 2
+   [BC1] association «collectsCash — FORBIDDEN, from a nested package» [Courier, Payment]; association «delivered by — FORBIDDEN» [Delivery, Order]

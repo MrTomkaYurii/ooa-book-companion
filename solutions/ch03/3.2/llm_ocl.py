@@ -8,8 +8,10 @@
 import re
 import sys
 from collections import Counter
+from pathlib import Path
 
-from oclkit import DOMAIN, ТУТ, ocl, order, spec
+sys.path.insert(0, str(Path(__file__).resolve().parent / "frozen-uk"))  # FOR UKRAINIAN TEXT: frozen helpers
+from oclkit_uk import DOMAIN, ТУТ, ocl, order, spec  # noqa: E402
 
 sys.path.insert(0, str(ТУТ.parents[1] / "common"))
 sys.stdout.reconfigure(encoding="utf-8")

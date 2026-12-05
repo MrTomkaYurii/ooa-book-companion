@@ -1,12 +1,12 @@
-Модель: solutions/ch03/3.2/violations_a.puml
-Класифікаторів: 14; асоціацій і зв'язків: 8
-Виявлено порушень: 9
-  [А1] Замовлення --> Платіж: навігована асоціація
-  [А1] Замовлення: операція «скасувати()» на рівні аналізу
-  [А1] Клієнт: позначка видимості в «-телефон : String»
-  [А2] Замовлення.клієнтId: зовнішній ключ замість асоціації
-  [А2] Замовлення.покупець: тип «Клієнт» — клас моделі (дублює асоціацію)
-  [А3] Товар: атрибут «вага» без типу
-  [А4] Замовлення *-- ПозиціяЗамовлення: кратність композита «*» > 1
-  [А5] Замовлення — Платіж: не вказано кратність на одному з кінців
-  [А5] ПозиціяЗамовлення — Товар: асоціація без назви
+Model: solutions/ch03/3.2/violations_a.puml
+Classifiers: 14; associations and links: 8
+Violations found: 9
+  [A1] Customer: visibility mark in '-phone : String'
+  [A1] Order --> Payment: navigable association
+  [A1] Order: operation 'cancel()' at the analysis level
+  [A2] Order.buyer: type 'Customer' is a model class (duplicates an association)
+  [A2] Order.customerId: foreign key instead of an association
+  [A3] Product: attribute 'weight' has no type
+  [A4] Order *-- OrderItem: composite multiplicity '*' > 1
+  [A5] Order — Payment: multiplicity missing at one end
+  [A5] OrderItem — Product: association without a name

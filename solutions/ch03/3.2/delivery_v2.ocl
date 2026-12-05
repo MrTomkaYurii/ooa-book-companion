@@ -1,27 +1,27 @@
-package доставка
+package delivery
 
-context Замовлення
-inv І1_непорожнє:       self.позиції->notEmpty()
-inv І2_кількістьДодатна: self.позиції->forAll(п | п.кількість > 0)
-inv І3_ціниНевідʼємні:   self.позиції->forAll(п | п.ціна >= 0)
-inv І4_товариНеПовторюються: self.позиції->isUnique(п | п.товар)
-inv В6_мінімальнаСума:
-    self.позиції->collect(п | п.ціна * п.кількість)->sum()
-      >= self.продавець.мінімальнаСума
+context Order
+inv I1_notEmpty:          self.items->notEmpty()
+inv I2_positiveQty:       self.items->forAll(i | i.qty > 0)
+inv I3_nonNegativePrices: self.items->forAll(i | i.price >= 0)
+inv I4_uniqueProducts:    self.items->isUnique(i | i.product)
+inv B6_minOrder:
+    self.items->collect(i | i.price * i.qty)->sum()
+      >= self.merchant.minOrder
 
-context Замовлення::сума : Real
-derive: self.позиції->collect(п | п.ціна * п.кількість)->sum()
+context Order::total : Real
+derive: self.items->collect(i | i.price * i.qty)->sum()
 
-context Замовлення::статус : СтатусЗамовлення
-init: СтатусЗамовлення::створено
+context Order::status : OrderStatus
+init: OrderStatus::created
 
-context Замовлення::додатиПозицію(кількість : Integer, ціна : Real) : OclVoid
-pre:  кількість > 0 and ціна >= 0
-      and self.статус = СтатусЗамовлення::створено
-post: self.позиції->size() = self.позиції@pre->size() + 1
+context Order::addItem(qty : Integer, price : Real) : OclVoid
+pre:  qty > 0 and price >= 0
+      and self.status = OrderStatus::created
+post: self.items->size() = self.items@pre->size() + 1
 
-context Доставка
-inv Д1_фактичнийПіслязапланованого:
-    self.фактичнийЧас <> null implies self.фактичнийЧас.значення > self.плановийЧас.значення
+context Delivery
+inv D1_actualAfterPlanned:
+    self.actualTime <> null implies self.actualTime.value > self.plannedTime.value
 
 endpackage

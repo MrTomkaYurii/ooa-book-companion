@@ -1,11 +1,11 @@
-// Підрозділ 3.2, завдання 1, 2, 5, 6. Рушій Eclipse OCL над Ecore-моделлю, побудованою з табличного опису.
+// Section 3.2, exercises 1, 2, 5, 6. The Eclipse OCL engine over an Ecore model built from a tabular description.
 //
-// Використання: java OclTool <model.spec> <script.txt>
-// model.spec (поля через TAB):  C імʼя class|enum   L перелік літерал   A клас атрибут тип низ верх похідний(0|1)
-//                               R клас роль ціль низ верх композиція(0|1)   O клас операція "п:Тип,п:Тип"
-// script.txt:  DOC файл.ocl | INV код клас вираз | PRE код клас операція вираз | POST код клас операція вираз
-//              OBJ імʼя клас | SET обʼєкт атрибут значення | ADD обʼєкт роль обʼєкт
-//              SNAP імʼя обʼєкт | CHECK код обʼєкт | POSTENGINE код обʼєкт | EVAL мітка обʼєкт вираз | SAY текст
+// Usage: java OclTool <model.spec> <script.txt>
+// model.spec (TAB-separated):  C name class|enum   L enum literal   A class attribute type lower upper derived(0|1)
+//                              R class role target lower upper composition(0|1)   O class operation "p:Type,p:Type"
+// script.txt:  DOC file.ocl | INV code class expr | PRE code class operation expr | POST code class operation expr
+//              OBJ name class | SET object attribute value | ADD object role object
+//              SNAP name object | CHECK code object | POSTENGINE code object | EVAL label object expr | SAY text
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
@@ -40,7 +40,7 @@ public class OclTool {
     }
 
     static void build(List<String[]> rows) {
-        PK.setName("доставка");
+        PK.setName("delivery");
         PK.setNsURI("http://lambert.book/delivery");
         PK.setNsPrefix("d");
         for (String[] r : rows) if (r[0].equals("C")) {
@@ -55,7 +55,7 @@ public class OclTool {
             }
             if (r[0].equals("A")) {
                 EClassifier t = type(r[3]);
-                if (t == null) { System.out.println("МОДЕЛЬ: невідомий тип " + r[3] + " атрибута " + r[1] + "." + r[2]); continue; }
+                if (t == null) { System.out.println("MODEL: unknown type " + r[3] + " of attribute " + r[1] + "." + r[2]); continue; }
                 EStructuralFeature f;
                 if (t instanceof EClass target) { EReference x = F.createEReference(); x.setContainment(false); x.setEType(target); f = x; }
                 else { EAttribute x = F.createEAttribute(); x.setEType(t); f = x; }
@@ -101,7 +101,7 @@ public class OclTool {
                         System.out.println("DOC\tok\t" + all.size());
                     }
                     case "INV" -> {
-                        if (cls(w[2]) == null) { System.out.println("PARSE\t" + w[1] + "\tfail\tнемає класу " + w[2]); break; }
+                        if (cls(w[2]) == null) { System.out.println("PARSE\t" + w[1] + "\tfail\tno class " + w[2]); break; }
                         h.setContext(cls(w[2]));
                         cons.put(w[1], h.createInvariant(w[3]));
                         System.out.println("PARSE\t" + w[1] + "\tok");
@@ -139,7 +139,7 @@ public class OclTool {
                         h.setContext(OBJ.get(w[2]).eClass());
                         System.out.println("EVAL\t" + w[1] + "\t" + ocl.createQuery(h.createQuery(w[3])).evaluate(OBJ.get(w[2])));
                     }
-                    default -> System.out.println("невідома команда " + w[0]);
+                    default -> System.out.println("unknown command " + w[0]);
                 }
             } catch (Exception | AssertionError | StackOverflowError e) {
                 String kind = w[0].equals("DOC") ? "DOC" : w[0].equals("INV") || w[0].startsWith("P") && !w[0].equals("POSTENGINE") ? "PARSE" : "ERROR";

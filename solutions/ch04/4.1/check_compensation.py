@@ -4,9 +4,9 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / "ch03/3.2"))
+sys.path.insert(0, str(HERE.parents[1] / "ch03/3.2/frozen-uk"))
 sys.stdout.reconfigure(encoding="utf-8")
-from oclkit import ocl, order  # noqa: E402
+from oclkit_uk import ocl, order  # noqa: E402
 
 MODEL, CFG = HERE / "domain_compensation.puml", HERE / "roles_compensation.json"
 print("1. Документ compensation.ocl:", ocl([("DOC", HERE / "compensation.ocl")], MODEL, CFG)[0].replace("\t", " "))
