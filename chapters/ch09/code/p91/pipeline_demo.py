@@ -1,15 +1,12 @@
-"""FOR UKRAINIAN TEXT: a recorded experiment with Ukrainian prompts and the Ukrainian model (frozen -uk folders).
-Prompts, facts of the reference and messages are Ukrainian.
+"""Section 9.1. The end-to-end pipeline on a new requirement SR-P1 ("promo code").
 
-Підрозділ 9.1. Наскрізний конвеєр на новій вимозі СВ-П1 («промокод»).
-
-Умови:
-  Пс — послідовно: етап 1 (зміни моделі), етап 2 (OCL) за ПРИЙНЯТОЮ моделлю аналітика,
-       етап 3 (контракт) за прийнятими моделлю й OCL;
-  О  — один запит: усі три артефакти з вимоги, моделі v6 і чинного контракту.
-Прогони: t=0 зерно 1; t=0.7 зерна 2, 3.
-Оракули: check_domain_model.py (А1–А5) на злитій моделі; розбір ocl_mini; контрольний перелік
-фактів еталона аналітика (записано ДО прогонів, див. REF).
+Conditions:
+  Pc - sequentially: stage 1 (model changes), stage 2 (OCL) by the analyst's ACCEPTED model,
+       stage 3 (contract) by the accepted model and OCL;
+  O  - one request: all three artifacts from the requirement, model v6 and the current contract.
+Runs: t=0 seed 1; t=0.7 seeds 2, 3.
+Oracles: check_domain_model.py (A1-A5) on the merged model; parsing by ocl_mini; a checklist of facts of the
+analyst's reference (written BEFORE the runs, see the fact tables below).
 
   python chapters/ch09/code/p91/pipeline_demo.py run
   python chapters/ch09/code/p91/pipeline_demo.py eval
@@ -25,98 +22,97 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.stdout.reconfigure(encoding="utf-8")
-from ocl_mini_uk import parse as ocl_parse  # noqa: E402
+from ocl_mini import parse as ocl_parse  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 RUNS = HERE / "runs"
 RUNS.mkdir(exist_ok=True)
-DOMAIN = (ROOT / "chapters/ch07/code/p72-uk/domain_v6.puml").read_text(encoding="utf-8")
-CT = (ROOT / "chapters/ch07/code/p73-uk/contracts_v6.ct").read_text(encoding="utf-8")
-OP = CT[CT.index("операція оформитиЗамовлення"):]
-OP = OP[:OP.index("\nоперація ", 10)]
-MODEL_CORE = DOMAIN[DOMAIN.index("class Клієнт"):DOMAIN.index("Товар -[hidden]")]
+DOMAIN = (ROOT / "chapters/ch07/code/p72/domain_v6.puml").read_text(encoding="utf-8")
+CT = (ROOT / "chapters/ch07/code/p73/contracts_v6.ct").read_text(encoding="utf-8")
+OP = CT[CT.index("operation placeOrder"):]
+OP = OP[:OP.index("\noperation ", 10)]
+MODEL_CORE = DOMAIN[DOMAIN.index("class Customer"):DOMAIN.index("Product -[hidden]")]
 
-REQ = """СВ-П1. Продавець може створювати промокоди. Промокод має унікальний текстовий код, відсоток знижки
-від 1 до 50 і дату закінчення дії. Під час оформлення замовлення клієнт може застосувати не більше одного
-промокоду цього продавця, якщо строк його дії не минув. Кожен клієнт може використати певний промокод
-не більше одного разу. Сума до оплати зменшується на відсоток знижки; мінімальна сума замовлення
-перевіряється до застосування знижки."""
+REQ = """SR-P1. A merchant can create promo codes. A promo code has a unique text code, a discount percentage
+from 1 to 50 and an expiry date. When placing an order a customer can apply no more than one promo code of that
+merchant if it has not expired. Each customer can use a given promo code no more than once. The amount due is
+reduced by the discount percentage; the minimum order amount is checked before the discount is applied."""
 
-# Прийнята аналітиком зміна моделі (вхід етапів 2–3 в умові Пс).
-ACCEPTED_MODEL = """class Промокод {
-  код : String
-  відсоток : Integer
-  дійснийДо : ДатаЧас
+# The model change accepted by the analyst (input of stages 2-3 in condition Pc).
+ACCEPTED_MODEL = """class PromoCode {
+  code : String
+  percent : Integer
+  validUntil : DateTime
 }
-Продавець "1" *-- "0..*" Промокод : видає >
-Замовлення "0..*" -- "0..1" Промокод : застосовує >"""
-ACCEPTED_OCL = """context Промокод
-inv ПК1_відсоток: self.відсоток >= 1 and self.відсоток <= 50
-inv ПК2_унікальнийКод: Промокод.allInstances()->isUnique(п | п.код)
-context Замовлення
-inv ПК3_продавецьПромокоду: self.промокод->notEmpty() implies self.промокод.продавець = self.продавець
-inv ПК4_строкДії: self.промокод->notEmpty() implies self.часСтворення.значення <= self.промокод.дійснийДо.значення
-context Клієнт
-inv ПК5_одинРаз: self.замовлення->select(з | з.промокод->notEmpty())->isUnique(з | з.промокод)"""
+Merchant "1" *-- "0..*" PromoCode : issues >
+Order "0..*" -- "0..1" PromoCode : uses >"""
+ACCEPTED_OCL = """context PromoCode
+inv PC1_percent: self.percent >= 1 and self.percent <= 50
+inv PC2_uniqueCode: PromoCode.allInstances()->isUnique(p | p.code)
+context Order
+inv PC3_merchantOfPromoCode: self.promoCode->notEmpty() implies self.promoCode.merchant = self.merchant
+inv PC4_validity: self.promoCode->notEmpty() implies self.createdAt.value <= self.promoCode.validUntil.value
+context Customer
+inv PC5_oncePerCustomer: self.order->select(o | o.promoCode->notEmpty())->isUnique(o | o.promoCode)"""
 
-SYS = ("Ти — помічник бізнес-аналітика. Відповідай українською. Дотримуйся нотацій з запиту. "
-       "Не додавай пояснень поза блоками коду, якщо їх не просять.")
+SYS = ("You are an assistant of a business analyst. Follow the notations of the request. "
+       "Do not add explanations outside code blocks unless asked.")
 
-P1 = f"""Модель предметної області (PlantUML, UML 2.5.1, рівень аналізу, імена ролей — назви класів з малої літери):
+P1 = f"""Domain model (PlantUML, UML 2.5.1, analysis level, role names are class names starting with a lower-case letter):
 ```plantuml
 {MODEL_CORE}```
-Нова вимога:
+New requirement:
 {REQ}
 
-Завдання: запиши ЛИШЕ ЗМІНИ моделі (нові класи, атрибути, асоціації з кратностями на обох кінцях і назвою)
-у тій самій нотації PlantUML одним блоком ```plantuml```. Не повторюй незмінені класи."""
+Task: write ONLY THE CHANGES of the model (new classes, attributes, associations with multiplicities on both ends and a name)
+in the same PlantUML notation as one ```plantuml``` block. Do not repeat unchanged classes."""
 
-P2 = f"""Модель предметної області (PlantUML):
+P2 = f"""Domain model (PlantUML):
 ```plantuml
 {MODEL_CORE}{ACCEPTED_MODEL}
 ```
-Імена ролей на кінцях асоціацій — назви класів з малої літери (замовлення.промокод, продавець.промокоди,
-клієнт.замовлення). Час порівнюй через атрибут значення типу ДатаЧас.
-Нова вимога:
+Role names on association ends are class names starting with a lower-case letter (order.promoCode, merchant.promoCode,
+customer.order). Compare time through the attribute value of type DateTime.
+New requirement:
 {REQ}
 
-Завдання: запиши інваріанти OCL, що випливають з вимоги, одним блоком ```ocl``` у форматі
-context <Клас>
-inv <Імʼя>: <вираз>"""
+Task: write the OCL invariants that follow from the requirement as one ```ocl``` block in the format
+context <Class>
+inv <Name>: <expression>"""
 
-P3 = f"""Модель предметної області (PlantUML):
+P3 = f"""Domain model (PlantUML):
 ```plantuml
 {MODEL_CORE}{ACCEPTED_MODEL}
 ```
-Прийняті інваріанти:
+Accepted invariants:
 ```ocl
 {ACCEPTED_OCL}
 ```
-Чинний контракт операції (мова контрактів: pre <Імʼя>: <OCL>; ефект: створити / встановити / звʼязати):
+Current operation contract (contract language: pre <Name>: <OCL>; effect: create / set / link):
 ```
 {OP}```
-Нова вимога:
+New requirement:
 {REQ}
 
-Завдання: перепиши контракт оформитиЗамовлення з урахуванням вимоги (новий параметр, передумови, ефект).
-Відповідай повним контрактом одним блоком ```."""
+Task: rewrite the contract of placeOrder taking the requirement into account (new parameter, preconditions, effect).
+Answer with the full contract as one ``` block."""
 
-PO = f"""Модель предметної області (PlantUML, UML 2.5.1, рівень аналізу, імена ролей — назви класів з малої літери):
+PO = f"""Domain model (PlantUML, UML 2.5.1, analysis level, role names are class names starting with a lower-case letter):
 ```plantuml
 {MODEL_CORE}```
-Чинний контракт операції (мова контрактів: pre <Імʼя>: <OCL>; ефект: створити / встановити / звʼязати):
+Current operation contract (contract language: pre <Name>: <OCL>; effect: create / set / link):
 ```
 {OP}```
-Нова вимога:
+New requirement:
 {REQ}
 
-Завдання: виконай три кроки й дай три блоки коду.
-1) ```plantuml``` — лише ЗМІНИ моделі (нові класи, атрибути, асоціації з кратностями й назвою).
-2) ```ocl``` — інваріанти, що випливають з вимоги (context <Клас> / inv <Імʼя>: <вираз>).
-3) ``` ``` — повний переписаний контракт оформитиЗамовлення."""
+Task: do three steps and give three code blocks.
+1) ```plantuml``` - only the CHANGES of the model (new classes, attributes, associations with multiplicities and a name).
+2) ```ocl``` - the invariants that follow from the requirement (context <Class> / inv <Name>: <expression>).
+3) ``` ``` - the full rewritten contract of placeOrder."""
 
 RUNSET = [(0.0, 1), (0.7, 2), (0.7, 3)]
-JOBS = {"Пс-1": P1, "Пс-2": P2, "Пс-3": P3, "О": PO}
+JOBS = {"Pc-1": P1, "Pc-2": P2, "Pc-3": P3, "O": PO}
 
 
 def ask(prompt, t, seed, n_out=3000):
@@ -131,9 +127,9 @@ def ask(prompt, t, seed, n_out=3000):
             r = json.loads(urllib.request.urlopen(req, timeout=900).read())
             return r["message"]["content"], round(time.time() - t0, 1), r.get("prompt_eval_count")
         except Exception as e:  # noqa: BLE001
-            print("  повтор:", e)
+            print("  retry:", e)
             time.sleep(10)
-    raise SystemExit("Ollama недоступна")
+    raise SystemExit("Ollama is not available")
 
 
 def run():
@@ -142,16 +138,16 @@ def run():
             f = RUNS / f"{job}_t{t}_s{s}.json"
             if f.exists():
                 continue
-            ans, sec, ntok = ask(prompt, t, s, 5000 if job == "О" else 3000)
+            ans, sec, ntok = ask(prompt, t, s, 5000 if job == "O" else 3000)
             f.write_text(json.dumps({"job": job, "t": t, "seed": s, "sec": sec, "prompt_tokens": ntok,
                                      "prompt": prompt, "answer": ans}, ensure_ascii=False, indent=1),
                          encoding="utf-8")
-            print(job, t, s, sec, "с", ntok, "лексем")
+            print(job, t, s, sec, "s", ntok, "tokens")
 
 
-# ------------------------------------------------------------------ еталон аналітика (факти)
+# ------------------------------------------------------------------ the analyst's reference (facts)
 def n(s):
-    return re.sub(r"\s+", "", s.lower().replace("’", "ʼ").replace("'", "ʼ"))
+    return re.sub(r"\s+", "", s.lower())
 
 
 def has(txt, *pats):
@@ -159,42 +155,42 @@ def has(txt, *pats):
 
 
 M_FACTS = {
-    "М1 клас Промокод": lambda x: has(x, r"class промокод"),
-    "М2 код": lambda x: has(x, r"код:(string|кодпромокоду)"),
-    "М3 відсоток Integer": lambda x: has(x, r"(відсоток\w*|знижка\w*):(integer|real)"),
-    "М4 дата закінчення": lambda x: has(x, r"(дійсний\w*|закінчен\w*|строк\w*|термін\w*|дата\w*):датачас"),
-    "М5 Продавець 1 — 0..* Промокод": lambda x: has(x, r"продавець\"1\"[*o]?--\"0\.\.\*\"промокод",
-                                                     r"промокод\"0\.\.\*\"--[*o]?\"1\"продавець"),
-    "М6 Замовлення 0..* — 0..1 Промокод": lambda x: has(x, r"замовлення\"0\.\.\*\"--\"0\.\.1\"промокод",
-                                                         r"промокод\"0\.\.1\"--\"0\.\.\*\"замовлення"),
+    "M1 class PromoCode": lambda x: has(x, r"class\"?promocode"),
+    "M2 code": lambda x: has(x, r"code:(string|promocode)"),
+    "M3 percent Integer": lambda x: has(x, r"(percent\w*|discount\w*):(integer|real)"),
+    "M4 expiry date": lambda x: has(x, r"(valid\w*|expir\w*|end\w*|\w*date):datetime"),
+    "M5 Merchant 1 - 0..* PromoCode": lambda x: has(x, r"merchant\"1\"[*o]?--\"0\.\.\*\"promocode",
+                                                     r"promocode\"0\.\.\*\"--[*o]?\"1\"merchant"),
+    "M6 Order 0..* - 0..1 PromoCode": lambda x: has(x, r"order\"0\.\.\*\"--\"0\.\.1\"promocode",
+                                                     r"promocode\"0\.\.1\"--\"0\.\.\*\"order"),
 }
-M_EXTRA = {  # зайві / хибні рішення
-    "Х1 асоціація Клієнт—Промокод (дублює похідний факт)": lambda x: has(x, r"клієнт\"[^\"]*\"--\"[^\"]*\"промокод",
-                                                                        r"промокод\"[^\"]*\"--\"[^\"]*\"клієнт"),
-    "Х2 атрибут-посилання/ключ": lambda x: has(x, r"промокод\w*:промокод", r"\w+id:"),
-    "Х3 прапорець «використано»": lambda x: has(x, r"використан\w*:boolean"),
+M_EXTRA = {  # superfluous or wrong decisions
+    "X1 association Customer-PromoCode (duplicates a derived fact)": lambda x: has(x, r"customer\"[^\"]*\"--\"[^\"]*\"promocode",
+                                                                                   r"promocode\"[^\"]*\"--\"[^\"]*\"customer"),
+    "X2 reference or key attribute": lambda x: has(x, r"promocode\w*:promocode", r"\w+id:"),
+    "X3 flag \"used\"": lambda x: has(x, r"used\w*:boolean"),
 }
 O_FACTS = {
-    "ПК1 відсоток 1..50": lambda x: has(x, r">=1and.*<=50", r">0and.*<=50", r"between"),
-    "ПК2 унікальний код": lambda x: has(x, r"isunique\([^)]*код"),
-    "ПК3 промокод того ж продавця": lambda x: has(x, r"промокод\.продавець=(self\.)?продавець",
-                                                 r"продавець=(self\.)?промокод\.продавець"),
-    "ПК4 строк дії": lambda x: has(x, r"часстворення\.значення<=[\w.]*промокод\.\w+\.значення",
-                                   r"промокод\.\w+\.значення>=[\w.]*часстворення\.значення"),
-    "ПК5 один раз для клієнта": lambda x: has(x, r"isunique\([^)]*промокод", r"промокод[^;]*count[^;]*<=1",
-                                              r"size\(\)<=1"),
+    "PC1 percent 1..50": lambda x: has(x, r">=1and.*<=50", r">0and.*<=50", r"between"),
+    "PC2 unique code": lambda x: has(x, r"isunique\([^)]*code"),
+    "PC3 promo code of the same merchant": lambda x: has(x, r"promocode\.merchant=(self\.)?merchant",
+                                                         r"merchant=(self\.)?promocode\.merchant"),
+    "PC4 validity": lambda x: has(x, r"createdat\.value<=[\w.]*promocode\.\w+\.value",
+                                  r"promocode\.\w+\.value>=[\w.]*createdat\.value"),
+    "PC5 once per customer": lambda x: has(x, r"isunique\([^)]*promocode", r"promocode[^;]*count[^;]*<=1",
+                                           r"size\(\)<=1"),
 }
 C_FACTS = {
-    "К1 параметр промокод [0..1]": lambda x: has(x, r"промокод:промокод"),
-    "К2 pre: промокод продавця": lambda x: has(x, r"pre\w*:.*промокод\.продавець=продавець"),
-    "К3 pre: строк не минув": lambda x: has(x, r"pre\w*:[^\n]*промокод\.\w+"),
-    "К4 pre: клієнт не використовував": lambda x: has(x, r"pre\w*:[^\n]*клієнт\.замовлення[^\n]*промокод"),
-    "К5 ефект: звʼязати з.промокод": lambda x: has(x, r"звʼязатиз\.промокод:=промокод"),
-    "К6 П4 мінімальна сума без знижки": lambda x: has(x, r"п4\w*:позиції->collect\(е\|е\.товар\.ціна\.сума\*е\.кількість\)->sum\(\)>=продавець\.мінімальнасума\.сума"),
+    "K1 parameter promoCode [0..1]": lambda x: has(x, r"promocode:promocode"),
+    "K2 pre: promo code of the merchant": lambda x: has(x, r"pre\w*:.*promocode\.merchant=merchant"),
+    "K3 pre: not expired": lambda x: has(x, r"pre\w*:[^\n]*promocode\.\w+"),
+    "K4 pre: the customer has not used it": lambda x: has(x, r"pre\w*:[^\n]*customer\.order[^\n]*promocode"),
+    "K5 effect: link o.promoCode": lambda x: has(x, r"linko\.promocode:=promocode"),
+    "K6 R4 minimum amount without discount": lambda x: has(x, r"r4\w*:items->collect\(e\|e\.product\.price\.total\*e\.qty\)->sum\(\)>=merchant\.minorder\.total"),
 }
 C_EXTRA = {
-    "Х4 знижка змінює П4": lambda x: has(x, r"п4[^\n]*відсот"),
-    "Х5 вигаданий стан промокоду": lambda x: has(x, r"встановитипромокод\.\w+:="),
+    "X4 discount changes R4": lambda x: has(x, r"r4_[^\n]*percent"),
+    "X5 invented state of the promo code": lambda x: has(x, r"setpromocode\.\w+:="),
 }
 
 
@@ -203,11 +199,11 @@ def blocks(ans):
 
 
 def lines_nl(s):
-    return re.sub(r"[ \t]+", "", s.lower().replace("’", "ʼ").replace("'", "ʼ"))
+    return re.sub(r"[ \t]+", "", s.lower())
 
 
 def check_model(code):
-    merged = DOMAIN.replace("Товар -[hidden]", code + "\nТовар -[hidden]")
+    merged = DOMAIN.replace("Product -[hidden]", code + "\nProduct -[hidden]")
     p = HERE / "_merged.puml"
     p.write_text(merged, encoding="utf-8")
     r = subprocess.run([sys.executable, str(ROOT / "tools/check_domain_model.py"), str(p)],
@@ -239,33 +235,33 @@ def evaluate():
         key = f.stem
         r = {"sec": d["sec"], "tokens": d["prompt_tokens"]}
         job = d["job"]
-        mcode = b[0] if job in ("Пс-1", "О") and b else ""
-        ocode = (b[0] if job == "Пс-2" else b[1] if job == "О" and len(b) > 1 else "") if b else ""
-        ccode = (b[0] if job == "Пс-3" else b[2] if job == "О" and len(b) > 2 else "") if b else ""
-        if job in ("Пс-1", "О"):
+        mcode = b[0] if job in ("Pc-1", "O") and b else ""
+        ocode = (b[0] if job == "Pc-2" else b[1] if job == "O" and len(b) > 1 else "") if b else ""
+        ccode = (b[0] if job == "Pc-3" else b[2] if job == "O" and len(b) > 2 else "") if b else ""
+        if job in ("Pc-1", "O"):
             rc, viol, _ = check_model(mcode)
             r["model"] = score(M_FACTS, n(mcode))
             r["model_extra"] = score(M_EXTRA, n(mcode))
             r["A"] = viol
-        if job in ("Пс-2", "О"):
+        if job in ("Pc-2", "O"):
             ok, errs = check_ocl(ocode)
             r["ocl"] = score(O_FACTS, n(ocode))
             r["ocl_parsed"] = ok
             r["ocl_errors"] = errs
             r["ocl_n"] = len(re.findall(r"\binv\b", ocode))
-        if job in ("Пс-3", "О"):
+        if job in ("Pc-3", "O"):
             r["ct"] = score(C_FACTS, lines_nl(ccode))
             r["ct_extra"] = score(C_EXTRA, lines_nl(ccode))
         res[key] = r
-        out.append(f"=== {key}  ({d['sec']} с, {d['prompt_tokens']} лексем запиту)")
+        out.append(f"=== {key}  ({d['sec']} s, {d['prompt_tokens']} prompt tokens)")
         for grp in ("model", "model_extra", "ocl", "ct", "ct_extra"):
             if grp in r:
                 hit = [k for k, v in r[grp].items() if v]
                 out.append(f"  {grp}: {sum(r[grp].values())}/{len(r[grp])}  {'; '.join(hit)}")
         if "A" in r:
-            out.append(f"  А1–А5: {len(r['A'])} порушень  {r['A'][:4]}")
+            out.append(f"  A1-A5: {len(r['A'])} violations  {r['A'][:4]}")
         if "ocl_n" in r:
-            out.append(f"  OCL: інваріантів {r['ocl_n']}, розібрано {r['ocl_parsed']}, помилки {r['ocl_errors'][:3]}")
+            out.append(f"  OCL: invariants {r['ocl_n']}, parsed {r['ocl_parsed']}, errors {r['ocl_errors'][:3]}")
     (HERE / "pipeline_eval.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     (HERE / "pipeline_eval.txt").write_text("\n".join(out), encoding="utf-8")
     print("\n".join(out))

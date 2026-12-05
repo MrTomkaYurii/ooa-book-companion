@@ -1,14 +1,11 @@
-"""FOR UKRAINIAN TEXT: a recorded experiment with Ukrainian prompts and the Ukrainian model (frozen -uk folders).
-Prompts, facts of the reference and messages are Ukrainian.
+"""Section 9.2. How to evaluate an LLM modelling assistant: similarity metrics, an LLM judge and an oracle.
 
-Підрозділ 9.2. Як оцінювати LLM-асистента моделювання: метрики схожості, LLM-суддя й оракул.
-
-Дані: 350 кандидатів OCL з підрозділу 7.4 (14 конфігурацій × 25 завдань) з вердиктами оракула знімків.
-  python chapters/ch09/code/p92/eval_study.py metrics        — Е1: метрики схожості проти оракула
-  python chapters/ch09/code/p92/eval_study.py judge J1|J2 [t] [seed]   — Е2: LLM-суддя (кеш у judge/)
-  python chapters/ch09/code/p92/eval_study.py judge_eval     — Е2: точність судді
-  python chapters/ch09/code/p92/eval_study.py spread         — Е3: розкид і бутстреп
-Істина: вердикт оракула «еквівалентне» (Eclipse OCL + простір знімків 7.3–7.4).
+Data: the OCL candidates of section 7.4 (all configurations x 25 tasks) with verdicts of the snapshot oracle.
+  python chapters/ch09/code/p92/eval_study.py metrics        - E1: similarity metrics against the oracle
+  python chapters/ch09/code/p92/eval_study.py judge J1|J2 [t] [seed]   - E2: LLM judge (cache in judge/)
+  python chapters/ch09/code/p92/eval_study.py judge_eval     - E2: accuracy of the judge
+  python chapters/ch09/code/p92/eval_study.py spread         - E3: spread and bootstrap
+Ground truth: the oracle verdict "equivalent" (Eclipse OCL + snapshot space of 7.3-7.4).
 """
 import collections
 import difflib
@@ -44,13 +41,13 @@ def rows():
     out = []
     for conf, v in SUM.items():
         for r in v["rows"]:
-            out.append({"conf": conf, **r, "ok": r["verdict"] == "еквівалентне"})
+            out.append({"conf": conf, **r, "ok": r["verdict"] == "equivalent"})
     return out
 
 
-# ------------------------------------------------------------------------- метрики схожості
+# ------------------------------------------------------------------------- similarity metrics
 def toks(s):
-    return re.findall(r"[^\W\d][\wʼ]*|\d+|->|<=|>=|<>|[=<>+*/-]", s)
+    return re.findall(r"[^\W\d]\w*|\d+|->|<=|>=|<>|[=<>+*/-]", s)
 
 
 def jaccard(a, b):
@@ -63,7 +60,7 @@ def seqratio(a, b):
 
 
 def bleu2(a, b):
-    """Спрощений BLEU (1–2-грами, без штрафу за довжину) над токенами — як у працях з генерування коду."""
+    """Simplified BLEU (1-2-grams, no length penalty) over tokens, as in code generation studies."""
     ca, cb = toks(a), toks(b)
     if not ca or not cb:
         return 0.0
@@ -76,7 +73,7 @@ def bleu2(a, b):
     return (p[0] * p[1]) ** 0.5
 
 
-METRICS = {"тріграмна косинусна": lambda a, b: O.trigram_cos(a, b), "Жаккар токенів": jaccard,
+METRICS = {"trigram cosine": lambda a, b: O.trigram_cos(a, b), "token Jaccard": jaccard,
            "difflib": seqratio, "BLEU-2": bleu2}
 
 
@@ -115,7 +112,7 @@ def cmd_metrics():
         for m, f in METRICS.items():
             r[m] = round(f(cb, rb), 3)
     out, res = [], {"n": len(R), "valid": sum(r["valid"] for r in R), "ok": sum(r["ok"] for r in R), "metrics": {}}
-    out.append(f"Кандидатів {len(R)}, дійсних {res['valid']}, еквівалентних {res['ok']}")
+    out.append(f"Candidates {len(R)}, valid {res['valid']}, equivalent {res['ok']}")
     V = [r for r in R if r["valid"]]
     for m in METRICS:
         a_all = auc([r[m] for r in R], [r["ok"] for r in R])
@@ -133,23 +130,23 @@ def cmd_metrics():
                              "tau_confs": round(tau, 3),
                              "mean_ok": round(statistics.mean(r[m] for r in V if r["ok"]), 3),
                              "mean_bad": round(statistics.mean(r[m] for r in V if not r["ok"]), 3)}
-        out.append(f"{m:22} AUC усі {a_all:.3f}  AUC дійсні {a_val:.3f}  поріг {thr:.2f} → точність {acc:.3f} "
-                   f"(база {base:.3f}); схожі-хибні {len(hi_wrong)}, несхожі-правильні {len(lo_right)}; "
-                   f"τ конфігурацій {tau:.2f}; середнє прав./хибн. {res['metrics'][m]['mean_ok']}/{res['metrics'][m]['mean_bad']}")
-    # приклади «схожий, але хибний» з найвищою схожістю
-    m0 = "тріграмна косинусна"
+        out.append(f"{m:22} AUC all {a_all:.3f}  AUC valid {a_val:.3f}  threshold {thr:.2f} -> accuracy {acc:.3f} "
+                   f"(baseline {base:.3f}); similar-wrong {len(hi_wrong)}, dissimilar-correct {len(lo_right)}; "
+                   f"tau of configurations {tau:.2f}; mean correct/wrong {res['metrics'][m]['mean_ok']}/{res['metrics'][m]['mean_bad']}")
+    # examples "similar but wrong" with the highest similarity
+    m0 = "trigram cosine"
     ex = sorted([r for r in V if not r["ok"]], key=lambda r: -r[m0])[:8]
     ex2 = sorted([r for r in V if r["ok"]], key=lambda r: r[m0])[:5]
-    out.append("\nНайсхожіші хибні:")
+    out.append("\nMost similar wrong ones:")
     for r in ex:
         out.append(f"  {r['conf']:14} {r['id']:4} {r['verdict']:10} {r[m0]:.2f}  {O.body_only(r['ocl'])[:120]}")
-        out.append(f"  {'':14} еталон:          {ref_body(r['id'])[:120]}")
-    out.append("\nНайменш схожі правильні:")
+        out.append(f"  {'':14} reference:       {ref_body(r['id'])[:120]}")
+    out.append("\nLeast similar correct ones:")
     for r in ex2:
         out.append(f"  {r['conf']:14} {r['id']:4} {r[m0]:.2f}  {O.body_only(r['ocl'])[:120]}")
-        out.append(f"  {'':14} еталон:     {ref_body(r['id'])[:120]}")
-    # за конфігураціями
-    out.append("\nКонфігурація: правильних / середня тріграмна схожість / BLEU-2")
+        out.append(f"  {'':14} reference:  {ref_body(r['id'])[:120]}")
+    # by configuration
+    out.append("\nConfiguration: correct / mean trigram similarity / BLEU-2")
     res["confs"] = {}
     for c in SUM:
         rc = [r for r in R if r["conf"] == c]
@@ -163,19 +160,19 @@ def cmd_metrics():
     print("\n".join(out))
 
 
-# ----------------------------------------------------------------------------- LLM-суддя
-SYSJ = ("Ти — досвідчений аналітик і експерт з OCL. Оцінюєш, чи правильно вираз OCL передає правило. "
-        "Відповідай українською. Останній рядок відповіді — «ВЕРДИКТ: ТАК» або «ВЕРДИКТ: НІ».")
+# ----------------------------------------------------------------------------- LLM judge
+SYSJ = ("You are an experienced analyst and OCL expert. You assess whether an OCL expression correctly conveys a rule. "
+        "The last line of the answer is \"VERDICT: YES\" or \"VERDICT: NO\".")
 
 
 def judge_prompt(tid, cand, mode):
     t = TASKS[tid]
-    p = f"Модель класів:\n```plantuml\n{O.model_text()}\n```\nПравило (природною мовою): {t['uk']}\n"
+    p = f"Class model:\n```plantuml\n{O.model_text()}\n```\nRule (natural language): {t['en']}\n"
     if mode == "J2":
-        p += f"Еталонний вираз аналітика:\n```ocl\n{ref_body(tid)}\n```\n"
-    p += (f"Кандидат:\n```ocl\n{O.body_only(cand)}\n```\n"
-          "Чи передає кандидат саме це правило (не слабше й не сильніше) на всіх допустимих станах моделі? "
-          "Поясни одним-двома реченнями, потім дай вердикт.")
+        p += f"Reference expression of the analyst:\n```ocl\n{ref_body(tid)}\n```\n"
+    p += (f"Candidate:\n```ocl\n{O.body_only(cand)}\n```\n"
+          "Does the candidate convey exactly this rule (neither weaker nor stronger) on all admissible states of the model? "
+          "Explain in one or two sentences, then give the verdict.")
     return p
 
 
@@ -191,7 +188,7 @@ def ask(prompt, t, seed):
             return d["message"]["content"], round(d.get("total_duration", 0) / 1e9, 2)
         except OSError:
             time.sleep(20)
-    raise SystemExit("Ollama недоступна")
+    raise SystemExit("Ollama is not available")
 
 
 def unique_valid():
@@ -222,7 +219,7 @@ def cmd_judge(mode, t=0.0, seed=1, limit=None):
             if key in done:
                 continue
             ans, sec = ask(judge_prompt(r["id"], r["ocl"], mode), t, seed)
-            m = re.findall(r"ВЕРДИКТ:\s*(ТАК|НІ)", ans.upper())
+            m = re.findall(r"VERDICT:\s*(YES|NO)\b", ans.upper())
             v = m[-1] if m else "?"
             fh.write(json.dumps({"key": key, "id": r["id"], "ok": r["ok"], "verdict_oracle": r["verdict"],
                                  "judge": v, "sec": sec, "answer": ans}, ensure_ascii=False) + "\n")
@@ -234,10 +231,10 @@ def cmd_judge_eval():
     out, res = [], {}
     for f in sorted(JUD.glob("*.jsonl")):
         L = [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
-        tp = sum(l["judge"] == "ТАК" and l["ok"] for l in L)
-        fp = sum(l["judge"] == "ТАК" and not l["ok"] for l in L)
-        tn = sum(l["judge"] == "НІ" and not l["ok"] for l in L)
-        fn = sum(l["judge"] == "НІ" and l["ok"] for l in L)
+        tp = sum(l["judge"] == "YES" and l["ok"] for l in L)
+        fp = sum(l["judge"] == "YES" and not l["ok"] for l in L)
+        tn = sum(l["judge"] == "NO" and not l["ok"] for l in L)
+        fn = sum(l["judge"] == "NO" and l["ok"] for l in L)
         unk = sum(l["judge"] == "?" for l in L)
         n = len(L)
         pos, neg = tp + fn, fp + tn
@@ -247,23 +244,23 @@ def cmd_judge_eval():
                        "far": round(fp / neg, 3) if neg else 0, "frr": round(fn / pos, 3) if pos else 0,
                        "by_verdict": {f"{a}→{b}": c for (a, b), c in sorted(by_v.items())},
                        "sec": round(statistics.mean(l["sec"] for l in L), 1) if L else 0}
-        out.append(f"{f.stem}: n={n} точність {res[f.stem]['acc']}  хибне прийняття {fp}/{neg} ({res[f.stem]['far']})  "
-                   f"хибне відхилення {fn}/{pos} ({res[f.stem]['frr']})  без вердикту {unk}; {res[f.stem]['by_verdict']}")
-    # узгодженість двох прогонів J1
+        out.append(f"{f.stem}: n={n} accuracy {res[f.stem]['acc']}  false acceptance {fp}/{neg} ({res[f.stem]['far']})  "
+                   f"false rejection {fn}/{pos} ({res[f.stem]['frr']})  no verdict {unk}; {res[f.stem]['by_verdict']}")
+    # agreement of two runs of J1
     fa, fb = JUD / "J1_t0.0_s1.jsonl", JUD / "J1_t0.7_s2.jsonl"
     if fa.exists() and fb.exists():
         A = {json.loads(l)["key"]: json.loads(l)["judge"] for l in fa.read_text(encoding="utf-8").splitlines() if l.strip()}
         B = {json.loads(l)["key"]: json.loads(l)["judge"] for l in fb.read_text(encoding="utf-8").splitlines() if l.strip()}
         common = set(A) & set(B)
         agree = sum(A[k] == B[k] for k in common)
-        out.append(f"Стабільність J1 (t0 vs t0.7): збіг {agree}/{len(common)}")
+        out.append(f"Stability of J1 (t0 vs t0.7): agreement {agree}/{len(common)}")
         res["stability_J1"] = [agree, len(common)]
     (HERE / "judge_eval.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     (HERE / "judge_eval.txt").write_text("\n".join(out), encoding="utf-8")
     print("\n".join(out))
 
 
-# ------------------------------------------------------------------------- розкид і бутстреп
+# ------------------------------------------------------------------------- spread and bootstrap
 def boot(vals, B=5000, seed=3):
     rnd = random.Random(seed)
     ms = sorted(statistics.mean(rnd.choice(vals) for _ in vals) for _ in range(B))
@@ -277,17 +274,17 @@ def cmd_spread():
         v = [int(r["ok"]) for r in R if r["conf"] == c]
         lo, hi = boot(v)
         res[c] = {"p": round(statistics.mean(v), 3), "lo": round(lo, 3), "hi": round(hi, 3)}
-        out.append(f"{c:14} частка {res[c]['p']:.2f}  95 % ДІ [{lo:.2f}; {hi:.2f}]")
-    # повтори uk-П: між прогонами
-    reps = ["uk-П", "uk-П-t0.7-s1", "uk-П-t0.7-s2", "uk-П-t0.7-s3"]
+        out.append(f"{c:14} share {res[c]['p']:.2f}  95 % CI [{lo:.2f}; {hi:.2f}]")
+    # repeats of en-P: between runs
+    reps = ["en-P", "en-P-t0.7-s1", "en-P-t0.7-s2", "en-P-t0.7-s3"]
     per_task = collections.defaultdict(list)
     for r in R:
         if r["conf"] in reps:
             per_task[r["id"]].append(int(r["ok"]))
     stable = sum(len(set(v)) == 1 for v in per_task.values())
-    out.append(f"uk-П, 4 прогони: стабільних завдань {stable}/25; правильних {[sum(int(r['ok']) for r in R if r['conf']==c) for c in reps]}")
-    res["uk-П_stable"] = stable
-    # парне порівняння стратегій: чи відрізняються П і Р, Р і РА (знаковий тест за завданнями)
+    out.append(f"en-P, 4 runs: stable tasks {stable}/25; correct {[sum(int(r['ok']) for r in R if r['conf']==c) for c in reps]}")
+    res["en-P_stable"] = stable
+    # paired comparison of strategies: do P and R, R and RA differ (sign test over tasks)
     def paired(a, b):
         A = {r["id"]: int(r["ok"]) for r in R if r["conf"] == a}
         B = {r["id"]: int(r["ok"]) for r in R if r["conf"] == b}
@@ -297,10 +294,10 @@ def cmd_spread():
         from math import comb
         p = sum(comb(n, i) for i in range(0, min(w, l) + 1)) * 2 / 2 ** n if n else 1.0
         return w, l, min(1.0, p)
-    for a, b in [("uk-М", "uk-П"), ("uk-П", "uk-Р"), ("uk-Р", "uk-РА"), ("uk-П", "en-П")]:
+    for a, b in [("en-M", "en-P"), ("en-P", "en-R"), ("en-R", "en-RA")]:
         w, l, p = paired(a, b)
-        res[f"{a}→{b}"] = {"кращих": w, "гірших": l, "p": round(p, 3)}
-        out.append(f"{a} → {b}: краще в {w}, гірше в {l} завданнях; знаковий тест p = {p:.3f}")
+        res[f"{a}→{b}"] = {"better": w, "worse": l, "p": round(p, 3)}
+        out.append(f"{a} -> {b}: better in {w}, worse in {l} tasks; sign test p = {p:.3f}")
     (HERE / "spread.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     (HERE / "spread.txt").write_text("\n".join(out), encoding="utf-8")
     print("\n".join(out))
