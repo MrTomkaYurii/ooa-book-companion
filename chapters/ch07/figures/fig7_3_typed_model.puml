@@ -32,7 +32,7 @@ class Payment {
   amount : Money
 }
 class Money <<dataType>> {
-  amount : Real
+  total : Real
   currency : String
 }
 Order "1" *-- "1..*" OrderItem : items
@@ -42,12 +42,12 @@ Order "0..*" -- "1" Merchant : merchant
 Order "1" -- "0..*" Payment : payments
 note right of Money
   comparison by value:
-  m1.amount = m2.amount and m1.currency = m2.currency
+  m1.total = m2.total and m1.currency = m2.currency
   (in the Ecore form m1 = m2 is identity)
 end note
 note bottom of Order
   def: totalValue : Real =
-    self.items->collect(i | i.price.amount * i.qty)->sum()
+    self.items->collect(i | i.price.total * i.qty)->sum()
   inv S1: self.total.amount = self.totalValue
 end note
 @enduml

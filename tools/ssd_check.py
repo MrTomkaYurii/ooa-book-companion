@@ -191,7 +191,7 @@ class World:
         if name == "inMinutes":
             return {"value": (self.clock + dt.timedelta(minutes=args[0])).strftime("%Y-%m-%dT%H:%M")}
         if name == "money":                      # a value of the data type Money in the effect language (section 7.2)
-            return {"amount": args[0], "currency": args[1]}
+            return {"total": args[0], "currency": args[1]}
         if name == "newNumber":
             self.counter["number"] += 1
             return f"O-{self.counter['number']:04d}"

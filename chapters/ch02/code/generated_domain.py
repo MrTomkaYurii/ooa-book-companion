@@ -15,7 +15,7 @@ class OrderStatus(Enum):
 
 @dataclass(frozen=True)
 class Money:
-    amount: float
+    total: float
     currency: str
 
 

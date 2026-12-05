@@ -84,7 +84,7 @@ public class BuildModel {
         Package dm = model.createNestedPackage("DomainModel");
 
         DataType money = (DataType) dm.createOwnedType("Money", UMLPackage.Literals.DATA_TYPE);
-        attr(money, "amount", REAL, 1, 1);
+        attr(money, "total", REAL, 1, 1);
         attr(money, "currency", STRING, 1, 1);
 
         Enumeration status = dm.createOwnedEnumeration("OrderStatus");

@@ -145,7 +145,7 @@
         </ownedAttribute>
       </packagedElement>
       <packagedElement xmi:type="uml:DataType" xmi:id="_F8i29vA8EfGXgY_M3GGUyg" name="Money">
-        <ownedAttribute xmi:id="_F8i29_A8EfGXgY_M3GGUyg" name="amount">
+        <ownedAttribute xmi:id="_F8i29_A8EfGXgY_M3GGUyg" name="total">
           <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Real"/>
           <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_F8i2-PA8EfGXgY_M3GGUyg" value="1"/>
           <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_F8i2-fA8EfGXgY_M3GGUyg" value="1"/>
