@@ -1,20 +1,20 @@
-1. Формати артефактів моделювання
+1. Formats of modelling artefacts
    PlantUML (.puml)            160
    UML XMI (.uml/.xmi)           8
    Mermaid (.mmd)                3
-   усього                      171
-2. Види діаграм (за вмістом)
-   класів                       64
-   послідовності                37
-   діяльності                   19
-   станів                       15
-   інше (rectangle, package)    11
-   модель (XMI, без діаграм)     8
-   компонентів/розгортання       7
-   не розпізнано                 6
-   обʼєктів                      3
-   mindmap (не UML)              1
-3. Код
+   total                       171
+2. Diagram kinds (by content)
+   class                         64
+   sequence                      37
+   activity                      19
+   state                         15
+   other (rectangle, package)    11
+   model (XMI, no diagrams)       8
+   component/deployment           7
+   not recognised                 6
+   object                         3
+   mindmap (not UML)              1
+3. Code
    .py                         117
    .java                        16
    .rs                           4
@@ -22,16 +22,16 @@
    .cs                           1
    .ts                           1
    .go                           1
-   усього файлів коду          142
-4. Зображення рисунків (fig*.png/.svg): 0
-5. Артефактів моделювання на 100 файлів коду: 120.4
-6. Відповідність профілю «Книга + супровідний репозиторій ooa-book-companion»
-   [так] класів: 64 (потрібно ≥ 10) — версії моделі предметної області (v1–v7) і проєктні класи розд. 1, 8
-   [так] послідовності: 37 (потрібно ≥ 10) — SSD і проєктні взаємодії прецедентів UC1–UC5
-   [так] станів: 15 (потрібно ≥ 5) — життєві цикли замовлення й доставки, виконувані автомати розд. 3, 5, 6
-   [так] діяльності: 19 (потрібно ≥ 5) — бізнес-процеси розд. 6
-   [так] компонентів/розгортання: 7 (потрібно ≥ 3) — контексти й архітектура (розд. 2.3, 3.4, 5.3)
-   [так] модель (XMI, без діаграм): 8 (потрібно ≥ 1) — перевірка за метамоделлю UML (розд. 2.1, 2.4, 3, 7)
-   [так] формати лише дозволені
-   [так] частка неформальних схем 10% (допустимо ≤ 15%)
-   Невідповідностей: 0
+   total code files            142
+4. Figure images (fig*.png/.svg): 0
+5. Modelling artefacts per 100 code files: 120.4
+6. Conformance to the profile "The book + the companion repository ooa-book-companion"
+   [yes] class: 64 (required ≥ 10) — versions of the domain model (v1–v7) and design classes of chapters 1, 8
+   [yes] sequence: 37 (required ≥ 10) — SSDs and design interactions of use cases UC1–UC5
+   [yes] state: 15 (required ≥ 5) — life cycles of the order and delivery, executable machines of chapters 3, 5, 6
+   [yes] activity: 19 (required ≥ 5) — business processes of chapter 6
+   [yes] component/deployment: 7 (required ≥ 3) — contexts and architecture (sections 2.3, 3.4, 5.3)
+   [yes] model (XMI, no diagrams): 8 (required ≥ 1) — check against the UML metamodel (sections 2.1, 2.4, 3, 7)
+   [yes] only allowed formats
+   [yes] share of informal drawings 10% (allowed ≤ 15%)
+   Nonconformities: 0

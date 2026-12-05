@@ -1,6 +1,6 @@
-Моделей з історією: 5; надгробків: 1 (критерій: відставання > 30 дн. і ≥ 2 комітів коду після зміни моделі)
-  НАДГРОБОК delivery/delivery.puml                                  модель 2025-01-15, код 2025-09-01, відставання  229.0 дн., комітів коду після 5
-            payments/payment.puml                                   модель 2025-02-01, код 2025-04-02, відставання   60.0 дн., комітів коду після 1
-            orders/order.puml                                       модель 2025-06-01, код 2025-06-02, відставання    1.0 дн., комітів коду після 1
-            catalog/catalog.puml                                    модель 2025-04-01, код 2025-03-01, відставання  -31.0 дн., комітів коду після 0
-            courier/courier.puml                                    модель 2025-10-01, код 2025-07-01, відставання  -92.0 дн., комітів коду після 0
+Models with history: 5; tombstones: 1 (criterion: lag > 30 days and ≥ 2 code commits after the model change)
+  TOMBSTONE delivery/delivery.puml                                  model 2025-01-15, code 2025-09-01, lag  229.0 days, code commits after 5
+            payments/payment.puml                                   model 2025-02-01, code 2025-04-02, lag   60.0 days, code commits after 1
+            orders/order.puml                                       model 2025-06-01, code 2025-06-02, lag    1.0 days, code commits after 1
+            catalog/catalog.puml                                    model 2025-04-01, code 2025-03-01, lag  -31.0 days, code commits after 0
+            courier/courier.puml                                    model 2025-10-01, code 2025-07-01, lag  -92.0 days, code commits after 0

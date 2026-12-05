@@ -1,28 +1,28 @@
-Завдання 2.2-5. Архітектурний ескіз «з дошки» (перенесено як є, разом з неоднозначностями).
-Такий ескіз намальовано на нараді за 10 хвилин; позначки [?] — місця, які довелося уточнити при формалізації.
+Exercise 2.2-5. A "whiteboard" architecture sketch (transferred as is, ambiguities included).
+Such a sketch was drawn at a meeting in 10 minutes; the marks [?] are the places that had to be clarified when formalising.
 
-     (мобільний застосунок)          (вебкабінет продавця)
+        (mobile app)                      (seller web cabinet)
               |                               |
               v                               v
         +-----------+                  +-------------+
-        |  API      |----------------->| Продавці    |
-        | (бекенд)  |                  | меню+ціни   |
+        |  API      |----------------->| Merchants   |
+        | (backend) |                  | menu+prices |
         +-----------+                  +-------------+
-          |      |   \__________ [?] хто знає ціну на момент замовлення?
+          |      |   \__________ [?] who knows the price at the moment of ordering?
           |      |
           v      v
-   +-----------+   +-----------+     гроші ===> [ LiqPay / банк ]   [?] синхронно? що при таймауті?
-   | Замовлення|-->| Оплата    |
-   |  статуси  |   +-----------+
+   +-----------+   +-----------+     money ===> [ LiqPay / bank ]   [?] synchronous? what on timeout?
+   | Orders    |-->| Payment   |
+   |  statuses |   +-----------+
    +-----------+
-          |  "кур'єру"   [?] стрілка = виклик чи подія?
+          |  "to courier"   [?] is the arrow a call or an event?
           v
    +-----------+        GPS
-   | Кур'єри   |<------------- (застосунок кур'єра)
-   |  карта    |
+   | Couriers  |<------------- (courier app)
+   |  map      |
    +-----------+
           |
           v
-     сповіщення (SMS/push)    [?] хто відправляє: Замовлення чи Кур'єри?
+     notifications (SMS/push)    [?] who sends them: Orders or Couriers?
 
-   БД — одна на все (намальовано циліндр під усім)   [?] спільна схема чи по базі на контекст?
+   DB: one for everything (a cylinder drawn under it all)   [?] shared schema or one database per context?

@@ -1,13 +1,13 @@
-"""Завдання 2.2-2. Синтетичний git-репозиторій з відомою відповіддю для перевірки критерію «надгробків».
+"""Exercise 2.2-2. A synthetic git repository with a known answer to check the "tombstone" criterion.
 
-  python solutions/ch02/2.2/make_demo_repo.py <тека>
+  python solutions/ch02/2.2/make_demo_repo.py <folder>
 
-Сценарії (дати комітів задаються явно):
-  orders/   модель і код змінюються разом                            → не надгробок
-  delivery/ модель створено 2025-01, код змінено 5 разів до 2025-09    → надгробок
-  payments/ модель відстає на 60 днів, але код змінено один раз        → не надгробок (один коміт)
-  catalog/  модель оновлено після коду (код 2025-03, модель 2025-04)    → не надгробок
-  courier/  лише форматування моделі 2025-10 після змістових змін коду → НЕ виявлено (хибно негативний результат)
+Scenarios (commit dates are set explicitly):
+  orders/   model and code change together                               → not a tombstone
+  delivery/ model created 2025-01, code changed 5 times up to 2025-09    → tombstone
+  payments/ the model lags by 60 days, but the code changed once         → not a tombstone (one commit)
+  catalog/  the model was updated after the code (code 2025-03, model 2025-04) → not a tombstone
+  courier/  only reformatting of the model 2025-10 after substantive code changes → NOT detected (false negative)
 """
 import os
 import subprocess
@@ -49,4 +49,4 @@ commit("courier/courier.puml", "@startuml\nclass Courier\n@enduml\n", "2025-01-2
 for i, m in enumerate(["02", "05", "07"]):
     commit("courier/courier.py", f"class Courier:\n    v = {i}\n", f"2025-{m}-01", f"courier code {i}")
 commit("courier/courier.puml", "@startuml\n\nclass Courier\n\n@enduml\n", "2025-10-01", "courier model: whitespace only")
-print("демо-репозиторій:", d)
+print("demo repository:", d)

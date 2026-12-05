@@ -1,16 +1,16 @@
-"""Завдання 2.2-2. Доповнення uml_audit.py аналізом історії Git: «надгробки» — моделі, що не змінювалися
-довше за код у тому самому каталозі.
+"""Exercise 2.2-2. uml_audit.py extended with an analysis of Git history: "tombstones" are models that have
+not changed for much longer than the code in the same directory.
 
-  python solutions/ch02/2.2/uml_audit_git.py <корінь git-репозиторію> [--days 30] [--json out.json]
+  python solutions/ch02/2.2/uml_audit_git.py <git repository root> [--days 30] [--json out.json]
 
-Для кожного файлу моделі (.puml/.plantuml/.mmd/.uml/.xmi) береться дата останнього коміту, що його змінив,
-а для його каталогу (рекурсивно, без підкаталогів моделей) — дата останнього коміту, що змінив файл коду.
-Критерій «надгробка» (обидві умови):
-  1) код каталогу змінювався пізніше за модель більше ніж на --days днів (запас на звичайне відставання);
-  2) після останньої зміни моделі в каталозі було щонайменше --min-commits комітів, що змінювали код
-     (одна випадкова правка коду моделлю не «вбиває»).
-Коміти лише з форматуванням або перейменуванням (git log --follow -M) не відрізняються від змістових — це
-обмеження критерію, обговорене в 2.2.md.
+For every model file (.puml/.plantuml/.mmd/.uml/.xmi) the date of the last commit that changed it is taken,
+and for its directory (recursively, without model subfolders) the date of the last commit that changed a code file.
+The "tombstone" criterion (both conditions):
+  1) the code of the directory changed more than --days days later than the model (a margin for the usual lag);
+  2) after the last change of the model there were at least --min-commits commits that changed the code
+     (one accidental code edit does not "kill" a model).
+Commits that only reformat or rename are not told apart from substantive ones — a limitation of the criterion,
+discussed in 2.2.md.
 """
 import argparse
 import json
@@ -28,8 +28,8 @@ def git(root, *args):
                           encoding="utf-8", errors="replace").stdout
 
 
-def історія(root):
-    """Для кожного файлу — список часових міток комітів, що його змінили (від нових до старих)."""
+def history(root):
+    """For every file, the timestamps of the commits that changed it (newest first)."""
     out = git(root, "log", "--name-only", "--format=@%ct", "-M", "--no-merges")
     h, t = {}, None
     for line in out.splitlines():
@@ -49,32 +49,32 @@ def main():
     ap.add_argument("--json")
     a = ap.parse_args()
     root = Path(a.root)
-    h = історія(root)
-    наявні = set(git(root, "ls-files").splitlines())
-    моделі = [f for f in наявні if Path(f).suffix.lower() in MODEL_EXT and f in h]
-    код = {f: ts for f, ts in h.items() if f in наявні and Path(f).suffix.lower() in CODE_EXT}
-    рядки, надгробки = [], 0
-    for m in sorted(моделі):
+    h = history(root)
+    tracked = set(git(root, "ls-files").splitlines())
+    models = [f for f in tracked if Path(f).suffix.lower() in MODEL_EXT and f in h]
+    code = {f: ts for f, ts in h.items() if f in tracked and Path(f).suffix.lower() in CODE_EXT}
+    rows, tombstones = [], 0
+    for m in sorted(models):
         dm = max(h[m])
-        каталог = str(Path(m).parent).replace("\\", "/")
-        if каталог.endswith("/models") or каталог.endswith("/diagrams"):    # моделі в окремій теці — порівнюємо з батьківською
-            каталог = str(Path(каталог).parent).replace("\\", "/")
-        prefix = "" if каталог == "." else каталог + "/"
-        пізніше = sorted({t for f, ts in код.items() if f.startswith(prefix) for t in ts if t > dm})
-        dc = max((t for f, ts in код.items() if f.startswith(prefix) for t in ts), default=None)
-        відставання = ((dc - dm) / 86400) if dc else 0
-        мертва = dc is not None and відставання > a.days and len(пізніше) >= a.min_commits
-        надгробки += мертва
-        рядки.append({"модель": m, "модель_змінено": datetime.fromtimestamp(dm, timezone.utc).date().isoformat(),
-                      "код_змінено": datetime.fromtimestamp(dc, timezone.utc).date().isoformat() if dc else None,
-                      "відставання_днів": round(відставання, 1), "комітів_коду_після": len(пізніше), "надгробок": мертва})
-    print(f"Моделей з історією: {len(рядки)}; надгробків: {надгробки} (критерій: відставання > {a.days:g} дн. "
-          f"і ≥ {a.min_commits} комітів коду після зміни моделі)")
-    for r in sorted(рядки, key=lambda r: -r["відставання_днів"])[:15]:
-        print(f"  {'НАДГРОБОК ' if r['надгробок'] else '          '}{r['модель']:<55} модель {r['модель_змінено']}, "
-              f"код {r['код_змінено']}, відставання {r['відставання_днів']:>6} дн., комітів коду після {r['комітів_коду_після']}")
+        folder = str(Path(m).parent).replace("\\", "/")
+        if folder.endswith("/models") or folder.endswith("/diagrams"):    # models in their own folder: compare with the parent
+            folder = str(Path(folder).parent).replace("\\", "/")
+        prefix = "" if folder == "." else folder + "/"
+        later = sorted({t for f, ts in code.items() if f.startswith(prefix) for t in ts if t > dm})
+        dc = max((t for f, ts in code.items() if f.startswith(prefix) for t in ts), default=None)
+        lag = ((dc - dm) / 86400) if dc else 0
+        dead = dc is not None and lag > a.days and len(later) >= a.min_commits
+        tombstones += dead
+        rows.append({"model": m, "model_changed": datetime.fromtimestamp(dm, timezone.utc).date().isoformat(),
+                      "code_changed": datetime.fromtimestamp(dc, timezone.utc).date().isoformat() if dc else None,
+                      "lag_days": round(lag, 1), "code_commits_after": len(later), "tombstone": dead})
+    print(f"Models with history: {len(rows)}; tombstones: {tombstones} (criterion: lag > {a.days:g} days "
+          f"and ≥ {a.min_commits} code commits after the model change)")
+    for r in sorted(rows, key=lambda r: -r["lag_days"])[:15]:
+        print(f"  {'TOMBSTONE ' if r['tombstone'] else '          '}{r['model']:<55} model {r['model_changed']}, "
+              f"code {r['code_changed']}, lag {r['lag_days']:>6} days, code commits after {r['code_commits_after']}")
     if a.json:
-        Path(a.json).write_text(json.dumps(рядки, ensure_ascii=False, indent=1), encoding="utf-8")
+        Path(a.json).write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":
