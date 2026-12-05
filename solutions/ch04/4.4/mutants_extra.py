@@ -26,7 +26,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 from check_domain_model import check, parse  # noqa: E402
 
 P43 = ROOT / "chapters/ch04/code/p43"
-GOLD = ROOT / "chapters/ch02/code/p23/models/domain_v2.puml"
+GOLD = ROOT / "chapters/ch02/code/frozen-uk/domain_v2.puml"
 GLOSSARY = ROOT / "chapters/ch05/glossary_delivery_platform.csv"
 TEXTS = [P43 / "requirements_v4.json", P43 / "uc_specs_v2.md", P43 / "stories_v2.feature"]
 OUT = HERE / "mutants"
@@ -138,6 +138,6 @@ for code, title, mutate in MUTANTS:
 
 print("Г4 на інших моделях кейсу:")
 for p in (ROOT / "chapters/ch05/code/p51/domain_v3.puml", ROOT / "chapters/ch05/code/p54/domain_v4.puml",
-          ROOT / "chapters/ch02/code/platform.uml"):
+          ROOT / "chapters/ch02/code/frozen-uk/platform.uml"):
     if p.suffix == ".puml" and p.exists():
         print(f"   {p.name}: Г4 — {len(rule_synonyms(p))}, Г4у — {len(rule_synonyms_refined(p))}")

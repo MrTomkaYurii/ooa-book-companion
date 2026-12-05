@@ -1,5 +1,5 @@
-Порівняння моделей: domain_v1.puml → domain_v2.puml
-  [СУМІСНА  ] додано класифікатор Транспорт («enum»)
-  [МІГРАЦІЯ ] Продавець: додано атрибут мінімальнаСума : Гроші (обовʼязковий)
-  [МІГРАЦІЯ ] Курʼєр.транспорт: тип String → Транспорт
-Підсумок: сумісна — 1; міграція — 2; несумісна — 0
+Model comparison: domain_v1.puml → domain_v2.puml
+  [COMPATIBLE] added classifier VehicleType (enum)
+  [MIGRATION] Merchant: added attribute minOrder : Money (required)
+  [MIGRATION] Courier.transport: type String → VehicleType
+Summary: compatible — 1; migration — 2; breaking — 0

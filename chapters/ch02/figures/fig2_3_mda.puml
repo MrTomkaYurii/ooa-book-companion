@@ -1,5 +1,5 @@
 @startuml fig2_3_mda
-' Рис. 2.3 — Рівні MDA (CIM, PIM, PSM) і трансформації на прикладі наскрізного кейсу.
+' Fig. 2.3 — MDA levels (CIM, PIM, PSM) and transformations on the running case.
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -7,14 +7,14 @@ skinparam defaultFontSize 13
 skinparam nodesep 40
 skinparam ranksep 40
 
-rectangle "**CIM** — обчислювально-незалежна модель\nбізнес-процес «оформлення й доставка замовлення»;\nмодель предметної області; глосарій\n(рівень аналізу, підрозділ 1.4)" as CIM
-rectangle "**PIM** — платформо-незалежна модель\nпроєктні класи: Замовлення, КонтролерОформлення,\nРепозиторійЗамовлень; контракти операцій\n(мовно-нейтральна проєктна модель)" as PIM
-rectangle "**PSM** — платформо-специфічна модель\nPython: @dataclass, Enum, list[…];\nJava: record, sealed interface; РБД: таблиці" as PSM
-rectangle "**Код**\ngenerated_domain.py, uc1.py,\nOrder.java …" as CODE
-rectangle "**Відображення (mapping)**\nправила табл. 1.24;\nпрофілі UML; позначки" as MAP
+rectangle "**CIM** — computation-independent model\nbusiness process "placing and delivering an order";\ndomain model; glossary\n(analysis level, section 1.4)" as CIM
+rectangle "**PIM** — platform-independent model\ndesign classes: Order, CheckoutController,\nOrderRepository; operation contracts\n(language-neutral design model)" as PIM
+rectangle "**PSM** — platform-specific model\nPython: @dataclass, Enum, list[…];\nJava: record, sealed interface; RDB: tables" as PSM
+rectangle "**Code**\ngenerated_domain.py, uc1.py,\nOrder.java …" as CODE
+rectangle "**Mapping**\nrules of Table 1.24;\nUML profiles; marks" as MAP
 
-CIM -down-> PIM : уточнення\n(здебільшого вручну:\nрозподіл обовʼязків)
-PIM -down-> PSM : трансформація M2M\n(QVT, ATL, власні правила)
-PSM -down-> CODE : трансформація M2T\n(MOFM2T, Acceleo, шаблони)
-MAP .left.> PSM : керує
+CIM -down-> PIM : refinement\n(mostly manual:\nassigning responsibilities)
+PIM -down-> PSM : M2M transformation\n(QVT, ATL, custom rules)
+PSM -down-> CODE : M2T transformation\n(MOFM2T, Acceleo, templates)
+MAP .left.> PSM : governs
 @enduml

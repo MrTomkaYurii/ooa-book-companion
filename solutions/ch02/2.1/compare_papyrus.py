@@ -19,7 +19,7 @@ sys.path.insert(0, str(КОРІНЬ / "tools"))
 from model_evolution import parse_domain  # noqa: E402
 
 XMI = "{http://www.omg.org/spec/XMI/20131001}"
-UML = КОРІНЬ / "chapters/ch02/code/platform.uml"
+UML = КОРІНЬ / "chapters/ch02/code/frozen-uk/platform.uml"
 PUML = Path(sys.argv[1]) if len(sys.argv) > 1 else КОРІНЬ.parent / "figures/specs_puml/ch05/fig5_1_domain_model.puml"
 
 корінь = ET.parse(UML).getroot()

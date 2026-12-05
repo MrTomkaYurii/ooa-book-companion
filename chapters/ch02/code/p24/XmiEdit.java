@@ -1,8 +1,8 @@
-// Підрозділ 2.4. Інкрементне редагування моделі в XMI так, як це робить інструмент моделювання (Papyrus):
-// завантажити версію 1, внести три зміни версії 2 через API Eclipse UML2, зберегти. Ідентифікатори
-// наявних елементів зберігаються, нові елементи отримують нові ідентифікатори.
+// Section 2.4. Incremental editing of the model in XMI the way a modeling tool (Papyrus) does it:
+// load version 1, make the three changes of version 2 through the Eclipse UML2 API, save. Identifiers
+// of existing elements are preserved, new elements get new identifiers.
 //
-// Використання: java XmiEdit <domain_v1.uml> <domain_v2_incremental.uml>
+// Usage: java XmiEdit <domain_v1.uml> <domain_v2_incremental.uml>
 import java.nio.file.Path;
 import java.util.Map;
 
@@ -24,18 +24,18 @@ public class XmiEdit {
         UMLResourcesUtil.init(rs);
         Resource res = rs.getResource(URI.createFileURI(Path.of(args[0]).toAbsolutePath().toString()), true);
         Model model = (Model) res.getContents().get(0);
-        Package dm = model.getNestedPackage("МодельПредметноїОбласті");
+        Package dm = model.getNestedPackage("DomainModel");
 
-        Class продавець = (Class) dm.getOwnedType("Продавець");
-        Property мін = продавець.createOwnedAttribute("мінімальнаСума", dm.getOwnedType("Гроші"));
-        мін.setLower(1);
-        мін.setUpper(1);
-        org.eclipse.uml2.uml.Enumeration транспорт = dm.createOwnedEnumeration("Транспорт");
-        for (String l : new String[]{"пішки", "велосипед", "автомобіль"}) транспорт.createOwnedLiteral(l);
-        ((Class) dm.getOwnedType("Курʼєр")).getOwnedAttribute("транспорт", null).setType(транспорт);
+        Class merchant = (Class) dm.getOwnedType("Merchant");
+        Property min = merchant.createOwnedAttribute("minOrder", dm.getOwnedType("Money"));
+        min.setLower(1);
+        min.setUpper(1);
+        org.eclipse.uml2.uml.Enumeration transport = dm.createOwnedEnumeration("VehicleType");
+        for (String l : new String[]{"foot", "bicycle", "car"}) transport.createOwnedLiteral(l);
+        ((Class) dm.getOwnedType("Courier")).getOwnedAttribute("transport", null).setType(transport);
 
         Diagnostic d = Diagnostician.INSTANCE.validate(model);
-        System.out.println("Інкрементне редагування XMI: 3 зміни; зауважень валідації "
+        System.out.println("Incremental XMI editing: 3 changes; validation issues "
                 + d.getChildren().stream().filter(c -> c.getSeverity() >= Diagnostic.WARNING).count());
         res.setURI(URI.createFileURI(Path.of(args[1]).toAbsolutePath().toString()));
         res.save(Map.of(XMLResource.OPTION_ENCODING, "UTF-8"));

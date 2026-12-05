@@ -17,7 +17,7 @@ from javarun import run  # noqa: E402
 from model_diff import bounds  # noqa: E402
 from puml_convert import elements  # noqa: E402
 
-DOMAIN = КОРІНЬ / "chapters/ch02/code/p23/models/domain_v2.puml"
+DOMAIN = КОРІНЬ / "chapters/ch02/code/frozen-uk/domain_v2.puml"
 
 
 def num(x):

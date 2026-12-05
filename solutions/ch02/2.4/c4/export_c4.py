@@ -78,7 +78,7 @@ def changed(a, b):
 
 def fig215(els):
     """Залежності між контекстами рис. 2.15: через інтерфейс (К ..> І, якому відповідає надавач) і підписки."""
-    text = (КОРІНЬ / "chapters/ch02/code/p23/models/contexts.puml").read_text(encoding="utf-8")
+    text = (КОРІНЬ / "chapters/ch02/code/frozen-uk/contexts.puml").read_text(encoding="utf-8")
     names = {m.group(2): m.group(1) for m in re.finditer(r'^(?:component|interface) "([^"]+)" as (\w+)', text, re.M)}
     provider = {m.group(2): m.group(1) for m in re.finditer(r"^(\w+) -up- (\w+)", text, re.M)}
     deps = set()
@@ -114,7 +114,7 @@ print(f"Перейменування «Доставка» → «Логістик
 for level in ("Context", "Containers"):
     a, b = view(els, rels, level, "platform")[0], view(n_els, n_rels, level, "platform")[0]
     print(f"  подання {level}: рядків змінено {changed(a, b) // 2} (генерується, вручну не редагується)")
-fig = (КОРІНЬ / "chapters/ch02/code/p23/models/contexts.puml").read_text(encoding="utf-8")
+fig = (КОРІНЬ / "chapters/ch02/code/frozen-uk/contexts.puml").read_text(encoding="utf-8")
 print(f"  рис. 2.15 (окрема діаграма): рядок оголошення компонента треба правити вручну окремо; "
       f"рядків зі словом «Доставка»: {sum('Доставка' in l or 'Доставку' in l for l in fig.splitlines())}")
 print("  назви інтерфейсів, подій і ідентифікатор `delivery` не змінюються самі: «ДоставкуЗавершено» лишається в мітці зв’язку")

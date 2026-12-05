@@ -1,60 +1,60 @@
-"""Згенеровано з platform.uml перетворенням «модель → текст» (підрозділ 2.1)."""
+"""Generated from platform.uml by a model-to-text transformation (section 2.1)."""
 from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import Enum
 
 
-class СтатусЗамовлення(Enum):
-    створено = "створено"
-    оплачено = "оплачено"
-    готується = "готується"
-    переданоКурʼєру = "переданоКурʼєру"
-    доставлено = "доставлено"
-    скасовано = "скасовано"
+class OrderStatus(Enum):
+    created = "created"
+    paid = "paid"
+    preparing = "preparing"
+    handedToCourier = "handedToCourier"
+    delivered = "delivered"
+    cancelled = "cancelled"
 
 
 @dataclass(frozen=True)
-class Гроші:
-    сума: float
-    валюта: str
+class Money:
+    amount: float
+    currency: str
 
 
 @dataclass
-class Клієнт:
-    імʼя: str
-    телефон: str
-    замовлення: list[Замовлення] = field(default_factory=list)  # асоціація «оформлює» [0..*]
+class Customer:
+    name: str
+    phone: str
+    order: list[Order] = field(default_factory=list)  # association "places" [0..*]
 
 
 @dataclass
-class Замовлення:
-    номер: str
-    статус: СтатусЗамовлення
-    клієнт: Клієнт  # асоціація «оформлює» [1..1]
-    продавець: Продавець  # асоціація «розміщене в» [1..1]
-    позиції: list[ПозиціяЗамовлення] = field(default_factory=list)  # композиція «містить» [1..*]
-    # /сума : Гроші — похідний атрибут: реалізувати як метод
+class Order:
+    number: str
+    status: OrderStatus
+    customer: Customer  # association "places" [1..1]
+    merchant: Merchant  # association "placed at" [1..1]
+    items: list[OrderItem] = field(default_factory=list)  # composition "contains" [1..*]
+    # /total : Money — derived attribute: implement as a method
 
 
 @dataclass
-class ПозиціяЗамовлення:
-    кількість: int
-    ціна: Гроші
-    замовлення: Замовлення  # композиція «містить» [1..1]
-    товар: Товар  # асоціація «стосується» [1..1]
+class OrderItem:
+    qty: int
+    price: Money
+    order: Order  # composition "contains" [1..1]
+    product: Product  # association "applies" [1..1]
 
 
 @dataclass
-class Товар:
-    назва: str
-    ціна: Гроші
-    продавець: Продавець  # композиція «пропонує» [1..1]
-    позиції: list[ПозиціяЗамовлення] = field(default_factory=list)  # асоціація «стосується» [0..*]
+class Product:
+    name: str
+    price: Money
+    merchant: Merchant  # composition "offers" [1..1]
+    items: list[OrderItem] = field(default_factory=list)  # association "applies" [0..*]
 
 
 @dataclass
-class Продавець:
-    назва: str
-    мінімальнаСума: Гроші | None = None
-    замовлення: list[Замовлення] = field(default_factory=list)  # асоціація «розміщене в» [0..*]
-    товари: list[Товар] = field(default_factory=list)  # композиція «пропонує» [0..*]
+class Merchant:
+    name: str
+    minOrder: Money | None = None
+    order: list[Order] = field(default_factory=list)  # association "placed at" [0..*]
+    products: list[Product] = field(default_factory=list)  # composition "offers" [0..*]

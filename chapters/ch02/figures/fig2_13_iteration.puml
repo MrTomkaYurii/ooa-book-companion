@@ -1,44 +1,44 @@
 @startuml fig2_13_iteration
-' Рис. 2.13 — Моделювання в ітерації гнучкого процесу (діаграма діяльності UML 2.5.1)
+' Fig. 2.13 — Modeling within an iteration of an agile process (UML 2.5.1 activity diagram)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
 skinparam ActivityBorderThickness 1
 
-|Команда|
+|Team|
 start
-:Планування ітерації:
-моделювання ітерації
-(обсяг, ключові поняття, ризики);
-|Розробники|
+:Iteration planning:
+iteration modeling
+(scope, key concepts, risks);
+|Developers|
 repeat
-  :Взяти історію користувача
-  з беклогу ітерації;
-  if (Потрібне проєктне рішення?) then (так)
-    :Мозковий штурм моделі
-    біля дошки (ескіз);
-    if (Рішення впливає на інших\nабо на подальшу роботу?) then (так)
-      :Формалізувати в текстовій моделі
-      (PlantUML у репозиторії);
-    else (ні)
-      :Зберегти фото ескізу
-      в описі завдання;
+  :Take a user story
+  from the iteration backlog;
+  if (Design decision needed?) then (yes)
+    :Model storming
+    at the whiteboard (sketch);
+    if (Does the decision affect others\nor later work?) then (yes)
+      :Formalize as a textual model
+      (PlantUML in the repository);
+    else (no)
+      :Keep a photo of the sketch
+      in the task description;
     endif
-  else (ні)
+  else (no)
   endif
-  :Тести і код
-  (оновлення моделі в тому самому
-  запиті на злиття);
-  |Конвеєр CI|
-  :Перевірки моделей і коду
-  (рис. 2.14);
-  |Розробники|
-  :Рецензування коду й моделі;
-repeat while (Є ще історії в ітерації?) is (так) not (ні)
-|Команда|
-:Огляд ітерації:
-оновлення профілю моделювання
-й документації з моделей;
+  :Tests and code
+  (model updated in the same
+  merge request);
+  |CI pipeline|
+  :Model and code checks
+  (Fig. 2.14);
+  |Developers|
+  :Code and model review;
+repeat while (More stories in the iteration?) is (yes) not (no)
+|Team|
+:Iteration review:
+update the modeling profile
+and the documentation from models;
 stop
 @enduml

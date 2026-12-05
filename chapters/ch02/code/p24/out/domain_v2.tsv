@@ -1,61 +1,61 @@
-C	Клієнт	class
-A	Клієнт	імʼя	String	1	1	0
-A	Клієнт	телефон	String	1	1	0
-C	Замовлення	class
-A	Замовлення	номер	String	1	1	0
-A	Замовлення	створено	ДатаЧас	1	1	0
-A	Замовлення	статус	СтатусЗамовлення	1	1	0
-A	Замовлення	сума	Гроші	1	1	1
-C	ПозиціяЗамовлення	class
-A	ПозиціяЗамовлення	кількість	Integer	1	1	0
-A	ПозиціяЗамовлення	ціна	Гроші	1	1	0
-C	Товар	class
-A	Товар	назва	String	1	1	0
-A	Товар	ціна	Гроші	1	1	0
-C	Продавець	class
-A	Продавець	назва	String	1	1	0
-A	Продавець	адреса	Адреса	1	1	0
-A	Продавець	мінімальнаСума	Гроші	1	1	0
-C	Платіж	class
-A	Платіж	сума	Гроші	1	1	0
-A	Платіж	час	ДатаЧас	1	1	0
-A	Платіж	спосіб	СпосібОплати	1	1	0
-C	Доставка	class
-A	Доставка	адреса	Адреса	1	1	0
-A	Доставка	плановийЧас	ДатаЧас	1	1	0
-A	Доставка	фактичнийЧас	ДатаЧас	0	1	0
-C	Курʼєр	class
-A	Курʼєр	імʼя	String	1	1	0
-A	Курʼєр	транспорт	Транспорт	1	1	0
-C	СтатусЗамовлення	enum
-L	СтатусЗамовлення	створено
-L	СтатусЗамовлення	оплачено
-L	СтатусЗамовлення	готується
-L	СтатусЗамовлення	переданоКурʼєру
-L	СтатусЗамовлення	доставлено
-L	СтатусЗамовлення	скасовано
-C	Транспорт	enum
-L	Транспорт	пішки
-L	Транспорт	велосипед
-L	Транспорт	автомобіль
-C	СпосібОплати	enum
-L	СпосібОплати	картка
-L	СпосібОплати	готівка
-L	СпосібОплати	гаманець
-C	Адреса	dataType
-A	Адреса	місто	String	1	1	0
-A	Адреса	вулиця	String	1	1	0
-A	Адреса	будинок	String	1	1	0
-C	Гроші	dataType
-A	Гроші	сума	Real	1	1	0
-A	Гроші	валюта	String	1	1	0
-C	ДатаЧас	dataType
-A	ДатаЧас	значення	String	1	1	0
-S	Клієнт	1	--	0..*	Замовлення	оформлює
-S	Замовлення	0..*	--	1	Продавець	розміщене в
-S	Замовлення	1	*--	1..*	ПозиціяЗамовлення	містить
-S	ПозиціяЗамовлення	0..*	--	1	Товар	стосується
-S	Продавець	1	*--	0..*	Товар	пропонує
-S	Замовлення	1	--	0..*	Платіж	оплачується
-S	Замовлення	1	--	0..1	Доставка	доставляється
-S	Доставка	0..*	--	0..1	Курʼєр	виконується
+C	Customer	class
+A	Customer	name	String	1	1	0
+A	Customer	phone	String	1	1	0
+C	Order	class
+A	Order	number	String	1	1	0
+A	Order	created	DateTime	1	1	0
+A	Order	status	OrderStatus	1	1	0
+A	Order	total	Money	1	1	1
+C	OrderItem	class
+A	OrderItem	qty	Integer	1	1	0
+A	OrderItem	price	Money	1	1	0
+C	Product	class
+A	Product	name	String	1	1	0
+A	Product	price	Money	1	1	0
+C	Merchant	class
+A	Merchant	name	String	1	1	0
+A	Merchant	address	Address	1	1	0
+A	Merchant	minOrder	Money	1	1	0
+C	Payment	class
+A	Payment	total	Money	1	1	0
+A	Payment	time	DateTime	1	1	0
+A	Payment	method	PaymentMethod	1	1	0
+C	Delivery	class
+A	Delivery	address	Address	1	1	0
+A	Delivery	plannedTime	DateTime	1	1	0
+A	Delivery	actualTime	DateTime	0	1	0
+C	Courier	class
+A	Courier	name	String	1	1	0
+A	Courier	transport	VehicleType	1	1	0
+C	OrderStatus	enum
+L	OrderStatus	created
+L	OrderStatus	paid
+L	OrderStatus	preparing
+L	OrderStatus	handedToCourier
+L	OrderStatus	delivered
+L	OrderStatus	cancelled
+C	VehicleType	enum
+L	VehicleType	foot
+L	VehicleType	bicycle
+L	VehicleType	car
+C	PaymentMethod	enum
+L	PaymentMethod	card
+L	PaymentMethod	cash
+L	PaymentMethod	wallet
+C	Address	dataType
+A	Address	city	String	1	1	0
+A	Address	street	String	1	1	0
+A	Address	building	String	1	1	0
+C	Money	dataType
+A	Money	amount	Real	1	1	0
+A	Money	currency	String	1	1	0
+C	DateTime	dataType
+A	DateTime	value	String	1	1	0
+S	Customer	1	--	0..*	Order	places
+S	Order	0..*	--	1	Merchant	placed at
+S	Order	1	*--	1..*	OrderItem	contains
+S	OrderItem	0..*	--	1	Product	applies
+S	Merchant	1	*--	0..*	Product	offers
+S	Order	1	--	0..*	Payment	paid by
+S	Order	1	--	0..1	Delivery	delivered by
+S	Delivery	0..*	--	0..1	Courier	performed by
