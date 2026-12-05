@@ -1,5 +1,5 @@
 @startuml fig3_1_omg_family
-' Рис. 3.1 — Сімейство стандартів OMG навколо UML 2.5.1 (діаграма пакетів)
+' Fig. 3.1 — The family of OMG standards around UML 2.5.1 (package diagram)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -8,22 +8,22 @@ skinparam packageStyle rectangle
 skinparam nodesep 45
 skinparam ranksep 55
 
-rectangle "MOF 2.5.1\n(метаметамодель, M3)" <<специфікація>> as MOF
-rectangle "UML 2.5.1\n(метамодель, M2)" <<специфікація>> as UML
-rectangle "XMI 2.5.1\n(обмін моделями)" <<специфікація>> as XMI
-rectangle "OCL 2.4\n(обмеження й запити)" <<специфікація>> as OCL
-rectangle "Diagram Definition\n(обмін діаграмами)" <<специфікація>> as DD
-rectangle "fUML / ALF / PSSM\n(виконувана семантика)" <<специфікація>> as FUML
-rectangle "SysML 1.x\n(профіль UML)" <<специфікація>> as SYSML1
-rectangle "SysML v2 / KerML\n(нова метамодель)" <<специфікація>> as SYSML2
-rectangle "Профілі користувачів\n(напр., ПрофільDDD)" <<профіль>> as PROF
+rectangle "MOF 2.5.1\n(meta-metamodel, M3)" <<specification>> as MOF
+rectangle "UML 2.5.1\n(metamodel, M2)" <<specification>> as UML
+rectangle "XMI 2.5.1\n(model interchange)" <<specification>> as XMI
+rectangle "OCL 2.4\n(constraints and queries)" <<specification>> as OCL
+rectangle "Diagram Definition\n(diagram interchange)" <<specification>> as DD
+rectangle "fUML / ALF / PSSM\n(executable semantics)" <<specification>> as FUML
+rectangle "SysML 1.x\n(UML profile)" <<specification>> as SYSML1
+rectangle "SysML v2 / KerML\n(new metamodel)" <<specification>> as SYSML2
+rectangle "User profiles\n(e.g. DDDProfile)" <<profile>> as PROF
 
 UML ..> MOF : <<instanceOf>>
-XMI ..> MOF : серіалізує\nмоделі MOF
-OCL ..> UML : обмеження\nметамоделі
+XMI ..> MOF : serializes\nMOF models
+OCL ..> UML : metamodel\nconstraints
 UML ..> DD : UMLDI
-FUML ..> UML : підмножина\nз семантикою
-SYSML1 ..> UML : <<extends>>\nпрофіль
-PROF ..> UML : <<extends>>\nпрофіль
+FUML ..> UML : subset\nwith semantics
+SYSML1 ..> UML : <<extends>>\nprofile
+PROF ..> UML : <<extends>>\nprofile
 SYSML2 ..> MOF : <<instanceOf>>
 @enduml

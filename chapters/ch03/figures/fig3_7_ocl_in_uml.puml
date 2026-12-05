@@ -1,5 +1,5 @@
 @startuml fig3_7_ocl_in_uml
-' Рис. 3.7 — Де в метамоделі UML 2.5.1 розміщуються вирази OCL (фрагмент метамоделі)
+' Fig. 3.7 — Where OCL expressions sit in the UML 2.5.1 metamodel (metamodel fragment)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -37,10 +37,10 @@ Namespace <|-down- Transition
 Namespace <|-down- Stereotype
 note right of OpaqueExpression
   language = "OCL"
-  body = "self.позиції->notEmpty()"
+  body = "self.items->notEmpty()"
 end note
 note bottom of Stereotype
-  обмеження профілю —
-  ownedRule стереотипу
+  profile constraints are
+  ownedRule of a stereotype
 end note
 @enduml

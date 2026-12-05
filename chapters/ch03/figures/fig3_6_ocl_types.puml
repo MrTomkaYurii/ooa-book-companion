@@ -1,5 +1,5 @@
 @startuml fig3_6_ocl_types
-' Рис. 3.6 — Система типів OCL 2.4 (спрощено)
+' Fig. 3.6 — The OCL 2.4 type system (simplified)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -21,8 +21,8 @@ class "OrderedSet(T)" as OSet
 class "Bag(T)" as Bag
 class "Sequence(T)" as Seq
 class "TupleType" as Tuple
-class "Класифікатори моделі\n(Замовлення, Продавець, …)" as Model
-class "Переліки моделі\n(СтатусЗамовлення)" as Enum
+class "Model classifiers\n(Order, Merchant, …)" as Model
+class "Model enumerations\n(OrderStatus)" as Enum
 class OclVoid
 class OclInvalid
 
@@ -41,12 +41,12 @@ Coll <|-- Seq
 Model <|-- OclVoid
 Model <|-- OclInvalid
 note right of Coll
-  колекції — окрема ієрархія;
-  навігація з кратністю > 1
-  дає колекцію
+  collections form a separate hierarchy;
+  navigation with multiplicity > 1
+  yields a collection
 end note
 note bottom of OclInvalid
-  OclVoid (null) і OclInvalid (invalid)
-  сумісні з будь-яким типом
+  OclVoid (null) and OclInvalid (invalid)
+  conforms to any type
 end note
 @enduml

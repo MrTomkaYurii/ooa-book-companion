@@ -1,5 +1,5 @@
 @startuml fig3_4_diagram_taxonomy
-' Рис. 3.4 — Класифікація 14 видів діаграм UML 2.5.1
+' Fig. 3.4 — Classification of the 14 UML 2.5.1 diagram kinds
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
@@ -10,24 +10,24 @@ hide circle
 skinparam nodesep 18
 skinparam ranksep 40
 
-abstract class "Діаграма" as D
-abstract class "Діаграма структури" as S
-abstract class "Діаграма поведінки" as B
-abstract class "Діаграма взаємодії" as I
-class "класів" as S1
-class "обʼєктів" as S2
-class "пакетів" as S3
-class "компонентів" as S4
-class "композитної\nструктури" as S5
-class "розгортання" as S6
-class "профілів" as S7
-class "прецедентів" as B1
-class "діяльності" as B2
-class "станів" as B3
-class "послідовності" as I1
-class "комунікації" as I2
-class "огляду\nвзаємодії" as I3
-class "часова" as I4
+abstract class "Diagram" as D
+abstract class "Structure diagram" as S
+abstract class "Behavior diagram" as B
+abstract class "Interaction diagram" as I
+class "class" as S1
+class "object" as S2
+class "package" as S3
+class "component" as S4
+class "composite\nstructure" as S5
+class "deployment" as S6
+class "profile" as S7
+class "use case" as B1
+class "activity" as B2
+class "state machine" as B3
+class "sequence" as I1
+class "communication" as I2
+class "interaction\noverview" as I3
+class "timing" as I4
 
 D <|-- S
 D <|-- B

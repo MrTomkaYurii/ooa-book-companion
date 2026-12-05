@@ -1,29 +1,29 @@
 @startuml fig3_11_rtc
-' Рис. 3.11 — Цикл виконання автомата станів за семантикою «виконання до завершення» (діаграма діяльності UML 2.5.1)
+' Fig. 3.11 — State machine execution cycle under run-to-completion semantics (UML 2.5.1 activity diagram)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 13
 
 start
-:Початковий крок: перехід з початкового
-псевдостану, entry і doActivity стану;
+:Initial step: transition from the initial
+pseudostate, entry and doActivity of the state;
 repeat
-  :Стабільна конфігурація: очікування;
-  :Вибрати подію з пулу
-  (події завершення — першими);
-  if (Є придатний перехід\n(тригер і сторожова умова)?) then (так)
-    :exit джерела
-    (переривання doActivity,
-    скасування подій часу);
-    :effect переходу;
-    :entry цілі, запуск doActivity,
-    планування подій часу;
-  else (ні)
-    :Подію відкинуто
-    (якщо не відкладена);
+  :Stable configuration: waiting;
+  :Pick an event from the pool
+  (completion events first);
+  if (Is there an enabled transition\n(trigger and guard)?) then (yes)
+    :exit of the source
+    (doActivity interrupted,
+    time events cancelled);
+    :effect of the transition;
+    :entry of the target, start of doActivity,
+    scheduling of time events;
+  else (no)
+    :Event discarded
+    (unless deferred);
   endif
-  note right: один RTC-крок:\nінші події не обробляються\nдо його завершення
-repeat while (Автомат не в кінцевому стані?) is (так) not (ні)
+  note right: one RTC step:\nother events are not processed\nuntil it completes
+repeat while (State machine not in the final state?) is (yes) not (no)
 stop
 @enduml
