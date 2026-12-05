@@ -1,18 +1,18 @@
-== 1. С3 на SSD книги: множини трас
-   еталон 26 трас, мутант 26; множини збігаються: True
-   скасуватиНеоплачене → оплатитиЗамовлення: еталон не допускає
-   оплатитиЗамовлення → платіжПідтверджено → скасуватиНеоплачене: еталон допускає
-== 2. Виправлена SSD: break перед успішною оплатою
-   еталон 9 трас, мутант break→opt 9; збігаються: False
-== 3. Повний прогін: старі сценарії та старі плюс два негативні
-   SSD книги          помилок: без негативних 0, з негативними 1
-      СП11н н1_після_таймауту: траса оплатитиЗамовлення → платіжПідтверджено → скасуватиНеоплачене мала бути недопустимою
-   SSD книги + С3     помилок: без негативних 0, з негативними 1
-      СП11н н1_після_таймауту: траса оплатитиЗамовлення → платіжПідтверджено → скасуватиНеоплачене мала бути недопустимою
-   виправлена         помилок: без негативних 0, з негативними 0
-   виправлена + С3    помилок: без негативних 1, з негативними 2
-      СП11н н1_після_таймауту: траса скасуватиНеоплачене → оплатитиЗамовлення → платіжПідтверджено мала бути недопустимою
-      [СП11] с4_таймаут.json:2 помилка: послідовність оплатитиЗамовлення → платіжВідхилено → скасуватиНеоплачене не є допустимою трасою ssd_uc2.puml
-   виправлена + С7    помилок: без негативних 0, з негативними 2
-      [КО5] н2_часткова_оплата.json:3 помилка: платіжПідтверджено: ефект не забезпечує постумов Q3_сума
-      [КО7] н2_часткова_оплата.json:3 помилка: платіжПідтверджено: очікувалася відмова (відмова: П3_повнаСума), але всі передумови істинні — контракт не відхиляє розширення сце
+== 1. S3 on the SSD of the book: trace sets
+   reference 26 traces, mutant 26; the sets coincide: True
+   cancelUnpaid → payOrder: the reference does not admit it
+   payOrder → paymentConfirmed → cancelUnpaid: the reference admits it
+== 2. The corrected SSD: break before the successful payment
+   reference 9 traces, mutant break→opt 9; coincide: False
+== 3. Full run: the old scenarios and the old ones plus two negative ones
+   book SSD           errors: without negative 0, with negative 1
+      SQ11n n1_after_timeout: the trace payOrder → paymentConfirmed → cancelUnpaid should have been inadmissible
+   book SSD + S3      errors: without negative 0, with negative 1
+      SQ11n n1_after_timeout: the trace payOrder → paymentConfirmed → cancelUnpaid should have been inadmissible
+   corrected          errors: without negative 0, with negative 0
+   corrected + S3     errors: without negative 1, with negative 2
+      SQ11n n1_after_timeout: the trace cancelUnpaid → payOrder → paymentConfirmed should have been inadmissible
+      [SQ11] s4_timeout.json:2 error: the sequence payOrder → paymentDeclined → cancelUnpaid is not an admissible trace of ssd_uc2.puml
+   corrected + S7     errors: without negative 0, with negative 2
+      [CO5] n2_partial_payment.json:3 error: paymentConfirmed: the effect does not establish the postconditions Q3_amount
+      [CO7] n2_partial_payment.json:3 error: paymentConfirmed: a rejection was expected (rejected: R3_fullAmount), but all preconditions are true — the contract does not reject

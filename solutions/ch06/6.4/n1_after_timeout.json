@@ -1,0 +1,36 @@
+{
+ "title": "no payment is possible after the time-out",
+ "snapshot": "snapshot0.json",
+ "segments": [
+  {
+   "ssd": "ssd_uc2.puml",
+   "trace": "inadmissible",
+   "steps": [
+    {
+     "op": "cancelUnpaid"
+    },
+    {
+     "op": "payOrder"
+    },
+    {
+     "op": "paymentConfirmed"
+    }
+   ]
+  },
+  {
+   "ssd": "ssd_uc2.puml",
+   "trace": "inadmissible",
+   "steps": [
+    {
+     "op": "payOrder"
+    },
+    {
+     "op": "paymentConfirmed"
+    },
+    {
+     "op": "cancelUnpaid"
+    }
+   ]
+  }
+ ]
+}
