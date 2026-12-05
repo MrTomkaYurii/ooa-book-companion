@@ -104,7 +104,7 @@ def state(files, label):
     evo = tool("model_evolution.py", "check", "--domain", d / "domain.puml", "--sm", d / "order_states.puml", "--ocl",
                d / "rules.ocl", "--req", d / "req_abs.json", "--glossary", d / "glossary.csv",
                "--accepted", P54 / "inconsistency_log.txt")
-    gl = tool("glossary_check.py", d / "glossary.csv", d / "req_abs.json", d / "uc_specs.md", d / "stories.feature",
+    gl = tool("glossary_check_uk.py", d / "glossary.csv", d / "req_abs.json", d / "uc_specs.md", d / "stories.feature",
               "--models", d / "domain.puml", d / "order_states.puml")
     dm = tool("check_domain_model.py", d / "domain.puml")
     print(f"== {label}")

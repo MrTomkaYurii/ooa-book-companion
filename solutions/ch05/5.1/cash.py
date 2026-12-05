@@ -103,7 +103,7 @@ for code, title, files in (("a", "(а) готівку вилучено", a), ("b
     for name, text in files.items():
         (d / name).write_text(text, encoding="utf-8", newline="\n")
     report = []
-    report.append("== glossary_check\n" + tool("glossary_check.py", d / "glossary.csv", d / "requirements.json",
+    report.append("== glossary_check\n" + tool("glossary_check_uk.py", d / "glossary.csv", d / "requirements.json",
                   d / "uc_specs.md", d / "stories.feature", "--models", d / "domain.puml", d / "order_states.puml"))
     report.append("== req_check\n" + tool("req_check_uk.py", d / "requirements.json"))
     values = ["картка", "гаманець"] if code == "a" else ["картка", "готівка"]

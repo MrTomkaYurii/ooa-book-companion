@@ -16,3 +16,7 @@ Artefacts of the running case (a food ordering and delivery platform) and the so
 - `p54/` — 28 files (section 5.4)
 
 Other files (`.puml`, `.ocl`, `.uml`, `.json`, `.csv`, `*_output.txt`) are the case models and the saved run results the book refers to.
+
+## Experiments on Ukrainian text
+
+The experiments of sections 5.1 analyse **Ukrainian** text: their language rules work with Ukrainian morphology, and the numbers in the book come from these runs. Their input data therefore stays in Ukrainian (`code/p51/`, the inputs of section 4.4); program messages are in English.

@@ -21,3 +21,7 @@ Artefacts of the running case (a food ordering and delivery platform) and the so
   - `mutate_domain.py` — Section 4.4. Mutation score of the “oracles” for generated domain models.
 
 Other files (`.puml`, `.ocl`, `.uml`, `.json`, `.csv`, `*_output.txt`) are the case models and the saved run results the book refers to.
+
+## Experiments on Ukrainian text
+
+The experiments of sections 4.4 analyse **Ukrainian** text: their language rules work with Ukrainian morphology, and the numbers in the book come from these runs. Their input data therefore stays in Ukrainian (`code/p43-uk/`, `../ch02/code/frozen-uk/`); program messages are in English.

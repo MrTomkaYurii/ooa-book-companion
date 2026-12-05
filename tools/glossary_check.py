@@ -1,19 +1,25 @@
-"""Перевірка глосарію проєкту: форма визначень, синоніми в текстах, покриття моделей, походження термінів (підрозділ 5.1).
+"""Checking the project glossary: form of definitions, synonyms in texts, coverage of models, provenance of terms
+(section 5.1).
 
-  python tools/glossary_check.py <glossary.csv> <requirements.json> <тексти: specs.md stories.feature ...>
-                                 --models <domain.puml> <автомат.puml> [--summary out.json]
+  python tools/glossary_check.py <glossary.csv> <requirements.json> <texts: specs.md stories.feature ...>
+                                 --models <domain.puml> <machine.puml> [--summary out.json]
 
-Глосарій: CSV «;» з полями термін;вид;визначення;синоніми;контекст;джерело;статус;елемент_моделі.
-Перевірки (коди ДГ — табл. 5.10):
-  ДГ1 — бракує обовʼязкових полів (вид, визначення, контекст, джерело, статус);
-  ДГ2 — визначення не родо-видове: починається з «це», «коли», «те, що», «який», «якщо» або з самого терміна;
-  ДГ3 — циклічне визначення: термін визначено через самого себе або два терміни — один через одного;
-  ДГ4 — нечіткі слова у визначенні (словник підрозділу 4.1);
-  ДГ5 — синонім, вживаний у текстах проєкту замість терміна;
-  ДГ6 — елемент моделі (клас, атрибут, стан, подія) без терміна глосарію;
-  ДГ7 — термін без опори: не трапляється в текстах проєкту і не повʼязаний з елементом моделі;
-  ДГ8 — термін з джерелом «LLM» або статусом «запропоновано» без підтвердження експертом;
-  ДГ9 — (інформаційно) часті поняття текстів, відсутні в глосарії, — кандидати в терміни.
+FOR UKRAINIAN TEXT. The experiment of the book analyses a Ukrainian glossary and Ukrainian project texts, so the
+language rules (stems, stop words, definition openers), the CSV field names and the quoted terms in the output are
+Ukrainian. Only the messages are in English.
+
+Glossary: CSV ";" with the fields термін;вид;визначення;синоніми;контекст;джерело;статус;елемент_моделі
+(term; kind; definition; synonyms; context; source; status; model element).
+Checks (codes GR — table 5.10):
+  GR1 — mandatory fields missing (kind, definition, context, source, status);
+  GR2 — the definition is not genus-differentia: begins with "this is", "when", "that which", "if" or the term itself;
+  GR3 — circular definition: a term defined through itself, or two terms through each other;
+  GR4 — vague words in the definition (dictionary of section 4.1);
+  GR5 — a synonym used in project texts instead of the term;
+  GR6 — a model element (class, attribute, state, event) without a glossary term;
+  GR7 — an unsupported term: absent from project texts and not linked to a model element;
+  GR8 — a term with the source "LLM" or the status "proposed" without expert confirmation;
+  GR9 — (information) frequent concepts of the texts absent from the glossary — candidate terms.
 """
 import csv
 import json
@@ -23,7 +29,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from req_check_uk import VAGUE  # noqa: E402
+from req_check_uk import VAGUE  # noqa: E402  (Ukrainian dictionary)
 from req2model import is_verb, is_adj  # noqa: E402
 
 W = r"[А-ЯІЇЄҐа-яіїєґʼ']+"
@@ -74,6 +80,12 @@ def load_model(dom, sm):
     return els
 
 
+CATEGORY = {"найвищий ступінь": "superlative", "суб'єктивна оцінка": "subjective judgement",
+            "нечіткі прислівники й прикметники": "vague adverbs and adjectives", "відкритий перелік": "open-ended list",
+            "лазівка": "loophole", "порівняння без еталона": "comparison without a reference",
+            "займенник без антецедента": "pronoun without an antecedent"}
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     a = sys.argv[1:]
@@ -106,58 +118,59 @@ def main():
         t = r["термін"]
         miss = [k for k in ("вид", "визначення", "контекст", "джерело", "статус") if not r.get(k, "").strip()]
         if miss:
-            bad("ДГ1", t, "бракує полів: " + ", ".join(miss))
+            bad("GR1", t, "missing fields: " + ", ".join(miss))
         d = r["визначення"].strip()
         dl = d.lower()
         first = (re.findall(W, dl) or [""])[0]
         if first in ("це", "коли", "якщо", "який", "яка", "яке") or dl.startswith("те, що") or \
                 stem(first) in stems_of(t) and len(parts(t)) == 1:
-            bad("ДГ2", t, f"визначення не родо-видове: «{d[:50]}»")
+            bad("GR2", t, f"the definition is not genus-differentia: \"{d[:50]}\"")
         dst = {stem(w) for w in re.findall(W, re.sub(r"«[^»]*»", "", dl))}
         if stems_of(t) and stems_of(t) <= dst:
-            bad("ДГ3", t, "термін визначено через самого себе")
+            bad("GR3", t, "the term is defined through itself")
         for cat, rx in VAGUE.items():
             f = re.findall(r"(?<![\w])(?:" + rx + r")", dl)
             if f:
-                bad("ДГ4", t, f"{cat}: «{', '.join(dict.fromkeys(f))}»")
+                bad("GR4", t, f"{CATEGORY.get(cat, cat)}: \"{', '.join(dict.fromkeys(f))}\"")
         for syn in filter(None, (s.strip().lower() for s in r["синоніми"].split(","))):
             n = len(re.findall(r"(?<![\w])" + re.escape(syn[:5]) + r"\w*", corpus))
             if n:
-                bad("ДГ5", t, f"синонім «{syn}» вживається в текстах ({n} разів) — привести до терміна або "
-                              f"переглянути, чи це справді синонім")
+                bad("GR5", t, f"synonym \"{syn}\" occurs in the texts ({n} times) — replace with the term or "
+                              f"check whether it really is a synonym")
         if not all(all_stems.get(s) for s in stems_of(t)) and not r["елемент_моделі"].strip():
-            bad("ДГ7", t, "не трапляється в текстах проєкту і не повʼязаний з моделлю")
+            bad("GR7", t, "absent from the project texts and not linked to the model")
         if r["джерело"].strip().upper().startswith("LLM") or r["статус"].strip() == "запропоновано":
-            bad("ДГ8", t, f"джерело «{r['джерело']}», статус «{r['статус']}» — потрібне підтвердження експерта")
-    # ДГ3 попарна циклічність
+            bad("GR8", t, f"source \"{r['джерело']}\", status \"{r['статус']}\" — expert confirmation needed")
+    # GR3 pairwise circularity
     for x in rows:
         for y in rows:
             if x["термін"] < y["термін"]:
                 if stems_of(y["термін"]) <= {stem(w) for w in re.findall(W, x["визначення"].lower())} and \
                         stems_of(x["термін"]) <= {stem(w) for w in re.findall(W, y["визначення"].lower())}:
-                    bad("ДГ3", f"{x['термін']} ↔ {y['термін']}", "терміни визначено один через одного")
-    # ДГ6 покриття моделей
+                    bad("GR3", f"{x['термін']} ↔ {y['термін']}", "terms are defined through each other")
+    # GR6 coverage of models
+    KIND = {"клас": "class", "атрибут": "attribute", "стан": "state", "подія": "event"}
     linked = {x.strip() for r in rows for x in r["елемент_моделі"].split(",") if x.strip()}
     for kind, name in load_model(dom, sm):
         ref = f"{kind}:{name}"
         if ref not in linked:
-            bad("ДГ6", name, f"{kind} моделі без терміна глосарію")
-    # ДГ9 кандидати
+            bad("GR6", name, f"model {KIND[kind]} without a glossary term")
+    # GR9 candidates
     gl_stems = set().union(*[stems_of(r["термін"]) for r in rows]) | \
         {stem(s.strip()) for r in rows for s in r["синоніми"].split(",") if s.strip()}
     gl4 = {s[:4] for s in gl_stems}
     cands = [(s, n) for s, n in noun_stems.most_common(80) if s not in gl_stems and s[:4] not in gl4 and n >= 6]
-    print(f"Глосарій: {Path(gl_p).name}; термінів {len(rows)}; речень у текстах {len(sents)}")
-    for code in [f"ДГ{k}" for k in range(1, 9)]:
+    print(f"Glossary: {Path(gl_p).name}; terms {len(rows)}; sentences in the texts {len(sents)}")
+    for code in [f"GR{k}" for k in range(1, 9)]:
         rs = [(t, m) for c, t, m in issues if c == code]
-        print(f"[{'так' if not rs else 'НІ '}] {code}: зауважень {len(rs)}")
+        print(f"[{'yes' if not rs else 'NO '}] {code}: findings {len(rs)}")
         for t, m in rs:
             print(f"      {t}: {m}")
-    print("[інфо] ДГ9 часті основи текстів поза глосарієм (кандидати, ≥ 6 вживань): " +
+    print("[info] GR9 frequent stems of the texts outside the glossary (candidates, ≥ 6 uses): " +
           ", ".join(f"{s}… ({n})" for s, n in cands[:15]))
-    print(f"Підсумок: зауважень {sum(stats.values())}")
+    print(f"Summary: findings {sum(stats.values())}")
     if summary:
-        Path(summary).write_text(json.dumps({"термінів": len(rows), "дефекти": dict(stats)}, ensure_ascii=False),
+        Path(summary).write_text(json.dumps({"terms": len(rows), "defects": dict(stats)}, ensure_ascii=False),
                                  encoding="utf-8")
 
 
