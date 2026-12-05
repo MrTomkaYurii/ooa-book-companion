@@ -1,12 +1,12 @@
-"""Завдання 2.4-4. Навчальний експортер підмножини Structurizr DSL у PlantUML (заміна офіційного
-`structurizr-cli export -format plantuml`, який у репозиторій не входить).
+"""Exercise 2.4-4. A teaching exporter of a subset of Structurizr DSL to PlantUML (a replacement of the official
+`structurizr-cli export -format plantuml`, which is not included in the repository).
 
   python solutions/ch02/2.4/c4/export_c4.py
 
-Підтримано лише конструкції workspace.dsl: person, softwareSystem, container (вкладений), зв’язки ->,
-подання systemContext і container з `include *` та `!identifiers flat`. Зв’язки з контейнерами в поданні
-контексту піднімаються на рівень системи (неявні зв’язки). Далі скрипт порівнює залежності з рис. 2.15
-і перевіряє, скільки рядків змінює перейменування контексту в джерелі й у похідних поданнях.
+Only the constructs of workspace.dsl are supported: person, softwareSystem, container (nested), relations ->,
+the systemContext and container views with `include *` and `!identifiers flat`. Relations with containers are lifted
+to the system level in the context view (implied relationships). Then the script compares the dependencies with
+Fig. 2.15 and checks how many lines a context rename changes in the source and in the derived views.
 """
 import difflib
 import os
@@ -17,9 +17,9 @@ import tempfile
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
-ТУТ = Path(__file__).resolve().parent
-КОРІНЬ = ТУТ.parents[3]
-JAR = Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools" / "vendor")) / "plantuml.jar"
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+JAR = Path(os.environ.get("OOA_TOOLCHAINS", ROOT.parent / "tools" / "vendor")) / "plantuml.jar"
 ELEMENT = re.compile(r'^(\S+) = (person|softwareSystem|container) "([^"]+)"')
 RELATION = re.compile(r'^(\S+) -> (\S+) "([^"]+)"')
 
@@ -77,44 +77,44 @@ def changed(a, b):
 
 
 def fig215(els):
-    """Залежності між контекстами рис. 2.15: через інтерфейс (К ..> І, якому відповідає надавач) і підписки."""
-    text = (КОРІНЬ / "chapters/ch02/code/frozen-uk/contexts.puml").read_text(encoding="utf-8")
+    """Dependencies between the contexts of Fig. 2.15: through an interface (K ..> I with its provider) and subscriptions."""
+    text = (ROOT / "chapters/ch02/code/p23/models/contexts.puml").read_text(encoding="utf-8")
     names = {m.group(2): m.group(1) for m in re.finditer(r'^(?:component|interface) "([^"]+)" as (\w+)', text, re.M)}
     provider = {m.group(2): m.group(1) for m in re.finditer(r"^(\w+) -up- (\w+)", text, re.M)}
     deps = set()
-    for m in re.finditer(r"^(\w+) \.\.> (\w+) : <<(use|підписка)>>[ ]*(\S*)", text, re.M):
+    for m in re.finditer(r"^(\w+) \.\.> (\w+) : <<(use|subscription)>>[ ]*(\S*)", text, re.M):
         src, dst, kind, event = m.groups()
         if kind == "use":
             deps.add((names[src], names[provider[dst]], names[dst]))
         else:
-            deps.add((names[src], names[dst], "підписка: " + event))
+            deps.add((names[src], names[dst], "subscription: " + event))
     return deps
 
 
-dsl = (ТУТ / "workspace.dsl").read_text(encoding="utf-8")
+dsl = (HERE / "workspace.dsl").read_text(encoding="utf-8")
 els, rels = parse(dsl)
 for level in ("Context", "Containers"):
     puml, edges = view(els, rels, level, "platform")
-    (ТУТ / f"c4_{level.lower()}.puml").write_text(puml, encoding="utf-8")
-    print(f"Подання {level}: зв’язків {len(edges)}")
+    (HERE / f"c4_{level.lower()}.puml").write_text(puml, encoding="utf-8")
+    print(f"View {level}: relations {len(edges)}")
 r = subprocess.run(["java", "-Djava.awt.headless=true", "-jar", str(JAR), "-charset", "UTF-8", "-tpng",
-                    str(ТУТ / "c4_context.puml"), str(ТУТ / "c4_containers.puml")], capture_output=True)
-print("Рендеринг PlantUML:", "успішно" if r.returncode == 0 else r.stderr.decode("utf-8", "replace"))
+                    str(HERE / "c4_context.puml"), str(HERE / "c4_containers.puml")], capture_output=True)
+print("PlantUML rendering:", "successful" if r.returncode == 0 else r.stderr.decode("utf-8", "replace"))
 
 mine = {(els[a]["name"], els[b]["name"], lab) for a, b, lab in rels
         if els[a]["kind"] == els[b]["kind"] == "container"}
 ref = fig215(els)
-print(f"Залежності між контекстами: рис. 2.15 — {len(ref)}, C4 — {len(mine)}, "
-      f"лише на рис. 2.15 — {len(ref - mine)}, лише в C4 — {len(mine - ref)}")
+print(f"Dependencies between contexts: Fig. 2.15 — {len(ref)}, C4 — {len(mine)},  "
+      f"only in Fig. 2.15 — {len(ref - mine)}, only in C4 — {len(mine - ref)}")
 
-# перейменування контексту «Доставка» → «Логістика»: змінюється лише назва в оголошенні
-new = dsl.replace('delivery = container "Доставка"', 'delivery = container "Логістика"')
+# renaming the context "Delivery" → "Logistics": only the name in the declaration changes
+new = dsl.replace('delivery = container "Delivery"', 'delivery = container "Logistics"')
 n_els, n_rels = parse(new)
-print(f"Перейменування «Доставка» → «Логістика»: рядків DSL змінено {changed(dsl, new) // 2}")
+print(f"Renaming 'Delivery' → 'Logistics': DSL lines changed {changed(dsl, new) // 2}")
 for level in ("Context", "Containers"):
     a, b = view(els, rels, level, "platform")[0], view(n_els, n_rels, level, "platform")[0]
-    print(f"  подання {level}: рядків змінено {changed(a, b) // 2} (генерується, вручну не редагується)")
-fig = (КОРІНЬ / "chapters/ch02/code/frozen-uk/contexts.puml").read_text(encoding="utf-8")
-print(f"  рис. 2.15 (окрема діаграма): рядок оголошення компонента треба правити вручну окремо; "
-      f"рядків зі словом «Доставка»: {sum('Доставка' in l or 'Доставку' in l for l in fig.splitlines())}")
-print("  назви інтерфейсів, подій і ідентифікатор `delivery` не змінюються самі: «ДоставкуЗавершено» лишається в мітці зв’язку")
+    print(f"  view {level}: lines changed {changed(a, b) // 2} (generated, not edited by hand)")
+fig = (ROOT / "chapters/ch02/code/p23/models/contexts.puml").read_text(encoding="utf-8")
+print(f"  Fig. 2.15 (a separate diagram): the component declaration line has to be edited by hand separately; "
+      f"lines containing 'Delivery': {sum('Delivery' in l for l in fig.splitlines())}")
+print("  names of interfaces and events and the identifier `delivery` do not change by themselves: 'DeliveryCompleted' stays in the relation label")

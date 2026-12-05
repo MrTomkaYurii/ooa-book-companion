@@ -1,9 +1,9 @@
-Подання Context: зв’язків 4
-Подання Containers: зв’язків 10
-Рендеринг PlantUML: успішно
-Залежності між контекстами: рис. 2.15 — 6, C4 — 6, лише на рис. 2.15 — 0, лише в C4 — 0
-Перейменування «Доставка» → «Логістика»: рядків DSL змінено 1
-  подання Context: рядків змінено 0 (генерується, вручну не редагується)
-  подання Containers: рядків змінено 1 (генерується, вручну не редагується)
-  рис. 2.15 (окрема діаграма): рядок оголошення компонента треба правити вручну окремо; рядків зі словом «Доставка»: 2
-  назви інтерфейсів, подій і ідентифікатор `delivery` не змінюються самі: «ДоставкуЗавершено» лишається в мітці зв’язку
+View Context: relations 4
+View Containers: relations 10
+PlantUML rendering: successful
+Dependencies between contexts: Fig. 2.15 — 6, C4 — 6,  only in Fig. 2.15 — 0, only in C4 — 0
+Renaming 'Delivery' → 'Logistics': DSL lines changed 1
+  view Context: lines changed 0 (generated, not edited by hand)
+  view Containers: lines changed 1 (generated, not edited by hand)
+  Fig. 2.15 (a separate diagram): the component declaration line has to be edited by hand separately; lines containing 'Delivery': 2
+  names of interfaces and events and the identifier `delivery` do not change by themselves: 'DeliveryCompleted' stays in the relation label

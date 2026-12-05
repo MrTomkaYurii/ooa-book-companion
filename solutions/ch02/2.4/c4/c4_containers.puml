@@ -1,25 +1,25 @@
 @startuml c4_containers
 skinparam monochrome true
 skinparam shadowing false
-rectangle "Платформа доставки" {
-  component "Клієнти" as customers
-  component "Каталог" as catalog
-  component "Замовлення" as orders
-  component "Платежі" as payments
-  component "Доставка" as delivery
+rectangle "Delivery platform" {
+  component "Customers" as customers
+  component "Catalog" as catalog
+  component "Order" as orders
+  component "Payments" as payments
+  component "Delivery" as delivery
 }
-actor "Клієнт" as client
-actor "Продавець" as seller
-actor "Курʼєр" as courier
-rectangle "Платіжний провайдер" as psp
-client --> customers : Оформлює замовлення
-seller --> orders : Приймає замовлення
-courier --> delivery : Оновлює стан доставки
-payments --> psp : Проводить платіж
-customers --> orders : ОформленняЗамовлення
-orders --> catalog : ПошукТоварів
-orders --> payments : Оплата
-orders --> delivery : ПризначенняКурʼєра
-orders --> payments : підписка: ЗамовленняОплачено
-orders --> delivery : підписка: ДоставкуЗавершено
+actor "Customer" as client
+actor "Merchant" as seller
+actor "Courier" as courier
+rectangle "Payment provider" as psp
+client --> customers : Places orders
+seller --> orders : Accepts orders
+courier --> delivery : Updates delivery status
+payments --> psp : Processes the payment
+customers --> orders : Ordering
+orders --> catalog : ProductSearch
+orders --> payments : Payments
+orders --> delivery : CourierAssignment
+orders --> payments : subscription: OrderPaid
+orders --> delivery : subscription: DeliveryCompleted
 @enduml

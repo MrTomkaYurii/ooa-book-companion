@@ -1,19 +1,19 @@
 == order_states  (chapters/ch02/code/p23/models/order_states.puml)
-1. StateMachine: станів 6, переходів 11, подій 7
-2. Валідація за обмеженнями метамоделі UML: зауважень 0
-3. Збережено XMI: рядків 65
-4. XMI прочитано повторно, автомат відновлено
-5. Переходи: 11 → 11, відмінностей 0; дії й відкладені події станів: 0 → 0, відмінностей 0
-6. Виконання того самого сценарію: записів 10 і 10, журнали збігаються
-7. Не потрапили в XMI: рядків коментарів 2 (з посиланнями на ADR/СВ: 0), рядків оформлення 5
-8. У XMI: TimeEvent 1, SignalEvent 6, OpaqueExpression 0, OpaqueBehavior 2
+1. StateMachine: states 6, transitions 11, events 7
+2. Validation against UML metamodel constraints: issues 0
+3. XMI saved: lines 65
+4. XMI read again, state machine restored
+5. Transitions: 11 → 11, differences 0; state actions and deferred events: 0 → 0, differences 0
+6. Running the same scenario: records 10 and 10, logs match
+7. Not carried into XMI: comment lines 2 (referring to ADR/SR: 0), styling lines 5
+8. In XMI: TimeEvent 1, SignalEvent 6, OpaqueExpression 0, OpaqueBehavior 2
 == order_states_v5  (chapters/ch05/code/p54/order_states_v5.puml)
-1. StateMachine: станів 7, переходів 15, подій 8
-2. Валідація за обмеженнями метамоделі UML: зауважень 0
-3. Збережено XMI: рядків 114
-4. XMI прочитано повторно, автомат відновлено
-5. Переходи: 15 → 15, відмінностей 0; дії й відкладені події станів: 7 → 7, відмінностей 0
-6. Виконання того самого сценарію: записів 14 і 14, журнали збігаються
-7. Не потрапили в XMI: рядків коментарів 5 (з посиланнями на ADR/СВ: 4), рядків оформлення 4
-   увага: ефект «компенсуватиПродавцю; звільнитиКурʼєра» збережено одним непрозорим OpaqueBehavior (дві дії не розрізняються)
-8. У XMI: TimeEvent 1, SignalEvent 7, OpaqueExpression 4, OpaqueBehavior 10
+1. StateMachine: states 7, transitions 15, events 8
+2. Validation against UML metamodel constraints: issues 0
+3. XMI saved: lines 114
+4. XMI read again, state machine restored
+5. Transitions: 15 → 15, differences 0; state actions and deferred events: 7 → 7, differences 0
+6. Running the same scenario: records 14 and 14, logs match
+7. Not carried into XMI: comment lines 2 (referring to ADR/SR: 2), styling lines 4
+   note: the effect 'compensateMerchant; releaseCourier' is stored as one opaque OpaqueBehavior (the two actions are not distinguished)
+8. In XMI: TimeEvent 1, SignalEvent 7, OpaqueExpression 4, OpaqueBehavior 10

@@ -1,13 +1,13 @@
-"""Завдання 2.4-1. Перенесення автомата станів PlantUML → XMI (Eclipse UML2) → назад.
+"""Exercise 2.4-1. Transfer a PlantUML state machine → XMI (Eclipse UML2) → back.
 
   python solutions/ch02/2.4/sm_xmi.py
 
-Для двох версій автомата Замовлення (рис. 2.14 і v5 з рис. 5.20):
-  * будує StateMachine програмою SmToXmi.java і валідує її за метамоделлю;
-  * порівнює переходи й дії станів «оригінал ↔ зворотне перетворення» (розбір — tools/sm_exec.py);
-  * проганяє той самий сценарій на оригіналі й на відновленій моделі та порівнює журнали;
-  * рахує, скільки рядків вихідного файла взагалі не потрапляють у модель.
-Файли XMI й відновлені .puml — у теці sm_out/.
+For two versions of the Order state machine (Fig. 2.14 and v5 of Fig. 5.20):
+  * builds a StateMachine with SmToXmi.java and validates it against the metamodel;
+  * compares transitions and state actions "original ↔ reverse transformation" (parsing by tools/sm_exec.py);
+  * runs the same scenario on the original and the restored model and compares the logs;
+  * counts how many lines of the source file do not get into the model at all.
+XMI files and restored .puml files are in sm_out/.
 """
 import os
 import subprocess
@@ -16,22 +16,22 @@ import tempfile
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
-ТУТ = Path(__file__).resolve().parent
-КОРІНЬ = ТУТ.parents[2]
-sys.path.insert(0, str(КОРІНЬ / "tools"))
-import sm_exec_uk as sm_exec  # noqa: E402
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+import sm_exec  # noqa: E402
 
-PLUG = Path(os.environ.get("OOA_TOOLCHAINS", КОРІНЬ.parent / "tools" / "vendor")) / "papyrus/Papyrus/plugins"
-ПРЕФІКСИ = ["org.eclipse.uml2.uml_", "org.eclipse.uml2.uml.resources_", "org.eclipse.uml2.common_",
+PLUG = Path(os.environ.get("OOA_TOOLCHAINS", ROOT.parent / "tools" / "vendor")) / "papyrus/Papyrus/plugins"
+PREFIXES = ["org.eclipse.uml2.uml_", "org.eclipse.uml2.uml.resources_", "org.eclipse.uml2.common_",
             "org.eclipse.uml2.types_", "org.eclipse.emf.ecore_", "org.eclipse.emf.common_",
             "org.eclipse.emf.ecore.xmi_", "org.eclipse.emf.mapping.ecore2xml_", "org.eclipse.uml2.uml.profile.standard_"]
-CP = os.pathsep.join(str(next(p for p in PLUG.glob(pr + "*.jar") if ".source_" not in p.name)) for pr in ПРЕФІКСИ)
+CP = os.pathsep.join(str(next(p for p in PLUG.glob(pr + "*.jar") if ".source_" not in p.name)) for pr in PREFIXES)
 ECJ = next(PLUG.glob("org.eclipse.jdt.core.compiler.batch_*.jar"))
 ENV = dict(os.environ, JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8")
-OUT = ТУТ / "sm_out"
+OUT = HERE / "sm_out"
 OUT.mkdir(exist_ok=True)
-МОДЕЛІ = {"order_states": КОРІНЬ / "chapters/ch02/code/p23/models/order_states.puml",
-          "order_states_v5": КОРІНЬ / "chapters/ch05/code/p54-uk/order_states_v5.puml"}
+MODELS = {"order_states": ROOT / "chapters/ch02/code/p23/models/order_states.puml",
+          "order_states_v5": ROOT / "chapters/ch05/code/p54/order_states_v5.puml"}
 
 
 def to_tsv(name, trans, behav):
@@ -62,7 +62,7 @@ def signature(trans, behav):
 
 
 def journal(path):
-    """Журнал виконання: на кожну подію з моделі, подану по черзі, фіксується стан і всі дії."""
+    """Execution log: for every event of the model, sent in turn, the state and all actions are recorded."""
     trans, behav = sm_exec.load(path)
     log = []
     events = [t["trigger"] for t in trans if t["trigger"] and not t["trigger"].startswith("after(")]
@@ -78,12 +78,12 @@ def journal(path):
 
 work = Path(tempfile.mkdtemp(prefix="smxmi_"))
 r = subprocess.run(["java", "-jar", str(ECJ), "--release", "21", "-encoding", "UTF-8", "-nowarn", "-cp", CP,
-                    "-d", str(work / "bin"), str(ТУТ / "SmToXmi.java")], capture_output=True, env=ENV)
+                    "-d", str(work / "bin"), str(HERE / "SmToXmi.java")], capture_output=True, env=ENV)
 if r.returncode:
     sys.exit(r.stdout.decode("utf-8", "replace") + r.stderr.decode("utf-8", "replace"))
 
-for name, src in МОДЕЛІ.items():
-    print(f"== {name}  ({src.relative_to(КОРІНЬ).as_posix()})")
+for name, src in MODELS.items():
+    print(f"== {name}  ({src.relative_to(ROOT).as_posix()})")
     trans, behav = sm_exec.load(src)
     (work / "in.tsv").write_text(to_tsv(name, trans, behav), encoding="utf-8")
     xmi = OUT / f"{name}.uml"
@@ -96,21 +96,21 @@ for name, src in МОДЕЛІ.items():
     back.write_text(to_puml((work / "back.tsv").read_text(encoding="utf-8")), encoding="utf-8")
     t1, b1 = signature(trans, behav)
     t2, b2 = signature(*sm_exec.load(back))
-    print(f"5. Переходи: {len(t1)} → {len(t2)}, відмінностей {len(t1 ^ t2)}; "
-          f"дії й відкладені події станів: {len(b1)} → {len(b2)}, відмінностей {len(b1 ^ b2)}")
+    print(f"5. Transitions: {len(t1)} → {len(t2)}, differences {len(t1 ^ t2)}; "
+          f"state actions and deferred events: {len(b1)} → {len(b2)}, differences {len(b1 ^ b2)}")
     j1, j2 = journal(src), journal(back)
-    print(f"6. Виконання того самого сценарію: записів {len(j1)} і {len(j2)}, журнали "
-          + ("збігаються" if j1 == j2 else "РІЗНЯТЬСЯ"))
+    print(f"6. Running the same scenario: records {len(j1)} and {len(j2)}, logs "
+          + ("match" if j1 == j2 else "DIFFER"))
     lines = src.read_text(encoding="utf-8").splitlines()
     comments = [l for l in lines if l.lstrip().startswith("'")]
     look = [l for l in lines if l.startswith(("skinparam", "hide"))]
     kept = back.read_text(encoding="utf-8")
-    print(f"7. Не потрапили в XMI: рядків коментарів {len(comments)} (з посиланнями на ADR/СВ: "
-          f"{sum(('ADR' in l) or ('СВ-' in l) for l in comments)}), рядків оформлення {len(look)}")
+    print(f"7. Not carried into XMI: comment lines {len(comments)} (referring to ADR/SR: "
+          f"{sum(('ADR' in l) or ('SR-' in l) for l in comments)}), styling lines {len(look)}")
     for t in sorted(t1):
         if ";" in t[4]:
-            print(f"   увага: ефект «{t[4]}» збережено одним непрозорим OpaqueBehavior (дві дії не розрізняються)")
+            print(f"   note: the effect '{t[4]}' is stored as one opaque OpaqueBehavior (the two actions are not distinguished)")
             break
     xml = xmi.read_text(encoding="utf-8")
-    print(f"8. У XMI: TimeEvent {xml.count('uml:TimeEvent')}, SignalEvent {xml.count('uml:SignalEvent')}, "
+    print(f"8. In XMI: TimeEvent {xml.count('uml:TimeEvent')}, SignalEvent {xml.count('uml:SignalEvent')}, "
           f"OpaqueExpression {xml.count('uml:OpaqueExpression')}, OpaqueBehavior {xml.count('uml:OpaqueBehavior')}")

@@ -1,12 +1,12 @@
-Профіль Г. Навчальна група: курсовий проєкт, 4 особи, звіт і репозиторій
+Profile G. Student group: course project, 4 people, report and repository
   1. Mermaid                4.20
   2. PlantUML               3.80
   3. draw.io                3.40
   4. Papyrus                2.60
-  Відрив лідера: 0.40; зміна лідера при ±0,05: немає
-Профіль Г0. Та сама група без вимоги репозиторію (К3, К4 не важать)
+  Lead of the leader: 0.40; change of leader at ±0.05: none
+Profile G0. The same group without the repository requirement (C3, C4 have no weight)
   1. draw.io                4.30
   2. Mermaid                4.15
   3. PlantUML               3.35
   4. Papyrus                2.60
-  Відрив лідера: 0.15; зміна лідера при ±0,05: К3+0,05 → Mermaid, К4+0,05 → Mermaid
+  Lead of the leader: 0.15; change of leader at ±0.05: C3+0.05 → Mermaid, C4+0.05 → Mermaid

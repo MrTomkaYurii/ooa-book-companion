@@ -1,33 +1,33 @@
-workspace "Платформа доставки" "Завдання 2.4-4: рівні контексту системи й контейнерів C4 за рис. 2.15" {
+workspace "Delivery platform" "Exercise 2.4-4: the C4 system context and container levels from Fig. 2.15" {
 
     !identifiers flat
 
     model {
-        client = person "Клієнт" "Оформлює й оплачує замовлення"
-        seller = person "Продавець" "Приймає й готує замовлення"
-        courier = person "Курʼєр" "Забирає й вручає замовлення"
-        psp = softwareSystem "Платіжний провайдер" "Проводить платежі" "External"
+        client = person "Customer" "Places and pays orders"
+        seller = person "Merchant" "Accepts and prepares orders"
+        courier = person "Courier" "Picks up and hands over orders"
+        psp = softwareSystem "Payment provider" "Processes payments" "External"
 
-        platform = softwareSystem "Платформа доставки" "Замовлення й доставка їжі" {
-            customers = container "Клієнти" "Обмежений контекст"
-            catalog = container "Каталог" "Обмежений контекст"
-            orders = container "Замовлення" "Обмежений контекст"
-            payments = container "Платежі" "Обмежений контекст"
-            delivery = container "Доставка" "Обмежений контекст"
+        platform = softwareSystem "Delivery platform" "Food ordering and delivery" {
+            customers = container "Customers" "Bounded context"
+            catalog = container "Catalog" "Bounded context"
+            orders = container "Order" "Bounded context"
+            payments = container "Payments" "Bounded context"
+            delivery = container "Delivery" "Bounded context"
         }
 
-        client -> customers "Оформлює замовлення"
-        seller -> orders "Приймає замовлення"
-        courier -> delivery "Оновлює стан доставки"
-        payments -> psp "Проводить платіж"
+        client -> customers "Places orders"
+        seller -> orders "Accepts orders"
+        courier -> delivery "Updates delivery status"
+        payments -> psp "Processes the payment"
 
-        customers -> orders "ОформленняЗамовлення"
-        orders -> catalog "ПошукТоварів"
-        orders -> payments "Оплата"
-        orders -> delivery "ПризначенняКурʼєра"
-        # залежність підписника від видавця — у тому самому напрямку, що й на рис. 2.15
-        orders -> payments "підписка: ЗамовленняОплачено" "" "Event"
-        orders -> delivery "підписка: ДоставкуЗавершено" "" "Event"
+        customers -> orders "Ordering"
+        orders -> catalog "ProductSearch"
+        orders -> payments "Payments"
+        orders -> delivery "CourierAssignment"
+        # the dependency of a subscriber on a publisher points the same way as in Fig. 2.15
+        orders -> payments "subscription: OrderPaid" "" "Event"
+        orders -> delivery "subscription: DeliveryCompleted" "" "Event"
     }
 
     views {

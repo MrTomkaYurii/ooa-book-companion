@@ -1,9 +1,9 @@
-Сценарій                                  xmi:id           рядків змінено  EMF Compare  види відмінностей
-(а) повторне генерування v2               випадкові                   478          504  ADD ReferenceChange 192, ADD ResourceAttachmentChange 1, CHANGE ReferenceChange 118, DELETE ReferenceChange 192, DELETE ResourceAttachmentChange 1
-(а) повторне генерування v2               детерміновані                 0            0  
-(б) v1 → v2 (рис. 2.19, б)                випадкові                   470          493  ADD ReferenceChange 192, ADD ResourceAttachmentChange 1, CHANGE ReferenceChange 117, DELETE ReferenceChange 182, DELETE ResourceAttachmentChange 1
-(б) v1 → v2 (рис. 2.19, б)                детерміновані                12           12  ADD ReferenceChange 10, CHANGE ReferenceChange 2
-(в) v2 → перейменовано мінімальнаСума     випадкові                   478          504  ADD ReferenceChange 192, ADD ResourceAttachmentChange 1, CHANGE ReferenceChange 118, DELETE ReferenceChange 192, DELETE ResourceAttachmentChange 1
-(в) v2 → перейменовано мінімальнаСума     детерміновані                 6            8  ADD ReferenceChange 3, CHANGE ReferenceChange 2, DELETE ReferenceChange 3
-(г) v2 → клас Продавець перейменовано     випадкові                   478          504  ADD ReferenceChange 192, ADD ResourceAttachmentChange 1, CHANGE ReferenceChange 118, DELETE ReferenceChange 192, DELETE ResourceAttachmentChange 1
-(г) v2 → клас Продавець перейменовано     детерміновані                42           50  ADD ReferenceChange 18, CHANGE ReferenceChange 14, DELETE ReferenceChange 18
+Scenario                                  xmi:id            lines changed  EMF Compare  difference kinds
+(a) regeneration of v2                    random                      478          504  ADD ReferenceChange 192, ADD ResourceAttachmentChange 1, CHANGE ReferenceChange 118, DELETE ReferenceChange 192, DELETE ResourceAttachmentChange 1
+(a) regeneration of v2                    deterministic                 0            0  
+(b) v1 → v2 (Fig. 2.19, b)                random                      470          493  ADD ReferenceChange 192, ADD ResourceAttachmentChange 1, CHANGE ReferenceChange 117, DELETE ReferenceChange 182, DELETE ResourceAttachmentChange 1
+(b) v1 → v2 (Fig. 2.19, b)                deterministic                12           12  ADD ReferenceChange 10, CHANGE ReferenceChange 2
+(c) v2 → minOrder renamed                 random                      478          504  ADD ReferenceChange 192, ADD ResourceAttachmentChange 1, CHANGE ReferenceChange 118, DELETE ReferenceChange 192, DELETE ResourceAttachmentChange 1
+(c) v2 → minOrder renamed                 deterministic                 6            8  ADD ReferenceChange 3, CHANGE ReferenceChange 2, DELETE ReferenceChange 3
+(d) v2 → class Merchant renamed           random                      478          504  ADD ReferenceChange 192, ADD ResourceAttachmentChange 1, CHANGE ReferenceChange 118, DELETE ReferenceChange 192, DELETE ResourceAttachmentChange 1
+(d) v2 → class Merchant renamed           deterministic                42           50  ADD ReferenceChange 18, CHANGE ReferenceChange 14, DELETE ReferenceChange 18
