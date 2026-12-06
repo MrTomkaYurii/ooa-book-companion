@@ -3,7 +3,7 @@
 Needed to measure separately the content of expressions that the engine would otherwise reject as a whole.
 The raw result is always reported next to it.
   exists(v : T | body)          -> T.allInstances()->exists(v | body)      (forAll likewise)
-  X.всі.f(…)  (invented "всі" = all)  -> X.allInstances()->f(…)
+  X.all.f(…)  (invented "all")  -> X.allInstances()->f(…)
   .forall(, → , ". size()"      -> ->forAll(, implies, ->size()
   if … then … endif without else    -> … else true endif
 
@@ -32,9 +32,9 @@ def add_else(text):
 def fix(expression):
     text = expression.replace("→", " implies ")
     text = re.sub(r"(?<![>.\w])(exists|forAll)\(\s*([\wʼ]+)\s*:\s*([\wʼ]+)\s*\|", r"\3.allInstances()->\1(\2 |", text)
-    text = re.sub(r"\.(?:всі|all)\s*\.\s*", ".allInstances().", text)
+    text = re.sub(r"\.(?:all)\s*\.\s*", ".allInstances().", text)
     names = "|".join(COLLECTION)
     # a dot before a collection operation after allInstances(), a parenthesis or a many-valued role
-    text = re.sub(r"(allInstances\(\)|\)|\.доставки|\.платежі|\.позиції|\.deliveries|\.payments|\.items)\s*\.\s*(" + names + r")\s*\(", r"\1->\2(", text)
+    text = re.sub(r"(allInstances\(\)|\)|\.deliveries|\.payments|\.items)\s*\.\s*(" + names + r")\s*\(", r"\1->\2(", text)
     text = text.replace("->forall(", "->forAll(")
     return " ".join(add_else(text).split())
