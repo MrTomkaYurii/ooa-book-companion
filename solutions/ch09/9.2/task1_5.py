@@ -71,7 +71,7 @@ print("   share of correct for tasks without navigation: "
       + ", ".join(f"{t} {sum(r['ok'] for r in rows if r['id'] == t)}/{sum(r['id'] == t for r in rows)}" for t in without))
 
 # ---------------------------------------------------------------- 9.2-5
-print("===== Exercise 5. Sign test at the ratio \"better : worse\" = 4 : 0 on 25 tasks")
+print("===== Exercise 5. Sign test: en-M against en-P, \"better : worse\" = 6 : 2 on 25 tasks")
 
 
 def sign_p(better, worse):
@@ -80,31 +80,23 @@ def sign_p(better, worse):
     return min(1.0, 2 * tail)
 
 
-print(f"   check of the table of 9.2: p(4, 0) = {sign_p(4, 0):.3f}")
-needed = next(k for k in range(1, 50) if sign_p(k, 0) < 0.05)
-bonferroni = next(k for k in range(1, 50) if sign_p(k, 0) < 0.05 / 4)
-rate = 4 / 25
-print(f"   improvements needed with no regressions: {needed} (p = {sign_p(needed, 0):.4f}); "
-      f"with the Bonferroni correction for 4 comparisons: {bonferroni} (p = {sign_p(bonferroni, 0):.4f})")
-for label, k in (("uncorrected", needed), ("corrected", bonferroni)):
-    expected = math.ceil(k / rate)
+print(f"   check of table 9.13: p(6, 2) = {sign_p(6, 2):.3f}")
+for scale in range(1, 8):
+    print(f"   {25 * scale:3} tasks, exactly {6 * scale:2} : {2 * scale:2} -> p = {sign_p(6 * scale, 2 * scale):.4f}")
+k = next(k for k in range(1, 40) if sign_p(3 * k, k) < 0.05)
+print(f"   smallest 3 : 1 split with p < 0.05: {3 * k} : {k}, i.e. {math.ceil(4 * k / (8 / 25))} tasks on average")
+random.seed(1)
 
-    def power(n, k=k):
-        return 1 - sum(math.comb(n, i) * rate ** i * (1 - rate) ** (n - i) for i in range(k))
 
-    strong = next(n for n in range(k, 2000) if all(power(m) >= 0.8 for m in range(n, n + 3)))
-    print(f"   {label}: ON AVERAGE {k} improvements need {expected} tasks (probability of significance "
-          f"{power(expected):.0%}); significance with probability 80 % needs {strong} tasks")
-for worse_rate in (0.02, 0.04):
-    random.seed(1)
+def power(n, trials=4000):
+    hits = 0
+    for _ in range(trials):
+        draws = random.choices((1, -1, 0), (6 / 25, 2 / 25, 17 / 25), k=n)
+        b, w = draws.count(1), draws.count(-1)
+        hits += b > w and sign_p(b, w) < 0.05
+    return hits / trials
 
-    def power_two(n, trials=20000):
-        hits = 0
-        for _ in range(trials):
-            draws = random.choices((1, -1, 0), (rate, worse_rate, 1 - rate - worse_rate), k=n)
-            b, w = draws.count(1), draws.count(-1)
-            hits += b > w and sign_p(b, w) < 0.05
-        return hits / trials
 
-    n = next(n for n in range(30, 600, 5) if power_two(n, 4000) >= 0.8)
-    print(f"   if regressions do occur ({worse_rate:.0%} of tasks): 80 % needs about {n} tasks")
+for target in (0.5, 0.8):
+    n = next(n for n in range(20, 600, 5) if power(n) >= target)
+    print(f"   significance with probability {target:.0%} needs about {n} tasks")

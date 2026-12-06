@@ -1,0 +1,19 @@
+
+rule-based translation (9.3): lines 275; invariant names 24 of 25; braces {}: 140/140
+  constructs: part def 8, attribute def 4, enum def 4, ref part 14, assert constraint 52, default 1, state def 1, transition 16, action def 13
+  foreign syntax: `Type::allInstances` 1
+[llm] task5-s1: 1389 tokens, 63.7 s
+
+LLM, seed 1 (finish: stop): lines 175; invariant names 24 of 25; braces {}: 17/17
+  constructs: part def 0, attribute def 0, enum def 0, ref part 0, assert constraint 0, default 0, state def 0, transition 0, action def 0
+  foreign syntax: `<>` instead of `!=` 10, `Type::allInstances` 2, `self.` 56, PlantUML association arrows 8
+[llm] task5-s2: 1319 tokens, 55.3 s
+
+LLM, seed 2 (finish: stop): lines 176; invariant names 25 of 25; braces {}: 17/17
+  constructs: part def 0, attribute def 0, enum def 0, ref part 0, assert constraint 0, default 0, state def 0, transition 0, action def 0
+  foreign syntax: `class` 12, `<>` instead of `!=` 10, `context`/`inv` OCL 31, `Type::allInstances` 2, `self.` 57
+[llm] task5-s3: 1404 tokens, 58.9 s
+
+LLM, seed 3 (finish: stop): lines 173; invariant names 25 of 25; braces {}: 17/17
+  constructs: part def 0, attribute def 0, enum def 0, ref part 0, assert constraint 0, default 0, state def 0, transition 0, action def 0
+  foreign syntax: `class` 12, `<>` instead of `!=` 10, `context`/`inv` OCL 33, `Type::allInstances` 2, `self.` 58

@@ -1,0 +1,21 @@
+===== Exercise 1. AUC of the metrics: invariants with and without navigation
+   tasks 25: invariants 25, other 0 []
+   with navigation 21: B6, B7, Cr1, D1a, G1, G2, G3, G4, G5, G6, G7, G8, GE1, I1, I2, I3, P1, P2, P3, T1, T2
+   without navigation 4: G9, K1, U1, U2
+   group            candidates    correct    AUC    95 % interval    mean sim. corr./wrong
+   with navigation         126        109  0.701        0.47–0.99            0.820 / 0.660
+   no navigation            21         14  0.857        0.48–1.00            0.779 / 0.461
+   all invariants          147        123  0.756        0.57–0.97            0.815 / 0.602
+   share of correct for tasks without navigation: G9 9/9, K1 4/7, U1 1/2, U2 0/3
+===== Exercise 5. Sign test: en-M against en-P, "better : worse" = 6 : 2 on 25 tasks
+   check of table 9.13: p(6, 2) = 0.289
+    25 tasks, exactly  6 :  2 -> p = 0.2891
+    50 tasks, exactly 12 :  4 -> p = 0.0768
+    75 tasks, exactly 18 :  6 -> p = 0.0227
+   100 tasks, exactly 24 :  8 -> p = 0.0070
+   125 tasks, exactly 30 : 10 -> p = 0.0022
+   150 tasks, exactly 36 : 12 -> p = 0.0007
+   175 tasks, exactly 42 : 14 -> p = 0.0002
+   smallest 3 : 1 split with p < 0.05: 15 : 5, i.e. 63 tasks on average
+   significance with probability 50% needs about 55 tasks
+   significance with probability 80% needs about 105 tasks

@@ -11,7 +11,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 rows = json.loads((ROOT / "chapters/ch09/code/p92/metrics.json").read_text(encoding="utf-8"))["rows"]
 refs, worlds = O.reference(), O.worlds()
 picked, seen = [], set()
-for r in sorted((r for r in rows if r["valid"] and not r["ok"]), key=lambda r: -r["trigram cosine"]):
+for r in sorted((r for r in rows if r["valid"] and not r["ok"] and r["verdict"] != "not evaluable"), key=lambda r: -r["trigram cosine"]):
     if r["id"] not in seen:
         seen.add(r["id"])
         picked.append(r)

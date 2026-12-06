@@ -1,0 +1,14 @@
+en-B           share 0.04  95 % CI [0.00; 0.12]
+en-M           share 0.48  95 % CI [0.28; 0.68]
+en-P           share 0.64  95 % CI [0.44; 0.84]
+en-P-t0.7-s1   share 0.68  95 % CI [0.48; 0.84]
+en-P-t0.7-s2   share 0.76  95 % CI [0.60; 0.92]
+en-P-t0.7-s3   share 0.68  95 % CI [0.48; 0.84]
+en-R           share 0.68  95 % CI [0.48; 0.84]
+en-RA          share 0.68  95 % CI [0.48; 0.84]
+en-S           share 0.12  95 % CI [0.00; 0.28]
+en-Sm          share 0.16  95 % CI [0.04; 0.32]
+en-P, 4 runs: stable tasks 22/25; correct [16, 17, 19, 17]
+en-M -> en-P: better in 6, worse in 2 tasks; sign test p = 0.289
+en-P -> en-R: better in 1, worse in 0 tasks; sign test p = 1.000
+en-R -> en-RA: better in 0, worse in 0 tasks; sign test p = 1.000

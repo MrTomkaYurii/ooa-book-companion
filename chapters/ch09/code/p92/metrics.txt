@@ -1,0 +1,65 @@
+Candidates 250, valid 147, equivalent 123
+trigram cosine         AUC all 0.750  AUC valid 0.754  threshold 0.40 -> accuracy 0.864 (baseline 0.837); similar-wrong 17, dissimilar-correct 3; tau of configurations 0.95; mean correct/wrong 0.815/0.602
+token Jaccard          AUC all 0.752  AUC valid 0.784  threshold 0.41 -> accuracy 0.891 (baseline 0.837); similar-wrong 12, dissimilar-correct 4; tau of configurations 0.95; mean correct/wrong 0.74/0.469
+difflib                AUC all 0.860  AUC valid 0.835  threshold 0.53 -> accuracy 0.891 (baseline 0.837); similar-wrong 12, dissimilar-correct 4; tau of configurations 1.00; mean correct/wrong 0.836/0.542
+BLEU-2                 AUC all 0.797  AUC valid 0.884  threshold 0.51 -> accuracy 0.912 (baseline 0.837); similar-wrong 10, dissimilar-correct 3; tau of configurations 0.95; mean correct/wrong 0.837/0.484
+
+Most similar wrong ones:
+  en-P-t0.7-s1   GE1  other      0.98  (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered) implies self.payments->isEmpty()
+                 reference:       (self.paymentMethod = PaymentMethod::cash
+      and self.status <> OrderStatus::delivered)
+      implies self.payments->
+  en-RA          GE1  other      0.98  (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered) implies self.payments->isEmpty()
+                 reference:       (self.paymentMethod = PaymentMethod::cash
+      and self.status <> OrderStatus::delivered)
+      implies self.payments->
+  en-S           GE1  weaker     0.90  (paymentMethod = PaymentMethod::cash) implies (status <> OrderStatus::delivered implies (self.paymentMethod = PaymentMet
+                 reference:       (self.paymentMethod = PaymentMethod::cash
+      and self.status <> OrderStatus::delivered)
+      implies self.payments->
+  en-Sm          GE1  weaker     0.90  (paymentMethod = PaymentMethod::cash) implies (status <> OrderStatus::delivered implies (self.paymentMethod = PaymentMet
+                 reference:       (self.paymentMethod = PaymentMethod::cash
+      and self.status <> OrderStatus::delivered)
+      implies self.payments->
+  en-P           GE1  other      0.83  (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered) implies self.payments->forAll(p | p.
+                 reference:       (self.paymentMethod = PaymentMethod::cash
+      and self.status <> OrderStatus::delivered)
+      implies self.payments->
+  en-P-t0.7-s3   GE1  other      0.83  (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered) implies self.payments->forAll(p | p.
+                 reference:       (self.paymentMethod = PaymentMethod::cash
+      and self.status <> OrderStatus::delivered)
+      implies self.payments->
+  en-R           GE1  other      0.83  (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered) implies self.payments->forAll(p | p.
+                 reference:       (self.paymentMethod = PaymentMethod::cash
+      and self.status <> OrderStatus::delivered)
+      implies self.payments->
+  en-M           GE1  stronger   0.71  if paymentMethod = PaymentMethod::cash then payments->isEmpty() xor status = OrderStatus::delivered else true endif
+                 reference:       (self.paymentMethod = PaymentMethod::cash
+      and self.status <> OrderStatus::delivered)
+      implies self.payments->
+
+Least similar correct ones:
+  en-M           I1   0.28  items->size() >= 1
+                 reference:  self.items->notEmpty()
+  en-P-t0.7-s1   K1   0.34  self.value.matches('\\d{4}')
+                 reference:  self.value.size() = 4
+      and self.value.characters()->forAll(c | '0123456789'.indexOf(c) > 0)
+  en-P-t0.7-s3   K1   0.34  self.value.matches('\\d{4}')
+                 reference:  self.value.size() = 4
+      and self.value.characters()->forAll(c | '0123456789'.indexOf(c) > 0)
+  en-M           I2   0.40  qty > 0
+                 reference:  self.items->forAll(i | i.qty > 0)
+  en-P           I1   0.49  self.items->size() >= 1
+                 reference:  self.items->notEmpty()
+
+Configuration: correct / mean trigram similarity / BLEU-2
+  en-B            1/25  0.505  0.558
+  en-M           12/25  0.679  0.692
+  en-P           16/25  0.790  0.764
+  en-P-t0.7-s1   17/25  0.793  0.778
+  en-P-t0.7-s2   19/25  0.822  0.803
+  en-P-t0.7-s3   17/25  0.789  0.764
+  en-R           17/25  0.798  0.775
+  en-RA          17/25  0.800  0.774
+  en-S            3/25  0.564  0.585
+  en-Sm           4/25  0.637  0.624

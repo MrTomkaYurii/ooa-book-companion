@@ -1,0 +1,70 @@
+{
+ "J1_t0.0_s1": {
+  "n": 56,
+  "tp": 35,
+  "fp": 5,
+  "tn": 12,
+  "fn": 4,
+  "unk": 0,
+  "acc": 0.839,
+  "far": 0.294,
+  "frr": 0.103,
+  "by_verdict": {
+   "equivalent→NO": 4,
+   "equivalent→YES": 35,
+   "not evaluable→YES": 4,
+   "other→NO": 5,
+   "stronger→NO": 5,
+   "stronger→YES": 1,
+   "weaker→NO": 2
+  },
+  "sec": 1.0
+ },
+ "J1_t0.7_s2": {
+  "n": 56,
+  "tp": 31,
+  "fp": 5,
+  "tn": 12,
+  "fn": 8,
+  "unk": 0,
+  "acc": 0.768,
+  "far": 0.294,
+  "frr": 0.205,
+  "by_verdict": {
+   "equivalent→NO": 8,
+   "equivalent→YES": 31,
+   "not evaluable→YES": 4,
+   "other→NO": 5,
+   "stronger→NO": 5,
+   "stronger→YES": 1,
+   "weaker→NO": 2
+  },
+  "sec": 1.0
+ },
+ "J2_t0.0_s1": {
+  "n": 56,
+  "tp": 26,
+  "fp": 4,
+  "tn": 13,
+  "fn": 13,
+  "unk": 0,
+  "acc": 0.696,
+  "far": 0.235,
+  "frr": 0.333,
+  "by_verdict": {
+   "equivalent→NO": 13,
+   "equivalent→YES": 26,
+   "not evaluable→NO": 1,
+   "not evaluable→YES": 3,
+   "other→NO": 5,
+   "stronger→NO": 5,
+   "stronger→YES": 1,
+   "weaker→NO": 2
+  },
+  "sec": 0.9
+ },
+ "stability_J1": [
+  50,
+  56
+ ]
+}

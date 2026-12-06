@@ -1,0 +1,4 @@
+J1_t0.0_s1: n=56 accuracy 0.839  false acceptance 5/17 (0.294)  false rejection 4/39 (0.103)  no verdict 0; {'equivalent→NO': 4, 'equivalent→YES': 35, 'not evaluable→YES': 4, 'other→NO': 5, 'stronger→NO': 5, 'stronger→YES': 1, 'weaker→NO': 2}
+J1_t0.7_s2: n=56 accuracy 0.768  false acceptance 5/17 (0.294)  false rejection 8/39 (0.205)  no verdict 0; {'equivalent→NO': 8, 'equivalent→YES': 31, 'not evaluable→YES': 4, 'other→NO': 5, 'stronger→NO': 5, 'stronger→YES': 1, 'weaker→NO': 2}
+J2_t0.0_s1: n=56 accuracy 0.696  false acceptance 4/17 (0.235)  false rejection 13/39 (0.333)  no verdict 0; {'equivalent→NO': 13, 'equivalent→YES': 26, 'not evaluable→NO': 1, 'not evaluable→YES': 3, 'other→NO': 5, 'stronger→NO': 5, 'stronger→YES': 1, 'weaker→NO': 2}
+Stability of J1 (t0 vs t0.7): agreement 50/56

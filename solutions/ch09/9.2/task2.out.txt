@@ -1,0 +1,52 @@
+
+GE1 (en-P-t0.7-s1), similarity 0.981, verdict "other"
+  candidate: (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered) implies self.payments->isEmpty()
+  reference: (self.paymentMethod = PaymentMethod::cash and self.status <> OrderStatus::delivered) implies self.payments->isEmpty()
+  snapshot 74: candidate True, reference False
+    o1:Order {'code': '6200', 'number': 'O-0001', 'createdAt': '2026-11-28T12:00', 'paymentMethod': 'cash', 'status': 'created'}
+    oi1:OrderItem {'qty': 1, 'price': 180}
+    oi2:OrderItem {'qty': 1, 'price': 45}
+    dlv1:Delivery {'plannedTime': '2026-11-28T12:45'}
+    pay1:Payment {'kind': 'payment', 'amount': 225, 'time': '2026-11-28T12:10'}
+
+Cr1 (en-S), similarity 0.688, verdict "stronger"
+  candidate: Delivery.allInstances()->select(actualTime = null)->size() <= 1
+  reference: self.deliveries->select(d | d.actualTime = null)->size() <= 1
+  snapshot 1016: candidate False, reference True
+    o1:Order {'code': '6200', 'number': 'O-0001', 'createdAt': '2026-11-28T12:00', 'paymentMethod': 'cash', 'status': 'preparing'}
+    oi1:OrderItem {'qty': 1, 'price': 180}
+    oi2:OrderItem {'qty': 1, 'price': 45}
+    dlv1:Delivery {'plannedTime': '2026-11-28T12:45'}
+    o2:Order {'code': '7300', 'number': 'O-0001', 'createdAt': '2026-11-28T12:05', 'paymentMethod': 'cash', 'status': 'created'}
+    oi3:OrderItem {'qty': 1, 'price': 420}
+    dlv2:Delivery {'plannedTime': '2026-11-28T12:50'}
+
+T2 (en-Sm), similarity 0.604, verdict "stronger"
+  candidate: self.paymentMethod.oclIsKindOf(PaymentMethod) and self.createdAt.value >= self.code.value.oclAsType(DateTime).value
+  reference: self.time.value >= self.order.createdAt.value
+  snapshot 0: candidate False, reference True
+    o1:Order {'code': '6200', 'number': 'O-0001', 'createdAt': '2026-11-28T12:00', 'paymentMethod': 'card', 'status': 'created'}
+    oi1:OrderItem {'qty': 1, 'price': 180}
+    oi2:OrderItem {'qty': 1, 'price': 45}
+    dlv1:Delivery {'plannedTime': '2026-11-28T12:45'}
+
+D1a (en-S), similarity 0.513, verdict "stronger"
+  candidate: actualTime.oclIsUndefined() or actualTime.value > plannedTime.value
+  reference: self.actualTime <> null implies self.actualTime.value > self.order.createdAt.value
+  snapshot 1028: candidate False, reference True
+    o1:Order {'code': '6200', 'number': 'O-0001', 'createdAt': '2026-11-28T12:00', 'paymentMethod': 'cash', 'status': 'preparing'}
+    oi1:OrderItem {'qty': 1, 'price': 180}
+    oi2:OrderItem {'qty': 1, 'price': 45}
+    dlv1:Delivery {'plannedTime': '2026-11-28T12:45'}
+    dlv9:Delivery {'plannedTime': '2026-11-28T12:50', 'actualTime': '2026-11-28T12:30'}
+    o9:Order {'code': '7100', 'number': 'O-0009', 'createdAt': '2026-11-28T12:01', 'paymentMethod': 'cash', 'status': 'delivered'}
+    oi9:OrderItem {'qty': 1, 'price': 420}
+
+G8 (en-Sm), similarity 0.495, verdict "stronger"
+  candidate: status = OrderStatus::created implies (self.paymentMethod = PaymentMethod::card or self.paymentMethod = PaymentMethod::cash or self.paymentMethod = PaymentMethod::wallet) implies false
+  reference: self.status = OrderStatus::created implies self.payments->isEmpty()
+  snapshot 0: candidate False, reference True
+    o1:Order {'code': '6200', 'number': 'O-0001', 'createdAt': '2026-11-28T12:00', 'paymentMethod': 'card', 'status': 'created'}
+    oi1:OrderItem {'qty': 1, 'price': 180}
+    oi2:OrderItem {'qty': 1, 'price': 45}
+    dlv1:Delivery {'plannedTime': '2026-11-28T12:45'}
