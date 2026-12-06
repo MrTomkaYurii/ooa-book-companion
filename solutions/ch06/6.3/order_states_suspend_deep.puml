@@ -44,6 +44,6 @@ handedToCourier --> delivered : confirmDelivery [paymentMethod <> cash]
 state cancelled : entry / releaseReservation
 Execution --> Suspended : suspend
 Suspended --> Execution[H*] : resume
-доставлено --> [*]
+delivered --> [*]
 cancelled --> [*]
 @enduml

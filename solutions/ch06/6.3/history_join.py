@@ -93,7 +93,7 @@ CASES = {
 for kind in ("H", "H*"):
     model = write(f"order_states_suspend_{'deep' if kind == 'H*' else 'shallow'}.puml",
                   sub(V6, "delivered --> [*]\n", "Execution --> Suspended : suspend\n"
-                      f"Suspended --> Execution[{kind}] : resume\nдоставлено --> [*]\n"))
+                      f"Suspended --> Execution[{kind}] : resume\ndelivered --> [*]\n"))
     print(f"-- {'deep' if kind == 'H*' else 'shallow'} history [{kind}]"
           + (" (DeepRun)" if kind == "H*" else " (hsm.py unchanged)"))
     for title, middle in CASES.items():
