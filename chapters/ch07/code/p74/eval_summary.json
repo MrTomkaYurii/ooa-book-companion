@@ -1,0 +1,2814 @@
+{
+ "en-B": {
+  "n": 25,
+  "valid": 1,
+  "correct": 1,
+  "verdicts": {
+   "invalid": 24,
+   "equivalent": 1
+  },
+  "prompt_tokens": 71,
+  "rounds": 1.0,
+  "rows": [
+   {
+    "id": "I1",
+    "ocl": "context Order\ninv: self.orderLines->size() >= 1",
+    "valid": false,
+    "msg": "Unrecognized variable: (orderLines)",
+    "rounds": 1,
+    "prompt_tokens": 65,
+    "sim": 0.175,
+    "verdict": "invalid"
+   },
+   {
+    "id": "I2",
+    "ocl": "context OrderLine\ninv: self.quantity > 0",
+    "valid": false,
+    "msg": "Unrecognized context: (OrderLine)",
+    "rounds": 1,
+    "prompt_tokens": 64,
+    "sim": 0.325,
+    "verdict": "invalid"
+   },
+   {
+    "id": "I3",
+    "ocl": "self.price >= 0",
+    "valid": false,
+    "msg": "2:1:3:10 \"self.price >= 0 endpackage\" unexpected token(s)",
+    "rounds": 1,
+    "prompt_tokens": 65,
+    "sim": 0.439,
+    "verdict": "invalid"
+   },
+   {
+    "id": "B6",
+    "ocl": "self.total >= self.seller.minimumOrderAmount",
+    "valid": false,
+    "msg": "1:9:2:26 \"delivery self.total >= self.seller.\" unexpected token(s)",
+    "rounds": 1,
+    "prompt_tokens": 85,
+    "sim": 0.596,
+    "verdict": "invalid"
+   },
+   {
+    "id": "B7",
+    "ocl": "context Order\ninv: self.orderLines->forAll(ol | ol.price.currency = self.seller.minimumAmount.currency) and self.payments->forAll(p | p.amount.currency = self.seller.minimumAmount.currency)",
+    "valid": false,
+    "msg": "Unrecognized variable: (orderLines)",
+    "rounds": 1,
+    "prompt_tokens": 82,
+    "sim": 0.796,
+    "verdict": "invalid"
+   },
+   {
+    "id": "D1a",
+    "ocl": "context Order\ninv: if actualDeliveryTime.isDefined() then actualDeliveryTime > orderCreationTime else true endif",
+    "valid": false,
+    "msg": "Unrecognized variable: (actualDeliveryTime)",
+    "rounds": 1,
+    "prompt_tokens": 72,
+    "sim": 0.295,
+    "verdict": "invalid"
+   },
+   {
+    "id": "K1",
+    "ocl": "String::size(self.orderCode) = 4",
+    "valid": false,
+    "msg": "2:1:2:6 \"String\" unexpected token(s)",
+    "rounds": 1,
+    "prompt_tokens": 64,
+    "sim": 0.213,
+    "verdict": "invalid"
+   },
+   {
+    "id": "GE1",
+    "ocl": "context Order\ninv: self.payment->isEmpty() implies (self.paymentMethod = Cash and self.delivered = false)",
+    "valid": false,
+    "msg": "Unrecognized variable: (payment)",
+    "rounds": 1,
+    "prompt_tokens": 68,
+    "sim": 0.769,
+    "verdict": "invalid"
+   },
+   {
+    "id": "P1",
+    "ocl": "self.orderRefunds->sum(amount) <= self.orderPayments->sum(amount)",
+    "valid": false,
+    "msg": "2:1:3:10 \"self.orderRefunds->sum(amount) <= self.orderPayments->sum(amount) endpackage\" unexpected token(s)",
+    "rounds": 1,
+    "prompt_tokens": 72,
+    "sim": 0.398,
+    "verdict": "invalid"
+   },
+   {
+    "id": "P2",
+    "ocl": "self.totalRefunds = self.totalPayments",
+    "valid": false,
+    "msg": "1:1:2:5 \"package delivery self.\" unexpected token(s)",
+    "rounds": 1,
+    "prompt_tokens": 78,
+    "sim": 0.413,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G1",
+    "ocl": "context Order\ninv: self.status -> in (['ready', 'handedToCourier', 'delivered']) implies (self.courier <> null)",
+    "valid": false,
+    "msg": "3:18:3:24 \"-> in (\" unexpected token(s)",
+    "rounds": 1,
+    "prompt_tokens": 78,
+    "sim": 0.542,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G2",
+    "ocl": "context Order\ninv: delivered -> implies (actualDeliveryTime <> null)",
+    "valid": false,
+    "msg": "3:19:3:25 token \"implies\" is invalid",
+    "rounds": 1,
+    "prompt_tokens": 65,
+    "sim": 0.589,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G3",
+    "ocl": "DeliveryTime->forAll(dt | dt.order.status = 'Delivered')",
+    "valid": false,
+    "msg": "1:1:2:35 \"package delivery DeliveryTime->forAll(dt | dt.order.\" unexpected token(s)",
+    "rounds": 1,
+    "prompt_tokens": 66,
+    "sim": 0.432,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G4",
+    "ocl": "cancelled.implies(courier = null)",
+    "valid": false,
+    "msg": "1:1:2:18 \"package delivery cancelled.implies(\" unexpected token(s)",
+    "rounds": 1,
+    "prompt_tokens": 63,
+    "sim": 0.487,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G5",
+    "ocl": "context Order\ninv: if not self.isPaidInCash and self.status = OrderStatus.created and not self.isCancelled then self.payments->sum(amount) = self.total else true endif",
+    "valid": false,
+    "msg": "Unrecognized variable: (isPaidInCash)",
+    "rounds": 1,
+    "prompt_tokens": 87,
+    "sim": 0.62,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G6",
+    "ocl": "context CashOrder\ninv: self.total = self.payments->sum(amount)",
+    "valid": false,
+    "msg": "Unrecognized context: (CashOrder)",
+    "rounds": 1,
+    "prompt_tokens": 72,
+    "sim": 0.622,
+    "verdict": "invalid"
+   },
+   {
+    "id": "Cr1",
+    "ocl": "self.deliveries->select(d | d.actualTime = null)->size() <= 1",
+    "valid": false,
+    "msg": "1:1:2:30 \"package delivery self.deliveries->select(d | d.\" unexpected token(s)",
+    "rounds": 1,
+    "prompt_tokens": 74,
+    "sim": 1.0,
+    "verdict": "invalid"
+   },
+   {
+    "id": "T1",
+    "ocl": "self.plannedDeliveryTime > self.orderCreationTime",
+    "valid": false,
+    "msg": "1:9:2:32 \"delivery self.plannedDeliveryTime > self.\" unexpected token(s)",
+    "rounds": 1,
+    "prompt_tokens": 67,
+    "sim": 0.567,
+    "verdict": "invalid"
+   },
+   {
+    "id": "T2",
+    "ocl": "Payment.date >= Payment.order.creationDate",
+    "valid": false,
+    "msg": "1:9:2:30 \"delivery Payment.date >= Payment.order.\" unexpected token(s)",
+    "rounds": 1,
+    "prompt_tokens": 67,
+    "sim": 0.27,
+    "verdict": "invalid"
+   },
+   {
+    "id": "U1",
+    "ocl": "Order.allInstances()->forAll(ord1, ord2 | ord1 <> ord2 implies ord1.orderNumber <> ord2.orderNumber)",
+    "valid": false,
+    "msg": "2:1:3:10 \"Order.allInstances()->forAll(ord1, ord2 | ord1 <> ord2 implies ord1.orderNumber <> ord2.orderNumber) endpackage\" unexpected token(s)",
+    "rounds": 1,
+    "prompt_tokens": 60,
+    "sim": 0.343,
+    "verdict": "invalid"
+   },
+   {
+    "id": "U2",
+    "ocl": "Order.code -> isUnique()",
+    "valid": false,
+    "msg": "2:1:3:10 \"Order.code -> isUnique() endpackage\" unexpected token(s)",
+    "rounds": 1,
+    "prompt_tokens": 60,
+    "sim": 0.44,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G7",
+    "ocl": "Order.status -> forAll(s | s = 'preparing' or s = 'ready' or s = 'handedToCourier' or s = 'delivered')",
+    "valid": false,
+    "msg": "1:1:2:26 \"package delivery Order.status -> forAll(s |\" unexpected token(s)",
+    "rounds": 1,
+    "prompt_tokens": 91,
+    "sim": 0.433,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G8",
+    "ocl": "context Order\ninv: self.status = 'created' -> implies (self.payments->isEmpty())",
+    "valid": false,
+    "msg": "3:33:3:39 token \"implies\" is invalid",
+    "rounds": 1,
+    "prompt_tokens": 66,
+    "sim": 0.777,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G9",
+    "ocl": "context Order\ninv: self.status = 'paid' implies self.paymentMethod <> 'cash'",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 71,
+    "sim": 0.778,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "P3",
+    "ocl": "refund.implies(order.cancelled)",
+    "valid": false,
+    "msg": "2:1:3:10 \"refund.implies(order.cancelled) endpackage\" unexpected token(s)",
+    "rounds": 1,
+    "prompt_tokens": 65,
+    "sim": 0.303,
+    "verdict": "invalid"
+   }
+  ]
+ },
+ "en-M": {
+  "n": 25,
+  "valid": 15,
+  "correct": 12,
+  "verdicts": {
+   "equivalent": 12,
+   "invalid": 10,
+   "stronger": 1,
+   "not evaluable": 2
+  },
+  "prompt_tokens": 548,
+  "rounds": 1.0,
+  "rows": [
+   {
+    "id": "I1",
+    "ocl": "context Order inv: items->size() >= 1",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 542,
+    "sim": 0.28,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "I2",
+    "ocl": "context OrderItem inv: qty > 0",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 541,
+    "sim": 0.402,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "I3",
+    "ocl": "context OrderItem inv: price.total >= 0",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 542,
+    "sim": 0.592,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "B6",
+    "ocl": "context Order inv: self.total.total >= self.merchant.minOrder.total",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 562,
+    "sim": 0.896,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "B7",
+    "ocl": "context Order inv: items->forAll(oi: OrderItem | oi.price.currency = merchant.minOrder.currency) and payments->forAll(p: Payment | p.amount.currency = merchant.minOrder.currency)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 559,
+    "sim": 0.824,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "D1a",
+    "ocl": "context Delivery inv: actualTime->notEmpty() implies actualTime.value > Order::createdAt.value",
+    "valid": false,
+    "msg": "Static reference to non-static attribute \"createdAt\"",
+    "rounds": 1,
+    "prompt_tokens": 549,
+    "sim": 0.647,
+    "verdict": "invalid"
+   },
+   {
+    "id": "K1",
+    "ocl": "context OrderCode inv: self.value.size() = 4 and self.value.matches('^[0-9]{4}$')",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 541,
+    "sim": 0.598,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "GE1",
+    "ocl": "context Order inv: if paymentMethod = PaymentMethod::cash then payments->isEmpty() xor status = OrderStatus::delivered else true endif",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 545,
+    "sim": 0.711,
+    "verdict": "stronger",
+    "witness": "delivered/cash/courier —/actTime —/payments \"none\"/planned 12:45"
+   },
+   {
+    "id": "P1",
+    "ocl": "context Order inv: (self.payments->select(kind = PaymentKind::refund)->sum(amount->total) <= self.payments->sum(amount->total))",
+    "valid": false,
+    "msg": "3:68:3:69 \"-\" expected instead of \"->\"",
+    "rounds": 1,
+    "prompt_tokens": 549,
+    "sim": 0.715,
+    "verdict": "invalid"
+   },
+   {
+    "id": "P2",
+    "ocl": "context Order inv: status = cancelled implies (payments->sum(amount) = payments->select(kind = PaymentKind::refund)->sum(amount))",
+    "valid": false,
+    "msg": "Unrecognized variable: (cancelled)",
+    "rounds": 1,
+    "prompt_tokens": 555,
+    "sim": 0.69,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G1",
+    "ocl": "context Order inv: (status = OrderStatus::ready or status = OrderStatus::handedToCourier or status = OrderStatus::delivered) implies (delivery.courier <> null)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 555,
+    "sim": 0.887,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G2",
+    "ocl": "context Order inv: if status = delivered then delivery.actualTime <> null else true endif",
+    "valid": false,
+    "msg": "Unrecognized variable: (delivered)",
+    "rounds": 1,
+    "prompt_tokens": 542,
+    "sim": 0.602,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G3",
+    "ocl": "context Delivery inv: actualTime->notEmpty() implies (Order.status = delivered)",
+    "valid": false,
+    "msg": "Unrecognized variable: (status)",
+    "rounds": 1,
+    "prompt_tokens": 543,
+    "sim": 0.561,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G4",
+    "ocl": "context Order inv: status = cancelled implies delivery.courier = null",
+    "valid": false,
+    "msg": "Unrecognized variable: (cancelled)",
+    "rounds": 1,
+    "prompt_tokens": 540,
+    "sim": 0.752,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G5",
+    "ocl": "context Order inv: if paymentMethod <> PaymentMethod::cash and status <> OrderStatus::created and status <> OrderStatus::cancelled then payments->sum(amount).total = /total.total else true endif",
+    "valid": false,
+    "msg": "3:153:3:153 \"/\" unexpected token(s)",
+    "rounds": 1,
+    "prompt_tokens": 564,
+    "sim": 0.711,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G6",
+    "ocl": "context Order inv: (status = delivered and paymentMethod = cash) implies (payments->sum(amount).total = /total.total)",
+    "valid": false,
+    "msg": "3:91:3:91 \"/\" unexpected token(s)",
+    "rounds": 1,
+    "prompt_tokens": 549,
+    "sim": 0.595,
+    "verdict": "invalid"
+   },
+   {
+    "id": "Cr1",
+    "ocl": "context Courier inv: Delivery.allInstances()->select(delivery | delivery.courier = self and delivery.actualTime = null)->size() <= 1",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 551,
+    "sim": 0.617,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "T1",
+    "ocl": "context Order inv: self.delivery.plannedTime.value > self.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 544,
+    "sim": 0.853,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "T2",
+    "ocl": "context Payment inv: self.time.value >= Order::createdAt.value",
+    "valid": false,
+    "msg": "Static reference to non-static attribute \"createdAt\"",
+    "rounds": 1,
+    "prompt_tokens": 544,
+    "sim": 0.831,
+    "verdict": "invalid"
+   },
+   {
+    "id": "U1",
+    "ocl": "context Order inv: Order->isUnique(number)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 537,
+    "sim": 0.572,
+    "verdict": "not evaluable",
+    "witness": "created/card/courier —/actTime —/payments \"none\"/planned 12:45"
+   },
+   {
+    "id": "U2",
+    "ocl": "context Order inv: Order->isUnique(code.value)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 537,
+    "sim": 0.619,
+    "verdict": "not evaluable",
+    "witness": "created/card/courier —/actTime —/payments \"none\"/planned 12:45"
+   },
+   {
+    "id": "G7",
+    "ocl": "context Courier inv: self.deliveries->forAll(delivery | delivery.order.status->includes(OrderStatus::preparing) or delivery.order.status->includes(OrderStatus::ready) or delivery.order.status->includes(OrderStatus::handedToCourier) or delivery.order.status->includes(OrderStatus::delivered))",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 568,
+    "sim": 0.619,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G8",
+    "ocl": "context Order inv: status = OrderStatus::created implies payments->isEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 543,
+    "sim": 0.861,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G9",
+    "ocl": "context Order inv: status = OrderStatus.paid implies paymentMethod <> PaymentMethod.cash",
+    "valid": false,
+    "msg": "Unrecognized variable: (paid)",
+    "rounds": 1,
+    "prompt_tokens": 548,
+    "sim": 0.846,
+    "verdict": "invalid"
+   },
+   {
+    "id": "P3",
+    "ocl": "context Payment inv: if kind = PaymentKind::refund then self.order.status = OrderStatus::cancelled else true endif",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 542,
+    "sim": 0.683,
+    "verdict": "equivalent",
+    "witness": ""
+   }
+  ]
+ },
+ "en-P": {
+  "n": 25,
+  "valid": 17,
+  "correct": 16,
+  "verdicts": {
+   "equivalent": 16,
+   "invalid": 8,
+   "other": 1
+  },
+  "prompt_tokens": 684,
+  "rounds": 1.0,
+  "rows": [
+   {
+    "id": "I1",
+    "ocl": "context Order inv: self.items->size() >= 1",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.488,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "I2",
+    "ocl": "context OrderItem inv: self.qty > 0",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 677,
+    "sim": 0.511,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "I3",
+    "ocl": "context OrderItem inv: self.price.total >= 0",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.653,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "B6",
+    "ocl": "context Order inv: self.total.total >= self.merchant.minOrder.total",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 698,
+    "sim": 0.896,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "B7",
+    "ocl": "context Order inv: self.items->forAll(oi | oi.price.currency = self.merchant.minOrder.currency) and self.payments->forAll(p | p.amount.currency = self.merchant.minOrder.currency)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 695,
+    "sim": 0.986,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "D1a",
+    "ocl": "context Delivery inv: actualTime.oclIsUndefined() or actualTime.value > self.order.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 685,
+    "sim": 0.734,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "K1",
+    "ocl": "context OrderCode inv: self.value.matches('\\d{4}')",
+    "valid": false,
+    "msg": "Invalid escape sequence (valid ones are \\b \\t \\n \\f \\r \\\" \\ \\\\)",
+    "rounds": 1,
+    "prompt_tokens": 677,
+    "sim": 0.35,
+    "verdict": "invalid"
+   },
+   {
+    "id": "GE1",
+    "ocl": "context Order inv: (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered) implies self.payments->forAll(p | p.time.value <= self.delivery.actualTime.value)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 681,
+    "sim": 0.828,
+    "verdict": "other",
+    "witness": "created/cash/courier —/actTime —/payments \"payment\"/planned 12:45"
+   },
+   {
+    "id": "P1",
+    "ocl": "context Order inv: self.payments->sum(p | if p.kind = PaymentKind::refund then p.amount.total else 0 endif) <= self.payments->sum(p | p.amount.total)",
+    "valid": false,
+    "msg": "Cannot find operation (<=(null)) for the type (null)",
+    "rounds": 1,
+    "prompt_tokens": 685,
+    "sim": 0.772,
+    "verdict": "invalid"
+   },
+   {
+    "id": "P2",
+    "ocl": "context Order inv: (self.status = OrderStatus::cancelled) implies (self.payments->sum(p | p.amount.total) = self.payments->select(p | p.kind = PaymentKind::refund)->sum(p | p.amount.total))",
+    "valid": false,
+    "msg": "non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the \"=\" comparison pass",
+    "rounds": 1,
+    "prompt_tokens": 691,
+    "sim": 0.891,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G1",
+    "ocl": "context Order inv: (self.status = OrderStatus::ready or self.status = OrderStatus::handedToCourier or self.status = OrderStatus::delivered) implies self.delivery.courier <> null",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 691,
+    "sim": 1.0,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G2",
+    "ocl": "context Order inv: (self.status = OrderStatus::delivered) implies self.delivery.actualTime->notEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.87,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G3",
+    "ocl": "context Delivery inv: (self.actualTime->notEmpty()) implies (self.order.status = OrderStatus::delivered)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 679,
+    "sim": 0.728,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G4",
+    "ocl": "context Order inv: (self.status = OrderStatus::cancelled) implies self.delivery.courier = null",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 676,
+    "sim": 0.965,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G5",
+    "ocl": "context Order inv: (self.paymentMethod <> PaymentMethod::cash and self.status <> OrderStatus::created and self.status <> OrderStatus::cancelled) implies (self.payments->sum(p | p.amount.total) = self.total.total)",
+    "valid": false,
+    "msg": "non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the \"=\" comparison pass",
+    "rounds": 1,
+    "prompt_tokens": 700,
+    "sim": 0.914,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G6",
+    "ocl": "context Order inv: (self.status = OrderStatus::delivered and self.paymentMethod = PaymentMethod::cash) implies (self.payments->sum(p | p.amount.total) = self.total.total)",
+    "valid": false,
+    "msg": "non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the \"=\" comparison pass",
+    "rounds": 1,
+    "prompt_tokens": 685,
+    "sim": 0.869,
+    "verdict": "invalid"
+   },
+   {
+    "id": "Cr1",
+    "ocl": "context Courier inv: self.deliveries->select(d | d.actualTime = null)->size() <= 1",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 687,
+    "sim": 1.0,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "T1",
+    "ocl": "context Order inv: self.delivery.plannedTime.value > self.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 680,
+    "sim": 0.853,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "T2",
+    "ocl": "context Payment inv: self.time.value >= self.order.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 680,
+    "sim": 1.0,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "U1",
+    "ocl": "context Order inv: self.number = Order->select(o | o.number = self.number)->asSet()->size() = 1",
+    "valid": false,
+    "msg": "Unrecognized variable: (number)",
+    "rounds": 1,
+    "prompt_tokens": 673,
+    "sim": 0.379,
+    "verdict": "invalid"
+   },
+   {
+    "id": "U2",
+    "ocl": "context Order inv: self.code.value = OrderCode::value->asSet()->forAll(oc | Order::allInstances()->select(o | o.code.value = oc)->size() = 1)",
+    "valid": false,
+    "msg": "Static reference to non-static attribute \"value\"",
+    "rounds": 1,
+    "prompt_tokens": 673,
+    "sim": 0.562,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G7",
+    "ocl": "context Delivery inv: self.courier->notEmpty() implies self.order.status->in(OrderStatus::preparing, OrderStatus::ready, OrderStatus::handedToCourier, OrderStatus::delivered)",
+    "valid": false,
+    "msg": "3:58:3:59 token \"in\" is invalid",
+    "rounds": 1,
+    "prompt_tokens": 704,
+    "sim": 0.78,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G8",
+    "ocl": "context Order inv: (self.status = OrderStatus::created) implies self.payments->isEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 679,
+    "sim": 0.962,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G9",
+    "ocl": "context Order inv: (self.status = OrderStatus::paid) implies (self.paymentMethod <> PaymentMethod::cash)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 684,
+    "sim": 0.939,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "P3",
+    "ocl": "context Payment inv: (self.kind = PaymentKind::refund) implies (self.order.status = OrderStatus::cancelled)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.818,
+    "verdict": "equivalent",
+    "witness": ""
+   }
+  ]
+ },
+ "en-P-t0.7-s1": {
+  "n": 25,
+  "valid": 18,
+  "correct": 17,
+  "verdicts": {
+   "equivalent": 17,
+   "other": 1,
+   "invalid": 7
+  },
+  "prompt_tokens": 684,
+  "rounds": 1.0,
+  "rows": [
+   {
+    "id": "I1",
+    "ocl": "context Order inv: self.items->size() >= 1",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.488,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "I2",
+    "ocl": "context OrderItem inv: self.qty > 0",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 677,
+    "sim": 0.511,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "I3",
+    "ocl": "context OrderItem inv: self.price.total >= 0",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.653,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "B6",
+    "ocl": "context Order inv: self.total.total >= self.merchant.minOrder.total",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 698,
+    "sim": 0.896,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "B7",
+    "ocl": "context Order inv: self.items->forAll(oi | oi.price.currency = self.merchant.minOrder.currency) and self.payments->forAll(p | p.amount.currency = self.merchant.minOrder.currency)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 695,
+    "sim": 0.986,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "D1a",
+    "ocl": "context Delivery inv: actualTime->notEmpty() implies actualTime.value > self.order.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 685,
+    "sim": 0.795,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "K1",
+    "ocl": "context OrderCode inv: self.value.matches('\\\\d{4}')",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 677,
+    "sim": 0.343,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "GE1",
+    "ocl": "context Order inv: (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered) implies self.payments->isEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 681,
+    "sim": 0.981,
+    "verdict": "other",
+    "witness": "created/cash/courier —/actTime —/payments \"payment\"/planned 12:45"
+   },
+   {
+    "id": "P1",
+    "ocl": "context Order inv: self.payments->sum(p | if p.kind = PaymentKind::refund then p.amount.total else 0 endif) <= self.payments->sum(p | p.amount.total)",
+    "valid": false,
+    "msg": "Cannot find operation (<=(null)) for the type (null)",
+    "rounds": 1,
+    "prompt_tokens": 685,
+    "sim": 0.772,
+    "verdict": "invalid"
+   },
+   {
+    "id": "P2",
+    "ocl": "context Order inv: (self.status = OrderStatus::cancelled) implies (self.payments->sum(p | p.amount.total) = self.payments->select(p | p.kind = PaymentKind::refund)->sum(p | p.amount.total))",
+    "valid": false,
+    "msg": "non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the \"=\" comparison pass",
+    "rounds": 1,
+    "prompt_tokens": 691,
+    "sim": 0.891,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G1",
+    "ocl": "context Order inv: (self.status = OrderStatus::ready or self.status = OrderStatus::handedToCourier or self.status = OrderStatus::delivered) implies self.delivery.courier.oclIsKindOf(Courier)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 691,
+    "sim": 0.966,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G2",
+    "ocl": "context Order inv: (self.status = OrderStatus::delivered) implies self.delivery.actualTime->notEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.87,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G3",
+    "ocl": "context Delivery inv: (self.actualTime <> null) implies (self.order.status = OrderStatus::delivered)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 679,
+    "sim": 0.827,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G4",
+    "ocl": "context Order inv: (self.status = OrderStatus::cancelled) implies self.delivery.courier = null",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 676,
+    "sim": 0.965,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G5",
+    "ocl": "context Order inv: (self.paymentMethod <> PaymentMethod::cash and self.status <> OrderStatus::created and self.status <> OrderStatus::cancelled) implies (self.payments->sum(p | p.amount.total) = self.total.total)",
+    "valid": false,
+    "msg": "non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the \"=\" comparison pass",
+    "rounds": 1,
+    "prompt_tokens": 700,
+    "sim": 0.914,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G6",
+    "ocl": "context Order inv: (self.status = OrderStatus::delivered and self.paymentMethod = PaymentMethod::cash) implies (self.payments->sum(p | p.amount.total) = self.total.total)",
+    "valid": false,
+    "msg": "non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the \"=\" comparison pass",
+    "rounds": 1,
+    "prompt_tokens": 685,
+    "sim": 0.869,
+    "verdict": "invalid"
+   },
+   {
+    "id": "Cr1",
+    "ocl": "context Courier inv: self.deliveries->select(d | d.actualTime = null)->size() <= 1",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 687,
+    "sim": 1.0,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "T1",
+    "ocl": "context Order inv: self.delivery.plannedTime.value > self.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 680,
+    "sim": 0.853,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "T2",
+    "ocl": "context Payment inv: self.time.value >= self.order.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 680,
+    "sim": 1.0,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "U1",
+    "ocl": "context Order inv: self.number = Order->select(o | o.number = self.number)->asSet()->size() = 1",
+    "valid": false,
+    "msg": "Unrecognized variable: (number)",
+    "rounds": 1,
+    "prompt_tokens": 673,
+    "sim": 0.379,
+    "verdict": "invalid"
+   },
+   {
+    "id": "U2",
+    "ocl": "context Order inv: self.code.value = OrderCode::value->asSet()->select(oc | oc = self.code.value)->size() = 1",
+    "valid": false,
+    "msg": "Static reference to non-static attribute \"value\"",
+    "rounds": 1,
+    "prompt_tokens": 673,
+    "sim": 0.378,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G7",
+    "ocl": "context Delivery inv: self.courier->notEmpty() implies self.order.status->in(OrderStatus::preparing, OrderStatus::ready, OrderStatus::handedToCourier, OrderStatus::delivered)",
+    "valid": false,
+    "msg": "3:58:3:59 token \"in\" is invalid",
+    "rounds": 1,
+    "prompt_tokens": 704,
+    "sim": 0.78,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G8",
+    "ocl": "context Order inv: (self.status = OrderStatus::created) implies self.payments->isEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 679,
+    "sim": 0.962,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G9",
+    "ocl": "context Order inv: (self.status = OrderStatus::paid) implies (self.paymentMethod <> PaymentMethod::cash)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 684,
+    "sim": 0.939,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "P3",
+    "ocl": "context Payment inv: (self.kind = PaymentKind::refund) implies (self.order.status = OrderStatus::cancelled)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.818,
+    "verdict": "equivalent",
+    "witness": ""
+   }
+  ]
+ },
+ "en-P-t0.7-s2": {
+  "n": 25,
+  "valid": 19,
+  "correct": 19,
+  "verdicts": {
+   "equivalent": 19,
+   "invalid": 6
+  },
+  "prompt_tokens": 684,
+  "rounds": 1.0,
+  "rows": [
+   {
+    "id": "I1",
+    "ocl": "context Order inv: self.items->notEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 1.0,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "I2",
+    "ocl": "context OrderItem inv: self.qty > 0",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 677,
+    "sim": 0.511,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "I3",
+    "ocl": "context OrderItem inv: self.price.total >= 0",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.653,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "B6",
+    "ocl": "context Order inv: self.total.total >= self.merchant.minOrder.total",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 698,
+    "sim": 0.896,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "B7",
+    "ocl": "context Order inv: self.items->forAll(oi | oi.price.currency = self.merchant.minOrder.currency) and self.payments->forAll(p | p.amount.currency = self.merchant.minOrder.currency)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 695,
+    "sim": 0.986,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "D1a",
+    "ocl": "context Delivery inv: actualTime->notEmpty() implies actualTime.value > self.order.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 685,
+    "sim": 0.795,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "K1",
+    "ocl": "context OrderCode inv: self.value.size() = 4 and self.value.matches('^[0-9]{4}$')",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 677,
+    "sim": 0.598,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "GE1",
+    "ocl": "context Order inv: (self.paymentMethod = PaymentMethod::cash and self.status <> OrderStatus::delivered) implies self.payments->isEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 681,
+    "sim": 1.0,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "P1",
+    "ocl": "context Order inv: self.payments->sum(p | if p.kind = PaymentKind::refund then p.amount.total else 0 endif) <= self.payments->sum(p | p.amount.total)",
+    "valid": false,
+    "msg": "Cannot find operation (<=(null)) for the type (null)",
+    "rounds": 1,
+    "prompt_tokens": 685,
+    "sim": 0.772,
+    "verdict": "invalid"
+   },
+   {
+    "id": "P2",
+    "ocl": "context Order inv: (self.status = OrderStatus::cancelled) implies (self.payments->sum(p | p.amount.total) = self.payments->select(p | p.kind = PaymentKind::refund)->sum(p | p.amount.total))",
+    "valid": false,
+    "msg": "non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the \"=\" comparison pass",
+    "rounds": 1,
+    "prompt_tokens": 691,
+    "sim": 0.891,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G1",
+    "ocl": "context Order inv: (self.status = OrderStatus::ready or self.status = OrderStatus::handedToCourier or self.status = OrderStatus::delivered) implies self.delivery.courier.name->notEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 691,
+    "sim": 0.97,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G2",
+    "ocl": "context Order inv: (self.status = OrderStatus::delivered) implies self.delivery.actualTime->notEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.87,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G3",
+    "ocl": "context Delivery inv: (self.actualTime <> null) implies (self.order.status = OrderStatus::delivered)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 679,
+    "sim": 0.827,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G4",
+    "ocl": "context Order inv: (self.status = OrderStatus::cancelled) implies self.delivery.courier = null",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 676,
+    "sim": 0.965,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G5",
+    "ocl": "context Order inv: (self.paymentMethod <> PaymentMethod::cash and self.status <> OrderStatus::created and self.status <> OrderStatus::cancelled) implies (self.payments->sum(p | p.amount.total) = self.total.total)",
+    "valid": false,
+    "msg": "non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the \"=\" comparison pass",
+    "rounds": 1,
+    "prompt_tokens": 700,
+    "sim": 0.914,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G6",
+    "ocl": "context Order inv: (self.status = OrderStatus::delivered and self.paymentMethod = PaymentMethod::cash) implies (self.payments->sum(p | p.amount.total) = self.total.total)",
+    "valid": false,
+    "msg": "non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the \"=\" comparison pass",
+    "rounds": 1,
+    "prompt_tokens": 685,
+    "sim": 0.869,
+    "verdict": "invalid"
+   },
+   {
+    "id": "Cr1",
+    "ocl": "context Courier inv: self.deliveries->select(d | d.actualTime = null)->size() <= 1",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 687,
+    "sim": 1.0,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "T1",
+    "ocl": "context Order inv: self.delivery.plannedTime.value > self.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 680,
+    "sim": 0.853,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "T2",
+    "ocl": "context Payment inv: self.time.value >= self.order.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 680,
+    "sim": 1.0,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "U1",
+    "ocl": "context Order inv: self.number = Order->select(o | o.number = self.number)->asSet()->size() = 1",
+    "valid": false,
+    "msg": "Unrecognized variable: (number)",
+    "rounds": 1,
+    "prompt_tokens": 673,
+    "sim": 0.379,
+    "verdict": "invalid"
+   },
+   {
+    "id": "U2",
+    "ocl": "context Order inv: self.code.value = OrderCode::value->asSet()->select(oc | oc = self.code.value)->size() = 1",
+    "valid": false,
+    "msg": "Static reference to non-static attribute \"value\"",
+    "rounds": 1,
+    "prompt_tokens": 673,
+    "sim": 0.378,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G7",
+    "ocl": "context Delivery inv: self.courier->notEmpty() implies self.order.status->includes(OrderStatus::preparing) or self.order.status->includes(OrderStatus::ready) or self.order.status->includes(OrderStatus::handedToCourier) or self.order.status->includes(OrderStatus::delivered)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 704,
+    "sim": 0.713,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G8",
+    "ocl": "context Order inv: (self.status = OrderStatus::created) implies self.payments->isEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 679,
+    "sim": 0.962,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G9",
+    "ocl": "context Order inv: (self.status = OrderStatus::paid) implies (self.paymentMethod <> PaymentMethod::cash)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 684,
+    "sim": 0.939,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "P3",
+    "ocl": "context Payment inv: (self.kind = PaymentKind::refund) implies (self.order.status = OrderStatus::cancelled)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.818,
+    "verdict": "equivalent",
+    "witness": ""
+   }
+  ]
+ },
+ "en-P-t0.7-s3": {
+  "n": 25,
+  "valid": 18,
+  "correct": 17,
+  "verdicts": {
+   "equivalent": 17,
+   "other": 1,
+   "invalid": 7
+  },
+  "prompt_tokens": 684,
+  "rounds": 1.0,
+  "rows": [
+   {
+    "id": "I1",
+    "ocl": "context Order inv: self.items->size() >= 1",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.488,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "I2",
+    "ocl": "context OrderItem inv: self.qty > 0",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 677,
+    "sim": 0.511,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "I3",
+    "ocl": "context OrderItem inv: self.price.total >= 0",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.653,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "B6",
+    "ocl": "context Order inv: self.total.total >= self.merchant.minOrder.total",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 698,
+    "sim": 0.896,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "B7",
+    "ocl": "context Order inv: self.items->forAll(oi | oi.price.currency = self.merchant.minOrder.currency) and self.payments->forAll(p | p.amount.currency = self.merchant.minOrder.currency)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 695,
+    "sim": 0.986,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "D1a",
+    "ocl": "context Delivery inv: actualTime->notEmpty() implies actualTime.value > self.order.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 685,
+    "sim": 0.795,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "K1",
+    "ocl": "context OrderCode inv: self.value.matches('\\\\d{4}')",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 677,
+    "sim": 0.343,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "GE1",
+    "ocl": "context Order inv: (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered) implies self.payments->forAll(p | p.time.value <= self.delivery.actualTime.value)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 681,
+    "sim": 0.828,
+    "verdict": "other",
+    "witness": "created/cash/courier —/actTime —/payments \"payment\"/planned 12:45"
+   },
+   {
+    "id": "P1",
+    "ocl": "context Order inv: self.payments->sum(p | if p.kind = PaymentKind::refund then p.amount.total else 0 endif) <= self.payments->sum(p | p.amount.total)",
+    "valid": false,
+    "msg": "Cannot find operation (<=(null)) for the type (null)",
+    "rounds": 1,
+    "prompt_tokens": 685,
+    "sim": 0.772,
+    "verdict": "invalid"
+   },
+   {
+    "id": "P2",
+    "ocl": "context Order inv: (self.status = OrderStatus::cancelled) implies (self.payments->sum(p | p.amount.total) = self.payments->select(p | p.kind = PaymentKind::refund)->sum(p | p.amount.total))",
+    "valid": false,
+    "msg": "non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the \"=\" comparison pass",
+    "rounds": 1,
+    "prompt_tokens": 691,
+    "sim": 0.891,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G1",
+    "ocl": "context Order inv: (self.status = OrderStatus::ready or self.status = OrderStatus::handedToCourier or self.status = OrderStatus::delivered) implies self.delivery.courier.oclIsKindOf(Courier)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 691,
+    "sim": 0.966,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G2",
+    "ocl": "context Order inv: (self.status = OrderStatus::delivered) implies self.delivery.actualTime->notEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.87,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G3",
+    "ocl": "context Delivery inv: (self.actualTime <> null) implies (self.order.status = OrderStatus::delivered)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 679,
+    "sim": 0.827,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G4",
+    "ocl": "context Order inv: (self.status = OrderStatus::cancelled) implies self.delivery.courier = null",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 676,
+    "sim": 0.965,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G5",
+    "ocl": "context Order inv: (self.paymentMethod <> PaymentMethod::cash and self.status <> OrderStatus::created and self.status <> OrderStatus::cancelled) implies (self.payments->sum(p | p.amount.total) = self.total.total)",
+    "valid": false,
+    "msg": "non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the \"=\" comparison pass",
+    "rounds": 1,
+    "prompt_tokens": 700,
+    "sim": 0.914,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G6",
+    "ocl": "context Order inv: (self.status = OrderStatus::delivered and self.paymentMethod = PaymentMethod::cash) implies (self.payments->sum(p | p.amount.total) = self.total.total)",
+    "valid": false,
+    "msg": "non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the \"=\" comparison pass",
+    "rounds": 1,
+    "prompt_tokens": 685,
+    "sim": 0.869,
+    "verdict": "invalid"
+   },
+   {
+    "id": "Cr1",
+    "ocl": "context Courier inv: self.deliveries->select(d | d.actualTime = null)->size() <= 1",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 687,
+    "sim": 1.0,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "T1",
+    "ocl": "context Order inv: self.delivery.plannedTime.value > self.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 680,
+    "sim": 0.853,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "T2",
+    "ocl": "context Payment inv: self.time.value >= self.order.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 680,
+    "sim": 1.0,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "U1",
+    "ocl": "context Order inv: self.number = Order->select(o | o.number = self.number)->asSet()->size() = 1",
+    "valid": false,
+    "msg": "Unrecognized variable: (number)",
+    "rounds": 1,
+    "prompt_tokens": 673,
+    "sim": 0.379,
+    "verdict": "invalid"
+   },
+   {
+    "id": "U2",
+    "ocl": "context Order inv: self.code.value = OrderCode::value->select(oc | oc = self.code.value)->asSequence()->first().value",
+    "valid": false,
+    "msg": "Static reference to non-static attribute \"value\"",
+    "rounds": 1,
+    "prompt_tokens": 673,
+    "sim": 0.418,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G7",
+    "ocl": "context Delivery inv: self.courier->notEmpty() implies self.order.status->in(OrderStatus::preparing, OrderStatus::ready, OrderStatus::handedToCourier, OrderStatus::delivered)",
+    "valid": false,
+    "msg": "3:58:3:59 token \"in\" is invalid",
+    "rounds": 1,
+    "prompt_tokens": 704,
+    "sim": 0.78,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G8",
+    "ocl": "context Order inv: (self.status = OrderStatus::created) implies self.payments->isEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 679,
+    "sim": 0.962,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G9",
+    "ocl": "context Order inv: (self.status = OrderStatus::paid) implies (self.paymentMethod <> PaymentMethod::cash)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 684,
+    "sim": 0.939,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "P3",
+    "ocl": "context Payment inv: (self.kind = PaymentKind::refund) implies (self.order.status = OrderStatus::cancelled)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.818,
+    "verdict": "equivalent",
+    "witness": ""
+   }
+  ]
+ },
+ "en-R": {
+  "n": 25,
+  "valid": 20,
+  "correct": 17,
+  "verdicts": {
+   "equivalent": 17,
+   "stronger": 1,
+   "other": 1,
+   "invalid": 5,
+   "not evaluable": 1
+  },
+  "prompt_tokens": 684,
+  "rounds": 1.76,
+  "rows": [
+   {
+    "id": "I1",
+    "ocl": "context Order inv: self.items->size() >= 1",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.488,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "I2",
+    "ocl": "context OrderItem inv: self.qty > 0",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 677,
+    "sim": 0.511,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "I3",
+    "ocl": "context OrderItem inv: self.price.total >= 0",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.653,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "B6",
+    "ocl": "context Order inv: self.total.total >= self.merchant.minOrder.total",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 698,
+    "sim": 0.896,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "B7",
+    "ocl": "context Order inv: self.items->forAll(oi | oi.price.currency = self.merchant.minOrder.currency) and self.payments->forAll(p | p.amount.currency = self.merchant.minOrder.currency)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 695,
+    "sim": 0.986,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "D1a",
+    "ocl": "context Delivery inv: actualTime.oclIsUndefined() or actualTime.value > self.order.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 685,
+    "sim": 0.734,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "K1",
+    "ocl": "context OrderCode inv: self.value.matches('\\\\\\\\d{4}')",
+    "valid": true,
+    "msg": "",
+    "rounds": 2,
+    "prompt_tokens": 677,
+    "sim": 0.319,
+    "verdict": "stronger",
+    "witness": "created/card/courier —/actTime —/payments \"none\"/planned 12:45"
+   },
+   {
+    "id": "GE1",
+    "ocl": "context Order inv: (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered) implies self.payments->forAll(p | p.time.value <= self.delivery.actualTime.value)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 681,
+    "sim": 0.828,
+    "verdict": "other",
+    "witness": "created/cash/courier —/actTime —/payments \"payment\"/planned 12:45"
+   },
+   {
+    "id": "P1",
+    "ocl": "context Order inv: self.payments->sum(p | if p.kind = PaymentKind::refund then p.amount.total else 0 endif) <= (self.payments->sum(p | p.amount.total) ? 0.0 : 0.0)",
+    "valid": false,
+    "msg": "3:138:3:148 \"? 0.0 : 0.0\" unexpected token(s)",
+    "rounds": 4,
+    "prompt_tokens": 685,
+    "sim": 0.737,
+    "verdict": "invalid"
+   },
+   {
+    "id": "P2",
+    "ocl": "context Order inv: (self.status = OrderStatus::cancelled) implies (self.payments->sum(p | p.amount.total) = self.payments->select(p | p.kind = PaymentKind::refund)->sum(p | p.amount.total))",
+    "valid": false,
+    "msg": "non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the \"=\" comparison pass",
+    "rounds": 4,
+    "prompt_tokens": 691,
+    "sim": 0.891,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G1",
+    "ocl": "context Order inv: (self.status = OrderStatus::ready or self.status = OrderStatus::handedToCourier or self.status = OrderStatus::delivered) implies self.delivery.courier <> null",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 691,
+    "sim": 1.0,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G2",
+    "ocl": "context Order inv: (self.status = OrderStatus::delivered) implies self.delivery.actualTime->notEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.87,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G3",
+    "ocl": "context Delivery inv: (self.actualTime->notEmpty()) implies (self.order.status = OrderStatus::delivered)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 679,
+    "sim": 0.728,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G4",
+    "ocl": "context Order inv: (self.status = OrderStatus::cancelled) implies self.delivery.courier = null",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 676,
+    "sim": 0.965,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G5",
+    "ocl": "context Order inv: (self.paymentMethod <> PaymentMethod::cash and self.status <> OrderStatus::created and self.status <> OrderStatus::cancelled) implies (self.payments->collect(p | p.amount.total)->sum = self.total.total)",
+    "valid": false,
+    "msg": "3:183:3:184 \"-\" expected instead of \"->\"",
+    "rounds": 4,
+    "prompt_tokens": 700,
+    "sim": 0.932,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G6",
+    "ocl": "context Order inv: (self.status = OrderStatus::delivered and self.paymentMethod = PaymentMethod::cash) implies (self.payments->collect(p | p.amount.total)->sum = self.total.total)",
+    "valid": false,
+    "msg": "3:141:3:142 \"-\" expected instead of \"->\"",
+    "rounds": 4,
+    "prompt_tokens": 685,
+    "sim": 0.896,
+    "verdict": "invalid"
+   },
+   {
+    "id": "Cr1",
+    "ocl": "context Courier inv: self.deliveries->select(d | d.actualTime = null)->size() <= 1",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 687,
+    "sim": 1.0,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "T1",
+    "ocl": "context Order inv: self.delivery.plannedTime.value > self.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 680,
+    "sim": 0.853,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "T2",
+    "ocl": "context Payment inv: self.time.value >= self.order.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 680,
+    "sim": 1.0,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "U1",
+    "ocl": "context Order inv: Order->select(o | o.number = self.number)->asSet()->size() = 1",
+    "valid": false,
+    "msg": "Unrecognized variable: (number)",
+    "rounds": 4,
+    "prompt_tokens": 673,
+    "sim": 0.402,
+    "verdict": "invalid"
+   },
+   {
+    "id": "U2",
+    "ocl": "context Order inv: self.code.value = OrderCode::allInstances()->forAll(oc | Order::allInstances()->select(o | o.code.value = oc.value)->size() = 1)",
+    "valid": true,
+    "msg": "",
+    "rounds": 3,
+    "prompt_tokens": 673,
+    "sim": 0.65,
+    "verdict": "not evaluable",
+    "witness": "extra text after the expression: \"(\""
+   },
+   {
+    "id": "G7",
+    "ocl": "context Delivery inv: self.courier->notEmpty() implies (self.order.status = OrderStatus::preparing or self.order.status = OrderStatus::ready or self.order.status = OrderStatus::handedToCourier or self.order.status = OrderStatus::delivered)",
+    "valid": true,
+    "msg": "",
+    "rounds": 2,
+    "prompt_tokens": 704,
+    "sim": 0.893,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G8",
+    "ocl": "context Order inv: (self.status = OrderStatus::created) implies self.payments->isEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 679,
+    "sim": 0.962,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G9",
+    "ocl": "context Order inv: (self.status = OrderStatus::paid) implies (self.paymentMethod <> PaymentMethod::cash)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 684,
+    "sim": 0.939,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "P3",
+    "ocl": "context Payment inv: (self.kind = PaymentKind::refund) implies (self.order.status = OrderStatus::cancelled)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.818,
+    "verdict": "equivalent",
+    "witness": ""
+   }
+  ]
+ },
+ "en-RA": {
+  "n": 25,
+  "valid": 20,
+  "correct": 17,
+  "verdicts": {
+   "equivalent": 17,
+   "other": 2,
+   "invalid": 5,
+   "not evaluable": 1
+  },
+  "prompt_tokens": 684,
+  "rounds": 2.32,
+  "rows": [
+   {
+    "id": "I1",
+    "ocl": "context Order inv: self.items->size() >= 1",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.488,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "I2",
+    "ocl": "context OrderItem inv: self.qty > 0",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 677,
+    "sim": 0.511,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "I3",
+    "ocl": "context OrderItem inv: self.price.total >= 0",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.653,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "B6",
+    "ocl": "context Order inv: self.total.total >= self.merchant.minOrder.total",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 698,
+    "sim": 0.896,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "B7",
+    "ocl": "context Order inv: self.items->forAll(oi | oi.price.currency = self.merchant.minOrder.currency) and self.payments->forAll(p | p.amount.currency = self.merchant.minOrder.currency)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 695,
+    "sim": 0.986,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "D1a",
+    "ocl": "context Delivery inv: actualTime.oclIsUndefined() or actualTime.value > self.order.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 685,
+    "sim": 0.734,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "K1",
+    "ocl": "context Order inv: (self.paymentMethod = PaymentMethod::card and self.status = OrderStatus::preparing) implies self.payments->notEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 4,
+    "prompt_tokens": 677,
+    "sim": 0.186,
+    "verdict": "other",
+    "witness": "preparing/card/courier —/actTime —/payments \"none\"/planned 12:45"
+   },
+   {
+    "id": "GE1",
+    "ocl": "context Order inv: (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered) implies self.payments->isEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 3,
+    "prompt_tokens": 681,
+    "sim": 0.981,
+    "verdict": "other",
+    "witness": "created/cash/courier —/actTime —/payments \"payment\"/planned 12:45"
+   },
+   {
+    "id": "P1",
+    "ocl": "context Order inv: self.payments->sum(p | if p.kind = PaymentKind::refund then p.amount.total else 0 endif) <= (self.payments->sum(p | p.amount.total) oclIsUndefined() implies 0.0 else self.payments->sum(p | p.amount.total))",
+    "valid": false,
+    "msg": "3:136:3:136 \"->\" expected after \")\"",
+    "rounds": 6,
+    "prompt_tokens": 685,
+    "sim": 0.737,
+    "verdict": "invalid"
+   },
+   {
+    "id": "P2",
+    "ocl": "context Order inv: (self.status = OrderStatus::cancelled) implies (self.payments->select(p | p.kind = PaymentKind::refund)->sum(p.amount.total) = self.payments->select(p | p.kind = PaymentKind::payment)->sum(p.amount.total))",
+    "valid": false,
+    "msg": "Unrecognized variable: (p)",
+    "rounds": 6,
+    "prompt_tokens": 691,
+    "sim": 0.921,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G1",
+    "ocl": "context Order inv: (self.status = OrderStatus::ready or self.status = OrderStatus::handedToCourier or self.status = OrderStatus::delivered) implies self.delivery.courier <> null",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 691,
+    "sim": 1.0,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G2",
+    "ocl": "context Order inv: (self.status = OrderStatus::delivered) implies self.delivery.actualTime->notEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.87,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G3",
+    "ocl": "context Delivery inv: (self.actualTime->notEmpty()) implies (self.order.status = OrderStatus::delivered)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 679,
+    "sim": 0.728,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G4",
+    "ocl": "context Order inv: (self.status = OrderStatus::cancelled) implies self.delivery.courier = null",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 676,
+    "sim": 0.965,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G5",
+    "ocl": "context Order inv: (self.paymentMethod <> PaymentMethod::cash and self.status <> OrderStatus::created and self.status <> OrderStatus::cancelled) implies (self.payments->collect(p | p.amount.total)->sum = self.total.total)",
+    "valid": false,
+    "msg": "3:183:3:184 \"-\" expected instead of \"->\"",
+    "rounds": 6,
+    "prompt_tokens": 700,
+    "sim": 0.932,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G6",
+    "ocl": "context Order inv: (self.status = OrderStatus::delivered and self.paymentMethod = PaymentMethod::cash) implies (self.payments->collect(p | p.amount.total)->sum = self.total.total)",
+    "valid": false,
+    "msg": "3:141:3:142 \"-\" expected instead of \"->\"",
+    "rounds": 6,
+    "prompt_tokens": 685,
+    "sim": 0.896,
+    "verdict": "invalid"
+   },
+   {
+    "id": "Cr1",
+    "ocl": "context Courier inv: self.deliveries->select(d | d.actualTime = null)->size() <= 1",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 687,
+    "sim": 1.0,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "T1",
+    "ocl": "context Order inv: self.delivery.plannedTime.value > self.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 680,
+    "sim": 0.853,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "T2",
+    "ocl": "context Payment inv: self.time.value >= self.order.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 680,
+    "sim": 1.0,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "U1",
+    "ocl": "context Order inv: Order->select(o | o.number = self.number)->asSet()->size() = 1",
+    "valid": false,
+    "msg": "Unrecognized variable: (number)",
+    "rounds": 6,
+    "prompt_tokens": 673,
+    "sim": 0.402,
+    "verdict": "invalid"
+   },
+   {
+    "id": "U2",
+    "ocl": "context Order inv: self.code.value = OrderCode::allInstances()->forAll(oc | Order::allInstances()->select(o | o.code.value = oc.value)->size() = 1)",
+    "valid": true,
+    "msg": "",
+    "rounds": 3,
+    "prompt_tokens": 673,
+    "sim": 0.65,
+    "verdict": "not evaluable",
+    "witness": "extra text after the expression: \"(\""
+   },
+   {
+    "id": "G7",
+    "ocl": "context Delivery inv: self.courier->notEmpty() implies (self.order.status = OrderStatus::preparing or self.order.status = OrderStatus::ready or self.order.status = OrderStatus::handedToCourier or self.order.status = OrderStatus::delivered)",
+    "valid": true,
+    "msg": "",
+    "rounds": 2,
+    "prompt_tokens": 704,
+    "sim": 0.893,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G8",
+    "ocl": "context Order inv: (self.status = OrderStatus::created) implies self.payments->isEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 679,
+    "sim": 0.962,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G9",
+    "ocl": "context Order inv: (self.status = OrderStatus::paid) implies (self.paymentMethod <> PaymentMethod::cash)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 684,
+    "sim": 0.939,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "P3",
+    "ocl": "context Payment inv: (self.kind = PaymentKind::refund) implies (self.order.status = OrderStatus::cancelled)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 678,
+    "sim": 0.818,
+    "verdict": "equivalent",
+    "witness": ""
+   }
+  ]
+ },
+ "en-S": {
+  "n": 25,
+  "valid": 9,
+  "correct": 3,
+  "verdicts": {
+   "invalid": 16,
+   "equivalent": 3,
+   "stronger": 2,
+   "not evaluable": 1,
+   "weaker": 1,
+   "other": 2
+  },
+  "prompt_tokens": 207,
+  "rounds": 1.0,
+  "rows": [
+   {
+    "id": "I1",
+    "ocl": "context Order inv: OrderLine->size() >= 1",
+    "valid": false,
+    "msg": "Unrecognized variable: (OrderLine)",
+    "rounds": 1,
+    "prompt_tokens": 155,
+    "sim": 0.0,
+    "verdict": "invalid"
+   },
+   {
+    "id": "I2",
+    "ocl": "context OrderLine inv: self.quantity > 0",
+    "valid": false,
+    "msg": "Unrecognized context: (OrderLine)",
+    "rounds": 1,
+    "prompt_tokens": 154,
+    "sim": 0.325,
+    "verdict": "invalid"
+   },
+   {
+    "id": "I3",
+    "ocl": "context OrderItem inv: price.total >= 0",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 173,
+    "sim": 0.592,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "B6",
+    "ocl": "context OrderItem inv: OrderItem::qty * OrderItem::price.total >= Seller::minimumOrderAmount",
+    "valid": false,
+    "msg": "Static reference to non-static attribute \"qty\"",
+    "rounds": 1,
+    "prompt_tokens": 193,
+    "sim": 0.264,
+    "verdict": "invalid"
+   },
+   {
+    "id": "B7",
+    "ocl": "context Payment inv: self.amount.currency = Seller.minimumAmount.currency",
+    "valid": false,
+    "msg": "Unrecognized variable: (Seller)",
+    "rounds": 1,
+    "prompt_tokens": 215,
+    "sim": 0.596,
+    "verdict": "invalid"
+   },
+   {
+    "id": "D1a",
+    "ocl": "context Delivery inv: actualTime.oclIsUndefined() or actualTime.value > plannedTime.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 207,
+    "sim": 0.513,
+    "verdict": "stronger",
+    "witness": "perturbation: the courier has one more finished delivery"
+   },
+   {
+    "id": "K1",
+    "ocl": "context Order inv: OrderCode->forAll(code : String | code.size() = 4 and code.matches('\\\\\\\\d{4}'))",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 154,
+    "sim": 0.232,
+    "verdict": "not evaluable",
+    "witness": "created/card/courier —/actTime —/payments \"none\"/planned 12:45"
+   },
+   {
+    "id": "GE1",
+    "ocl": "context Order inv: (paymentMethod = PaymentMethod::cash) implies (status <> OrderStatus::delivered implies (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered implies not (self.paymentMethod = PaymentMethod::cash and self.status <> OrderStatus::delivered)))",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 255,
+    "sim": 0.896,
+    "verdict": "weaker",
+    "witness": "created/cash/courier —/actTime —/payments \"payment\"/planned 12:45"
+   },
+   {
+    "id": "P1",
+    "ocl": "context Payment inv: PaymentKind::refund = self.kind -> implies (self.amount.total <= self.order.payments->select(kind = PaymentKind::payment)->sum(amount.total))",
+    "valid": false,
+    "msg": "3:41:3:47 token \"implies\" is invalid",
+    "rounds": 1,
+    "prompt_tokens": 205,
+    "sim": 0.741,
+    "verdict": "invalid"
+   },
+   {
+    "id": "P2",
+    "ocl": "context Payment inv: (self.kind = PaymentKind::refund) implies (self.amount.total = Payment::allPayments()->sum(amount.total))",
+    "valid": false,
+    "msg": "Cannot find operation (allPayments()) for the type (Payment)",
+    "rounds": 1,
+    "prompt_tokens": 211,
+    "sim": 0.64,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G1",
+    "ocl": "context Order inv: (status = OrderStatus::ready or status = OrderStatus::handedToCourier or status = OrderStatus::delivered) implies (self.courier->notEmpty())",
+    "valid": false,
+    "msg": "Unrecognized variable: (courier)",
+    "rounds": 1,
+    "prompt_tokens": 265,
+    "sim": 0.878,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G2",
+    "ocl": "context Delivery inv: actualTime->notEmpty() implies actualTime.oclIsKindOf(DateTime)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 200,
+    "sim": 0.275,
+    "verdict": "other",
+    "witness": "created/card/courier —/actTime 13:30/payments \"none\"/planned 12:45"
+   },
+   {
+    "id": "G3",
+    "ocl": "context Delivery inv: actualTime->notEmpty() implies (self.plannedTime.value <= self.actualTime.value)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 201,
+    "sim": 0.371,
+    "verdict": "other",
+    "witness": "created/card/courier —/actTime 13:30/payments \"none\"/planned 12:45"
+   },
+   {
+    "id": "G4",
+    "ocl": "context Delivery inv: actualTime = null implies not exists (Courier.assignedDeliveries->includes(self))",
+    "valid": false,
+    "msg": "Unrecognized variable: (assignedDeliveries)",
+    "rounds": 1,
+    "prompt_tokens": 198,
+    "sim": 0.321,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G5",
+    "ocl": "context Order inv: (paymentMethod <> PaymentMethod::cash and status = OrderStatus::created and status <> OrderStatus::cancelled) implies (this.total = this.paymentMethod.total)",
+    "valid": false,
+    "msg": "Unrecognized variable: (this)",
+    "rounds": 1,
+    "prompt_tokens": 274,
+    "sim": 0.722,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G6",
+    "ocl": "context Order inv: status = delivered and paymentMethod = cash implies (payments->sum(amount) = /total.total)",
+    "valid": false,
+    "msg": "3:83:3:83 \"/\" unexpected token(s)",
+    "rounds": 1,
+    "prompt_tokens": 259,
+    "sim": 0.619,
+    "verdict": "invalid"
+   },
+   {
+    "id": "Cr1",
+    "ocl": "context Delivery inv: Delivery.allInstances()->select(actualTime = null)->size() <= 1",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 209,
+    "sim": 0.688,
+    "verdict": "stronger",
+    "witness": "perturbation: second order with the same number"
+   },
+   {
+    "id": "T1",
+    "ocl": "context Delivery inv: plannedTime.value > Order.creationTime.value",
+    "valid": false,
+    "msg": "Unrecognized variable: (creationTime)",
+    "rounds": 1,
+    "prompt_tokens": 202,
+    "sim": 0.695,
+    "verdict": "invalid"
+   },
+   {
+    "id": "T2",
+    "ocl": "context Payment inv: time.value >= self.order.creationTime.value",
+    "valid": false,
+    "msg": "Unrecognized variable: (creationTime)",
+    "rounds": 1,
+    "prompt_tokens": 200,
+    "sim": 0.822,
+    "verdict": "invalid"
+   },
+   {
+    "id": "U1",
+    "ocl": "context Customer inv: Order->isUnique(orderNumber)",
+    "valid": false,
+    "msg": "Unrecognized variable: (orderNumber)",
+    "rounds": 1,
+    "prompt_tokens": 150,
+    "sim": 0.535,
+    "verdict": "invalid"
+   },
+   {
+    "id": "U2",
+    "ocl": "context Customer inv: Order.code -> isUnique()",
+    "valid": false,
+    "msg": "Unrecognized variable: (code)",
+    "rounds": 1,
+    "prompt_tokens": 150,
+    "sim": 0.44,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G7",
+    "ocl": "context Order inv: (status = OrderStatus::preparing or status = OrderStatus::ready or status = OrderStatus::handedToCourier or status = OrderStatus::delivered) implies (self.courier <> null)",
+    "valid": false,
+    "msg": "Unrecognized variable: (courier)",
+    "rounds": 1,
+    "prompt_tokens": 278,
+    "sim": 0.909,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G8",
+    "ocl": "context Order inv: status = 'created' implies payments->isEmpty()",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 199,
+    "sim": 0.67,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "G9",
+    "ocl": "context Order inv: (status = OrderStatus::paid) implies (paymentMethod <> PaymentMethod::cash)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 258,
+    "sim": 0.868,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "P3",
+    "ocl": "context Payment inv: if kind = PaymentKind::refund then self.order.cancelled = true else true endif",
+    "valid": false,
+    "msg": "Unrecognized variable: (cancelled)",
+    "rounds": 1,
+    "prompt_tokens": 198,
+    "sim": 0.476,
+    "verdict": "invalid"
+   }
+  ]
+ },
+ "en-Sm": {
+  "n": 25,
+  "valid": 10,
+  "correct": 4,
+  "verdicts": {
+   "invalid": 15,
+   "equivalent": 4,
+   "weaker": 1,
+   "other": 2,
+   "stronger": 3
+  },
+  "prompt_tokens": 253,
+  "rounds": 1.0,
+  "rows": [
+   {
+    "id": "I1",
+    "ocl": "context Order inv: OrderLine->size() >= 1",
+    "valid": false,
+    "msg": "Unrecognized variable: (OrderLine)",
+    "rounds": 1,
+    "prompt_tokens": 155,
+    "sim": 0.0,
+    "verdict": "invalid"
+   },
+   {
+    "id": "I2",
+    "ocl": "context OrderLine inv: self.quantity > 0",
+    "valid": false,
+    "msg": "Unrecognized context: (OrderLine)",
+    "rounds": 1,
+    "prompt_tokens": 154,
+    "sim": 0.325,
+    "verdict": "invalid"
+   },
+   {
+    "id": "I3",
+    "ocl": "context OrderItem inv: price.total >= 0",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 173,
+    "sim": 0.592,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "B6",
+    "ocl": "context Order inv: self.total >= (self.items->sum(item | item.price.total * item.qty))",
+    "valid": false,
+    "msg": "Cannot find operation (>=(null)) for the type (Money)",
+    "rounds": 1,
+    "prompt_tokens": 347,
+    "sim": 0.387,
+    "verdict": "invalid"
+   },
+   {
+    "id": "B7",
+    "ocl": "context Order inv: self.items->forAll(item | item.price.currency = self.seller.minimumAmount.currency) and self.payments->forAll(payment | payment.amount.currency = self.seller.minimumAmount.currency)",
+    "valid": false,
+    "msg": "Unrecognized variable: (seller)",
+    "rounds": 1,
+    "prompt_tokens": 344,
+    "sim": 0.786,
+    "verdict": "invalid"
+   },
+   {
+    "id": "D1a",
+    "ocl": "context Delivery inv: actualTime->notEmpty() implies (actualTime.value > Order.createdAt.value)",
+    "valid": false,
+    "msg": "Unrecognized variable: (createdAt)",
+    "rounds": 1,
+    "prompt_tokens": 320,
+    "sim": 0.671,
+    "verdict": "invalid"
+   },
+   {
+    "id": "K1",
+    "ocl": "context OrderCode inv: self.value.size() = 4 and self.value.matches('\\d{4}')",
+    "valid": false,
+    "msg": "Invalid escape sequence (valid ones are \\b \\t \\n \\f \\r \\\" \\ \\\\)",
+    "rounds": 1,
+    "prompt_tokens": 251,
+    "sim": 0.62,
+    "verdict": "invalid"
+   },
+   {
+    "id": "GE1",
+    "ocl": "context Order inv: (paymentMethod = PaymentMethod::cash) implies (status <> OrderStatus::delivered implies (self.paymentMethod = PaymentMethod::cash and self.status <> OrderStatus::delivered implies not (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered)))",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 255,
+    "sim": 0.896,
+    "verdict": "weaker",
+    "witness": "created/cash/courier —/actTime —/payments \"payment\"/planned 12:45"
+   },
+   {
+    "id": "P1",
+    "ocl": "context Order inv: self.payments->select(kind = PaymentKind::refund)->sum(amount->total) <= self.payments->sum(amount->total)",
+    "valid": false,
+    "msg": "3:67:3:68 \"-\" expected instead of \"->\"",
+    "rounds": 1,
+    "prompt_tokens": 302,
+    "sim": 0.719,
+    "verdict": "invalid"
+   },
+   {
+    "id": "P2",
+    "ocl": "context Order inv: (status = cancelled) implies (payments->select(kind = PaymentKind::refund)->sum(amount->total) = payments->select(kind = PaymentKind::payment)->sum(amount->total))",
+    "valid": false,
+    "msg": "3:92:3:93 \"-\" expected instead of \"->\"",
+    "rounds": 1,
+    "prompt_tokens": 308,
+    "sim": 0.739,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G1",
+    "ocl": "context Order inv: (status = OrderStatus::ready or status = OrderStatus::handedToCourier or status = OrderStatus::delivered) implies (self.courier->notEmpty())",
+    "valid": false,
+    "msg": "Unrecognized variable: (courier)",
+    "rounds": 1,
+    "prompt_tokens": 265,
+    "sim": 0.878,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G2",
+    "ocl": "context Delivery inv: actualTime->notEmpty() implies actualTime.oclIsKindOf(DateTime)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 200,
+    "sim": 0.275,
+    "verdict": "other",
+    "witness": "created/card/courier —/actTime 13:30/payments \"none\"/planned 12:45"
+   },
+   {
+    "id": "G3",
+    "ocl": "context Delivery inv: actualTime->notEmpty() implies (self.plannedTime.value <= self.actualTime.value)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 201,
+    "sim": 0.371,
+    "verdict": "other",
+    "witness": "created/card/courier —/actTime 13:30/payments \"none\"/planned 12:45"
+   },
+   {
+    "id": "G4",
+    "ocl": "context Order inv: status = OrderStatus::cancelled implies courier = null",
+    "valid": false,
+    "msg": "Unrecognized variable: (courier)",
+    "rounds": 1,
+    "prompt_tokens": 250,
+    "sim": 0.812,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G5",
+    "ocl": "context Order inv: (paymentMethod <> PaymentMethod::cash and status = OrderStatus::created and status <> OrderStatus::cancelled) implies (this.total = this.paymentMethod.total)",
+    "valid": false,
+    "msg": "Unrecognized variable: (this)",
+    "rounds": 1,
+    "prompt_tokens": 274,
+    "sim": 0.722,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G6",
+    "ocl": "context Order inv: (status = OrderStatus.delivered and paymentMethod = PaymentMethod.cash) implies (self.paymentMethod->collect(payments).sum(payments.amount) = self.total.total)",
+    "valid": false,
+    "msg": "Unrecognized variable: (delivered)",
+    "rounds": 1,
+    "prompt_tokens": 259,
+    "sim": 0.803,
+    "verdict": "invalid"
+   },
+   {
+    "id": "Cr1",
+    "ocl": "context Delivery inv: Delivery.allInstances()->select(actualTime = null)->size() <= 1",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 209,
+    "sim": 0.688,
+    "verdict": "stronger",
+    "witness": "perturbation: second order with the same number"
+   },
+   {
+    "id": "T1",
+    "ocl": "context Order inv: self.delivery.plannedTime.value > self.createdAt.value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 315,
+    "sim": 0.853,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "T2",
+    "ocl": "context Order inv: self.paymentMethod.oclIsKindOf(PaymentMethod) and self.createdAt.value >= self.code.value.oclAsType(DateTime).value",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 254,
+    "sim": 0.604,
+    "verdict": "stronger",
+    "witness": "created/card/courier —/actTime —/payments \"none\"/planned 12:45"
+   },
+   {
+    "id": "U1",
+    "ocl": "context Order inv: Order.allInstances()->isUnique(number)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 247,
+    "sim": 0.874,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "U2",
+    "ocl": "context Customer inv: Order.code -> isUnique()",
+    "valid": false,
+    "msg": "Unrecognized variable: (code)",
+    "rounds": 1,
+    "prompt_tokens": 150,
+    "sim": 0.44,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G7",
+    "ocl": "context Order inv: (status = OrderStatus::preparing or status = OrderStatus::ready or status = OrderStatus::handedToCourier or status = OrderStatus::delivered) implies (self.courier <> null)",
+    "valid": false,
+    "msg": "Unrecognized variable: (courier)",
+    "rounds": 1,
+    "prompt_tokens": 278,
+    "sim": 0.909,
+    "verdict": "invalid"
+   },
+   {
+    "id": "G8",
+    "ocl": "context Order inv: status = OrderStatus::created implies (self.paymentMethod = PaymentMethod::card or self.paymentMethod = PaymentMethod::cash or self.paymentMethod = PaymentMethod::wallet) implies false",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 253,
+    "sim": 0.495,
+    "verdict": "stronger",
+    "witness": "created/card/courier —/actTime —/payments \"none\"/planned 12:45"
+   },
+   {
+    "id": "G9",
+    "ocl": "context Order inv: (status = OrderStatus::paid) implies (paymentMethod <> PaymentMethod::cash)",
+    "valid": true,
+    "msg": "",
+    "rounds": 1,
+    "prompt_tokens": 258,
+    "sim": 0.868,
+    "verdict": "equivalent",
+    "witness": ""
+   },
+   {
+    "id": "P3",
+    "ocl": "context Payment inv: if kind = PaymentKind::refund then exists (Order.oclAsType(Order).status = OrderStatus::cancelled) else true endif",
+    "valid": false,
+    "msg": "illegal operation signature: (exists(Boolean))",
+    "rounds": 1,
+    "prompt_tokens": 295,
+    "sim": 0.604,
+    "verdict": "invalid"
+   }
+  ]
+ },
+ "_depth": {
+  "1": {
+   "n": 18,
+   "ok": 13,
+   "pct": 72.2
+  },
+  "0": {
+   "n": 4,
+   "ok": 1,
+   "pct": 25.0
+  },
+  "2": {
+   "n": 3,
+   "ok": 3,
+   "pct": 100.0
+  },
+  "_conf": "en-RA"
+ }
+}

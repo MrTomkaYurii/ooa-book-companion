@@ -1,0 +1,4 @@
+  K1   last attempt: other           -> with answer fixation: invalid (attempt None of 4)
+  GE1  last attempt: other           -> with answer fixation: invalid (attempt None of 3)
+  U2   last attempt: not evaluable   -> with answer fixation: invalid (attempt None of 3)
+en-RA: equivalent - last attempt 17/25, with answer fixation 17/25

@@ -1,0 +1,66 @@
+"Before" states: 25, the precondition holds in 5 of them
+Effect variants: 12 (mutants 11); "before - after" pairs: 58
+The reference postcondition rejects mutants: 8 of 11
+Not detected by the reference: without "create p : Payment"; without "set p.time := now()"; condition removed
+[llm] task5-s1: 73 tokens, 9.0 s
+
+seed 1: pre - equivalent; post - invalid
+   pre: status = OrderStatus::created or status = OrderStatus::paid
+   post: status = OrderStatus::cancelled
+   post: if status = OrderStatus::paid then Payment::refund->exists(p | p.amount = total and p.kind = PaymentKind::refund) endif
+[llm] task5-s2: 79 tokens, 4.9 s
+
+seed 2: pre - equivalent; post - invalid
+   pre: status = OrderStatus::created or status = OrderStatus::paid
+   post: status = OrderStatus::cancelled
+   post: if status = OrderStatus::paid then self.payments->exists(p : Payment | p.kind = PaymentKind::refund and p.amount = self.total) endif
+[llm] task5-s3: 76 tokens, 4.7 s
+
+seed 3: pre - equivalent; post - invalid
+   pre: status = OrderStatus::created or status = OrderStatus::paid
+   post: status = OrderStatus::cancelled
+   post: if status = OrderStatus::paid then Payment::refund->exists(p | p.amount = total and p.kind = PaymentKind::refund) endif
+[llm] task5-s4: 77 tokens, 4.8 s
+
+seed 4: pre - equivalent; post - invalid
+   pre: status = OrderStatus::created or status = OrderStatus::paid
+   post: status = OrderStatus::cancelled
+   post: if status = OrderStatus::paid then Payment::refund->exists(p | p.amount = self.total and p.kind = PaymentKind::refund) endif
+[llm] task5-s5: 73 tokens, 4.6 s
+
+seed 5: pre - equivalent; post - invalid
+   pre: status = OrderStatus::created or status = OrderStatus::paid
+   post: status = OrderStatus::cancelled
+   post: if status = OrderStatus::paid then Payment::refund->exists(p | p.amount = total and p.kind = PaymentKind::refund) endif
+[llm] task5-s6: 82 tokens, 5.0 s
+
+seed 6: pre - equivalent; post - invalid
+   pre: status = OrderStatus::created or status = OrderStatus::paid
+   post: status = OrderStatus::cancelled
+   post: if status = OrderStatus::paid then Payment.allInstances()->exists(p | p.kind = PaymentKind::refund and p.amount = self.total and p.time <> null) endif
+[llm] task5-s7: 82 tokens, 5.0 s
+
+seed 7: pre - equivalent; post - invalid
+   pre: status = OrderStatus::created or status = OrderStatus::paid
+   post: status = OrderStatus::cancelled
+   post: if status = OrderStatus::paid then Payment.allInstances()->exists(p | p.kind = PaymentKind::refund and p.amount = self.total and p.time <> null) endif
+[llm] task5-s8: 76 tokens, 4.8 s
+
+seed 8: pre - equivalent; post - invalid
+   pre: status = OrderStatus::created or status = OrderStatus::paid
+   post: status = OrderStatus::cancelled
+   post: if status = OrderStatus::paid then Payment::refund->exists(p | p.amount = total and p.kind = PaymentKind::refund) endif
+[llm] task5-s9: 82 tokens, 5.0 s
+
+seed 9: pre - equivalent; post - invalid
+   pre: status = OrderStatus::created or status = OrderStatus::paid
+   post: status = OrderStatus::cancelled
+   post: if status = OrderStatus::paid then Payment.allInstances()->exists(p | p.kind = PaymentKind::refund and p.amount = self.total and p.time <> null) endif
+[llm] task5-s10: 82 tokens, 5.0 s
+
+seed 10: pre - equivalent; post - invalid
+   pre: status = OrderStatus::created or status = OrderStatus::paid
+   post: status = OrderStatus::cancelled
+   post: if status = OrderStatus::paid then Payment.allInstances()->exists(p | p.kind = PaymentKind::refund and p.amount = self.total and p.time <> null) endif
+
+Summary: {'pre': {'equivalent': 10}, 'post': {'invalid': 10}}

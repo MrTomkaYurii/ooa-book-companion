@@ -1,0 +1,18 @@
+Class selection recall and context size
+strategy     recall    full  one class  size, characters   % of M
+S              0.37       1         25               234      16 %
+S+1            0.90      19          0               769      54 %
+Sm             0.58       8         18               414      29 %
+Sm+1           0.92      20          0              1024      72 %
+M (full)       1.00      25          0              1427     100 %
+
+Quality of the qwen3:14b answers (temperature 0, seed 1, no examples)
+  en-S     (section 7.4)  valid  9/25, equivalent  3/25
+  en-Sm    (section 7.4)  valid 10/25, equivalent  4/25
+  en-M     (section 7.4)  valid 15/25, equivalent 12/25
+  en-S+1    (new)            valid  8/25, equivalent  6/25; mean prompt 352 tokens; correct: I3, Cr1, U1, U2, G8, P3
+  en-Sm+1   (new)            valid 10/25, equivalent  8/25; mean prompt 427 tokens; correct: I3, B7, Cr1, T1, U1, U2, G8, P3
+
+Correct with M: B6, B7, Cr1, G1, G7, G8, I1, I2, I3, K1, P3, T1
+  S+1 against M: correct only with S+1 2, only with M 8, exact two-sided p = 0.11
+  Sm+1 against M: correct only with Sm+1 2, only with M 6, exact two-sided p = 0.29

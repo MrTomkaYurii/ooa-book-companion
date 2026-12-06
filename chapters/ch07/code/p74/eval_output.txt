@@ -1,0 +1,407 @@
+
+=== en-B: valid 1/25 (4.0 %), equivalent to the reference 1/25 (4.0 %); accuracy among valid 100.0 %; mean prompt 71 tokens; rounds 1.0
+    verdicts: invalid 24, equivalent 1
+  ✗ I1   [invalid] similarity 0.17  'context Order\ninv: self.orderLines->size() >= 1'
+         Eclipse OCL: Unrecognized variable: (orderLines)
+  ✗ I2   [invalid] similarity 0.33  'context OrderLine\ninv: self.quantity > 0'
+         Eclipse OCL: Unrecognized context: (OrderLine)
+  ✗ I3   [invalid] similarity 0.44  'self.price >= 0'
+         Eclipse OCL: 2:1:3:10 "self.price >= 0 endpackage" unexpected token(s)
+  ✗ B6   [invalid] similarity 0.60  'self.total >= self.seller.minimumOrderAmount'
+         Eclipse OCL: 1:9:2:26 "delivery self.total >= self.seller." unexpected token(s)
+  ✗ B7   [invalid] similarity 0.80  'context Order\ninv: self.orderLines->forAll(ol | ol.price.currency = self.seller.minimumAmount.currency) and se'
+         Eclipse OCL: Unrecognized variable: (orderLines)
+  ✗ D1a  [invalid] similarity 0.29  'context Order\ninv: if actualDeliveryTime.isDefined() then actualDeliveryTime > orderCreationTime else true end'
+         Eclipse OCL: Unrecognized variable: (actualDeliveryTime)
+  ✗ K1   [invalid] similarity 0.21  'String::size(self.orderCode) = 4'
+         Eclipse OCL: 2:1:2:6 "String" unexpected token(s)
+  ✗ GE1  [invalid] similarity 0.77  'context Order\ninv: self.payment->isEmpty() implies (self.paymentMethod = Cash and self.delivered = false)'
+         Eclipse OCL: Unrecognized variable: (payment)
+  ✗ P1   [invalid] similarity 0.40  'self.orderRefunds->sum(amount) <= self.orderPayments->sum(amount)'
+         Eclipse OCL: 2:1:3:10 "self.orderRefunds->sum(amount) <= self.orderPayments->sum(amount) endpackage" unexpected token(s)
+  ✗ P2   [invalid] similarity 0.41  'self.totalRefunds = self.totalPayments'
+         Eclipse OCL: 1:1:2:5 "package delivery self." unexpected token(s)
+  ✗ G1   [invalid] similarity 0.54  "context Order\ninv: self.status -> in (['ready', 'handedToCourier', 'delivered']) implies (self.courier <> null"
+         Eclipse OCL: 3:18:3:24 "-> in (" unexpected token(s)
+  ✗ G2   [invalid] similarity 0.59  'context Order\ninv: delivered -> implies (actualDeliveryTime <> null)'
+         Eclipse OCL: 3:19:3:25 token "implies" is invalid
+  ✗ G3   [invalid] similarity 0.43  "DeliveryTime->forAll(dt | dt.order.status = 'Delivered')"
+         Eclipse OCL: 1:1:2:35 "package delivery DeliveryTime->forAll(dt | dt.order." unexpected token(s)
+  ✗ G4   [invalid] similarity 0.49  'cancelled.implies(courier = null)'
+         Eclipse OCL: 1:1:2:18 "package delivery cancelled.implies(" unexpected token(s)
+  ✗ G5   [invalid] similarity 0.62  'context Order\ninv: if not self.isPaidInCash and self.status = OrderStatus.created and not self.isCancelled the'
+         Eclipse OCL: Unrecognized variable: (isPaidInCash)
+  ✗ G6   [invalid] similarity 0.62  'context CashOrder\ninv: self.total = self.payments->sum(amount)'
+         Eclipse OCL: Unrecognized context: (CashOrder)
+  ✗ Cr1  [invalid] similarity 1.00  'self.deliveries->select(d | d.actualTime = null)->size() <= 1'
+         Eclipse OCL: 1:1:2:30 "package delivery self.deliveries->select(d | d." unexpected token(s)
+  ✗ T1   [invalid] similarity 0.57  'self.plannedDeliveryTime > self.orderCreationTime'
+         Eclipse OCL: 1:9:2:32 "delivery self.plannedDeliveryTime > self." unexpected token(s)
+  ✗ T2   [invalid] similarity 0.27  'Payment.date >= Payment.order.creationDate'
+         Eclipse OCL: 1:9:2:30 "delivery Payment.date >= Payment.order." unexpected token(s)
+  ✗ U1   [invalid] similarity 0.34  'Order.allInstances()->forAll(ord1, ord2 | ord1 <> ord2 implies ord1.orderNumber <> ord2.orderNumber)'
+         Eclipse OCL: 2:1:3:10 "Order.allInstances()->forAll(ord1, ord2 | ord1 <> ord2 implies ord1.orderNumber <> ord2.orderNumber) endpackage" unexpected token(s)
+  ✗ U2   [invalid] similarity 0.44  'Order.code -> isUnique()'
+         Eclipse OCL: 2:1:3:10 "Order.code -> isUnique() endpackage" unexpected token(s)
+  ✗ G7   [invalid] similarity 0.43  "Order.status -> forAll(s | s = 'preparing' or s = 'ready' or s = 'handedToCourier' or s = 'delivered')"
+         Eclipse OCL: 1:1:2:26 "package delivery Order.status -> forAll(s |" unexpected token(s)
+  ✗ G8   [invalid] similarity 0.78  "context Order\ninv: self.status = 'created' -> implies (self.payments->isEmpty())"
+         Eclipse OCL: 3:33:3:39 token "implies" is invalid
+  ✓ G9   [equivalent] similarity 0.78  "context Order\ninv: self.status = 'paid' implies self.paymentMethod <> 'cash'"
+  ✗ P3   [invalid] similarity 0.30  'refund.implies(order.cancelled)'
+         Eclipse OCL: 2:1:3:10 "refund.implies(order.cancelled) endpackage" unexpected token(s)
+
+=== en-M: valid 15/25 (60.0 %), equivalent to the reference 12/25 (48.0 %); accuracy among valid 80.0 %; mean prompt 548 tokens; rounds 1.0
+    verdicts: equivalent 12, invalid 10, not evaluable 2, stronger 1
+  ✓ I1   [equivalent] similarity 0.28  'context Order inv: items->size() >= 1'
+  ✓ I2   [equivalent] similarity 0.40  'context OrderItem inv: qty > 0'
+  ✓ I3   [equivalent] similarity 0.59  'context OrderItem inv: price.total >= 0'
+  ✓ B6   [equivalent] similarity 0.90  'context Order inv: self.total.total >= self.merchant.minOrder.total'
+  ✓ B7   [equivalent] similarity 0.82  'context Order inv: items->forAll(oi: OrderItem | oi.price.currency = merchant.minOrder.currency) and payments-'
+  ✗ D1a  [invalid] similarity 0.65  'context Delivery inv: actualTime->notEmpty() implies actualTime.value > Order::createdAt.value'
+         Eclipse OCL: Static reference to non-static attribute "createdAt"
+  ✓ K1   [equivalent] similarity 0.60  "context OrderCode inv: self.value.size() = 4 and self.value.matches('^[0-9]{4}$')"
+  ≠ GE1  [stronger] similarity 0.71  'context Order inv: if paymentMethod = PaymentMethod::cash then payments->isEmpty() xor status = OrderStatus::d'
+         divergence: delivered/cash/courier —/actTime —/payments "none"/planned 12:45
+  ✗ P1   [invalid] similarity 0.71  'context Order inv: (self.payments->select(kind = PaymentKind::refund)->sum(amount->total) <= self.payments->su'
+         Eclipse OCL: 3:68:3:69 "-" expected instead of "->"
+  ✗ P2   [invalid] similarity 0.69  'context Order inv: status = cancelled implies (payments->sum(amount) = payments->select(kind = PaymentKind::re'
+         Eclipse OCL: Unrecognized variable: (cancelled)
+  ✓ G1   [equivalent] similarity 0.89  'context Order inv: (status = OrderStatus::ready or status = OrderStatus::handedToCourier or status = OrderStat'
+  ✗ G2   [invalid] similarity 0.60  'context Order inv: if status = delivered then delivery.actualTime <> null else true endif'
+         Eclipse OCL: Unrecognized variable: (delivered)
+  ✗ G3   [invalid] similarity 0.56  'context Delivery inv: actualTime->notEmpty() implies (Order.status = delivered)'
+         Eclipse OCL: Unrecognized variable: (status)
+  ✗ G4   [invalid] similarity 0.75  'context Order inv: status = cancelled implies delivery.courier = null'
+         Eclipse OCL: Unrecognized variable: (cancelled)
+  ✗ G5   [invalid] similarity 0.71  'context Order inv: if paymentMethod <> PaymentMethod::cash and status <> OrderStatus::created and status <> Or'
+         Eclipse OCL: 3:153:3:153 "/" unexpected token(s)
+  ✗ G6   [invalid] similarity 0.59  'context Order inv: (status = delivered and paymentMethod = cash) implies (payments->sum(amount).total = /total'
+         Eclipse OCL: 3:91:3:91 "/" unexpected token(s)
+  ✓ Cr1  [equivalent] similarity 0.62  'context Courier inv: Delivery.allInstances()->select(delivery | delivery.courier = self and delivery.actualTim'
+  ✓ T1   [equivalent] similarity 0.85  'context Order inv: self.delivery.plannedTime.value > self.createdAt.value'
+  ✗ T2   [invalid] similarity 0.83  'context Payment inv: self.time.value >= Order::createdAt.value'
+         Eclipse OCL: Static reference to non-static attribute "createdAt"
+  ≠ U1   [not evaluable] similarity 0.57  'context Order inv: Order->isUnique(number)'
+         divergence: created/card/courier —/actTime —/payments "none"/planned 12:45
+  ≠ U2   [not evaluable] similarity 0.62  'context Order inv: Order->isUnique(code.value)'
+         divergence: created/card/courier —/actTime —/payments "none"/planned 12:45
+  ✓ G7   [equivalent] similarity 0.62  'context Courier inv: self.deliveries->forAll(delivery | delivery.order.status->includes(OrderStatus::preparing'
+  ✓ G8   [equivalent] similarity 0.86  'context Order inv: status = OrderStatus::created implies payments->isEmpty()'
+  ✗ G9   [invalid] similarity 0.85  'context Order inv: status = OrderStatus.paid implies paymentMethod <> PaymentMethod.cash'
+         Eclipse OCL: Unrecognized variable: (paid)
+  ✓ P3   [equivalent] similarity 0.68  'context Payment inv: if kind = PaymentKind::refund then self.order.status = OrderStatus::cancelled else true e'
+
+=== en-P: valid 17/25 (68.0 %), equivalent to the reference 16/25 (64.0 %); accuracy among valid 94.1 %; mean prompt 684 tokens; rounds 1.0
+    verdicts: equivalent 16, invalid 8, other 1
+  ✓ I1   [equivalent] similarity 0.49  'context Order inv: self.items->size() >= 1'
+  ✓ I2   [equivalent] similarity 0.51  'context OrderItem inv: self.qty > 0'
+  ✓ I3   [equivalent] similarity 0.65  'context OrderItem inv: self.price.total >= 0'
+  ✓ B6   [equivalent] similarity 0.90  'context Order inv: self.total.total >= self.merchant.minOrder.total'
+  ✓ B7   [equivalent] similarity 0.99  'context Order inv: self.items->forAll(oi | oi.price.currency = self.merchant.minOrder.currency) and self.payme'
+  ✓ D1a  [equivalent] similarity 0.73  'context Delivery inv: actualTime.oclIsUndefined() or actualTime.value > self.order.createdAt.value'
+  ✗ K1   [invalid] similarity 0.35  "context OrderCode inv: self.value.matches('\\d{4}')"
+         Eclipse OCL: Invalid escape sequence (valid ones are \b \t \n \f \r \" \ \\)
+  ≠ GE1  [other] similarity 0.83  'context Order inv: (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered) implies'
+         divergence: created/cash/courier —/actTime —/payments "payment"/planned 12:45
+  ✗ P1   [invalid] similarity 0.77  'context Order inv: self.payments->sum(p | if p.kind = PaymentKind::refund then p.amount.total else 0 endif) <='
+         Eclipse OCL: Cannot find operation (<=(null)) for the type (null)
+  ✗ P2   [invalid] similarity 0.89  'context Order inv: (self.status = OrderStatus::cancelled) implies (self.payments->sum(p | p.amount.total) = se'
+         Eclipse OCL: non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the "=" comparison pass
+  ✓ G1   [equivalent] similarity 1.00  'context Order inv: (self.status = OrderStatus::ready or self.status = OrderStatus::handedToCourier or self.sta'
+  ✓ G2   [equivalent] similarity 0.87  'context Order inv: (self.status = OrderStatus::delivered) implies self.delivery.actualTime->notEmpty()'
+  ✓ G3   [equivalent] similarity 0.73  'context Delivery inv: (self.actualTime->notEmpty()) implies (self.order.status = OrderStatus::delivered)'
+  ✓ G4   [equivalent] similarity 0.96  'context Order inv: (self.status = OrderStatus::cancelled) implies self.delivery.courier = null'
+  ✗ G5   [invalid] similarity 0.91  'context Order inv: (self.paymentMethod <> PaymentMethod::cash and self.status <> OrderStatus::created and self'
+         Eclipse OCL: non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the "=" comparison pass
+  ✗ G6   [invalid] similarity 0.87  'context Order inv: (self.status = OrderStatus::delivered and self.paymentMethod = PaymentMethod::cash) implies'
+         Eclipse OCL: non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the "=" comparison pass
+  ✓ Cr1  [equivalent] similarity 1.00  'context Courier inv: self.deliveries->select(d | d.actualTime = null)->size() <= 1'
+  ✓ T1   [equivalent] similarity 0.85  'context Order inv: self.delivery.plannedTime.value > self.createdAt.value'
+  ✓ T2   [equivalent] similarity 1.00  'context Payment inv: self.time.value >= self.order.createdAt.value'
+  ✗ U1   [invalid] similarity 0.38  'context Order inv: self.number = Order->select(o | o.number = self.number)->asSet()->size() = 1'
+         Eclipse OCL: Unrecognized variable: (number)
+  ✗ U2   [invalid] similarity 0.56  'context Order inv: self.code.value = OrderCode::value->asSet()->forAll(oc | Order::allInstances()->select(o | '
+         Eclipse OCL: Static reference to non-static attribute "value"
+  ✗ G7   [invalid] similarity 0.78  'context Delivery inv: self.courier->notEmpty() implies self.order.status->in(OrderStatus::preparing, OrderStat'
+         Eclipse OCL: 3:58:3:59 token "in" is invalid
+  ✓ G8   [equivalent] similarity 0.96  'context Order inv: (self.status = OrderStatus::created) implies self.payments->isEmpty()'
+  ✓ G9   [equivalent] similarity 0.94  'context Order inv: (self.status = OrderStatus::paid) implies (self.paymentMethod <> PaymentMethod::cash)'
+  ✓ P3   [equivalent] similarity 0.82  'context Payment inv: (self.kind = PaymentKind::refund) implies (self.order.status = OrderStatus::cancelled)'
+
+=== en-P-t0.7-s1: valid 18/25 (72.0 %), equivalent to the reference 17/25 (68.0 %); accuracy among valid 94.4 %; mean prompt 684 tokens; rounds 1.0
+    verdicts: equivalent 17, invalid 7, other 1
+  ✓ I1   [equivalent] similarity 0.49  'context Order inv: self.items->size() >= 1'
+  ✓ I2   [equivalent] similarity 0.51  'context OrderItem inv: self.qty > 0'
+  ✓ I3   [equivalent] similarity 0.65  'context OrderItem inv: self.price.total >= 0'
+  ✓ B6   [equivalent] similarity 0.90  'context Order inv: self.total.total >= self.merchant.minOrder.total'
+  ✓ B7   [equivalent] similarity 0.99  'context Order inv: self.items->forAll(oi | oi.price.currency = self.merchant.minOrder.currency) and self.payme'
+  ✓ D1a  [equivalent] similarity 0.80  'context Delivery inv: actualTime->notEmpty() implies actualTime.value > self.order.createdAt.value'
+  ✓ K1   [equivalent] similarity 0.34  "context OrderCode inv: self.value.matches('\\\\d{4}')"
+  ≠ GE1  [other] similarity 0.98  'context Order inv: (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered) implies'
+         divergence: created/cash/courier —/actTime —/payments "payment"/planned 12:45
+  ✗ P1   [invalid] similarity 0.77  'context Order inv: self.payments->sum(p | if p.kind = PaymentKind::refund then p.amount.total else 0 endif) <='
+         Eclipse OCL: Cannot find operation (<=(null)) for the type (null)
+  ✗ P2   [invalid] similarity 0.89  'context Order inv: (self.status = OrderStatus::cancelled) implies (self.payments->sum(p | p.amount.total) = se'
+         Eclipse OCL: non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the "=" comparison pass
+  ✓ G1   [equivalent] similarity 0.97  'context Order inv: (self.status = OrderStatus::ready or self.status = OrderStatus::handedToCourier or self.sta'
+  ✓ G2   [equivalent] similarity 0.87  'context Order inv: (self.status = OrderStatus::delivered) implies self.delivery.actualTime->notEmpty()'
+  ✓ G3   [equivalent] similarity 0.83  'context Delivery inv: (self.actualTime <> null) implies (self.order.status = OrderStatus::delivered)'
+  ✓ G4   [equivalent] similarity 0.96  'context Order inv: (self.status = OrderStatus::cancelled) implies self.delivery.courier = null'
+  ✗ G5   [invalid] similarity 0.91  'context Order inv: (self.paymentMethod <> PaymentMethod::cash and self.status <> OrderStatus::created and self'
+         Eclipse OCL: non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the "=" comparison pass
+  ✗ G6   [invalid] similarity 0.87  'context Order inv: (self.status = OrderStatus::delivered and self.paymentMethod = PaymentMethod::cash) implies'
+         Eclipse OCL: non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the "=" comparison pass
+  ✓ Cr1  [equivalent] similarity 1.00  'context Courier inv: self.deliveries->select(d | d.actualTime = null)->size() <= 1'
+  ✓ T1   [equivalent] similarity 0.85  'context Order inv: self.delivery.plannedTime.value > self.createdAt.value'
+  ✓ T2   [equivalent] similarity 1.00  'context Payment inv: self.time.value >= self.order.createdAt.value'
+  ✗ U1   [invalid] similarity 0.38  'context Order inv: self.number = Order->select(o | o.number = self.number)->asSet()->size() = 1'
+         Eclipse OCL: Unrecognized variable: (number)
+  ✗ U2   [invalid] similarity 0.38  'context Order inv: self.code.value = OrderCode::value->asSet()->select(oc | oc = self.code.value)->size() = 1'
+         Eclipse OCL: Static reference to non-static attribute "value"
+  ✗ G7   [invalid] similarity 0.78  'context Delivery inv: self.courier->notEmpty() implies self.order.status->in(OrderStatus::preparing, OrderStat'
+         Eclipse OCL: 3:58:3:59 token "in" is invalid
+  ✓ G8   [equivalent] similarity 0.96  'context Order inv: (self.status = OrderStatus::created) implies self.payments->isEmpty()'
+  ✓ G9   [equivalent] similarity 0.94  'context Order inv: (self.status = OrderStatus::paid) implies (self.paymentMethod <> PaymentMethod::cash)'
+  ✓ P3   [equivalent] similarity 0.82  'context Payment inv: (self.kind = PaymentKind::refund) implies (self.order.status = OrderStatus::cancelled)'
+
+=== en-P-t0.7-s2: valid 19/25 (76.0 %), equivalent to the reference 19/25 (76.0 %); accuracy among valid 100.0 %; mean prompt 684 tokens; rounds 1.0
+    verdicts: equivalent 19, invalid 6
+  ✓ I1   [equivalent] similarity 1.00  'context Order inv: self.items->notEmpty()'
+  ✓ I2   [equivalent] similarity 0.51  'context OrderItem inv: self.qty > 0'
+  ✓ I3   [equivalent] similarity 0.65  'context OrderItem inv: self.price.total >= 0'
+  ✓ B6   [equivalent] similarity 0.90  'context Order inv: self.total.total >= self.merchant.minOrder.total'
+  ✓ B7   [equivalent] similarity 0.99  'context Order inv: self.items->forAll(oi | oi.price.currency = self.merchant.minOrder.currency) and self.payme'
+  ✓ D1a  [equivalent] similarity 0.80  'context Delivery inv: actualTime->notEmpty() implies actualTime.value > self.order.createdAt.value'
+  ✓ K1   [equivalent] similarity 0.60  "context OrderCode inv: self.value.size() = 4 and self.value.matches('^[0-9]{4}$')"
+  ✓ GE1  [equivalent] similarity 1.00  'context Order inv: (self.paymentMethod = PaymentMethod::cash and self.status <> OrderStatus::delivered) implie'
+  ✗ P1   [invalid] similarity 0.77  'context Order inv: self.payments->sum(p | if p.kind = PaymentKind::refund then p.amount.total else 0 endif) <='
+         Eclipse OCL: Cannot find operation (<=(null)) for the type (null)
+  ✗ P2   [invalid] similarity 0.89  'context Order inv: (self.status = OrderStatus::cancelled) implies (self.payments->sum(p | p.amount.total) = se'
+         Eclipse OCL: non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the "=" comparison pass
+  ✓ G1   [equivalent] similarity 0.97  'context Order inv: (self.status = OrderStatus::ready or self.status = OrderStatus::handedToCourier or self.sta'
+  ✓ G2   [equivalent] similarity 0.87  'context Order inv: (self.status = OrderStatus::delivered) implies self.delivery.actualTime->notEmpty()'
+  ✓ G3   [equivalent] similarity 0.83  'context Delivery inv: (self.actualTime <> null) implies (self.order.status = OrderStatus::delivered)'
+  ✓ G4   [equivalent] similarity 0.96  'context Order inv: (self.status = OrderStatus::cancelled) implies self.delivery.courier = null'
+  ✗ G5   [invalid] similarity 0.91  'context Order inv: (self.paymentMethod <> PaymentMethod::cash and self.status <> OrderStatus::created and self'
+         Eclipse OCL: non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the "=" comparison pass
+  ✗ G6   [invalid] similarity 0.87  'context Order inv: (self.status = OrderStatus::delivered and self.paymentMethod = PaymentMethod::cash) implies'
+         Eclipse OCL: non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the "=" comparison pass
+  ✓ Cr1  [equivalent] similarity 1.00  'context Courier inv: self.deliveries->select(d | d.actualTime = null)->size() <= 1'
+  ✓ T1   [equivalent] similarity 0.85  'context Order inv: self.delivery.plannedTime.value > self.createdAt.value'
+  ✓ T2   [equivalent] similarity 1.00  'context Payment inv: self.time.value >= self.order.createdAt.value'
+  ✗ U1   [invalid] similarity 0.38  'context Order inv: self.number = Order->select(o | o.number = self.number)->asSet()->size() = 1'
+         Eclipse OCL: Unrecognized variable: (number)
+  ✗ U2   [invalid] similarity 0.38  'context Order inv: self.code.value = OrderCode::value->asSet()->select(oc | oc = self.code.value)->size() = 1'
+         Eclipse OCL: Static reference to non-static attribute "value"
+  ✓ G7   [equivalent] similarity 0.71  'context Delivery inv: self.courier->notEmpty() implies self.order.status->includes(OrderStatus::preparing) or '
+  ✓ G8   [equivalent] similarity 0.96  'context Order inv: (self.status = OrderStatus::created) implies self.payments->isEmpty()'
+  ✓ G9   [equivalent] similarity 0.94  'context Order inv: (self.status = OrderStatus::paid) implies (self.paymentMethod <> PaymentMethod::cash)'
+  ✓ P3   [equivalent] similarity 0.82  'context Payment inv: (self.kind = PaymentKind::refund) implies (self.order.status = OrderStatus::cancelled)'
+
+=== en-P-t0.7-s3: valid 18/25 (72.0 %), equivalent to the reference 17/25 (68.0 %); accuracy among valid 94.4 %; mean prompt 684 tokens; rounds 1.0
+    verdicts: equivalent 17, invalid 7, other 1
+  ✓ I1   [equivalent] similarity 0.49  'context Order inv: self.items->size() >= 1'
+  ✓ I2   [equivalent] similarity 0.51  'context OrderItem inv: self.qty > 0'
+  ✓ I3   [equivalent] similarity 0.65  'context OrderItem inv: self.price.total >= 0'
+  ✓ B6   [equivalent] similarity 0.90  'context Order inv: self.total.total >= self.merchant.minOrder.total'
+  ✓ B7   [equivalent] similarity 0.99  'context Order inv: self.items->forAll(oi | oi.price.currency = self.merchant.minOrder.currency) and self.payme'
+  ✓ D1a  [equivalent] similarity 0.80  'context Delivery inv: actualTime->notEmpty() implies actualTime.value > self.order.createdAt.value'
+  ✓ K1   [equivalent] similarity 0.34  "context OrderCode inv: self.value.matches('\\\\d{4}')"
+  ≠ GE1  [other] similarity 0.83  'context Order inv: (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered) implies'
+         divergence: created/cash/courier —/actTime —/payments "payment"/planned 12:45
+  ✗ P1   [invalid] similarity 0.77  'context Order inv: self.payments->sum(p | if p.kind = PaymentKind::refund then p.amount.total else 0 endif) <='
+         Eclipse OCL: Cannot find operation (<=(null)) for the type (null)
+  ✗ P2   [invalid] similarity 0.89  'context Order inv: (self.status = OrderStatus::cancelled) implies (self.payments->sum(p | p.amount.total) = se'
+         Eclipse OCL: non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the "=" comparison pass
+  ✓ G1   [equivalent] similarity 0.97  'context Order inv: (self.status = OrderStatus::ready or self.status = OrderStatus::handedToCourier or self.sta'
+  ✓ G2   [equivalent] similarity 0.87  'context Order inv: (self.status = OrderStatus::delivered) implies self.delivery.actualTime->notEmpty()'
+  ✓ G3   [equivalent] similarity 0.83  'context Delivery inv: (self.actualTime <> null) implies (self.order.status = OrderStatus::delivered)'
+  ✓ G4   [equivalent] similarity 0.96  'context Order inv: (self.status = OrderStatus::cancelled) implies self.delivery.courier = null'
+  ✗ G5   [invalid] similarity 0.91  'context Order inv: (self.paymentMethod <> PaymentMethod::cash and self.status <> OrderStatus::created and self'
+         Eclipse OCL: non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the "=" comparison pass
+  ✗ G6   [invalid] similarity 0.87  'context Order inv: (self.status = OrderStatus::delivered and self.paymentMethod = PaymentMethod::cash) implies'
+         Eclipse OCL: non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the "=" comparison pass
+  ✓ Cr1  [equivalent] similarity 1.00  'context Courier inv: self.deliveries->select(d | d.actualTime = null)->size() <= 1'
+  ✓ T1   [equivalent] similarity 0.85  'context Order inv: self.delivery.plannedTime.value > self.createdAt.value'
+  ✓ T2   [equivalent] similarity 1.00  'context Payment inv: self.time.value >= self.order.createdAt.value'
+  ✗ U1   [invalid] similarity 0.38  'context Order inv: self.number = Order->select(o | o.number = self.number)->asSet()->size() = 1'
+         Eclipse OCL: Unrecognized variable: (number)
+  ✗ U2   [invalid] similarity 0.42  'context Order inv: self.code.value = OrderCode::value->select(oc | oc = self.code.value)->asSequence()->first('
+         Eclipse OCL: Static reference to non-static attribute "value"
+  ✗ G7   [invalid] similarity 0.78  'context Delivery inv: self.courier->notEmpty() implies self.order.status->in(OrderStatus::preparing, OrderStat'
+         Eclipse OCL: 3:58:3:59 token "in" is invalid
+  ✓ G8   [equivalent] similarity 0.96  'context Order inv: (self.status = OrderStatus::created) implies self.payments->isEmpty()'
+  ✓ G9   [equivalent] similarity 0.94  'context Order inv: (self.status = OrderStatus::paid) implies (self.paymentMethod <> PaymentMethod::cash)'
+  ✓ P3   [equivalent] similarity 0.82  'context Payment inv: (self.kind = PaymentKind::refund) implies (self.order.status = OrderStatus::cancelled)'
+
+=== en-R: valid 20/25 (80.0 %), equivalent to the reference 17/25 (68.0 %); accuracy among valid 85.0 %; mean prompt 684 tokens; rounds 1.76
+    verdicts: equivalent 17, invalid 5, stronger 1, other 1, not evaluable 1
+  ✓ I1   [equivalent] similarity 0.49  'context Order inv: self.items->size() >= 1'
+  ✓ I2   [equivalent] similarity 0.51  'context OrderItem inv: self.qty > 0'
+  ✓ I3   [equivalent] similarity 0.65  'context OrderItem inv: self.price.total >= 0'
+  ✓ B6   [equivalent] similarity 0.90  'context Order inv: self.total.total >= self.merchant.minOrder.total'
+  ✓ B7   [equivalent] similarity 0.99  'context Order inv: self.items->forAll(oi | oi.price.currency = self.merchant.minOrder.currency) and self.payme'
+  ✓ D1a  [equivalent] similarity 0.73  'context Delivery inv: actualTime.oclIsUndefined() or actualTime.value > self.order.createdAt.value'
+  ≠ K1   [stronger] similarity 0.32  "context OrderCode inv: self.value.matches('\\\\\\\\d{4}')"
+         divergence: created/card/courier —/actTime —/payments "none"/planned 12:45
+  ≠ GE1  [other] similarity 0.83  'context Order inv: (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered) implies'
+         divergence: created/cash/courier —/actTime —/payments "payment"/planned 12:45
+  ✗ P1   [invalid] similarity 0.74  'context Order inv: self.payments->sum(p | if p.kind = PaymentKind::refund then p.amount.total else 0 endif) <='
+         Eclipse OCL: 3:138:3:148 "? 0.0 : 0.0" unexpected token(s)
+  ✗ P2   [invalid] similarity 0.89  'context Order inv: (self.status = OrderStatus::cancelled) implies (self.payments->sum(p | p.amount.total) = se'
+         Eclipse OCL: non-standard iterator ->sum(variable | expression): not in OCL 2.4; Eclipse OCL types it as null and lets the "=" comparison pass
+  ✓ G1   [equivalent] similarity 1.00  'context Order inv: (self.status = OrderStatus::ready or self.status = OrderStatus::handedToCourier or self.sta'
+  ✓ G2   [equivalent] similarity 0.87  'context Order inv: (self.status = OrderStatus::delivered) implies self.delivery.actualTime->notEmpty()'
+  ✓ G3   [equivalent] similarity 0.73  'context Delivery inv: (self.actualTime->notEmpty()) implies (self.order.status = OrderStatus::delivered)'
+  ✓ G4   [equivalent] similarity 0.96  'context Order inv: (self.status = OrderStatus::cancelled) implies self.delivery.courier = null'
+  ✗ G5   [invalid] similarity 0.93  'context Order inv: (self.paymentMethod <> PaymentMethod::cash and self.status <> OrderStatus::created and self'
+         Eclipse OCL: 3:183:3:184 "-" expected instead of "->"
+  ✗ G6   [invalid] similarity 0.90  'context Order inv: (self.status = OrderStatus::delivered and self.paymentMethod = PaymentMethod::cash) implies'
+         Eclipse OCL: 3:141:3:142 "-" expected instead of "->"
+  ✓ Cr1  [equivalent] similarity 1.00  'context Courier inv: self.deliveries->select(d | d.actualTime = null)->size() <= 1'
+  ✓ T1   [equivalent] similarity 0.85  'context Order inv: self.delivery.plannedTime.value > self.createdAt.value'
+  ✓ T2   [equivalent] similarity 1.00  'context Payment inv: self.time.value >= self.order.createdAt.value'
+  ✗ U1   [invalid] similarity 0.40  'context Order inv: Order->select(o | o.number = self.number)->asSet()->size() = 1'
+         Eclipse OCL: Unrecognized variable: (number)
+  ≠ U2   [not evaluable] similarity 0.65  'context Order inv: self.code.value = OrderCode::allInstances()->forAll(oc | Order::allInstances()->select(o | '
+         divergence: extra text after the expression: "("
+  ✓ G7   [equivalent] similarity 0.89  'context Delivery inv: self.courier->notEmpty() implies (self.order.status = OrderStatus::preparing or self.ord'
+  ✓ G8   [equivalent] similarity 0.96  'context Order inv: (self.status = OrderStatus::created) implies self.payments->isEmpty()'
+  ✓ G9   [equivalent] similarity 0.94  'context Order inv: (self.status = OrderStatus::paid) implies (self.paymentMethod <> PaymentMethod::cash)'
+  ✓ P3   [equivalent] similarity 0.82  'context Payment inv: (self.kind = PaymentKind::refund) implies (self.order.status = OrderStatus::cancelled)'
+
+=== en-RA: valid 20/25 (80.0 %), equivalent to the reference 17/25 (68.0 %); accuracy among valid 85.0 %; mean prompt 684 tokens; rounds 2.32
+    verdicts: equivalent 17, invalid 5, other 2, not evaluable 1
+  ✓ I1   [equivalent] similarity 0.49  'context Order inv: self.items->size() >= 1'
+  ✓ I2   [equivalent] similarity 0.51  'context OrderItem inv: self.qty > 0'
+  ✓ I3   [equivalent] similarity 0.65  'context OrderItem inv: self.price.total >= 0'
+  ✓ B6   [equivalent] similarity 0.90  'context Order inv: self.total.total >= self.merchant.minOrder.total'
+  ✓ B7   [equivalent] similarity 0.99  'context Order inv: self.items->forAll(oi | oi.price.currency = self.merchant.minOrder.currency) and self.payme'
+  ✓ D1a  [equivalent] similarity 0.73  'context Delivery inv: actualTime.oclIsUndefined() or actualTime.value > self.order.createdAt.value'
+  ≠ K1   [other] similarity 0.19  'context Order inv: (self.paymentMethod = PaymentMethod::card and self.status = OrderStatus::preparing) implies'
+         divergence: preparing/card/courier —/actTime —/payments "none"/planned 12:45
+  ≠ GE1  [other] similarity 0.98  'context Order inv: (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered) implies'
+         divergence: created/cash/courier —/actTime —/payments "payment"/planned 12:45
+  ✗ P1   [invalid] similarity 0.74  'context Order inv: self.payments->sum(p | if p.kind = PaymentKind::refund then p.amount.total else 0 endif) <='
+         Eclipse OCL: 3:136:3:136 "->" expected after ")"
+  ✗ P2   [invalid] similarity 0.92  'context Order inv: (self.status = OrderStatus::cancelled) implies (self.payments->select(p | p.kind = PaymentK'
+         Eclipse OCL: Unrecognized variable: (p)
+  ✓ G1   [equivalent] similarity 1.00  'context Order inv: (self.status = OrderStatus::ready or self.status = OrderStatus::handedToCourier or self.sta'
+  ✓ G2   [equivalent] similarity 0.87  'context Order inv: (self.status = OrderStatus::delivered) implies self.delivery.actualTime->notEmpty()'
+  ✓ G3   [equivalent] similarity 0.73  'context Delivery inv: (self.actualTime->notEmpty()) implies (self.order.status = OrderStatus::delivered)'
+  ✓ G4   [equivalent] similarity 0.96  'context Order inv: (self.status = OrderStatus::cancelled) implies self.delivery.courier = null'
+  ✗ G5   [invalid] similarity 0.93  'context Order inv: (self.paymentMethod <> PaymentMethod::cash and self.status <> OrderStatus::created and self'
+         Eclipse OCL: 3:183:3:184 "-" expected instead of "->"
+  ✗ G6   [invalid] similarity 0.90  'context Order inv: (self.status = OrderStatus::delivered and self.paymentMethod = PaymentMethod::cash) implies'
+         Eclipse OCL: 3:141:3:142 "-" expected instead of "->"
+  ✓ Cr1  [equivalent] similarity 1.00  'context Courier inv: self.deliveries->select(d | d.actualTime = null)->size() <= 1'
+  ✓ T1   [equivalent] similarity 0.85  'context Order inv: self.delivery.plannedTime.value > self.createdAt.value'
+  ✓ T2   [equivalent] similarity 1.00  'context Payment inv: self.time.value >= self.order.createdAt.value'
+  ✗ U1   [invalid] similarity 0.40  'context Order inv: Order->select(o | o.number = self.number)->asSet()->size() = 1'
+         Eclipse OCL: Unrecognized variable: (number)
+  ≠ U2   [not evaluable] similarity 0.65  'context Order inv: self.code.value = OrderCode::allInstances()->forAll(oc | Order::allInstances()->select(o | '
+         divergence: extra text after the expression: "("
+  ✓ G7   [equivalent] similarity 0.89  'context Delivery inv: self.courier->notEmpty() implies (self.order.status = OrderStatus::preparing or self.ord'
+  ✓ G8   [equivalent] similarity 0.96  'context Order inv: (self.status = OrderStatus::created) implies self.payments->isEmpty()'
+  ✓ G9   [equivalent] similarity 0.94  'context Order inv: (self.status = OrderStatus::paid) implies (self.paymentMethod <> PaymentMethod::cash)'
+  ✓ P3   [equivalent] similarity 0.82  'context Payment inv: (self.kind = PaymentKind::refund) implies (self.order.status = OrderStatus::cancelled)'
+
+=== en-S: valid 9/25 (36.0 %), equivalent to the reference 3/25 (12.0 %); accuracy among valid 33.3 %; mean prompt 207 tokens; rounds 1.0
+    verdicts: invalid 16, equivalent 3, stronger 2, other 2, not evaluable 1, weaker 1
+  ✗ I1   [invalid] similarity 0.00  'context Order inv: OrderLine->size() >= 1'
+         Eclipse OCL: Unrecognized variable: (OrderLine)
+  ✗ I2   [invalid] similarity 0.33  'context OrderLine inv: self.quantity > 0'
+         Eclipse OCL: Unrecognized context: (OrderLine)
+  ✓ I3   [equivalent] similarity 0.59  'context OrderItem inv: price.total >= 0'
+  ✗ B6   [invalid] similarity 0.26  'context OrderItem inv: OrderItem::qty * OrderItem::price.total >= Seller::minimumOrderAmount'
+         Eclipse OCL: Static reference to non-static attribute "qty"
+  ✗ B7   [invalid] similarity 0.60  'context Payment inv: self.amount.currency = Seller.minimumAmount.currency'
+         Eclipse OCL: Unrecognized variable: (Seller)
+  ≠ D1a  [stronger] similarity 0.51  'context Delivery inv: actualTime.oclIsUndefined() or actualTime.value > plannedTime.value'
+         divergence: perturbation: the courier has one more finished delivery
+  ≠ K1   [not evaluable] similarity 0.23  "context Order inv: OrderCode->forAll(code : String | code.size() = 4 and code.matches('\\\\\\\\d{4}'))"
+         divergence: created/card/courier —/actTime —/payments "none"/planned 12:45
+  ≠ GE1  [weaker] similarity 0.90  'context Order inv: (paymentMethod = PaymentMethod::cash) implies (status <> OrderStatus::delivered implies (se'
+         divergence: created/cash/courier —/actTime —/payments "payment"/planned 12:45
+  ✗ P1   [invalid] similarity 0.74  'context Payment inv: PaymentKind::refund = self.kind -> implies (self.amount.total <= self.order.payments->sel'
+         Eclipse OCL: 3:41:3:47 token "implies" is invalid
+  ✗ P2   [invalid] similarity 0.64  'context Payment inv: (self.kind = PaymentKind::refund) implies (self.amount.total = Payment::allPayments()->su'
+         Eclipse OCL: Cannot find operation (allPayments()) for the type (Payment)
+  ✗ G1   [invalid] similarity 0.88  'context Order inv: (status = OrderStatus::ready or status = OrderStatus::handedToCourier or status = OrderStat'
+         Eclipse OCL: Unrecognized variable: (courier)
+  ≠ G2   [other] similarity 0.28  'context Delivery inv: actualTime->notEmpty() implies actualTime.oclIsKindOf(DateTime)'
+         divergence: created/card/courier —/actTime 13:30/payments "none"/planned 12:45
+  ≠ G3   [other] similarity 0.37  'context Delivery inv: actualTime->notEmpty() implies (self.plannedTime.value <= self.actualTime.value)'
+         divergence: created/card/courier —/actTime 13:30/payments "none"/planned 12:45
+  ✗ G4   [invalid] similarity 0.32  'context Delivery inv: actualTime = null implies not exists (Courier.assignedDeliveries->includes(self))'
+         Eclipse OCL: Unrecognized variable: (assignedDeliveries)
+  ✗ G5   [invalid] similarity 0.72  'context Order inv: (paymentMethod <> PaymentMethod::cash and status = OrderStatus::created and status <> Order'
+         Eclipse OCL: Unrecognized variable: (this)
+  ✗ G6   [invalid] similarity 0.62  'context Order inv: status = delivered and paymentMethod = cash implies (payments->sum(amount) = /total.total)'
+         Eclipse OCL: 3:83:3:83 "/" unexpected token(s)
+  ≠ Cr1  [stronger] similarity 0.69  'context Delivery inv: Delivery.allInstances()->select(actualTime = null)->size() <= 1'
+         divergence: perturbation: second order with the same number
+  ✗ T1   [invalid] similarity 0.69  'context Delivery inv: plannedTime.value > Order.creationTime.value'
+         Eclipse OCL: Unrecognized variable: (creationTime)
+  ✗ T2   [invalid] similarity 0.82  'context Payment inv: time.value >= self.order.creationTime.value'
+         Eclipse OCL: Unrecognized variable: (creationTime)
+  ✗ U1   [invalid] similarity 0.54  'context Customer inv: Order->isUnique(orderNumber)'
+         Eclipse OCL: Unrecognized variable: (orderNumber)
+  ✗ U2   [invalid] similarity 0.44  'context Customer inv: Order.code -> isUnique()'
+         Eclipse OCL: Unrecognized variable: (code)
+  ✗ G7   [invalid] similarity 0.91  'context Order inv: (status = OrderStatus::preparing or status = OrderStatus::ready or status = OrderStatus::ha'
+         Eclipse OCL: Unrecognized variable: (courier)
+  ✓ G8   [equivalent] similarity 0.67  "context Order inv: status = 'created' implies payments->isEmpty()"
+  ✓ G9   [equivalent] similarity 0.87  'context Order inv: (status = OrderStatus::paid) implies (paymentMethod <> PaymentMethod::cash)'
+  ✗ P3   [invalid] similarity 0.48  'context Payment inv: if kind = PaymentKind::refund then self.order.cancelled = true else true endif'
+         Eclipse OCL: Unrecognized variable: (cancelled)
+
+=== en-Sm: valid 10/25 (40.0 %), equivalent to the reference 4/25 (16.0 %); accuracy among valid 40.0 %; mean prompt 253 tokens; rounds 1.0
+    verdicts: invalid 15, equivalent 4, stronger 3, other 2, weaker 1
+  ✗ I1   [invalid] similarity 0.00  'context Order inv: OrderLine->size() >= 1'
+         Eclipse OCL: Unrecognized variable: (OrderLine)
+  ✗ I2   [invalid] similarity 0.33  'context OrderLine inv: self.quantity > 0'
+         Eclipse OCL: Unrecognized context: (OrderLine)
+  ✓ I3   [equivalent] similarity 0.59  'context OrderItem inv: price.total >= 0'
+  ✗ B6   [invalid] similarity 0.39  'context Order inv: self.total >= (self.items->sum(item | item.price.total * item.qty))'
+         Eclipse OCL: Cannot find operation (>=(null)) for the type (Money)
+  ✗ B7   [invalid] similarity 0.79  'context Order inv: self.items->forAll(item | item.price.currency = self.seller.minimumAmount.currency) and sel'
+         Eclipse OCL: Unrecognized variable: (seller)
+  ✗ D1a  [invalid] similarity 0.67  'context Delivery inv: actualTime->notEmpty() implies (actualTime.value > Order.createdAt.value)'
+         Eclipse OCL: Unrecognized variable: (createdAt)
+  ✗ K1   [invalid] similarity 0.62  "context OrderCode inv: self.value.size() = 4 and self.value.matches('\\d{4}')"
+         Eclipse OCL: Invalid escape sequence (valid ones are \b \t \n \f \r \" \ \\)
+  ≠ GE1  [weaker] similarity 0.90  'context Order inv: (paymentMethod = PaymentMethod::cash) implies (status <> OrderStatus::delivered implies (se'
+         divergence: created/cash/courier —/actTime —/payments "payment"/planned 12:45
+  ✗ P1   [invalid] similarity 0.72  'context Order inv: self.payments->select(kind = PaymentKind::refund)->sum(amount->total) <= self.payments->sum'
+         Eclipse OCL: 3:67:3:68 "-" expected instead of "->"
+  ✗ P2   [invalid] similarity 0.74  'context Order inv: (status = cancelled) implies (payments->select(kind = PaymentKind::refund)->sum(amount->tot'
+         Eclipse OCL: 3:92:3:93 "-" expected instead of "->"
+  ✗ G1   [invalid] similarity 0.88  'context Order inv: (status = OrderStatus::ready or status = OrderStatus::handedToCourier or status = OrderStat'
+         Eclipse OCL: Unrecognized variable: (courier)
+  ≠ G2   [other] similarity 0.28  'context Delivery inv: actualTime->notEmpty() implies actualTime.oclIsKindOf(DateTime)'
+         divergence: created/card/courier —/actTime 13:30/payments "none"/planned 12:45
+  ≠ G3   [other] similarity 0.37  'context Delivery inv: actualTime->notEmpty() implies (self.plannedTime.value <= self.actualTime.value)'
+         divergence: created/card/courier —/actTime 13:30/payments "none"/planned 12:45
+  ✗ G4   [invalid] similarity 0.81  'context Order inv: status = OrderStatus::cancelled implies courier = null'
+         Eclipse OCL: Unrecognized variable: (courier)
+  ✗ G5   [invalid] similarity 0.72  'context Order inv: (paymentMethod <> PaymentMethod::cash and status = OrderStatus::created and status <> Order'
+         Eclipse OCL: Unrecognized variable: (this)
+  ✗ G6   [invalid] similarity 0.80  'context Order inv: (status = OrderStatus.delivered and paymentMethod = PaymentMethod.cash) implies (self.payme'
+         Eclipse OCL: Unrecognized variable: (delivered)
+  ≠ Cr1  [stronger] similarity 0.69  'context Delivery inv: Delivery.allInstances()->select(actualTime = null)->size() <= 1'
+         divergence: perturbation: second order with the same number
+  ✓ T1   [equivalent] similarity 0.85  'context Order inv: self.delivery.plannedTime.value > self.createdAt.value'
+  ≠ T2   [stronger] similarity 0.60  'context Order inv: self.paymentMethod.oclIsKindOf(PaymentMethod) and self.createdAt.value >= self.code.value.o'
+         divergence: created/card/courier —/actTime —/payments "none"/planned 12:45
+  ✓ U1   [equivalent] similarity 0.87  'context Order inv: Order.allInstances()->isUnique(number)'
+  ✗ U2   [invalid] similarity 0.44  'context Customer inv: Order.code -> isUnique()'
+         Eclipse OCL: Unrecognized variable: (code)
+  ✗ G7   [invalid] similarity 0.91  'context Order inv: (status = OrderStatus::preparing or status = OrderStatus::ready or status = OrderStatus::ha'
+         Eclipse OCL: Unrecognized variable: (courier)
+  ≠ G8   [stronger] similarity 0.49  'context Order inv: status = OrderStatus::created implies (self.paymentMethod = PaymentMethod::card or self.pay'
+         divergence: created/card/courier —/actTime —/payments "none"/planned 12:45
+  ✓ G9   [equivalent] similarity 0.87  'context Order inv: (status = OrderStatus::paid) implies (paymentMethod <> PaymentMethod::cash)'
+  ✗ P3   [invalid] similarity 0.60  'context Payment inv: if kind = PaymentKind::refund then exists (Order.oclAsType(Order).status = OrderStatus::c'
+         Eclipse OCL: illegal operation signature: (exists(Boolean))

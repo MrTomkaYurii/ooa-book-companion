@@ -1,0 +1,14 @@
+     section 7.4    new (t0 s1)      t0.7 s2        t0.7 s3       
+I3   equivalent     equivalent       equivalent     equivalent    
+D1a  equivalent     equivalent       equivalent     equivalent    
+T1   equivalent     equivalent       equivalent     equivalent    
+G5   invalid        invalid          invalid        invalid       
+
+Correct of 4: section 7.4 3, new wording 3; seeds 2 and 3: 3 and 3
+Total of 25: section 7.4 16, with the new wordings 16
+
+Answers (t0, s1):
+  I3: context OrderItem inv: self.qty * self.price.total >= 0
+  D1a: context Delivery inv: actualTime->notEmpty() implies actualTime.value > self.order.createdAt.value
+  T1: context Order inv: self.delivery.plannedTime.value > self.createdAt.value
+  G5: context Order inv: (self.paymentMethod <> PaymentMethod::cash and self.status <> OrderStatus::created and self.status <> OrderStatus::cancelled) implies (self.payments->select(p | p.kind = PaymentKind::payment)->sum(p | p.amount.total) = self.total.total)

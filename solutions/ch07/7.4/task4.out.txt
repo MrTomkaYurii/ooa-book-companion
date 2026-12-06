@@ -1,0 +1,23 @@
+Configurations: 10; answers 250; valid 147
+
+=== GE10a `=>`: matches in all answers 0; valid among them 0
+    verdicts of the valid ones: {}
+
+=== GE10b matches \\: matches in all answers 4; valid among them 4
+    verdicts of the valid ones: {'equivalent': 2, 'stronger': 1, 'not evaluable': 1}
+    en-P-t0.7-s1 K1   valid=True  equivalent     "context OrderCode inv: self.value.matches('\\\\d{4}')"
+    en-P-t0.7-s3 K1   valid=True  equivalent     "context OrderCode inv: self.value.matches('\\\\d{4}')"
+    en-R     K1   valid=True  stronger       "context OrderCode inv: self.value.matches('\\\\\\\\d{4}')"
+    en-S     K1   valid=True  not evaluable  "context Order inv: OrderCode->forAll(code : String | code.size() = 4 and code.matches('\\\\\\\\d{4}'))"
+
+=== GE10c a = b = c: matches in all answers 6; valid among them 0
+    verdicts of the valid ones: {}
+    en-P     U1   valid=False invalid        'context Order inv: self.number = Order->select(o | o.number = self.number)->asSet()->size() = 1'
+    en-P-t0.7-s1 U1   valid=False invalid        'context Order inv: self.number = Order->select(o | o.number = self.number)->asSet()->size() = 1'
+    en-P-t0.7-s1 U2   valid=False invalid        'context Order inv: self.code.value = OrderCode::value->asSet()->select(oc | oc = self.code.value)->size() = 1'
+    en-P-t0.7-s2 U1   valid=False invalid        'context Order inv: self.number = Order->select(o | o.number = self.number)->asSet()->size() = 1'
+    en-P-t0.7-s2 U2   valid=False invalid        'context Order inv: self.code.value = OrderCode::value->asSet()->select(oc | oc = self.code.value)->size() = 1'
+    en-P-t0.7-s3 U1   valid=False invalid        'context Order inv: self.number = Order->select(o | o.number = self.number)->asSet()->size() = 1'
+
+Answers whose verdict at least one new rule would change (valid -> invalid): 4
+Equivalent to the reference among them (false alarms): 2

@@ -1,0 +1,99 @@
+# I1#0
+context Order
+inv: OrderLine->size() >= 1
+====
+# I2#0
+context OrderLine
+inv: self.quantity > 0
+====
+# I3#0
+context OrderItem
+inv: price.total >= 0
+====
+# B6#0
+context Order
+inv: self.total >= (self.items->sum(item | item.price.total * item.qty))
+====
+# B7#0
+context Order
+inv: self.items->forAll(item | item.price.currency = self.seller.minimumAmount.currency) and self.payments->forAll(payment | payment.amount.currency = self.seller.minimumAmount.currency)
+====
+# D1a#0
+context Delivery
+inv: actualTime->notEmpty() implies (actualTime.value > Order.createdAt.value)
+====
+# K1#0
+context OrderCode
+inv: self.value.size() = 4 and self.value.matches('\d{4}')
+====
+# GE1#0
+context Order
+inv: (paymentMethod = PaymentMethod::cash) implies (status <> OrderStatus::delivered implies (self.paymentMethod = PaymentMethod::cash and self.status <> OrderStatus::delivered implies not (self.paymentMethod = PaymentMethod::cash and self.status = OrderStatus::delivered)))
+====
+# P1#0
+context Order
+inv: self.payments->select(kind = PaymentKind::refund)->sum(amount->total) <= self.payments->sum(amount->total)
+====
+# P2#0
+context Order
+inv: (status = cancelled) implies (payments->select(kind = PaymentKind::refund)->sum(amount->total) = payments->select(kind = PaymentKind::payment)->sum(amount->total))
+====
+# G1#0
+context Order
+inv: (status = OrderStatus::ready or status = OrderStatus::handedToCourier or status = OrderStatus::delivered) implies (self.courier->notEmpty())
+====
+# G2#0
+context Delivery
+inv: actualTime->notEmpty() implies actualTime.oclIsKindOf(DateTime)
+====
+# G3#0
+context Delivery
+inv: actualTime->notEmpty() implies (self.plannedTime.value <= self.actualTime.value)
+====
+# G4#0
+context Order
+inv: status = OrderStatus::cancelled implies courier = null
+====
+# G5#0
+context Order
+inv: (paymentMethod <> PaymentMethod::cash and status = OrderStatus::created and status <> OrderStatus::cancelled) implies (this.total = this.paymentMethod.total)
+====
+# G6#0
+context Order
+inv: (status = OrderStatus.delivered and paymentMethod = PaymentMethod.cash) implies (self.paymentMethod->collect(payments).sum(payments.amount) = self.total.total)
+====
+# Cr1#0
+context Delivery
+inv: Delivery.allInstances()->select(actualTime = null)->size() <= 1
+====
+# T1#0
+context Order
+inv: self.delivery.plannedTime.value > self.createdAt.value
+====
+# T2#0
+context Order
+inv: self.paymentMethod.oclIsKindOf(PaymentMethod) and self.createdAt.value >= self.code.value.oclAsType(DateTime).value
+====
+# U1#0
+context Order
+inv: Order.allInstances()->isUnique(number)
+====
+# U2#0
+context Customer
+inv: Order.code -> isUnique()
+====
+# G7#0
+context Order
+inv: (status = OrderStatus::preparing or status = OrderStatus::ready or status = OrderStatus::handedToCourier or status = OrderStatus::delivered) implies (self.courier <> null)
+====
+# G8#0
+context Order
+inv: status = OrderStatus::created implies (self.paymentMethod = PaymentMethod::card or self.paymentMethod = PaymentMethod::cash or self.paymentMethod = PaymentMethod::wallet) implies false
+====
+# G9#0
+context Order
+inv: (status = OrderStatus::paid) implies (paymentMethod <> PaymentMethod::cash)
+====
+# P3#0
+context Payment
+inv: if kind = PaymentKind::refund then exists (Order.oclAsType(Order).status = OrderStatus::cancelled) else true endif

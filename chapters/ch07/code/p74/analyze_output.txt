@@ -1,0 +1,29 @@
+=== Typology of validity errors (invalid answers by configuration)
+category                                             en-B   en-M   en-P   en-R  en-RA   en-S  en-Sm   total
+GE1 no context                                         14      0      0      0      0      0      0      14
+GE10 non-standard construct passed by the engine        0      0      4      1      0      0      1       6
+GE2 invented context class                              2      0      0      0      0      1      1       4
+GE4 unqualified enumeration literal                     1      4      0      0      0      1      1       7
+GE5 invented or inaccessible name                       4      1      1      1      2     10      8      27
+GE7 non-existent operation or signature                 0      0      0      0      0      1      0       1
+GE9 syntax of other languages (grammar)                 3      5      3      3      3      3      4      24
+
+=== Repair by the engine (en-R)
+en-R: repaired 8 (K1, P1, P2, G5, G6, U1, U2, G7); became valid 3; of them equivalent 1 (G7); repair iterations 19
+
+=== Analyst's answers (en-RA relative to en-R)
+questions to the analyst: 5 for 3 specifications
+  K1   stronger        -> other           (questions 2)
+
+=== Stability: en-P with temperature 0.7, three seeds
+correct in each repeat: [17, 19, 17]; in all three 17; in at least one (pass@3) 19; at temperature 0: 16
+  unstable (not correct in all): G7, GE1
+  distinct answer texts per specification: mean 1.28; identical in all three: 19
+
+=== Text similarity and verdict (all valid and invalid answers of the main configurations)
+equivalent:            n=70, mean 0.80, median 0.86, min 0.28, max 1.00
+valid, not equivalent: n=17, mean 0.58, median 0.60, min 0.19, max 0.98
+invalid:               n=83, mean 0.61, median 0.62, min 0.00, max 1.00
+valid wrong with similarity >= 0.85: 3 of 17; correct with similarity < 0.6: 12 of 70
+AUC (correct against valid wrong): 0.75
+best similarity threshold 0.38: correct classification 75 of 87 (86.2 %)

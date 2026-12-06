@@ -1,0 +1,92 @@
+Repeated validation of the space with the three reference rules
+Space: 1008 snapshots (7 × 2 × 2 × 3 × 6 × 2); valid 35 (3.5 %)
+
+Consistency — valid snapshots by status (count; witness):
+  created            10   witness: card, courier —, actTime —, payments "none"
+  paid                6   witness: card, courier —, actTime —, payments "payment"
+  preparing           6   witness: card, courier —, actTime —, payments "payment"
+  ready               3   witness: card, courier cr1, actTime —, payments "payment"
+  handedToCourier     3   witness: card, courier cr1, actTime —, payments "payment"
+  delivered           4   witness: card, courier cr1, actTime 13:30, payments "payment"
+  cancelled           3   witness: card, courier —, actTime —, payments "none"
+
+Independence — snapshots violating only this invariant (space + perturbations):
+  I1_notEmpty                        violate    1; only it    0   ← NOT INDEPENDENT in the space
+  I2_positiveQty                     violate    1; only it    1
+  I3_nonNegativePrices               violate    1; only it    1
+  B6_minOrder                        violate    2; only it    1
+  B7_oneCurrency                     violate  169; only it   11
+  D1a_actualAfterPlaced              violate  336; only it    4
+  K1_fourDigits                      violate    1; only it    1
+  G1_cashNoPaymentBeforeHandover     violate  360; only it   25
+  P1_refundNotAbovePayment           violate  168; only it    2
+  P2_cancelledWithoutCharge          violate   96; only it    2
+  G1_courierAfterReady               violate  216; only it   10
+  G2_deliveredHasTime                violate   48; only it    4
+  G3_timeOnlyWhenDelivered           violate  576; only it   31
+  G4_cancelledWithoutCourier         violate   72; only it    3
+  G5_onlinePaidInFull                violate  180; only it   14
+  G6_cashAfterHandover               violate   36; only it    2
+  Cr1_atMostOneActive                violate    1; only it    1
+  T1_plannedAfterPlacing             violate  504; only it   35
+  T2_paymentNotBeforePlacing         violate    1; only it    1
+  U1_uniqueNumber                    violate    1; only it    1
+  U2_uniqueCode                      violate    1; only it    1
+  BR1_new                            violate    0; only it    0   ← never violated
+  BR2_new                            violate    0; only it    0   ← never violated
+  BR3_new                            violate    0; only it    0   ← never violated
+  multiplicity                       violate    2; only it    1
+
+Point perturbations of the base snapshot:
+  no items                                   → B6_minOrder, I1_notEmpty, multiplicity
+  no delivery                                → multiplicity
+  quantity 0 (second item), first ×2         → I2_positiveQty
+  price −1 (second item), first ×2           → I3_nonNegativePrices
+  payment dated 11:00 (paid order)           → T2_paymentNotBeforePlacing
+  price 10 (total < minimum)                 → B6_minOrder
+  item price in EUR                          → B7_oneCurrency
+  code "62a0"                                → K1_fourDigits
+  second order with the same number          → U1_uniqueNumber
+  second order with the same code            → U2_uniqueCode
+  the courier has another unfinished delivery → Cr1_atMostOneActive
+
+Snapshots with answers (reference expressions)
+  BR1: all snapshots agree
+  BR2: all snapshots agree
+  BR3: all snapshots agree
+[llm] task6-BR1-s1: 53 tokens, 4.1 s
+
+BR1, seed 1: self.delivery.courier.transport = VehicleType::bicycle implies (self.items->sum(item: OrderItem | item.qty * item.product.weight).total <= 3)
+   -> not evaluable on 3 of 5 snapshots
+[llm] task6-BR1-s2: 52 tokens, 3.9 s
+
+BR1, seed 2: self.delivery.courier.transport = VehicleType::bicycle implies (self.items->sum(item: OrderItem | item.qty * item.product.weight) <= 3)
+   -> all snapshots agree
+[llm] task6-BR1-s3: 53 tokens, 3.9 s
+
+BR1, seed 3: self.delivery.courier.transport = VehicleType::bicycle implies (self.items->sum(item: OrderItem | item.qty * item.product.weight).total <= 3)
+   -> not evaluable on 3 of 5 snapshots
+[llm] task6-BR2-s1: 29 tokens, 3.1 s
+
+BR2, seed 1: self.items->sum(item : OrderItem | item.qty) <= 20
+   -> all snapshots agree
+[llm] task6-BR2-s2: 29 tokens, 3.1 s
+
+BR2, seed 2: self.items->sum(item: OrderItem | item.qty) <= 20
+   -> all snapshots agree
+[llm] task6-BR2-s3: 29 tokens, 3.1 s
+
+BR2, seed 3: self.items->sum(item : OrderItem | item.qty) <= 20
+   -> all snapshots agree
+[llm] task6-BR3-s1: 37 tokens, 3.4 s
+
+BR3, seed 1: self.order->select(status <> OrderStatus::delivered and status <> OrderStatus::cancelled)->size() <= 3
+   -> all snapshots agree
+[llm] task6-BR3-s2: 37 tokens, 3.4 s
+
+BR3, seed 2: self.order->select(status <> OrderStatus::delivered and status <> OrderStatus::cancelled)->size() <= 3
+   -> all snapshots agree
+[llm] task6-BR3-s3: 37 tokens, 3.4 s
+
+BR3, seed 3: self.order->select(status <> OrderStatus::delivered and status <> OrderStatus::cancelled)->size() <= 3
+   -> all snapshots agree

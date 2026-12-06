@@ -1,0 +1,19 @@
+{
+ "model": "qwen3:14b",
+ "options": {
+  "temperature": 0.4,
+  "seed": 1,
+  "num_predict": 500,
+  "num_ctx": 16384
+ },
+ "messages": [
+  {
+   "role": "user",
+   "content": "Class model (PlantUML):\nclass Customer {\n  name : String\n  phone : String\n}\nclass Order {\n  code : OrderCode\n  number : String\n  createdAt : DateTime\n  paymentMethod : PaymentMethod\n  status : OrderStatus\n  /total : Money\n}\nclass OrderItem {\n  qty : Integer\n  price : Money\n}\nclass Product {\n  weight : Real\n  name : String\n  price : Money\n}\nclass Merchant {\n  name : String\n  address : Address\n  minOrder : Money\n}\nclass Payment {\n  kind : PaymentKind\n  amount : Money\n  time : DateTime\n}\nclass Delivery {\n  address : Address\n  plannedTime : DateTime\n  actualTime : DateTime [0..1]\n}\nclass Courier {\n  name : String\n  transport : VehicleType\n}\nclass Address <<dataType>> {\n  city : String\n  street : String\n  building : String\n}\nclass DateTime <<dataType>> {\n  value : String\n}\nclass Money <<dataType>> {\n  total : Real\n  currency : String\n}\nclass OrderCode <<dataType>> {\n  value : String\n}\nenum OrderStatus { created, paid, preparing, ready, handedToCourier, delivered, cancelled }\nenum PaymentKind { payment, refund }\nenum VehicleType { foot, bicycle, car }\nenum PaymentMethod { card, cash, wallet }\nCustomer \"customer 1\" -- \"order 0..*\" Order\nOrder \"order 0..*\" -- \"merchant 1\" Merchant\nOrder \"order 1\" *-- \"items 1..*\" OrderItem\nOrderItem \"items 0..*\" -- \"product 1\" Product\nMerchant \"merchant 1\" *-- \"products 0..*\" Product\nOrder \"order 1\" -- \"payments 0..*\" Payment\nOrder \"order 1\" -- \"delivery 1\" Delivery\nDelivery \"deliveries 0..*\" -- \"courier 0..1\" Courier\n\nRequirement: A customer has at most three unfinished orders; delivered and cancelled orders are finished.\n\nWrite one OCL 2.4 invariant with the context Customer in an ```ocl``` block:\ncontext Customer\ninv BR3: ...\nUse the role names of the model; write enumeration literals as Enumeration::literal."
+  }
+ ],
+ "content": "```ocl\ncontext Customer\ninv BR3: self.order->select(status <> OrderStatus::delivered and status <> OrderStatus::cancelled)->size() <= 3\n```",
+ "done_reason": "stop",
+ "eval_count": 37,
+ "seconds": 3.4
+}
