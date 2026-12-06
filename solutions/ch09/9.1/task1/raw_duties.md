@@ -1,0 +1,7 @@
+CheckoutController -> Order : calculateTotal()
+CheckoutController -> Order : checkRedemptionLimits(pointsRedeemed)
+CheckoutController -> Customer : redeemPoints(pointsRedeemed)
+DeliveryController -> Order : calculatePointsForDelivery()
+DeliveryController -> Customer : addPoints(points)
+CancellationController -> Order : getRedeemedPoints()
+CancellationController -> Customer : returnPoints(pointsRedeemed)

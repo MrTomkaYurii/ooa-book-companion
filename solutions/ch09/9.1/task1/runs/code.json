@@ -1,0 +1,23 @@
+{
+ "model": "qwen3:14b",
+ "options": {
+  "temperature": 0.0,
+  "seed": 1,
+  "num_predict": 2500,
+  "num_ctx": 12000
+ },
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are an assistant of a business analyst. Follow the notations of the request. Do not add explanations outside code blocks unless asked."
+  },
+  {
+   "role": "user",
+   "content": "Accepted rules (invariants and contract):\n```ocl\ncontext Customer\ninv L1_balance: self.pointsBalance >= 0\ncontext Order\ninv L2_nonNegative: self.pointsRedeemed >= 0\ninv L3_limit: self.pointsRedeemed * 10 <= self.totalValue * 3\n```\n```\noperation placeOrder(customer : Customer, merchant : Merchant, items : Sequence(Tuple(product : Product, qty : Integer)), address : Address, paymentMethod : PaymentMethod, pointsRedeemed : Integer) : Order\n  use case: UC1, steps 3–5\n  requirements: SR-01, SR-02\n  actor: Customer\n  changes: Order, OrderItem, Delivery\n  event: place\n  pre R1_notEmpty: items->notEmpty()\n  pre R2_oneMerchant: items->forAll(e | e.product.merchant = merchant)\n  pre R3_positiveQty: items->forAll(e | e.qty > 0)\n  pre R4_minOrder: items->collect(e | e.product.price.total * e.qty)->sum() >= merchant.minOrder.total\n  pre R5_pointsNonNegative: pointsRedeemed >= 0\n  pre R6_limitOfTotal: pointsRedeemed <= (items->collect(e | e.product.price.total * e.qty)->sum()) * 0.3\n  pre R7_limitOfBalance: pointsRedeemed <= customer.pointsBalance\n  effect:\n    create o : Order\n    set o.number := newNumber()\n    set o.code := newCode()\n    set o.createdAt := now()\n    set o.paymentMethod := paymentMethod\n    set o.status := OrderStatus::created\n    link o.customer := customer\n    link o.merchant := merchant\n    for e in items:\n      create i : OrderItem\n      set i.qty := e.qty\n      set i.price := e.product.price\n      link i.product := e.product\n      link o.items += i\n    create d : Delivery\n    set d.address := address\n    set d.plannedTime := inMinutes(45)\n    link o.delivery := d\n    set o.pointsRedeemed := pointsRedeemed\n    set customer.pointsBalance := customer.pointsBalance - pointsRedeemed\n    result := o\n  post Q1_newOrder: result.oclIsNew() and result.status = OrderStatus::created\n  post Q2_itemsFromCart: result.items->size() = items->size()\n  post Q3_historicalPrices: result.items->forAll(i | i.price.total = i.product.price.total and i.price.currency = i.product.price.currency)\n  post Q4_deliveryWithoutCourier: result.delivery.address.city = address.city and result.delivery.address.street = address.street and result.delivery.address.building = address.building and result.delivery.courier = null\n  post Q5_links: result.customer = customer and result.merchant = merchant and customer.order->includes(result)\n  post Q6_pointsBalance: customer.pointsBalance = customer.pointsBalance@pre - result.pointsRedeemed\n  post Q7_pointsRedeemed: result.pointsRedeemed = pointsRedeemed\nend\n```\nRequirement:\nA customer has a bonus account. For every delivered order the customer receives 1 point for every\nfull 20 UAH of the order total. During checkout the customer may redeem points (1 point = 1 UAH): not more than 30 %\nof the order total and not more than the balance. If the order is cancelled, the redeemed points return to the account.\nThe minimum order amount is checked before points are redeemed.\n\nWrite in Python (standard library only, amounts are whole UAH) the functions:\naccrued(total) -> points for a delivered order\nmax_redeem(balance, total) -> the largest number of points that may be redeemed\nredeem(balance, total, points) -> (new_balance, amount_to_pay); violation of the rules raises ValueError\ncancel(balance, redeemed) -> the new balance after cancellation\nOne ```python``` block."
+  }
+ ],
+ "content": "```python\ndef accrued(total):\n    return total // 20\n\ndef max_redeem(balance, total):\n    max_by_total = total * 0.3\n    return min(balance, int(max_by_total))\n\ndef redeem(balance, total, points):\n    if points < 0:\n        raise ValueError(\"Points cannot be negative.\")\n    if points > balance:\n        raise ValueError(\"Cannot redeem more points than available in the balance.\")\n    max_redeemable = max_redeem(balance, total)\n    if points > max_redeemable:\n        raise ValueError(\"Cannot redeem more points than allowed by the order total.\")\n    new_balance = balance - points\n    amount_to_pay = total - points\n    return new_balance, amount_to_pay\n\ndef cancel(balance, redeemed):\n    return balance + redeemed\n```",
+ "done_reason": "stop",
+ "eval_count": 170,
+ "seconds": 6.6
+}

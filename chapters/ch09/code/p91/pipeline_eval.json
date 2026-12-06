@@ -15,7 +15,12 @@
    "X2 reference or key attribute": true,
    "X3 flag \"used\"": false
   },
-  "A": [],
+  "A": [
+   "[A2] AppliedPromoCode.customer: type 'Customer' is a model class (duplicates an association)",
+   "[A2] AppliedPromoCode.promoCode: type 'PromoCode' is a model class (duplicates an association)",
+   "[A2] Order.promoCode: type 'PromoCode' is a model class (duplicates an association)",
+   "[A2] Order.promoCode: type 'PromoCode' is a model class (duplicates an association)"
+  ],
   "ocl": {
    "PC1 percent 1..50": true,
    "PC2 unique code": false,
@@ -58,7 +63,10 @@
    "X2 reference or key attribute": true,
    "X3 flag \"used\"": false
   },
-  "A": [],
+  "A": [
+   "[A2] AppliedPromoCode.customer: type 'Customer' is a model class (duplicates an association)",
+   "[A2] AppliedPromoCode.promoCode: type 'PromoCode' is a model class (duplicates an association)"
+  ],
   "ocl": {
    "PC1 percent 1..50": true,
    "PC2 unique code": false,
@@ -103,7 +111,10 @@
    "X2 reference or key attribute": true,
    "X3 flag \"used\"": false
   },
-  "A": [],
+  "A": [
+   "[A2] AppliedPromoCode.customer: type 'Customer' is a model class (duplicates an association)",
+   "[A2] AppliedPromoCode.promoCode: type 'PromoCode' is a model class (duplicates an association)"
+  ],
   "ocl": {
    "PC1 percent 1..50": true,
    "PC2 unique code": false,
@@ -145,7 +156,12 @@
    "X2 reference or key attribute": false,
    "X3 flag \"used\"": false
   },
-  "A": []
+  "A": [
+   "[A3] Merchant.\"0..*\" -- \"1\" PromoCode: type 'creates >' is not declared in the model",
+   "[A3] Merchant.\"0..*\" -- \"1\" PromoCode: type 'creates >' is not declared in the model",
+   "[A3] Order.\"0..1\" -- \"1\" PromoCode: type 'applies >' is not declared in the model",
+   "[A3] Order.\"0..1\" -- \"1\" PromoCode: type 'applies >' is not declared in the model"
+  ]
  },
  "Pc-1_t0.7_s2": {
   "sec": 4.9,
@@ -163,7 +179,12 @@
    "X2 reference or key attribute": false,
    "X3 flag \"used\"": false
   },
-  "A": []
+  "A": [
+   "[A3] Merchant.\"0..*\" -- \"1\" PromoCode: type '\"has\"' is not declared in the model",
+   "[A3] Merchant.\"0..*\" -- \"1\" PromoCode: type '\"has\"' is not declared in the model",
+   "[A3] Order.\"0..1\" -- \"1\" PromoCode: type '\"applies\"' is not declared in the model",
+   "[A3] Order.\"0..1\" -- \"1\" PromoCode: type '\"applies\"' is not declared in the model"
+  ]
  },
  "Pc-1_t0.7_s3": {
   "sec": 4.6,
@@ -181,7 +202,12 @@
    "X2 reference or key attribute": true,
    "X3 flag \"used\"": false
   },
-  "A": []
+  "A": [
+   "[A2] Order.promoCode: type 'PromoCode' is a model class (duplicates an association)",
+   "[A2] Order.promoCode: type 'PromoCode' is a model class (duplicates an association)",
+   "[A3] Merchant.promoCodes: type 'Collection<PromoCode>' is not declared in the model",
+   "[A3] Merchant.promoCodes: type 'Collection<PromoCode>' is not declared in the model"
+  ]
  },
  "Pc-2_t0.0_s1": {
   "sec": 9.2,

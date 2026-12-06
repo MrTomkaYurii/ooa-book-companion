@@ -1,0 +1,23 @@
+{
+ "model": "qwen3:14b",
+ "options": {
+  "temperature": 0.7,
+  "seed": 3,
+  "num_predict": 1500,
+  "num_ctx": 8192
+ },
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are an assistant of a business analyst. Answer only with what is asked, without explanations."
+  },
+  {
+   "role": "user",
+   "content": "Write every rule as an OCL invariant. Format - exactly two lines per rule:\ncontext <Class>\ninv <rule name>: <expression on one line>\nRules:\nL1_term: The loan term is from 1 to 30 days.\nL2_returnAfterLoan: A book cannot be returned earlier than the day of the loan.\nL3_extensions: A loan can be extended at most twice.\nL4_debt: The debt of a reader is never negative.\nL5_blocking: A reader with a debt over 100 is blocked.\nL6_limit: A reader holds at most 5 books.\nL7_blockedWithoutOpen: A blocked reader has no unreturned books.\nL8_oneHolder: A book cannot be lent to two readers at the same time.\nL9_uniqueCard: The reader card number is unique.\nL10_publicationYear: The publication year of a book is from 1450 to 2026."
+  }
+ ],
+ "content": "context Loan\ninv L1_term: self.term >= 1 and self.term <= 30\ncontext Loan\ninv L2_returnAfterLoan: self.returnDate >= self.loanDate\ncontext Loan\ninv L3_extensions: self.extensions->size() <= 2\ncontext Reader\ninv L4_debt: self.debt >= 0\ncontext Reader\ninv L5_blocking: self.debt > 100 implies self.blocked\ncontext Reader\ninv L6_limit: self.books->size() <= 5\ncontext Reader\ninv L7_blockedWithoutOpen: self.blocked implies self.books->forAll(b | not b.returned)\ncontext Loan\ninv L8_oneHolder: self.reader = Loan.allInstances()->select(l | l.book = self.book and l.loanDate <= self.loanDate)->asSet()->size() = 1\ncontext Reader\ninv L9_uniqueCard: Reader.allInstances()->select(r | r.cardNumber = self.cardNumber)->asSet()->size() = 1\ncontext Book\ninv L10_publicationYear: self.publicationYear >= 1450 and self.publicationYear <= 2026",
+ "done_reason": "stop",
+ "eval_count": 247,
+ "seconds": 6.2
+}

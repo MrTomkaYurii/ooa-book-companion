@@ -1,0 +1,11 @@
+model v6       A1-A5: 0; A6: 0  
+O_t0.0_s1      A1-A5: 4; A6: 1  AppliedPromoCode ← Customer «1», PromoCode «1»
+O_t0.7_s2      A1-A5: 2; A6: 0  
+O_t0.7_s3      A1-A5: 2; A6: 0  
+Pc-1_t0.0_s1   A1-A5: 4; A6: 0  
+Pc-1_t0.7_s2   A1-A5: 4; A6: 0  
+Pc-1_t0.7_s3   A1-A5: 4; A6: 0  
+Total violations of A6 in the answers: 1
+
+Control example (deliberate violation):
+mutant         A1-A5: 0; A6: 1  PromoCode ← Order «1», Merchant «1»

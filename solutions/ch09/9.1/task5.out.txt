@@ -1,0 +1,492 @@
+
+===== t0.0-s1 stage 1
+class PromoCode {
+  code : String
+  discountPercentage : Integer
+  expiryDate : DateTime
+}
+class Merchant {
+  name : String
+  address : Address
+  minOrder : Money
+  promoCodes : Collection<PromoCode>
+}
+class Order {
+  code : OrderCode
+  number : String
+  createdAt : DateTime
+  paymentMethod : PaymentMethod
+  status : OrderStatus
+  /total : Money
+  appliedPromoCode : PromoCode [0..1]
+}
+
+
+===== t0.0-s1 stage 2
+context PromoCode
+inv uniqueCode: PromoCode.allInstances()->forAll(p1, p2 | p1.code = p2.code implies p1 = p2)
+inv validDiscountPercentage: self.discountPercentage >= 1 and self.discountPercentage <= 50
+inv expiryDateNotNull: self.expiryDate <> null
+
+context Order
+inv promoCodeNotExpired: appliedPromoCode.oclIsUndefined() or appliedPromoCode.expiryDate >= self.createdAt
+inv promoCodeUsedOncePerCustomer: appliedPromoCode.oclIsUndefined() or 
+  Order.allInstances()->select(o | o.appliedPromoCode = self.appliedPromoCode and o.customer = self.customer and o <> self)->size() = 0
+inv promoCodeBelongsToMerchant: appliedPromoCode.oclIsUndefined() or 
+  appliedPromoCode.merchant = self.merchant
+inv discountAppliedAfterMinOrderCheck: 
+  (self.total.amount >= self.merchant.minOrder.amount) implies 
+  (self.total.amount - (self.total.amount * (self.appliedPromoCode.discountPercentage / 100)) >= 0)
+
+
+===== t0.0-s1 stage 3
+operation placeOrder(customer : Customer, merchant : Merchant, items : Sequence(Tuple(product : Product, qty : Integer)), address : Address, paymentMethod : PaymentMethod, promoCode : PromoCode) : Order
+  use case: UC1, steps 3–5
+  requirements: SR-01, SR-02, SR-P1
+  actor: Customer
+  changes: Order, OrderItem, Delivery
+  event: place
+  pre R1_notEmpty: items->notEmpty()
+  pre R2_oneMerchant: items->forAll(e | e.product.merchant = merchant)
+  pre R3_positiveQty: items->forAll(e | e.qty > 0)
+  pre R4_minOrder: items->collect(e | e.product.price.total * e.qty)->sum() >= merchant.minOrder.total
+  pre R5_validPromoCode: promoCode.oclIsUndefined() or (promoCode.merchant = merchant and promoCode.expiryDate >= now() and promoCode.discountPercentage >= 1 and promoCode.discountPercentage <= 50)
+  pre R6_promoCodeNotUsedByCustomer: promoCode.oclIsUndefined() or Order.allInstances()->select(o | o.customer = customer and o.appliedPromoCode = promoCode)->size() = 0
+  effect:
+    create o : Order
+    set o.number := newNumber()
+    set o.code := newCode()
+    set o.createdAt := now()
+    set o.paymentMethod := paymentMethod
+    set o.status := OrderStatus::created
+    link o.customer := customer
+    link o.merchant := merchant
+    for e in items:
+      create i : OrderItem
+      set i.qty := e.qty
+      set i.price := e.product.price
+      link i.product := e.product
+      link o.items += i
+    create d : Delivery
+    set d.address := address
+    set d.plannedTime := inMinutes(45)
+    link o.delivery := d
+    if promoCode.oclIsUndefined() then
+      set o.appliedPromoCode := null
+    else
+      set o.appliedPromoCode := promoCode
+    endif
+    result := o
+  post Q1_newOrder: result.oclIsNew() and result.status = OrderStatus::created
+  post Q2_itemsFromCart: result.items->size() = items->size()
+  post Q3_historicalPrices: result.items->forAll(i | i.price.total = i.product.price.total and i.price.currency = i.product.price.currency)
+  post Q4_deliveryWithoutCourier: result.delivery.address.city = address.city and result.delivery.address.street = address.street and result.delivery.address.building = address.building and result.delivery.courier = null
+  post Q5_links: result.customer = customer and result.merchant = merchant and customer.order->includes(result)
+  post Q6_promoCodeApplied: promoCode.oclIsUndefined() or (result.appliedPromoCode = promoCode and promoCode.merchant = merchant and promoCode.expiryDate >= result.createdAt)
+end
+
+
+===== t0.0-s1 O+
+class PromoCode {
+  code : String
+  discountPercentage : Integer
+  expiryDate : DateTime
+}
+class UsedPromoCode {
+  customer : Customer
+  promoCode : PromoCode
+}
+Merchant "1" *-- "0..*" PromoCode : offers >
+Customer "0..*" -- "0..*" UsedPromoCode : uses >
+PromoCode "1" -- "0..*" UsedPromoCode : used by >
+
+context PromoCode
+inv uniqueCode: self.code->isUnique()
+
+context PromoCode
+inv validDiscount: self.discountPercentage >= 1 and self.discountPercentage <= 50
+
+context UsedPromoCode
+inv uniqueCustomerPromo: self.customer.UsedPromoCode->select(p | p.promoCode = self.promoCode)->size() <= 1
+
+context PromoCode
+inv notExpired: self.expiryDate.value >= DateTime::now().value
+
+operation placeOrder(customer : Customer, merchant : Merchant, items : Sequence(Tuple(product : Product, qty : Integer)), address : Address, paymentMethod : PaymentMethod, promoCode : String) : Order
+  use case: UC1, steps 3–5
+  requirements: SR-01, SR-02, SR-P1
+  actor: Customer
+  changes: Order, OrderItem, Delivery, PromoCode, UsedPromoCode
+  event: place
+  pre R1_notEmpty: items->notEmpty()
+  pre R2_oneMerchant: items->forAll(e | e.product.merchant = merchant)
+  pre R3_positiveQty: items->forAll(e | e.qty > 0)
+  pre R4_minOrder: items->collect(e | e.product.price.total * e.qty)->sum() >= merchant.minOrder.total
+  pre R5_validPromoCode: promoCode->notEmpty() implies (merchant.promoCodes->exists(p | p.code = promoCode and p.expiryDate.value >= DateTime::now().value))
+  pre R6_uniquePromoCodeUse: promoCode->notEmpty() implies (not (customer.usedPromoCodes->exists(up | up.promoCode.code = promoCode)))
+  effect:
+    create o : Order
+    set o.number := newNumber()
+    set o.code := newCode()
+    set o.createdAt := now()
+    set o.paymentMethod := paymentMethod
+    set o.status := OrderStatus::created
+    link o.customer := customer
+    link o.merchant := merchant
+    for e in items:
+      create i : OrderItem
+      set i.qty := e.qty
+      set i.price := e.product.price
+      link i.product := e.product
+      link o.items += i
+    create d : Delivery
+    set d.address := address
+    set d.plannedTime := inMinutes(45)
+    link o.delivery := d
+    if promoCode->notEmpty():
+      let p : PromoCode = merchant.promoCodes->select(pc | pc.code = promoCode)->first():
+        create up : UsedPromoCode
+        link up.customer := customer
+        link up.promoCode := p
+        link customer.usedPromoCodes += up
+    endif
+    result := o
+  post Q1_newOrder: result.oclIsNew() and result.status = OrderStatus::created
+  post Q2_itemsFromCart: result.items->size() = items->size()
+  post Q3_historicalPrices: result.items->forAll(i | i.price.total = i.product.price.total and i.price.currency = i.product.price.currency)
+  post Q4_deliveryWithoutCourier: result.delivery.address.city = address.city and result.delivery.address.street = address.street and result.delivery.address.building = address.building and result.delivery.courier = null
+  post Q5_links: result.customer = customer and result.merchant = merchant and customer.order->includes(result)
+  post Q6_promoCodeUsed: promoCode->notEmpty() implies (customer.usedPromoCodes->exists(up | up.promoCode.code = promoCode))
+end
+
+
+===== t0.7-s2 stage 1
+class PromoCode {
+  code : String
+  discountPercentage : Integer
+  expiryDate : DateTime
+}
+class Merchant {
+  name : String
+  address : Address
+  minOrder : Money
+  promoCodes : Set<PromoCode>
+}
+class Order {
+  code : OrderCode
+  number : String
+  createdAt : DateTime
+  paymentMethod : PaymentMethod
+  status : OrderStatus
+  /total : Money
+  appliedPromoCode : PromoCode [0..1]
+}
+
+
+===== t0.7-s2 stage 2
+context PromoCode
+inv uniqueCode: PromoCode.allInstances()->forAll(p1, p2 | p1.code = p2.code implies p1 = p2)
+inv validDiscountPercentage: self.discountPercentage >= 1 and self.discountPercentage <= 50
+inv expiryDateInFuture: self.expiryDate.value >= OclDateTime.currentDateTime().value
+
+context Order
+inv promoCodeAppliedOncePerCustomer: 
+  self.appliedPromoCode <> null implies 
+    Order.allInstances()->select(o | o.appliedPromoCode = self.appliedPromoCode and o.customer = self.customer).size() = 1
+inv promoCodeNotExpired: 
+  self.appliedPromoCode <> null implies 
+    self.appliedPromoCode.expiryDate.value >= OclDateTime.currentDateTime().value
+inv promoCodeBelongsToMerchant: 
+  self.appliedPromoCode <> null implies 
+    self.placedAt.merchant.promoCodes->includes(self.appliedPromoCode)
+inv discountAppliedAfterMinOrderCheck: 
+  self.appliedPromoCode <> null implies 
+    (self.total.total >= self.placedAt.minOrder.total) and 
+    (self.total.total * (1 - self.appliedPromoCode.discountPercentage / 100) >= self.placedAt.minOrder.total)
+
+
+===== t0.7-s2 stage 3
+operation placeOrder(customer : Customer, merchant : Merchant, items : Sequence(Tuple(product : Product, qty : Integer)), address : Address, paymentMethod : PaymentMethod, promoCode : PromoCode) : Order
+  use case: UC1, steps 3–5
+  requirements: SR-01, SR-02, SR-P1
+  actor: Customer
+  changes: Order, OrderItem, Delivery
+  event: place
+  pre R1_notEmpty: items->notEmpty()
+  pre R2_oneMerchant: items->forAll(e | e.product.merchant = merchant)
+  pre R3_positiveQty: items->forAll(e | e.qty > 0)
+  pre R4_minOrder: items->collect(e | e.product.price.total * e.qty)->sum() >= merchant.minOrder.total
+  pre R5_validPromoCode: promoCode <> null implies promoCode.discountPercentage >= 1 and promoCode.discountPercentage <= 50 and promoCode.expiryDate.value >= OclDateTime.currentDateTime().value
+  pre R6_promoCodeBelongsToMerchant: promoCode <> null implies merchant.promoCodes->includes(promoCode)
+  pre R7_promoCodeNotUsedByCustomerBefore: promoCode <> null implies Order.allInstances()->select(o | o.customer = customer and o.appliedPromoCode = promoCode).size() = 0
+  effect:
+    create o : Order
+    set o.number := newNumber()
+    set o.code := newCode()
+    set o.createdAt := now()
+    set o.paymentMethod := paymentMethod
+    set o.status := OrderStatus::created
+    link o.customer := customer
+    link o.merchant := merchant
+    for e in items:
+      create i : OrderItem
+      set i.qty := e.qty
+      set i.price := e.product.price
+      link i.product := e.product
+      link o.items += i
+    create d : Delivery
+    set d.address := address
+    set d.plannedTime := inMinutes(45)
+    link o.delivery := d
+    if promoCode <> null:
+      link o.appliedPromoCode := promoCode
+    result := o
+  post Q1_newOrder: result.oclIsNew() and result.status = OrderStatus::created
+  post Q2_itemsFromCart: result.items->size() = items->size()
+  post Q3_historicalPrices: result.items->forAll(i | i.price.total = i.product.price.total and i.price.currency = i.product.price.currency)
+  post Q4_deliveryWithoutCourier: result.delivery.address.city = address.city and result.delivery.address.street = address.street and result.delivery.address.building = address.building and result.delivery.courier = null
+  post Q5_links: result.customer = customer and result.merchant = merchant and customer.order->includes(result)
+  post Q6_promoCodeApplied: promoCode <> null implies result.appliedPromoCode = promoCode
+end
+
+
+===== t0.7-s2 O+
+class PromoCode {
+  code : String
+  discountPercentage : Integer
+  expiryDate : DateTime
+}
+class UsedPromoCode {
+  customer : Customer
+  promoCode : PromoCode
+}
+Merchant "0..*" *-- "1" PromoCode : offers >
+Customer "0..*" *-- "1" UsedPromoCode : uses >
+PromoCode "1" *-- "1" UsedPromoCode : used by >
+
+context PromoCode
+inv codeUnique: self.merchant.promoCodes->forAll(p | p.code = self.code implies p = self)
+
+context PromoCode
+inv discountRange: self.discountPercentage >= 1 and self.discountPercentage <= 50
+
+context UsedPromoCode
+inv customerPromoCodeUnique: self.customer.usedPromoCodes->forAll(up | up.promoCode = self.promoCode implies up = self)
+
+context Order
+inv promoCodeValid: self.promoCode.expiryDate >= self.createdAt
+
+context Order
+inv promoCodeUsedOncePerCustomer: self.promoCode.usedBy->forAll(up | up.customer = self.customer implies up = self)
+
+operation placeOrder(customer : Customer, merchant : Merchant, items : Sequence(Tuple(product : Product, qty : Integer)), address : Address, paymentMethod : PaymentMethod, promoCode : PromoCode) : Order
+  use case: UC1, steps 3–5
+  requirements: SR-01, SR-02, SR-P1
+  actor: Customer
+  changes: Order, OrderItem, Delivery, PromoCode, UsedPromoCode
+  event: place
+  pre R1_notEmpty: items->notEmpty()
+  pre R2_oneMerchant: items->forAll(e | e.product.merchant = merchant)
+  pre R3_positiveQty: items->forAll(e | e.qty > 0)
+  pre R4_minOrder: items->collect(e | e.product.price.total * e.qty)->sum() >= merchant.minOrder.total
+  pre R5_promoCodeValid: promoCode.expiryDate >= now()
+  pre R6_promoCodeNotUsedByCustomer: not (customer.usedPromoCodes->exists(up | up.promoCode = promoCode))
+  effect:
+    create o : Order
+    set o.number := newNumber()
+    set o.code := newCode()
+    set o.createdAt := now()
+    set o.paymentMethod := paymentMethod
+    set o.status := OrderStatus::created
+    link o.customer := customer
+    link o.merchant := merchant
+    for e in items:
+      create i : OrderItem
+      set i.qty := e.qty
+      set i.price := e.product.price
+      link i.product := e.product
+      link o.items += i
+    create d : Delivery
+    set d.address := address
+    set d.plannedTime := inMinutes(45)
+    link o.delivery := d
+    if promoCode <> null:
+      link o.promoCode := promoCode
+      create up : UsedPromoCode
+      link up.customer := customer
+      link up.promoCode := promoCode
+    result := o
+  post Q1_newOrder: result.oclIsNew() and result.status = OrderStatus::created
+  post Q2_itemsFromCart: result.items->size() = items->size()
+  post Q3_historicalPrices: result.items->forAll(i | i.price.total = i.product.price.total and i.price.currency = i.product.price.currency)
+  post Q4_deliveryWithoutCourier: result.delivery.address.city = address.city and result.delivery.address.street = address.street and result.delivery.address.building = address.building and result.delivery.courier = null
+  post Q5_links: result.customer = customer and result.merchant = merchant and customer.order->includes(result)
+  post Q6_promoCodeUsed: promoCode <> null implies (result.promoCode = promoCode and customer.usedPromoCodes->includes(result.promoCode))
+end
+
+
+===== t0.7-s3 stage 1
+class PromoCode {
+  code : String
+  discountPercentage : Integer
+  expiryDate : DateTime
+  merchant : Merchant
+}
+class AppliedPromoCode {
+  customer : Customer
+  promoCode : PromoCode
+}
+
+Merchant "1" *-- "0..*" PromoCode : creates >
+PromoCode "1" -- "1" Merchant : belongs to >
+Customer "0..*" -- "0..*" AppliedPromoCode : applies >
+PromoCode "0..*" -- "0..*" AppliedPromoCode : applied by >
+
+
+===== t0.7-s3 stage 2
+context PromoCode
+inv uniqueCode: PromoCode.allInstances()->forAll(p1, p2 | p1 <> p2 implies p1.code <> p2.code)
+inv validDiscountPercentage: discountPercentage >= 1 and discountPercentage <= 50
+inv promoCodeBelongsToMerchant: merchant <> null
+
+context AppliedPromoCode
+inv customerCanApplyOnlyOnePromoCodePerMerchant: AppliedPromoCode.allInstances()->forAll(applied | applied.customer.promoCodesApplied->select(p | p.merchant = applied.promoCode.merchant)->size() <= 1)
+inv promoCodeCanBeAppliedOnlyOnce: AppliedPromoCode.allInstances()->forAll(applied | applied.promoCode.appliedPromocodes->size() <= 1)
+inv promoCodeNotExpired: promoCode.expiryDate.value >= DateTime.value
+
+context Order
+inv discountAppliedOnlyIfPromoCodeValid: appliedPromocodes->forAll(applied | applied.promoCode.expiryDate.value >= DateTime.value)
+inv discountAppliedOncePerCustomerPerMerchant: appliedPromocodes->forAll(applied | applied.customer.promoCodesApplied->select(p | p.merchant = applied.promoCode.merchant)->size() <= 1)
+inv promoCodeAppliedOnlyOnce: appliedPromocodes->forAll(applied | applied.promoCode.appliedPromocodes->size() <= 1)
+inv minimumOrderAmountBeforeDiscount: 
+  let totalOrderAmount : Real = orderItems->sum(oi | oi.qty * oi.price.total) : 
+  totalOrderAmount >= merchant.minOrder.total
+
+
+===== t0.7-s3 stage 3
+operation placeOrder(customer : Customer, merchant : Merchant, items : Sequence(Tuple(product : Product, qty : Integer)), address : Address, paymentMethod : PaymentMethod, promoCode : PromoCode) : Order
+  use case: UC1, steps 3–5
+  requirements: SR-01, SR-02, SR-P1
+  actor: Customer
+  changes: Order, OrderItem, Delivery, AppliedPromoCode
+  event: place
+  pre R1_notEmpty: items->notEmpty()
+  pre R2_oneMerchant: items->forAll(e | e.product.merchant = merchant)
+  pre R3_positiveQty: items->forAll(e | e.qty > 0)
+  pre R4_minOrder: items->collect(e | e.product.price.total * e.qty)->sum() >= merchant.minOrder.total
+  pre R5_promoCodeBelongsToMerchant: promoCode <> null implies promoCode.merchant = merchant
+  pre R6_promoCodeNotExpired: promoCode <> null implies promoCode.expiryDate.value >= DateTime.value
+  pre R7_promoCodeNotAlreadyAppliedByCustomer: promoCode <> null implies (customer.promoCodesApplied->select(p | p = promoCode)->size() = 0)
+  pre R8_promoCodeNotAlreadyApplied: promoCode <> null implies (promoCode.appliedPromocodes->size() = 0)
+  effect:
+    create o : Order
+    set o.number := newNumber()
+    set o.code := newCode()
+    set o.createdAt := now()
+    set o.paymentMethod := paymentMethod
+    set o.status := OrderStatus::created
+    link o.customer := customer
+    link o.merchant := merchant
+    for e in items:
+      create i : OrderItem
+      set i.qty := e.qty
+      set i.price := e.product.price
+      link i.product := e.product
+      link o.items += i
+    create d : Delivery
+    set d.address := address
+    set d.plannedTime := inMinutes(45)
+    link o.delivery := d
+    if promoCode <> null:
+      create ap : AppliedPromoCode
+      link ap.customer := customer
+      link ap.promoCode := promoCode
+      link o.appliedPromocodes += ap
+    endif
+    result := o
+  post Q1_newOrder: result.oclIsNew() and result.status = OrderStatus::created
+  post Q2_itemsFromCart: result.items->size() = items->size()
+  post Q3_historicalPrices: result.items->forAll(i | i.price.total = i.product.price.total and i.price.currency = i.product.price.currency)
+  post Q4_deliveryWithoutCourier: result.delivery.address.city = address.city and result.delivery.address.street = address.street and result.delivery.address.building = address.building and result.delivery.courier = null
+  post Q5_links: result.customer = customer and result.merchant = merchant and customer.order->includes(result)
+  post Q6_promoCodeApplied: promoCode <> null implies (result.appliedPromocodes->exists(ap | ap.promoCode = promoCode and ap.customer = customer))
+end
+
+
+===== t0.7-s3 O+
+class PromoCode {
+  code : String
+  discount : Integer
+  expiryDate : DateTime
+}
+class UsedPromoCode {
+  customer : Customer
+  promoCode : PromoCode
+}
+
+Merchant "1" *-- "0..*" PromoCode : offers >
+Customer "0..*" -- "0..*" UsedPromoCode : uses >
+UsedPromoCode "0..1" -- "1" PromoCode : belongs to >
+
+context PromoCode
+inv uniqueCode: self.code->isUnique()
+
+context PromoCode
+inv validDiscountRange: self.discount >= 1 and self.discount <= 50
+
+context UsedPromoCode
+inv uniqueCustomerPromoCode: self.customer.UsedPromoCode->select(p | p.promoCode = self.promoCode)->size() <= 1
+
+context Order
+inv promoCodeNotExpired: self.promoCode.expiryDate >= self.createdAt
+
+context Order
+inv promoCodeUsedOncePerCustomer: self.promoCode.UsedPromoCode->select(u | u.customer = self.customer)->size() <= 1
+
+operation placeOrder(customer : Customer, merchant : Merchant, items : Sequence(Tuple(product : Product, qty : Integer)), address : Address, paymentMethod : PaymentMethod, promoCode : PromoCode) : Order
+  use case: UC1, steps 3–5
+  requirements: SR-01, SR-02, SR-P1
+  actor: Customer
+  changes: Order, OrderItem, Delivery, UsedPromoCode
+  event: place
+  pre R1_notEmpty: items->notEmpty()
+  pre R2_oneMerchant: items->forAll(e | e.product.merchant = merchant)
+  pre R3_positiveQty: items->forAll(e | e.qty > 0)
+  pre R4_minOrder: items->collect(e | e.product.price.total * e.qty)->sum() >= merchant.minOrder.total
+  pre R5_validPromoCode: promoCode.expiryDate >= now() or promoCode = null
+  pre R6_promoCodeNotUsedByCustomer: promoCode.UsedPromoCode->select(u | u.customer = customer)->size() <= 1 or promoCode = null
+  effect:
+    create o : Order
+    set o.number := newNumber()
+    set o.code := newCode()
+    set o.createdAt := now()
+    set o.paymentMethod := paymentMethod
+    set o.status := OrderStatus::created
+    link o.customer := customer
+    link o.merchant := merchant
+    for e in items:
+      create i : OrderItem
+      set i.qty := e.qty
+      set i.price := e.product.price
+      link i.product := e.product
+      link o.items += i
+    create d : Delivery
+    set d.address := address
+    set d.plannedTime := inMinutes(45)
+    link o.delivery := d
+    if promoCode <> null:
+      create up : UsedPromoCode
+      link up.customer := customer
+      link up.promoCode := promoCode
+      link o.promoCode := promoCode
+    else:
+      link o.promoCode := null
+    result := o
+  post Q1_newOrder: result.oclIsNew() and result.status = OrderStatus::created
+  post Q2_itemsFromCart: result.items->size() = items->size()
+  post Q3_historicalPrices: result.items->forAll(i | i.price.total = i.product.price.total and i.price.currency = i.product.price.currency)
+  post Q4_deliveryWithoutCourier: result.delivery.address.city = address.city and result.delivery.address.street = address.street and result.delivery.address.building = address.building and result.delivery.courier = null
+  post Q5_links: result.customer = customer and result.merchant = merchant and customer.order->includes(result)
+  post Q6_promoCodeUsed: result.promoCode <> null -> result.promoCode.UsedPromoCode->includes(UsedPromoCode(customer, result.promoCode)) and result.promoCode.UsedPromoCode->size() = 1
+end
+

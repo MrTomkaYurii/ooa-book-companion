@@ -1,0 +1,9 @@
+run                operations       violations          setters responsibilities       ctrl share      controllers
+C-t0.0-s1                  13               49             53.9               48             14.6                7
+C-t0.7-s2                  13               84              0.0               44             65.9                6
+C-t0.7-s3                  13               50             56.9               48             27.1                7
+Sa-t0.0-s1                 13               10             18.8               41              0.0                5
+Sa-t0.7-s2                 13               19              0.0               32              0.0                5
+Sa-t0.7-s3                 13               86              3.8               39             48.7                5
+mean C    operations 13.0, violations 61.0, setters 36.9, responsibilities 46.7, ctrl share 35.9, controllers 6.7
+mean Sa   operations 13.0, violations 38.3, setters 7.5, responsibilities 37.3, ctrl share 16.2, controllers 5.0

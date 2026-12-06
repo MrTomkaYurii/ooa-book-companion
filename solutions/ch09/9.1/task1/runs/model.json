@@ -1,0 +1,23 @@
+{
+ "model": "qwen3:14b",
+ "options": {
+  "temperature": 0.0,
+  "seed": 1,
+  "num_predict": 2500,
+  "num_ctx": 12000
+ },
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are an assistant of a business analyst. Follow the notations of the request. Do not add explanations outside code blocks unless asked."
+  },
+  {
+   "role": "user",
+   "content": "Domain model (PlantUML):\n```plantuml\nclass Customer {\n  name : String\n  phone : String\n}\nclass Order {\n  code : OrderCode\n  number : String\n  createdAt : DateTime\n  paymentMethod : PaymentMethod\n  status : OrderStatus\n  /total : Money\n}\nclass OrderItem {\n  qty : Integer\n  price : Money\n}\nclass Product {\n  name : String\n  price : Money\n}\nclass Merchant {\n  name : String\n  address : Address\n  minOrder : Money\n}\nclass Payment {\n  kind : PaymentKind\n  amount : Money\n  time : DateTime\n}\nclass Delivery {\n  address : Address\n  plannedTime : DateTime\n  actualTime : DateTime [0..1]\n}\nclass Courier {\n  name : String\n  transport : VehicleType\n}\n\npackage \"Value types\" {\nenum OrderStatus <<enumeration>> {\n  created\n  paid\n  preparing\n  ready\n  handedToCourier\n  delivered\n  cancelled\n}\nenum PaymentKind <<enumeration>> {\n  payment\n  refund\n}\nenum VehicleType <<enumeration>> {\n  foot\n  bicycle\n  car\n}\nenum PaymentMethod <<enumeration>> {\n  card\n  cash\n  wallet\n}\nclass Address <<dataType>> {\n  city : String\n  street : String\n  building : String\n}\nclass Money <<dataType>> {\n  total : Real\n  currency : String\n}\nclass DateTime <<dataType>> {\n  value : String\n}\nclass OrderCode <<dataType>> {\n  value : String\n}\n}\n\nCustomer \"1\" -- \"0..*\" Order : places >\nOrder \"0..*\" -- \"1\" Merchant : placed at >\nOrder \"1\" *-- \"1..*\" OrderItem : contains >\nOrderItem \"0..*\" -- \"1\" Product : applies >\nMerchant \"1\" *-- \"0..*\" Product : offers >\nOrder \"1\" -- \"0..*\" Payment : paid by >\nOrder \"1\" -- \"1\" Delivery : delivered by >\nDelivery \"0..*\" -- \"0..1\" Courier : performed by >\n\n```\nNew requirement:\nA customer has a bonus account. For every delivered order the customer receives 1 point for every\nfull 20 UAH of the order total. During checkout the customer may redeem points (1 point = 1 UAH): not more than 30 %\nof the order total and not more than the balance. If the order is cancelled, the redeemed points return to the account.\nThe minimum order amount is checked before points are redeemed.\nAccepted glossary:\n| term | definition | synonyms |\n| --- | --- | --- |\n| Bonus point | unit of reward: 1 point = 1 UAH of discount | point |\n| Point balance | number of points of a customer available for redemption | bonus account |\n| Accrual | increase of the balance for a delivered order: 1 point for every full 20 UAH | |\n| Redemption | decrease of the balance during checkout by a number of points not greater than the balance and 30 % of the total | use of points |\n| Return of points | restoration of the balance by the redeemed number when an order is cancelled | |\n\n\nTask: write ONLY THE CHANGES of the model (new attributes, classes, associations) in the same notation as one ```plantuml``` block."
+  }
+ ],
+ "content": "```plantuml\nclass Customer {\n  name : String\n  phone : String\n  +pointBalance : Integer\n}\n\nclass Order {\n  code : OrderCode\n  number : String\n  createdAt : DateTime\n  paymentMethod : PaymentMethod\n  status : OrderStatus\n  /total : Money\n  +redeemedPoints : Integer\n}\n\nclass OrderStatus <<enumeration>> {\n  created\n  paid\n  preparing\n  ready\n  handedToCourier\n  delivered\n  cancelled\n}\n```",
+ "done_reason": "stop",
+ "eval_count": 106,
+ "seconds": 4.8
+}

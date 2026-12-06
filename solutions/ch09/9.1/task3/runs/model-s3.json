@@ -1,0 +1,23 @@
+{
+ "model": "qwen3:14b",
+ "options": {
+  "temperature": 0.7,
+  "seed": 3,
+  "num_predict": 1500,
+  "num_ctx": 8192
+ },
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are an assistant of a business analyst. Answer only with what is asked, without explanations."
+  },
+  {
+   "role": "user",
+   "content": "Description:\nA library. A reader borrows books with a reader card. A loan has a term in days and can be extended. A debt is charged for overdue loans; debtors are blocked. A book has an inventory number and a publication year.\n\nBuild a domain model as one ```plantuml``` block (classes, attributes, associations with multiplicities). Do not add what is not in the description."
+  }
+ ],
+ "content": "```plantuml\n@startuml\nclass Reader {\n  - readerCardNumber: String\n  - name: String\n}\n\nclass Book {\n  - inventoryNumber: String\n  - publicationYear: Integer\n}\n\nclass Loan {\n  - loanTermInDays: Integer\n  - isExtended: Boolean\n}\n\nclass Debt {\n  - amount: Double\n  - isPaid: Boolean\n}\n\nclass Library {\n  - name: String\n  - address: String\n}\n\nReader \"1\" -- \"0..*\" Loan : borrows\nLoan \"1\" -- \"1\" Book : borrows\nLoan \"1\" -- \"0..1\" Debt : generates\nDebt \"1\" -- \"1\" Reader : belongsTo\nLibrary \"1\" -- \"0..*\" Book : contains\nLibrary \"1\" -- \"0..*\" Reader : serves\n@enduml\n```",
+ "done_reason": "stop",
+ "eval_count": 183,
+ "seconds": 5.1
+}

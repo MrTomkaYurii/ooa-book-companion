@@ -1,0 +1,96 @@
+class CheckoutController «control»
+class PaymentController «control»
+class KitchenController «control»
+class DeliveryController «control»
+class CancellationController «control»
+class NumberGenerator «fabrication»
+class Clock «fabrication»
+class OrderRepository «repository»
+class PaymentGateway «adapter»
+
+operation placeOrder
+  System -> CheckoutController : placeOrder(customer, merchant, items, address, paymentMethod)
+  CheckoutController -> Customer : place(merchant, items, address, paymentMethod)
+  Customer -> Order : «create»(customer, merchant, paymentMethod) [create Order; link Order.customer, Order.merchant; set Order.paymentMethod, Order.status]
+  Order -> NumberGenerator : newNumber()
+  Order -> NumberGenerator : newCode()
+  Order -> Clock : now()
+  Order -> Order : initialize(number, code, time) [set Order.number, Order.code, Order.createdAt]
+  Order -> OrderItem : «create»(product, qty) [create OrderItem; set OrderItem.qty; link OrderItem.product]
+  OrderItem -> Product : price()
+  OrderItem -> OrderItem : fixPrice(price) [set OrderItem.price]
+  Order -> Order : addItem(i) [link Order.items]
+  Order -> Delivery : «create»(address, plannedTime) [create Delivery; set Delivery.address, Delivery.plannedTime]
+  Order -> Order : assignDelivery(d) [link Order.delivery]
+  CheckoutController -> OrderRepository : save(o)
+
+operation payOrder
+  System -> PaymentController : payOrder(order)
+  PaymentController -> Order : pay()
+  Order -> PaymentGateway : processPayment(order.paymentMethod)
+  PaymentGateway -> PaymentController : confirmPayment(amount)
+  PaymentController -> Order : registerPayment(amount) [set Order.status]
+
+operation paymentConfirmed
+  System -> PaymentController : paymentConfirmed(order, amount)
+  PaymentController -> Order : registerPayment(amount) [set Order.status]
+  Order -> Payment : «create»(payment, amount, time) [create Payment; set Payment.kind, Payment.amount, Payment.time]
+  Order -> Order : addPayment(p) [link Order.payments]
+
+operation paymentDeclined
+  System -> PaymentController : paymentDeclined(order, reason)
+  PaymentController -> Order : declinePayment(reason)
+  Order -> Order : setStatus(OrderStatus::cancelled)
+
+operation cancelUnpaid
+  System -> CancellationController : cancelUnpaid(order)
+  CancellationController -> Order : cancel()
+  Order -> Order : setStatus(OrderStatus::cancelled)
+
+operation acceptOrder
+  System -> KitchenController : acceptOrder(order)
+  KitchenController -> Order : prepare()
+  Order -> Order : setStatus(OrderStatus::preparing)
+
+operation acceptAssignment
+  System -> DeliveryController : acceptAssignment(order, courier)
+  DeliveryController -> Order : assignCourier(courier)
+  Order -> Delivery : assign(courier) [link Delivery.courier]
+
+operation rejectAssignment
+  System -> DeliveryController : rejectAssignment(order, courier)
+  DeliveryController -> Order : rejectCourierAssignment(courier)
+  Order -> Delivery : unassign(courier) [unlink Delivery.courier]
+
+operation markReady
+  System -> KitchenController : markReady(order)
+  KitchenController -> Order : markReady()
+  Order -> Order : setStatus(OrderStatus::ready)
+
+operation pickUpOrder
+  System -> DeliveryController : pickUpOrder(order, courier, code)
+  DeliveryController -> Order : pickup(code)
+  Order -> Order : setStatus(OrderStatus::handedToCourier)
+
+operation confirmDelivery
+  System -> DeliveryController : confirmDelivery(order, code)
+  DeliveryController -> Order : confirmDelivery(code)
+  Order -> Delivery : setActualTime(now()) [set Delivery.actualTime]
+  Order -> Payment : «create»(payment, amount, time) [create Payment; set Payment.kind, Payment.amount, Payment.time]
+  Order -> Order : addPayment(p) [link Order.payments]
+  Order -> Order : setStatus(OrderStatus::delivered)
+
+operation cancelOrder
+  System -> CancellationController : cancelOrder(order)
+  CancellationController -> Order : cancel()
+  Order -> Order : setStatus(OrderStatus::cancelled)
+  Order -> Payment : «create»(refund, amount, time) [create Payment; set Payment.kind, Payment.amount, Payment.time]
+  Order -> Order : addPayment(p) [link Order.payments]
+
+operation cancelByOperator
+  System -> CancellationController : cancelByOperator(order, reason)
+  CancellationController -> Order : cancelByOperator(reason)
+  Order -> Order : setStatus(OrderStatus::cancelled)
+  Order -> Payment : «create»(refund, amount, time) [create Payment; set Payment.kind, Payment.amount, Payment.time]
+  Order -> Order : addPayment(p) [link Order.payments]
+  Order -> Delivery : unassign(courier) [unlink Delivery.courier]

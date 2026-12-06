@@ -1,0 +1,23 @@
+{
+ "model": "qwen3:14b",
+ "options": {
+  "temperature": 0.7,
+  "seed": 2,
+  "num_predict": 1500,
+  "num_ctx": 8192
+ },
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are an assistant of a business analyst. Answer only with what is asked, without explanations."
+  },
+  {
+   "role": "user",
+   "content": "Description:\nA library. A reader borrows books with a reader card. A loan has a term in days and can be extended. A debt is charged for overdue loans; debtors are blocked. A book has an inventory number and a publication year.\n\nBuild a domain model as one ```plantuml``` block (classes, attributes, associations with multiplicities). Do not add what is not in the description."
+  }
+ ],
+ "content": "```plantuml\n@startuml\nclass Reader {\n  - readerCardNumber: String\n}\n\nclass Book {\n  - inventoryNumber: String\n  - publicationYear: Integer\n}\n\nclass Loan {\n  - termInDays: Integer\n  - isExtended: Boolean\n}\n\nclass Debt {\n  - amount: Double\n}\n\nclass Debtor {\n  - isBlocked: Boolean\n}\n\nReader \"1\" -- \"0..*\" Loan\nLoan \"1\" -- \"1\" Book\nLoan \"1\" -- \"1\" Reader\nLoan \"1\" -- \"0..1\" Debt\nDebt \"1\" -- \"1\" Debtor\n@enduml\n```",
+ "done_reason": "stop",
+ "eval_count": 139,
+ "seconds": 4.4
+}

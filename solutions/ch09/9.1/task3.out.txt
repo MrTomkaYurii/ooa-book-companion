@@ -1,0 +1,38 @@
+L1_term                      true on 33, false on  2, E 0; mutants detected 3/3
+L2_returnAfterLoan           true on 34, false on  1, E 0; mutants detected 3/3
+L3_extensions                true on 33, false on  2, E 0; mutants detected 3/3
+L4_debt                      true on 34, false on  1, E 0; mutants detected 3/3
+L5_blocking                  true on 32, false on  3, E 0; mutants detected 3/3
+L6_limit                     true on 34, false on  1, E 0; mutants detected 3/3
+L7_blockedWithoutOpen        true on 33, false on  2, E 0; mutants detected 3/3
+L8_oneHolder                 true on 33, false on  2, E 0; mutants detected 3/3
+L9_uniqueCard                true on 34, false on  1, E 0; mutants detected 3/3
+L10_publicationYear          true on 33, false on  2, E 0; mutants detected 3/3
+
+Snapshots 35; mutants detected 30 of 30
+== OCL stage
+[llm] ocl-b-s1: 246 tokens, 9.8 s
+B (no) s1      valid  4/10, correct  2/10  L2:invalid L3:wrong content L5:wrong content L6:invalid L7:invalid L8:invalid L9:invalid L10:invalid
+[llm] ocl-m-s1: 232 tokens, 6.1 s
+M (model) s1   valid  8/10, correct  5/10  L2:invalid L3:wrong content L6:wrong content L7:invalid L8:wrong content
+[llm] ocl-r-s1: 228 tokens, 6.0 s
+M+repair s1    valid  9/10, correct  6/10  L2:invalid L3:wrong content L6:wrong content L8:wrong content
+[llm] ocl-b-s2: 253 tokens, 6.3 s
+B (no) s2      valid  4/10, correct  3/10  L2:invalid L3:wrong content L6:invalid L7:invalid L8:invalid L9:invalid L10:invalid
+[llm] ocl-m-s2: 223 tokens, 5.8 s
+M (model) s2   valid  9/10, correct  6/10  L2:invalid L3:wrong content L6:wrong content L8:wrong content
+[llm] ocl-r-s2: 237 tokens, 6.1 s
+M+repair s2    valid 10/10, correct  7/10  L3:wrong content L6:wrong content L8:wrong content
+[llm] ocl-b-s3: 247 tokens, 6.2 s
+B (no) s3      valid  4/10, correct  3/10  L2:invalid L3:wrong content L6:invalid L7:invalid L8:invalid L9:invalid L10:invalid
+[llm] ocl-m-s3: 226 tokens, 5.9 s
+M (model) s3   valid  7/10, correct  5/10  L2:invalid L3:wrong content L6:wrong content L7:invalid L8:invalid
+[llm] ocl-r-s3: 224 tokens, 6.0 s
+M+repair s3    valid  8/10, correct  4/10  L2:invalid L3:wrong content L5:wrong content L6:wrong content L7:invalid L8:wrong content
+== Model stage
+[llm] model-s1: 154 tokens, 4.6 s
+s1: classes: ['Reader', 'Book', 'Loan', 'Debt', 'Block']; associations: 4
+[llm] model-s2: 139 tokens, 4.4 s
+s2: classes: ['Reader', 'Book', 'Loan', 'Debt', 'Debtor']; associations: 5
+[llm] model-s3: 183 tokens, 5.1 s
+s3: classes: ['Reader', 'Book', 'Loan', 'Debt', 'Library']; associations: 6

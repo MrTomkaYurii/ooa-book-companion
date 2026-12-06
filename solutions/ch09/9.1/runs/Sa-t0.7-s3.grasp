@@ -1,0 +1,74 @@
+class CheckoutController «control»
+class PaymentController «control»
+class KitchenController «control»
+class DeliveryController «control»
+class CancellationController «control»
+class NumberGenerator «fabrication»
+class Clock «fabrication»
+class OrderRepository «repository»
+class PaymentGateway «adapter»
+
+operation placeOrder
+  System -> CheckoutController : placeOrder(customer, merchant, items, address, paymentMethod) [create Order; link Order.customer, Order.merchant; set Order.paymentMethod, Order.status; create OrderItem; link OrderItem.product; link Order.items; create Delivery; link Order.delivery]
+  CheckoutController -> NumberGenerator : newNumber() [set Order.number]
+  CheckoutController -> NumberGenerator : newCode() [set Order.code]
+  CheckoutController -> Clock : now() [set Order.createdAt]
+  CheckoutController -> OrderRepository : save(order) [save Order]
+
+operation payOrder
+  System -> PaymentController : payOrder(order) [set Order.status]
+  PaymentController -> PaymentGateway : processPayment(order) [create Payment; set Payment.kind, Payment.amount, Payment.time]
+  PaymentGateway -> Order : addPayment(p) [link Order.payments]
+  Order -> Order : updateStatus(OrderStatus::paid) [set Order.status]
+
+operation paymentConfirmed
+  System -> PaymentController : paymentConfirmed(order, amount) [create Payment; set Order.status]
+  PaymentController -> PaymentGateway : confirmPayment(order, amount) [create Payment; set Payment.kind, Payment.amount, Payment.time]
+  PaymentGateway -> Order : addPayment(p) [link Order.payments]
+  Order -> Order : updateStatus(OrderStatus::paid) [set Order.status]
+
+operation paymentDeclined
+  System -> PaymentController : paymentDeclined(order, reason) [set Order.status]
+  PaymentController -> Order : cancelOrder() [set Order.status]
+
+operation cancelUnpaid
+  System -> CancellationController : cancelUnpaid(order) [set Order.status]
+  CancellationController -> Order : cancelOrder() [set Order.status]
+
+operation acceptOrder
+  System -> KitchenController : acceptOrder(order) [set Order.status]
+  KitchenController -> Order : updateStatus(OrderStatus::preparing) [set Order.status]
+
+operation acceptAssignment
+  System -> DeliveryController : acceptAssignment(order, courier) [link Delivery.courier]
+  DeliveryController -> Order : assignCourier(courier) [link Delivery.courier]
+
+operation rejectAssignment
+  System -> DeliveryController : rejectAssignment(order, courier) [unlink Delivery.courier]
+  DeliveryController -> Order : unassignCourier(courier) [unlink Delivery.courier]
+
+operation markReady
+  System -> KitchenController : markReady(order) [set Order.status]
+  KitchenController -> Order : updateStatus(OrderStatus::ready) [set Order.status]
+
+operation pickUpOrder
+  System -> DeliveryController : pickUpOrder(order, courier, code) [set Order.status]
+  DeliveryController -> Order : verifyPickUp(code) [set Order.status]
+
+operation confirmDelivery
+  System -> DeliveryController : confirmDelivery(order, code) [set Order.status; set Delivery.actualTime]
+  DeliveryController -> Order : updateStatus(OrderStatus::delivered) [set Order.status]
+  DeliveryController -> Delivery : setActualTime() [set Delivery.actualTime]
+
+operation cancelOrder
+  System -> CancellationController : cancelOrder(order) [set Order.status; create Payment]
+  CancellationController -> Order : cancelOrder() [set Order.status]
+  CancellationController -> PaymentGateway : refundPayment(order) [create Payment; set Payment.kind, Payment.amount, Payment.time]
+  PaymentGateway -> Order : addPayment(p) [link Order.payments]
+
+operation cancelByOperator
+  System -> CancellationController : cancelByOperator(order, reason) [set Order.status; unlink Delivery.courier]
+  CancellationController -> Order : cancelOrder() [set Order.status]
+  CancellationController -> PaymentGateway : refundPayment(order) [create Payment; set Payment.kind, Payment.amount, Payment.time]
+  PaymentGateway -> Order : addPayment(p) [link Order.payments]
+  CancellationController -> Delivery : unassignCourier() [unlink Delivery.courier]
