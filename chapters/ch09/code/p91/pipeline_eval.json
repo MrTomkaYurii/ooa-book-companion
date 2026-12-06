@@ -1,0 +1,278 @@
+{
+ "O_t0.0_s1": {
+  "sec": 24.6,
+  "tokens": 1171,
+  "model": {
+   "M1 class PromoCode": true,
+   "M2 code": true,
+   "M3 percent Integer": true,
+   "M4 expiry date": true,
+   "M5 Merchant 1 - 0..* PromoCode": true,
+   "M6 Order 0..* - 0..1 PromoCode": false
+  },
+  "model_extra": {
+   "X1 association Customer-PromoCode (duplicates a derived fact)": false,
+   "X2 reference or key attribute": true,
+   "X3 flag \"used\"": false
+  },
+  "A": [],
+  "ocl": {
+   "PC1 percent 1..50": true,
+   "PC2 unique code": false,
+   "PC3 promo code of the same merchant": false,
+   "PC4 validity": false,
+   "PC5 once per customer": false
+  },
+  "ocl_parsed": 3,
+  "ocl_errors": [
+   "uniqueCode: unexpected element \")\"",
+   "promoCodeNotExpired: \"else\" expected, got \"(\""
+  ],
+  "ocl_n": 5,
+  "ct": {
+   "K1 parameter promoCode [0..1]": true,
+   "K2 pre: promo code of the merchant": true,
+   "K3 pre: not expired": true,
+   "K4 pre: the customer has not used it": false,
+   "K5 effect: link o.promoCode": true,
+   "K6 R4 minimum amount without discount": true
+  },
+  "ct_extra": {
+   "X4 discount changes R4": false,
+   "X5 invented state of the promo code": false
+  }
+ },
+ "O_t0.7_s2": {
+  "sec": 26.6,
+  "tokens": 1171,
+  "model": {
+   "M1 class PromoCode": true,
+   "M2 code": true,
+   "M3 percent Integer": true,
+   "M4 expiry date": true,
+   "M5 Merchant 1 - 0..* PromoCode": true,
+   "M6 Order 0..* - 0..1 PromoCode": false
+  },
+  "model_extra": {
+   "X1 association Customer-PromoCode (duplicates a derived fact)": false,
+   "X2 reference or key attribute": true,
+   "X3 flag \"used\"": false
+  },
+  "A": [],
+  "ocl": {
+   "PC1 percent 1..50": true,
+   "PC2 unique code": false,
+   "PC3 promo code of the same merchant": false,
+   "PC4 validity": false,
+   "PC5 once per customer": true
+  },
+  "ocl_parsed": 1,
+  "ocl_errors": [
+   "uniqueCode: unexpected element \")\"",
+   "promoCodeNotExpired: extra text after the expression: \"(\"",
+   "promoCodeUsedOncePerCustomer: extra text after the expression: \"(\"",
+   "promoCodeAppliedOncePerOrder: extra text after the expression: \"(\""
+  ],
+  "ocl_n": 5,
+  "ct": {
+   "K1 parameter promoCode [0..1]": true,
+   "K2 pre: promo code of the merchant": false,
+   "K3 pre: not expired": true,
+   "K4 pre: the customer has not used it": false,
+   "K5 effect: link o.promoCode": true,
+   "K6 R4 minimum amount without discount": true
+  },
+  "ct_extra": {
+   "X4 discount changes R4": false,
+   "X5 invented state of the promo code": false
+  }
+ },
+ "O_t0.7_s3": {
+  "sec": 24.9,
+  "tokens": 1171,
+  "model": {
+   "M1 class PromoCode": true,
+   "M2 code": true,
+   "M3 percent Integer": true,
+   "M4 expiry date": true,
+   "M5 Merchant 1 - 0..* PromoCode": true,
+   "M6 Order 0..* - 0..1 PromoCode": false
+  },
+  "model_extra": {
+   "X1 association Customer-PromoCode (duplicates a derived fact)": false,
+   "X2 reference or key attribute": true,
+   "X3 flag \"used\"": false
+  },
+  "A": [],
+  "ocl": {
+   "PC1 percent 1..50": true,
+   "PC2 unique code": false,
+   "PC3 promo code of the same merchant": false,
+   "PC4 validity": false,
+   "PC5 once per customer": true
+  },
+  "ocl_parsed": 3,
+  "ocl_errors": [
+   "PromoCodeNotExpired: \")\" expected, got \"(\""
+  ],
+  "ocl_n": 4,
+  "ct": {
+   "K1 parameter promoCode [0..1]": true,
+   "K2 pre: promo code of the merchant": true,
+   "K3 pre: not expired": true,
+   "K4 pre: the customer has not used it": false,
+   "K5 effect: link o.promoCode": true,
+   "K6 R4 minimum amount without discount": true
+  },
+  "ct_extra": {
+   "X4 discount changes R4": false,
+   "X5 invented state of the promo code": false
+  }
+ },
+ "Pc-1_t0.0_s1": {
+  "sec": 9.1,
+  "tokens": 662,
+  "model": {
+   "M1 class PromoCode": true,
+   "M2 code": true,
+   "M3 percent Integer": true,
+   "M4 expiry date": true,
+   "M5 Merchant 1 - 0..* PromoCode": false,
+   "M6 Order 0..* - 0..1 PromoCode": false
+  },
+  "model_extra": {
+   "X1 association Customer-PromoCode (duplicates a derived fact)": false,
+   "X2 reference or key attribute": false,
+   "X3 flag \"used\"": false
+  },
+  "A": []
+ },
+ "Pc-1_t0.7_s2": {
+  "sec": 4.9,
+  "tokens": 662,
+  "model": {
+   "M1 class PromoCode": true,
+   "M2 code": true,
+   "M3 percent Integer": true,
+   "M4 expiry date": true,
+   "M5 Merchant 1 - 0..* PromoCode": false,
+   "M6 Order 0..* - 0..1 PromoCode": false
+  },
+  "model_extra": {
+   "X1 association Customer-PromoCode (duplicates a derived fact)": false,
+   "X2 reference or key attribute": false,
+   "X3 flag \"used\"": false
+  },
+  "A": []
+ },
+ "Pc-1_t0.7_s3": {
+  "sec": 4.6,
+  "tokens": 662,
+  "model": {
+   "M1 class PromoCode": true,
+   "M2 code": true,
+   "M3 percent Integer": true,
+   "M4 expiry date": true,
+   "M5 Merchant 1 - 0..* PromoCode": false,
+   "M6 Order 0..* - 0..1 PromoCode": false
+  },
+  "model_extra": {
+   "X1 association Customer-PromoCode (duplicates a derived fact)": false,
+   "X2 reference or key attribute": true,
+   "X3 flag \"used\"": false
+  },
+  "A": []
+ },
+ "Pc-2_t0.0_s1": {
+  "sec": 9.2,
+  "tokens": 714,
+  "ocl": {
+   "PC1 percent 1..50": true,
+   "PC2 unique code": false,
+   "PC3 promo code of the same merchant": false,
+   "PC4 validity": false,
+   "PC5 once per customer": false
+  },
+  "ocl_parsed": 8,
+  "ocl_errors": [],
+  "ocl_n": 8
+ },
+ "Pc-2_t0.7_s2": {
+  "sec": 7.8,
+  "tokens": 714,
+  "ocl": {
+   "PC1 percent 1..50": true,
+   "PC2 unique code": false,
+   "PC3 promo code of the same merchant": false,
+   "PC4 validity": false,
+   "PC5 once per customer": false
+  },
+  "ocl_parsed": 5,
+  "ocl_errors": [
+   "discountAppliedAfterMinOrderCheck: \"in\" expected in a let expression"
+  ],
+  "ocl_n": 6
+ },
+ "Pc-2_t0.7_s3": {
+  "sec": 8.3,
+  "tokens": 714,
+  "ocl": {
+   "PC1 percent 1..50": true,
+   "PC2 unique code": false,
+   "PC3 promo code of the same merchant": false,
+   "PC4 validity": false,
+   "PC5 once per customer": true
+  },
+  "ocl_parsed": 7,
+  "ocl_errors": [],
+  "ocl_n": 7
+ },
+ "Pc-3_t0.0_s1": {
+  "sec": 17.7,
+  "tokens": 1290,
+  "ct": {
+   "K1 parameter promoCode [0..1]": true,
+   "K2 pre: promo code of the merchant": true,
+   "K3 pre: not expired": true,
+   "K4 pre: the customer has not used it": true,
+   "K5 effect: link o.promoCode": true,
+   "K6 R4 minimum amount without discount": true
+  },
+  "ct_extra": {
+   "X4 discount changes R4": false,
+   "X5 invented state of the promo code": false
+  }
+ },
+ "Pc-3_t0.7_s2": {
+  "sec": 22.0,
+  "tokens": 1290,
+  "ct": {
+   "K1 parameter promoCode [0..1]": true,
+   "K2 pre: promo code of the merchant": true,
+   "K3 pre: not expired": true,
+   "K4 pre: the customer has not used it": true,
+   "K5 effect: link o.promoCode": true,
+   "K6 R4 minimum amount without discount": true
+  },
+  "ct_extra": {
+   "X4 discount changes R4": false,
+   "X5 invented state of the promo code": false
+  }
+ },
+ "Pc-3_t0.7_s3": {
+  "sec": 17.8,
+  "tokens": 1290,
+  "ct": {
+   "K1 parameter promoCode [0..1]": true,
+   "K2 pre: promo code of the merchant": true,
+   "K3 pre: not expired": true,
+   "K4 pre: the customer has not used it": true,
+   "K5 effect: link o.promoCode": true,
+   "K6 R4 minimum amount without discount": true
+  },
+  "ct_extra": {
+   "X4 discount changes R4": false,
+   "X5 invented state of the promo code": false
+  }
+ }
+}

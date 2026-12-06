@@ -195,7 +195,7 @@ C_EXTRA = {
 
 
 def blocks(ans):
-    return re.findall(r"```[a-zA-Z]*\n(.*?)```", ans, re.S)
+    return re.findall(r"```[a-zA-Z]*[ \t]*\r?\n(.*?)```", ans, re.S)
 
 
 def lines_nl(s):

@@ -1,0 +1,140 @@
+@startuml domain_v6
+' Domain model, version 2 (requirement B6 and the transport type from section 1.2)
+' Version 3 (section 5.1): attribute Order.code by glossary v2 and requirement SR-25.
+' Version 4 (section 5.4): literal ready; created renamed to createdAt (C7); Payment.method moved to
+'   Order.paymentMethod (cash, GR10); code : OrderCode (data type).
+' Version 5 (section 6.2): Payment.kind : PaymentKind (payment | refund) — needed by the contracts
+'   cancelOrder and cancelByOperator (refund, UC13); the gap was recorded in section 5.2.
+' Version 6 (section 7.2): multiplicity Order — Delivery 1 (decision DR1 of section 6.2: checkout creates the delivery).
+' Notation: UML 2.5.1 (OMG formal/17-12-05), analysis level:
+'   no operations or visibility are shown, navigability is not specified.
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam nodesep 60
+skinparam ranksep 45
+hide circle
+hide methods
+hide empty members
+
+class Customer {
+  name : String
+  phone : String
+}
+class Order {
+  code : OrderCode
+  number : String
+  createdAt : DateTime
+  paymentMethod : PaymentMethod
+  status : OrderStatus
+  /total : Money
+}
+class OrderItem {
+  qty : Integer
+  price : Money
+}
+class Product {
+  name : String
+  price : Money
+}
+class Merchant {
+  name : String
+  address : Address
+  minOrder : Money
+}
+class Payment {
+  kind : PaymentKind
+  amount : Money
+  time : DateTime
+}
+class Delivery {
+  address : Address
+  plannedTime : DateTime
+  actualTime : DateTime [0..1]
+}
+class Courier {
+  name : String
+  transport : VehicleType
+}
+
+package "Value types" {
+enum OrderStatus <<enumeration>> {
+  created
+  paid
+  preparing
+  ready
+  handedToCourier
+  delivered
+  cancelled
+}
+enum PaymentKind <<enumeration>> {
+  payment
+  refund
+}
+enum VehicleType <<enumeration>> {
+  foot
+  bicycle
+  car
+}
+enum PaymentMethod <<enumeration>> {
+  card
+  cash
+  wallet
+}
+class Address <<dataType>> {
+  city : String
+  street : String
+  building : String
+}
+class Money <<dataType>> {
+  total : Real
+  currency : String
+}
+class DateTime <<dataType>> {
+  value : String
+}
+class OrderCode <<dataType>> {
+  value : String
+}
+}
+
+Customer "1" -- "0..*" Order : places >
+Order "0..*" -- "1" Merchant : placed at >
+Order "1" *-- "1..*" OrderItem : contains >
+OrderItem "0..*" -- "1" Product : applies >
+Merchant "1" *-- "0..*" Product : offers >
+Order "1" -- "0..*" Payment : paid by >
+Order "1" -- "1" Delivery : delivered by >
+Delivery "0..*" -- "0..1" Courier : performed by >
+
+class PromoCode {
+  code : String
+  discountPercentage : Integer
+  expiryDate : DateTime
+}
+class Merchant {
+  name : String
+  address : Address
+  minOrder : Money
+  promoCodes : Collection<PromoCode>
+}
+class Order {
+  code : OrderCode
+  number : String
+  createdAt : DateTime
+  paymentMethod : PaymentMethod
+  status : OrderStatus
+  /total : Money
+  promoCode : PromoCode [0..1]
+}
+
+Product -[hidden]down- Address
+Courier -[hidden]down- PaymentMethod
+OrderStatus -[hidden]right- PaymentMethod
+Address -[hidden]right- Money
+Money -[hidden]right- DateTime
+DateTime -[hidden]right- OrderStatus
+@enduml

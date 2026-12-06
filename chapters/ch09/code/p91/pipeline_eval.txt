@@ -1,0 +1,54 @@
+=== O_t0.0_s1  (24.6 s, 1171 prompt tokens)
+  model: 5/6  M1 class PromoCode; M2 code; M3 percent Integer; M4 expiry date; M5 Merchant 1 - 0..* PromoCode
+  model_extra: 1/3  X2 reference or key attribute
+  ocl: 1/5  PC1 percent 1..50
+  ct: 5/6  K1 parameter promoCode [0..1]; K2 pre: promo code of the merchant; K3 pre: not expired; K5 effect: link o.promoCode; K6 R4 minimum amount without discount
+  ct_extra: 0/2  
+  A1-A5: 0 violations  []
+  OCL: invariants 5, parsed 3, errors ['uniqueCode: unexpected element ")"', 'promoCodeNotExpired: "else" expected, got "("']
+=== O_t0.7_s2  (26.6 s, 1171 prompt tokens)
+  model: 5/6  M1 class PromoCode; M2 code; M3 percent Integer; M4 expiry date; M5 Merchant 1 - 0..* PromoCode
+  model_extra: 1/3  X2 reference or key attribute
+  ocl: 2/5  PC1 percent 1..50; PC5 once per customer
+  ct: 4/6  K1 parameter promoCode [0..1]; K3 pre: not expired; K5 effect: link o.promoCode; K6 R4 minimum amount without discount
+  ct_extra: 0/2  
+  A1-A5: 0 violations  []
+  OCL: invariants 5, parsed 1, errors ['uniqueCode: unexpected element ")"', 'promoCodeNotExpired: extra text after the expression: "("', 'promoCodeUsedOncePerCustomer: extra text after the expression: "("']
+=== O_t0.7_s3  (24.9 s, 1171 prompt tokens)
+  model: 5/6  M1 class PromoCode; M2 code; M3 percent Integer; M4 expiry date; M5 Merchant 1 - 0..* PromoCode
+  model_extra: 1/3  X2 reference or key attribute
+  ocl: 2/5  PC1 percent 1..50; PC5 once per customer
+  ct: 5/6  K1 parameter promoCode [0..1]; K2 pre: promo code of the merchant; K3 pre: not expired; K5 effect: link o.promoCode; K6 R4 minimum amount without discount
+  ct_extra: 0/2  
+  A1-A5: 0 violations  []
+  OCL: invariants 4, parsed 3, errors ['PromoCodeNotExpired: ")" expected, got "("']
+=== Pc-1_t0.0_s1  (9.1 s, 662 prompt tokens)
+  model: 4/6  M1 class PromoCode; M2 code; M3 percent Integer; M4 expiry date
+  model_extra: 0/3  
+  A1-A5: 0 violations  []
+=== Pc-1_t0.7_s2  (4.9 s, 662 prompt tokens)
+  model: 4/6  M1 class PromoCode; M2 code; M3 percent Integer; M4 expiry date
+  model_extra: 0/3  
+  A1-A5: 0 violations  []
+=== Pc-1_t0.7_s3  (4.6 s, 662 prompt tokens)
+  model: 4/6  M1 class PromoCode; M2 code; M3 percent Integer; M4 expiry date
+  model_extra: 1/3  X2 reference or key attribute
+  A1-A5: 0 violations  []
+=== Pc-2_t0.0_s1  (9.2 s, 714 prompt tokens)
+  ocl: 1/5  PC1 percent 1..50
+  OCL: invariants 8, parsed 8, errors []
+=== Pc-2_t0.7_s2  (7.8 s, 714 prompt tokens)
+  ocl: 1/5  PC1 percent 1..50
+  OCL: invariants 6, parsed 5, errors ['discountAppliedAfterMinOrderCheck: "in" expected in a let expression']
+=== Pc-2_t0.7_s3  (8.3 s, 714 prompt tokens)
+  ocl: 2/5  PC1 percent 1..50; PC5 once per customer
+  OCL: invariants 7, parsed 7, errors []
+=== Pc-3_t0.0_s1  (17.7 s, 1290 prompt tokens)
+  ct: 6/6  K1 parameter promoCode [0..1]; K2 pre: promo code of the merchant; K3 pre: not expired; K4 pre: the customer has not used it; K5 effect: link o.promoCode; K6 R4 minimum amount without discount
+  ct_extra: 0/2  
+=== Pc-3_t0.7_s2  (22.0 s, 1290 prompt tokens)
+  ct: 6/6  K1 parameter promoCode [0..1]; K2 pre: promo code of the merchant; K3 pre: not expired; K4 pre: the customer has not used it; K5 effect: link o.promoCode; K6 R4 minimum amount without discount
+  ct_extra: 0/2  
+=== Pc-3_t0.7_s3  (17.8 s, 1290 prompt tokens)
+  ct: 6/6  K1 parameter promoCode [0..1]; K2 pre: promo code of the merchant; K3 pre: not expired; K4 pre: the customer has not used it; K5 effect: link o.promoCode; K6 R4 minimum amount without discount
+  ct_extra: 0/2  
