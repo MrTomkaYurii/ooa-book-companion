@@ -1,9 +1,0 @@
-Model: domain_v3.puml; classes 8, attributes 22, associations 8; sentences in the texts 403
-G1 classes unsupported by the texts:
-G2 attributes unsupported by the texts:
-G3 classes occurring twice or more in one sentence, without an association:
-   [?  ] Клієнт — Курʼєр: shared sentences 12
-   [?  ] Курʼєр — Продавець: shared sentences 11
-   [?  ] Клієнт — Товар: shared sentences 8
-   indirect links (not findings): Замовлення — Курʼєр (via Доставка); Клієнт — Продавець (via Замовлення); Замовлення — Товар (via ПозиціяЗамовлення, Продавець); Клієнт — Платіж (via Замовлення); Доставка — Клієнт (via Замовлення); Платіж — Продавець (via Замовлення); Доставка — Продавець (via Замовлення); ПозиціяЗамовлення — Продавець (via Замовлення, Товар)
-Summary: G1 — 0, G2 — 0, G3 — 3

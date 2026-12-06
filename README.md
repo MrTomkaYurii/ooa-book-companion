@@ -16,8 +16,6 @@ The running case is a food ordering and delivery platform. Its domain model evol
 
 On `main` the identifiers, code comments, tool output and the files the tools read are in English and follow the listings of the English edition of the book. The `uk` branch keeps the Ukrainian versions.
 
-**What stays Ukrainian on `main`.** Experiments with a language model and exercises that analyse Ukrainian text keep their Ukrainian inputs, so that the recorded runs (`runs/` folders) are scored as in the book: the runs themselves, the reference models and the checker variants used to score them (files and folders marked `uk`, such as `frozen-uk/`). Where this applies, the solution says **FOR UKRAINIAN TEXT**.
-
 ## Layout
 
 ```

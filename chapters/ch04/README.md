@@ -24,4 +24,4 @@ Other files (`.puml`, `.ocl`, `.uml`, `.json`, `.csv`, `*_output.txt`) are the c
 
 ## Rule-based derivation
 
-`tools/req2model.py` holds the language rules for English text; `tools/req2model_uk.py` holds the rules for Ukrainian text.
+`tools/req2model.py` holds the language rules for English text.

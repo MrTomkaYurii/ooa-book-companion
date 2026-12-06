@@ -4,8 +4,7 @@ reference models (section 4.4).
   python tools/req2model.py <input: I1|I2|I3> <requirements.json> <uc_specs.md> <stories.feature>
                             <domain.puml> <machine.puml> <use case diagram.puml>... [--json out] [--details]
 
-The language rules (stop words, verb and adjective endings, trigger words) are for ENGLISH text; the rules for
-Ukrainian text are in req2model_uk.py.
+The language rules (stop words, verb and adjective endings, trigger words) are for ENGLISH text.
 
 Inputs: I1 — texts of stakeholder and system requirements; I2 — I1 + steps of use case specifications;
 I3 — I2 + user stories. Heuristics (after R. Abbott and Visual Narrator, without a morphological analyser):
