@@ -1,0 +1,11 @@
+class OrderController «control»
+operation placeOrder
+  System -> OrderController : placeOrder(customer, merchant, items, address, paymentMethod) [create Order; set Order.number, Order.code, Order.createdAt, Order.paymentMethod, Order.status; link Order.customer, Order.merchant; create OrderItem; set OrderItem.qty, OrderItem.price; link OrderItem.product, Order.items; create Delivery; set Delivery.address, Delivery.plannedTime; link Order.delivery]
+
+class OrderController «control»
+operation cancelByOperator
+  System -> OrderController : cancelByOperator(order, reason) [set Order.status; create Payment; set Payment.kind, Payment.amount, Payment.time; link Order.payments; unlink Delivery.courier]
+
+class DeliveryController «control»
+operation confirmDelivery
+  System -> DeliveryController : confirmDelivery(order, code) [set Delivery.actualTime; create Payment; set Payment.kind, Payment.amount, Payment.time; link Order.payments; set Order.status]

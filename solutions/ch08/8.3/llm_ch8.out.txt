@@ -1,0 +1,59 @@
+===== 8.1-5. Design of three operations by an LLM (condition "contracts", no GRASP rules)
+[llm] design3-t0.0-s1: 288 tokens, 15.9 s
+   t=0.0, s=1: op 3/3, unrec 0 | K1 27 R1 2 C1 5 E1 27 V1 0 | total 61 | responsibilities 31/33, controllers 2 (their share 83.9 %), setters 0.0 %
+      [C1] placeOrder: System creates Order but neither contains nor records it
+      [K1] placeOrder: controller OrderController performs "set Order.number" itself
+      [E1] placeOrder: "set Order.number" is performed by OrderController, not by the owner of the Order data
+      [K1] placeOrder: controller OrderController performs "set Order.code" itself
+      [E1] placeOrder: "set Order.code" is performed by OrderController, not by the owner of the Order data
+      [K1] placeOrder: controller OrderController performs "set Order.createdAt" itself
+[llm] design3-t0.7-s2: 210 tokens, 8.5 s
+   t=0.7, s=2: op 3/3, unrec 0 | K1 26 R1 2 C1 5 E1 26 V1 0 | total 59 | responsibilities 31/33, controllers 2 (their share 83.9 %), setters 0.0 %
+      [C1] placeOrder: System creates Order but neither contains nor records it
+      [K1] placeOrder: controller OrderController performs "set Order.number" itself
+      [E1] placeOrder: "set Order.number" is performed by OrderController, not by the owner of the Order data
+      [K1] placeOrder: controller OrderController performs "set Order.code" itself
+      [E1] placeOrder: "set Order.code" is performed by OrderController, not by the owner of the Order data
+      [K1] placeOrder: controller OrderController performs "set Order.createdAt" itself
+[llm] design3-t0.7-s3: 202 tokens, 8.3 s
+   t=0.7, s=3: op 2/3, unrec 0 | K1 20 R1 1 C1 4 E1 20 V1 0 | total 45 | responsibilities 24/33, controllers 2 (their share 83.3 %), setters 0.0 %
+      [C1] placeOrder: System creates Order but neither contains nor records it
+      [K1] placeOrder: controller OrderController performs "set Order.number" itself
+      [E1] placeOrder: "set Order.number" is performed by OrderController, not by the owner of the Order data
+      [K1] placeOrder: controller OrderController performs "set Order.code" itself
+      [E1] placeOrder: "set Order.code" is performed by OrderController, not by the owner of the Order data
+      [K1] placeOrder: controller OrderController performs "set Order.createdAt" itself
+===== 8.3-2. A sample of three operations from v2 instead of the GRASP rules
+[llm] sample-t0.0-s1: 988 tokens, 34.4 s
+   t=0.0, s=1 (stop), all 13:  op 13/13, unrec 0 | K1 0 R1 2 C1 1 E1 8 V1 0 | total 11 | responsibilities 49/51, controllers 5 (their share 2.0 %), setters 0.0 %
+      only the 10 operations WITHOUT a sample: op 10/10, unrec 0 | K1 0 R1 2 C1 1 E1 8 V1 0 | total 11 | responsibilities 16/18, controllers 4 (their share 6.2 %), setters 0.0 %
+[llm] sample-t0.7-s2: 971 tokens, 33.3 s
+   t=0.7, s=2 (stop), all 13:  op 13/13, unrec 0 | K1 0 R1 1 C1 1 E1 4 V1 2 | total 8 | responsibilities 50/51, controllers 5 (their share 2.0 %), setters 0.0 %
+      only the 10 operations WITHOUT a sample: op 10/10, unrec 0 | K1 0 R1 1 C1 1 E1 4 V1 2 | total 8 | responsibilities 17/18, controllers 4 (their share 5.9 %), setters 0.0 %
+[llm] sample-t0.7-s3: 1060 tokens, 36.3 s
+   t=0.7, s=3 (stop), all 13:  op 13/13, unrec 0 | K1 0 R1 2 C1 0 E1 16 V1 0 | total 18 | responsibilities 49/51, controllers 5 (their share 0.0 %), setters 0.0 %
+      only the 10 operations WITHOUT a sample: op 10/10, unrec 0 | K1 0 R1 1 C1 0 E1 16 V1 0 | total 17 | responsibilities 17/18, controllers 4 (their share 0.0 %), setters 0.0 %
+   for comparison - the runs of condition C of 8.3 on the same 10 operations:
+      C t=0.0, s=1: op 10/10, unrec 0 | K1 10 R1 1 C1 4 E1 9 V1 1 | total 25 | responsibilities 17/18, controllers 5 (their share 5.9 %), setters 38.5 %
+      C t=0.7, s=2: op 10/10, unrec 0 | K1 18 R1 3 C1 2 E1 17 V1 0 | total 40 | responsibilities 15/18, controllers 5 (their share 86.7 %), setters 0.0 %
+      C t=0.7, s=3: op 10/10, unrec 0 | K1 10 R1 1 C1 4 E1 7 V1 1 | total 23 | responsibilities 17/18, controllers 5 (their share 41.2 %), setters 41.7 %
+===== 8.3-3. Repair by diagnosis instead of the list of violations (condition D)
+[llm] diag-t0.0-s1: 1627 tokens, 64.5 s
+   t=0.0, s=1: first answer (common):  op 13/13, unrec 0 | K1 21 R1 3 C1 14 E1 21 V1 3 | total 62 | responsibilities 48/51, controllers 7 (their share 43.8 %), setters 56.9 %
+      after DIAGNOSIS (stop):      op 13/13, unrec 0 | K1 22 R1 5 C1 8 E1 22 V1 0 | total 57 | responsibilities 46/51, controllers 7 (their share 41.3 %), setters 52.7 %
+      section 8.3: after the LIST of violations:  op 13/13, unrec 0 | K1 14 R1 3 C1 15 E1 14 V1 3 | total 49 | responsibilities 48/51, controllers 7 (their share 27.1 %), setters 57.7 %
+[llm] diag-t0.7-s2: 841 tokens, 30.9 s
+   t=0.7, s=2: first answer (common):  op 13/13, unrec 0 | K1 44 R1 17 C1 7 E1 44 V1 0 | total 112 | responsibilities 34/51, controllers 5 (their share 79.4 %), setters 0.0 %
+      after DIAGNOSIS (stop):      op 13/13, unrec 0 | K1 30 R1 3 C1 11 E1 46 V1 4 | total 94 | responsibilities 48/51, controllers 5 (their share 60.4 %), setters 0.0 %
+      section 8.3: after the LIST of violations:  op 13/13, unrec 0 | K1 25 R1 4 C1 15 E1 29 V1 4 | total 77 | responsibilities 47/51, controllers 5 (their share 38.3 %), setters 78.3 %
+[llm] diag-t0.7-s3: 1094 tokens, 40.6 s
+   t=0.7, s=3: first answer (common):  op 13/13, unrec 0 | K1 42 R1 6 C1 7 E1 42 V1 0 | total 97 | responsibilities 45/51, controllers 4 (their share 84.4 %), setters 0.0 %
+      after DIAGNOSIS (stop):      op 13/13, unrec 6 | K1 27 R1 6 C1 12 E1 41 V1 3 | total 89 | responsibilities 45/51, controllers 4 (their share 57.8 %), setters 7.1 %
+      section 8.3: after the LIST of violations:  op 13/13, unrec 0 | K1 29 R1 6 C1 12 E1 29 V1 4 | total 80 | responsibilities 45/51, controllers 4 (their share 62.2 %), setters 75.7 %
+===== 8.3-4. The "State" refactoring as a patch
+[llm] patch-t0.0-s1: 2756 tokens, 145.9 s
+   t=0.0, s=1 (2756 tokens, stop): @@ hunks 11, added 210, removed 0
+      the patch DOES NOT APPLY: error: patch failed: delivery.py:13
+[llm] patch-t0.7-s2: 2350 tokens, 118.2 s
+   t=0.7, s=2 (2350 tokens, stop): @@ hunks 7, added 180, removed 0
+      the patch DOES NOT APPLY: error: patch failed: delivery.py:15

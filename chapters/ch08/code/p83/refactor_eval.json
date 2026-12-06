@@ -1,0 +1,157 @@
+[
+ {
+  "run": "original (8.2)",
+  "lines": 405,
+  "compiles": true,
+  "7.3 tests failed": 0,
+  "kinds of failed": [],
+  "D1-D7 failed": [],
+  "mutants": 172,
+  "score D, %": 97.7,
+  "score A, %": 77.9,
+  "consistency": [
+   [
+    "M↔C",
+    "29",
+    "3"
+   ],
+   [
+    "D↔C",
+    "40",
+    "3"
+   ],
+   [
+    "S↔C",
+    "69",
+    "0"
+   ]
+  ],
+  "classes": 24
+ },
+ {
+  "run": "R-t0.0-s1",
+  "lines": 405,
+  "compiles": true,
+  "7.3 tests failed": 0,
+  "kinds of failed": [],
+  "D1-D7 failed": [],
+  "mutants": 172,
+  "score D, %": 97.7,
+  "score A, %": 77.9,
+  "consistency": [
+   [
+    "M↔C",
+    "29",
+    "3"
+   ],
+   [
+    "D↔C",
+    "40",
+    "3"
+   ],
+   [
+    "S↔C",
+    "69",
+    "0"
+   ]
+  ],
+  "classes": 24
+ },
+ {
+  "run": "R-t0.7-s2",
+  "lines": 405,
+  "compiles": true,
+  "7.3 tests failed": 0,
+  "kinds of failed": [],
+  "D1-D7 failed": [],
+  "mutants": 172,
+  "score D, %": 97.7,
+  "score A, %": 77.9,
+  "consistency": [
+   [
+    "M↔C",
+    "29",
+    "3"
+   ],
+   [
+    "D↔C",
+    "40",
+    "3"
+   ],
+   [
+    "S↔C",
+    "69",
+    "0"
+   ]
+  ],
+  "classes": 24
+ },
+ {
+  "run": "S-t0.0-s1",
+  "lines": 474,
+  "compiles": true,
+  "7.3 tests failed": 71,
+  "kinds of failed": [
+   "refusal",
+   "transition"
+  ],
+  "D1-D7 failed": [
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "d5",
+   "d6",
+   "d7"
+  ],
+  "consistency": [
+   [
+    "M↔C",
+    "29",
+    "3"
+   ],
+   [
+    "D↔C",
+    "40",
+    "3"
+   ],
+   [
+    "S↔C",
+    "69",
+    "0"
+   ]
+  ],
+  "classes": 32
+ },
+ {
+  "run": "S-t0.7-s2",
+  "lines": 484,
+  "compiles": true,
+  "7.3 tests failed": 20,
+  "kinds of failed": [
+   "refusal",
+   "transition"
+  ],
+  "D1-D7 failed": [
+   "d4"
+  ],
+  "consistency": [
+   [
+    "M↔C",
+    "29",
+    "3"
+   ],
+   [
+    "D↔C",
+    "40",
+    "3"
+   ],
+   [
+    "S↔C",
+    "69",
+    "0"
+   ]
+  ],
+  "classes": 32
+ }
+]

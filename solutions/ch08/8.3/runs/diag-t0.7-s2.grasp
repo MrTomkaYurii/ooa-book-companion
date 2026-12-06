@@ -1,0 +1,68 @@
+class OrderController «control»
+operation placeOrder
+  System -> OrderController : placeOrder(customer, merchant, items, address, paymentMethod) [create Order]
+  OrderController -> Order : create(order) [set Order.number, Order.code, Order.createdAt, Order.paymentMethod, Order.status; link Order.customer, Order.merchant]
+  OrderController -> Order : addItems(items) [create OrderItem; set OrderItem.qty, OrderItem.price; link OrderItem.product; link Order.items]
+  OrderController -> Order : createDelivery(address) [create Delivery; set Delivery.address, Delivery.plannedTime; link Order.delivery]
+
+class PaymentController «control»
+operation payOrder
+  System -> PaymentController : payOrder(order) [set Order.status]
+  PaymentController -> Order : prepareForPayment() [set Order.status]
+
+class PaymentController «control»
+operation paymentConfirmed
+  System -> PaymentController : paymentConfirmed(order, amount) [create Payment; set Payment.kind, Payment.amount, Payment.time; link Order.payments; set Order.status]
+  PaymentController -> Order : completePayment() [create Payment; set Payment.kind, Payment.amount, Payment.time; link Order.payments; set Order.status]
+
+class PaymentController «control»
+operation paymentDeclined
+  System -> PaymentController : paymentDeclined(order, reason) [set Order.status]
+  PaymentController -> Order : cancelPayment() [set Order.status]
+
+class Timer «control»
+operation cancelUnpaid
+  System -> Timer : cancelUnpaid(order) [set Order.status]
+  Timer -> Order : cancelUnpaid() [set Order.status]
+
+class OrderController «control»
+operation acceptOrder
+  System -> OrderController : acceptOrder(order) [set Order.status]
+  OrderController -> Order : accept() [set Order.status]
+
+class OrderController «control»
+operation acceptAssignment
+  System -> OrderController : acceptAssignment(order, courier) [link Delivery.courier]
+  OrderController -> Delivery : assignCourier(courier) [link Delivery.courier]
+
+class OrderController «control»
+operation rejectAssignment
+  System -> OrderController : rejectAssignment(order, courier) [link Delivery.courier]
+  OrderController -> Delivery : rejectAssignment() [unlink Delivery.courier]
+
+class OrderController «control»
+operation markReady
+  System -> OrderController : markReady(order) [set Order.status]
+  OrderController -> Order : markReady() [set Order.status]
+
+class CourierController «control»
+operation pickUpOrder
+  System -> CourierController : pickUpOrder(order, courier, code) [set Order.status]
+  CourierController -> Order : confirmPickUp(code) [set Order.status]
+
+class CourierController «control»
+operation confirmDelivery
+  System -> CourierController : confirmDelivery(order, code) [set Delivery.actualTime; create Payment; set Payment.kind, Payment.amount, Payment.time; link Order.payments; set Order.status]
+  CourierController -> Delivery : completeDelivery() [set Delivery.actualTime]
+  CourierController -> Order : completeDelivery() [create Payment; set Payment.kind, Payment.amount, Payment.time; link Order.payments; set Order.status]
+
+class OrderController «control»
+operation cancelOrder
+  System -> OrderController : cancelOrder(order) [create Payment; set Payment.kind, Payment.amount, Payment.time; link Order.payments; set Order.status]
+  OrderController -> Order : cancelOrder() [create Payment; set Payment.kind, Payment.amount, Payment.time; link Order.payments; set Order.status]
+
+class SupportController «control»
+operation cancelByOperator
+  System -> SupportController : cancelByOperator(order, reason) [create Payment; set Payment.kind, Payment.amount, Payment.time; link Order.payments; unlink Delivery.courier; set Order.status]
+  SupportController -> Order : cancelByOperator() [create Payment; set Payment.kind, Payment.amount, Payment.time; link Order.payments; set Order.status]
+  SupportController -> Delivery : cancelByOperator() [unlink Delivery.courier]

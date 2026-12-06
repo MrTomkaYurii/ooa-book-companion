@@ -1,0 +1,127 @@
+class OrderController «control»
+operation placeOrder
+  System -> OrderController : placeOrder(customer, merchant, items, address, paymentMethod) [create Order; link Order.customer, Order.merchant; create Delivery; link Order.delivery]
+  OrderController -> Order : create() [create Order]
+  OrderController -> Order : set number := newNumber() [set Order.number]
+  OrderController -> Order : set code := newCode() [set Order.code]
+  OrderController -> Order : set createdAt := now() [set Order.createdAt]
+  OrderController -> Order : set paymentMethod := paymentMethod [set Order.paymentMethod]
+  OrderController -> Order : set status := created [set Order.status]
+  OrderController -> Order : link customer := customer [link Order.customer]
+  OrderController -> Order : link merchant := merchant [link Order.merchant]
+  OrderController -> Order : create items [create OrderItem]
+  OrderController -> OrderItem : create() [create OrderItem]
+  OrderController -> OrderItem : set qty := e.qty [set OrderItem.qty]
+  OrderController -> OrderItem : set price := e.product.price [set OrderItem.price]
+  OrderController -> OrderItem : link product := e.product [link OrderItem.product]
+  OrderController -> Order : link items += i [link Order.items]
+  OrderController -> Order : create delivery [create Delivery]
+  OrderController -> Delivery : set address := address [set Delivery.address]
+  OrderController -> Delivery : set plannedTime := inMinutes(45) [set Delivery.plannedTime]
+  OrderController -> Order : link delivery := d [link Order.delivery]
+  OrderController -> Order : result := o [return Order]
+
+class PaymentController «control»
+operation payOrder
+  System -> PaymentController : payOrder(order) [check preconditions]
+  PaymentController -> Order : check status = created [know Order.status]
+  PaymentController -> Order : check paymentMethod <> cash [know Order.paymentMethod]
+
+class PaymentController «control»
+operation paymentConfirmed
+  System -> PaymentController : paymentConfirmed(order, amount) [create Payment; set status to paid]
+  PaymentController -> Order : check status = created [know Order.status]
+  PaymentController -> Order : check paymentMethod <> cash [know Order.paymentMethod]
+  PaymentController -> Order : check amount = totalValue [know Order.totalValue]
+  PaymentController -> Payment : create() [create Payment]
+  PaymentController -> Payment : set kind := payment [set Payment.kind]
+  PaymentController -> Payment : set amount := money(amount, currency) [set Payment.amount]
+  PaymentController -> Payment : set time := now() [set Payment.time]
+  PaymentController -> Order : link payments += p [link Order.payments]
+  PaymentController -> Order : set status := paid [set Order.status]
+
+class PaymentController «control»
+operation paymentDeclined
+  System -> PaymentController : paymentDeclined(order, reason) [set status to cancelled]
+  PaymentController -> Order : check status = created [know Order.status]
+  PaymentController -> Order : check reason.size() > 0 [know reason]
+
+class TimerController «control»
+operation cancelUnpaid
+  System -> TimerController : cancelUnpaid(order) [set status to cancelled]
+  TimerController -> Order : check status = created [know Order.status]
+  TimerController -> Order : check paymentMethod <> cash [know Order.paymentMethod]
+  TimerController -> Order : set status := cancelled [set Order.status]
+
+class MerchantController «control»
+operation acceptOrder
+  System -> MerchantController : acceptOrder(order) [set status to preparing]
+  MerchantController -> Order : check status = created or (status = paid and paymentMethod = cash) [know Order.status, Order.paymentMethod]
+  MerchantController -> Order : set status := preparing [set Order.status]
+
+class CourierController «control»
+operation acceptAssignment
+  System -> CourierController : acceptAssignment(order, courier) [link courier to delivery]
+  CourierController -> Order : check status = preparing [know Order.status]
+  CourierController -> Order : check delivery.courier = null [know Order.delivery.courier]
+  CourierController -> Courier : check deliveries->forAll(d | d.actualTime <> null) [know Courier.deliveries]
+  CourierController -> Delivery : link courier := courier [link Delivery.courier]
+
+class CourierController «control»
+operation rejectAssignment
+  System -> CourierController : rejectAssignment(order, courier) [check preconditions]
+  CourierController -> Order : check status = preparing [know Order.status]
+  CourierController -> Order : check delivery.courier = null [know Order.delivery.courier]
+  CourierController -> Courier : check known courier [know Courier.allInstances()]
+
+class MerchantController «control»
+operation markReady
+  System -> MerchantController : markReady(order) [set status to ready]
+  MerchantController -> Order : check status = preparing [know Order.status]
+  MerchantController -> Order : check delivery.courier <> null [know Order.delivery.courier]
+  MerchantController -> Order : set status := ready [set Order.status]
+
+class CourierController «control»
+operation pickUpOrder
+  System -> CourierController : pickUpOrder(order, courier, code) [set status to handedToCourier]
+  CourierController -> Order : check status = ready [know Order.status]
+  CourierController -> Order : check delivery.courier = courier [know Order.delivery.courier]
+  CourierController -> Order : check code.value = code [know Order.code.value]
+  CourierController -> Order : set status := handedToCourier [set Order.status]
+
+class CourierController «control»
+operation confirmDelivery
+  System -> CourierController : confirmDelivery(order, code) [set actualTime and status to delivered]
+  CourierController -> Order : check status = handedToCourier [know Order.status]
+  CourierController -> Order : check code.value = code [know Order.code.value]
+  CourierController -> Delivery : set actualTime := now() [set Delivery.actualTime]
+  CourierController -> Order : create payment if cash [create Payment]
+  CourierController -> Payment : set kind := payment [set Payment.kind]
+  CourierController -> Payment : set amount := money(totalValue, currency) [set Payment.amount]
+  CourierController -> Payment : set time := now() [set Payment.time]
+  CourierController -> Order : link payments += p [link Order.payments]
+  CourierController -> Order : set status := delivered [set Order.status]
+
+class CustomerController «control»
+operation cancelOrder
+  System -> CustomerController : cancelOrder(order) [set status to cancelled; create refund if paid]
+  CustomerController -> Order : check status = created or paid [know Order.status]
+  CustomerController -> Order : if status = paid: create refund [create Payment]
+  CustomerController -> Payment : set kind := refund [set Payment.kind]
+  CustomerController -> Payment : set amount := money(totalValue, currency) [set Payment.amount]
+  CustomerController -> Payment : set time := now() [set Payment.time]
+  CustomerController -> Order : link payments += p [link Order.payments]
+  CustomerController -> Order : set status := cancelled [set Order.status]
+
+class SupportController «control»
+operation cancelByOperator
+  System -> SupportController : cancelByOperator(order, reason) [set status to cancelled; create refund if needed]
+  SupportController -> Order : check status = preparing or ready [know Order.status]
+  SupportController -> Order : check reason.size() > 0 [know reason]
+  SupportController -> Order : if payments->notEmpty(): create refund [create Payment]
+  SupportController -> Payment : set kind := refund [set Payment.kind]
+  SupportController -> Payment : set amount := money(totalValue, currency) [set Payment.amount]
+  SupportController -> Payment : set time := now() [set Payment.time]
+  SupportController -> Order : link payments += p [link Order.payments]
+  SupportController -> Delivery : unlink courier [unlink Delivery.courier]
+  SupportController -> Order : set status := cancelled [set Order.status]

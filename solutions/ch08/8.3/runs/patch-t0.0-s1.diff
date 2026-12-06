@@ -1,0 +1,285 @@
+--- a/delivery.py
++++ b/delivery.py
+@@ -13,6 +13,13 @@
+ from enum import Enum
+ 
+ import checks
++
++
++class State:
++    def transition(self, order, new_state):
++        raise NotImplementedError("Transition method must be implemented in subclasses")
++
++
+ class Status(Enum):
+     created = "created"
+     paid = "paid"
+@@ -113,6 +120,7 @@
+     def __init__(self, customer, merchant, method, clock, generator):
+         self.customer = customer
+         self.merchant = merchant
++        self._state = CreatedState()
+         self.payment_method = method
+         self.status = Status.created
+         self.clock = clock
+@@ -133,6 +141,7 @@
+         self.items = []
+         self.payments = []
+         self.delivery = None
++        self._state = self._state.transition(self, Status.created)
+ 
+     # --- knowing
+     def total_value(self):
+@@ -213,6 +222,7 @@
+         self.status = Status.paid
+ 
+     def check_awaiting_payment(self, reason):
++        self._state.check_awaiting_payment(self, reason)
+         refuse_if([("R1_created", self.status == Status.created), ("R2_reason", len(reason) > 0)])
+ 
+     def cancel_on_timeout(self):
+@@ -220,6 +230,7 @@
+         refuse_if([("R1_created", self.status == Status.created), ("R2_online", self.online())])
+         self.status = Status.cancelled
+ 
++    def _transition(self, new_state):
++        self._state = self._state.transition(self, new_state)
+     def accept(self):
+         refuse_if([("R1_canCook", self.status == Status.paid or
+                       (self.status == Status.created and self.payment_method == PaymentMethod.cash))])
+@@ -230,6 +241,7 @@
+         refuse_if([("R1_preparing", self.status == Status.preparing),
+                      ("R2_notAssigned", self.delivery.courier is None), ("R3_free", courier.free())])
+         self.delivery.assign(courier)
++
+     def check_assignment(self, courier, known):
+         refuse_if([("P0_preparing", self.status == Status.preparing),
+                      ("R1_notAssigned", self.delivery.courier is None), ("R2_knownCourier", courier in known)])
+@@ -240,6 +252,7 @@
+         refuse_if([("R1_preparing", self.status == Status.preparing),
+                      ("R2_courierAssigned", self.delivery.courier is not None)])
+         self.status = Status.ready
++
+     def hand_over(self, courier, code):
+         refuse_if([("R1_ready", self.status == Status.ready), ("R2_ownCourier", self.delivery.courier is courier),
+                      ("R3_code", self.code == code)])
+@@ -250,6 +263,7 @@
+         refuse_if([("R1_handedOver", self.status == Status.handedToCourier), ("R2_code", self.code == code)])
+         self.delivery.complete(self.clock.now())
+         if self.payment_method == PaymentMethod.cash:
++            self._transition(Status.paid)
+             self._add_payment(Kind.payment)
+         self.status = Status.delivered
+ 
+@@ -258,6 +272,7 @@
+         refuse_if([("R1_customerMayCancel", self.status in (Status.created, Status.paid))])
+         if self.status == Status.paid:
+             self._add_payment(Kind.refund)
++        self._transition(Status.cancelled)
+         self.status = Status.cancelled
+ 
+     def cancel_by_operator(self, reason):
+@@ -266,6 +281,7 @@
+         refuse_if([("R1_preparingOrReady", self.status in (Status.preparing, Status.ready)),
+                      ("R2_reason", len(reason) > 0)])
+         if self.payments:
++            self._transition(Status.cancelled)
+             self._add_payment(Kind.refund)
+         self.delivery.release_courier()
+         self.status = Status.cancelled
+@@ -275,4 +291,132 @@
+         self.order.append(o)
+         return o
++
++
++class CreatedState(State):
++    def transition(self, order, new_state):
++        if new_state == Status.paid:
++            return PaidState()
++        elif new_state == Status.cancelled:
++            return CancelledState()
++        else:
++            raise OperationRefused([f"Invalid transition from {Status.created} to {new_state}"])
++
++    def check_awaiting_payment(self, order, reason):
++        refuse_if([("R1_created", order.status == Status.created), ("R2_reason", len(reason) > 0)])
++
++
++class PaidState(State):
++    def transition(self, order, new_state):
++        if new_state == Status.preparing:
++            return PreparingState()
++        elif new_state == Status.cancelled:
++            return CancelledState()
++        else:
++            raise OperationRefused([f"Invalid transition from {Status.paid} to {new_state}"])
++
++    def check_awaiting_payment(self, order, reason):
++        refuse_if([("R1_created", order.status == Status.created), ("R2_reason", len(reason) > 0)])
++
++
++class PreparingState(State):
++    def transition(self, order, new_state):
++        if new_state == Status.ready:
++            return ReadyState()
++        elif new_state == Status.cancelled:
++            return CancelledState()
++        else:
++            raise OperationRefused([f"Invalid transition from {Status.preparing} to {new_state}"])
++
++
++class ReadyState(State):
++    def transition(self, order, new_state):
++        if new_state == Status.handedToCourier:
++            return HandedToCourierState()
++        elif new_state == Status.cancelled:
++            return CancelledState()
++        else:
++            raise OperationRefused([f"Invalid transition from {Status.ready} to {new_state}"])
++
++
++class HandedToCourierState(State):
++    def transition(self, order, new_state):
++        if new_state == Status.delivered:
++            return DeliveredState()
++        elif new_state == Status.cancelled:
++            return CancelledState()
++        else:
++            raise OperationRefused([f"Invalid transition from {Status.handedToCourier} to {new_state}"])
++
++
++class DeliveredState(State):
++    def transition(self, order, new_state):
++        if new_state == Status.cancelled:
++            return CancelledState()
++        else:
++            raise OperationRefused([f"Invalid transition from {Status.delivered} to {new_state}"])
++
++
++class CancelledState(State):
++    def transition(self, order, new_state):
++        if new_state == Status.cancelled:
++            return self
++        else:
++            raise OperationRefused([f"Invalid transition from {Status.cancelled} to {new_state}"])
++
++
++class StateMachine:
++    def __init__(self):
++        self.states = {
++            Status.created: CreatedState(),
++            Status.paid: PaidState(),
++            Status.preparing: PreparingState(),
++            Status.ready: ReadyState(),
++            Status.handedToCourier: HandedToCourierState(),
++            Status.delivered: DeliveredState(),
++            Status.cancelled: CancelledState(),
++        }
++
++    def get_state(self, status):
++        return self.states[status]
++
++
++class Order:
++    """Aggregate root: all changes of items, delivery and payments go through its methods (Expert, 8.1)."""
++
++    def __init__(self, customer, merchant, method, clock, generator):
++        self.customer = customer
++        self.merchant = merchant
++        self.payment_method = method
++        self.status = Status.created
++        self.clock = clock
++        self.number = generator.new_number()
++        self.code = generator.new_code()
++        self.created_at = clock.now()
++        self.items = []
++        self.payments = []
++        self.delivery = None
++        self._state_machine = StateMachine()
++        self._state = self._state_machine.get_state(Status.created)
++
++    # --- knowing
++    def total_value(self):
++        return sum(i.subtotal() for i in self.items)
++
++    def currency(self):
++        return self.merchant.min_order.currency
++
++    def online(self):
++        return self.payment_method != PaymentMethod.cash
++
++    # --- construction (called by the creator, Customer)
++    def add_item(self, product, qty):
++        i = OrderItem(product, qty)
++        i.fix_price()
++        self.items.append(i)
++
++    def assign_delivery(self, address):
++        self.delivery = Delivery(address, self.clock.in_minutes(45))
++
++    def _add_payment(self, kind):
++        p = Payment(kind, Money(self.total_value(), self.currency()), self.clock.now())
++        self.payments.append(p)
++        return p
++
++    # --- transitions of the state machine (section 6.3)
++    def check_payable(self):
++        refuse_if([("R1_created", self.status == Status.created), ("R2_online", self.online())])
++
++    def register_payment(self, amount):
++        refuse_if([("R1_created", self.status == Status.created), ("R2_online", self.online()),
++                      ("R3_fullAmount", amount == self.total_value())])
++        self._add_payment(Kind.payment)
++        self._state = self._state.transition(self, Status.paid)
++
++    def check_awaiting_payment(self, reason):
++        self._state.check_awaiting_payment(self, reason)
++
++    def cancel_on_timeout(self):
++        refuse_if([("R1_created", self.status == Status.created), ("R2_online", self.online())])
++        self._state = self._state.transition(self, Status.cancelled)
++
++    def accept(self):
++        refuse_if([("R1_canCook", self.status == Status.paid or
++                       (self.status == Status.created and self.payment_method == PaymentMethod.cash))])
++        self._state = self._state.transition(self, Status.preparing)
++
++    def assign_courier(self, courier):
++        refuse_if([("R1_preparing", self.status == Status.preparing),
++                      ("R2_notAssigned", self.delivery.courier is None), ("R3_free", courier.free())])
++        self.delivery.assign(courier)
++
++    def check_assignment(self, courier, known):
++        refuse_if([("P0_preparing", self.status == Status.preparing),
++                      ("R1_notAssigned", self.delivery.courier is None), ("R2_knownCourier", courier in known)])
++
++    def mark_ready(self):
++        refuse_if([("R1_preparing", self.status == Status.preparing),
++                      ("R2_courierAssigned", self.delivery.courier is not None)])
++        self._state = self._state.transition(self, Status.ready)
++
++    def hand_over(self, courier, code):
++        refuse_if([("R1_ready", self.status == Status.ready), ("R2_ownCourier", self.delivery.courier is courier),
++                      ("R3_code", self.code == code)])
++        self._state = self._state.transition(self, Status.handedToCourier)
++
++    def confirm_delivery(self, code):
++        refuse_if([("R1_handedOver", self.status == Status.handedToCourier), ("R2_code", self.code == code)])
++        self.delivery.complete(self.clock.now())
++        if self.payment_method == PaymentMethod.cash:
++            self._add_payment(Kind.payment)
++        self._state = self._state.transition(self, Status.delivered)
++
++    def cancel(self):
++        refuse_if([("R1_customerMayCancel", self.status in (Status.created, Status.paid))])
++        if self.status == Status.paid:
++            self._add_payment(Kind.refund)
++        self._state = self._state.transition(self, Status.cancelled)
++
++    def cancel_by_operator(self, reason):
++        refuse_if([("R1_preparingOrReady", self.status in (Status.preparing, Status.ready)),
++                      ("R2_reason", len(reason) > 0)])
++        if self.payments:
++            self._add_payment(Kind.refund)
++        self.delivery.release_courier()
++        self._state = self._state.transition(self, Status.cancelled)

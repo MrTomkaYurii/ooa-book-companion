@@ -1,0 +1,97 @@
+class OrderController «control»
+operation placeOrder
+  System -> OrderController : placeOrder(customer, merchant, items, address, paymentMethod) [create Order]
+  OrderController -> Order : create() [create Order]
+  OrderController -> Order : setNumber(newNumber()) [set Order.number]
+  OrderController -> Order : setCode(newCode()) [set Order.code]
+  OrderController -> Order : setCreatedAt(now()) [set Order.createdAt]
+  OrderController -> Order : setPaymentMethod(paymentMethod) [set Order.paymentMethod]
+  OrderController -> Order : setStatus(OrderStatus::created) [set Order.status]
+  OrderController -> Order : linkCustomer(customer) [link Order.customer]
+  OrderController -> Order : linkMerchant(merchant) [link Order.merchant]
+  OrderController -> Order : createItems(items) [create OrderItem; set OrderItem.qty; set OrderItem.price; link OrderItem.product; link Order.items]
+  OrderController -> Order : createDelivery(address) [create Delivery; set Delivery.address; set Delivery.plannedTime(inMinutes(45)); link Order.delivery]
+
+class PaymentController «control»
+operation payOrder
+  System -> PaymentController : payOrder(order) [set Order.status]
+
+class PaymentController «control»
+operation paymentConfirmed
+  System -> PaymentController : paymentConfirmed(order, amount) [create Payment]
+  PaymentController -> Payment : create() [create Payment]
+  PaymentController -> Payment : setKind(PaymentKind::payment) [set Payment.kind]
+  PaymentController -> Payment : setAmount(money(amount, order.merchant.minOrder.currency)) [set Payment.amount]
+  PaymentController -> Payment : setTime(now()) [set Payment.time]
+  PaymentController -> Order : linkPayment(payment) [link Order.payments]
+  PaymentController -> Order : setStatus(OrderStatus::paid) [set Order.status]
+
+class PaymentController «control»
+operation paymentDeclined
+  System -> PaymentController : paymentDeclined(order, reason) [set Order.status]
+  PaymentController -> Order : setStatus(OrderStatus::cancelled) [set Order.status]
+
+class Timer «control»
+operation cancelUnpaid
+  System -> Timer : cancelUnpaid(order) [set Order.status]
+  Timer -> Order : setStatus(OrderStatus::cancelled) [set Order.status]
+
+class OrderController «control»
+operation acceptOrder
+  System -> OrderController : acceptOrder(order) [set Order.status]
+  OrderController -> Order : setStatus(OrderStatus::preparing) [set Order.status]
+
+class OrderController «control»
+operation acceptAssignment
+  System -> OrderController : acceptAssignment(order, courier) [link Delivery.courier]
+  OrderController -> Delivery : setCourier(courier) [link Delivery.courier]
+
+class OrderController «control»
+operation rejectAssignment
+  System -> OrderController : rejectAssignment(order, courier) [link Delivery.courier]
+  OrderController -> Delivery : setCourier(null) [link Delivery.courier]
+
+class OrderController «control»
+operation markReady
+  System -> OrderController : markReady(order) [set Order.status]
+  OrderController -> Order : setStatus(OrderStatus::ready) [set Order.status]
+
+class CourierController «control»
+operation pickUpOrder
+  System -> CourierController : pickUpOrder(order, courier, code) [set Order.status]
+  CourierController -> Order : setStatus(OrderStatus::handedToCourier) [set Order.status]
+
+class CourierController «control»
+operation confirmDelivery
+  System -> CourierController : confirmDelivery(order, code) [set Delivery.actualTime; create Payment; set Payment.kind, amount, time; link Order.payments; set Order.status]
+  CourierController -> Delivery : setActualTime(now()) [set Delivery.actualTime]
+  CourierController -> Order : createPayment(order) [create Payment]
+  CourierController -> Payment : create() [create Payment]
+  CourierController -> Payment : setKind(PaymentKind::payment) [set Payment.kind]
+  CourierController -> Payment : setAmount(money(order.totalValue, order.merchant.min意图.order.currency)) [set Payment.amount]
+  CourierController -> Payment : setTime(now()) [set Payment.time]
+  CourierController -> Order : linkPayment(payment) [link Order.payments]
+  CourierController -> Order : setStatus(OrderStatus::delivered) [set Order.status]
+
+class OrderController «control»
+operation cancelOrder
+  System -> OrderController : cancelOrder(order) [create Payment; set Payment.kind, amount, time; link Order.payments; set Order.status]
+  OrderController -> Order : createPayment(order) [create Payment]
+  OrderController -> Payment : create() [create Payment]
+  OrderController -> Payment : setKind(PaymentKind::refund) [set Payment.kind]
+  OrderController -> Payment : setAmount(money(order.totalValue, order.merchant.minOrder.currency)) [set Payment.amount]
+  OrderController -> Payment : setTime(now()) [set Payment.time]
+  OrderController -> Order : linkPayment(payment) [link Order.payments]
+  OrderController -> Order : setStatus(OrderStatus::cancelled) [set Order.status]
+
+class SupportController «control»
+operation cancelByOperator
+  System -> SupportController : cancelByOperator(order, reason) [create Payment; set Payment.kind, amount, time; link Order.payments; unlink Delivery.courier; set Order.status]
+  SupportController -> Order : createPayment(order) [create Payment]
+  SupportController -> Payment : create() [create Payment]
+  SupportController -> Payment : setKind(PaymentKind::refund) [set Payment.kind]
+  SupportController -> Payment : setAmount(money(order.totalValue, order.merchant.minOrder.currency)) [set Payment.amount]
+  SupportController -> Payment : setTime(now()) [set Payment.time]
+  SupportController -> Order : linkPayment(payment) [link Order.payments]
+  SupportController -> Delivery : setCourier(null) [unlink Delivery.courier]
+  SupportController -> Order : setStatus(OrderStatus::cancelled) [set Order.status]

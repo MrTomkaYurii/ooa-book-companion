@@ -1,0 +1,45 @@
+class OrderController «control»
+operation placeOrder
+  System -> OrderController : placeOrder(customer, merchant, items, address, paymentMethod) [create Order; set Order.code, Order.number, Order.createdAt, Order.paymentMethod, Order.status; link Order.customer, Order.merchant, Order.delivery, Order.items; create Delivery; set Delivery.address, Delivery.plannedTime; link Delivery.order; create Payments; set Payment.kind, Payment.amount, Payment.time]
+  OrderController -> Customer : addOrder(order) [link Customer.orders]
+  OrderController -> Merchant : addOrder(order) [link Merchant.orders]
+  OrderController -> Delivery : setDelivery(order) [link Delivery.order]
+  OrderController -> Payment : setPayment(order) [link Payment.order]
+  OrderController -> OrderItem : setOrderItems(order, items) [link OrderItem.order]
+  OrderController -> Product : setOrderItems(order, items) [link OrderItem.product]
+class OrderController «control»
+operation payOrder
+  System -> OrderController : payOrder(order) [set Order.status; set Payment.kind, Payment.amount, Payment.time]
+class OrderController «control»
+operation paymentConfirmed
+  System -> OrderController : paymentConfirmed(order, amount) [set Order.status; set Payment.amount]
+class OrderController «control»
+operation paymentDeclined
+  System -> OrderController : paymentDeclined(order, reason) [set Order.status]
+class OrderController «control»
+operation cancelUnpaid
+  System -> OrderController : cancelUnpaid(order) [set Order.status]
+class OrderController «control»
+operation acceptOrder
+  System -> OrderController : acceptOrder(order) [set Order.status]
+class OrderController «control»
+operation acceptAssignment
+  System -> OrderController : acceptAssignment(order, courier) [set Order.status; link Order.courier]
+class OrderController «control»
+operation rejectAssignment
+  System -> OrderController : rejectAssignment(order, courier) [set Order.status]
+class OrderController «control»
+operation markReady
+  System -> OrderController : markReady(order) [set Order.status]
+class OrderController «control»
+operation pickUpOrder
+  System -> OrderController : pickUpOrder(order, courier, code) [set Order.status; set Delivery.actualTime]
+class OrderController «control»
+operation confirmDelivery
+  System -> OrderController : confirmDelivery(order, code) [set Order.status; set Delivery.actualTime]
+class OrderController «control»
+operation cancelOrder
+  System -> OrderController : cancelOrder(order) [set Order.status]
+class OrderController «control»
+operation cancelByOperator
+  System -> OrderController : cancelByOperator(order, reason) [set Order.status]

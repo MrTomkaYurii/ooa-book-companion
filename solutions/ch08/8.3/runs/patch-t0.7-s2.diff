@@ -1,0 +1,232 @@
+--- a/delivery.py
++++ b/delivery.py
+@@ -15,6 +15,7 @@ from enum import Enum
+ import checks
+ 
+ 
++class State:
++    def transition(self, order, new_state):
++        raise NotImplementedError("Transition method must be implemented in subclasses")
++
+ 
+ class Status(Enum):
+     created = "created"
+@@ -110,6 +111,7 @@ class Order:
+         self.clock = clock
+         self.number = generator.new_number()
+         self.code = generator.new_code()
++        self.state = CreatedState()
+         self.created_at = clock.now()
+         self.items = []
+         self.payments = []
+@@ -144,6 +146,7 @@ class Order:
+         self.delivery.assign(courier)
+ 
+     def check_assignment(self, courier, known):
++        self.state.check_assignment(self, courier, known)
+         refuse_if([("P0_preparing", self.status == Status.preparing),
+                      ("R1_notAssigned", self.delivery.courier is None), ("R2_knownCourier", courier in known)])
+ 
+@@ -152,6 +155,7 @@ class Order:
+         refuse_if([("R1_preparing", self.status == Status.preparing),
+                      ("R2_courierAssigned", self.delivery.courier is not None)])
+         self.status = Status.ready
++
+     def hand_over(self, courier, code):
++        self.state.hand_over(self, courier, code)
+         refuse_if([("R1_ready", self.status == Status.ready), ("R2_ownCourier", self.delivery.courier is courier),
+                      ("R3_code", self.code == code)])
+         self.status = Status.handedToCourier
+@@ -160,6 +164,7 @@ class Order:
+         refuse_if([("R1_handedOver", self.status == Status.handedToCourier), ("R2_code", self.code == code)])
+         self.delivery.complete(self.clock.now())
+         if self.payment_method == PaymentMethod.cash:
++            self.state.process_cash_payment(self)
+             self._add_payment(Kind.payment)
+         self.status = Status.delivered
+ 
+@@ -168,6 +173,7 @@ class Order:
+         refuse_if([("R1_customerMayCancel", self.status in (Status.created, Status.paid))])
+         if self.status == Status.paid:
+             self._add_payment(Kind.refund)
++            self.state.process_refund(self)
+         self.status = Status.cancelled
+ 
+     def cancel_by_operator(self, reason):
+@@ -176,6 +182,7 @@ class Order:
+         if self.payments:
+             self._add_payment(Kind.refund)
+         self.delivery.release_courier()
++        self.state.process_operator_cancel(self)
+         self.status = Status.cancelled
+ 
+ 
++class CreatedState(State):
++    def transition(self, order, new_state):
++        if new_state == Status.paid:
++            order.state = PaidState()
++        elif new_state == Status.cancelled:
++            order.state = CancelledState()
++        else:
++            raise OperationRefused([f"Invalid transition from {Status.created} to {new_state}"])
++
++    def check_assignment(self, order, courier, known):
++        raise OperationRefused([f"Invalid state: {Status.created} cannot be assigned"])
++
++    def hand_over(self, order, courier, code):
++        raise OperationRefused([f"Invalid state: {Status.created} cannot be handed over"])
++
++    def process_cash_payment(self, order):
++        raise OperationRefused([f"Invalid state: {Status.created} cannot process cash payment"])
++
++    def process_refund(self, order):
++        raise OperationRefused([f"Invalid state: {Status.created} cannot process refund"])
++
++    def process_operator_cancel(self, order):
++        raise OperationRefused([f"Invalid state: {Status.created} cannot be cancelled by operator"])
++
++
++class PaidState(State):
++    def transition(self, order, new_state):
++        if new_state == Status.preparing:
++            order.state = PreparingState()
++        elif new_state == Status.cancelled:
++            order.state = CancelledState()
++        else:
++            raise OperationRefused([f"Invalid transition from {Status.paid} to {new_state}"])
++
++    def check_assignment(self, order, courier, known):
++        raise OperationRefused([f"Invalid state: {Status.paid} cannot be assigned"])
++
++    def hand_over(self, order, courier, code):
++        raise OperationRefused([f"Invalid state: {Status.paid} cannot be handed over"])
++
++    def process_cash_payment(self, order):
++        raise OperationRefused([f"Invalid state: {Status.paid} cannot process cash payment"])
++
++    def process_refund(self, order):
++        raise OperationRefused([f"Invalid state: {Status.paid} cannot process refund"])
++
++    def process_operator_cancel(self, order):
++        raise OperationRefused([f"Invalid state: {Status.paid} cannot be cancelled by operator"])
++
++
++class PreparingState(State):
++    def transition(self, order, new_state):
++        if new_state == Status.ready:
++            order.state = ReadyState()
++        elif new_state == Status.cancelled:
++            order.state = CancelledState()
++        else:
++            raise OperationRefused([f"Invalid transition from {Status.preparing} to {new_state}"])
++
++    def check_assignment(self, order, courier, known):
++        if order.delivery.courier is None and courier in known and courier.free():
++            return
++        raise OperationRefused([f"Invalid state: {Status.preparing} cannot be assigned"])
++
++    def hand_over(self, order, courier, code):
++        raise OperationRefused([f"Invalid state: {Status.preparing} cannot be handed over"])
++
++    def process_cash_payment(self, order):
++        raise OperationRefused([f"Invalid state: {Status.preparing} cannot process cash payment"])
++
++    def process_refund(self, order):
++        raise OperationRefused([f"Invalid state: {Status.preparing} cannot process refund"])
++
++    def process_operator_cancel(self, order):
++        raise OperationRefused([f"Invalid state: {Status.preparing} cannot be cancelled by operator"])
++
++
++class ReadyState(State):
++    def transition(self, order, new_state):
++        if new_state == Status.handedToCourier:
++            order.state = HandedToCourierState()
++        elif new_state == Status.cancelled:
++            order.state = CancelledState()
++        else:
++            raise OperationRefused([f"Invalid transition from {Status.ready} to {new_state}"])
++
++    def check_assignment(self, order, courier, known):
++        raise OperationRefused([f"Invalid state: {Status.ready} cannot be assigned"])
++
++    def hand_over(self, order, courier, code):
++        if order.delivery.courier is courier and order.code == code:
++            return
++        raise OperationRefused([f"Invalid state: {Status.ready} cannot be handed over"])
++
++    def process_cash_payment(self, order):
++        raise OperationRefused([f"Invalid state: {Status.ready} cannot process cash payment"])
++
++    def process_refund(self, order):
++        raise OperationRefused([f"Invalid state: {Status.ready} cannot process refund"])
++
++    def process_operator_cancel(self, order):
++        raise OperationRefused([f"Invalid state: {Status.ready} cannot be cancelled by operator"])
++
++
++class HandedToCourierState(State):
++    def transition(self, order, new_state):
++        if new_state == Status.delivered:
++            order.state = DeliveredState()
++        elif new_state == Status.cancelled:
++            order.state = CancelledState()
++        else:
++            raise OperationRefused([f"Invalid transition from {Status.handedToCourier} to {new_state}"])
++
++    def check_assignment(self, order, courier, known):
++        raise OperationRefused([f"Invalid state: {Status.handedToCourier} cannot be assigned"])
++
++    def hand_over(self, order, courier, code):
++        raise OperationRefused([f"Invalid state: {Status.handedToCourier} cannot be handed over"])
++
++    def process_cash_payment(self, order):
++        raise OperationRefused([f"Invalid state: {Status.handedToCourier} cannot process cash payment"])
++
++    def process_refund(self, order):
++        raise OperationRefused([f"Invalid state: {Status.handedToCourier} cannot process refund"])
++
++    def process_operator_cancel(self, order):
++        raise OperationRefused([f"Invalid state: {Status.handedToCourier} cannot be cancelled by operator"])
++
++
++class DeliveredState(State):
++    def transition(self, order, new_state):
++        raise OperationRefused([f"Invalid state: {Status.delivered} cannot transition to {new_state}"])
++
++    def check_assignment(self, order, courier, known):
++        raise OperationRefused([f"Invalid state: {Status.delivered} cannot be assigned"])
++
++    def hand_over(self, order, courier, code):
++        raise OperationRefused([f"Invalid state: {Status.delivered} cannot be handed over"])
++
++    def process_cash_payment(self, order):
++        raise OperationRefused([f"Invalid state: {Status.delivered} cannot process cash payment"])
++
++    def process_refund(self, order):
++        raise OperationRefused([f"Invalid state: {Status.delivered} cannot process refund"])
++
++    def process_operator_cancel(self, order):
++        raise OperationRefused([f"Invalid state: {Status.delivered} cannot be cancelled by operator"])
++
++
++class CancelledState(State):
++    def transition(self, order, new_state):
++        raise OperationRefused([f"Invalid state: {Status.cancelled} cannot transition to {new_state}"])
++
++    def check_assignment(self, order, courier, known):
++        raise OperationRefused([f"Invalid state: {Status.cancelled} cannot be assigned"])
++
++    def hand_over(self, order, courier, code):
++        raise OperationRefused([f"Invalid state: {Status.cancelled} cannot be handed over"])
++
++    def process_cash_payment(self, order):
++        raise OperationRefused([f"Invalid state: {Status.cancelled} cannot process cash payment"])
++
++    def process_refund(self, order):
++        raise OperationRefused([f"Invalid state: {Status.cancelled} cannot process refund"])
++
++    def process_operator_cancel(self, order):
++        raise OperationRefused([f"Invalid state: {Status.cancelled} cannot be cancelled by operator"])
++
++

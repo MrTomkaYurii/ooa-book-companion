@@ -1,0 +1,39 @@
+class OrderController «control»
+operation placeOrder
+  System -> OrderController : placeOrder(customer, merchant, items, address, paymentMethod) [create Order; set Order.number, Order.code, Order.createdAt, Order.paymentMethod, Order.status; link Order.customer, Order.merchant; create OrderItem; set OrderItem.qty, OrderItem.price; link OrderItem.product, Order.items; create Delivery; set Delivery.address, Delivery.plannedTime; link Order.delivery]
+class PaymentController «control»
+operation payOrder
+  System -> PaymentController : payOrder(order) [know Order.status]
+class PaymentController «control»
+operation paymentConfirmed
+  System -> PaymentController : paymentConfirmed(order, amount) [create Payment; set Payment.kind, Payment.amount, Payment.time; link Order.payments; set Order.status]
+class PaymentController «control»
+operation paymentDeclined
+  System -> PaymentController : paymentDeclined(order, reason) [know Order.status]
+class Timer «control»
+operation cancelUnpaid
+  System -> Timer : cancelUnpaid(order) [know Order.status]
+class MerchantController «control»
+operation acceptOrder
+  System -> MerchantController : acceptOrder(order) [know Order.status; set Order.status]
+class CourierController «control»
+operation acceptAssignment
+  System -> CourierController : acceptAssignment(order, courier) [know Order.status; link Delivery.courier]
+class CourierController «control»
+operation rejectAssignment
+  System -> CourierController : rejectAssignment(order, courier) [know Order.status]
+class MerchantController «control»
+operation markReady
+  System -> MerchantController : markReady(order) [know Order.status; set Order.status]
+class CourierController «control»
+operation pickUpOrder
+  System -> CourierController : pickUpOrder(order, courier, code) [know Order.status; set Order.status]
+class CourierController «control»
+operation confirmDelivery
+  System -> CourierController : confirmDelivery(order, code) [know Order.status; set Delivery.actualTime; create Payment; set Payment.kind, Payment.amount, Payment.time; link Order.payments; set Order.status]
+class CustomerController «control»
+operation cancelOrder
+  System -> CustomerController : cancelOrder(order) [know Order.status; create Payment; set Payment.kind, Payment.amount, Payment.time; link Order.payments; set Order.status]
+class SupportController «control»
+operation cancelByOperator
+  System -> SupportController : cancelByOperator(order, reason) [know Order.status; create Payment; set Payment.kind, Payment.amount, Payment.time; link Order.payments; unlink Delivery.courier; set Order.status]

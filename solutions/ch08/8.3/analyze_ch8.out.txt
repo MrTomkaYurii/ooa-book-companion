@@ -1,0 +1,20 @@
+===== 1. Without responsibilities on "System ->" lines
+   design3-t0.0-s1: such lines 5 | op 3/3, unrec 0 | K1 0 R1 33 C1 0 E1 0 V1 0 | total 33 | responsibilities 0/33, controllers 2 (their share 0 %), setters 0.0 %
+   design3-t0.7-s2: such lines 3 | op 3/3, unrec 0 | K1 0 R1 33 C1 0 E1 0 V1 0 | total 33 | responsibilities 0/33, controllers 2 (their share 0 %), setters 0.0 %
+   design3-t0.7-s3: such lines 3 | op 2/3, unrec 0 | K1 0 R1 25 C1 0 E1 0 V1 0 | total 25 | responsibilities 0/33, controllers 2 (their share 0 %), setters 0.0 %
+   diag-t0.0-s1.before: such lines 13 | op 13/13, unrec 0 | K1 1 R1 3 C1 8 E1 4 V1 5 | total 21 | responsibilities 48/51, controllers 7 (their share 14.6 %), setters 56.9 %
+   diag-t0.0-s1: such lines 13 | op 13/13, unrec 0 | K1 1 R1 5 C1 3 E1 4 V1 1 | total 14 | responsibilities 46/51, controllers 7 (their share 4.3 %), setters 52.7 %
+===== 2. Messages of the 10 operations outside the sample that coincide verbatim with v2 (without "System" lines)
+   sample-t0.0-s1: sample operations repeated verbatim 3 of 3; other messages 16, of them as in v2 3 (v2 has 17)
+   sample-t0.7-s2: sample operations repeated verbatim 3 of 3; other messages 16, of them as in v2 5 (v2 has 17)
+   sample-t0.7-s3: sample operations repeated verbatim 2 of 3; other messages 20, of them as in v2 1 (v2 has 17)
+===== 3. Patches of 8.3-4: search for the old text of every hunk ignoring empty lines and indentation
+   patch-t0.0-s1.diff: hunks 11, not found in the module: []
+   patch-t0.7-s2.diff: hunks 7, not found in the module: []
+===== 4. Run D of section 8.3: what to compare the answer after repair with
+   prompts of C and D are the same: True
+   separate run C: op 13/13, unrec 0 | K1 15 R1 3 C1 13 E1 15 V1 3 | total 49 | responsibilities 48/51, controllers 7 (their share 14.6 %), setters 53.9 %
+   first answer of D: op 13/13, unrec 0 | K1 21 R1 3 C1 14 E1 21 V1 3 | total 62 | responsibilities 48/51, controllers 7 (their share 43.8 %), setters 56.9 %
+   answer of D after repair: op 13/13, unrec 0 | K1 14 R1 3 C1 15 E1 14 V1 3 | total 49 | responsibilities 48/51, controllers 7 (their share 27.1 %), setters 57.7 %
+   separate run C -> first answer of D: added and removed lines 82
+   first answer of D -> answer of D after repair: added and removed lines 15

@@ -1,0 +1,85 @@
+class OrderManager «control»
+operation placeOrder
+  System -> OrderManager : placeOrder(customer, merchant, items, address, paymentMethod) [create Order; set Order.customer, Order.merchant, Order.paymentMethod; link Order.items, Order.delivery]
+  OrderManager -> Order : create() [create Order]
+  OrderManager -> OrderItem : create() [create OrderItem]
+  OrderManager -> OrderItem : linkProduct(product) [link OrderItem.product]
+  OrderManager -> Delivery : create() [create Delivery]
+  OrderManager -> Delivery : setAddress(address) [set Delivery.address]
+  OrderManager -> Payment : create() [create Payment]
+  OrderManager -> Payment : setAmount(amount) [set Payment.amount]
+  OrderManager -> Payment : setTime(time) [set Payment.time]
+  OrderManager -> Order : addPayment(payment) [link Order.payment]
+  OrderManager -> Order : setTotal(total) [set Order.total]
+  OrderManager -> Order : setCreatedAt(time) [set Order.createdAt]
+
+class PaymentManager «control»
+operation payOrder
+  System -> PaymentManager : payOrder(order) [set Order.status; create Payment]
+  PaymentManager -> Payment : create() [create Payment]
+  PaymentManager -> Payment : setAmount(amount) [set Payment.amount]
+  PaymentManager -> Payment : setTime(time) [set Payment.time]
+  PaymentManager -> Order : addPayment(payment) [link Order.payment]
+  PaymentManager -> Order : setStatus(status) [set Order.status]
+
+class PaymentHandler «control»
+operation paymentConfirmed
+  System -> PaymentHandler : paymentConfirmed(order, amount) [set Order.status; set Payment.status]
+  PaymentHandler -> Payment : setStatus(status) [set Payment.status]
+  PaymentHandler -> Order : setStatus(status) [set Order.status]
+
+class PaymentHandler «control»
+operation paymentDeclined
+  System -> PaymentHandler : paymentDeclined(order, reason) [set Order.status; set Payment.status]
+  PaymentHandler -> Payment : setStatus(status) [set Payment.status]
+  PaymentHandler -> Order : setStatus(status) [set Order.status]
+
+class OrderManager «control»
+operation cancelUnpaid
+  System -> OrderManager : cancelUnpaid(order) [set Order.status]
+  OrderManager -> Order : setStatus(status) [set Order.status]
+
+class OrderManager «control»
+operation acceptOrder
+  System -> OrderManager : acceptOrder(order) [set Order.status]
+  OrderManager -> Order : setStatus(status) [set Order.status]
+
+class CourierManager «control»
+operation acceptAssignment
+  System -> CourierManager : acceptAssignment(order, courier) [set Order.status; link Order.courier]
+  CourierManager -> Order : setStatus(status) [set Order.status]
+  CourierManager -> Order : setCourier(courier) [link Order.courier]
+
+class CourierManager «control»
+operation rejectAssignment
+  System -> CourierManager : rejectAssignment(order, courier) [set Order.status; unlink Order.courier]
+  CourierManager -> Order : setStatus(status) [set Order.status]
+  CourierManager -> Order : setCourier(null) [unlink Order.courier]
+
+class OrderManager «control»
+operation markReady
+  System -> OrderManager : markReady(order) [set Order.status]
+  OrderManager -> Order : setStatus(status) [set Order.status]
+
+class CourierManager «control»
+operation pickUpOrder
+  System -> CourierManager : pickUpOrder(order, courier, code) [set Order.status; set Delivery.plannedTime]
+  CourierManager -> Order : setStatus(status) [set Order.status]
+  CourierManager -> Delivery : setPlannedTime(time) [set Delivery.plannedTime]
+
+class CourierManager «control»
+operation confirmDelivery
+  System -> CourierManager : confirmDelivery(order, code) [set Order.status; set Delivery.actualTime]
+  CourierManager -> Order : setStatus(status) [set Order.status]
+  CourierManager -> Delivery : setActualTime(time) [set Delivery.actualTime]
+
+class OrderManager «control»
+operation cancelOrder
+  System -> OrderManager : cancelOrder(order) [set Order.status]
+  OrderManager -> Order : setStatus(status) [set Order.status]
+
+class OrderManager «control»
+operation cancelByOperator
+  System -> OrderManager : cancelByOperator(order, reason) [set Order.status; set Order.cancelReason]
+  OrderManager -> Order : setStatus(status) [set Order.status]
+  OrderManager -> Order : setCancelReason(reason) [set Order.cancelReason]
